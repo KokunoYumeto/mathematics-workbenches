@@ -53,6 +53,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0020](works/WB-0020.md) | [Weak fundamental localizers that are not fundamental localizers, and Corollaire 7.7.2 of Grothendieck's Les Dérivateurs](https://hexagonmath.org/2611.01424) | Homotopy and categories | deposited |
 | [WB-0021](works/WB-0021.md) | [Small finite models of the complex projective plane after Ben-Bassat](https://hexagonmath.org/2611.01426) | Homotopy and categories | deposited |
 | [WB-0023](works/WB-0023.md) | [Exact colimits for ordered binary vector spaces, after Isbell and Mitchell: the dyadic coefficient criterion and the total-category question](https://hexagonmath.org/2611.01430) | Homotopy and categories | deposited |
+| [WB-0024](works/WB-0024.md) | [Finite generation of the étale fundamental group of open varieties in characteristic p: Grothendieck's original-boundary question](https://hexagonmath.org/2611.01432) | K-theory and Galois groups | deposited |
 
 ## The rules
 
