@@ -59,6 +59,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0027](works/WB-0027.md) | [Nonopen flat and formally smooth loci, after Hochster and Grothendieck](https://hexagonmath.org/2611.01469) | Schemes and moduli | deposited |
 | [WB-0028](works/WB-0028.md) | [Restoring Grothendieck's lifting theorem for formally smooth topological algebras, after Deligne](https://hexagonmath.org/2611.01471) | Schemes and moduli | deposited |
 | [WB-0029](works/WB-0029.md) | [Pro-Tor comparison and algebraic residue-field lifting, after Deligne](https://hexagonmath.org/2611.01474) | Schemes and moduli | deposited |
+| [WB-0030](works/WB-0030.md) | [Grothendieck's SGA 2 questions on local cohomology and homotopical depth](https://hexagonmath.org/2611.01476) | Schemes and moduli | deposited |
 
 ## The rules
 
