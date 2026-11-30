@@ -67,6 +67,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0035](works/WB-0035.md) | [Flatness of graded algebras and Deligne's formal-projectivity criterion](https://hexagonmath.org/2611.01484) | Schemes and moduli | deposited |
 | [WB-0036](works/WB-0036.md) | [Cohen lifting for Noetherian adic algebras, after Grothendieck](https://hexagonmath.org/2611.01485) | Schemes and moduli | deposited |
 | [WB-0037](works/WB-0037.md) | [Regular sequences and meromorphic functions in EGA, after Deligne, Lê Dũng Tráng and Kleiman](https://hexagonmath.org/2611.01486) | Schemes and moduli | deposited |
+| [WB-0038](works/WB-0038.md) | [Lidskii's trace formula in Grothendieck's archive and the Fuglede–Kadison determinant](https://hexagonmath.org/2611.01497) | Schemes and moduli | deposited |
 
 ## The rules
 
