@@ -69,6 +69,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0037](works/WB-0037.md) | [Regular sequences and meromorphic functions in EGA, after Deligne, Lê Dũng Tráng and Kleiman](https://hexagonmath.org/2611.01486) | Schemes and moduli | deposited |
 | [WB-0038](works/WB-0038.md) | [Lidskii's trace formula in Grothendieck's archive and the Fuglede–Kadison determinant](https://hexagonmath.org/2611.01497) | Schemes and moduli | deposited |
 | [WB-0039](works/WB-0039.md) | [Riemann's xi function and Grothendieck's trace formula](https://hexagonmath.org/2611.01498) | Schemes and moduli | deposited |
+| [WB-0040](works/WB-0040.md) | [Discriminants of projective hypersurfaces and plane cubics, after Demazure and Mordant](https://hexagonmath.org/2611.01499) | Schemes and moduli | deposited |
 
 ## The rules
 
