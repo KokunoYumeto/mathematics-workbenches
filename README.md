@@ -50,6 +50,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0017](works/WB-0017.md) | [Multiplication by 2 and by 6 through products of Jacobians, and the Jacobian index of a very general abelian variety of dimension 4, 5 and 6](https://hexagonmath.org/2611.01067) | Algebraic cycles and motives | deposited |
 | [WB-0018](works/WB-0018.md) | Root numbers as signs of Frobenius traces, and Tate–Shafarevich groups, in the twist families of Birch–Swinnerton-Dyer and of Selmer | Zeta and L-functions | note; paper in preparation |
 | [WB-0019](works/WB-0019.md) | [Grothendieck smoothness and forgetting a marked point in the Charney–Lee category](https://hexagonmath.org/2611.01423) | Homotopy and categories | deposited |
+| [WB-0020](works/WB-0020.md) | [Weak fundamental localizers that are not fundamental localizers, and Corollaire 7.7.2 of Grothendieck's Les Dérivateurs](https://hexagonmath.org/2611.01424) | Homotopy and categories | deposited |
 
 ## The rules
 
