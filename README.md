@@ -61,6 +61,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0029](works/WB-0029.md) | [Pro-Tor comparison and algebraic residue-field lifting, after Deligne](https://hexagonmath.org/2611.01474) | Schemes and moduli | deposited |
 | [WB-0030](works/WB-0030.md) | [Grothendieck's SGA 2 questions on local cohomology and homotopical depth](https://hexagonmath.org/2611.01476) | Schemes and moduli | deposited |
 | [WB-0031](works/WB-0031.md) | [Formal smoothness of power-series rings, after Grothendieck](https://hexagonmath.org/2611.01477) | Schemes and moduli | deposited |
+| [WB-0032](works/WB-0032.md) | [Flatness and torsor descent in Grothendieck's quotient questions](https://hexagonmath.org/2611.01478) | Schemes and moduli | deposited |
 
 ## The rules
 
