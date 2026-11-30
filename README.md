@@ -52,6 +52,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0019](works/WB-0019.md) | [Grothendieck smoothness and forgetting a marked point in the Charney–Lee category](https://hexagonmath.org/2611.01423) | Homotopy and categories | deposited |
 | [WB-0020](works/WB-0020.md) | [Weak fundamental localizers that are not fundamental localizers, and Corollaire 7.7.2 of Grothendieck's Les Dérivateurs](https://hexagonmath.org/2611.01424) | Homotopy and categories | deposited |
 | [WB-0021](works/WB-0021.md) | [Small finite models of the complex projective plane after Ben-Bassat](https://hexagonmath.org/2611.01426) | Homotopy and categories | deposited |
+| [WB-0023](works/WB-0023.md) | [Exact colimits for ordered binary vector spaces, after Isbell and Mitchell: the dyadic coefficient criterion and the total-category question](https://hexagonmath.org/2611.01430) | Homotopy and categories | deposited |
 
 ## The rules
 
