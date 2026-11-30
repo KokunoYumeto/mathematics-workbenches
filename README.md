@@ -57,6 +57,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0025](works/WB-0025.md) | [Thakur's descent bound and the minimum field of a geometric isogeny class](https://hexagonmath.org/2611.01439) | Algebraic cycles and motives | deposited |
 | [WB-0026](works/WB-0026.md) | [Full Frobenius monodromy of theta curves, after Grothendieck and Mumford](https://hexagonmath.org/2611.01461) | Schemes and moduli | deposited |
 | [WB-0027](works/WB-0027.md) | [Nonopen flat and formally smooth loci, after Hochster and Grothendieck](https://hexagonmath.org/2611.01469) | Schemes and moduli | deposited |
+| [WB-0028](works/WB-0028.md) | [Restoring Grothendieck's lifting theorem for formally smooth topological algebras, after Deligne](https://hexagonmath.org/2611.01471) | Schemes and moduli | deposited |
 
 ## The rules
 
