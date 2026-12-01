@@ -93,6 +93,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0068](works/WB-0068.md) | [Rational tangents from arithmetic correspondences: Grothendieck's geometric splitting question](https://hexagonmath.org/2612.00025) | K-theory and Galois groups | deposited |
 | [WB-0065](works/WB-0065.md) | [Grothendieck's henselian comparison question: closed points, proper components and a torsion counterexample](https://hexagonmath.org/2612.00026) | Schemes and moduli | deposited |
 | [WB-0067](works/WB-0067.md) | [Grothendieck's comparison of infinitesimal crystals and stratifications, after Jiang](https://hexagonmath.org/2612.00027) | Schemes and moduli | deposited |
+| [WB-0053](works/WB-0053.md) | [Toric sewing and isotopy in Grothendieck's conformal surgery](https://hexagonmath.org/2612.00028) | Combinatorial geometry and topology | deposited |
 
 ## The rules
 
