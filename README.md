@@ -17,7 +17,7 @@ Web edition, with every statement and its records: https://kokunoyumeto.github.i
 | K-theory and Galois groups | [k-theory-and-galois-groups-workbench](https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench) | K-groups of rings of integers, Iwasawa theory, fundamental groups, anabelian geometry, Grothendieck-Teichmüller theory. |
 | Homotopy and categories | [homotopy-and-categories-workbench](https://github.com/KokunoYumeto/homotopy-and-categories-workbench) | Models for homotopy types, stacks, derivators, derived functors and homotopical algebra. |
 | Algebraic groups and representations | [algebraic-groups-and-representations-workbench](https://github.com/KokunoYumeto/algebraic-groups-and-representations-workbench) | Algebraic groups and Lie algebras, quadratic forms, lambda-rings, representation rings. |
-| Combinatorial geometry and topology | `combinatorial-geometry-and-topology-workbench` (opens with its first checked work) | Polyhedra and maps, arrangements, stratified spaces, tame topology, the geometry of forms. |
+| Combinatorial geometry and topology | [combinatorial-geometry-and-topology-workbench](https://github.com/KokunoYumeto/combinatorial-geometry-and-topology-workbench) | Polyhedra and maps, arrangements, stratified spaces, tame topology, the geometry of forms. |
 
 Older workbenches on single problems keep their own addresses and their own numbering:
 
