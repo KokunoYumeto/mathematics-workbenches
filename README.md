@@ -76,6 +76,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0042](works/WB-0042.md) | [A reduced counterexample to Grothendieck's full-faithfulness question for Dieudonné crystals](https://hexagonmath.org/2611.01501) | Schemes and moduli | deposited |
 | [WB-0043](works/WB-0043.md) | [Grothendieck's strong transcendence prediction: a dimension formula and elliptic counterexamples](https://hexagonmath.org/2612.00002) | Algebraic cycles and motives | deposited |
 | [WB-0044](works/WB-0044.md) | [Integral autoduality for Murre's incidence correspondence: a characteristic-five obstruction](https://hexagonmath.org/2612.00003) | Algebraic cycles and motives | deposited |
+| [WB-0045](works/WB-0045.md) | [The divisor Tate conjecture on simply connected surfaces, after Yuan](https://hexagonmath.org/2612.00004) | Algebraic cycles and motives | deposited |
 
 ## The rules
 
