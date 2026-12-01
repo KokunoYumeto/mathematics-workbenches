@@ -88,6 +88,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0097](works/WB-0097.md) | [Grothendieck's question on integral motives and archimedean places](https://hexagonmath.org/2612.00013) | Algebraic cycles and motives | deposited |
 | [WB-0069](works/WB-0069.md) | [Prime-to-characteristic point separation, after Grothendieck](https://hexagonmath.org/2612.00014) | K-theory and Galois groups | deposited |
 | [WB-0075](works/WB-0075.md) | [Birational invariance and stabilization of Picard schemes, after Grothendieck](https://hexagonmath.org/2612.00016) | Schemes and moduli | deposited |
+| [WB-0076](works/WB-0076.md) | [Counterexamples to integral weak Lefschetz in Grothendieck's Cristaux, after Raynaud and Mukai](https://hexagonmath.org/2612.00022) | Schemes and moduli | deposited |
 
 ## The rules
 
