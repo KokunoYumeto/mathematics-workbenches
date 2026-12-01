@@ -78,6 +78,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0044](works/WB-0044.md) | [Integral autoduality for Murre's incidence correspondence: a characteristic-five obstruction](https://hexagonmath.org/2612.00003) | Algebraic cycles and motives | deposited |
 | [WB-0045](works/WB-0045.md) | [The divisor Tate conjecture on simply connected surfaces, after Yuan](https://hexagonmath.org/2612.00004) | Algebraic cycles and motives | deposited |
 | [WB-0046](works/WB-0046.md) | [One cap determines every boundary length in Grothendieck's conformal surgery](https://hexagonmath.org/2612.00005) | Combinatorial geometry and topology | deposited |
+| [WB-0048](works/WB-0048.md) | [Grothendieck's elementary operations do not generate all profinite automorphisms](https://hexagonmath.org/2612.00006) | Combinatorial geometry and topology | deposited |
 
 ## The rules
 
