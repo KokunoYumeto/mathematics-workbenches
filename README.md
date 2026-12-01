@@ -94,6 +94,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0065](works/WB-0065.md) | [Grothendieck's henselian comparison question: closed points, proper components and a torsion counterexample](https://hexagonmath.org/2612.00026) | Schemes and moduli | deposited |
 | [WB-0067](works/WB-0067.md) | [Grothendieck's comparison of infinitesimal crystals and stratifications, after Jiang](https://hexagonmath.org/2612.00027) | Schemes and moduli | deposited |
 | [WB-0053](works/WB-0053.md) | [Toric sewing and isotopy in Grothendieck's conformal surgery](https://hexagonmath.org/2612.00028) | Combinatorial geometry and topology | deposited |
+| [WB-0059](works/WB-0059.md) | [CUE derivative laws after Killip and Nenciu, with a correction to an unequal-moment determinant](https://hexagonmath.org/2612.00029) | Zeta and L-functions | deposited |
 
 ## The rules
 
