@@ -4,6 +4,8 @@ The index of our research workbenches: which repository holds which field, and t
 
 **Every result here was produced by AI (GPT-6 Astra in ChatGPT Pro mode, and Claude; each record names the model, its effort and the date), and has been checked only by AI unless a record names a human who checked it.**
 
+Web edition, with every statement and its records: https://kokunoyumeto.github.io/workbenches/
+
 ## By field
 
 | Field | Repository | Scope |
@@ -72,6 +74,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0040](works/WB-0040.md) | [Discriminants of projective hypersurfaces and plane cubics, after Demazure and Mordant](https://hexagonmath.org/2611.01499) | Schemes and moduli | deposited |
 | [WB-0041](works/WB-0041.md) | [Alpöge's period identities and Grothendieck's trace formula](https://hexagonmath.org/2611.01500) | Schemes and moduli | deposited |
 | [WB-0042](works/WB-0042.md) | [A reduced counterexample to Grothendieck's full-faithfulness question for Dieudonné crystals](https://hexagonmath.org/2611.01501) | Schemes and moduli | deposited |
+| [WB-0043](works/WB-0043.md) | [Grothendieck's strong transcendence prediction: a dimension formula and elliptic counterexamples](https://hexagonmath.org/2612.00002) | Algebraic cycles and motives | deposited |
 
 ## The rules
 
