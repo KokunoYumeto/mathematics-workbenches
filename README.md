@@ -102,6 +102,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0117](works/WB-0117.md) | [Boundary K-theory of semilocal adele spaces, after Connes and Consani](https://hexagonmath.org/2612.00157) | K-theory and Galois groups | deposited |
 | [WB-0132](works/WB-0132.md) | [Grothendieck's conjectures on the cohomological dimension of affine schemes](https://hexagonmath.org/2612.00160) | Schemes and moduli | deposited |
 | [WB-0133](works/WB-0133.md) | [The algebraic reduction and the automorphisms of a complex six-sphere](https://hexagonmath.org/2612.00161) | Schemes and moduli | deposited |
+| [WB-0128](works/WB-0128.md) | [Stable bundles of small discriminant and the fundamental group of a surface](https://hexagonmath.org/2612.00162) | Schemes and moduli | deposited |
 
 ## The rules
 
