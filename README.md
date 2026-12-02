@@ -98,6 +98,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0060](works/WB-0060.md) | [Early heat collisions and phase labels in the circular unitary ensemble, after Ben Arous and Bourgade](https://hexagonmath.org/2612.00030) | Zeta and L-functions | deposited |
 | [WB-0058](works/WB-0058.md) | [Windowed Weil forms and pair-correlation tests, after Mori and Wiktorowicz](https://hexagonmath.org/2612.00031) | Zeta and L-functions | deposited |
 | [WB-0123](works/WB-0123.md) | [Connes's cutoff trace formula over the rationals](https://hexagonmath.org/2612.00153) | Zeta and L-functions | deposited |
+| [WB-0131](works/WB-0131.md) | [Connes's cutoff trace formula over number fields](https://hexagonmath.org/2612.00155) | Zeta and L-functions | deposited |
 
 ## The rules
 
