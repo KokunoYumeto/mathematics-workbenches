@@ -110,6 +110,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0126](works/WB-0126.md) | [Radical identity testing is in coRP](https://hexagonmath.org/2612.00267) | Zeta and L-functions | deposited |
 | [WB-0127](works/WB-0127.md) | [Invariants of power sums of odd degree and powers of wedge forms, after Bürgisser and Ikenmeyer](https://hexagonmath.org/2612.00268) | Geometric complexity theory | deposited |
 | [WB-0135](works/WB-0135.md) | [Natural boundaries for Euler products in residue classes, after Hashimoto, Banks and Alpöge](https://hexagonmath.org/2612.00259) | Number theory and combinatorics | deposited |
+| [WB-0136](works/WB-0136.md) | [Frankl's frequency inequality at positive tilt, after Gilmer and Sawin](https://hexagonmath.org/2612.00261) | Number theory and combinatorics | deposited |
 
 ## The rules
 
