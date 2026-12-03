@@ -4,7 +4,7 @@ The index of our research workbenches: which repository holds which field, and t
 
 **Every result here was produced by AI (GPT-6 Astra in ChatGPT Pro mode, and Claude; each record names the model, its effort and the date), and has been checked only by AI unless a record names a human who checked it.**
 
-Web edition, with every statement and its records: https://kokunoyumeto.github.io/workbenches/
+Web edition, with every statement and its records: https://kokunoyumeto.github.io/mathematics-workbenches/
 
 ## By field
 
