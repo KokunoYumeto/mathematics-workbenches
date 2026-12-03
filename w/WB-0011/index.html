@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact, total and filtered small categories | Mathematics workbenches</title><meta name="description" content="For a non-empty connected small category we compare four properties: being filtered; exactness of colimits of abelian groups; Grothendieck’s total asphericity, which says that colimits of simplicial sets over the category are homotopy colimits; and being quasi-filtered, which means that two arrows w"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Cd": "\\mathcal{C}_{\\delta}", "cle": "\\leq_{\\mathrm{d}}", "El": "\\operatorname{El}", "colim": "\\operatorname{colim}", "Fix": "\\operatorname{Fix}", "Aut": "\\operatorname{Aut}", "id": "\\mathrm{id}", "Set": "\\mathbf{Set}", "Ab": "\\mathbf{Ab}", "K": "\\mathcal{K}", "Z": "\\mathbb{Z}", "F": "\\mathbb{F}", "R": "\\mathbb{R}", "AKRone": "Theorem~[1]"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0011</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Exact, total and filtered small categories</h1><p class="meta">WB-0011 · <a href="https://hexagonmath.org/2611.01026">hexagon:2611.01026</a> · <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench/tree/main/work/WB-0011/v1">source, checks and records</a> · 25 November 2026</p><p class="meta">Field: <a href="../../index.html#homotopy-and-categories-workbench">Homotopy and categories</a></p><p class="meta">Cited by: <a href="../WB-0012/index.html">Exactness of colimits and amenability are independent for categories of finite substructures</a>; <a href="../WB-0023/index.html">Exact colimits for ordered binary vector spaces, after Isbell and Mitchell: the dyadic coefficient criterion and the total-category question</a></p></div>
+<p class="ai">AI-produced. The
+results are due to runs of GPT-6 Astra (OpenAI, ChatGPT Pro mode), and the text
+was written by Claude Fable 5.2 (Anthropic) at effort max; see
+Section <a class="ref" href="#s-7">7</a> for who proved, wrote and checked what. No
+human has checked this text. To the extent that any rights exist in it, they
+are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>For a non-empty connected small category we compare four properties: being
+filtered; exactness of colimits of abelian groups; Grothendieck’s total
+asphericity, which says that colimits of simplicial sets over the category
+are homotopy colimits; and being quasi-filtered, which means that two arrows
+with a common source can be completed to a commutative square and that two
+parallel arrows are equalized by an integral combination of arrows whose
+coefficients sum to <span class="math inline">\(1\)</span>. Each implies the next. We give a category of finite
+ordered hypergraphs that is totally aspherical and whose colimits are exact
+over no non-zero ring, and we show that the category of finite ordered
+two-graphs (sets of triples that meet every four-element set in an even
+number of triples) is quasi-filtered and not totally aspherical. With the
+example of Isbell and Mitchell, the three implications are strict. A
+conjecture in Grothendieck’s <em>Les Dérivateurs</em>, that totally
+aspherical categories are filtered, is therefore false; it holds for sifted
+categories, those over which colimits of sets commute with finite products.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Introduction</a></li><li><a href="#s-2"><span class="n">2</span> The four classes</a></li><li><a href="#s-3"><span class="n">3</span> A reduction for categories of embeddings</a></li><li><a href="#s-4"><span class="n">4</span> A total category whose colimits are not exact</a></li><li><a href="#s-5"><span class="n">5</span> A quasi-filtered category that is not total</a></li><li><a href="#s-6"><span class="n">6</span> The passage of <em>Les Dérivateurs</em></a></li><li><a href="#s-7"><span class="n">7</span> Provenance and checks</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0011.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 20 checks: 2 independent re-proof, 5 targeted proof check, 5 used and rechecked in this run, 8 carried as background without fault found</summary><ul><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Remark 2.4 [rem:hocolim]] argument written by the writer; its two citations (Bousfield-Kan XII.5.2; Goerss-Jardine IV 1.7) are from memory and unconfirmed</li><li><b>2026-11-25</b>, carried as background without fault found; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Section 6 [sec:manuscript]] II ms. 34-36ter read in our transcription only; the two French quotations are not yet compared with the edition</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Theorem A [thm:A]] holds; every step of Sections 3 and 4 followed; my own attempt at the reduction stalled (comma sets not singletons) and Proposition 3.2 removes that obstacle; intro statement should say non-empty (R1)</li><li><b>2026-11-25</b>, independent re-proof; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Theorem B [thm:B]] holds; &quot;not total&quot; re-proved before reading Section 5 by another route (Cech resolution by the points functor: BT ~ |Q|, pi_1 = 1, two-graph indicator a non-trivial mod-2 2-cocycle); quasi-filtered part checked through Propositions 2.7 and 3.2</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Theorem C [thm:C]] holds; inclusions by Propositions 2.5, 2.7; strictness by Delta_inj (Isbell-Mitchell 1973 Theorems 1 and 3, opened), C_delta, T; sifted statement by Proposition 2.8</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Remark 2.4 [rem:hocolim]] holds; BK XII.5.2 and GJ IV.1.7 not opened (standard statements)</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Section 6, items 1-3 [sec:manuscript]] holds with repairs R5, R6; both French quotations identical to the edition PDF (Der-ChII-234.pdf); IM76 Corollary 4.4 opened, supports item 3</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Definition 2.1 [def:classes]] R4 and R8 applied (conditions I and IV of Isbell-Mitchell 1976; the definition of Adamek-Koubek-Reiterman; Rosicky Remark 4.5(1)); the words &quot;in their terminology&quot; for affine equalizer removed (Isbell-Mitchell 1973 say that pairs can be filtered in aff C)</li><li><b>2026-11-25</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Section 6 [sec:manuscript]] R5 and R6 applied, with one correction of R5 after looking at the edition (PDF p. 24, printed p. 22): footnote 43 &quot;Faux.&quot; marks Proposition 2.19 and footnote 45 &quot;C&#x27;est faux.&quot; marks the step of its proof &quot;totalement 0-connexe implique W-infinity-aspherique&quot;; the corollary has no footnote. Proposition 2.19 is now named in the text (sifted implies total, false). The content of the last parenthesis of R5 derived again: for X = Delta and H an acyclic simplicial set that is not weakly contractible, the inclusion i is in W-infinity and X/H is not W-infinity-aspherical</li><li><b>2026-11-25</b>, carried as background without fault found; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [AKR]] R3 applied: title and volume as read by the independent checker in the scan</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [AR]] confirmed in the open-access copy (Theory Appl. Categ. 8 (2001), no. 3, 33-53, tac.mta.ca): Definition 1.1 (sifted: colimits over D commute in Set with finite products) and Theorem 1.6 (for non-empty D: sifted iff all categories of cospans are connected); the text now cites both</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [Kbook]] new reference, confirmed in the free copy on the author page (Kbook.IV.pdf): IV.3.2 (a natural transformation gives a homotopy), Example IV.3.2.2 (initial or terminal object), IV.3.5.1 and Exercise IV.3.1 (covering spaces and morphism-inverting functors), IV.3.7 (Quillen Theorem A)</li><li><b>2026-11-25</b>, carried as background without fault found; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [Quillen]] not opened: no free or receipted copy; cited without section; the locators Proposition 1, Proposition 2, Corollary 2 of the first version were from memory and are removed; bibliographic data (Lecture Notes in Math. 341, pp. 85-147) as on the public Wikipedia page of Theorems A and B</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [JardineL8]] new reference, confirmed in the free copy on the author page (lecture008a.pdf): Lemma 21.1 (a levelwise weak equivalence of bisimplicial sets gives a weak equivalence of diagonals); Sections 21-22 (the homotopy colimit as the diagonal of the bisimplicial set with the coproduct of the X(i_0) over the n-simplices of the nerve in degree n)</li><li><b>2026-11-25</b>, carried as background without fault found; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [GJ]] not opened: no free or receipted copy; now cited at chapter level (Chapter IV, Bisimplicial sets, as on the publisher chapter page); the locator &quot;IV, Proposition 1.7&quot; of the first version was wrong: the nLab page &quot;bisimplicial set&quot; and arXiv:2306.02217 give the diagonal lemma as Proposition IV.1.9</li><li><b>2026-11-25</b>, carried as background without fault found; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [BK]] not opened: no free copy; now cited at chapter level (Chapter XII, Homotopy direct limits, as on the publisher chapter page); &quot;XII.5.2&quot; was from memory and is removed</li><li><b>2026-11-25</b>, carried as background without fault found; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [CWM]] not opened; IX.3 confirmed at the level of public tables of contents (Chapter IX Special Limits, 3 Final Functors)</li><li><b>2026-11-25</b>, carried as background without fault found; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [Weibel]] not opened; now cited as Section 2.6 (Adjoint Functors and Left/Right Exactness, as in the public contents pages); &quot;Theorem 2.6.15&quot; was from memory and is removed</li><li><b>2026-11-25</b>, carried as background without fault found; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Citation [Seidel]] not opened; title, year and pages as in the record of the TU/e research portal; the definition of a two-graph agrees with the one on A. E. Brouwer&#x27;s page (each 4-set contains an even number of the triples); the words &quot;in the sense of Seidel&quot; replaced by &quot;in the usual sense; see&quot;</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Abstract] three one-clause glosses added (quasi-filtered, two-graphs, sifted); the gloss of sifted is Definition 1.1 of Adamek-Rosicky, equivalent to the definition used in the paper by their Theorem 1.6</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Introduction</h2>
+<p>Let <span class="math inline">\(A\)</span> be a small category, non-empty and connected. Four properties of <span class="math inline">\(A\)</span>
+are compared in this paper; the definitions are in
+Section <a class="ref" href="#s-2">2</a>.</p>
+<ul>
+<li><p><span class="math inline">\(A\)</span> is <em>filtered</em>.</p></li>
+<li><p><span class="math inline">\(A\)</span> is <em>exact</em>: the colimit functor from <span class="math inline">\(A\)</span>-indexed diagrams of
+abelian groups to abelian groups is exact.</p></li>
+<li><p><span class="math inline">\(A\)</span> is <em>total</em>: every category that receives a final functor from
+<span class="math inline">\(A\)</span> is weakly contractible. This is Grothendieck’s <em>asphéricité
+totale</em> [<a href="#bib-Der">6</a>]; it holds if and only if every connected component of the
+category of elements of every functor <span class="math inline">\(A\to\Set\)</span> is weakly contractible
+(Proposition <a class="ref" href="#WB-0011.005">2.3</a>), and if and only if colimits over <span class="math inline">\(A\)</span> of
+diagrams of simplicial sets are homotopy colimits (Remark <a class="ref" href="#remark-2.4">2.4</a>).</p></li>
+<li><p><span class="math inline">\(A\)</span> is <em>quasi-filtered</em>: pairs of arrows with a common source can be
+completed to commutative squares, and parallel pairs have affine equalizers.</p></li>
+</ul>
+<p>Each property implies the next (Propositions <a class="ref" href="#WB-0011.006">2.5</a>
+and <a class="ref" href="#WB-0011.008">2.7</a>). Isbell and Mitchell showed in 1973 that the first
+implication cannot be reversed. In the manuscript <em>Les Dérivateurs</em>
+Grothendieck asks whether total categories are filtered. The results of this
+paper are the following.</p>
+<article class="stmt theorem" id="WB-0011.001"><p class="sh"><a class="num" href="#WB-0011.001">Theorem 1.1</a>. <a class="tag" href="../../t/WB-0011.001/index.html" title="permanent address of this statement">WB-0011.001</a></p><div class="st it"><p>Let <span class="math inline">\(\Cd\)</span> be the category of non-empty finite linearly ordered <span class="math inline">\(3\)</span>-uniform
+hypergraphs
+in which every non-empty set <span class="math inline">\(U\)</span> of vertices satisfies <span class="math inline">\(2|U|-3e(U)&gt;0\)</span>, where
+<span class="math inline">\(e(U)\)</span> is the number of hyperedges contained in <span class="math inline">\(U\)</span>, with the closed
+embeddings as arrows <span class="upright">(</span>Definition <a class="ref" href="#definition-4.1">4.1</a><span class="upright">)</span>. Then <span class="math inline">\(\Cd\)</span> is
+total, and for every non-zero ring <span class="math inline">\(R\)</span> the colimit functor on <span class="math inline">\(\Cd\)</span>-indexed
+diagrams of <span class="math inline">\(R\)</span>-modules is not exact.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Theorem 1.1 [thm:A]] R1 applied: &quot;non-empty&quot; added to the statement in the introduction</li></ul></details></article>
+<article class="stmt theorem" id="WB-0011.002"><p class="sh"><a class="num" href="#WB-0011.002">Theorem 1.2</a>. <a class="tag" href="../../t/WB-0011.002/index.html" title="permanent address of this statement">WB-0011.002</a></p><div class="st it"><p>The category <span class="math inline">\(\mathcal T\)</span> of finite ordered two-graphs and their embeddings
+is quasi-filtered and is not total.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p></article>
+<article class="stmt theorem" id="WB-0011.003"><p class="sh"><a class="num" href="#WB-0011.003">Theorem 1.3</a>. <a class="tag" href="../../t/WB-0011.003/index.html" title="permanent address of this statement">WB-0011.003</a></p><div class="st it"><p>Among non-empty connected small categories,
+<span class="math display">\[\{\text{filtered}\}\subsetneq\{\text{exact}\}\subsetneq\{\text{total}\}
+ \subsetneq\{\text{quasi-filtered}\}.\]</span>
+The three inclusions are strict by the category <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span> of
+the finite non-empty ordinals and increasing injections, by <span class="math inline">\(\Cd\)</span>, and by
+<span class="math inline">\(\mathcal T\)</span>. Moreover a non-empty connected category is filtered if and
+only if it is total and sifted.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Theorem 1.3 [thm:C]] assembled; rests on Isbell-Mitchell 1973, Theorems 1 and 3, cited from memory and not reopened</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Theorem 1.3 [thm:C]] R7 applied; derived again: if aff C is filtered and V is a non-empty full cosieve of C, then aff V is filtered (a common successor or an equalizing arrow in aff C has its target in V)</li></ul></details></article>
+<p>Theorem <a class="ref" href="#WB-0011.001">1.1</a> is Theorems <a class="ref" href="#WB-0011.021">4.10</a> and <a class="ref" href="#WB-0011.022">4.11</a>;
+Theorem <a class="ref" href="#WB-0011.002">1.2</a> is Theorem <a class="ref" href="#WB-0011.031">5.10</a>. For
+Theorem <a class="ref" href="#WB-0011.003">1.3</a>: the inclusions are Propositions <a class="ref" href="#WB-0011.006">2.5</a>
+and <a class="ref" href="#WB-0011.008">2.7</a>; <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span> is exact by
+[<a href="#bib-IM73">7</a>, Theorems 1 and 3] (their category is that of the order-preserving
+injections of finite totally ordered sets; <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span> is a full
+cosieve of it, and common successors and affine equalizers pass to a
+non-empty cosieve), and it is not filtered, because no arrow
+equalizes the two arrows from the ordinal with one element to the ordinal
+with two; the last assertion is Proposition <a class="ref" href="#WB-0011.009">2.8</a>.</p>
+<p>Theorem <a class="ref" href="#WB-0011.001">1.1</a> separates two weakenings of filteredness that are both
+classical: exactness of colimits of modules, and the property that colimits of
+spaces are homotopy colimits. The proofs of total asphericity
+(Theorem <a class="ref" href="#WB-0011.001">1.1</a>) and of its failure (Theorem <a class="ref" href="#WB-0011.002">1.2</a>) follow one
+pattern. Both categories consist of the finite closed substructures of a
+countable homogeneous structure <span class="math inline">\(M\)</span>. If every open subgroup of <span class="math inline">\(\Aut(M)\)</span> is
+the pointwise stabilizer of a finite closed set, then every component of
+every category of elements is weakly contractible or weakly equivalent to
+the category itself (Proposition <a class="ref" href="#WB-0011.011">3.2</a>). So only the
+classifying space of the category matters: it is contractible for <span class="math inline">\(\Cd\)</span>, and
+simply connected with non-zero second homology for <span class="math inline">\(\mathcal T\)</span>. Exactness is
+decided by a count: in a hypergraph of <span class="math inline">\(\Cd\)</span> any <span class="math inline">\(r\)</span> hyperedges span more
+than <span class="math inline">\(3r/2\)</span> vertices, so one of them has a vertex of its own.</p>
+<p>Section <a class="ref" href="#s-6">6</a> relates the results to the passage of
+<em>Les Dérivateurs</em>. This paper was produced by AI models; who proved,
+wrote and checked what is recorded in Section <a class="ref" href="#s-7">7</a>.</p>
+<h2 id="s-2"><span class="n">2</span> The four classes</h2>
+<h3 id="s-2.1"><span class="n">2.1</span> Conventions</h3>
+<p>Categories are small unless they are categories of sets, groups or modules.
+For a category <span class="math inline">\(A\)</span> we write <span class="math inline">\(NA\)</span> for its nerve and <span class="math inline">\(BA\)</span> for its classifying
+space. A functor is a <em>weak equivalence</em> if it induces a weak homotopy
+equivalence of classifying spaces, and <span class="math inline">\(A\)</span> is <em>weakly contractible</em> if
+<span class="math inline">\(BA\)</span> is. A natural transformation between two functors induces a homotopy
+between the induced maps, and a category with an initial object is
+contractible [<a href="#bib-Quillen">11</a>], [<a href="#bib-Kbook">15</a>, IV.3.2 and Example IV.3.2.2]. For a
+functor <span class="math inline">\(u\colon A\to B\)</span> and an object <span class="math inline">\(b\)</span> of <span class="math inline">\(B\)</span>, the objects of
+<span class="math inline">\(b\backslash u\)</span> are the pairs <span class="math inline">\((a,\ b\to u(a))\)</span>. The functor <span class="math inline">\(u\)</span> is
+<em>final</em> if every <span class="math inline">\(b\backslash u\)</span> is non-empty and connected
+[<a href="#bib-CWM">10</a>, IX.3]. Quillen’s Theorem A [<a href="#bib-Quillen">11</a>], [<a href="#bib-Kbook">15</a>, IV.3.7]: if every
+<span class="math inline">\(b\backslash u\)</span> is weakly contractible, then <span class="math inline">\(u\)</span> is a weak equivalence.</p>
+<p>For a functor <span class="math inline">\(L\colon A\to\Set\)</span> the <em>category of elements</em> <span class="math inline">\(\El(L)\)</span> has
+as objects the pairs <span class="math inline">\((a,l)\)</span> with <span class="math inline">\(l\in L(a)\)</span>, and as arrows
+<span class="math inline">\((a,l)\to(a',l')\)</span> the arrows <span class="math inline">\(f\colon a\to a'\)</span> with <span class="math inline">\(L(f)l=l'\)</span>. An
+<em>action component</em> of <span class="math inline">\(A\)</span> is a connected component of <span class="math inline">\(\El(L)\)</span> for some
+<span class="math inline">\(L\)</span>. If <span class="math inline">\(D\)</span> is an action component of <span class="math inline">\(A\)</span>, a component of <span class="math inline">\(\El(L)\)</span>, and
+<span class="math inline">\(K\colon D\to\Set\)</span> is a functor, then
+<span class="anchor" id="eq-1"></span><span class="math display">\[\El(K)\cong\El(\widetilde K),\qquad
+ \widetilde K(a)=\coprod_{l\in L(a),\ (a,l)\in D}K(a,l) ;\tag{1}\]</span>
+so every action component of <span class="math inline">\(D\)</span> is an action component of <span class="math inline">\(A\)</span>. If
+<span class="math inline">\(\Psi\colon D\to\Set\)</span> sends all arrows to bijections, then
+<span class="math inline">\(B\El(\Psi)\to BD\)</span> is a covering space, and every covering space of <span class="math inline">\(BD\)</span>
+arises in this way [<a href="#bib-Quillen">11</a>], [<a href="#bib-Kbook">15</a>, IV.3.5.1 and Exercise IV.3.1].</p>
+<p>For a functor <span class="math inline">\(N\colon A\to\Ab\)</span> let <span class="math inline">\(C_\bullet(A;N)\)</span> be the chain complex with
+<span class="math inline">\(C_n(A;N)=\bigoplus_{a_0\to\dots\to a_n}N(a_0)\)</span>, the sum being over the
+<span class="math inline">\(n\)</span>-simplices of <span class="math inline">\(NA\)</span>, and with the usual alternating differential; let
+<span class="math inline">\(H_n(A;N)\)</span> be its homology. We use three properties: <span class="math inline">\(H_0(A;N)=\colim_AN\)</span>; a
+short exact sequence of functors gives a long exact sequence of the groups
+<span class="math inline">\(H_n\)</span>; and for <span class="math inline">\(L\colon A\to\Set\)</span> the complex <span class="math inline">\(C_\bullet(A;\Z[L])\)</span> is the
+complex of integral chains of <span class="math inline">\(N\El(L)\)</span>. In particular, for
+<span class="math inline">\(P_x=\Z[A(x,-)]\)</span>,
+<span class="anchor" id="eq-2"></span><span class="math display">\[H_0(A;P_x)=\Z,\qquad H_n(A;P_x)=0\quad(n&gt;0),\tag{2}\]</span>
+because <span class="math inline">\(\El(A(x,-))=x\backslash A\)</span> has an initial object; the isomorphism
+<span class="math inline">\(H_0(A;P_x)\cong\Z\)</span> is induced by the augmentation
+<span class="math inline">\(\sum n_if_i\mapsto\sum n_i\)</span>.</p>
+<h3 id="s-2.2"><span class="n">2.2</span> Definitions</h3>
+<article class="stmt definition" id="definition-2.1"><p class="sh"><a class="num" href="#definition-2.1">Definition 2.1</a>.</p><div class="st"><p>Let <span class="math inline">\(A\)</span> be a non-empty connected category.</p>
+<ul class="l-custom">
+<li><p><span class="upright">(a)</span> <span class="math inline">\(A\)</span> is <em>filtered</em> if any two objects have a common
+successor and for every pair <span class="math inline">\(f,g\colon p\to q\)</span> there is an arrow <span class="math inline">\(h\)</span> with
+<span class="math inline">\(hf=hg\)</span>.</p></li>
+<li><p><span class="upright">(b)</span> <span class="math inline">\(A\)</span> is <em>exact</em> if the functor <span class="math inline">\(\colim_A\colon\Ab^A\to\Ab\)</span> is
+exact.</p></li>
+<li><p><span class="upright">(c)</span> <span class="math inline">\(A\)</span> is <em>total</em> if for every final functor <span class="math inline">\(u\colon A\to B\)</span>
+the category <span class="math inline">\(B\)</span> is weakly contractible.</p></li>
+<li><p><span class="upright">(d)</span> <span class="math inline">\(A\)</span> is <em>quasi-filtered</em> if <span class="upright">(QF1)</span> every pair of
+arrows <span class="math inline">\(q\leftarrow p\to q'\)</span> can be completed to a commutative square, and
+<span class="upright">(QF2)</span> for every pair <span class="math inline">\(f,g\colon p\to q\)</span> there are an object <span class="math inline">\(r\)</span> and
+an element <span class="math inline">\(t\)</span> of <span class="math inline">\(\Z[A(q,r)]\)</span> of augmentation <span class="math inline">\(1\)</span> with <span class="math inline">\(tf=tg\)</span> in
+<span class="math inline">\(\Z[A(p,r)]\)</span>.</p></li>
+</ul>
+</div></article>
+<p>Exact categories were characterized by Isbell and Mitchell
+[<a href="#bib-IM73">7</a>, <a href="#bib-IM76">8</a>]; we call an element <span class="math inline">\(t\)</span> as in (QF2) an <em>affine
+equalizer</em> of <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>. (QF1) and (QF2) are the conditions I and IV of
+[<a href="#bib-IM76">8</a>, §2] for the representable functors; in [<a href="#bib-AKR">1</a>, p. 369] a
+category is called quasi-filtered (after Adámek and Reiterman) if every
+parallel pair has a quasi-filter and any two objects have a common successor,
+and by [<a href="#bib-AKR">1</a>, Theorem [1]] and [<a href="#bib-IM76">8</a>, Lemma 2.1] a connected
+category is quasi-filtered in that sense if and only if it satisfies (QF1)
+and (QF2).
+Property (c) is Grothendieck’s <em>asphéricité totale</em>, for the weak
+homotopy equivalences [<a href="#bib-Der">6</a>, Chapter II, ms. p. 36ter; Chapter XII,
+Définition 1]. It is not the property called totally aspherical in
+the theory of test categories and in [<a href="#bib-Rosicky">12</a>, Remark 4.5(1)], which concerns the
+diagonal <span class="math inline">\(A\to A\times A\)</span>; see Proposition <a class="ref" href="#WB-0011.009">2.8</a>.</p>
+<h3 id="s-2.3"><span class="n">2.3</span> Total categories</h3>
+<article class="stmt lemma" id="WB-0011.004"><p class="sh"><a class="num" href="#WB-0011.004">Lemma 2.2</a>. <a class="tag" href="../../t/WB-0011.004/index.html" title="permanent address of this statement">WB-0011.004</a></p><div class="st it"><p>Let <span class="math inline">\(A\)</span> be a category all of whose action components have the integral
+homology of a point. Then all action components of <span class="math inline">\(A\)</span> are weakly
+contractible.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0011.005">Proposition 2.3</a>, <a href="#WB-0011.006">Proposition 2.5</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 2.2 [lem:acyclic]] holds; proof by cyclic covers, written by the writer; read by nobody else</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 2.2 [lem:acyclic]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(D\)</span> be an action component and <span class="math inline">\(\gamma\)</span> an element of the fundamental
+group of <span class="math inline">\(BD\)</span>. The connected covering space of <span class="math inline">\(BD\)</span> whose fundamental group
+is the cyclic group generated by <span class="math inline">\(\gamma\)</span> is <span class="math inline">\(B\El(\Psi)\)</span> for some
+<span class="math inline">\(\Psi\colon D\to\Set\)</span>, and <span class="math inline">\(\El(\Psi)\)</span> is an action component of <span class="math inline">\(A\)</span> by
+<a class="ref" href="#eq-1">(1)</a>. Its first homology group is that cyclic group, so
+<span class="math inline">\(\gamma=1\)</span>. Thus <span class="math inline">\(BD\)</span> is simply connected with the homology of a point, and
+it is weakly contractible by the Hurewicz theorem.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0011.005"><p class="sh"><a class="num" href="#WB-0011.005">Proposition 2.3</a>. <a class="tag" href="../../t/WB-0011.005/index.html" title="permanent address of this statement">WB-0011.005</a></p><div class="st it"><p>A non-empty connected category <span class="math inline">\(A\)</span> is total if and only if every action
+component of <span class="math inline">\(A\)</span> is weakly contractible.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.004">Lemma 2.2</a>. <b>Used by:</b> <a href="#WB-0011.006">Proposition 2.5</a>, <a href="#WB-0011.008">Proposition 2.7</a>, <a href="#WB-0011.009">Proposition 2.8</a>, <a href="#WB-0011.021">Theorem 4.10</a>, <a href="#WB-0011.031">Theorem 5.10</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-12</b>, targeted proof check; a0a83137 (Claude Fable 5.2 at effort max; review of TOTAL_ASPHERICITY): [Proposition 2.3 [prop:total]] TOTASPH C.5 found correct</li><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Proposition 2.3 [prop:total]] holds; proved again without reopening the run; read by nobody else</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Proposition 2.3 [prop:total]] holds as written (both directions; BA_D is the mapping cone of BD -&gt; BA); literature gate searched, nothing found, no novelty claimed</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Suppose that all action components are weakly contractible, and let
+<span class="math inline">\(u\colon A\to B\)</span> be final. For an object <span class="math inline">\(b\)</span>, the category <span class="math inline">\(b\backslash u\)</span> is
+the category of elements of the functor <span class="math inline">\(a\mapsto B(b,u(a))\)</span>, and it is
+connected; so it is an action component and is weakly contractible. By
+Theorem A, <span class="math inline">\(u\)</span> is a weak equivalence. Since <span class="math inline">\(A\)</span> is the category of elements
+of the functor with value a point, <span class="math inline">\(BA\)</span> is weakly contractible, and so is
+<span class="math inline">\(BB\)</span>.</p>
+<p>Conversely let <span class="math inline">\(A\)</span> be total, and let <span class="math inline">\(D\)</span> be an action component, a component
+of <span class="math inline">\(\El(L)\)</span>. Let <span class="math inline">\(L_D\subseteq L\)</span> be the subfunctor with
+<span class="math inline">\(L_D(a)=\{l:(a,l)\in D\}\)</span>. Let <span class="math inline">\(A_D\)</span> be the category obtained from <span class="math inline">\(A\)</span> by
+adjoining one object <span class="math inline">\(v\)</span>, with <span class="math inline">\(A_D(v,a)=L_D(a)\)</span>, <span class="math inline">\(A_D(a,v)=\varnothing\)</span>,
+<span class="math inline">\(A_D(v,v)=\{\id\}\)</span>, and with composition given by the action. The inclusion
+<span class="math inline">\(A\to A_D\)</span> is final: for an object <span class="math inline">\(a\)</span> of <span class="math inline">\(A\)</span> the category <span class="math inline">\(a\backslash A\)</span>
+has an initial object, and <span class="math inline">\(v\backslash A=D\)</span>. Hence <span class="math inline">\(A_D\)</span> is weakly
+contractible, and so is <span class="math inline">\(A\)</span>, because the identity of <span class="math inline">\(A\)</span> is final. A simplex
+of <span class="math inline">\(NA_D\)</span> that is not in <span class="math inline">\(NA\)</span> is a chain that begins with <span class="math inline">\(v\)</span>; so <span class="math inline">\(NA_D\)</span> is
+the union of <span class="math inline">\(NA\)</span> and of the nerve of the category <span class="math inline">\(D^{\triangleleft}\)</span>
+obtained from <span class="math inline">\(D\)</span> by adjoining an initial object, glued along <span class="math inline">\(ND\)</span> by the
+projection <span class="math inline">\(ND\to NA\)</span>. Hence <span class="math inline">\(BA_D\)</span> is the mapping cone of <span class="math inline">\(BD\to BA\)</span>, and
+the reduced integral homology of <span class="math inline">\(BD\)</span> vanishes. By Lemma <a class="ref" href="#WB-0011.004">2.2</a>
+all action components are weakly contractible.</p>
+<p class="qed">□</p></div>
+<article class="stmt remark" id="remark-2.4"><p class="sh"><a class="num" href="#remark-2.4">Remark 2.4</a>.</p><div class="st"><p>Equivalently, <span class="math inline">\(A\)</span> is total if and only if for every functor <span class="math inline">\(X\)</span> from <span class="math inline">\(A\)</span> to
+simplicial sets the canonical map <span class="math inline">\(\operatorname{hocolim}_AX\to\colim_AX\)</span> is a
+weak equivalence. Indeed, the homotopy colimit is the diagonal of the
+bisimplicial set <span class="math inline">\((m,n)\mapsto N_n\El(X_m)\)</span> [<a href="#bib-BK">3</a>, Chapter XII], [<a href="#bib-JardineL8">9</a>, Sections 21 and 22], and the map
+is induced by the maps <span class="math inline">\(N\El(X_m)\to\pi_0\El(X_m)=\colim_AX_m\)</span>. If the action
+components are weakly contractible these are weak equivalences, and then so is
+the map of diagonals [<a href="#bib-JardineL8">9</a>, Lemma 21.1], [<a href="#bib-GJ">5</a>, Chapter IV]. Conversely a functor
+<span class="math inline">\(L\colon A\to\Set\)</span> is a diagram of discrete simplicial sets, for which the map
+is <span class="math inline">\(N\El(L)\to\pi_0\El(L)\)</span>.</p>
+</div></article>
+<h3 id="s-2.4"><span class="n">2.4</span> The inclusions</h3>
+<article class="stmt proposition" id="WB-0011.006"><p class="sh"><a class="num" href="#WB-0011.006">Proposition 2.5</a>. <a class="tag" href="../../t/WB-0011.006/index.html" title="permanent address of this statement">WB-0011.006</a></p><div class="st it"><p>Let <span class="math inline">\(A\)</span> be a non-empty connected category. If <span class="math inline">\(A\)</span> is filtered it is exact,
+and if <span class="math inline">\(A\)</span> is exact it is total.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.004">Lemma 2.2</a>, <a href="#WB-0011.005">Proposition 2.3</a>. <b>Used by:</b> <a href="#WB-0011.009">Proposition 2.8</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-12</b>, targeted proof check; a0a83137 (Claude Fable 5.2 at effort max; review of TOTAL_ASPHERICITY): [Proposition 2.5 [prop:incl]] TOTASPH C.6 (exact implies total) found correct</li><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Proposition 2.5 [prop:incl]] holds; same route as DER_FOLLOWUP D.2, which the writer followed on 17 Nov</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Proposition 2.5 [prop:incl]] holds as written (Sigma exact, resolution R_bullet); Weibel 2.6.15 not opened</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Filtered colimits of abelian groups are exact
+[<a href="#bib-Weibel">14</a>, Section 2.6]. Let <span class="math inline">\(A\)</span> be exact, and let <span class="math inline">\(D\)</span> be an action
+component, a component of <span class="math inline">\(\El(L)\)</span>. For <span class="math inline">\(N\colon D\to\Ab\)</span> put
+<span class="math inline">\((\Sigma N)(a)=\bigoplus_{l:(a,l)\in D}N(a,l)\)</span>. The functor
+<span class="math inline">\(\Sigma\colon\Ab^D\to\Ab^A\)</span> is exact and <span class="math inline">\(\colim_A\Sigma N=\colim_DN\)</span>, so
+<span class="math inline">\(\colim_D\)</span> is exact. Let <span class="math inline">\(R_\bullet\)</span> be the complex of functors <span class="math inline">\(D\to\Ab\)</span>
+with <span class="math inline">\(R_n=\bigoplus_{d_0\to\dots\to d_n}\Z[D(d_n,-)]\)</span> whose value at an object
+<span class="math inline">\(d\)</span> is the complex of integral chains of the nerve of <span class="math inline">\(D/d\)</span>. As <span class="math inline">\(D/d\)</span> has a
+terminal object, <span class="math inline">\(R_\bullet\)</span> is a resolution of the constant functor <span class="math inline">\(\Z\)</span>.
+Its colimit over <span class="math inline">\(D\)</span> is the complex of integral chains of <span class="math inline">\(ND\)</span>. Since
+<span class="math inline">\(\colim_D\)</span> is exact, <span class="math inline">\(BD\)</span> has the integral homology of a point. By
+Lemma <a class="ref" href="#WB-0011.004">2.2</a> and Proposition <a class="ref" href="#WB-0011.005">2.3</a>, <span class="math inline">\(A\)</span> is total.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0011.007"><p class="sh"><a class="num" href="#WB-0011.007">Lemma 2.6</a>. <a class="tag" href="../../t/WB-0011.007/index.html" title="permanent address of this statement">WB-0011.007</a></p><div class="st it"><p>Let <span class="math inline">\(D\)</span> be a connected category such that <span class="math inline">\(H_1(B\El(K);\Z)=0\)</span> for every
+functor <span class="math inline">\(K\colon D\to\Set\)</span> with <span class="math inline">\(\El(K)\)</span> connected. Then any two objects of
+<span class="math inline">\(D\)</span> have a common successor.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0011.008">Proposition 2.7</a>, <a href="#WB-0011.009">Proposition 2.8</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 2.6 [lem:succ]] holds (doubling along two disjoint cosieves)</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 2.6 [lem:succ]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(x,x'\)</span> be objects, and let <span class="math inline">\(U\)</span> and <span class="math inline">\(U'\)</span> be the full subcategories of the
+objects that receive an arrow from <span class="math inline">\(x\)</span>, respectively from <span class="math inline">\(x'\)</span>. They are
+cosieves. Suppose that they are disjoint and put <span class="math inline">\(V=U\cup U'\)</span>. Let
+<span class="math inline">\(K(d)=\{1,2\}\)</span> for <span class="math inline">\(d\notin V\)</span> and <span class="math inline">\(K(d)=\{1\}\)</span> for <span class="math inline">\(d\in V\)</span>, with the
+evident maps. Then <span class="math inline">\(N\El(K)\)</span> is the union of two copies of <span class="math inline">\(ND\)</span> that meet in
+<span class="math inline">\(NV\)</span>, and <span class="math inline">\(\El(K)\)</span> is connected. In the Mayer–Vietoris sequence
+<span class="math display">\[H_1(B\El(K);\Z)\longrightarrow H_0(BV;\Z)\longrightarrow
+ H_0(BD;\Z)\oplus H_0(BD;\Z)\]</span>
+the middle group has rank at least <span class="math inline">\(2\)</span>, since no arrow joins <span class="math inline">\(U\)</span> and <span class="math inline">\(U'\)</span>,
+and the image of the second map has rank <span class="math inline">\(1\)</span>. So the first group is not
+zero, a contradiction.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0011.008"><p class="sh"><a class="num" href="#WB-0011.008">Proposition 2.7</a>. <a class="tag" href="../../t/WB-0011.008/index.html" title="permanent address of this statement">WB-0011.008</a></p><div class="st it"><p>Let <span class="math inline">\(A\)</span> be a non-empty connected category such that <span class="math inline">\(H_1(BD;\Z)=0\)</span> for every
+action component <span class="math inline">\(D\)</span> of <span class="math inline">\(A\)</span>. Then <span class="math inline">\(A\)</span> is quasi-filtered. In particular every
+total category is quasi-filtered.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.007">Lemma 2.6</a>, <a href="#WB-0011.005">Proposition 2.3</a>. <b>Used by:</b> <a href="#WB-0011.031">Theorem 5.10</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Proposition 2.7 [prop:qf]] holds; the direction from H_1 = 0 to (QF1), (QF2); compare TOTASPH C.11 and Isbell-Mitchell 1976, not reopened</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Proposition 2.7 [prop:qf]] holds as written (QF1 from p\A; QF2 from H_1(El(H)) = Z/I)</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By <a class="ref" href="#eq-1">(1)</a>, Lemma <a class="ref" href="#WB-0011.007">2.6</a> applies to every action
+component of <span class="math inline">\(A\)</span>.</p>
+<p>(QF1). Let <span class="math inline">\(f\colon p\to q\)</span> and <span class="math inline">\(f'\colon p\to q'\)</span>. The category
+<span class="math inline">\(p\backslash A\)</span> is an action component. A common successor of its objects
+<span class="math inline">\((q,f)\)</span> and <span class="math inline">\((q',f')\)</span> is a commutative square <span class="math inline">\(uf=u'f'\)</span>.</p>
+<p>(QF2). Let <span class="math inline">\(f,g\colon p\to q\)</span>. Let <span class="math inline">\(H\)</span> be the quotient of the functor
+<span class="math inline">\(A(p,-)\)</span> by the equivalence relation generated by <span class="math inline">\(kf\sim kg\)</span> for all arrows
+<span class="math inline">\(k\)</span> with source <span class="math inline">\(q\)</span>. Then <span class="math inline">\(\El(H)\)</span> is connected, because every object
+receives an arrow from <span class="math inline">\((p,[\id_p])\)</span>. There is an exact sequence
+<span class="math display">\[P_q\xrightarrow{\ \partial\ }P_p\longrightarrow\Z[H]\longrightarrow 0,
+ \qquad\partial(k)=kf-kg .\]</span>
+Let <span class="math inline">\(K=\ker\partial\)</span> and <span class="math inline">\(J=\operatorname{im}\partial\)</span>. The sequences
+<span class="math inline">\(0\to J\to P_p\to\Z[H]\to0\)</span> and <span class="math inline">\(0\to K\to P_q\to J\to 0\)</span> and <a class="ref" href="#eq-2">(2)</a>
+give
+<span class="math display">\[H_1(A;\Z[H])=\ker\bigl(\colim J\to\colim P_p\bigr),\qquad
+ \colim J=\operatorname{coker}\bigl(\colim K\to\colim P_q=\Z\bigr).\]</span>
+The elements of <span class="math inline">\(J\)</span> have augmentation zero, so <span class="math inline">\(\colim J\to\colim P_p=\Z\)</span> is
+zero. Hence <span class="math inline">\(H_1(B\El(H);\Z)=H_1(A;\Z[H])\cong\Z/I\)</span>, where <span class="math inline">\(I\)</span> is the subgroup
+of <span class="math inline">\(\Z\)</span> generated by the augmentations of the elements of the groups
+<span class="math inline">\(K(x)=\{t\in\Z[A(q,x)]:tf=tg\}\)</span>. By hypothesis <span class="math inline">\(I=\Z\)</span>: there are
+<span class="math inline">\(t_j\in K(x_j)\)</span> and integers <span class="math inline">\(n_j\)</span> with <span class="math inline">\(\sum_jn_j\,\varepsilon(t_j)=1\)</span>. By
+Lemma <a class="ref" href="#WB-0011.007">2.6</a>, applied to <span class="math inline">\(A\)</span>, there are arrows <span class="math inline">\(u_j\colon x_j\to r\)</span>
+into one object <span class="math inline">\(r\)</span>, and <span class="math inline">\(t=\sum_jn_ju_jt_j\)</span> has augmentation <span class="math inline">\(1\)</span> and
+satisfies <span class="math inline">\(tf=tg\)</span>.</p>
+<p>The last assertion follows from Proposition <a class="ref" href="#WB-0011.005">2.3</a>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-2.5"><span class="n">2.5</span> Sifted categories</h3>
+<p>A category <span class="math inline">\(A\)</span> is <em>sifted</em> if it is non-empty and the diagonal
+<span class="math inline">\(\Delta\colon A\to A\times A\)</span> is final, that is, if for all objects <span class="math inline">\(a,b\)</span> the
+category <span class="math inline">\((a,b)\backslash\Delta\)</span> of the pairs of arrows <span class="math inline">\(a\to c\leftarrow b\)</span> is
+non-empty and connected. By [<a href="#bib-AR">2</a>, Theorem 1.6] this holds if and only if
+colimits over <span class="math inline">\(A\)</span> of diagrams of sets commute with finite products, which is
+the definition of sifted categories in [<a href="#bib-AR">2</a>, Definition 1.1].</p>
+<article class="stmt proposition" id="WB-0011.009"><p class="sh"><a class="num" href="#WB-0011.009">Proposition 2.8</a>. <a class="tag" href="../../t/WB-0011.009/index.html" title="permanent address of this statement">WB-0011.009</a></p><div class="st it"><p>A non-empty connected category is filtered if and only if it is total and
+sifted.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.005">Proposition 2.3</a>, <a href="#WB-0011.007">Lemma 2.6</a>, <a href="#WB-0011.006">Proposition 2.5</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-13</b>, targeted proof check; abe075dc (Claude Opus 5.5 at effort max; review of PRESHEAF_TOTALITY): [Proposition 2.8 [prop:sifted]] PRETOT F.3 is among the 54 statements reviewed, none found wrong</li><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Proposition 2.8 [prop:sifted]] holds; the proof in the paper is the writer own; the proof of the run was not reread</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Proposition 2.8 [prop:sifted]] holds; the proof is complete as written (objects (q,f,g), (q,f,f) of (p,p)\Delta); converse correct</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(A\)</span> be total and sifted. For objects <span class="math inline">\(a,b\)</span> the category
+<span class="math inline">\((a,b)\backslash\Delta\)</span> is non-empty, so <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> have a common successor.
+Let <span class="math inline">\(f,g\colon p\to q\)</span>. The category <span class="math inline">\((p,p)\backslash\Delta\)</span> is the category
+of elements of <span class="math inline">\(A(p,-)\times A(p,-)\)</span>, and it is connected; so it is an action
+component of <span class="math inline">\(A\)</span>. By Proposition <a class="ref" href="#WB-0011.005">2.3</a> and Lemma <a class="ref" href="#WB-0011.007">2.6</a>
+its objects <span class="math inline">\((q,f,g)\)</span> and <span class="math inline">\((q,f,f)\)</span> have a common successor <span class="math inline">\((r,w,w')\)</span>:
+there are <span class="math inline">\(h,h'\colon q\to r\)</span> with <span class="math inline">\(hf=w=h'f\)</span> and <span class="math inline">\(hg=w'=h'f\)</span>. Hence <span class="math inline">\(hf=hg\)</span>,
+and <span class="math inline">\(A\)</span> is filtered.</p>
+<p>Conversely a filtered category is total by Proposition <a class="ref" href="#WB-0011.006">2.5</a>, and
+it is sifted: two objects <span class="math inline">\((c,u,v)\)</span> and <span class="math inline">\((c',u',v')\)</span> of
+<span class="math inline">\((a,b)\backslash\Delta\)</span> are joined through an object <span class="math inline">\((d,\cdot,\cdot)\)</span>, where
+<span class="math inline">\(c\to d\leftarrow c'\)</span> are chosen so as to equalize the two resulting arrows
+<span class="math inline">\(a\to d\)</span> and the two resulting arrows <span class="math inline">\(b\to d\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> A reduction for categories of embeddings</h2>
+<p>Both examples of this paper are categories of finite substructures of a
+homogeneous structure. This section isolates what is used of such a category.</p>
+<h3 id="s-3.1"><span class="n">3.1</span> The setting</h3>
+<p>Let <span class="math inline">\(M\)</span> be a non-empty set and <span class="math inline">\(G\)</span> a group of permutations of <span class="math inline">\(M\)</span>. For
+<span class="math inline">\(X\subseteq M\)</span> let <span class="math inline">\(G_X\)</span> be the pointwise stabilizer of <span class="math inline">\(X\)</span>; so
+<span class="math inline">\(G_\varnothing=G\)</span>. A subgroup of <span class="math inline">\(G\)</span> is <em>open</em> if it contains <span class="math inline">\(G_X\)</span> for
+some finite <span class="math inline">\(X\subseteq M\)</span>. Let <span class="math inline">\(\K\)</span> be a set of finite subsets of <span class="math inline">\(M\)</span>. We
+consider the following conditions.</p>
+<ul class="l-custom">
+<li><p><span class="upright">(K1)</span> <span class="math inline">\(\varnothing\in\K\)</span>; <span class="math inline">\(gB\in\K\)</span> for <span class="math inline">\(B\in\K\)</span> and <span class="math inline">\(g\in G\)</span>; every
+finite subset of <span class="math inline">\(M\)</span> is contained in a member of <span class="math inline">\(\K\)</span>.</p></li>
+<li><p><span class="upright">(K2)</span> <span class="math inline">\(\Fix_M(G_B)=B\)</span> for every <span class="math inline">\(B\in\K\)</span>.</p></li>
+<li><p><span class="upright">(K3)</span> Every open subgroup of <span class="math inline">\(G\)</span> is of the form <span class="math inline">\(G_F\)</span> with <span class="math inline">\(F\in\K\)</span>.</p></li>
+</ul>
+<p>Let <span class="math inline">\(\mathcal A=\mathcal A(M,G,\K)\)</span> be the category whose objects are the
+non-empty members of <span class="math inline">\(\K\)</span> and whose arrows <span class="math inline">\(B\to C\)</span> are the maps
+<span class="math inline">\(g|_B\colon B\to C\)</span> with <span class="math inline">\(g\in G\)</span> and <span class="math inline">\(gB\subseteq C\)</span>, composed as maps.
+Inclusions between members of <span class="math inline">\(\K\)</span> are arrows. By (K1) any two objects are
+contained in a third, so <span class="math inline">\(\mathcal A\)</span> is non-empty and connected.</p>
+<p>For an object <span class="math inline">\(P\)</span> of a category <span class="math inline">\(\mathcal C\)</span>, the objects of
+<span class="math inline">\(P\backslash\mathcal C\)</span> are the pairs <span class="math inline">\((X,x\colon P\to X)\)</span>, and an arrow
+<span class="math inline">\((X,x)\to(Y,y)\)</span> is an arrow <span class="math inline">\(f\colon X\to Y\)</span> with <span class="math inline">\(fx=y\)</span>. A <em>cosieve</em> of a
+category is a full subcategory that contains the target of every arrow whose
+source it contains.</p>
+<ul class="l-custom">
+<li><p><span class="upright">(SC)</span> For every object <span class="math inline">\(P\)</span> of <span class="math inline">\(\mathcal C\)</span>, every non-empty cosieve
+of <span class="math inline">\(P\backslash\mathcal C\)</span> is weakly contractible.</p></li>
+<li><p><span class="upright">(K4)</span> The category <span class="math inline">\(\mathcal A(M,G,\K)\)</span> satisfies <span class="upright">(SC)</span>.</p></li>
+</ul>
+<p>Property (SC) is invariant under equivalence of categories: an equivalence
+<span class="math inline">\(\Phi\colon\mathcal C\to\mathcal C'\)</span> induces equivalences
+<span class="math inline">\(P\backslash\mathcal C\to\Phi P\backslash\mathcal C'\)</span>, and the objects
+isomorphic to images of objects of a cosieve <span class="math inline">\(\mathcal U\)</span> form a cosieve
+equivalent to <span class="math inline">\(\mathcal U\)</span>.</p>
+<article class="stmt lemma" id="WB-0011.010"><p class="sh"><a class="num" href="#WB-0011.010">Lemma 3.1</a>. <a class="tag" href="../../t/WB-0011.010/index.html" title="permanent address of this statement">WB-0011.010</a></p><div class="st it"><p>In a category with <span class="upright">(SC)</span> every pair of arrows <span class="math inline">\(f\colon a\to b\)</span>,
+<span class="math inline">\(f'\colon a\to b'\)</span> can be completed to a commutative square <span class="math inline">\(uf=u'f'\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0011.011">Proposition 3.2</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 3.1 [lem:squares]] holds</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 3.1 [lem:squares]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+In <span class="math inline">\(a\backslash\mathcal C\)</span> let <span class="math inline">\(\mathcal U\)</span> be the cosieve of the objects
+<span class="math inline">\((c,h)\)</span> such that <span class="math inline">\(h\)</span> factors through <span class="math inline">\(f\)</span>, and <span class="math inline">\(\mathcal U'\)</span> the one defined by
+<span class="math inline">\(f'\)</span>. Their union is a non-empty cosieve, hence connected. A path in it from
+<span class="math inline">\((b,f)\)</span> to <span class="math inline">\((b',f')\)</span> contains an arrow between an object of <span class="math inline">\(\mathcal U\)</span> and an
+object of <span class="math inline">\(\mathcal U'\)</span>, and its target lies in <span class="math inline">\(\mathcal U\cap\mathcal U'\)</span>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-3.2"><span class="n">3.2</span> The components of the categories of elements</h3>
+<article class="stmt proposition" id="WB-0011.011"><p class="sh"><a class="num" href="#WB-0011.011">Proposition 3.2</a>. <a class="tag" href="../../t/WB-0011.011/index.html" title="permanent address of this statement">WB-0011.011</a></p><div class="st it"><p>Assume <span class="upright">(K1)–(K4)</span>, and let <span class="math inline">\(L\colon\mathcal A\to\Set\)</span> be a functor. For
+every connected component <span class="math inline">\(D\)</span> of <span class="math inline">\(\El(L)\)</span>, either <span class="math inline">\(D\)</span> is weakly contractible,
+or the projection <span class="math inline">\(D\to\mathcal A\)</span> is a weak equivalence.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.010">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0011.021">Theorem 4.10</a>, <a href="#WB-0011.031">Theorem 5.10</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 4 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; a5ead5c6 (Claude Fable 5.2 at effort high; intake of TOTAL_EXACT_2): [Proposition 3.2 [prop:reduction]] TOTEX2 A.33 followed, no fault</li><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Proposition 3.2 [prop:reduction]] TOTEX2 A.33, A.34 correct, no gap</li><li><b>2026-11-17</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; intake of DER_FOLLOWUP): [Proposition 3.2 [prop:reduction]] DER_FOLLOWUP A.7 (the same argument) followed in full, sound</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Proposition 3.2 [prop:reduction]] every step derived again in the setting (K1)-(K4), which is the formulation of the writer</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Proposition 3.2 [prop:reduction]] holds; Steps 1-3 checked (equivalence relation via 3.1, two uses of Theorem A, saturation T_S, (G/G_F)^{G_B} = A(F,B) by K2)</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+A functor that induces a weak equivalence of classifying spaces induces a
+bijection between the sets of connected components and weak equivalences
+between corresponding components. The two functors constructed below commute
+with the projections to <span class="math inline">\(\mathcal A\)</span>.</p>
+<p><em>Step 1: injective transition maps.</em> For <span class="math inline">\(l,l'\in L(a)\)</span> write <span class="math inline">\(l\sim l'\)</span>
+if <span class="math inline">\(L(f)l=L(f)l'\)</span> for some arrow <span class="math inline">\(f\colon a\to b\)</span>. This is an equivalence
+relation: if <span class="math inline">\(f\)</span> and <span class="math inline">\(f'\)</span> witness <span class="math inline">\(l\sim l'\)</span> and <span class="math inline">\(l'\sim l''\)</span>, and <span class="math inline">\(uf=u'f'\)</span> as
+in Lemma <a class="ref" href="#WB-0011.010">3.1</a>, then <span class="math inline">\(L(uf)\)</span> takes the same value on <span class="math inline">\(l\)</span>, <span class="math inline">\(l'\)</span> and
+<span class="math inline">\(l''\)</span>. It is preserved by <span class="math inline">\(L(v)\)</span> for every arrow <span class="math inline">\(v\colon a\to a'\)</span>: if
+<span class="math inline">\(L(f)l=L(f)l'\)</span> and <span class="math inline">\(uf=u'v\)</span>, then <span class="math inline">\(L(u')\)</span> identifies <span class="math inline">\(L(v)l\)</span> and <span class="math inline">\(L(v)l'\)</span>.
+So the quotients form a functor <span class="math inline">\(L^{\mathrm{inj}}\)</span>, with a natural surjection
+<span class="math inline">\(L\to L^{\mathrm{inj}}\)</span>. Its transition maps are injective: an arrow that
+witnesses <span class="math inline">\(L(v)l\sim L(v)l'\)</span>, composed with <span class="math inline">\(v\)</span>, witnesses <span class="math inline">\(l\sim l'\)</span>.</p>
+<p>We claim that <span class="math inline">\(q\colon\El(L)\to\El(L^{\mathrm{inj}})\)</span> is a weak equivalence. Fix
+an object <span class="math inline">\((a,[l])\)</span> of the target and let <span class="math inline">\(\mathcal D=(a,[l])\backslash q\)</span>; its
+objects are the triples <span class="math inline">\((x,k,f)\)</span> with <span class="math inline">\(f\colon a\to x\)</span>, <span class="math inline">\(k\in L(x)\)</span> and
+<span class="math inline">\(k\sim L(f)l\)</span>. Let <span class="math inline">\(J\colon a\backslash\mathcal A\to\mathcal D\)</span> send
+<span class="math inline">\(f\colon a\to x\)</span> to <span class="math inline">\((x,L(f)l,f)\)</span>. For an object <span class="math inline">\(d=(x,k,f)\)</span> of <span class="math inline">\(\mathcal D\)</span>,
+the category <span class="math inline">\(d\backslash J\)</span> is the full subcategory of <span class="math inline">\(x\backslash\mathcal A\)</span>
+on the arrows <span class="math inline">\(g\colon x\to y\)</span> with <span class="math inline">\(L(g)k=L(gf)l\)</span>. It is a cosieve, and it is
+non-empty because <span class="math inline">\(k\sim L(f)l\)</span>; by (K4) it is weakly contractible. By
+Quillen’s Theorem A (Section <a class="ref" href="#s-2">2</a>), <span class="math inline">\(J\)</span> is a weak equivalence. As
+<span class="math inline">\(a\backslash\mathcal A\)</span> has an initial object, <span class="math inline">\(\mathcal D\)</span> is weakly
+contractible, and Theorem A applies to <span class="math inline">\(q\)</span>.</p>
+<p><em>Step 2: saturation.</em> By Step 1 we may assume that all maps <span class="math inline">\(L(f)\)</span> are
+injective. The non-empty members of <span class="math inline">\(\K\)</span> form a directed set under inclusion,
+by (K1). Let
+<span class="math display">\[S=\colim_{B}L(B)\]</span>
+be the colimit over the inclusions. The canonical maps <span class="math inline">\(i_B\colon L(B)\to S\)</span>
+are injective. The group <span class="math inline">\(G\)</span> acts on <span class="math inline">\(S\)</span> by
+<span class="math inline">\(g\cdot i_B(l)=i_{gB}\bigl(L(g|_B)l\bigr)\)</span>, where <span class="math inline">\(g|_B\colon B\to gB\)</span>; this is
+well defined because <span class="math inline">\(g|_{B'}\)</span> extends <span class="math inline">\(g|_B\)</span> when <span class="math inline">\(B\subseteq B'\)</span>. The element
+<span class="math inline">\(i_B(l)\)</span> is fixed by <span class="math inline">\(G_B\)</span>. So <span class="math inline">\(S\)</span> is a <span class="math inline">\(G\)</span>-set all of whose point stabilizers
+are open.</p>
+<p>For any such <span class="math inline">\(G\)</span>-set <span class="math inline">\(S\)</span> define a functor <span class="math inline">\(T_S\colon\mathcal A\to\Set\)</span> by
+<span class="math inline">\(T_S(B)=S^{G_B}\)</span> and <span class="math inline">\(T_S(g|_B)(s)=g\cdot s\)</span> for an arrow <span class="math inline">\(g|_B\colon B\to C\)</span>.
+This does not depend on <span class="math inline">\(g\)</span>, since two choices differ by an element of <span class="math inline">\(G_B\)</span>;
+and <span class="math inline">\(g\cdot s\)</span> is fixed by <span class="math inline">\(G_C\)</span> because <span class="math inline">\(g^{-1}G_Cg\le G_B\)</span>. In our case the
+maps <span class="math inline">\(i_B\)</span> form a natural monomorphism <span class="math inline">\(i\colon L\to T_S\)</span>. For an object
+<span class="math inline">\((a,s)\)</span> of <span class="math inline">\(\El(T_S)\)</span>, the category <span class="math inline">\((a,s)\backslash\El(i)\)</span> is the full
+subcategory of <span class="math inline">\(a\backslash\mathcal A\)</span> on the arrows <span class="math inline">\(f\colon a\to b\)</span> with
+<span class="math inline">\(T_S(f)s\in i_b(L(b))\)</span>. It is a cosieve. It is non-empty: if <span class="math inline">\(s=i_c(l)\)</span>,
+choose <span class="math inline">\(b\in\K\)</span> containing <span class="math inline">\(a\cup c\)</span>; for the inclusion <span class="math inline">\(f\colon a\to b\)</span> we
+have <span class="math inline">\(T_S(f)s=s\in i_b(L(b))\)</span>. By (K4) and Theorem A,
+<span class="math inline">\(\El(i)\colon\El(L)\to\El(T_S)\)</span> is a weak equivalence.</p>
+<p><em>Step 3: orbits.</em> The functor <span class="math inline">\(S\mapsto T_S\)</span> takes disjoint unions of
+<span class="math inline">\(G\)</span>-sets to disjoint unions of functors, so <span class="math inline">\(\El(T_S)\)</span> is the disjoint union of
+the categories <span class="math inline">\(\El(T_O)\)</span>, <span class="math inline">\(O\)</span> running through the orbits of <span class="math inline">\(S\)</span>. By (K3)
+every orbit is isomorphic to <span class="math inline">\(G/G_F\)</span> for some <span class="math inline">\(F\in\K\)</span>.</p>
+<p>If <span class="math inline">\(F\ne\varnothing\)</span>, then <span class="math inline">\(T_{G/G_F}\cong\mathcal A(F,-)\)</span>. Indeed, a coset
+<span class="math inline">\(gG_F\)</span> is fixed by <span class="math inline">\(G_B\)</span> if and only if <span class="math inline">\(G_B\le gG_Fg^{-1}=G_{gF}\)</span>, that is, by
+(K2), if and only if <span class="math inline">\(gF\subseteq B\)</span>. The map <span class="math inline">\(gG_F\mapsto g|_F\)</span> is then a
+bijection from <span class="math inline">\((G/G_F)^{G_B}\)</span> onto <span class="math inline">\(\mathcal A(F,B)\)</span>, natural in <span class="math inline">\(B\)</span>. The
+category of elements of <span class="math inline">\(\mathcal A(F,-)\)</span> is <span class="math inline">\(F\backslash\mathcal A\)</span>, which has
+an initial object.</p>
+<p>If <span class="math inline">\(F=\varnothing\)</span>, the orbit is a point, <span class="math inline">\(T_O\)</span> is the constant functor with
+value a point, and <span class="math inline">\(\El(T_O)\to\mathcal A\)</span> is an isomorphism.</p>
+<p>So every component of <span class="math inline">\(\El(T_S)\)</span> is contractible or is mapped isomorphically
+to <span class="math inline">\(\mathcal A\)</span> by the projection, and the statement follows from Steps 1
+and 2.</p>
+<p class="qed">□</p></div>
+<h3 id="s-3.3"><span class="n">3.3</span> The bridge set</h3>
+<p>The following construction is used twice, to verify <span class="upright">(K3)</span>. It involves
+only finite linearly ordered sets.</p>
+<article class="stmt lemma" id="WB-0011.012"><p class="sh"><a class="num" href="#WB-0011.012">Lemma 3.3</a>. <a class="tag" href="../../t/WB-0011.012/index.html" title="permanent address of this statement">WB-0011.012</a></p><div class="st it"><p>Let <span class="math inline">\(D\)</span> and <span class="math inline">\(E\)</span> be finite linearly ordered sets, <span class="math inline">\(B,C\subseteq D\)</span>,
+<span class="math inline">\(F=B\cap C\)</span>, and let <span class="math inline">\(d_0,d_1\colon D\to E\)</span> be increasing injections that agree
+on <span class="math inline">\(F\)</span>. For every sufficiently large integer <span class="math inline">\(N\ge 2\)</span>, with <span class="math inline">\(s=2N\)</span>, there are a
+finite linearly ordered set <span class="math inline">\(Z\)</span>, an increasing injection <span class="math inline">\(e\colon E\to Z\)</span> and
+increasing injections <span class="math inline">\(a_0,\dots,a_s\colon D\to Z\)</span> with the following
+properties. Put <span class="math inline">\(Z_0=e(E)\)</span> and <span class="math inline">\(Z_i=a_i(D)\)</span> for <span class="math inline">\(0&lt;i&lt;s\)</span>; these are the
+<em>pieces</em>, and their indices are read modulo <span class="math inline">\(s\)</span>.</p>
+<ul class="l-custom">
+<li><p><span class="upright">(i)</span> <span class="math inline">\(Z=\bigcup_iZ_i\)</span>; <span class="math inline">\(a_0=ed_0\)</span> and <span class="math inline">\(a_s=ed_1\)</span>;
+<span class="math inline">\(a_{2j}|_B=a_{2j+1}|_B\)</span> and <span class="math inline">\(a_{2j+1}|_C=a_{2j+2}|_C\)</span> for <span class="math inline">\(0\le j&lt;N\)</span>.</p></li>
+<li><p><span class="upright">(ii)</span> For <span class="math inline">\(x\in F\)</span> the point <span class="math inline">\(a_i(x)\)</span> does not depend on <span class="math inline">\(i\)</span>; these
+<em><span class="math inline">\(F\)</span>-points</em> lie in every piece. Every other point of <span class="math inline">\(Z\)</span> lies in at
+most three pieces. If it lies in two pieces, these are consecutive, or they
+are <span class="math inline">\(Z_1\)</span> and <span class="math inline">\(Z_{s-1}\)</span>, and then the point lies in <span class="math inline">\(Z_0\)</span> as well.</p></li>
+<li><p><span class="upright">(iii)</span> For <span class="math inline">\(0\le i&lt;s\)</span> we have <span class="math inline">\(Z_i\cap Z_{i+1}=a_i(B)=a_{i+1}(B)\)</span> if
+<span class="math inline">\(i\)</span> is even and <span class="math inline">\(Z_i\cap Z_{i+1}=a_i(C)=a_{i+1}(C)\)</span> if <span class="math inline">\(i\)</span> is odd.</p></li>
+<li><p><span class="upright">(iv)</span> For every index <span class="math inline">\(r\)</span> there are a finite set <span class="math inline">\(L\)</span>, a
+surjection <span class="math inline">\(q\colon L\to Z\)</span> and subsets <span class="math inline">\(T_0,\dots,T_{s-1}\)</span> covering <span class="math inline">\(L\)</span> such
+that <span class="math inline">\(q\)</span> maps <span class="math inline">\(T_k\)</span> bijectively onto <span class="math inline">\(Z_{r+k}\)</span>, with these properties: every
+point of <span class="math inline">\(L\)</span> lies in <span class="math inline">\(T_k\)</span> for a set of consecutive values of <span class="math inline">\(k\)</span>, with at
+most three elements unless the point lies over an <span class="math inline">\(F\)</span>-point;
+<span class="math inline">\(q(T_{k-1}\cap T_k)=Z_{r+k-1}\cap Z_{r+k}\)</span> for <span class="math inline">\(0&lt;k&lt;s\)</span>; every <span class="math inline">\(F\)</span>-point has
+one preimage under <span class="math inline">\(q\)</span>; and <span class="math inline">\(q\)</span> is injective except that at most
+<span class="math inline">\(\max(|B|,|C|)\)</span> points of <span class="math inline">\(Z\)</span> have two preimages.</p></li>
+</ul>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0011.018">Lemma 4.7</a>, <a href="#WB-0011.026">Lemma 5.5</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Lemma 3.3 [lem:bridgeset]] the set-level part of TOTEX2 A.30 correct</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 3.3 [lem:bridgeset]] rewritten with an explicit description of the classes and derived again; read by nobody else in this form</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 3.3 [lem:bridgeset]] holds; classes of links, (i)-(iv) and the interpolated order checked</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(\widehat Z\)</span> be the disjoint union of <span class="math inline">\(E\)</span> and of copies <span class="math inline">\(D_1,\dots,D_{s-1}\)</span>
+of <span class="math inline">\(D\)</span>; write <span class="math inline">\(x_i\)</span> for the copy of <span class="math inline">\(x\in D\)</span> in <span class="math inline">\(D_i\)</span>. We call <span class="math inline">\(E\)</span> the
+<em>piece</em> <span class="math inline">\(0\)</span> and <span class="math inline">\(D_i\)</span> the piece <span class="math inline">\(i\)</span>. Consider the following <em>links</em>
+between points of consecutive pieces: <span class="math inline">\(d_0(x)\)</span> and <span class="math inline">\(x_1\)</span>, for <span class="math inline">\(x\in B\)</span>; <span class="math inline">\(x_i\)</span>
+and <span class="math inline">\(x_{i+1}\)</span>, for <span class="math inline">\(0&lt;i&lt;s-1\)</span> and <span class="math inline">\(x\in B\)</span> if <span class="math inline">\(i\)</span> is even, <span class="math inline">\(x\in C\)</span> if <span class="math inline">\(i\)</span> is
+odd; <span class="math inline">\(x_{s-1}\)</span> and <span class="math inline">\(d_1(x)\)</span>, for <span class="math inline">\(x\in C\)</span>. Let <span class="math inline">\(Z\)</span> be the quotient of
+<span class="math inline">\(\widehat Z\)</span> by the equivalence relation generated by the links, <span class="math inline">\(e\)</span> the
+restriction of the quotient map to <span class="math inline">\(E\)</span>, <span class="math inline">\(a_i(x)\)</span> the class of <span class="math inline">\(x_i\)</span> for
+<span class="math inline">\(0&lt;i&lt;s\)</span>, and <span class="math inline">\(a_0=ed_0\)</span>, <span class="math inline">\(a_s=ed_1\)</span>. Then (i) holds.</p>
+<p>A point has at most one link to the next piece and at most one to the
+preceding piece, because <span class="math inline">\(d_0\)</span> and <span class="math inline">\(d_1\)</span> are injective. For <span class="math inline">\(x\in F\)</span> the
+points <span class="math inline">\(d_0(x)=d_1(x),x_1,\dots,x_{s-1}\)</span> form a class, with one point in each
+piece. For <span class="math inline">\(x\in B\setminus C\)</span> the links at copies of <span class="math inline">\(x\)</span> join <span class="math inline">\(x_i\)</span> to
+<span class="math inline">\(x_{i+1}\)</span> for <span class="math inline">\(i\)</span> even, <span class="math inline">\(0&lt;i&lt;s-1\)</span>, and <span class="math inline">\(d_0(x)\)</span> to <span class="math inline">\(x_1\)</span>; for
+<span class="math inline">\(x\in C\setminus B\)</span> they join <span class="math inline">\(x_i\)</span> to <span class="math inline">\(x_{i+1}\)</span> for <span class="math inline">\(i\)</span> odd, <span class="math inline">\(0&lt;i&lt;s-1\)</span>, and
+<span class="math inline">\(x_{s-1}\)</span> to <span class="math inline">\(d_1(x)\)</span>; for <span class="math inline">\(x\notin B\cup C\)</span> there are none. A point of <span class="math inline">\(E\)</span> that
+is not of the form <span class="math inline">\(d_0(x)\)</span>, <span class="math inline">\(x\in F\)</span>, has at most two links, to some <span class="math inline">\(x_1\)</span>
+with <span class="math inline">\(x\in B\setminus C\)</span> and to some <span class="math inline">\(y_{s-1}\)</span> with <span class="math inline">\(y\in C\setminus B\)</span>. Hence a
+class that does not come from <span class="math inline">\(F\)</span> is a single point, or a pair
+<span class="math inline">\(\{x_i,x_{i+1}\}\)</span>, or is contained in a set <span class="math inline">\(\{y_{s-1},d,x_1\}\)</span> with <span class="math inline">\(d\in E\)</span>.
+So every class has at most one point in each piece, which shows that <span class="math inline">\(e\)</span> and
+the <span class="math inline">\(a_i\)</span> are injective, and (ii) and (iii) follow by inspection; here
+<span class="math inline">\(N\ge 2\)</span> is used.</p>
+<p>For (iv), let <span class="math inline">\(L\)</span> be the quotient of <span class="math inline">\(\widehat Z\)</span> by the relation generated
+by the links other than those between the pieces <span class="math inline">\(r-1\)</span> and <span class="math inline">\(r\)</span>, let <span class="math inline">\(T_k\)</span> be
+the image of the piece <span class="math inline">\(r+k\)</span>, and <span class="math inline">\(q\)</span> the quotient map. A class of <span class="math inline">\(Z\)</span> is the
+union of at most two classes of <span class="math inline">\(L\)</span>, and of two only if it contains a link
+between the pieces <span class="math inline">\(r-1\)</span> and <span class="math inline">\(r\)</span> and does not come from <span class="math inline">\(F\)</span>; there are at
+most <span class="math inline">\(\max(|B|,|C|)\)</span> such links. The remaining assertions follow from the
+description of the classes.</p>
+<p><em>The order.</em> Choose an increasing injection <span class="math inline">\(\varepsilon\colon E\to\R\)</span>
+and put <span class="math inline">\(p_t=(1-t)\,\varepsilon d_0+t\,\varepsilon d_1\colon D\to\R\)</span> for
+<span class="math inline">\(0\le t\le 1\)</span>. Each <span class="math inline">\(p_t\)</span> is strictly increasing, and <span class="math inline">\(p_t(x)\)</span> does not
+depend on <span class="math inline">\(t\)</span> for <span class="math inline">\(x\in F\)</span>. Let <span class="math inline">\(\Delta&gt;0\)</span> be a lower bound for
+<span class="math inline">\(p_t(x')-p_t(x)\)</span> over all <span class="math inline">\(t\)</span> and all <span class="math inline">\(x&lt;x'\)</span> in <span class="math inline">\(D\)</span>, and let
+<span class="math inline">\(M_0=\max_x|\varepsilon d_1(x)-\varepsilon d_0(x)|\)</span>; assume <span class="math inline">\(2M_0&lt;N\Delta\)</span>.
+Define <span class="math inline">\(b_i\colon D\to\R\)</span> for <span class="math inline">\(0\le i\le s\)</span> by
+<span class="math display">\[b_{2j}=p_{j/N},\qquad
+ b_{2j+1}(x)=\begin{cases}p_{j/N}(x),&amp;x\in B,\\ p_{(j+1)/N}(x),&amp;x\notin B.\end{cases}\]</span>
+Each value of <span class="math inline">\(b_{2j+1}\)</span> differs from the corresponding value of <span class="math inline">\(p_{(j+1)/N}\)</span>
+by at most <span class="math inline">\(M_0/N\)</span>, so <span class="math inline">\(b_{2j+1}(x')-b_{2j+1}(x)\ge\Delta-2M_0/N&gt;0\)</span> for
+<span class="math inline">\(x&lt;x'\)</span>: all <span class="math inline">\(b_i\)</span> are strictly increasing. Moreover <span class="math inline">\(b_0=\varepsilon d_0\)</span>,
+<span class="math inline">\(b_s=\varepsilon d_1\)</span>, <span class="math inline">\(b_{2j}\)</span> and <span class="math inline">\(b_{2j+1}\)</span> agree on <span class="math inline">\(B\)</span>, and <span class="math inline">\(b_{2j+1}\)</span>
+and <span class="math inline">\(b_{2j+2}\)</span> agree on <span class="math inline">\(C\)</span> (on <span class="math inline">\(C\setminus B\)</span> by definition, on <span class="math inline">\(F\)</span> because
+<span class="math inline">\(p_t\)</span> is constant there). So the function on <span class="math inline">\(\widehat Z\)</span> that is
+<span class="math inline">\(\varepsilon\)</span> on <span class="math inline">\(E\)</span> and <span class="math inline">\(b_i\)</span> on <span class="math inline">\(D_i\)</span> takes the same value at the two ends
+of every link, and induces a function <span class="math inline">\(\beta\colon Z\to\R\)</span> that is injective
+and increasing on every piece. Any linear order on <span class="math inline">\(Z\)</span> in which <span class="math inline">\(z&lt;z'\)</span>
+whenever <span class="math inline">\(\beta(z)&lt;\beta(z')\)</span> makes <span class="math inline">\(e\)</span> and all <span class="math inline">\(a_i\)</span> increasing.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> A total category whose colimits are not exact</h2>
+<h3 id="s-4.1"><span class="n">4.1</span> The category <span class="math inline">\(\Cd\)</span></h3>
+<p>A <em>hypergraph</em> is a finite set <span class="math inline">\(X\)</span> (of vertices) with a set <span class="math inline">\(E_X\)</span> of
+three-element subsets of <span class="math inline">\(X\)</span> (the hyperedges). A subset <span class="math inline">\(U\subseteq X\)</span>
+carries the induced hypergraph, with hyperedges
+<span class="math inline">\(E_X(U)=\{h\in E_X: h\subseteq U\}\)</span>. Put
+<span class="math display">\[\delta_X(U)=2\,|U|-3\,|E_X(U)| .\]</span>
+We write <span class="math inline">\(\delta(U)\)</span> when <span class="math inline">\(X\)</span> is understood; <span class="math inline">\(\delta(U)\)</span> depends only on the
+induced hypergraph on <span class="math inline">\(U\)</span>. The hypergraph <span class="math inline">\(X\)</span> is <em>positive</em> if
+<span class="math inline">\(\delta(U)&gt;0\)</span> for every non-empty <span class="math inline">\(U\subseteq X\)</span>. For <span class="math inline">\(A\subseteq B\subseteq X\)</span>
+we say that <span class="math inline">\(A\)</span> is <em>closed in</em> <span class="math inline">\(B\)</span>, and write <span class="math inline">\(A\cle B\)</span>, if
+<span class="math display">\[\delta(U)&gt;\delta(A)\qquad\text{for every } U \text{ with } A\subsetneq U\subseteq B .\]</span>
+Thus <span class="math inline">\(X\)</span> is positive if and only if <span class="math inline">\(\varnothing\cle X\)</span>. An <em>ordered</em>
+hypergraph carries in addition a linear order on its vertices. An
+<em>embedding</em> <span class="math inline">\(f\colon X\to Y\)</span> of ordered hypergraphs is an increasing
+injection such that a three-element subset <span class="math inline">\(h\)</span> of <span class="math inline">\(X\)</span> is a hyperedge of <span class="math inline">\(X\)</span>
+exactly when <span class="math inline">\(f(h)\)</span> is a hyperedge of <span class="math inline">\(Y\)</span>; it is a <em>closed embedding</em> if
+<span class="math inline">\(f(X)\cle Y\)</span>.</p>
+<article class="stmt definition" id="definition-4.1"><p class="sh"><a class="num" href="#definition-4.1">Definition 4.1</a>.</p><div class="st"><p>The objects of <span class="math inline">\(\Cd\)</span> are the positive ordered hypergraphs with vertex set
+<span class="math inline">\([n]=\{1&lt;\dots&lt;n\}\)</span>, <span class="math inline">\(n\ge 1\)</span>. Its arrows are the closed embeddings, composed as
+maps.</p>
+</div></article>
+<p>Composites of closed embeddings are closed by Lemma <a class="ref" href="#WB-0011.013">4.2</a>(c) below, so
+<span class="math inline">\(\Cd\)</span> is a category; it is small, and every non-empty positive ordered
+hypergraph is isomorphic to exactly one object. We write <span class="math inline">\(V\)</span> for the object
+with one vertex and <span class="math inline">\(W\)</span> for the object <span class="math inline">\(([3],\{\{1,2,3\}\})\)</span>. The latter is
+positive: its subsets with one, two and three elements have
+<span class="math inline">\(\delta=2,4,3\)</span>. The same numbers show that the three maps
+<span class="math inline">\(v_1,v_2,v_3\colon V\to W\)</span>, <span class="math inline">\(v_i(1)=i\)</span>, are closed embeddings.</p>
+<article class="stmt lemma" id="WB-0011.013"><p class="sh"><a class="num" href="#WB-0011.013">Lemma 4.2</a> <span class="ttl">(closure calculus)</span>. <a class="tag" href="../../t/WB-0011.013/index.html" title="permanent address of this statement">WB-0011.013</a></p><div class="st it">
+<p>Let <span class="math inline">\(X\)</span> be a hypergraph.</p>
+<ul class="l-custom">
+<li><p><span class="upright">(a)</span> <span class="math inline">\(\delta(U)+\delta(U')\ge\delta(U\cup U')+\delta(U\cap U')\)</span> for all
+<span class="math inline">\(U,U'\subseteq X\)</span>.</p></li>
+<li><p><span class="upright">(b)</span> If <span class="math inline">\(A\cle B\)</span> and <span class="math inline">\(Y\subseteq B\)</span>, then <span class="math inline">\(A\cap Y\cle Y\)</span>.</p></li>
+<li><p><span class="upright">(c)</span> If <span class="math inline">\(A\cle B\)</span> and <span class="math inline">\(B\cle C\)</span>, then <span class="math inline">\(A\cle C\)</span>.</p></li>
+<li><p><span class="upright">(d)</span> Let <span class="math inline">\(X=B\cup C\)</span> and <span class="math inline">\(A=B\cap C\)</span>, and suppose that
+<span class="math inline">\(E_X=E_X(B)\cup E_X(C)\)</span> <span class="upright">(</span>we then call <span class="math inline">\(X\)</span> the <em>free amalgam</em> of <span class="math inline">\(B\)</span>
+and <span class="math inline">\(C\)</span> over <span class="math inline">\(A\)</span><span class="upright">)</span>. Then for every <span class="math inline">\(U\subseteq X\)</span>
+<span class="anchor" id="eq-3"></span><span class="math display">\[\delta(U)=\delta(U\cap B)+\delta(U\cap C)-\delta(U\cap A).\tag{3}\]</span>
+If moreover <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> are positive, <span class="math inline">\(A\cle B\)</span> and <span class="math inline">\(A\cle C\)</span>, then <span class="math inline">\(X\)</span> is
+positive, <span class="math inline">\(B\cle X\)</span> and <span class="math inline">\(C\cle X\)</span>. Here <span class="math inline">\(A\)</span> may be empty.</p></li>
+</ul>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0011.014">Proposition 4.3</a>, <a href="#WB-0011.015">Lemma 4.4</a>, <a href="#WB-0011.016">Lemma 4.5</a>, <a href="#WB-0011.017">Lemma 4.6</a>, <a href="#WB-0011.018">Lemma 4.7</a>, <a href="#WB-0011.019">Proposition 4.8</a>, <a href="#WB-0011.020">Corollary 4.9</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Lemma 4.2 [lem:calc]] TOTEX2 A.21 correct, no gap</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 4.2 [lem:calc]] TOTEX2 A.21 reread in the source and every step derived again while writing</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 4.2 [lem:calc]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+(a) The number of vertices is modular. For the hyperedges,
+<span class="math inline">\(E(U)\cup E(U')\subseteq E(U\cup U')\)</span> and <span class="math inline">\(E(U)\cap E(U')=E(U\cap U')\)</span>, so
+<span class="math inline">\(|E(U)|+|E(U')|\le|E(U\cup U')|+|E(U\cap U')|\)</span>.</p>
+<p>(b) Let <span class="math inline">\(A\cap Y\subsetneq U\subseteq Y\)</span>. Then <span class="math inline">\(U\cap A=A\cap Y\)</span> and
+<span class="math inline">\(U\cup A\supsetneq A\)</span>, so by (a)
+<span class="math inline">\(\delta(U)-\delta(A\cap Y)\ge\delta(U\cup A)-\delta(A)&gt;0\)</span>.</p>
+<p>(c) Let <span class="math inline">\(A\subsetneq U\subseteq C\)</span>. If <span class="math inline">\(U\subseteq B\)</span> there is nothing to prove.
+Otherwise <span class="math inline">\(U\cap B\subsetneq U\)</span> and <span class="math inline">\(U\cap B\cle U\)</span> by (b), so
+<span class="math inline">\(\delta(U)&gt;\delta(U\cap B)\ge\delta(A)\)</span>, the last inequality because
+<span class="math inline">\(A\subseteq U\cap B\subseteq B\)</span> and <span class="math inline">\(A\cle B\)</span>.</p>
+<p>(d) A hyperedge of <span class="math inline">\(X\)</span> lies in <span class="math inline">\(B\)</span> or in <span class="math inline">\(C\)</span>, and those lying in both are the
+hyperedges contained in <span class="math inline">\(A\)</span>; this gives <a class="ref" href="#eq-3">(3)</a>. Let <span class="math inline">\(U\)</span> be
+non-empty. If <span class="math inline">\(U\subseteq B\)</span> then <span class="math inline">\(\delta(U)&gt;0\)</span>. Otherwise
+<span class="math inline">\(U\cap A\subsetneq U\cap C\)</span>, and <span class="math inline">\(U\cap A\cle U\cap C\)</span> by (b), so
+<span class="math inline">\(\delta(U\cap C)-\delta(U\cap A)&gt;0\)</span>, while <span class="math inline">\(\delta(U\cap B)\ge 0\)</span>; hence
+<span class="math inline">\(\delta(U)&gt;0\)</span>. If <span class="math inline">\(B\subsetneq U\subseteq X\)</span>, then <span class="math inline">\(U\cap B=B\)</span>, <span class="math inline">\(U\cap A=A\)</span> and
+<span class="math inline">\(U\cap C\supsetneq A\)</span>, so
+<span class="math inline">\(\delta(U)-\delta(B)=\delta(U\cap C)-\delta(A)&gt;0\)</span>. Thus <span class="math inline">\(B\cle X\)</span>, and
+<span class="math inline">\(C\cle X\)</span> by symmetry.</p>
+<p class="qed">□</p></div>
+<p>If, in (d), <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> are ordered and their orders agree on <span class="math inline">\(A\)</span>, the free
+amalgam carries linear orders extending both. We call <em>the ordered free
+amalgam with <span class="math inline">\(B\)</span> first</em> the one in which, for <span class="math inline">\(b\in B\setminus A\)</span> and
+<span class="math inline">\(c\in C\setminus A\)</span>, we have <span class="math inline">\(b&lt;c\)</span> exactly when every element of <span class="math inline">\(A\)</span> below <span class="math inline">\(b\)</span>
+is below <span class="math inline">\(c\)</span>.</p>
+<h3 id="s-4.2"><span class="n">4.2</span> The generic structure and its automorphism group</h3>
+<p>For an ordered hypergraph <span class="math inline">\(M\)</span> with countably many vertices, all of whose finite
+subsets are positive, and a finite <span class="math inline">\(B\subseteq M\)</span>, we write <span class="math inline">\(B\cle M\)</span> if
+<span class="math inline">\(B\cle U\)</span> for every finite <span class="math inline">\(U\)</span> with <span class="math inline">\(B\subseteq U\subseteq M\)</span>. Parts (b) and
+(c) of Lemma <a class="ref" href="#WB-0011.013">4.2</a> remain true with <span class="math inline">\(M\)</span> in the place of the largest
+set.</p>
+<article class="stmt proposition" id="WB-0011.014"><p class="sh"><a class="num" href="#WB-0011.014">Proposition 4.3</a>. <a class="tag" href="../../t/WB-0011.014/index.html" title="permanent address of this statement">WB-0011.014</a></p><div class="st it"><p>There is a countable ordered hypergraph <span class="math inline">\(M\)</span>, all of whose finite subsets are
+positive, with the following properties.</p>
+<ul class="l-custom">
+<li><p><span class="upright">(M1)</span> Every finite subset of <span class="math inline">\(M\)</span> is contained in a finite subset
+<span class="math inline">\(B\)</span> with <span class="math inline">\(B\cle M\)</span>.</p></li>
+<li><p><span class="upright">(M2)</span> If <span class="math inline">\(B\cle M\)</span> is finite and <span class="math inline">\(f\colon B\to C\)</span> is a closed
+embedding into a finite positive ordered hypergraph, there is an embedding
+<span class="math inline">\(h\colon C\to M\)</span> with <span class="math inline">\(h(C)\cle M\)</span> and <span class="math inline">\(hf=\id_B\)</span>.</p></li>
+<li><p><span class="upright">(M3)</span> Every isomorphism between two finite closed subsets of <span class="math inline">\(M\)</span>
+extends to an automorphism of <span class="math inline">\(M\)</span>.</p></li>
+</ul>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.013">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0011.024">Proposition 5.3</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Proposition 4.3 [prop:generic]] TOTEX2 A.31 and A.33 (rich limit) correct, no gap</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Proposition 4.3 [prop:generic]] TOTEX2 A.31 and A.33 (rich limit) reread in the source and every step derived again while writing</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Proposition 4.3 [prop:generic]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+A <em>task</em> is a triple <span class="math inline">\((k,B,f)\)</span> where <span class="math inline">\(k\ge 0\)</span> and <span class="math inline">\(f\colon B\to C\)</span> is a
+closed embedding of a subset <span class="math inline">\(B\)</span> of the <span class="math inline">\(k\)</span>-th stage, closed in that stage,
+into a finite positive ordered hypergraph. Up to isomorphism of <span class="math inline">\(C\)</span> under <span class="math inline">\(B\)</span>
+there are countably many tasks at each stage, so the tasks of all stages can
+be enumerated in such a way that every task is met at a later stage. Starting
+with <span class="math inline">\(M_0=V\)</span>, let <span class="math inline">\(M_{l+1}\)</span> be an ordered free amalgam of <span class="math inline">\(M_l\)</span> and <span class="math inline">\(C\)</span> over
+<span class="math inline">\(B\)</span>, where <span class="math inline">\((k,B,f)\)</span> is the task met at stage <span class="math inline">\(l\ge k\)</span>. Here <span class="math inline">\(B\cle M_k\cle M_l\)</span>
+by induction and Lemma <a class="ref" href="#WB-0011.013">4.2</a>(c), so by Lemma <a class="ref" href="#WB-0011.013">4.2</a>(d) the
+amalgam is positive, <span class="math inline">\(M_l\cle M_{l+1}\)</span>, and the image of <span class="math inline">\(C\)</span> is closed in
+<span class="math inline">\(M_{l+1}\)</span>. Let <span class="math inline">\(M=\bigcup_l M_l\)</span>. By transitivity <span class="math inline">\(M_l\cle M_{l'}\)</span> for
+<span class="math inline">\(l\le l'\)</span>, hence <span class="math inline">\(M_l\cle M\)</span>; this gives (M1). For (M2), choose <span class="math inline">\(k\)</span> with
+<span class="math inline">\(B\subseteq M_k\)</span>; then <span class="math inline">\(B\cle M_k\)</span>, the task
+<span class="math inline">\((k,B,f)\)</span> is met at some stage <span class="math inline">\(l\)</span>, and the resulting copy of <span class="math inline">\(C\)</span> is closed in
+<span class="math inline">\(M_{l+1}\cle M\)</span>, hence in <span class="math inline">\(M\)</span>. For (M3) one extends a given isomorphism
+<span class="math inline">\(\varphi\colon B\to B'\)</span> of finite closed subsets step by step: for <span class="math inline">\(x\in M\)</span>
+choose by (M1) a finite closed <span class="math inline">\(C\supseteq B\cup\{x\}\)</span>; by (M2), applied to
+<span class="math inline">\(B'\)</span> and to <span class="math inline">\(\varphi^{-1}\colon B'\to B\subseteq C\)</span>, the map <span class="math inline">\(\varphi\)</span> extends to
+an isomorphism of <span class="math inline">\(C\)</span> onto a closed subset of <span class="math inline">\(M\)</span>. Alternating between
+<span class="math inline">\(\varphi\)</span> and <span class="math inline">\(\varphi^{-1}\)</span> along an enumeration of <span class="math inline">\(M\)</span> gives an automorphism.</p>
+<p class="qed">□</p></div>
+<p>The existence of such limits for classes with a notion of strong
+substructure is standard; see
+[<a href="#bib-EHN">4</a>, Theorem 2.6]. We fix <span class="math inline">\(M\)</span> as in Proposition <a class="ref" href="#WB-0011.014">4.3</a> and put
+<span class="math display">\[G=\Aut(M),\qquad \K=\{B\subseteq M:\ B \text{ finite},\ B\cle M\},\]</span>
+where automorphisms preserve the order and the hyperedges. Positivity gives
+<span class="math inline">\(\varnothing\in\K\)</span>. We use the notation of Section <a class="ref" href="#s-3">3</a>:
+<span class="math inline">\(G_B\)</span> is the pointwise stabilizer of <span class="math inline">\(B\)</span>, and <span class="math inline">\(\mathcal A=\mathcal A(M,G,\K)\)</span>.</p>
+<article class="stmt lemma" id="WB-0011.015"><p class="sh"><a class="num" href="#WB-0011.015">Lemma 4.4</a>. <a class="tag" href="../../t/WB-0011.015/index.html" title="permanent address of this statement">WB-0011.015</a></p><div class="st it"><p>The triple <span class="math inline">\((M,G,\K)\)</span> satisfies <span class="upright">(K1)</span>. For <span class="math inline">\(B,C\in\K\)</span> the arrows
+<span class="math inline">\(B\to C\)</span> of <span class="math inline">\(\mathcal A\)</span> are exactly the closed embeddings <span class="math inline">\(B\to C\)</span>, and
+<span class="math inline">\(\mathcal A\)</span> is equivalent to <span class="math inline">\(\Cd\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.013">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0011.017">Lemma 4.6</a>, <a href="#WB-0011.021">Theorem 4.10</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Lemma 4.4 [lem:AMequiv]] TOTEX2 A.33 correct, no gap</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 4.4 [lem:AMequiv]] TOTEX2 A.33 reread in the source and every step derived again while writing</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 4.4 [lem:AMequiv]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+(K1) follows from (M1) and from the invariance of <span class="math inline">\(\cle\)</span> under automorphisms.
+If <span class="math inline">\(g\in G\)</span> and <span class="math inline">\(gB\subseteq C\)</span>, then <span class="math inline">\(gB\cle M\)</span>, so <span class="math inline">\(gB\cle C\)</span> by
+Lemma <a class="ref" href="#WB-0011.013">4.2</a>(b), and <span class="math inline">\(g|_B\)</span> is a closed embedding. Conversely, if
+<span class="math inline">\(f\colon B\to C\)</span> is a closed embedding, then <span class="math inline">\(f(B)\cle C\cle M\)</span>, so
+<span class="math inline">\(f(B)\in\K\)</span> by Lemma <a class="ref" href="#WB-0011.013">4.2</a>(c), and <span class="math inline">\(f\colon B\to f(B)\)</span> extends to an
+element of <span class="math inline">\(G\)</span> by (M3). Finally every object of <span class="math inline">\(\Cd\)</span> is isomorphic to a member
+of <span class="math inline">\(\K\)</span> by (M2) with <span class="math inline">\(B=\varnothing\)</span>, so the functor that sends a non-empty
+<span class="math inline">\(B\in\K\)</span> to the object of <span class="math inline">\(\Cd\)</span> isomorphic to it is an equivalence.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0011.016"><p class="sh"><a class="num" href="#WB-0011.016">Lemma 4.5</a>. <a class="tag" href="../../t/WB-0011.016/index.html" title="permanent address of this statement">WB-0011.016</a></p><div class="st it"><p><span class="math inline">\((M,G,\K)\)</span> satisfies <span class="upright">(K2)</span>: <span class="math inline">\(\Fix_M(G_B)=B\)</span> for every <span class="math inline">\(B\in\K\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.013">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0011.021">Theorem 4.10</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Lemma 4.5 [lem:K2delta]] TOTEX2 A.33 (F) correct, no gap</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 4.5 [lem:K2delta]] TOTEX2 A.33 (F) reread in the source and every step derived again while writing</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 4.5 [lem:K2delta]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(x\in M\setminus B\)</span> and choose <span class="math inline">\(D\in\K\)</span> containing <span class="math inline">\(B\cup\{x\}\)</span>. Let <span class="math inline">\(D'\)</span> be a
+second copy of <span class="math inline">\(D\)</span>, with <span class="math inline">\(D\cap D'=B\)</span>, and form an ordered free amalgam of <span class="math inline">\(D\)</span>
+and <span class="math inline">\(D'\)</span> over <span class="math inline">\(B\)</span>; note that <span class="math inline">\(B\cle D\)</span> by Lemma <a class="ref" href="#WB-0011.013">4.2</a>(b). By
+Lemma <a class="ref" href="#WB-0011.013">4.2</a>(d) the inclusion of <span class="math inline">\(D\)</span> into it is a closed embedding, so
+by (M2) the amalgam embeds into <span class="math inline">\(M\)</span> over <span class="math inline">\(D\)</span>, with closed image; the image of
+<span class="math inline">\(D'\)</span> is then closed in <span class="math inline">\(M\)</span>. The isomorphism of <span class="math inline">\(D\)</span> onto this image that is the
+identity on <span class="math inline">\(B\)</span> extends by (M3) to some <span class="math inline">\(g\in G_B\)</span>, and <span class="math inline">\(gx\ne x\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0011.017"><p class="sh"><a class="num" href="#WB-0011.017">Lemma 4.6</a>. <a class="tag" href="../../t/WB-0011.017/index.html" title="permanent address of this statement">WB-0011.017</a></p><div class="st it"><p>The category <span class="math inline">\(\mathcal A\)</span> satisfies <span class="upright">(SC)</span>, and <span class="math inline">\(B\mathcal A\)</span> is weakly
+contractible.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.015">Lemma 4.4</a>, <a href="#WB-0011.013">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0011.021">Theorem 4.10</a>, <a href="#WB-0011.025">Lemma 5.4</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Lemma 4.6 [lem:SCdelta]] TOTEX2 A.33 correct, no gap</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 4.6 [lem:SCdelta]] TOTEX2 A.33 reread in the source and every step derived again while writing</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 4.6 [lem:SCdelta]] holds; T(f) increasing, an embedding (both directions), closed image; eta, gamma natural</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Both properties are invariant under equivalence, so we may replace <span class="math inline">\(\mathcal A\)</span>
+by the following category <span class="math inline">\(\mathcal C\)</span>. Fix an infinite set <span class="math inline">\(\Omega\)</span> and
+injections <span class="math inline">\(\lambda,\rho\colon\Omega\to\Omega\)</span> with disjoint images. The objects
+of <span class="math inline">\(\mathcal C\)</span> are the non-empty positive ordered hypergraphs whose vertex set
+is a finite subset of <span class="math inline">\(\Omega\)</span>, and its arrows are the closed embeddings; by
+Lemma <a class="ref" href="#WB-0011.015">4.4</a> it is equivalent to <span class="math inline">\(\mathcal A\)</span>.</p>
+<p>Let <span class="math inline">\(P\)</span> be an object of <span class="math inline">\(\mathcal C\)</span>, let <span class="math inline">\(\mathcal U\)</span> be a non-empty full
+cosieve of <span class="math inline">\(P\backslash\mathcal C\)</span>, and fix an object <span class="math inline">\((Z,z\colon P\to Z)\)</span> of
+<span class="math inline">\(\mathcal U\)</span>. For an object <span class="math inline">\((X,x\colon P\to X)\)</span> of <span class="math inline">\(P\backslash\mathcal C\)</span> let
+<span class="math inline">\(T(X)\)</span> be the hypergraph on <span class="math inline">\(\lambda(X)\cup\rho(Z\setminus z(P))\)</span> that is the free
+amalgam of the copy <span class="math inline">\(\lambda(X)\)</span> of <span class="math inline">\(X\)</span> and of the copy
+<span class="math inline">\(\lambda(x(P))\cup\rho(Z\setminus z(P))\)</span> of <span class="math inline">\(Z\)</span> over <span class="math inline">\(\lambda(x(P))\)</span>, ordered
+with <span class="math inline">\(\lambda(X)\)</span> first. The base is closed in both copies because <span class="math inline">\(x\)</span> and
+<span class="math inline">\(z\)</span> are closed embeddings, so by Lemma <a class="ref" href="#WB-0011.013">4.2</a>(d) <span class="math inline">\(T(X)\)</span> is positive and
+the maps
+<span class="math display">\[\eta_X\colon X\to T(X),\ u\mapsto\lambda(u),\qquad
+ \gamma_X\colon Z\to T(X),\ z(p)\mapsto\lambda(x(p)),\ w\mapsto\rho(w)\ \
+ (w\notin z(P)),\]</span>
+are closed embeddings; they are arrows under <span class="math inline">\(P\)</span>. For an arrow
+<span class="math inline">\(f\colon X\to X'\)</span> of <span class="math inline">\(P\backslash\mathcal C\)</span> let
+<span class="math inline">\(T(f)=\lambda f\lambda^{-1}\)</span> on <span class="math inline">\(\lambda(X)\)</span> and the identity on
+<span class="math inline">\(\rho(Z\setminus z(P))\)</span>. It is increasing, because <span class="math inline">\(f\)</span> is increasing and
+commutes with the maps from <span class="math inline">\(P\)</span>, so that it preserves the gap of <span class="math inline">\(P\)</span> in which a
+vertex lies. It is an embedding, since a hyperedge of <span class="math inline">\(T(X')\)</span> lies in one of
+the two copies and <span class="math inline">\(f\)</span> is an embedding. Its image is closed, because <span class="math inline">\(T(X')\)</span>
+is the free amalgam of <span class="math inline">\(\lambda(X')\)</span> and of the image of <span class="math inline">\(T(X)\)</span> over
+<span class="math inline">\(\lambda(f(X))\)</span>, and <span class="math inline">\(f(X)\cle X'\)</span>. So <span class="math inline">\(T\)</span> is an endofunctor of
+<span class="math inline">\(P\backslash\mathcal C\)</span>, and <span class="math inline">\(\eta\colon\id\to T\)</span> and
+<span class="math inline">\(\gamma\colon\mathrm{const}_{(Z,z)}\to T\)</span> are natural transformations. Since
+<span class="math inline">\(\mathcal U\)</span> is a cosieve containing <span class="math inline">\((Z,z)\)</span>, the arrows <span class="math inline">\(\gamma_X\)</span> show that
+<span class="math inline">\(T\)</span> maps <span class="math inline">\(P\backslash\mathcal C\)</span> into <span class="math inline">\(\mathcal U\)</span>. The restrictions of <span class="math inline">\(\eta\)</span>
+and <span class="math inline">\(\gamma\)</span> to <span class="math inline">\(\mathcal U\)</span> connect the identity of <span class="math inline">\(\mathcal U\)</span> to a constant
+functor, so <span class="math inline">\(B\mathcal U\)</span> is contractible [<a href="#bib-Kbook">15</a>, IV.3.2].</p>
+<p>The same construction with the empty set in the place of <span class="math inline">\(P\)</span> (so that
+<span class="math inline">\(T(X)=\lambda(X)\cup\rho(Z)\)</span> is a disjoint union, with <span class="math inline">\(\lambda(X)\)</span> first)
+gives, for a fixed object <span class="math inline">\(Z\)</span>, an endofunctor <span class="math inline">\(T\)</span> of <span class="math inline">\(\mathcal C\)</span> with natural
+transformations <span class="math inline">\(\id\to T\leftarrow\mathrm{const}_Z\)</span>. Hence <span class="math inline">\(B\mathcal C\)</span> is
+contractible.</p>
+<p class="qed">□</p></div>
+<h3 id="s-4.3"><span class="n">4.3</span> Open subgroups</h3>
+<article class="stmt lemma" id="WB-0011.018"><p class="sh"><a class="num" href="#WB-0011.018">Lemma 4.7</a> <span class="ttl">(the bridge)</span>. <a class="tag" href="../../t/WB-0011.018/index.html" title="permanent address of this statement">WB-0011.018</a></p><div class="st it">
+<p>Let <span class="math inline">\(D\)</span> and <span class="math inline">\(E\)</span> be positive ordered hypergraphs, let <span class="math inline">\(B\cle D\)</span> and <span class="math inline">\(C\cle D\)</span>,
+put <span class="math inline">\(F=B\cap C\)</span>, and let <span class="math inline">\(d_0,d_1\colon D\to E\)</span> be closed embeddings that agree
+on <span class="math inline">\(F\)</span>. Then there are a positive ordered hypergraph <span class="math inline">\(Z\)</span>, a closed embedding
+<span class="math inline">\(e\colon E\to Z\)</span> and closed embeddings <span class="math inline">\(a_0,\dots,a_{2N}\colon D\to Z\)</span> with
+<span class="math display">\[a_0=ed_0,\quad a_{2N}=ed_1,\quad a_{2j}|_B=a_{2j+1}|_B,\quad
+ a_{2j+1}|_C=a_{2j+2}|_C\qquad(0\le j&lt;N).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.012">Lemma 3.3</a>, <a href="#WB-0011.013">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0011.019">Proposition 4.8</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Lemma 4.7 [lem:bridgedelta]] TOTEX2 A.30 correct, no gap</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 4.7 [lem:bridgedelta]] TOTEX2 A.30 reread in the source and every step derived again while writing</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 4.7 [lem:bridgedelta]] holds; the writer&#x27;s &quot;pieces are induced&quot; correct including {1,s-1} via Z_0; cut estimate and Cases 1-2 correct</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(m=\max(|B|,|C|)\)</span> and take <span class="math inline">\(N\)</span> so large that Lemma <a class="ref" href="#WB-0011.012">3.3</a>
+applies and
+<span class="anchor" id="eq-4"></span><span class="math display">\[s:=2N&gt;3\,\bigl(\delta(E)+2m\bigr),\qquad N\ge 2 .\tag{4}\]</span>
+Let <span class="math inline">\(Z\)</span>, <span class="math inline">\(e\)</span>, <span class="math inline">\(a_i\)</span> and the pieces <span class="math inline">\(Z_0,\dots,Z_{s-1}\)</span> be as in
+Lemma <a class="ref" href="#WB-0011.012">3.3</a>; the indices of pieces are read modulo <span class="math inline">\(s\)</span>. Every
+piece is a copy of <span class="math inline">\(E\)</span> or of <span class="math inline">\(D\)</span>; let the hyperedges of <span class="math inline">\(Z\)</span> be the images of
+the hyperedges of the pieces. It remains to prove that every piece is an
+induced subhypergraph of <span class="math inline">\(Z\)</span>, that <span class="math inline">\(Z\)</span> is positive, and that every piece is
+closed in <span class="math inline">\(Z\)</span>.</p>
+<p><em>Pieces are induced.</em> For two consecutive pieces the intersection
+<span class="math inline">\(Z_i\cap Z_{i+1}\)</span> is the common image of <span class="math inline">\(B\)</span> or of <span class="math inline">\(C\)</span> (Lemma <a class="ref" href="#WB-0011.012">3.3</a>(iii)), and the two pieces induce
+the same hypergraph on it, because <span class="math inline">\(d_0\)</span> and <span class="math inline">\(d_1\)</span> are embeddings. Call this
+fact <span class="math inline">\((\ast)\)</span>. Let <span class="math inline">\(h\)</span> be a hyperedge of the piece <span class="math inline">\(Z_j\)</span> whose three vertices lie in
+<span class="math inline">\(Z_i\)</span>, <span class="math inline">\(i\ne j\)</span>. If all three are <span class="math inline">\(F\)</span>-points, <span class="math inline">\(h\)</span> is the image of a hyperedge
+of <span class="math inline">\(D\)</span> contained in <span class="math inline">\(F\)</span>, hence a hyperedge of every piece. Otherwise one of
+them lies in at most three cyclically consecutive pieces, among them <span class="math inline">\(Z_i\)</span> and
+<span class="math inline">\(Z_j\)</span>. If <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> are consecutive, <span class="math inline">\(h\)</span> is a hyperedge of <span class="math inline">\(Z_i\)</span> by <span class="math inline">\((\ast)\)</span>.
+If not, then <span class="math inline">\(\{i,j\}=\{1,s-1\}\)</span> by Lemma <a class="ref" href="#WB-0011.012">3.3</a>(ii), and every
+point of <span class="math inline">\(Z_1\cap Z_{s-1}\)</span> lies in <span class="math inline">\(Z_0\)</span>; applying <span class="math inline">\((\ast)\)</span> to <span class="math inline">\((Z_j,Z_0)\)</span> and
+then to <span class="math inline">\((Z_0,Z_i)\)</span> shows again that <span class="math inline">\(h\)</span> is a hyperedge of <span class="math inline">\(Z_i\)</span>.</p>
+<p><em>The cut.</em> Fix an index <span class="math inline">\(r\)</span>. Let <span class="math inline">\(L\)</span> be obtained from the disjoint union
+of the pieces by making all the identifications of Lemma <a class="ref" href="#WB-0011.012">3.3</a>
+except those between the pieces <span class="math inline">\(r-1\)</span> and <span class="math inline">\(r\)</span>, with hyperedges the images of
+the hyperedges of the pieces, and let <span class="math inline">\(q\colon L\to Z\)</span> be the quotient map.
+Write <span class="math inline">\(T_0,\dots,T_{s-1}\)</span> for the images in <span class="math inline">\(L\)</span> of the pieces
+<span class="math inline">\(r,r+1,\dots,r-1\)</span>, in this order. By Lemma <a class="ref" href="#WB-0011.012">3.3</a>(iv) a point of
+<span class="math inline">\(L\)</span> lies in <span class="math inline">\(T_k\)</span> for a set of consecutive values of <span class="math inline">\(k\)</span>. Hence
+<span class="math inline">\(T_k\cap(T_0\cup\dots\cup T_{k-1})=T_k\cap T_{k-1}=:A_k\)</span>. Applying <span class="math inline">\((\ast)\)</span> along
+the consecutive pieces between two pieces that contain the vertices of a
+hyperedge shows, as in the first step, that every <span class="math inline">\(T_k\)</span> is an induced
+subhypergraph of <span class="math inline">\(L\)</span>. So <span class="math inline">\(L_k=T_0\cup\dots\cup T_k\)</span> is the free amalgam of
+<span class="math inline">\(L_{k-1}\)</span> and <span class="math inline">\(T_k\)</span> over <span class="math inline">\(A_k\)</span>. The set <span class="math inline">\(A_k\)</span> is a copy of <span class="math inline">\(B\)</span> or of <span class="math inline">\(C\)</span>; it is closed in <span class="math inline">\(T_k\)</span> and in
+<span class="math inline">\(T_{k-1}\)</span>, by hypothesis and, for a piece that is a copy of <span class="math inline">\(E\)</span>, by
+Lemma <a class="ref" href="#WB-0011.013">4.2</a>(c). By induction on <span class="math inline">\(k\)</span> and Lemma <a class="ref" href="#WB-0011.013">4.2</a>(c),(d),
+<span class="math inline">\(L_k\)</span> is positive and each of <span class="math inline">\(T_0,\dots,T_k\)</span> is closed in <span class="math inline">\(L_k\)</span>. So <span class="math inline">\(L\)</span> is
+positive and every <span class="math inline">\(T_k\)</span> is closed in <span class="math inline">\(L\)</span>. By Lemma <a class="ref" href="#WB-0011.012">3.3</a>(iv) the
+map <span class="math inline">\(q\)</span> identifies at most <span class="math inline">\(m\)</span> pairs of points, and every hyperedge of <span class="math inline">\(Z\)</span> is
+the image of a hyperedge of <span class="math inline">\(L\)</span>. Hence, for <span class="math inline">\(U\subseteq Z\)</span> and <span class="math inline">\(\widetilde U=q^{-1}(U)\)</span>,
+<span class="anchor" id="eq-5"></span><span class="math display">\[\delta_Z(U)\ \ge\ \delta_L(\widetilde U)-2m .\tag{5}\]</span></p>
+<p><em>Positivity and closedness.</em> Let <span class="math inline">\(U\subseteq Z\)</span> be non-empty.</p>
+<p><em>Case 1: some piece <span class="math inline">\(Z_r\)</span> contains no point of <span class="math inline">\(U\)</span> other than
+<span class="math inline">\(F\)</span>-points.</em> Cut between <span class="math inline">\(r-1\)</span> and <span class="math inline">\(r\)</span>. No point of <span class="math inline">\(U\)</span> is then the image of
+two points of <span class="math inline">\(L\)</span>, so <span class="math inline">\(q\)</span> maps <span class="math inline">\(\widetilde U\)</span> bijectively onto <span class="math inline">\(U\)</span> and
+<span class="math inline">\(E_L(\widetilde U)\)</span> bijectively onto <span class="math inline">\(E_Z(U)\)</span>. Hence
+<span class="math inline">\(\delta_Z(U)=\delta_L(\widetilde U)&gt;0\)</span>. If <span class="math inline">\(U\)</span> properly contains a piece <span class="math inline">\(Z_i\)</span>,
+then <span class="math inline">\(\widetilde U\)</span> properly contains the corresponding <span class="math inline">\(T_k\)</span>, and
+<span class="math inline">\(\delta_Z(U)=\delta_L(\widetilde U)&gt;\delta_L(T_k)=\delta_Z(Z_i)\)</span>.</p>
+<p><em>Case 2: every piece contains a point of <span class="math inline">\(U\)</span> that is not an <span class="math inline">\(F\)</span>-point.</em> Cut
+between <span class="math inline">\(s-1\)</span> and <span class="math inline">\(0\)</span>, and put <span class="math inline">\(\widetilde U_k=\widetilde U\cap T_k\)</span>. Applying
+<a class="ref" href="#eq-3">(3)</a> to <span class="math inline">\(L_k=L_{k-1}\cup T_k\)</span> for <span class="math inline">\(k=1,\dots,s-1\)</span> gives
+<span class="math display">\[\delta_L(\widetilde U)=\delta(\widetilde U_0)
+ +\sum_{k=1}^{s-1}\bigl(\delta(\widetilde U_k)-\delta(\widetilde U_k\cap A_k)\bigr).\]</span>
+By Lemma <a class="ref" href="#WB-0011.013">4.2</a>(b), <span class="math inline">\(\widetilde U_k\cap A_k\cle\widetilde U_k\)</span>, so the
+<span class="math inline">\(k\)</span>-th summand is non-negative, and it is at least <span class="math inline">\(1\)</span> when
+<span class="math inline">\(\widetilde U_k\not\subseteq A_k\)</span>; also <span class="math inline">\(\delta(\widetilde U_0)\ge 1\)</span> when
+<span class="math inline">\(\widetilde U_0\ne\varnothing\)</span>. Let <span class="math inline">\(J\)</span> be the set of those <span class="math inline">\(k\)</span> for which
+<span class="math inline">\(\widetilde U_k\)</span> contains a point that is not an <span class="math inline">\(F\)</span>-point and does not lie in
+<span class="math inline">\(T_{k-1}\)</span> (no condition on <span class="math inline">\(T_{k-1}\)</span> for <span class="math inline">\(k=0\)</span>). Each <span class="math inline">\(k\in J\)</span> contributes at
+least <span class="math inline">\(1\)</span>, so <span class="math inline">\(\delta_L(\widetilde U)\ge|J|\)</span>. Let <span class="math inline">\(0\le k'&lt;s\)</span>. By assumption
+<span class="math inline">\(T_{k'}\)</span> contains a point <span class="math inline">\(u\in\widetilde U\)</span> that is not an <span class="math inline">\(F\)</span>-point; the set
+of <span class="math inline">\(k\)</span> with <span class="math inline">\(u\in T_k\)</span> consists of at most three consecutive values, and its
+least element <span class="math inline">\(k\)</span> belongs to <span class="math inline">\(J\)</span>, with <span class="math inline">\(k\le k'\le k+2\)</span>. Hence <span class="math inline">\(3|J|\ge s\)</span>, and
+by <a class="ref" href="#eq-5">(5)</a> and <a class="ref" href="#eq-4">(4)</a>
+<span class="math display">\[\delta_Z(U)\ \ge\ \frac s3-2m\ &gt;\ \delta(E)\ \ge\ \delta(D)\ &gt;\ 0 ,\]</span>
+where <span class="math inline">\(\delta(E)\ge\delta(D)\)</span> because <span class="math inline">\(d_0(D)\cle E\)</span>. In particular
+<span class="math inline">\(\delta_Z(U)&gt;\delta_Z(Z_i)\)</span> for every piece <span class="math inline">\(Z_i\)</span>.</p>
+<p>In both cases <span class="math inline">\(\delta_Z(U)&gt;0\)</span>, and <span class="math inline">\(\delta_Z(U)&gt;\delta_Z(Z_i)\)</span> whenever <span class="math inline">\(U\)</span>
+properly contains the piece <span class="math inline">\(Z_i\)</span>. So <span class="math inline">\(Z\)</span> is positive and every piece is closed
+in <span class="math inline">\(Z\)</span>; with the first step, <span class="math inline">\(e\)</span> and all <span class="math inline">\(a_i\)</span> are closed embeddings.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0011.019"><p class="sh"><a class="num" href="#WB-0011.019">Proposition 4.8</a>. <a class="tag" href="../../t/WB-0011.019/index.html" title="permanent address of this statement">WB-0011.019</a></p><div class="st it"><p>For all <span class="math inline">\(B,C\in\K\)</span> we have <span class="math inline">\(\langle G_B,G_C\rangle=G_{B\cap C}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.013">Lemma 4.2</a>, <a href="#WB-0011.018">Lemma 4.7</a>. <b>Used by:</b> <a href="#WB-0011.020">Corollary 4.9</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Proposition 4.8 [prop:stabdelta]] TOTEX2 A.31 correct, no gap</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Proposition 4.8 [prop:stabdelta]] TOTEX2 A.31 reread in the source and every step derived again while writing</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Proposition 4.8 [prop:stabdelta]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+One inclusion is clear. Let <span class="math inline">\(g\in G_{B\cap C}\)</span>. Choose <span class="math inline">\(D\in\K\)</span> containing
+<span class="math inline">\(B\cup C\)</span> and <span class="math inline">\(E\in\K\)</span> containing <span class="math inline">\(D\cup gD\)</span>. Then <span class="math inline">\(B\cle D\)</span> and <span class="math inline">\(C\cle D\)</span> by
+Lemma <a class="ref" href="#WB-0011.013">4.2</a>(b), and the inclusion <span class="math inline">\(d_0\colon D\to E\)</span> and
+<span class="math inline">\(d_1=g|_D\colon D\to E\)</span> are closed embeddings that agree on <span class="math inline">\(B\cap C\)</span>. Let
+<span class="math inline">\(Z\)</span>, <span class="math inline">\(e\)</span> and <span class="math inline">\(a_0,\dots,a_{2N}\)</span> be as in Lemma <a class="ref" href="#WB-0011.018">4.7</a>. By (M2)
+there is an embedding <span class="math inline">\(h\colon Z\to M\)</span> with closed image and <span class="math inline">\(he=\id_E\)</span>. Each
+<span class="math inline">\(ha_i\colon D\to M\)</span> is an isomorphism onto a closed subset, so by (M3)
+<span class="math inline">\(ha_i=g_i|_D\)</span> for some <span class="math inline">\(g_i\in G\)</span>; since <span class="math inline">\(ha_0=d_0\)</span> and <span class="math inline">\(ha_{2N}=d_1\)</span> we may take
+<span class="math inline">\(g_0=1\)</span> and <span class="math inline">\(g_{2N}=g\)</span>. The relations between consecutive <span class="math inline">\(a_i\)</span> say that
+<span class="math inline">\(g_i^{-1}g_{i+1}\)</span> lies in <span class="math inline">\(G_B\)</span> for <span class="math inline">\(i\)</span> even and in <span class="math inline">\(G_C\)</span> for <span class="math inline">\(i\)</span> odd. Hence
+<span class="math inline">\(g=\prod_{i=0}^{2N-1}g_i^{-1}g_{i+1}\in\langle G_B,G_C\rangle\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0011.020"><p class="sh"><a class="num" href="#WB-0011.020">Corollary 4.9</a>. <a class="tag" href="../../t/WB-0011.020/index.html" title="permanent address of this statement">WB-0011.020</a></p><div class="st it"><p><span class="math inline">\((M,G,\K)\)</span> satisfies <span class="upright">(K3)</span>: every open subgroup of <span class="math inline">\(G\)</span> is <span class="math inline">\(G_F\)</span> for some
+<span class="math inline">\(F\in\K\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.019">Proposition 4.8</a>, <a href="#WB-0011.013">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0011.021">Theorem 4.10</a>, <a href="#WB-0011.028">Proposition 5.7</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Corollary 4.9 [cor:opendelta]] TOTEX2 A.32 correct, no gap</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Corollary 4.9 [cor:opendelta]] TOTEX2 A.32 reread in the source and every step derived again while writing</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Corollary 4.9 [cor:opendelta]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(U\)</span> be an open subgroup. By (K1) it contains <span class="math inline">\(G_B\)</span> for some <span class="math inline">\(B\in\K\)</span>;
+choose such a <span class="math inline">\(B\)</span> of least cardinality. For <span class="math inline">\(g\in U\)</span> we have
+<span class="math inline">\(G_{gB}=gG_Bg^{-1}\le U\)</span>, so <span class="math inline">\(G_{B\cap gB}\le U\)</span> by
+Proposition <a class="ref" href="#WB-0011.019">4.8</a>; here <span class="math inline">\(B\cap gB\in\K\)</span> by
+Lemma <a class="ref" href="#WB-0011.013">4.2</a>(b),(c). By minimality <span class="math inline">\(gB=B\)</span>, and an increasing bijection
+of a finite linearly ordered set is the identity, so <span class="math inline">\(g\in G_B\)</span>. Hence <span class="math inline">\(U=G_B\)</span>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-4.4"><span class="n">4.4</span> The two properties</h3>
+<article class="stmt theorem" id="WB-0011.021"><p class="sh"><a class="num" href="#WB-0011.021">Theorem 4.10</a>. <a class="tag" href="../../t/WB-0011.021/index.html" title="permanent address of this statement">WB-0011.021</a></p><div class="st it"><p>The category <span class="math inline">\(\Cd\)</span> is total: it is non-empty and connected, and for every
+functor <span class="math inline">\(L\colon\Cd\to\Set\)</span> every connected component of <span class="math inline">\(\El(L)\)</span> is weakly
+contractible.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.015">Lemma 4.4</a>, <a href="#WB-0011.016">Lemma 4.5</a>, <a href="#WB-0011.017">Lemma 4.6</a>, <a href="#WB-0011.020">Corollary 4.9</a>, <a href="#WB-0011.011">Proposition 3.2</a>, <a href="#WB-0011.005">Proposition 2.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 3 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Theorem 4.10 [thm:total]] TOTEX2 A.34 correct, no gap</li><li><b>2026-11-13</b>, targeted proof check; a5ead5c6 (Claude Fable 5.2 at effort high; intake of TOTAL_EXACT_2): [Theorem 4.10 [thm:total]] TOTEX2 A.1 followed in full, no fault</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Theorem 4.10 [thm:total]] TOTEX2 A.34 reread in the source and every step derived again while writing</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Theorem 4.10 [thm:total]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By Lemmas <a class="ref" href="#WB-0011.015">4.4</a>, <a class="ref" href="#WB-0011.016">4.5</a>, <a class="ref" href="#WB-0011.017">4.6</a> and
+Corollary <a class="ref" href="#WB-0011.020">4.9</a> the triple <span class="math inline">\((M,G,\K)\)</span> satisfies (K1)–(K4). By
+Proposition <a class="ref" href="#WB-0011.011">3.2</a> every action component of <span class="math inline">\(\mathcal A\)</span> is
+weakly contractible or weakly equivalent to <span class="math inline">\(\mathcal A\)</span>, and <span class="math inline">\(B\mathcal A\)</span> is
+weakly contractible by Lemma <a class="ref" href="#WB-0011.017">4.6</a>. Since <span class="math inline">\(\mathcal A\)</span> is equivalent
+to <span class="math inline">\(\Cd\)</span>, the same holds for <span class="math inline">\(\Cd\)</span>, and Proposition <a class="ref" href="#WB-0011.005">2.3</a> applies.</p>
+<p class="qed">□</p></div>
+<article class="stmt theorem" id="WB-0011.022"><p class="sh"><a class="num" href="#WB-0011.022">Theorem 4.11</a>. <a class="tag" href="../../t/WB-0011.022/index.html" title="permanent address of this statement">WB-0011.022</a></p><div class="st it"><p>Let <span class="math inline">\(R\)</span> be a non-zero ring. For an object <span class="math inline">\(X\)</span> of <span class="math inline">\(\Cd\)</span> let
+<span class="math inline">\(P_X=R[\Cd(X,-)]\)</span>, a functor from <span class="math inline">\(\Cd\)</span> to left <span class="math inline">\(R\)</span>-modules, and let
+<span class="math display">\[\Theta\colon P_W\longrightarrow P_V\oplus P_V,\qquad
+ \Theta(g)=(gv_2-gv_1,\ gv_3-gv_1)\quad(g\colon W\to X).\]</span>
+Then <span class="math inline">\(\Theta\)</span> is a monomorphism, and <span class="math inline">\(\colim\Theta\colon R\to R\oplus R\)</span> is zero.
+In particular the functor <span class="math inline">\(\colim\)</span> from <span class="math inline">\(\Cd\)</span>-indexed diagrams of <span class="math inline">\(R\)</span>-modules to
+<span class="math inline">\(R\)</span>-modules is not exact; for <span class="math inline">\(R=\Z\)</span>, the category <span class="math inline">\(\Cd\)</span> is not exact.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 2 computation or formal certificate, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-13</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; referee reading of TOTAL_EXACT_2): [Theorem 4.11 [thm:notexact]] TOTEX2 A.24 correct, no gap</li><li><b>2026-11-24</b>, computation or formal certificate; a24b3bc6 (Claude Opus 5.5 at effort high; program of 24 Nov): [Theorem 4.11 [thm:notexact]] all 31,176 objects with 3 to 7 vertices: no affine equalizer of v1, v2, v3 over Q, F_2, F_3, F_5 (evidence on small targets, not a proof)</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Theorem 4.11 [thm:notexact]] derived again; stated as: Theta is injective and colim Theta = 0</li><li><b>2026-11-25</b>, computation or formal certificate; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Theorem 4.11 [thm:notexact]] the same program rerun: output identical (31,176 objects; 1,515 with an arrow from W; 0 targets); checks/totex2_affine_equalizer_check_rerun_20261125.out</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Theorem 4.11 [thm:notexact]] holds for every non-zero ring (incidence count, colim Theta = 0)</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(X\)</span> be an object and let <span class="math inline">\(t=\sum_g c_g\,g\)</span> be a non-zero element of
+<span class="math inline">\(P_W(X)\)</span>; let <span class="math inline">\(g_1,\dots,g_r\)</span> be the arrows <span class="math inline">\(W\to X\)</span> with <span class="math inline">\(c_g\ne 0\)</span>. An
+increasing map of <span class="math inline">\(W\)</span> is determined by its image, so the images of the <span class="math inline">\(g_k\)</span>
+are <span class="math inline">\(r\)</span> distinct hyperedges of <span class="math inline">\(X\)</span>. Let <span class="math inline">\(U\)</span> be their union and <span class="math inline">\(v=|U|\)</span>. Then
+<span class="math inline">\(0&lt;\delta(U)\le 2v-3r\)</span>. The <span class="math inline">\(r\)</span> hyperedges have <span class="math inline">\(3r&lt;2v\)</span> incidences with the <span class="math inline">\(v\)</span>
+points of <span class="math inline">\(U\)</span>, each of which lies on at least one of them; so some point <span class="math inline">\(u\)</span>
+lies on exactly one, say on the image of <span class="math inline">\(g_k\)</span>, where <span class="math inline">\(u=g_k(i)\)</span>. The arrow
+<span class="math inline">\(g_kv_i\colon V\to X\)</span> has image <span class="math inline">\(\{u\}\)</span>, and no other arrow <span class="math inline">\(g_lv_j\)</span> with
+<span class="math inline">\(c_{g_l}\ne 0\)</span> has this image. The coefficient of <span class="math inline">\(g_kv_i\)</span> is therefore
+<span class="math inline">\(c_{g_k}\)</span> in the first component of <span class="math inline">\(\Theta(t)\)</span> if <span class="math inline">\(i=2\)</span>, it is <span class="math inline">\(c_{g_k}\)</span> in the
+second component if <span class="math inline">\(i=3\)</span>, and it is <span class="math inline">\(-c_{g_k}\)</span> in both if <span class="math inline">\(i=1\)</span>. So
+<span class="math inline">\(\Theta(t)\ne 0\)</span>.</p>
+<p>The colimit of a representable functor <span class="math inline">\(P_X\)</span> is <span class="math inline">\(R\)</span>, the canonical map
+<span class="math inline">\(P_X(Y)\to R\)</span> being the augmentation <span class="math inline">\(\sum c_f f\mapsto\sum c_f\)</span>. Both
+components of <span class="math inline">\(\Theta(g)\)</span> have augmentation zero, so <span class="math inline">\(\colim\Theta=0\)</span>, which is
+not injective because <span class="math inline">\(\colim P_W=R\ne 0\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> A quasi-filtered category that is not total</h2>
+<h3 id="s-5.1"><span class="n">5.1</span> Ordered two-graphs</h3>
+<p>Let <span class="math inline">\(S\)</span> be a finite set. A <em>graph</em> on <span class="math inline">\(S\)</span> is a function <span class="math inline">\(b\)</span> from the
+two-element subsets of <span class="math inline">\(S\)</span> to <span class="math inline">\(\F_2\)</span>. A <em>two-graph</em> on <span class="math inline">\(S\)</span> is a function
+<span class="math inline">\(c\)</span> from the three-element subsets of <span class="math inline">\(S\)</span> to <span class="math inline">\(\F_2\)</span> such that, for every
+four-element subset <span class="math inline">\(Q\)</span> of <span class="math inline">\(S\)</span>, the sum of <span class="math inline">\(c\)</span> over the four three-element
+subsets of <span class="math inline">\(Q\)</span> is zero. (The triples with <span class="math inline">\(c=1\)</span> then form a two-graph in the
+usual sense; see [<a href="#bib-Seidel">13</a>].) We write <span class="math inline">\(c(x,y,z)\)</span> for <span class="math inline">\(c(\{x,y,z\})\)</span> and
+put <span class="math inline">\(c(x,y,z)=0\)</span> when two of the entries coincide; similarly for graphs. For
+a graph <span class="math inline">\(b\)</span> let
+<span class="math display">\[(\partial b)(x,y,z)=b(x,y)+b(x,z)+b(y,z).\]</span>
+This is a two-graph, because in the sum over the four triples of a
+four-element set every pair occurs twice. For a two-graph <span class="math inline">\(c\)</span> on <span class="math inline">\(S\)</span> and
+<span class="math inline">\(p\in S\)</span> let <span class="math inline">\(c_p\)</span> be the graph <span class="math inline">\(c_p(x,y)=c(p,x,y)\)</span>. Then
+<span class="anchor" id="eq-6"></span><span class="math display">\[\partial(c_p)=c ;\tag{6}\]</span>
+for a triple that does not contain <span class="math inline">\(p\)</span> this is the condition on the
+four-element set formed with <span class="math inline">\(p\)</span>, and for a triple <span class="math inline">\(\{p,y,z\}\)</span> it holds because
+<span class="math inline">\(c_p(p,y)=c_p(p,z)=0\)</span>.</p>
+<p>An <em>ordered two-graph</em> is a finite non-empty linearly ordered set with a
+two-graph. An <em>embedding</em> of ordered two-graphs is an increasing
+injection <span class="math inline">\(f\colon X\to Y\)</span> with <span class="math inline">\(c_Y(f(x),f(y),f(z))=c_X(x,y,z)\)</span> for all
+<span class="math inline">\(x,y,z\)</span>.</p>
+<article class="stmt definition" id="definition-5.1"><p class="sh"><a class="num" href="#definition-5.1">Definition 5.1</a>.</p><div class="st"><p>The objects of <span class="math inline">\(\mathcal T\)</span> are the ordered two-graphs with underlying ordered
+set <span class="math inline">\([n]\)</span>, <span class="math inline">\(n\ge1\)</span>; its arrows are the embeddings.</p>
+</div></article>
+<article class="stmt lemma" id="WB-0011.023"><p class="sh"><a class="num" href="#WB-0011.023">Lemma 5.2</a> <span class="ttl">(anchored amalgams)</span>. <a class="tag" href="../../t/WB-0011.023/index.html" title="permanent address of this statement">WB-0011.023</a></p><div class="st it">
+<p>Let <span class="math inline">\(S=S_1\cup S_2\)</span> and let <span class="math inline">\(c_i\)</span> be a two-graph on <span class="math inline">\(S_i\)</span>, <span class="math inline">\(i=1,2\)</span>, such that
+<span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> agree on the triples contained in <span class="math inline">\(S_1\cap S_2\)</span>. Choose
+<span class="math inline">\(p_i\in S_i\)</span>, with <span class="math inline">\(p_1=p_2\in S_1\cap S_2\)</span> if this set is non-empty, and let
+<span class="math inline">\(b\)</span> be the graph on <span class="math inline">\(S\)</span> that equals <span class="math inline">\((c_i)_{p_i}\)</span> on the pairs contained in
+<span class="math inline">\(S_i\)</span> and is zero on all other pairs. Then <span class="math inline">\(\partial b\)</span> is a two-graph on <span class="math inline">\(S\)</span>
+that restricts to <span class="math inline">\(c_i\)</span> on <span class="math inline">\(S_i\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0011.024">Proposition 5.3</a>, <a href="#WB-0011.025">Lemma 5.4</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-17</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; intake of DER_FOLLOWUP): [Lemma 5.2 [lem:anchored]] DER_FOLLOWUP A.3, A.5 followed in full, sound</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 5.2 [lem:anchored]] derived again in the anchored form, for degree 2 and coefficients F_2</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 5.2 [lem:anchored]] holds as written (with (5.1))</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The graph <span class="math inline">\(b\)</span> is well defined, because <span class="math inline">\((c_1)_p\)</span> and <span class="math inline">\((c_2)_p\)</span> agree on the
+pairs contained in <span class="math inline">\(S_1\cap S_2\)</span> when <span class="math inline">\(p\)</span> lies in this set. On triples
+contained in <span class="math inline">\(S_i\)</span> we have <span class="math inline">\(\partial b=\partial((c_i)_{p_i})=c_i\)</span> by
+<a class="ref" href="#eq-6">(6)</a>.</p>
+<p class="qed">□</p></div>
+<p>We call <span class="math inline">\(\partial b\)</span> the amalgam <em>anchored at</em> <span class="math inline">\(p_1,p_2\)</span>. In particular
+any two objects of <span class="math inline">\(\mathcal T\)</span> embed into a third, so <span class="math inline">\(\mathcal T\)</span> is
+connected.</p>
+<h3 id="s-5.2"><span class="n">5.2</span> The generic ordered two-graph</h3>
+<article class="stmt proposition" id="WB-0011.024"><p class="sh"><a class="num" href="#WB-0011.024">Proposition 5.3</a>. <a class="tag" href="../../t/WB-0011.024/index.html" title="permanent address of this statement">WB-0011.024</a></p><div class="st it"><p>There is an ordered two-graph structure on a countably infinite set <span class="math inline">\(M\)</span>
+<span class="upright">(</span>a linear order and a function <span class="math inline">\(c\)</span> on three-element subsets that is a
+two-graph on every finite subset<span class="upright">)</span> such that:</p>
+<ul class="l-custom">
+<li><p><span class="upright">(N2)</span> if <span class="math inline">\(Y\subseteq M\)</span> is finite and <span class="math inline">\(f\colon Y\to C\)</span> is an
+embedding into an ordered two-graph, there is an embedding <span class="math inline">\(h\colon C\to M\)</span>
+with <span class="math inline">\(hf=\id_Y\)</span> <span class="upright">(</span>here <span class="math inline">\(Y\)</span> may be empty<span class="upright">)</span>;</p></li>
+<li><p><span class="upright">(N3)</span> every isomorphism between finite subsets of <span class="math inline">\(M\)</span> extends to an
+automorphism of <span class="math inline">\(M\)</span>.</p></li>
+</ul>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.014">Proposition 4.3</a>, <a href="#WB-0011.023">Lemma 5.2</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-17</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; intake of DER_FOLLOWUP): [Proposition 5.3 [prop:generic2]] DER_FOLLOWUP A.6 (the limit) followed in full, sound</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Proposition 5.3 [prop:generic2]] derived again in the anchored form, for degree 2 and coefficients F_2</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Proposition 5.3 [prop:generic2]] holds (as for Proposition 4.3)</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+As for Proposition <a class="ref" href="#WB-0011.014">4.3</a>, with every finite subset in the role
+of a closed subset and with the anchored amalgams of Lemma <a class="ref" href="#WB-0011.023">5.2</a>,
+ordered by any linear order extending the two given ones, in the role of the
+free amalgams.</p>
+<p class="qed">□</p></div>
+<p>Fix such an <span class="math inline">\(M\)</span>, let <span class="math inline">\(G=\Aut(M)\)</span> and let <span class="math inline">\(\K\)</span> be the set of all finite subsets
+of <span class="math inline">\(M\)</span>. By (N3) the arrows of <span class="math inline">\(\mathcal A=\mathcal A(M,G,\K)\)</span> are the embeddings
+between finite non-empty subsets of <span class="math inline">\(M\)</span>, and by (N2) with <span class="math inline">\(Y=\varnothing\)</span> the
+category <span class="math inline">\(\mathcal A\)</span> is equivalent to <span class="math inline">\(\mathcal T\)</span>. Condition (K1) is clear.
+By (N2) the order of <span class="math inline">\(M\)</span> has no greatest element.</p>
+<article class="stmt lemma" id="WB-0011.025"><p class="sh"><a class="num" href="#WB-0011.025">Lemma 5.4</a>. <a class="tag" href="../../t/WB-0011.025/index.html" title="permanent address of this statement">WB-0011.025</a></p><div class="st it"><p><span class="math inline">\((M,G,\K)\)</span> satisfies <span class="upright">(K2)</span> and <span class="upright">(K4)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.023">Lemma 5.2</a>, <a href="#WB-0011.017">Lemma 4.6</a>. <b>Used by:</b> <a href="#WB-0011.031">Theorem 5.10</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-17</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; intake of DER_FOLLOWUP): [Lemma 5.4 [lem:K24two]] DER_FOLLOWUP A.5, A.6 followed in full, sound</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 5.4 [lem:K24two]] derived again in the anchored form, for degree 2 and coefficients F_2</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 5.4 [lem:K24two]] holds; K2 including B empty; K4: T(f) preserves b on all pairs</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+(K2). Let <span class="math inline">\(B\subseteq M\)</span> be finite and <span class="math inline">\(x\in M\setminus B\)</span>. Let
+<span class="math inline">\(C=B\cup\{x,x'\}\)</span> carry an amalgam of <span class="math inline">\(B\cup\{x\}\)</span> and of a second copy
+<span class="math inline">\(B\cup\{x'\}\)</span> of it over <span class="math inline">\(B\)</span> (Lemma <a class="ref" href="#WB-0011.023">5.2</a>), ordered with <span class="math inline">\(x'\)</span>
+immediately after <span class="math inline">\(x\)</span>. By (N2) it embeds into <span class="math inline">\(M\)</span> over <span class="math inline">\(B\cup\{x\}\)</span>, and by
+(N3) the isomorphism <span class="math inline">\(B\cup\{x\}\to B\cup\{x'\}\)</span> extends to some <span class="math inline">\(g\in G_B\)</span>
+with <span class="math inline">\(gx\ne x\)</span>.</p>
+<p>(K4). We argue as for Lemma <a class="ref" href="#WB-0011.017">4.6</a>. Let <span class="math inline">\(\mathcal C\)</span> be the
+category of ordered two-graphs whose underlying set is a finite subset of
+<span class="math inline">\(\Omega\)</span>, with the embeddings as arrows; it is equivalent to <span class="math inline">\(\mathcal A\)</span>. Let
+<span class="math inline">\(P\)</span> be an object, <span class="math inline">\(p_0\)</span> its least element, <span class="math inline">\(\mathcal U\)</span> a non-empty cosieve of
+<span class="math inline">\(P\backslash\mathcal C\)</span> and <span class="math inline">\((Z,z)\)</span> an object of <span class="math inline">\(\mathcal U\)</span>. For an object
+<span class="math inline">\((X,x)\)</span> let <span class="math inline">\(T(X)\)</span> be the set <span class="math inline">\(\lambda(X)\cup\rho(Z\setminus z(P))\)</span>, ordered
+as in Lemma <a class="ref" href="#WB-0011.017">4.6</a>, with the amalgam of the copies of <span class="math inline">\(X\)</span> and of
+<span class="math inline">\(Z\)</span> anchored at <span class="math inline">\(\lambda(x(p_0))\)</span>. For an arrow <span class="math inline">\(f\colon X\to X'\)</span> under <span class="math inline">\(P\)</span>,
+the map <span class="math inline">\(T(f)\)</span> defined as before is increasing. It carries the anchor to the
+anchor and the pairs contained in one of the two copies to such pairs,
+preserving the values of the graph <span class="math inline">\(b\)</span> of Lemma <a class="ref" href="#WB-0011.023">5.2</a>, and it
+carries the remaining pairs, on which <span class="math inline">\(b=0\)</span>, to such pairs. Hence it
+preserves <span class="math inline">\(\partial b\)</span> and is an embedding. As before we obtain an
+endofunctor <span class="math inline">\(T\)</span> of <span class="math inline">\(P\backslash\mathcal C\)</span> and natural transformations
+<span class="math inline">\(\id\to T\leftarrow\mathrm{const}_{(Z,z)}\)</span>, and <span class="math inline">\(B\mathcal U\)</span> is contractible.</p>
+<p class="qed">□</p></div>
+<h3 id="s-5.3"><span class="n">5.3</span> Open subgroups</h3>
+<article class="stmt lemma" id="WB-0011.026"><p class="sh"><a class="num" href="#WB-0011.026">Lemma 5.5</a>. <a class="tag" href="../../t/WB-0011.026/index.html" title="permanent address of this statement">WB-0011.026</a></p><div class="st it"><p>Let <span class="math inline">\(B,C\subseteq M\)</span> be finite with <span class="math inline">\(B\cap C\ne\varnothing\)</span>. Then
+<span class="math inline">\(\langle G_B,G_C\rangle=G_{B\cap C}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.012">Lemma 3.3</a>. <b>Used by:</b> <a href="#WB-0011.028">Proposition 5.7</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 5.5 [lem:stab2a]] holds; new arrangement of DER_FOLLOWUP A.6 (the bridge set with an anchor in the intersection); read by nobody else</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 5.5 [lem:stab2a]] holds; b well defined in the three cases; d b restricts to every piece</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(g\in G_{B\cap C}\)</span>. Put <span class="math inline">\(D=B\cup C\)</span>, <span class="math inline">\(E=D\cup gD\)</span>, <span class="math inline">\(F=B\cap C\)</span>, and let
+<span class="math inline">\(d_0\colon D\to E\)</span> be the inclusion and <span class="math inline">\(d_1=g|_D\)</span>. Let <span class="math inline">\(Z\)</span>, <span class="math inline">\(e\)</span>,
+<span class="math inline">\(a_0,\dots,a_s\)</span> and the pieces <span class="math inline">\(Z_i\)</span> be as in Lemma <a class="ref" href="#WB-0011.012">3.3</a>. Each
+piece is a copy of <span class="math inline">\(E\)</span> or of <span class="math inline">\(D\)</span> and carries the corresponding two-graph.
+Two consecutive pieces induce the same two-graph on their intersection, which
+is the common image of <span class="math inline">\(B\)</span> or of <span class="math inline">\(C\)</span>, because <span class="math inline">\(d_0\)</span> and <span class="math inline">\(d_1\)</span> are embeddings;
+call this <span class="math inline">\((\ast)\)</span>. Fix <span class="math inline">\(p\in F\)</span> and let <span class="math inline">\(\hat p\)</span> be the corresponding
+<span class="math inline">\(F\)</span>-point of <span class="math inline">\(Z\)</span>. Let <span class="math inline">\(b\)</span> be the graph on <span class="math inline">\(Z\)</span> with
+<span class="math inline">\(b(u,u')=c_{Z_i}(\hat p,u,u')\)</span> if <span class="math inline">\(u\)</span> and <span class="math inline">\(u'\)</span> lie in a common piece <span class="math inline">\(Z_i\)</span>, and
+<span class="math inline">\(b(u,u')=0\)</span> if they lie in no common piece. This is well defined. Indeed, let
+<span class="math inline">\(u,u'\in Z_i\cap Z_j\)</span>. If <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> are consecutive, apply <span class="math inline">\((\ast)\)</span>. If not,
+and <span class="math inline">\(u\)</span>, <span class="math inline">\(u'\)</span> are both <span class="math inline">\(F\)</span>-points, note that all pieces induce the same
+two-graph on the set of <span class="math inline">\(F\)</span>-points. Otherwise <span class="math inline">\(\{i,j\}=\{1,s-1\}\)</span> and
+<span class="math inline">\(u,u'\in Z_0\)</span> by Lemma <a class="ref" href="#WB-0011.012">3.3</a>(ii), and we apply <span class="math inline">\((\ast)\)</span> to
+<span class="math inline">\((Z_j,Z_0)\)</span> and to <span class="math inline">\((Z_0,Z_i)\)</span>. Give <span class="math inline">\(Z\)</span> the two-graph <span class="math inline">\(\partial b\)</span>. On a
+triple contained in a piece <span class="math inline">\(Z_i\)</span> it equals <span class="math inline">\(\partial((c_{Z_i})_{\hat p})=c_{Z_i}\)</span>
+by <a class="ref" href="#eq-6">(6)</a>. So <span class="math inline">\(e\)</span> and all <span class="math inline">\(a_i\)</span> are embeddings of ordered
+two-graphs.</p>
+<p>By (N2) there is an embedding <span class="math inline">\(h\colon Z\to M\)</span> with <span class="math inline">\(he=\id_E\)</span>, and by (N3)
+<span class="math inline">\(ha_i=g_i|_D\)</span> with <span class="math inline">\(g_i\in G\)</span>, <span class="math inline">\(g_0=1\)</span>, <span class="math inline">\(g_s=g\)</span>. By
+Lemma <a class="ref" href="#WB-0011.012">3.3</a>(i), <span class="math inline">\(g_i^{-1}g_{i+1}\)</span> lies in <span class="math inline">\(G_B\)</span> for <span class="math inline">\(i\)</span> even and
+in <span class="math inline">\(G_C\)</span> for <span class="math inline">\(i\)</span> odd, so <span class="math inline">\(g\in\langle G_B,G_C\rangle\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0011.027"><p class="sh"><a class="num" href="#WB-0011.027">Lemma 5.6</a>. <a class="tag" href="../../t/WB-0011.027/index.html" title="permanent address of this statement">WB-0011.027</a></p><div class="st it"><p>For distinct points <span class="math inline">\(x,y\)</span> of <span class="math inline">\(M\)</span> we have <span class="math inline">\(\langle G_{\{x\}},G_{\{y\}}\rangle=G\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0011.028">Proposition 5.7</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 5.6 [lem:stab2b]] holds; argument of the writer; read by nobody else</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 5.6 [lem:stab2b]] holds as written</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(H\)</span> be the subgroup on the left, and suppose <span class="math inline">\(x&lt;y\)</span>. A two-graph on a set
+with at most two elements is empty, so by (N3) the group <span class="math inline">\(G\)</span> is transitive on
+<span class="math inline">\(M\)</span>, and <span class="math inline">\(G_{\{w\}}\)</span> is transitive on <span class="math inline">\(\{u:u&lt;w\}\)</span> and on <span class="math inline">\(\{u:u&gt;w\}\)</span> for every
+<span class="math inline">\(w\in M\)</span>. Note that <span class="math inline">\(H\)</span> contains <span class="math inline">\(G_{\{hx\}}\)</span> and <span class="math inline">\(G_{\{hy\}}\)</span> for every
+<span class="math inline">\(h\in H\)</span>. Let <span class="math inline">\(u\in M\)</span> and choose <span class="math inline">\(w\)</span> greater than <span class="math inline">\(u\)</span> and <span class="math inline">\(y\)</span>. Then
+<span class="math inline">\(w\in G_{\{x\}}\,y\)</span>, so <span class="math inline">\(G_{\{w\}}\le H\)</span>, and <span class="math inline">\(u\in G_{\{w\}}\,x\)</span>. Hence <span class="math inline">\(H\)</span>
+is transitive on <span class="math inline">\(M\)</span>. For <span class="math inline">\(g\in G\)</span> choose <span class="math inline">\(h\in H\)</span> with <span class="math inline">\(hx=gx\)</span>; then
+<span class="math inline">\(h^{-1}g\in G_{\{x\}}\le H\)</span>, so <span class="math inline">\(g\in H\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0011.028"><p class="sh"><a class="num" href="#WB-0011.028">Proposition 5.7</a>. <a class="tag" href="../../t/WB-0011.028/index.html" title="permanent address of this statement">WB-0011.028</a></p><div class="st it"><p>For all finite <span class="math inline">\(B,C\subseteq M\)</span> we have <span class="math inline">\(\langle G_B,G_C\rangle=G_{B\cap C}\)</span>, and
+<span class="math inline">\((M,G,\K)\)</span> satisfies <span class="upright">(K3)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.026">Lemma 5.5</a>, <a href="#WB-0011.027">Lemma 5.6</a>, <a href="#WB-0011.020">Corollary 4.9</a>. <b>Used by:</b> <a href="#WB-0011.031">Theorem 5.10</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-17</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; intake of DER_FOLLOWUP): [Proposition 5.7 [prop:open2]] DER_FOLLOWUP A.6 (the statement, by another proof) followed in full, sound</li><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Proposition 5.7 [prop:open2]] holds; the empty intersection is reduced to the non-empty one; read by nobody else</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Proposition 5.7 [prop:open2]] holds; reduction of the empty intersection via x, y outside B and C correct; K3 as in Corollary 4.9</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+If <span class="math inline">\(B\cap C\ne\varnothing\)</span> this is Lemma <a class="ref" href="#WB-0011.026">5.5</a>. Otherwise choose
+distinct points <span class="math inline">\(x,y\)</span> outside <span class="math inline">\(B\cup C\)</span>. By Lemma <a class="ref" href="#WB-0011.026">5.5</a>,
+<span class="math inline">\(\langle G_B,G_C\rangle\)</span> contains
+<span class="math inline">\(\langle G_{B\cup\{x\}},G_{C\cup\{x\}}\rangle=G_{\{x\}}\)</span>, and likewise
+<span class="math inline">\(G_{\{y\}}\)</span>; so it is <span class="math inline">\(G\)</span> by Lemma <a class="ref" href="#WB-0011.027">5.6</a>. Condition (K3) follows as
+in Corollary <a class="ref" href="#WB-0011.020">4.9</a>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-5.4"><span class="n">5.4</span> The classifying space</h3>
+<article class="stmt lemma" id="WB-0011.029"><p class="sh"><a class="num" href="#WB-0011.029">Lemma 5.8</a>. <a class="tag" href="../../t/WB-0011.029/index.html" title="permanent address of this statement">WB-0011.029</a></p><div class="st it"><p><span class="math inline">\(B\mathcal T\)</span> is simply connected.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0011.031">Theorem 5.10</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 independent re-proof</summary><ul><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 5.8 [lem:pi1]] holds; elementary argument in place of DER_FOLLOWUP A.4; read by nobody else</li><li><b>2026-11-25</b>, independent re-proof; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 5.8 [lem:pi1]] holds; checked as written, and pi_1 = 1 also obtained by my own orbit-complex route before reading it</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+<span class="math inline">\(\mathcal T\)</span> is connected, so by the correspondence between covering spaces
+and functors that invert all arrows (Section <a class="ref" href="#s-2">2</a>) it
+suffices to show that every functor <span class="math inline">\(\Psi\colon\mathcal T\to\Set\)</span> that sends
+all arrows to bijections is isomorphic to a constant functor. Let <span class="math inline">\(P\)</span> and
+<span class="math inline">\(Q\)</span> be the objects with one and with two points (there are no others with at
+most two points), and <span class="math inline">\(d^1,d^0\colon P\to Q\)</span> the arrows onto the first and the
+second point. Let <span class="math inline">\(X\)</span> be an object with three points and
+<span class="math inline">\(e_{ij}\colon Q\to X\)</span> the embedding onto <span class="math inline">\(\{i,j\}\)</span>. Then
+<span class="math display">\[e_{12}d^1=e_{13}d^1,\qquad e_{13}d^0=e_{23}d^0,\qquad e_{12}d^0=e_{23}d^1 .\]</span>
+Since <span class="math inline">\(\Psi\)</span> takes values in bijections, the first two equations give
+<span class="math inline">\(\Psi(e_{12})=\Psi(e_{13})=\Psi(e_{23})\)</span>, and then the third gives
+<span class="math inline">\(\Psi(d^0)=\Psi(d^1)\)</span>. For an object <span class="math inline">\(Y\)</span> and <span class="math inline">\(u\in Y\)</span> let <span class="math inline">\(i_u\colon P\to Y\)</span> be
+the arrow with image <span class="math inline">\(\{u\}\)</span>. If <span class="math inline">\(u&lt;u'\)</span> and <span class="math inline">\(\epsilon\colon Q\to Y\)</span> is the
+embedding onto <span class="math inline">\(\{u,u'\}\)</span>, then <span class="math inline">\(i_u=\epsilon d^1\)</span> and <span class="math inline">\(i_{u'}=\epsilon d^0\)</span>, so
+<span class="math inline">\(\Psi(i_u)=\Psi(i_{u'})\)</span>. Thus <span class="math inline">\(\theta_Y=\Psi(i_u)\colon\Psi(P)\to\Psi(Y)\)</span> does
+not depend on <span class="math inline">\(u\)</span>. For an arrow <span class="math inline">\(f\colon Y\to Y'\)</span> we have <span class="math inline">\(fi_u=i_{f(u)}\)</span>,
+hence <span class="math inline">\(\Psi(f)\theta_Y=\theta_{Y'}\)</span>. So <span class="math inline">\(\theta\)</span> is a natural isomorphism from
+the constant functor with value <span class="math inline">\(\Psi(P)\)</span> to <span class="math inline">\(\Psi\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0011.030"><p class="sh"><a class="num" href="#WB-0011.030">Lemma 5.9</a>. <a class="tag" href="../../t/WB-0011.030/index.html" title="permanent address of this statement">WB-0011.030</a></p><div class="st it"><p><span class="math inline">\(H_2(B\mathcal T;\F_2)\ne 0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0011.031">Theorem 5.10</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 independent re-proof</summary><ul><li><b>2026-11-25</b>, independent re-proof; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Lemma 5.9 [lem:H2]] holds; explicit cocycle and cycle, compare DER_FOLLOWUP A.8; read by nobody else</li><li><b>2026-11-25</b>, independent re-proof; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Lemma 5.9 [lem:H2]] holds; Phi a normalized mod-2 cocycle, xi a cycle (P-&gt;Q faces cancel between X and X&#x27;), Phi(xi) = 1; H_2 != 0 also obtained by my own route</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+We use the chains of the nerve with coefficients in <span class="math inline">\(\F_2\)</span>. For a
+<span class="math inline">\(2\)</span>-simplex <span class="math inline">\(\sigma=(X_0\xrightarrow{f_1}X_1\xrightarrow{f_2}X_2)\)</span> let
+<span class="math inline">\(m_0\le m_1\le m_2\)</span> be the images in <span class="math inline">\(X_2\)</span> of the greatest elements of <span class="math inline">\(X_0\)</span>,
+<span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_2\)</span>, and put <span class="math inline">\(\Phi(\sigma)=c_{X_2}(m_0,m_1,m_2)\)</span>. Then <span class="math inline">\(\Phi\)</span> is a
+cocycle. Indeed, for a <span class="math inline">\(3\)</span>-simplex <span class="math inline">\(X_0\to X_1\to X_2\to X_3\)</span> let
+<span class="math inline">\(n_0\le n_1\le n_2\le n_3\)</span> be the images in <span class="math inline">\(X_3\)</span> of the greatest elements.
+Since <span class="math inline">\(X_2\to X_3\)</span> is an embedding, the values of <span class="math inline">\(\Phi\)</span> on the four faces are
+the values of <span class="math inline">\(c_{X_3}\)</span> on the four triples obtained by omitting one of the
+<span class="math inline">\(n_k\)</span>. If the <span class="math inline">\(n_k\)</span> are distinct, their sum is zero by the definition of a
+two-graph. If <span class="math inline">\(n_k=n_{k+1}\)</span> for some <span class="math inline">\(k\)</span>, the triples obtained by omitting
+<span class="math inline">\(n_k\)</span> or <span class="math inline">\(n_{k+1}\)</span> give the same value, and the other two contain a
+repetition.</p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(X'\)</span> be the two objects with three points, with
+<span class="math inline">\(c_X(1,2,3)=1\)</span> and <span class="math inline">\(c_{X'}(1,2,3)=0\)</span>. For <span class="math inline">\(S_0\subset S_1\subset[3]\)</span> with
+<span class="math inline">\(|S_0|=1\)</span>, <span class="math inline">\(|S_1|=2\)</span> let <span class="math inline">\(\sigma(S_0,S_1,X)\)</span> be the <span class="math inline">\(2\)</span>-simplex
+<span class="math inline">\(P\to Q\to X\)</span> in which the image of <span class="math inline">\(Q\)</span> is <span class="math inline">\(S_1\)</span> and the image of <span class="math inline">\(P\)</span> is
+<span class="math inline">\(S_0\)</span>; define <span class="math inline">\(\sigma(S_0,S_1,X')\)</span> likewise. Let <span class="math inline">\(\xi\)</span> be the sum of these
+twelve simplices. It is a cycle: the face <span class="math inline">\(P\to Q\)</span> does not depend on the
+target <span class="math inline">\(X\)</span> or <span class="math inline">\(X'\)</span>; the face <span class="math inline">\(Q\to X\)</span> depends only on <span class="math inline">\(S_1\)</span> and so occurs
+twice, and the face <span class="math inline">\(P\to X\)</span> depends only on <span class="math inline">\(S_0\)</span> and occurs twice; similarly
+for <span class="math inline">\(X'\)</span>. By definition <span class="math inline">\(\Phi(\sigma(S_0,S_1,X))=c_X(\max S_0,\max S_1,3)\)</span>,
+which is non-zero only for <span class="math inline">\(S_0=\{1\}\)</span>, <span class="math inline">\(S_1=\{1,2\}\)</span>, and <span class="math inline">\(\Phi\)</span> vanishes on
+the simplices with target <span class="math inline">\(X'\)</span>. So <span class="math inline">\(\Phi(\xi)=1\)</span>, and <span class="math inline">\(\xi\)</span> is not a boundary.</p>
+<p class="qed">□</p></div>
+<article class="stmt theorem" id="WB-0011.031"><p class="sh"><a class="num" href="#WB-0011.031">Theorem 5.10</a>. <a class="tag" href="../../t/WB-0011.031/index.html" title="permanent address of this statement">WB-0011.031</a></p><div class="st it"><p>Every action component of <span class="math inline">\(\mathcal T\)</span> is weakly contractible or weakly
+equivalent to <span class="math inline">\(\mathcal T\)</span>. Consequently <span class="math inline">\(\mathcal T\)</span> is quasi-filtered, and
+it is not total.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0011.025">Lemma 5.4</a>, <a href="#WB-0011.028">Proposition 5.7</a>, <a href="#WB-0011.011">Proposition 3.2</a>, <a href="#WB-0011.029">Lemma 5.8</a>, <a href="#WB-0011.008">Proposition 2.7</a>, <a href="#WB-0011.030">Lemma 5.9</a>, <a href="#WB-0011.005">Proposition 2.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-categories">4 Categories</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 targeted proof check, 2 used and rechecked in this run</summary><ul><li><b>2026-11-17</b>, targeted proof check; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; intake of DER_FOLLOWUP): [Theorem 5.10 [thm:twographs]] DER_FOLLOWUP A.7, A.8 (every degree n &gt;= 2) followed in full, sound</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; this writing run): [Theorem 5.10 [thm:twographs]] assembled from the statements above</li><li><b>2026-11-25</b>, targeted proof check; abe075dcdd909eea0 (Claude Opus 5.5 at effort max; independent check run): [Theorem 5.10 [thm:twographs]] holds; wording repair R2</li><li><b>2026-11-25</b>, used and rechecked in this run; afbbdefd94c5db150 (Claude Fable 5.2 at effort max; repair run after the independent check): [Theorem 5.10 [thm:twographs]] R2 applied: the use of the first assertion made explicit</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By Lemma <a class="ref" href="#WB-0011.025">5.4</a> and Proposition <a class="ref" href="#WB-0011.028">5.7</a> the triple
+<span class="math inline">\((M,G,\K)\)</span> satisfies (K1)–(K4), so the first assertion holds for <span class="math inline">\(\mathcal A\)</span>
+by Proposition <a class="ref" href="#WB-0011.011">3.2</a>, and hence for the equivalent category
+<span class="math inline">\(\mathcal T\)</span>. By Lemma <a class="ref" href="#WB-0011.029">5.8</a> all action components of <span class="math inline">\(\mathcal T\)</span> are
+simply connected (each is weakly contractible or weakly equivalent to
+<span class="math inline">\(\mathcal T\)</span>), so <span class="math inline">\(\mathcal T\)</span> is quasi-filtered by
+Proposition <a class="ref" href="#WB-0011.008">2.7</a>. The category of elements of the functor with value
+a point is <span class="math inline">\(\mathcal T\)</span> itself, which is not weakly contractible by
+Lemma <a class="ref" href="#WB-0011.030">5.9</a>; so <span class="math inline">\(\mathcal T\)</span> is not total by
+Proposition <a class="ref" href="#WB-0011.005">2.3</a>.</p>
+<p class="qed">□</p></div>
+<article class="stmt remark" id="remark-5.11"><p class="sh"><a class="num" href="#remark-5.11">Remark 5.11</a>.</p><div class="st"><p>The run from which this example is taken identifies <span class="math inline">\(B\mathcal T\)</span> with an
+Eilenberg–Mac Lane space <span class="math inline">\(K(\F_2,2)\)</span>, and treats <span class="math inline">\(n\)</span>-cocycles in the same way
+for every <span class="math inline">\(n\ge2\)</span>; see Section <a class="ref" href="#s-7">7</a>. Those statements are not
+used and not claimed here.</p>
+</div></article>
+<h2 id="s-6"><span class="n">6</span> The passage of <em>Les Dérivateurs</em></h2>
+<p>In Chapter II of [<a href="#bib-Der">6</a>] (manuscript pages 34–36ter; the last of these is
+on the printed page 23, page 25 of the PDF, of the edition’s file for that
+chapter), Grothendieck shows that filtered categories are <em>totalement
+<span class="math inline">\(W\)</span>-asphériques</em> (Corollaire 2.17; for a functor <span class="math inline">\(f\colon X\to Y\)</span> the
+condition is on the category of elements of the presheaf
+<span class="math inline">\(y\mapsto\pi_0(y\backslash X)\)</span>, which is the condition of
+Definition <a class="ref" href="#definition-2.1">2.1</a>(c)). He then asks for the converse, for the
+class <span class="math inline">\(W_\infty\)</span> of weak equivalences: “cela implique-t-il que <span class="math inline">\(X\)</span> soit
+filtrante ? Ça ne m’étonnerait pas” (ms. p. 36). His Proposition 2.19
+answers in the negative: it asserts that <span class="math inline">\(X\)</span> is totally <span class="math inline">\(W_\infty\)</span>-aspherical
+whenever the diagonal <span class="math inline">\(X\to X\times X\)</span> is final (<em>cofinal</em>, in his
+terminology), that is, whenever <span class="math inline">\(X\)</span> is sifted; and a corollary states that
+the opposite <span class="math inline">\(\boldsymbol\Delta^{\circ}\)</span> of the category of simplices is
+totally <span class="math inline">\(W_\infty\)</span>-aspherical and not filtered. In his Contre-exemple 2.20
+(ms. pp. 36bis–36ter) he derives from Proposition 2.19 that every connected
+simplicial set would be weakly contractible, and concludes: “Cela me fait
+soupçonner que la conjecture
+<span class="math inline">\(X\)</span> totalement <span class="math inline">\(W_\infty\)</span>-asphérique <span class="math inline">\(\Longrightarrow\)</span> <span class="math inline">\(X\)</span> filtrante
+pourrait être valable.”</p>
+<p>The results above give the following answers.</p>
+<ol class="l-dec">
+<li><p>The conjecture is false. The category <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span> is exact
+by the theorems of Isbell and Mitchell [<a href="#bib-IM73">7</a>, Theorems 1 and 3], hence total
+by Proposition <a class="ref" href="#WB-0011.006">2.5</a>, and it is not filtered. The category <span class="math inline">\(\Cd\)</span>
+is a second example, which is not even exact.</p></li>
+<li><p>In the edition, Proposition 2.19 is marked false (footnote 43, and
+footnote 45 at the step of its proof that fails), and Grothendieck wrote his
+Contre-exemple 2.20 “à la proposition fausse 2.19” against it; the corollary falls with it, and indeed
+<span class="math inline">\(\boldsymbol\Delta^{\circ}\)</span> is not total. This follows from
+Proposition <a class="ref" href="#WB-0011.005">2.3</a>, since the action components of
+<span class="math inline">\(\boldsymbol\Delta^{\circ}\)</span> are the opposites of the categories of simplices
+of connected simplicial sets; it also follows from
+Proposition <a class="ref" href="#WB-0011.009">2.8</a>, since <span class="math inline">\(\boldsymbol\Delta^{\circ}\)</span> is sifted
+and not filtered. More generally, by Proposition <a class="ref" href="#WB-0011.009">2.8</a> a sifted
+category is total only if it is filtered. (His Contre-exemple 2.20 uses
+Chapter XII, Théorème 4, Corollaire 4, which does not hold for
+<span class="math inline">\(W_\infty\)</span>: where it concludes that a category is weakly contractible, only
+the vanishing of its reduced integral homology follows. His conclusion
+stands, and the two arguments above do not use that step.)</p></li>
+<li><p>The conjecture holds for sifted categories
+(Proposition <a class="ref" href="#WB-0011.009">2.8</a>), and it holds for categories with a weakly
+terminal object: there even quasi-filtered categories are filtered, by a
+theorem of Isbell and Mitchell [<a href="#bib-IM76">8</a>, Corollary 4.4].</p></li>
+</ol>
+<h2 id="s-7"><span class="n">7</span> Provenance and checks</h2>
+<p>This paper is AI-produced. No human has proved, written or checked any part
+of it.</p>
+<p><strong>Sources.</strong> The mathematics was found in four runs of GPT-6 Astra
+(OpenAI, ChatGPT Pro mode), in November 2026. The run TOTAL_ASPHERICITY proved
+Proposition <a class="ref" href="#WB-0011.005">2.3</a> (its statement C.5) and
+Proposition <a class="ref" href="#WB-0011.006">2.5</a>. The run PRESHEAF_TOTALITY proved
+Proposition <a class="ref" href="#WB-0011.009">2.8</a> (its statement F.3). The run TOTAL_EXACT_2
+found the category <span class="math inline">\(\Cd\)</span> and proved Theorem <a class="ref" href="#WB-0011.001">1.1</a> (its statements A.1,
+A.3, with the proofs A.21, A.24, A.30–A.34), and stated
+Theorem <a class="ref" href="#WB-0011.003">1.3</a> (D.1, D.2) with another third example, a modification of
+a construction of [<a href="#bib-AKR">1</a>], whose proof is long and is not reproduced or
+used here. The run DER_FOLLOWUP found the cocycle categories, of which
+<span class="math inline">\(\mathcal T\)</span> is the first, and proved Theorem <a class="ref" href="#WB-0011.002">1.2</a> (its statements
+A.3–A.8), for cocycles of every degree <span class="math inline">\(n\ge 2\)</span>.</p>
+<p><strong>The text.</strong> The present text was written by Claude Fable 5.2 at
+effort max. The proofs of Sections <a class="ref" href="#s-4">4</a> and <a class="ref" href="#s-3">3</a>
+follow those of the runs, reorganized: the reduction is stated once
+(Proposition <a class="ref" href="#WB-0011.011">3.2</a>) and the bridge is split into a statement
+on ordered sets (Lemma <a class="ref" href="#WB-0011.012">3.3</a>) and its two uses. The following
+arguments are the writer’s and differ from the runs’: the proofs of
+Propositions <a class="ref" href="#WB-0011.008">2.7</a> and <a class="ref" href="#WB-0011.009">2.8</a> in the form given; the
+reduction of Proposition <a class="ref" href="#WB-0011.028">5.7</a> to the case of a non-empty
+intersection, with Lemmas <a class="ref" href="#WB-0011.026">5.5</a> and <a class="ref" href="#WB-0011.027">5.6</a>; and
+Lemmas <a class="ref" href="#WB-0011.029">5.8</a> and <a class="ref" href="#WB-0011.030">5.9</a>.</p>
+<p><strong>Checks.</strong> The proofs of the run TOTAL_EXACT_2 used here were
+followed in full by two readers before this text was written (Claude
+Fable 5.2 at effort high, and Claude Fable 5.2 at effort max, 13 November
+2026), and those of DER_FOLLOWUP by one (Claude Fable 5.2 at effort max, 17
+November 2026). Every proof in this text was derived again by the writer
+while writing. A program independent of the runs searched all objects of
+<span class="math inline">\(\Cd\)</span> with at most seven vertices for an integral, rational or mod-<span class="math inline">\(p\)</span>
+(<span class="math inline">\(p=2,3,5\)</span>) affine equalizer of <span class="math inline">\(v_1,v_2,v_3\)</span> and found none, as
+Theorem <a class="ref" href="#WB-0011.022">4.11</a> predicts. The finished text was then checked
+independently by Claude Opus 5.5 at effort max (25 November 2026): every
+statement and every proof was found correct, the fact that <span class="math inline">\(\mathcal T\)</span> is not
+total was proved again by another route, and eight repairs of wording and
+citation were made, none of which changes a statement. So the proofs taken
+from the runs have been checked by models of a family other than the one
+that found them, and the arguments that are the writer’s own have been
+checked by one other model, of the writer’s family. Nothing is formalized.
+The record of every check, with model, effort and date, is in the file
+<code>CHECK_EVENTS.tsv</code> that accompanies this paper in its workbench, reached
+from <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>;
+<code>PROVENANCE.md</code> lists every contributor and says in which copy each
+citation was confirmed, and which citations are given only at the level of
+a table of contents.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-AKR">J. Adámek, V. Koubek and J. Reiterman, Embeddings into
+categories with fixed points in representations, Czechoslovak Math. J. 31(106) (1981), no. 3, 368–389.</li><li id="bib-AR">J. Adámek and J. Rosický, On sifted colimits and generalized
+varieties, Theory Appl. Categ. 8 (2001), no. 3, 33–53.</li><li id="bib-BK">A. K. Bousfield and D. M. Kan, <em>Homotopy limits,
+completions and localizations</em>, Lecture Notes in Math. 304, Springer, 1972.</li><li id="bib-EHN">D. M. Evans, J. Hubička and J. Nešetřil,
+Automorphism groups and Ramsey properties of sparse graphs, Proc. London
+Math. Soc. 119 (2019), 515–546; arXiv:1801.01165.</li><li id="bib-GJ">P. G. Goerss and J. F. Jardine, <em>Simplicial homotopy
+theory</em>, Progress in Math. 174, Birkhäuser, 1999.</li><li id="bib-Der">A. Grothendieck, <em>Les Dérivateurs</em>, manuscript,
+1990–1991; edited by M. Künzer, J. Malgoire and G. Maltsiniotis,
+<a href="https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html" class="uri">https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html</a>.</li><li id="bib-IM73">J. Isbell and B. Mitchell, Exact colimits, Bull. Amer. Math. Soc. 79 (1973), 994–996.</li><li id="bib-IM76">J. Isbell and B. Mitchell, Exact colimits and fixed points,
+Trans. Amer. Math. Soc. 220 (1976), 289–298.</li><li id="bib-JardineL8">J. F. Jardine, Lecture 08: Bisimplicial sets, homotopy
+limits and colimits, lecture notes on homotopy theory, on the author’s page,
+<a href="https://math.sci.uwo.ca/~jardine/HomTh/lecture008a.pdf" class="uri">https://math.sci.uwo.ca/~jardine/HomTh/lecture008a.pdf</a>.</li><li id="bib-CWM">S. Mac Lane, <em>Categories for the working mathematician</em>,
+second edition, Graduate Texts in Math. 5, Springer, 1998.</li><li id="bib-Quillen">D. Quillen, Higher algebraic <span class="math inline">\(K\)</span>-theory I, in
+<em>Algebraic <span class="math inline">\(K\)</span>-theory I</em>, Lecture Notes in Math. 341, Springer, 1973,
+85–147.</li><li id="bib-Rosicky">J. Rosický, On homotopy varieties, Adv. Math. 214
+(2007), 525–550; Corrigendum, Adv. Math. 259 (2014), 841–842;
+arXiv:math/0509655v2 (the corrected version, whose numbering is used here).</li><li id="bib-Seidel">J. J. Seidel, A survey of two-graphs, in <em>Colloquio
+Internazionale sulle Teorie Combinatorie (Roma, 1973)</em>, Tomo I, Atti dei
+Convegni Lincei 17, Accad. Naz. Lincei, 1976, 481–511.</li><li id="bib-Weibel">C. A. Weibel, <em>An introduction to homological
+algebra</em>, Cambridge Studies in Advanced Math. 38, Cambridge University
+Press, 1994.</li><li id="bib-Kbook">C. A. Weibel, <em>The <span class="math inline">\(K\)</span>-book: an introduction to
+algebraic <span class="math inline">\(K\)</span>-theory</em>, Graduate Studies in Math. 145, Amer. Math. Soc.,
+2013; Chapter IV is cited from the version on the author’s page,
+<a href="https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.IV.pdf" class="uri">https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.IV.pdf</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

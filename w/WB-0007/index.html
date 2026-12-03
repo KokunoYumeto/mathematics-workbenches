@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relation (IV) of Nakamura and Schneps holds on the profinite Grothendieck-Teichmüller group, with an application to the two elliptic points of the modular curve | Mathematics workbenches</title><meta name="description" content="Nakamura and Schneps (2000) defined a subgroup of the profinite Grothendieck–Teichmüller group \(\GT\) by two relations, \((\mathrm{III}&#x27;)\) and \((\mathrm{IV})\) , that hold for Galois elements; they proved that it acts on the profinite mapping class groups of all surfaces, and left open whether it"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"GT": "\\widehat{\\mathrm{GT}}", "GTz": "\\widehat{\\mathrm{GT}}_0", "Zh": "\\widehat{\\mathbf Z}", "Z": "\\mathbf Z", "Q": "\\mathbf Q", "F": "\\mathbf F", "GQ": "G_{\\mathbf Q}", "Fh": "\\widehat F", "Bh": "\\widehat B", "Rh": "\\widehat R", "Gh": "\\widehat\\Gamma", "Ad": "\\operatorname{Ad}", "Aut": "\\operatorname{Aut}", "Out": "\\operatorname{Out}", "SL": "\\operatorname{SL}", "PSL": "\\operatorname{PSL}", "GL": "\\operatorname{GL}", "per": "\\operatorname{per}", "ab": "\\mathrm{ab}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0007</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Relation (IV) of Nakamura and Schneps holds on the profinite Grothendieck–Teichmüller group,
+with an application to the two elliptic points of the modular curve</h1><p class="meta">WB-0007 · <a href="https://hexagonmath.org/2611.00940">hexagon:2611.00940</a> · <a href="https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench/tree/main/work/WB-0007/v1">source, checks and records</a> · 23 November 2026 CC0 1.0</p><p class="meta">Field: <a href="../../index.html#k-theory-and-galois-groups-workbench">K-theory and Galois groups</a></p><p class="meta">Cited by: <a href="../WB-0093/index.html">Quadratic quotients separating the profinite Grothendieck--Teichmüller group from its gentle version, on Guillot&#x27;s question, after Ihara</a>; <a href="../WB-0124/index.html">The pro-2 Grothendieck-Teichmüller group</a>; <a href="../WB-0125/index.html">Fake and arithmetical GT-shadows</a></p></div>
+<div class="abstract" data-pagefind-body><p>Nakamura and Schneps (2000) defined a subgroup of the profinite Grothendieck–Teichmüller group <span class="math inline">\(\GT\)</span> by two
+relations, <span class="math inline">\((\mathrm{III}')\)</span> and <span class="math inline">\((\mathrm{IV})\)</span>, that hold for Galois elements; they proved that it acts on the
+profinite mapping class groups of all surfaces, and left open whether it is all of <span class="math inline">\(\GT\)</span>. We prove that
+<span class="math inline">\((\mathrm{IV})\)</span> holds for every element of <span class="math inline">\(\GT\)</span>. It follows that every element of <span class="math inline">\(\GT\)</span> is the product of a Galois
+element and an element of the group <span class="math inline">\(\Lambda\)</span> of Hatcher, Lochak and Schneps, which acts on the whole tower of pure
+mapping class groups by their formulas. As an application we study a character <span class="math inline">\(\delta\)</span> with values in
+<span class="math inline">\(\mathbf F_2\)</span>, defined on the larger group given by the two- and three-cycle relations alone, which compares at
+level twelve how an element moves the two elliptic points of the modular curve. We prove that <span class="math inline">\(\delta\)</span> vanishes on
+the normalized elements of <span class="math inline">\(\GT\)</span>, so that every character extending it and trivial on Galois elements is trivial on
+<span class="math inline">\(\GT\)</span>. The proofs use the theorem of Boggi and Zalesskii on finite <span class="math inline">\(p\)</span>-subgroups of profinite completions, the
+action of Hatcher, Lochak and Schneps, and the theorem of Hoshi, Minamide and Mochizuki on the outer automorphisms
+of genus-zero configuration groups. Relation <span class="math inline">\((\mathrm{III}')\)</span> is not touched. The mathematics was produced by
+GPT-6 Astra (ChatGPT Pro mode); it was checked by Claude Fable 5.2 at effort max, which wrote this text and rewrote
+several proofs, and by Claude Opus 5.5 at effort max as second reader. No human has checked it.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The results</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Conventions</a></li><li><a href="#s-4"><span class="n">4</span> Relation (IV)</a></li><li><a href="#s-5"><span class="n">5</span> Normalization and the group <span class="math inline">\(\Lambda\)</span></a></li><li><a href="#s-6"><span class="n">6</span> The character <span class="math inline">\(\delta\)</span></a></li><li><a href="#s-7"><span class="n">7</span> Normalized elements and mapping class groups of genus one</a></li><li><a href="#s-8"><span class="n">8</span> The hexagonal self-similarity</a></li><li><a href="#s-9"><span class="n">9</span> Proof of Theorem 3</a></li><li><a href="#s-10"><span class="n">10</span> What remains open</a></li><li><a href="#s-provenance-and-checks">Provenance and checks</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The results</h2>
+<h3 id="s-the-group-and-the-question">The group and the question</h3>
+<p>Let <span class="math inline">\(\Fh_2\)</span> be the free profinite group on <span class="math inline">\(x,y\)</span>. For <span class="math inline">\(f\in\Fh_2\)</span> and elements <span class="math inline">\(a,b\)</span> of a profinite group,
+<span class="math inline">\(f(a,b)\)</span> is the image of <span class="math inline">\(f\)</span> under <span class="math inline">\(x\mapsto a\)</span>, <span class="math inline">\(y\mapsto b\)</span>. Drinfeld’s group <span class="math inline">\(\GT\)</span> [<a href="#bib-D">8</a>] consists of the pairs
+<span class="math inline">\(F=(\lambda,f)\)</span>, with <span class="math inline">\(\lambda\in\Zh^\times\)</span> and <span class="math inline">\(f\)</span> in the closed commutator subgroup of <span class="math inline">\(\Fh_2\)</span>, such that
+<span class="math inline">\(x\mapsto x^\lambda\)</span>, <span class="math inline">\(y\mapsto f^{-1}y^\lambda f\)</span> is an automorphism of <span class="math inline">\(\Fh_2\)</span> and</p>
+<ul class="l-custom">
+<li><p>(I) <span class="math inline">\(f(x,y)f(y,x)=1\)</span>;</p></li>
+<li><p>(II) <span class="math inline">\(f(x,y)x^{m}f(z,x)z^{m}f(y,z)y^{m}=1\)</span>, where <span class="math inline">\(xyz=1\)</span> and <span class="math inline">\(m=(\lambda-1)/2\)</span>;</p></li>
+<li><p>(III) the five-cycle (pentagon) relation in the pure mapping class group <span class="math inline">\(\Gh_{0,5}\)</span>.</p></li>
+</ul>
+<p>The pairs satisfying (I) and (II) form the larger group <span class="math inline">\(\GTz\)</span> of Harbater and Schneps [<a href="#bib-HS">10</a>], called the gentle
+version in [<a href="#bib-DG">7</a>]. The absolute Galois group <span class="math inline">\(\GQ\)</span> embeds in <span class="math inline">\(\GT\)</span>, with <span class="math inline">\(\lambda\)</span> the cyclotomic character
+[<a href="#bib-D">8</a>, <a href="#bib-I">14</a>]. Whether <span class="math inline">\(\GQ=\GT\)</span> is not known.</p>
+<p>Write <span class="math inline">\(B_3=\langle u,v\mid uvu=vuv\rangle\)</span>. Every <span class="math inline">\(F\in\GT\)</span> acts on the profinite braid groups <span class="math inline">\(\Bh_n\)</span>; on
+<span class="math inline">\(\Bh_3\)</span> the action is <span class="math inline">\(u\mapsto u^\lambda\)</span>, <span class="math inline">\(v\mapsto f(u^2,v^2)^{-1}v^\lambda f(u^2,v^2)\)</span>. Comparing the Galois
+actions on <span class="math inline">\(\Gh_{0,5}\)</span> and <span class="math inline">\(\Gh_{1,2}\)</span>, Nakamura found that Galois elements satisfy, in <span class="math inline">\(\Bh_3\)</span>,
+<span class="math display">\[f(u,v^4)=v^{8\rho_2}\,f(u^2,v^2)\,u^{4\rho_2}\,(uv)^{-6\rho_2},\tag{IV}\]</span>
+where <span class="math inline">\(\rho_2=\rho_2(F)\in\Zh\)</span> is defined for every <span class="math inline">\(F\in\GT\)</span> (Definition <a class="ref" href="#definition-6">6</a>) and is, for a Galois
+element, the Kummer cocycle of the roots of <span class="math inline">\(2\)</span> [<a href="#bib-NS">18</a>, §1 and Definition 5.1]. Nakamura and Schneps defined
+<span class="math inline">\(\mathrm{I}\Gamma\subset\GT\)</span> by (IV) and a second relation <span class="math inline">\((\mathrm{III}')\)</span> in <span class="math inline">\(\Gh_{0,[5]}\)</span>, proved that
+<span class="math inline">\(\GQ\subset\mathrm{I}\Gamma\)</span> and that <span class="math inline">\(\mathrm{I}\Gamma\)</span> acts on <span class="math inline">\(\Gh(\Sigma)\)</span> for every surface <span class="math inline">\(\Sigma\)</span>,
+compatibly with inclusions of subsurfaces [<a href="#bib-NS">18</a>, Theorems 1.2–1.4]; they “leave it open to settle
+(in-)equalities between consecutive terms of <span class="math inline">\(\GQ\subset\mathrm{I}\Gamma\subset\GT\)</span>” [<a href="#bib-NS">18</a>, §1]. Hatcher,
+Lochak and Schneps [<a href="#bib-HLS">11</a>] had defined the group <span class="math inline">\(\Lambda\)</span> of the <span class="math inline">\(f\)</span> with <span class="math inline">\((1,f)\in\GT\)</span> that satisfy one
+relation (R) in the mapping class group of a torus with two boundary circles, and had shown that <span class="math inline">\(\Lambda\)</span> acts on
+the tower of all pure profinite mapping class groups by explicit formulas attached to pants decompositions. In
+February 2026 Lochak, Nakamura and Schneps [<a href="#bib-LNS">16</a>] proved that all of <span class="math inline">\(\GT\)</span> acts on <span class="math inline">\(\Gh_{g,0}\)</span> and <span class="math inline">\(\Gh_{g,1}\)</span>
+for every <span class="math inline">\(g\ge1\)</span>, and wrote of the added condition that “it is unclear, however, whether the additional condition
+actually defines a proper subgroup of <span class="math inline">\(\GT\)</span>” [<a href="#bib-LNS">16</a>, §1].</p>
+<article class="stmt theorem" id="WB-0007.001"><p class="sh"><a class="num" href="#WB-0007.001">Theorem 1</a>. <a class="tag" href="../../t/WB-0007.001/index.html" title="permanent address of this statement">WB-0007.001</a></p><div class="st it"><p>Relation <span class="math inline">\((\mathrm{IV})\)</span> holds in <span class="math inline">\(\Bh_3\)</span> for every <span class="math inline">\(F=(\lambda,f)\in\GT\)</span>, with <span class="math inline">\(\rho_2=\rho_2(F)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0007.002">Theorem 2</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-18</b>, targeted proof check; Claude Fable 5.2, effort max: every step of the runs&#x27; proof confirmed</li><li><b>2026-11-23</b>, targeted proof check; Claude Opus 5.5, effort max: second reader: Section 4 every step; no error</li><li><b>2026-11-23</b>, targeted proof check; Claude Opus 5.5, effort max: main session: abelianizations and character argument recomputed</li></ul></details></article>
+<p>So the subgroup <span class="math inline">\(\mathrm{I}\Gamma\)</span> of Nakamura and Schneps is defined inside <span class="math inline">\(\GT\)</span> by <span class="math inline">\((\mathrm{III}')\)</span> alone. For
+elements with <span class="math inline">\(\lambda=1\)</span> and <span class="math inline">\(\rho_2=0\)</span> relation (IV) reads <span class="math inline">\(f(u,v^4)=f(u^2,v^2)\)</span>, and Schneps showed that this
+form implies (R) [<a href="#bib-S">19</a>, p. 670]. Call <span class="math inline">\(F\in\GT\)</span> <em>normalized</em> if <span class="math inline">\(\lambda_F=1\)</span> and <span class="math inline">\(\rho_2(F)=0\)</span>; the
+normalized elements form a closed subgroup <span class="math inline">\(\Lambda_0\)</span> of <span class="math inline">\(\GT\)</span>.</p>
+<article class="stmt theorem" id="WB-0007.002"><p class="sh"><a class="num" href="#WB-0007.002">Theorem 2</a>. <a class="tag" href="../../t/WB-0007.002/index.html" title="permanent address of this statement">WB-0007.002</a></p><div class="st it"><p>Every <span class="math inline">\(F\in\GT\)</span> is a product <span class="math inline">\(F=F_*\sigma\)</span> with <span class="math inline">\(\sigma\in\GQ\)</span> and <span class="math inline">\(F_*=(1,f_*)\)</span> normalized, and <span class="math inline">\(f_*\in\Lambda\)</span>
+for every normalized element. Thus <span class="math inline">\(\GT=\Lambda_0\cdot\GQ\)</span> with <span class="math inline">\(\Lambda_0\subset\Lambda\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0007.001">Theorem 1</a>. <b>Used by:</b> <a href="#WB-0007.004">Corollary 4</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-18</b>, targeted proof check; Claude Fable 5.2, effort max: every step of the runs&#x27; proof confirmed</li><li><b>2026-11-23</b>, targeted proof check; Claude Opus 5.5, effort max: second reader: decomposition checked against Nakamura-Schneps section 1 and Definition 5.1</li><li><b>2026-11-23</b>, targeted proof check; Claude Opus 5.5, effort max: main session: the Kummer image 2Z-hat and the normalization checked</li></ul></details></article>
+<p>Before this, the elements of <span class="math inline">\(\Lambda\)</span> known explicitly were Galois: <span class="math inline">\(\Lambda\)</span> contains the absolute Galois group
+of the field generated by all roots of unity and all roots of <span class="math inline">\(2\)</span> [<a href="#bib-HLS">11</a>, p. 3]. Theorem <a class="ref" href="#WB-0007.002">2</a> says
+that, up to Galois elements, every element of <span class="math inline">\(\GT\)</span> acts on the whole pure tower by the formulas of [<a href="#bib-HLS">11</a>].</p>
+<h3 id="s-the-application">The application</h3>
+<p>The modular group <span class="math inline">\(B=B_3/\langle(uv)^3\rangle\cong C_2*C_3\)</span> is the orbifold fundamental group of the moduli of
+elliptic curves up to <span class="math inline">\(\pm1\)</span>, based at the cusp. Put <span class="math inline">\(s=uvu\)</span>, <span class="math inline">\(r=uv\)</span>; they generate the stabilizers of the two
+elliptic points, the curves <span class="math inline">\(y^2=x^3-x\)</span> and <span class="math inline">\(y^2=x^3+1\)</span> with complex multiplication by <span class="math inline">\(\Z[i]\)</span> and <span class="math inline">\(\Z[\omega]\)</span>.
+An element <span class="math inline">\(F=(1,f)\)</span> of <span class="math inline">\(\GTz\)</span> acts on <span class="math inline">\(\Bh\)</span> and sends <span class="math inline">\(s\)</span> and <span class="math inline">\(r\)</span> to conjugates
+<span class="math inline">\(\beta s\beta^{-1}\)</span> and <span class="math inline">\(ArA^{-1}\)</span> by unique elements <span class="math inline">\(\beta,A\)</span> of the pure subgroup
+<span class="math inline">\(\Fh=\overline{\langle u^2,v^2\rangle}\)</span>. On a subgroup <span class="math inline">\(H_0\)</span> of index at most three in the elements with
+<span class="math inline">\(\lambda=1\)</span>, the images of these two <em>frames</em> in <span class="math inline">\(\PSL_2(\Z/12)\)</span> define two characters <span class="math inline">\(a_2,a_3:H_0\to\F_2\)</span> and
+<span class="math inline">\(\delta=a_2+a_3\)</span> (Section <a class="ref" href="#s-6">6</a>). Normalized elements lie in <span class="math inline">\(H_0\)</span>.</p>
+<article class="stmt theorem" id="WB-0007.003"><p class="sh"><a class="num" href="#WB-0007.003">Theorem 3</a>. <a class="tag" href="../../t/WB-0007.003/index.html" title="permanent address of this statement">WB-0007.003</a></p><div class="st it"><p><span class="math inline">\(\delta(F)=0\)</span> for every normalized <span class="math inline">\(F\in\GT\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 1 computation or formal certificate, 2 targeted proof check</summary><ul><li><b>2026-11-21</b>, independent re-proof; Claude Fable 5.2, effort max: the final computation re-proved</li><li><b>2026-11-22</b>, computation or formal certificate; Claude Opus 5.5, effort max: parity computation exhaustive over Z/12, own program</li><li><b>2026-11-23</b>, targeted proof check; Claude Fable 5.2, effort max: the chain behind the hexagonal self-similarity checked</li><li><b>2026-11-23</b>, targeted proof check; Claude Opus 5.5, effort max: second reader: Section 8 and the rewritten proofs; no error</li></ul></details></article>
+<article class="stmt corollary" id="WB-0007.004"><p class="sh"><a class="num" href="#WB-0007.004">Corollary 4</a>. <a class="tag" href="../../t/WB-0007.004/index.html" title="permanent address of this statement">WB-0007.004</a></p><div class="st it"><p>Let <span class="math inline">\(\Delta:\GT\to\F_2\)</span> be a homomorphism that is trivial on <span class="math inline">\(\GQ\)</span> and equal to <span class="math inline">\(\delta\)</span> on <span class="math inline">\(\Lambda_0\)</span>. Then
+<span class="math inline">\(\Delta=0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0007.002">Theorem 2</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-23</b>, targeted proof check; Claude Opus 5.5, effort max: second reader: correct as stated, with its hypothesis</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By Theorem <a class="ref" href="#WB-0007.002">2</a>, <span class="math inline">\(\Delta(F)=\Delta(F_*)+\Delta(\sigma)=\delta(F_*)=0\)</span>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-what-it-means-and-what-is-not-proved-here">What it means, and what is not proved here</h3>
+<p>In arithmetic terms the two bits compare two descriptions of one field. For a Galois element with <span class="math inline">\(\lambda=1\)</span> both
+record the sign by which it moves <span class="math inline">\((3/4)^{1/4}\)</span>: this number generates the <span class="math inline">\(4\)</span>-division field of the curve with
+<span class="math inline">\(j=0\)</span> and the field of the <span class="math inline">\(x\)</span>-coordinates of the <span class="math inline">\(3\)</span>-division points of the curve with <span class="math inline">\(j=1728\)</span>, over the
+cyclotomic field. This description, the existence of a continuous character <span class="math inline">\(\Delta\)</span> of all of <span class="math inline">\(\GTz\)</span> that
+restricts to <span class="math inline">\(\delta\)</span> and vanishes on <span class="math inline">\(\GQ\)</span>, and the existence of an element of <span class="math inline">\(\GTz\)</span> on which it is <span class="math inline">\(1\)</span>, are
+results of the longer text behind this note (see “Provenance and checks”). <em>They are cited from that text and
+have not been refereed; they are not proved here and are not used in the proofs of Theorems
+<a class="ref" href="#WB-0007.001">1</a>–<a class="ref" href="#WB-0007.003">3</a>.</em> Of the facts behind them, only the equality of the second of the two fields with
+<span class="math inline">\(\Q(i,(3/4)^{1/4})\)</span> has been verified independently. Granting them, Corollary <a class="ref" href="#WB-0007.004">4</a>
+says: the two frames at the elliptic points can disagree on the hexagon group, and the pentagon relation forces
+them to agree. The inclusion <span class="math inline">\(\GT\subsetneq\GTz\)</span> itself is known; what is new is an explicit level-twelve character
+that separates them, with this meaning.</p>
+<h3 id="s-credit">Credit</h3>
+<p>Relation (IV) is Nakamura’s, and the group it defines with <span class="math inline">\((\mathrm{III}')\)</span> is Nakamura and Schneps’s; that Galois
+elements satisfy it is their theorem [<a href="#bib-NS">18</a>, §1]. The group <span class="math inline">\(\Lambda\)</span>, the relation (R) and the action through
+the complex of pants decompositions are due to Hatcher, Lochak and Schneps [<a href="#bib-HLS">11</a>]. The implication from the
+normalized relation (IV) to (R) is Schneps’s [<a href="#bib-S">19</a>, p. 670]. What is added here is the passage from Galois
+elements to all of <span class="math inline">\(\GT\)</span> in Theorem <a class="ref" href="#WB-0007.001">1</a>, its consequence Theorem <a class="ref" href="#WB-0007.002">2</a>, and
+Theorem <a class="ref" href="#WB-0007.003">3</a>. The proofs rest on three theorems of others: the theorem of Boggi and Zalesskii that a
+finite <span class="math inline">\(p\)</span>-subgroup of the profinite completion of a mapping class group of genus at most two is conjugate into the
+discrete group, with the expected normalizer [<a href="#bib-BZ">5</a>]; the action of <span class="math inline">\(\Lambda\)</span> [<a href="#bib-HLS">11</a>]; and the theorem of
+Hoshi, Minamide and Mochizuki that <span class="math inline">\(\Out(\Gh_{0,m})=\GT\times\mathfrak S_m\)</span> for <span class="math inline">\(m\ge5\)</span>
+[<a href="#bib-HMM">13</a>, Corollary C].</p>
+<h3 id="s-context">Context</h3>
+<p>The idea of reading relations of <span class="math inline">\(\GT\)</span> off special loci of moduli spaces, where curves have automorphisms, is that
+of [<a href="#bib-S">19</a>], where (IV) and <span class="math inline">\((\mathrm{III}')\)</span> are derived from one special morphism for the elements that respect
+it; the action of <span class="math inline">\(\GT\)</span> on torsion of genus-zero mapping class groups was studied by Collas [<a href="#bib-Co">6</a>]. Our proof
+of Theorem <a class="ref" href="#WB-0007.001">1</a> is of this kind, with the theorem of [<a href="#bib-BZ">5</a>] supplying, for every element of <span class="math inline">\(\GT\)</span>, the
+conjugation that the earlier works assume. The results of [<a href="#bib-LNS">16</a>] concern the groups with at most one marked
+point and all of <span class="math inline">\(\GT\)</span>, without the compatibility with subsurfaces; they neither use nor imply (IV), and
+Theorem <a class="ref" href="#WB-0007.002">2</a> does not give their theorem. Basualdo Bonatto and Robertson [<a href="#bib-BBR">3</a>] build a modular
+operad of mapping class groupoids on which the subgroup of Nakamura and Schneps acts after completion; by
+Theorem <a class="ref" href="#WB-0007.001">1</a> that subgroup is cut out by <span class="math inline">\((\mathrm{III}')\)</span> alone. We know of no earlier statement of
+Theorems <a class="ref" href="#WB-0007.001">1</a>–<a class="ref" href="#WB-0007.003">3</a>; a search of arXiv and of Hexagon on 23 November 2026 found none.</p>
+<h3 id="s-scope">Scope</h3>
+<p>We do not decide whether <span class="math inline">\((\mathrm{III}')\)</span> holds on <span class="math inline">\(\GT\)</span>, whether <span class="math inline">\(\Lambda_0\cdot\GQ\)</span> acts on the tower as one
+group (the question of [<a href="#bib-LNS">16</a>, §8]), or whether <span class="math inline">\(\GQ=\GT\)</span>.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p><em>The difficulty.</em> Relation (IV) compares <span class="math inline">\(f\)</span> on a half twist and a full twist, <span class="math inline">\(f(u,v^4)\)</span> against
+<span class="math inline">\(f(u^2,v^2)\)</span>. For Galois elements it expresses that two maps between moduli spaces are defined over <span class="math inline">\(\Q\)</span>. An
+element of <span class="math inline">\(\GT\)</span> is only an automorphism of profinite groups, and such maps are not part of the structure it is
+known to respect.</p>
+<p><em>The idea.</em> Use a locus where curves have automorphisms. In the moduli of ten points on the sphere, the
+configurations invariant under the Klein four-group <span class="math inline">\(\{\pm t^{\pm1}\}\)</span> form a thrice-punctured sphere. This locus
+maps to the moduli of four points in two unordered pairs in two ways, by remembering two different quartets, and the
+two maps differ by an automorphism <span class="math inline">\(S\)</span> of the target that exchanges a half-twist cusp with a full-twist cusp. An
+element <span class="math inline">\(F\)</span> of <span class="math inline">\(\GT\)</span> acts on <span class="math inline">\(\Gh_{0,[10]}\)</span>. By the theorem of Boggi and Zalesskii the image of the four-group is
+conjugate to a discrete four-group, hence, after a correction that both forgetting maps kill, equal to it; <span class="math inline">\(F\)</span> then
+acts on its centralizer, compatibly with both maps. So the standard action on the four-point group commutes with
+<span class="math inline">\(S\)</span> up to an inner automorphism (Proposition <a class="ref" href="#proposition-8">8</a>). Centralizers in a free product turn this into one
+equation, and abelianization on a subgroup of index two gives (IV) with a coefficient <span class="math inline">\(c\)</span>; a second character
+computation shows <span class="math inline">\(c=\rho_2\)</span> (Section <a class="ref" href="#s-4">4</a>).</p>
+<p><em>From (IV) to the tower.</em> Multiplying by a Galois element makes <span class="math inline">\(\lambda=1\)</span> and <span class="math inline">\(\rho_2=0\)</span>; Schneps’s
+computation gives (R), so the action of [<a href="#bib-HLS">11</a>] is available (Section <a class="ref" href="#s-5">5</a>). We extend it to mapping
+classes that permute marked points and check that it commutes with forgetting a point (Section <a class="ref" href="#s-7">7</a>).</p>
+<p><em>The character.</em> For Theorem <a class="ref" href="#WB-0007.003">3</a> the same method is used in genus one, twice. The translations by
+points of order three form a group <span class="math inline">\(C_3^2\)</span> in the mapping class group of a torus with nine marked points; its
+normalizer contains a copy of <span class="math inline">\(\SL_2(\Z)\)</span>, on which a normalized <span class="math inline">\(F\)</span> acts as on <span class="math inline">\(\Gh_{1,1}\)</span>. Dividing by the
+elliptic involution and forgetting three branch points leads to a sphere with five marked points, and the double
+cover branched at the images of the points of order three is again a torus with two marked points. A classical
+identity makes this torus the curve <span class="math inline">\(y^2=x^3+1\)</span>, whatever the curve one starts from: the modular orbifold is
+identified with the quotient of the punctured hexagonal curve by its automorphism group <span class="math inline">\(\mu_6\)</span>. So <span class="math inline">\(F\)</span> acts
+compatibly on the modular group and on a subgroup <span class="math inline">\(G_3\)</span> of <span class="math inline">\(\Gh_{1,2}\)</span> isomorphic to it
+(Proposition <a class="ref" href="#proposition-18">18</a>). Under this isomorphism the frame of <span class="math inline">\(F\)</span> at the point of order three becomes a
+six-fold symmetry of a lattice, the frame at the point of order two a translation, and the two bits are read off
+the same matrix modulo <span class="math inline">\(4\)</span> and modulo <span class="math inline">\(3\)</span> (Section <a class="ref" href="#s-9">9</a>). The hypothesis <span class="math inline">\(\rho_2=0\)</span> is used to have the
+action of [<a href="#bib-HLS">11</a>]; the pentagon is used through [<a href="#bib-HLS">11</a>] and [<a href="#bib-HMM">13</a>].</p>
+<h2 id="s-3"><span class="n">3</span> Conventions</h2>
+<h3 id="s-groups">Groups</h3>
+<p>Completions are profinite completions; <span class="math inline">\(\overline{X}\)</span> is the closure of <span class="math inline">\(X\)</span>. We multiply in <span class="math inline">\(\GTz\)</span> so that
+<span class="math inline">\(F\mapsto\Phi_F\)</span> is a homomorphism, where <span class="math inline">\(\Phi_F(x)=x^\lambda\)</span>, <span class="math inline">\(\Phi_F(y)=f^{-1}y^\lambda f\)</span>. For
+<span class="math inline">\(\sigma\in\GQ\)</span>, <span class="math inline">\(\lambda\)</span> is the cyclotomic character. <span class="math inline">\(\Gamma_{g,[n]}\)</span> is the mapping class group of an oriented
+surface of genus <span class="math inline">\(g\)</span> with <span class="math inline">\(n\)</span> marked points, which may be permuted; <span class="math inline">\(\Gamma_{g,n}\)</span> is its pure subgroup. A subscript
+such as <span class="math inline">\([9]+[3]\)</span> means that two sets of marked points are preserved separately.</p>
+<h3 id="s-braids">Braids</h3>
+<p><span class="math inline">\(B_n\)</span> has generators <span class="math inline">\(\sigma_1,\dots,\sigma_{n-1}\)</span>; in <span class="math inline">\(B_3\)</span> we write <span class="math inline">\(u,v\)</span>, and in <span class="math inline">\(B_4\)</span> we write <span class="math inline">\(a,b,c\)</span>. Put
+<span class="math inline">\(y_i=\sigma_{i-1}\cdots\sigma_1^2\cdots\sigma_{i-1}\)</span>. We use the following known facts.</p>
+<ul class="l-custom">
+<li><p>(B1) For <span class="math inline">\(F\in\GTz\)</span> the formulas <span class="math inline">\(u\mapsto u^\lambda\)</span>, <span class="math inline">\(v\mapsto f(u^2,v^2)^{-1}v^\lambda f(u^2,v^2)\)</span> define an
+automorphism <span class="math inline">\(\Phi_F\)</span> of <span class="math inline">\(\Bh_3\)</span>, with <span class="math inline">\(\Phi_F((uv)^3)=(uv)^{3\lambda}\)</span> [<a href="#bib-LS">17</a>, <a href="#bib-HS">10</a>].</p></li>
+<li><p>(B2) For <span class="math inline">\(F\in\GT\)</span> and <span class="math inline">\(n\ge3\)</span> the formulas <span class="math inline">\(\sigma_1\mapsto\sigma_1^\lambda\)</span>,
+<span class="math inline">\(\sigma_i\mapsto f(y_i,\sigma_i^2)^{-1}\sigma_i^\lambda f(y_i,\sigma_i^2)\)</span> define an automorphism <span class="math inline">\(A_F\)</span> of <span class="math inline">\(\Bh_n\)</span>
+[<a href="#bib-D">8</a>, <a href="#bib-LS">17</a>], [<a href="#bib-LNS">16</a>, Theorem 2.1]. It induces the identity on permutations and descends to the quotient
+<span class="math inline">\(\Gh_{0,[n]}\)</span> and to the quotient by the centre, which is the stabilizer of one point in <span class="math inline">\(\Gh_{0,[n+1]}\)</span>.</p></li>
+<li><p>(B3) <em>Forgetting.</em> Let <span class="math inline">\(M_S\subset\Gamma_{0,[n]}\)</span> be the stabilizer of a set <span class="math inline">\(S\)</span> of marked points and
+<span class="math inline">\(p_S:M_S\to\Gamma_{0,[S]}\)</span> the map forgetting the others. For <span class="math inline">\(F\in\GT\)</span> there is a pure <span class="math inline">\(g\in\Gh_{0,S}\)</span> with
+<span class="math inline">\(p_S\circ A_F=\Ad(g)\circ A_F\circ p_S\)</span> on <span class="math inline">\(\widehat M_S\)</span>.</p></li>
+</ul>
+<p>For (B3), see [<a href="#bib-HS">10</a>, §3.1]; the proof is short. If <span class="math inline">\(S\)</span> is the set of the first <span class="math inline">\(k\)</span> strands, <span class="math inline">\(p_S\)</span> is induced by
+deleting the last <span class="math inline">\(n-k\)</span> strands of braids that preserve the first <span class="math inline">\(k\)</span>; this group is generated by the <span class="math inline">\(\sigma_i\)</span>
+with <span class="math inline">\(i\ne k\)</span> and by <span class="math inline">\(\sigma_k^2\)</span>. For <span class="math inline">\(i&lt;k\)</span> the formula for <span class="math inline">\(A_F(\sigma_i)\)</span> is the same word in <span class="math inline">\(\Bh_k\)</span>; for <span class="math inline">\(i&gt;k\)</span>,
+and for <span class="math inline">\(\sigma_k^2\)</span>, the generator dies and its image under <span class="math inline">\(A_F\)</span>, a conjugate of a power of it by a pure braid,
+dies too. So <span class="math inline">\(p_S\)</span> commutes with <span class="math inline">\(A_F\)</span>. In general conjugate <span class="math inline">\(S\)</span> to the first <span class="math inline">\(k\)</span> strands by a braid <span class="math inline">\(b\)</span>, and note
+that <span class="math inline">\(A_F(b)b^{-1}\)</span> is pure.</p>
+<ul class="l-custom">
+<li><p>(F) <em>Completion of a free normal subgroup.</em> Let <span class="math inline">\(\Pi\)</span> be a normal subgroup of a group <span class="math inline">\(A\)</span> that is free
+of finite rank <span class="math inline">\(r\ge2\)</span>. Then the profinite topology of <span class="math inline">\(A\)</span> induces the full profinite topology on <span class="math inline">\(\Pi\)</span>, and
+<span class="math inline">\(1\to\widehat\Pi\to\widehat A\to\widehat{A/\Pi}\to1\)</span> is exact; see also [<a href="#bib-A">1</a>].</p></li>
+</ul>
+<p>For (F), let <span class="math inline">\(N\)</span> be a characteristic subgroup of finite index of <span class="math inline">\(\Pi\)</span>, <span class="math inline">\(D=\Pi/N\)</span>, <span class="math inline">\(\ell\)</span> a prime larger than
+<span class="math inline">\(|D|(r-1)\)</span>, and <span class="math inline">\(N_1=[N,N]N^\ell\)</span>. On the cover with group <span class="math inline">\(D\)</span> of a rose with <span class="math inline">\(r\)</span> petals, a nontrivial element of
+<span class="math inline">\(D\)</span> has trace <span class="math inline">\(0\)</span> on the cellular chains, hence trace <span class="math inline">\(1\)</span> on <span class="math inline">\(N/N_1=H_1(N,\F_\ell)\)</span>, whose dimension
+<span class="math inline">\(1+|D|(r-1)\)</span> is not <span class="math inline">\(1\)</span> modulo <span class="math inline">\(\ell\)</span>. So <span class="math inline">\(D\)</span> acts faithfully on <span class="math inline">\(N/N_1\)</span>, the centre of <span class="math inline">\(\Pi/N_1\)</span> has trivial image
+in <span class="math inline">\(D\)</span>, and the kernel of the finite quotient <span class="math inline">\(A\to\Aut(\Pi/N_1)\)</span> meets <span class="math inline">\(\Pi\)</span> inside <span class="math inline">\(N\)</span>.</p>
+<h3 id="s-the-modular-group-frames-and">The modular group, frames and <span class="math inline">\(\rho_2\)</span></h3>
+<p>Let <span class="math inline">\(B=B_3/\langle(uv)^3\rangle\)</span>, <span class="math inline">\(s=uvu\)</span>, <span class="math inline">\(r=uv\)</span>, <span class="math inline">\(\tau=sr\)</span>. Then <span class="math inline">\(s^2=r^3=1\)</span>, <span class="math inline">\(B=\langle s\rangle*\langle
+r\rangle\)</span> and <span class="math inline">\(\tau=u^{-1}\)</span>. The elements <span class="math inline">\(x=u^2\)</span>, <span class="math inline">\(y=v^2\)</span> freely generate the kernel <span class="math inline">\(F\)</span> of <span class="math inline">\(B\to\mathfrak S_3\)</span>,
+and <span class="math inline">\(sxs^{-1}=y\)</span>. We identify <span class="math inline">\(\Fh\)</span> with <span class="math inline">\(\Fh_2\)</span>; by (B1) every <span class="math inline">\(F\in\GTz\)</span> acts on
+<span class="math inline">\(\Bh=\widehat{C_2}\amalg\widehat{C_3}\)</span>, by the identity on <span class="math inline">\(\mathfrak S_3\)</span> and by <span class="math inline">\(\Phi_F\)</span> on <span class="math inline">\(\Fh\)</span>. Let
+<span class="math inline">\(\vartheta=\Ad(s)|_{\Fh}\)</span>, which exchanges <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.</p>
+<p>We use the theorem of Herfort and Ribes [<a href="#bib-HR">12</a>]: in a free profinite product <span class="math inline">\(G_1\amalg G_2\)</span>, every finite
+subgroup is conjugate into a factor, and the centralizer of a nontrivial element of a factor lies in that factor.
+In particular <span class="math inline">\(C_{\Bh}(s)=\langle s\rangle\)</span>, <span class="math inline">\(C_{\Bh}(r)=\langle r\rangle\)</span>, and
+<span class="math inline">\(C_{\Fh}(y)=\overline{\langle y\rangle}\)</span>.</p>
+<article class="stmt lemma" id="lemma-5"><p class="sh"><a class="num" href="#lemma-5">Lemma 5</a>.</p><div class="st it"><p>Let <span class="math inline">\(F\in\GTz\)</span>. There is a unique <span class="math inline">\(\beta_F\in\Fh\)</span> with <span class="math inline">\(\Phi_F(s)=\beta_Fs\beta_F^{-1}\)</span>. If <span class="math inline">\(\lambda_F=1\)</span> there is
+a unique <span class="math inline">\(A_F\in\Fh\)</span> with <span class="math inline">\(\Phi_F(r)=A_FrA_F^{-1}\)</span>. Moreover <span class="math inline">\(\beta_{FG}=\Phi_F(\beta_G)\beta_F\)</span>, and
+<span class="math inline">\(A_{FG}=\Phi_F(A_G)A_F\)</span> when <span class="math inline">\(\lambda_F=\lambda_G=1\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+<span class="math inline">\(\Phi_F(s)\)</span> has order two, so it is <span class="math inline">\(gsg^{-1}\)</span> for some <span class="math inline">\(g\in\Bh\)</span>. Since <span class="math inline">\(\Phi_F\)</span> is the identity on <span class="math inline">\(\mathfrak
+S_3\)</span>, the image of <span class="math inline">\(g\)</span> commutes with that of <span class="math inline">\(s\)</span>, so <span class="math inline">\(g\)</span> or <span class="math inline">\(gs\)</span> lies in <span class="math inline">\(\Fh\)</span>. Uniqueness holds because
+<span class="math inline">\(C_{\Bh}(s)\cap\Fh=1\)</span>. If <span class="math inline">\(\lambda=1\)</span>, <span class="math inline">\(\Phi_F\)</span> is the identity on <span class="math inline">\(B^{\ab}=\Z/6\)</span>, where <span class="math inline">\(r\ne r^{-1}\)</span>; so the
+element <span class="math inline">\(\Phi_F(r)\)</span> of order three is conjugate to <span class="math inline">\(r\)</span>, and the same argument applies. The product formulas follow
+from uniqueness.</p>
+<p class="qed">□</p></div>
+<article class="stmt definition" id="definition-6"><p class="sh"><a class="num" href="#definition-6">Definition 6</a>.</p><div class="st"><p>For <span class="math inline">\(F\in\GTz\)</span>, <span class="math inline">\(\rho_2(F)\in\Zh\)</span> is defined by <span class="math inline">\([\beta_F^{-1}]=(\rho_2(F),\rho_2(F))\)</span> in
+<span class="math inline">\(\Fh^{\ab}=\Zh x\oplus\Zh y\)</span>.</p>
+</div></article>
+<article class="stmt lemma" id="lemma-7"><p class="sh"><a class="num" href="#lemma-7">Lemma 7</a>.</p><div class="st it"><p><span class="upright">(a)</span> <span class="math inline">\(f=\vartheta(\beta_F)\beta_F^{-1}\)</span>; so <span class="math inline">\(g_F=\beta_F^{-1}\)</span> satisfies <span class="math inline">\(f(x,y)=g_F(y,x)^{-1}g_F(x,y)\)</span>, the
+class of <span class="math inline">\(\beta_F^{-1}\)</span> is of the form <span class="math inline">\((\rho,\rho)\)</span>, and <span class="math inline">\(\rho_2\)</span> is the coefficient of [<a href="#bib-NS">18</a>, Definition 5.1].
+<span class="upright">(b)</span> <span class="math inline">\(\rho_2(FG)=\rho_2(F)+\lambda_F\rho_2(G)\)</span>.
+<span class="upright">(c)</span> If <span class="math inline">\(\lambda_F=1\)</span> then <span class="math inline">\(\rho_2(F)\in2\Zh\)</span>.
+<span class="upright">(d)</span> For <span class="math inline">\(\sigma\in\GQ\)</span>, <span class="math inline">\(\rho_2(\sigma)\)</span> is the Kummer cocycle <span class="math inline">\(\kappa_2\)</span> of the positive roots of <span class="math inline">\(2\)</span>:
+<span class="math inline">\(\sigma(2^{1/n})=\zeta_n^{\kappa_2(\sigma)}2^{1/n}\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+(a) From <span class="math inline">\(y=sxs^{-1}\)</span> we get
+<span class="math inline">\(\Phi_F(y)=\beta s\beta^{-1}x^\lambda\beta s^{-1}\beta^{-1}
+=\beta\vartheta(\beta)^{-1}y^\lambda\vartheta(\beta)\beta^{-1}\)</span>. Comparing with <span class="math inline">\(f^{-1}y^\lambda f\)</span>, the element
+<span class="math inline">\(f\beta\vartheta(\beta)^{-1}\)</span> centralizes <span class="math inline">\(y^\lambda\)</span>, so it is <span class="math inline">\(y^e\)</span> for some <span class="math inline">\(e\in\Zh\)</span>. Abelianizing, with
+<span class="math inline">\([\beta]=(b_1,b_2)\)</span> and <span class="math inline">\([f]=0\)</span>, gives <span class="math inline">\((b_1-b_2,b_2-b_1)=(0,e)\)</span>; so <span class="math inline">\(b_1=b_2\)</span> and <span class="math inline">\(e=0\)</span>.
+(b) <span class="math inline">\(\Phi_F\)</span> acts on <span class="math inline">\(\Fh^{\ab}\)</span> by <span class="math inline">\(\lambda_F\)</span>; apply Lemma <a class="ref" href="#lemma-5">5</a>.
+(c) In the quotient of <span class="math inline">\(\Fh\)</span> of nilpotency class two, relation (II) with <span class="math inline">\(\lambda=1\)</span> gives <span class="math inline">\([x,y]^{3e}=1\)</span> for
+<span class="math inline">\(f=[x,y]^e\)</span>, so <span class="math inline">\(f=1\)</span> there. Writing <span class="math inline">\(g_F=x^\rho y^\rho[x,y]^d\)</span> one finds
+<span class="math inline">\(g_F(y,x)^{-1}g_F(x,y)=[x,y]^{\rho^2+2d}\)</span>, so <span class="math inline">\(\rho^2\in2\Zh\)</span>.
+(d) This is [<a href="#bib-NS">18</a>, §5, after Definition 5.1].</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Relation (IV)</h2>
+<h3 id="s-the-coloured-four-point-group">The coloured four-point group</h3>
+<p>Let <span class="math inline">\(R_0=\langle d,z\mid(zd)^2=1\rangle\)</span> and <span class="math inline">\(R=\widehat{R_0}\)</span>. With <span class="math inline">\(a=zd\)</span> we have
+<span class="math inline">\(R_0=\langle a\rangle*\langle d\rangle\cong C_2*\Z\)</span>. The map <span class="math inline">\(\iota_0:d\mapsto u\)</span>, <span class="math inline">\(z\mapsto v^2\)</span> identifies <span class="math inline">\(R_0\)</span>
+with the subgroup of index three of <span class="math inline">\(B\)</span> that is the image of <span class="math inline">\(J=\langle u,v^2\rangle\subset B_3\)</span>; one has
+<span class="math inline">\((uv^2)^2=(uv)^3\)</span>, and <span class="math inline">\(J\)</span> has the presentation <span class="math inline">\(\langle u,z\mid(uz)^2=(zu)^2\rangle\)</span>. Geometrically <span class="math inline">\(R_0\)</span> is the
+orbifold fundamental group of the moduli <span class="math inline">\(\mathcal R\)</span> of four points on the sphere in two unordered pairs: for
+the quartet <span class="math inline">\(\{0,\infty\},\{t,1/t\}\)</span> the coordinate is <span class="math inline">\(w=t^2+t^{-2}\)</span>, and <span class="math inline">\(\mathcal R\)</span> is the <span class="math inline">\(w\)</span>-line with a cusp
+at <span class="math inline">\(w=\infty\)</span>, where points of different pairs meet, a cusp at <span class="math inline">\(w=2\)</span>, where the two points of a pair meet, and a
+point of order two at <span class="math inline">\(w=-2\)</span>. The loops <span class="math inline">\(z\)</span> and <span class="math inline">\(d\)</span> go around <span class="math inline">\(\infty\)</span> and <span class="math inline">\(2\)</span>. In terms of mapping classes, <span class="math inline">\(R_0\)</span>
+is the group of classes of the four-pointed sphere preserving each pair, modulo the class that flips both pairs;
+it is the image of that group in <span class="math inline">\(\Gamma_{0,[4]}/V=B\)</span>, where <span class="math inline">\(V\)</span> is the normal four-group.</p>
+<p>By (B1), <span class="math inline">\(F\in\GTz\)</span> acts on <span class="math inline">\(R\)</span> through <span class="math inline">\(\iota_0\)</span>:
+<span class="math display">\[\Phi_R(d)=d^\lambda,\qquad \Phi_R(z)=h\,z^\lambda h^{-1},\qquad h=f(z,d^2).\]</span>
+For <span class="math inline">\(F\in\GT\)</span> this is the action induced by <span class="math inline">\(A_F\)</span> on <span class="math inline">\(\Gh_{0,[4]}\)</span>, because the projection of the sphere braid
+group on four strands to <span class="math inline">\(B\)</span> sends <span class="math inline">\((\sigma_1,\sigma_2,\sigma_3)\)</span> to <span class="math inline">\((u,v,u)\)</span> and <span class="math inline">\(f(vu^2v,u^2)=1\)</span> in <span class="math inline">\(\Bh\)</span>. Let
+<span class="math inline">\(S\)</span> be the automorphism of <span class="math inline">\(R_0\)</span> exchanging <span class="math inline">\(d\)</span> and <span class="math inline">\(z\)</span>.</p>
+<article class="stmt proposition" id="proposition-8"><p class="sh"><a class="num" href="#proposition-8">Proposition 8</a>.</p><div class="st it"><p>For every <span class="math inline">\(F\in\GT\)</span> there is <span class="math inline">\(g_0\in R\)</span> with <span class="math inline">\(S\Phi_RS=\Ad(g_0)\Phi_R\)</span>.</p>
+</div></article>
+<p>The proof occupies the next three subsections.</p>
+<h3 id="s-finite-subgroups">Finite <span class="math inline">\(p\)</span>-subgroups</h3>
+<article class="stmt lemma" id="lemma-9"><p class="sh"><a class="num" href="#lemma-9">Lemma 9</a>.</p><div class="st it"><p>Let <span class="math inline">\(\Gamma\)</span> be a subgroup of finite index of a mapping class group <span class="math inline">\(\Gamma_{g,[n]}\)</span> with <span class="math inline">\(g\le2\)</span> and <span class="math inline">\(2g-2+n&gt;0\)</span>,
+let <span class="math inline">\(P\)</span> be a normal subgroup of finite index of <span class="math inline">\(\Gamma\)</span>, and let <span class="math inline">\(H\subset\Gamma\)</span> be a finite <span class="math inline">\(p\)</span>-group with
+<span class="math inline">\(H\cap P=1\)</span>.</p>
+<ul class="l-custom">
+<li><p>(a) Let <span class="math inline">\(\alpha\)</span> be a continuous automorphism of <span class="math inline">\(\widehat\Gamma\)</span> that preserves <span class="math inline">\(\widehat P\)</span> and induces the
+identity on <span class="math inline">\(\Gamma/P\)</span>. Then there are <span class="math inline">\(e\in\widehat P\)</span> and a homomorphism <span class="math inline">\(h\mapsto h'\)</span> from <span class="math inline">\(H\)</span> to <span class="math inline">\(\Gamma\)</span> with
+<span class="math inline">\(h'\in Ph\)</span> and <span class="math inline">\(\alpha(h)=eh'e^{-1}\)</span> for all <span class="math inline">\(h\in H\)</span>.</p></li>
+<li><p>(b) <span class="math inline">\(N_{\widehat\Gamma}(H)=\overline{N_\Gamma(H)}\)</span> and <span class="math inline">\(C_{\widehat\Gamma}(H)=\overline{C_\Gamma(H)}\)</span>.</p></li>
+</ul>
+<p>The same holds for a group <span class="math inline">\(\Gamma=K\rtimes H\)</span> when <span class="math inline">\(K\)</span> has a subgroup of finite index that is an iterated
+extension of finitely generated free groups.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Mapping class groups of genus at most two, and hence their subgroups of finite index, are good and of finite
+virtual cohomological type, so the theorem of Boggi and Zalesskii applies to them: every finite <span class="math inline">\(p\)</span>-subgroup of the
+completion is conjugate to a subgroup of the discrete group, and normalizers of finite <span class="math inline">\(p\)</span>-subgroups of the
+discrete group are the closures of the discrete normalizers [<a href="#bib-BZ">5</a>, Theorem A and the theorem on hyperelliptic
+mapping class groups of the last section]. The groups <span class="math inline">\(K\rtimes H\)</span> of the last sentence satisfy the same
+hypotheses. (a) Apply this to the group <span class="math inline">\(PH=P\rtimes H\)</span>, whose completion is <span class="math inline">\(\widehat P\rtimes H\)</span> and contains
+<span class="math inline">\(\alpha(H)\)</span>: there are <span class="math inline">\(g=e h_0\)</span>, with <span class="math inline">\(e\in\widehat P\)</span> and <span class="math inline">\(h_0\in H\)</span>, and a finite <span class="math inline">\(H''\subset PH\)</span> with
+<span class="math inline">\(\alpha(H)=gH''g^{-1}\)</span>. Put <span class="math inline">\(h'=e^{-1}\alpha(h)e\in h_0H''h_0^{-1}\subset\Gamma\)</span>; modulo <span class="math inline">\(\widehat P\)</span> it is <span class="math inline">\(h\)</span>.
+(b) The first equality is the cited statement. The centralizer is the kernel of
+<span class="math inline">\(N_{\widehat\Gamma}(H)\to\Aut(H)\)</span>, hence open in the closure of <span class="math inline">\(N_\Gamma(H)\)</span>; an open subgroup of the closure of a
+subgroup <span class="math inline">\(N\)</span> is the closure of its intersection with <span class="math inline">\(N\)</span>, which here is <span class="math inline">\(C_\Gamma(H)\)</span>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-the-klein-configuration">The Klein configuration</h3>
+<p>Let <span class="math inline">\(H=\{1,a,b,ab\}\)</span> act on <span class="math inline">\(\mathbf P^1\)</span> by <span class="math inline">\(a(t)=-t\)</span>, <span class="math inline">\(b(t)=1/t\)</span>, and let
+<span class="math inline">\(Z=\mathbf P^1\setminus\{0,\infty,\pm1,\pm i\}\)</span>. For <span class="math inline">\(t\in Z\)</span> let <span class="math inline">\(x(t)\)</span> be the configuration of ten labelled
+points
+<span class="math display">\[A_\pm=(0,\infty),\quad B_\pm=(1,-1),\quad C_\pm=(i,-i),\quad D_h=h(t)\ (h\in H).\]</span>
+It is invariant under <span class="math inline">\(H\)</span>, which permutes the labels. Fix <span class="math inline">\(t_0=1+\sqrt2\)</span> and use <span class="math inline">\(x(t_0)\)</span> as reference surface.
+Then <span class="math inline">\(H\)</span> is a subgroup of <span class="math inline">\(M=\Gamma_{0,[10]}\)</span>. Let <span class="math inline">\(G\subset M\)</span> be the group of classes whose permutation of the
+labels commutes with those of <span class="math inline">\(H\)</span>, <span class="math inline">\(P=\Gamma_{0,10}\)</span>, and <span class="math inline">\(N=C_G(H)\)</span>.</p>
+<p><em>The discrete centralizer.</em> A class in <span class="math inline">\(N\)</span> is represented by a homeomorphism commuting with <span class="math inline">\(H\)</span>, because the
+fixed locus of <span class="math inline">\(H\)</span> in Teichmüller space is connected [<a href="#bib-K">15</a>]. It descends to the quotient sphere
+<span class="math inline">\(\mathbf P^1/H\)</span>, with coordinate <span class="math inline">\(w=t^2+t^{-2}\)</span>, and fixes there the images <span class="math inline">\(\infty,2,-2\)</span> of the pairs <span class="math inline">\(A,B,C\)</span>,
+whose stabilizers in <span class="math inline">\(H\)</span> are different, and the image of <span class="math inline">\(D\)</span>. Hence <span class="math inline">\(N/H\)</span> is the pure mapping class group of a
+sphere with four marked points, that is,
+<span class="math display">\[N/H\;\cong\;\pi_1\bigl(\mathbf P^1_w\setminus\{\infty,2,-2\},\,w_0\bigr),\qquad w_0=6,\]</span>
+a loop being the motion of the point <span class="math inline">\(D\)</span>.</p>
+<p><em>The correction.</em> Let <span class="math inline">\(F\in\GT\)</span> and <span class="math inline">\(\alpha=A_F\)</span> on <span class="math inline">\(\widehat M\)</span>. By Lemma <a class="ref" href="#lemma-9">9</a>(a), applied to
+<span class="math inline">\(\Gamma=G\)</span>, there are <span class="math inline">\(e\in\widehat P\)</span> and <span class="math inline">\(h\mapsto h'\)</span> with <span class="math inline">\(\alpha(h)=eh'e^{-1}\)</span>, where <span class="math inline">\(h'\)</span> and <span class="math inline">\(h\)</span> permute
+the labels in the same way. The finite group <span class="math inline">\(\{h'\}\)</span> acts by Möbius transformations on a sphere with ten marked
+points [<a href="#bib-K">15</a>]. Put <span class="math inline">\(A_+,A_-,B_+\)</span> at <span class="math inline">\(0,\infty,1\)</span>. Then <span class="math inline">\(a'\)</span>, which fixes <span class="math inline">\(A_\pm\)</span> and has order two, is <span class="math inline">\(t\mapsto-t\)</span>;
+<span class="math inline">\(b'\)</span> exchanges <span class="math inline">\(0,\infty\)</span> and fixes <span class="math inline">\(1\)</span>, so it is <span class="math inline">\(t\mapsto1/t\)</span>; hence <span class="math inline">\(B_-=-1\)</span>, the fixed points <span class="math inline">\(C_\pm\)</span> of <span class="math inline">\(a'b'\)</span>
+are <span class="math inline">\(\pm i\)</span> in one of two orders, and <span class="math inline">\(D_h=h(t_1)\)</span> for some <span class="math inline">\(t_1\in Z\)</span>. The configuration is <span class="math inline">\(x(t_1)\)</span>, or <span class="math inline">\(x(t_1)\)</span>
+with the labels <span class="math inline">\(C_+,C_-\)</span> exchanged. Since <span class="math inline">\(Z\)</span> is connected, a path from <span class="math inline">\(t_0\)</span> to <span class="math inline">\(t_1\)</span> gives <span class="math inline">\(p\in P\)</span> with
+<span class="math inline">\(h'=php^{-1}\)</span> in the first case and <span class="math inline">\(h'=p\theta h\theta^{-1}p^{-1}\)</span> in the second, where <span class="math inline">\(\theta\in G\)</span> is a half
+twist exchanging <span class="math inline">\(C_+\)</span> and <span class="math inline">\(C_-\)</span> in a disc containing no other marked point. So there is
+<span class="math inline">\(e_1\in\widehat P\cup\widehat P\theta\)</span> such that
+<span class="math display">\[\alpha'=\Ad(e_1^{-1})\circ A_F\quad\text{fixes $H$ pointwise.}\]</span>
+By Lemma <a class="ref" href="#lemma-9">9</a>(b), <span class="math inline">\(\alpha'\)</span> preserves <span class="math inline">\(C_{\widehat G}(H)=\overline N\)</span> and induces an automorphism
+<span class="math inline">\(\alpha_N\)</span> of <span class="math inline">\(\overline N/H\)</span>.</p>
+<h3 id="s-the-two-forgetting-maps">The two forgetting maps</h3>
+<p>Let <span class="math inline">\(M_b\subset M\)</span> be the stabilizer of the sets <span class="math inline">\(\{A_+,A_-\}\)</span> and <span class="math inline">\(\{D_1,D_b\}\)</span>. Then <span class="math inline">\(N_b=N\cap M_b\)</span> has index two
+in <span class="math inline">\(N\)</span>, <span class="math inline">\(N=HN_b\)</span> and <span class="math inline">\(H\cap N_b=\langle b\rangle\)</span>. Forgetting the six other points maps <span class="math inline">\(M_b\)</span> to the group of
+classes of a four-pointed sphere preserving two pairs, and <span class="math inline">\(b\)</span> to the class flipping both. So we get
+<span class="math inline">\(q_b:N/H\to R_0\)</span>. On the locus <span class="math inline">\(Z\)</span> the retained quartet is <span class="math inline">\(\{0,\infty\},\{t,1/t\}\)</span>, with coordinate <span class="math inline">\(w\)</span>. Hence
+<span class="math inline">\(q_b\)</span> is induced by the inclusion of <span class="math inline">\(\mathbf P^1_w\setminus\{\infty,2,-2\}\)</span> in <span class="math inline">\(\mathcal R\)</span>; it is surjective.
+In the same way the stabilizer <span class="math inline">\(M_a\)</span> of <span class="math inline">\(\{B_+,B_-\}\)</span> and <span class="math inline">\(\{D_1,D_a\}\)</span> gives <span class="math inline">\(q_a:N/H\to R_0\)</span>. Its quartet
+<span class="math inline">\(\{1,-1\},\{t,-t\}\)</span> is carried by the map <span class="math inline">\(\xi\mapsto(\xi-1)/(\xi+1)\)</span> to <span class="math inline">\(\{0,\infty\},\{r,1/r\}\)</span> with
+<span class="math inline">\(r=(t-1)/(t+1)\)</span>, and
+<span class="math display">\[r^2+r^{-2}=\frac{2(w+6)}{w-2}=:T(w).\]</span>
+<span class="math inline">\(T\)</span> is an involution of <span class="math inline">\(\mathcal R\)</span> that fixes <span class="math inline">\(w=-2\)</span> and <span class="math inline">\(w_0=6\)</span> and exchanges the two cusps. So
+<span class="math inline">\(q_a=T_*\circ q_b\)</span>, where <span class="math inline">\(T_*\)</span> maps the conjugacy class of <span class="math inline">\(d\)</span> to that of <span class="math inline">\(z\)</span> and conversely. We claim
+that <span class="math inline">\(T_*=\Ad(g_1)S\)</span> with <span class="math inline">\(g_1\in R_0\)</span>. By the generators of Fouxe-Rabinovitch for the automorphism group of a
+free product [<a href="#bib-FR">9</a>], <span class="math inline">\(\Aut(R_0)\)</span> is generated by the inner automorphisms, the partial conjugations, which here
+are inner, and the automorphisms <span class="math inline">\(\iota:d\mapsto d^{-1}\)</span>, <span class="math inline">\(t:d\mapsto da\)</span> and <span class="math inline">\(t':d\mapsto ad\)</span>, each fixing <span class="math inline">\(a\)</span>.
+The order of <span class="math inline">\(\Out(R_0)\)</span> is not stated in [<a href="#bib-FR">9</a>]; we derive it. One has <span class="math inline">\(t'=\Ad(a)t\)</span>, <span class="math inline">\(t^2=1\)</span> and
+<span class="math inline">\(\iota t\iota=\Ad(a)t\)</span>, so <span class="math inline">\(\Out(R_0)\)</span> consists of the classes of <span class="math inline">\(1,\iota,t,t\iota\)</span>. They send the image <span class="math inline">\((1,0)\)</span>
+of <span class="math inline">\(d\)</span> in <span class="math inline">\(R_0^{\ab}=\Z\times\Z/2\)</span> to <span class="math inline">\((1,0)\)</span>, <span class="math inline">\((-1,0)\)</span>, <span class="math inline">\((1,1)\)</span>, <span class="math inline">\((-1,1)\)</span>, so they are distinct. The image of
+<span class="math inline">\(z=ad^{-1}\)</span> is <span class="math inline">\((-1,1)\)</span>. Hence a class that exchanges the conjugacy classes of <span class="math inline">\(d\)</span> and <span class="math inline">\(z\)</span> is that of <span class="math inline">\(t\iota\)</span>;
+both <span class="math inline">\(T_*\)</span> and <span class="math inline">\(S\)</span> are such classes.</p>
+<div class="proof">
+<p><em>Proof of Proposition <a class="ref" href="#proposition-8">8</a>.</em>
+Both maps extend to <span class="math inline">\(\overline N/H\to R\)</span>, surjectively. The element <span class="math inline">\(e_1\)</span> lies in the completion of <span class="math inline">\(M_b\cap M_a\)</span>,
+and its images under the two forgetting maps are pure, because <span class="math inline">\(\theta\)</span> is supported in a disc that contains only
+forgotten points. By (B3) and the description of <span class="math inline">\(\Phi_R\)</span>,
+<span class="math display">\[q_b\alpha_N=\Ad(g_b)\Phi_Rq_b,\qquad q_a\alpha_N=\Ad(g_a)\Phi_Rq_a\]</span>
+for some <span class="math inline">\(g_a,g_b\in R\)</span>. Substituting <span class="math inline">\(q_a=\Ad(g_1)Sq_b\)</span> in the second equation and using the first gives
+<span class="math inline">\(\Ad(g_1)S\Ad(g_b)\Phi_Rq_b=\Ad(g_a)\Phi_R\Ad(g_1)Sq_b\)</span>. As <span class="math inline">\(q_b\)</span> is surjective, <span class="math inline">\(S\Phi_R\)</span> and <span class="math inline">\(\Phi_RS\)</span> differ by
+an inner automorphism.</p>
+<p class="qed">□</p></div>
+<h3 id="s-from-the-proposition-to-the-relation">From the proposition to the relation</h3>
+<p>Let <span class="math inline">\(E\subset\Fh_2\)</span> be the kernel of <span class="math inline">\(x\mapsto1\)</span>, <span class="math inline">\(y\mapsto0\)</span> in <span class="math inline">\(\Z/2\)</span>. It is free on <span class="math inline">\(x^2\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(xyx^{-1}\)</span>, and
+<span class="math inline">\(f\)</span>, which has exponent sums zero, has class <span class="math inline">\((0,c,-c)\)</span> in <span class="math inline">\(E^{\ab}\)</span> for a unique <span class="math inline">\(c=c(f)\in\Zh\)</span>.</p>
+<article class="stmt proposition" id="proposition-10"><p class="sh"><a class="num" href="#proposition-10">Proposition 10</a>.</p><div class="st it"><p>For every <span class="math inline">\(F\in\GT\)</span>: <span class="math inline">\(f(u,v^4)=v^{8c}f(u^2,v^2)u^{4c}(uv)^{-6c}\)</span> in <span class="math inline">\(\Bh_3\)</span>, with <span class="math inline">\(c=c(f)\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(k=S(h)=f(d,z^2)\)</span>. Then <span class="math inline">\(S\Phi_RS(z)=z^\lambda\)</span> and <span class="math inline">\(S\Phi_RS(d)=kd^\lambda k^{-1}\)</span>. Evaluate
+<span class="math inline">\(S\Phi_RS=\Ad(g_0)\Phi_R\)</span> on <span class="math inline">\(z\)</span> and on <span class="math inline">\(d\)</span>: <span class="math inline">\(g_0h\)</span> centralizes <span class="math inline">\(z^\lambda\)</span> and <span class="math inline">\(k^{-1}g_0\)</span> centralizes
+<span class="math inline">\(d^\lambda\)</span>. By [<a href="#bib-HR">12</a>], applied to <span class="math inline">\(R=\langle a\rangle\amalg\overline{\langle d\rangle}\)</span> and to its image under
+<span class="math inline">\(S\)</span>, these centralizers are <span class="math inline">\(\overline{\langle z\rangle}\)</span> and <span class="math inline">\(\overline{\langle d\rangle}\)</span>. So
+<span class="math inline">\(g_0=z^sh^{-1}=kd^t\)</span> with <span class="math inline">\(s,t\in\Zh\)</span>, that is,
+<span class="math display">\[z^s=k\,d^t\,h.\]</span>
+The kernel <span class="math inline">\(K_0\)</span> of <span class="math inline">\(R_0\to\Z/2\)</span>, <span class="math inline">\(d\mapsto1\)</span>, <span class="math inline">\(z\mapsto0\)</span>, is free on <span class="math inline">\(z\)</span> and <span class="math inline">\(d^2\)</span>, since <span class="math inline">\(dzd^{-1}=z^{-1}d^{-2}\)</span>.
+The elements <span class="math inline">\(h=f(z,d^2)\)</span> and <span class="math inline">\(k\)</span> lie in <span class="math inline">\(\widehat{K_0}\)</span>, so <span class="math inline">\(t\in2\Zh\)</span>. In <span class="math inline">\(K_0^{\ab}\)</span>, with basis <span class="math inline">\(z,d^2\)</span>, the
+class of <span class="math inline">\(h\)</span> is <span class="math inline">\(0\)</span>. The substitution <span class="math inline">\(x\mapsto d\)</span>, <span class="math inline">\(y\mapsto z^2\)</span> sends <span class="math inline">\(x^2,y,xyx^{-1}\)</span> to
+<span class="math inline">\(d^2,z^2,(z^{-1}d^{-2})^2\)</span>, of classes <span class="math inline">\((0,1),(2,0),(-2,-2)\)</span>; so the class of <span class="math inline">\(k\)</span> is <span class="math inline">\(c(2,0)-c(-2,-2)=(4c,2c)\)</span>.
+Abelianizing the displayed equation gives <span class="math inline">\((s,0)=(4c,2c+t/2)\)</span>: <span class="math inline">\(s=4c\)</span>, <span class="math inline">\(t=-4c\)</span>, and
+<span class="math inline">\(f(d,z^2)=z^{4c}f(d^2,z)d^{4c}\)</span> in <span class="math inline">\(R\)</span>. The preimage of <span class="math inline">\(K_0\)</span> in <span class="math inline">\(J\)</span> is <span class="math inline">\(K_0\times\langle(uv)^3\rangle\)</span>, so the
+kernel of <span class="math inline">\(\widehat J\to R\)</span> is <span class="math inline">\(\overline{\langle(uv)^3\rangle}\cong\Zh\)</span>, and
+<span class="math inline">\(f(u,v^4)=v^{8c}f(u^2,v^2)u^{4c}(uv)^{3e}\)</span> for some <span class="math inline">\(e\in\Zh\)</span>. The character <span class="math inline">\(u\mapsto1\)</span>, <span class="math inline">\(v^2\mapsto0\)</span> of <span class="math inline">\(J\)</span> takes
+the value <span class="math inline">\(2\)</span> on <span class="math inline">\((uv)^3=(uv^2)^2\)</span>; applied to this equation it gives <span class="math inline">\(0=4c+2e\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="proposition-11"><p class="sh"><a class="num" href="#proposition-11">Proposition 11</a>.</p><div class="st it"><p><span class="math inline">\(c(f)=\rho_2(F)\)</span> for every <span class="math inline">\(F\in\GT\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(j=\Ad(u^{-1}s)\circ\iota_0:R\to\Bh\)</span>. Then <span class="math inline">\(j(z)=x\)</span>, <span class="math inline">\(j(d)=x^{-1}s\)</span>, <span class="math inline">\(j(a)=s\)</span>, <span class="math inline">\(j(d^2)=x^{-1}y^{-1}\)</span>, and the
+image of <span class="math inline">\(j\)</span> contains <span class="math inline">\(\Fh\)</span>. Let <span class="math inline">\(\varphi=\Ad(h^{-1})\Phi_R\)</span>, so <span class="math inline">\(\varphi(z)=z^\lambda\)</span>,
+<span class="math inline">\(\varphi(d)=h^{-1}d^\lambda h\)</span>. Since <span class="math inline">\(\iota_0\Phi_R=\Phi_F\iota_0\)</span>, we have
+<span class="math inline">\(j\Phi_Rj^{-1}=\Ad(c_0\Phi_F(c_0)^{-1})\Phi_F\)</span> with <span class="math inline">\(c_0=u^{-1}s\)</span>, and
+<span class="math inline">\(c_0\Phi_F(c_0)^{-1}=u^{-1}s\beta s^{-1}\beta^{-1}u^{\lambda}=u^{-1}fu^\lambda\)</span> by Lemma <a class="ref" href="#lemma-7">7</a>(a). Also
+<span class="math inline">\(j(h)=f(x,x^{-1}y^{-1})=u^{-1}fu\)</span>, because <span class="math inline">\(u^{-1}yu=x^{-1}y^{-1}\)</span> in <span class="math inline">\(B\)</span>. Hence
+<span class="math display">\[j\varphi j^{-1}=\Ad(u^{\lambda-1})\circ\Phi_F .\]</span>
+Applying this to <span class="math inline">\(j(a)=s\)</span> gives <span class="math inline">\(\varphi(a)=bab^{-1}\)</span> with <span class="math inline">\(b=z^{m}j^{-1}(\beta_F)\)</span>, <span class="math inline">\(m=(\lambda-1)/2\)</span>.
+From the proof of Proposition <a class="ref" href="#proposition-10">10</a>, <span class="math inline">\(S\Phi_RS=\Ad(kd^{-4c})\Phi_R\)</span>; as <span class="math inline">\(\Phi_R=\Ad(h)\varphi\)</span> and
+<span class="math inline">\(S(h)=k\)</span>, this is <span class="math inline">\(S\varphi S=\Ad(g)\varphi\)</span> with <span class="math inline">\(g=d^{-4c}h\)</span>. Evaluate both sides on <span class="math inline">\(a\)</span>, using <span class="math inline">\(S(a)=dad^{-1}\)</span>
+and <span class="math inline">\(S(\varphi(d))=k^{-1}z^\lambda k\)</span>: the left side is the conjugate of <span class="math inline">\(a\)</span> by
+<span class="math inline">\(k^{-1}z^\lambda k\cdot S(b)\cdot d\)</span>, the right side its conjugate by <span class="math inline">\(gb\)</span>. The quotient of the two conjugators
+centralizes <span class="math inline">\(a\)</span>, so it lies in <span class="math inline">\(\langle a\rangle\)</span> [<a href="#bib-HR">12</a>]. Apply the character <span class="math inline">\(L:R\to\Zh\)</span> with <span class="math inline">\(L(z)=1\)</span>,
+<span class="math inline">\(L(d)=-1\)</span>, which kills <span class="math inline">\(a\)</span> and satisfies <span class="math inline">\(L\circ S=-L\)</span>. Since <span class="math inline">\(L(j^{-1}x)=L(j^{-1}y)=1\)</span>, we have
+<span class="math inline">\(L(b)=m-2\rho_2\)</span>, and <span class="math inline">\(L(h)=L(k)=0\)</span>. Therefore
+<span class="math display">\[4c+m-2\rho_2=L(gb)=\lambda-(m-2\rho_2)-1,\]</span>
+that is, <span class="math inline">\(4(c-\rho_2)=\lambda-1-2m=0\)</span>.</p>
+<p class="qed">□</p></div>
+<p>Propositions <a class="ref" href="#proposition-10">10</a> and <a class="ref" href="#proposition-11">11</a> prove Theorem <a class="ref" href="#WB-0007.001">1</a>. In the notation of [<a href="#bib-NS">18</a>, (5.2)],
+where <span class="math inline">\(f\equiv A_F\cdot[x,y]\)</span> modulo the second derived group, one has <span class="math inline">\(c(f)=-A_F(-1,1)\)</span>: on <span class="math inline">\(E^{\ab}\)</span> conjugation
+by <span class="math inline">\(x\)</span> exchanges the last two coordinates, <span class="math inline">\(y\)</span> acts trivially, and <span class="math inline">\([x,y]\)</span> has class <span class="math inline">\((0,-1,1)\)</span>. So
+Proposition <a class="ref" href="#proposition-11">11</a> is the equality <span class="math inline">\(\rho_2=-A_F(-1,1)\)</span> on all of <span class="math inline">\(\GT\)</span>, which Nakamura and Schneps prove
+under <span class="math inline">\((\mathrm{III}')\)</span> [<a href="#bib-NS">18</a>, Proposition 5.3].</p>
+<h2 id="s-5"><span class="n">5</span> Normalization and the group <span class="math inline">\(\Lambda\)</span></h2>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0007.002">2</a>.</em>
+Let <span class="math inline">\(F\in\GT\)</span>. Choose <span class="math inline">\(\sigma_0\in\GQ\)</span> with cyclotomic character <span class="math inline">\(\lambda_F\)</span>; then <span class="math inline">\(F_0=F\sigma_0^{-1}\)</span> has
+<span class="math inline">\(\lambda=1\)</span>, and <span class="math inline">\(\rho_2(F_0)\in2\Zh\)</span> by Lemma <a class="ref" href="#lemma-7">7</a>(c). On the Galois group of <span class="math inline">\(\Q^{\ab}\)</span> the Kummer
+cocycle <span class="math inline">\(\kappa_2\)</span> is a homomorphism with image <span class="math inline">\(2\Zh\)</span>: the image is a closed subgroup, it lies in <span class="math inline">\(n\Zh\)</span> exactly
+when <span class="math inline">\(2^{1/n}\in\Q^{\ab}\)</span>, and this happens for <span class="math inline">\(n=1,2\)</span> only, because for <span class="math inline">\(n&gt;2\)</span> the field <span class="math inline">\(\Q(2^{1/n})\)</span> is not
+normal over <span class="math inline">\(\Q\)</span>. So there is <span class="math inline">\(\sigma_1\)</span> fixing <span class="math inline">\(\Q^{\ab}\)</span> with <span class="math inline">\(\kappa_2(\sigma_1)=\rho_2(F_0)\)</span>, and
+<span class="math inline">\(F_*=F_0\sigma_1^{-1}\)</span> is normalized by Lemma <a class="ref" href="#lemma-7">7</a>(b),(d).</p>
+<p>Let <span class="math inline">\(F=(1,f)\)</span> be normalized. By Theorem <a class="ref" href="#WB-0007.001">1</a>, <span class="math inline">\(f(u,v^4)=f(u^2,v^2)\)</span> in <span class="math inline">\(\Bh_3\)</span>; exchanging <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> and
+using (I), also <span class="math inline">\(f(u^4,v)=f(u^2,v^2)\)</span>. Relation (R) of [<a href="#bib-HLS">11</a>, p. 4] is the equation <span class="math inline">\(\Pi=1\)</span> in <span class="math inline">\(\Gh_1^2\)</span>, the
+completed mapping class group of the torus with two boundary circles, where
+<span class="math display">\[\Pi=f(e_3,a)f(b^2,c^2)f(e_2,e_3)f(e_1,e_2)f(a^2,b^2)f(c,e_1),\]</span>
+<span class="math inline">\(a,b,c\)</span> are the twists along a chain of three curves, <span class="math inline">\(e_1=(ab)^6\)</span>, <span class="math inline">\(e_3=(bc)^6\)</span> and
+<span class="math inline">\(e_2=cbab^{-1}c^{-1}\)</span> [<a href="#bib-S">19</a>, p. 659]. Read <span class="math inline">\(\Pi\)</span> in <span class="math inline">\(\Bh_4\)</span>. Schneps’s computation [<a href="#bib-S">19</a>, p. 670] shows that
+its image in <span class="math inline">\(\Bh_4\)</span> modulo the centre is trivial: the two forms of (IV) just written turn the first, third,
+fourth and sixth factors into values of <span class="math inline">\(f\)</span> on pure braids, the two middle factors combine by (II), and the result
+is (III). So <span class="math inline">\(\Pi\)</span> is a power <span class="math inline">\(\Omega^n\)</span> of the central element <span class="math inline">\(\Omega=(abc)^4\)</span>. But <span class="math inline">\(\Pi\)</span> lies in the closed
+commutator subgroup, and <span class="math inline">\(\Omega\)</span> has degree <span class="math inline">\(12\)</span> in <span class="math inline">\(\Bh_4^{\ab}=\Zh\)</span>; so <span class="math inline">\(n=0\)</span> and <span class="math inline">\(\Pi=1\)</span> in <span class="math inline">\(\Bh_4\)</span>. The
+homomorphism <span class="math inline">\(\Bh_4\to\Gh_1^2\)</span> sending <span class="math inline">\(a,b,c\)</span> to the three twists gives (R). Hence <span class="math inline">\(f\in\Lambda\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> The character <span class="math inline">\(\delta\)</span></h2>
+<h3 id="s-level-twelve">Level twelve</h3>
+<p>Let <span class="math inline">\(U=\left(\begin{smallmatrix}1&amp;1\\0&amp;1\end{smallmatrix}\right)\)</span>,
+<span class="math inline">\(L=\left(\begin{smallmatrix}1&amp;0\\-1&amp;1\end{smallmatrix}\right)\)</span>, <span class="math inline">\(S_0=ULU=\left(\begin{smallmatrix}0&amp;1\\-1&amp;0
+\end{smallmatrix}\right)\)</span>, <span class="math inline">\(R_+=UL\)</span> and <span class="math inline">\(R_0=-R_+\)</span>; so <span class="math inline">\(R_+^3=-I\)</span>. For a ring <span class="math inline">\(A\)</span>, <span class="math inline">\(u\mapsto U\)</span>, <span class="math inline">\(v\mapsto L\)</span>
+defines <span class="math inline">\(\tilde q_A:\Bh_3\to\SL_2(A)\)</span> when <span class="math inline">\(\SL_2(A)\)</span> is profinite. We write <span class="math inline">\(\tilde q\)</span> for <span class="math inline">\(A=\Z/12\)</span> and
+<span class="math inline">\(q:\Bh\to\PSL_2(\Z/12)=\SL_2(\Z/12)/\{\pm I\}\)</span> for the induced map. On the free group <span class="math inline">\(\Fh\)</span> let
+<span class="math inline">\(q_{12}:\Fh\to\SL_2(\Z/12)\)</span> be <span class="math inline">\(x\mapsto U^2\)</span>, <span class="math inline">\(y\mapsto L^2\)</span>, and <span class="math inline">\(E_{12}\)</span> its image.</p>
+<article class="stmt lemma" id="lemma-12"><p class="sh"><a class="num" href="#lemma-12">Lemma 12</a>.</p><div class="st it"><p><span class="upright">(a)</span> Under <span class="math inline">\(\Z/12=\Z/4\times\Z/3\)</span>, <span class="math inline">\(E_{12}=V_4\times\SL_2(\F_3)\)</span>, where <span class="math inline">\(V_4=\{I,U^2,L^2,U^2L^2\}\)</span> modulo
+<span class="math inline">\(4\)</span> is a four-group; <span class="math inline">\(E_{12}\)</span> does not contain <span class="math inline">\(-I\)</span>, so it maps injectively to <span class="math inline">\(\PSL_2(\Z/12)\)</span>.
+<span class="upright">(b)</span> The elements of <span class="math inline">\(E_{12}\)</span> whose class commutes with that of <span class="math inline">\(R_+\)</span> form
+<span class="math inline">\(\{I\}\times(\langle-I\rangle\times\langle R_0\rangle)\)</span>.
+<span class="upright">(c)</span> Those whose class commutes with that of <span class="math inline">\(S_0\)</span> form <span class="math inline">\(\{I,U^2L^2\}\times\langle S_0\rangle\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+(a) Modulo <span class="math inline">\(4\)</span> the matrices <span class="math inline">\(U^2,L^2\)</span> commute and have order two; modulo <span class="math inline">\(3\)</span> they are <span class="math inline">\(U^{-1},L^{-1}\)</span>, which
+generate <span class="math inline">\(\SL_2(\F_3)\)</span>. The cube of <span class="math inline">\((U^2,U^{-1})\)</span> is <span class="math inline">\((U^2,I)\)</span>, so <span class="math inline">\(E_{12}\)</span> is the full product. No element of
+<span class="math inline">\(V_4\)</span> is <span class="math inline">\(-I\)</span>. (b) Let <span class="math inline">\((g_4,g_3)\)</span> conjugate <span class="math inline">\(R_+\)</span> to <span class="math inline">\(\pm R_+\)</span>. The sign is <span class="math inline">\(+\)</span>, because <span class="math inline">\(R_+\)</span> has trace <span class="math inline">\(1\)</span>,
+which is not <span class="math inline">\(-1\)</span> modulo <span class="math inline">\(4\)</span>. Conjugation by <span class="math inline">\(R_+\)</span> permutes the three nontrivial elements of <span class="math inline">\(V_4\)</span> cyclically up
+to sign, so <span class="math inline">\(g_4=I\)</span>; and the centralizer of <span class="math inline">\(R_+\)</span> in <span class="math inline">\(\SL_2(\F_3)\)</span> is <span class="math inline">\(\langle R_+\rangle\)</span>. (c) Conjugation by
+<span class="math inline">\(S_0\)</span> exchanges <span class="math inline">\(U^2\)</span> and <span class="math inline">\(L^2\)</span>, so <span class="math inline">\(g_4S_0g_4^{-1}\)</span> is <span class="math inline">\(S_0\)</span> or <span class="math inline">\(U^2L^2S_0\)</span>; the latter is not <span class="math inline">\(-S_0\)</span>. So the
+sign is <span class="math inline">\(+\)</span>, <span class="math inline">\(g_4\in\{I,U^2L^2\}\)</span>, and <span class="math inline">\(g_3\)</span> lies in the centralizer <span class="math inline">\(\langle S_0\rangle\)</span> of <span class="math inline">\(S_0\)</span> in
+<span class="math inline">\(\SL_2(\F_3)\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="lemma-13"><p class="sh"><a class="num" href="#lemma-13">Lemma 13</a>.</p><div class="st it"><p>Let <span class="math inline">\(F\in\GTz\)</span> with <span class="math inline">\(\lambda_F=1\)</span>. There is a unique <span class="math inline">\(t_F\in\Z/12\)</span> with
+<span class="math inline">\(\tilde q\circ\Phi_F=\Ad(U^{t_F})\circ\tilde q\)</span> on <span class="math inline">\(\Bh_3\)</span>. The map <span class="math inline">\(F\mapsto t_F\)</span> is a continuous homomorphism,
+<span class="math inline">\(t_F\equiv0\bmod4\)</span>, and <span class="math inline">\(t_F\equiv-\rho_2(F)\bmod3\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(\ell\in\{2,3\}\)</span> and <span class="math inline">\(M=\tilde q_{\Z_\ell}(\Phi_F(v))\)</span>. Then <span class="math inline">\(M\)</span> is conjugate to <span class="math inline">\(L\)</span>, so it has trace <span class="math inline">\(2\)</span>, and
+<span class="math inline">\(UMU=MUM\)</span>. Writing <span class="math inline">\(M=\left(\begin{smallmatrix}\alpha&amp;\beta\\\gamma&amp;\delta\end{smallmatrix}\right)\)</span>, the lower left
+entries give <span class="math inline">\(\gamma(1+\gamma)=0\)</span>. If <span class="math inline">\(\gamma=0\)</span> then <span class="math inline">\(M\)</span> is a power of <span class="math inline">\(U\)</span> and the image of
+<span class="math inline">\(\tilde q_{\Z_\ell}\circ\Phi_F\)</span> is abelian, which is false since <span class="math inline">\(\Phi_F\)</span> is surjective. So <span class="math inline">\(\gamma=-1\)</span>, the upper
+left entries give <span class="math inline">\(\beta=(\alpha-1)^2\)</span>, and <span class="math inline">\(M=U^tLU^{-t}\)</span> with <span class="math inline">\(t=1-\alpha\)</span>. As <span class="math inline">\(U^t\)</span> commutes with <span class="math inline">\(U\)</span>, this
+proves the existence of <span class="math inline">\(t_F\)</span>; it is unique because a power of <span class="math inline">\(U\)</span> commuting with <span class="math inline">\(L\)</span> is trivial; additivity
+follows. Modulo <span class="math inline">\(4\)</span> the element <span class="math inline">\(q_{12}(f)\)</span> lies in the commutator subgroup of <span class="math inline">\(V_4\)</span>, which is trivial; so
+<span class="math inline">\(M\equiv L\)</span> and <span class="math inline">\(t\equiv0\)</span>. Modulo <span class="math inline">\(3\)</span>: apply <span class="math inline">\(q\)</span> to <span class="math inline">\(\Phi_F(s)=\beta s\beta^{-1}\)</span>. In <span class="math inline">\(\PSL_2(\F_3)=A_4\)</span> the
+element <span class="math inline">\(U^{-t}q(\beta)\)</span> centralizes the involution <span class="math inline">\(q(s)\)</span>, so it lies in the four-group, the image of the
+quaternion group <span class="math inline">\(Q_8\subset\SL_2(\F_3)\)</span>. In <span class="math inline">\(\SL_2(\F_3)/Q_8=\Z/3\)</span> the classes of <span class="math inline">\(U\)</span> and <span class="math inline">\(L=S_0US_0^{-1}\)</span> are
+equal, say to <span class="math inline">\(1\)</span>; so <span class="math inline">\(q_{12}(\beta)\)</span>, with <span class="math inline">\([\beta]=(-\rho_2,-\rho_2)\)</span>, has class <span class="math inline">\(-4\rho_2=-\rho_2\)</span>, and
+<span class="math inline">\(-t-\rho_2=0\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt definition" id="definition-14"><p class="sh"><a class="num" href="#definition-14">Definition 14</a>.</p><div class="st"><p><span class="math inline">\(H_0=\{F\in\GTz:\lambda_F=1,\ t_F=0\}\)</span>. For <span class="math inline">\(F\in H_0\)</span> we have <span class="math inline">\(q\circ\Phi_F=q\)</span> on <span class="math inline">\(\Bh\)</span> and
+<span class="math inline">\(q_{12}\circ\Phi_F=q_{12}\)</span> on <span class="math inline">\(\Fh\)</span> (Lemma <a class="ref" href="#lemma-12">12</a>(a)). So <span class="math inline">\(q_{12}(A_F)\)</span> and <span class="math inline">\(q_{12}(\beta_F)\)</span> lie in the groups
+of Lemma <a class="ref" href="#lemma-12">12</a>(b),(c). Define <span class="math inline">\(a_3(F),a_2(F)\in\F_2\)</span> by
+<span class="math display">\[q_{12}(A_F)\bmod3\in(-I)^{a_3(F)}\langle R_0\rangle,\qquad
+ q_{12}(\beta_F)\bmod3\in S_0^{a_2(F)}\langle-I\rangle,\]</span>
+and <span class="math inline">\(\delta=a_2+a_3\)</span>.</p>
+</div></article>
+<p>By Lemma <a class="ref" href="#lemma-5">5</a> and the invariance of <span class="math inline">\(q_{12}\)</span>, the maps <span class="math inline">\(F\mapsto q_{12}(A_F)\)</span> and
+<span class="math inline">\(F\mapsto q_{12}(\beta_F)\)</span> are homomorphisms from <span class="math inline">\(H_0\)</span> to abelian groups. So <span class="math inline">\(a_2,a_3,\delta\)</span> are continuous
+characters of <span class="math inline">\(H_0\)</span>, a closed subgroup of index <span class="math inline">\(1\)</span> or <span class="math inline">\(3\)</span> in <span class="math inline">\(\{\lambda=1\}\)</span>. By Lemma <a class="ref" href="#lemma-13">13</a>,
+<span class="math inline">\(\Lambda_0\subset H_0\)</span>.</p>
+<h3 id="s-the-lattice-of-the-group">The lattice of the group <span class="math inline">\((2,3,6)\)</span></h3>
+<p>Let <span class="math inline">\(\omega=e^{2\pi i/3}\)</span>, <span class="math inline">\(\zeta=e^{2\pi i/6}\)</span>, <span class="math inline">\(\mathcal L=\Z[\omega]\)</span>, and let <span class="math inline">\(\mathcal L\rtimes\mu_6\)</span> be the
+group of the maps <span class="math inline">\((t,\xi):w\mapsto\xi w+t\)</span> of <span class="math inline">\(\mathbf C\)</span>. The assignment <span class="math inline">\(u\mapsto(0,\zeta)\)</span>, <span class="math inline">\(v\mapsto(1,\zeta)\)</span>
+defines a surjection <span class="math inline">\(\pi_6:B\to\mathcal L\rtimes\mu_6\)</span> whose kernel is the second derived group <span class="math inline">\(B''\)</span>; it maps
+<span class="math inline">\(B'\)</span> onto <span class="math inline">\(\mathcal L\)</span>. One computes <span class="math inline">\(\pi_6(s)=(\zeta,-1)\)</span>, <span class="math inline">\(\pi_6(x)=(0,\omega)\)</span>, <span class="math inline">\(\pi_6(y)=(1+\zeta,\omega)\)</span>; so
+<span class="math inline">\(\pi_6(F)\subset(1-\omega)\mathcal L\rtimes\langle\omega\rangle\)</span> and <span class="math inline">\(\pi_6(F')\subset3\mathcal L\)</span>.</p>
+<article class="stmt lemma" id="lemma-15"><p class="sh"><a class="num" href="#lemma-15">Lemma 15</a>.</p><div class="st it"><p>Let <span class="math inline">\(F\in H_0\)</span>. Then <span class="math inline">\(\Phi_F\)</span> acts on <span class="math inline">\(\Bh'^{\,\ab}=\widehat{\mathcal L}\)</span> as multiplication by a unit <span class="math inline">\(\nu_F\)</span> of
+<span class="math inline">\(\Zh[\omega]\)</span> with
+<span class="math display">\[\nu_F\equiv1\bmod3,\qquad \nu_F\equiv(-1)^{a_2(F)}\bmod4 .\]</span></p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+<span class="math inline">\(\Phi_F\)</span> preserves the closure of <span class="math inline">\(B''\)</span> and fixes <span class="math inline">\(u\)</span>; the induced automorphism of
+<span class="math inline">\(\widehat{\mathcal L}\rtimes\mu_6\)</span> fixes <span class="math inline">\((0,\zeta)\)</span>, so it is <span class="math inline">\((t,\xi)\mapsto(\nu t,\xi)\)</span> for a unit <span class="math inline">\(\nu\)</span>.
+With <span class="math inline">\(\pi_6(f)=(\phi,1)\)</span>, <span class="math inline">\(\phi\in3\widehat{\mathcal L}\)</span>, the image of <span class="math inline">\(\Phi_F(v)=f^{-1}vf\)</span> is
+<span class="math inline">\((1+(\zeta-1)\phi,\zeta)\)</span>; so <span class="math inline">\(\nu=1+\omega\phi\equiv1\bmod3\)</span>. Let <span class="math inline">\(\pi_6(\beta_F)=(b,\omega^j)\)</span>. Conjugating
+<span class="math inline">\((\zeta,-1)\)</span> by it gives <span class="math inline">\((2b+\omega^j\zeta,-1)\)</span>, which must be <span class="math inline">\((\nu\zeta,-1)\)</span>: <span class="math inline">\(2b=(\nu-\omega^j)\zeta\)</span>. The
+map <span class="math inline">\(q\bmod3:\Bh\to\PSL_2(\F_3)=A_4\)</span> kills <span class="math inline">\(B''\)</span>, so it factors through a surjection
+<span class="math inline">\(\kappa:\widehat{\mathcal L}\rtimes\mu_6\to A_4\)</span>; it maps <span class="math inline">\(\widehat{\mathcal L}\)</span> onto the normal four-group of <span class="math inline">\(A_4\)</span>, so it kills <span class="math inline">\(2\widehat{\mathcal L}\)</span>, and
+<span class="math inline">\(\kappa(0,-1)=q(u^{3})=1\)</span>. As <span class="math inline">\(2\widehat{\mathcal L}\rtimes\{\pm1\}\)</span> has index <span class="math inline">\(12\)</span>, it is the kernel of
+<span class="math inline">\(\kappa\)</span>. By definition of
+<span class="math inline">\(a_2\)</span>, <span class="math inline">\(q(\beta_F)=q(s)^{a_2}\)</span> modulo <span class="math inline">\(3\)</span>, that is, <span class="math inline">\(\kappa(b,\omega^j)=\kappa(\zeta,-1)^{a_2}=\kappa(a_2\zeta,1)\)</span>.
+Hence <span class="math inline">\(j=0\)</span> and <span class="math inline">\(b\equiv a_2\zeta\bmod2\)</span>, and <span class="math inline">\(\nu=1+2b/\zeta\equiv1+2a_2\bmod4\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> Normalized elements and mapping class groups of genus one</h2>
+<p>Let <span class="math inline">\(f\in\Lambda\)</span>. For a surface <span class="math inline">\(\Sigma\)</span> with marked points and two pants decompositions <span class="math inline">\(P,Q\)</span>, choose a path of
+A-moves and S-moves from <span class="math inline">\(P\)</span> to <span class="math inline">\(Q\)</span>, the <span class="math inline">\(i\)</span>-th replacing a curve with twist <span class="math inline">\(b_i\)</span> by one with twist <span class="math inline">\(c_i\)</span>, and let
+<span class="math display">\[W_f(P,Q)=\prod_i f(b_i^{\epsilon_i},c_i^{\epsilon_i})^{-1}\in\Gh(\Sigma)_{\rm pure},\]</span>
+the product taken in the order of the path, with <span class="math inline">\(\epsilon_i=1\)</span> for an A-move and <span class="math inline">\(2\)</span> for an S-move. By
+[<a href="#bib-HLS">11</a>, Theorem 2 and Lemma 6] this is independent of the path: the cycles that generate the relations give
+the unit element, by (I), (II), (III) and (R). Their automorphism is <span class="math inline">\(F_P(b)=WbW^{-1}\)</span> for a twist <span class="math inline">\(b\)</span> along a
+curve of <span class="math inline">\(Q\)</span>, with <span class="math inline">\(W=W_f(P,Q)\)</span> [<a href="#bib-HLS">11</a>, formula (3)]. Clearly <span class="math inline">\(W_f(P,Q)W_f(Q,Q')=W_f(P,Q')\)</span> and
+<span class="math inline">\(W_f(gP,gQ)=gW_f(P,Q)g^{-1}\)</span> for every mapping class <span class="math inline">\(g\)</span>, pure or not.</p>
+<article class="stmt lemma" id="lemma-16"><p class="sh"><a class="num" href="#lemma-16">Lemma 16</a>.</p><div class="st it"><p>Let <span class="math inline">\(\Gamma\)</span> be the mapping class group of <span class="math inline">\(\Sigma\)</span>, with all permutations of the marked points allowed.</p>
+<ul class="l-custom">
+<li><p>(a) <span class="math inline">\(\alpha_P(g)=W_f(P,gP)\,g\)</span> defines a homomorphism <span class="math inline">\(\Gamma\to\widehat\Gamma\)</span>, which extends to an
+automorphism <span class="math inline">\(\alpha_P\)</span> of <span class="math inline">\(\widehat\Gamma\)</span>. It induces the identity on permutations, restricts to <span class="math inline">\(F_P\)</span> on the
+pure subgroup, and <span class="math inline">\(\alpha_Q=\Ad(W_f(P,Q)^{-1})\alpha_P\)</span>.</p></li>
+<li><p>(b) Let <span class="math inline">\(p\)</span> be the map forgetting a marked point, defined on its stabilizer, with stable target. Then
+<span class="math inline">\(p\circ\alpha_P=\alpha_{pP}\circ p\)</span>, where <span class="math inline">\(pP\)</span> is the image of <span class="math inline">\(P\)</span>.</p></li>
+<li><p>(c) In genus one with <span class="math inline">\(n\ge1\)</span> marked points, let <span class="math inline">\(\per:\widehat\Gamma\to\SL_2(\Zh)\)</span> be the action on the
+homology of the closed torus. There is <span class="math inline">\(\bar\eta\in\GL_2(\Zh)\)</span> with
+<span class="math inline">\(\per(\alpha_P(g))=\bar\eta\,\per(g)\,\bar\eta^{-1}\)</span> for all <span class="math inline">\(g\)</span>. Moreover <span class="math inline">\(\alpha_P\)</span>, extended by <span class="upright">(b)</span> to
+the group with one more marked point, maps each loop around a puncture, in the fundamental group <span class="math inline">\(\widehat\Pi\)</span> of
+the punctured torus, to a <span class="math inline">\(\widehat\Pi\)</span>-conjugate of itself.</p></li>
+</ul>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+(a) The two properties of <span class="math inline">\(W_f\)</span> give <span class="math inline">\(\alpha_P(g)\alpha_P(g')=\alpha_P(gg')\)</span>. A homomorphism to a profinite
+group extends to the completion. On a twist <span class="math inline">\(T\)</span> along a curve of <span class="math inline">\(Q\)</span>, <span class="math inline">\(W_f(P,TP)=W_f(P,Q)\,TW_f(Q,P)T^{-1}\)</span>, so
+<span class="math inline">\(\alpha_P(T)=W_f(P,Q)TW_f(P,Q)^{-1}=F_P(T)\)</span>. The extension is an automorphism because it is one on the open pure
+subgroup [<a href="#bib-HLS">11</a>, Theorem 4] and the identity on the quotient. (b) The image of a pants decomposition, after
+deleting inessential curves and identifying parallel ones, is a pants decomposition. A move not involving the
+forgotten point keeps its type and its weight. An A-move in a four-holed sphere one of whose holes is the
+forgotten point has both curves mapped to boundary curves of one pair of pants; their twists commute, the weight
+dies because <span class="math inline">\(f\)</span> is a commutator word, and the two decompositions have the same image. An S-move is supported in a
+one-holed torus, which survives since the target is stable. So <span class="math inline">\(p(W_f(P,Q))=W_f(pP,pQ)\)</span>. (c) Add a marked
+point <span class="math inline">\(*\)</span>. The kernel of forgetting <span class="math inline">\(*\)</span> is <span class="math inline">\(\Pi=\pi_1(\Sigma,*)\)</span>, a free group, and it has its full profinite
+topology in the larger group, by (F). By (b), <span class="math inline">\(\alpha_P\)</span> lifts to an automorphism of the larger completed group
+that preserves <span class="math inline">\(\widehat\Pi\)</span>; let <span class="math inline">\(\eta\)</span> be its restriction. Then <span class="math inline">\(\alpha_P(g)\)</span> acts on <span class="math inline">\(\widehat\Pi\)</span> by
+<span class="math inline">\(\eta\circ g\circ\eta^{-1}\)</span>, up to inner automorphisms. The loop <span class="math inline">\(C_i\)</span> around the <span class="math inline">\(i\)</span>-th puncture is, as a mapping
+class, the twist along the curve surrounding that puncture and <span class="math inline">\(*\)</span>; by (a), <span class="math inline">\(\eta(C_i)=WC_iW^{-1}\)</span> with <span class="math inline">\(W\)</span> pure.
+Discrete pure classes map <span class="math inline">\(C_i\)</span> to <span class="math inline">\(\Pi\)</span>-conjugates of itself; the set of <span class="math inline">\(\widehat\Pi\)</span>-conjugates is closed, so
+the same holds for <span class="math inline">\(W\)</span>. Hence <span class="math inline">\(\eta\)</span> preserves the kernel of <span class="math inline">\(\widehat\Pi\to H_1(T,\Zh)\)</span>, and <span class="math inline">\(\bar\eta\)</span> is the
+induced map.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="lemma-17"><p class="sh"><a class="num" href="#lemma-17">Lemma 17</a>.</p><div class="st it"><p>Let <span class="math inline">\(F=(1,f)\)</span> be normalized.
+<span class="upright">(a)</span> On <span class="math inline">\(\Gh_{1,1}=\Bh_3/\overline{\langle(uv)^6\rangle}\)</span>, with <span class="math inline">\(P\)</span> the curve of <span class="math inline">\(u\)</span>, <span class="math inline">\(\alpha_P=\Phi_F\)</span>.
+<span class="upright">(b)</span> On <span class="math inline">\(\Gh_{1,2}=\Bh_4/\overline{\langle\Omega\rangle}\)</span>, with <span class="math inline">\(a,b,c\)</span> the twists along a chain and
+<span class="math inline">\(P=\{a,c\}\)</span>, <span class="math inline">\(\alpha_P=\Ad(g)\circ A_F\)</span> with <span class="math inline">\(g=f((ab)^3,c^2)\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+(a) The curve of <span class="math inline">\(v\)</span> is obtained by one S-move, of weight <span class="math inline">\(f(u^2,v^2)^{-1}\)</span>. (b) Put <span class="math inline">\(\omega_3=(ab)^3\)</span> and
+<span class="math inline">\(e_1=\omega_3^2\)</span>, the twist along the boundary of a neighbourhood of the first two curves. The path
+<span class="math inline">\(\{a,c\}\to\{a,e_1\}\to\{b,e_1\}\)</span> consists of an A-move and an S-move, so <span class="math inline">\(\alpha_P\)</span> fixes <span class="math inline">\(a,c\)</span> and conjugates <span class="math inline">\(b\)</span>
+by <span class="math inline">\(W=f(c,e_1)^{-1}f(a^2,b^2)^{-1}\)</span>. In <span class="math inline">\(B_4\)</span> one has <span class="math inline">\((\omega_3c)^2=\Omega a^2=(c\omega_3)^2\)</span>: indeed
+<span class="math inline">\(\Omega=\omega_3\cdot cba^2bc\)</span> and <span class="math inline">\(\omega_3=ba^2ba^2\)</span>. So <span class="math inline">\(u\mapsto c\)</span>, <span class="math inline">\(v^2\mapsto\omega_3\)</span> defines a homomorphism
+<span class="math inline">\(J\to B_4\)</span>, and the normalized relation (IV) gives <span class="math inline">\(f(c,e_1)=f(c^2,\omega_3)\)</span>. On the other hand
+<span class="math inline">\(A_F(c)=g'^{-1}cg'\)</span> with <span class="math inline">\(g'=f(ba^2b,c^2)\)</span>; since <span class="math inline">\(ba^2b=\omega_3a^{-2}\)</span> and <span class="math inline">\(a\)</span> commutes with <span class="math inline">\(\omega_3\)</span> and <span class="math inline">\(c\)</span>,
+<span class="math inline">\(g'=f(\omega_3,c^2)=g\)</span>, and <span class="math inline">\(g\)</span> commutes with <span class="math inline">\(a\)</span>. Thus <span class="math inline">\(g=f(c,e_1)^{-1}\)</span>, and <span class="math inline">\(\Ad(g)A_F\)</span> fixes <span class="math inline">\(a\)</span> and <span class="math inline">\(c\)</span> and
+conjugates <span class="math inline">\(b\)</span> by <span class="math inline">\(gf(a^2,b^2)^{-1}=W\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-8"><span class="n">8</span> The hexagonal self-similarity</h2>
+<p>Let <span class="math inline">\(q:\Gh_{1,2}\to\Gh_{1,1}\)</span> forget the second point; on generators <span class="math inline">\((a,b,c)\mapsto(u,v,u)\)</span>. Its kernel is
+<span class="math inline">\(\widehat K\)</span>, where <span class="math inline">\(K=\pi_1(E\setminus O)\)</span> is free on <span class="math inline">\(\xi_1=ca^{-1}\)</span> and <span class="math inline">\(\xi_2=abac^{-1}b^{-1}a^{-1}\)</span>, with its
+full topology, by (F); on <span class="math inline">\(K^{\ab}=\Z^2\)</span> the elements <span class="math inline">\(a,c\)</span> act by <span class="math inline">\(U\)</span> and <span class="math inline">\(b\)</span> by <span class="math inline">\(L\)</span>. Let
+<span class="math inline">\(G_3=q^{-1}(\langle uv\rangle)\)</span>; the image of <span class="math inline">\(uv\)</span> in <span class="math inline">\(\Gh_{1,1}\)</span> has order six.</p>
+<article class="stmt proposition" id="proposition-18"><p class="sh"><a class="num" href="#proposition-18">Proposition 18</a>.</p><div class="st it"><p>Let <span class="math inline">\(F=(1,f)\)</span> be normalized, and let <span class="math inline">\(\tilde A=A_F(a^2,b^2)\in\Gh_{1,2}\)</span> be the frame of Lemma <a class="ref" href="#lemma-5">5</a>
+evaluated at <span class="math inline">\(a^2,b^2\)</span>. Then <span class="math inline">\(\Psi=\Ad(\tilde A^{-1})\circ A_F\)</span> preserves <span class="math inline">\(G_3\)</span>, and there are an isomorphism
+<span class="math inline">\(\varphi:\Bh\to G_3\)</span> with <span class="math inline">\(\varphi(\overline{B'})=\widehat K\)</span>, induced by an isomorphism of discrete groups, and an
+element <span class="math inline">\(h\in G_3\)</span> such that
+<span class="math display">\[\Psi\circ\varphi=\Ad(h)\circ\varphi\circ\Phi_F .\]</span></p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+<em>Step 1: the points of order three.</em> Let <span class="math inline">\(T=\mathbf R^2/\Z^2\)</span> with the nine points of <span class="math inline">\(T[3]\)</span> marked,
+<span class="math inline">\(\Gamma=\Gamma_{1,[9]}\)</span>, <span class="math inline">\(P_1=\Gamma_{1,9}\)</span>, and <span class="math inline">\(H=T[3]\subset\Gamma\)</span> acting by translations. Fix a pants
+decomposition and let <span class="math inline">\(\alpha=\alpha_P\)</span> on <span class="math inline">\(\widehat\Gamma\)</span> (Lemma <a class="ref" href="#lemma-16">16</a>). By Lemma <a class="ref" href="#lemma-9">9</a>(a) with
+<span class="math inline">\(p=3\)</span> there are <span class="math inline">\(e\in\widehat{P_1}\)</span> and <span class="math inline">\(h\mapsto h'\)</span> with <span class="math inline">\(\alpha(h)=eh'e^{-1}\)</span>, <span class="math inline">\(h'\in P_1h\)</span>. By
+Lemma <a class="ref" href="#lemma-16">16</a>(c), <span class="math inline">\(\per(h')\)</span> is conjugate to <span class="math inline">\(\per(h)=1\)</span>. The group <span class="math inline">\(\{h'\}\)</span> acts conformally on a complex
+torus <span class="math inline">\(T'\)</span> with nine marked points [<a href="#bib-K">15</a>], trivially on homology, hence by translations, and simply transitively
+on the marked points; so, moving the origin, the point labelled <span class="math inline">\(h\)</span> is <span class="math inline">\(\psi(h)\)</span> for an isomorphism
+<span class="math inline">\(\psi:H\to T'[3]\)</span>, and <span class="math inline">\(h'\)</span> is the translation by <span class="math inline">\(\psi(h)\)</span>, transported by the marking <span class="math inline">\(m:T\to T'\)</span>. Choose an
+oriented linear isomorphism <span class="math inline">\(\ell:T\to T'\)</span>; then <span class="math inline">\(\ell^{-1}\psi\)</span> is given by a matrix <span class="math inline">\(D\in\GL_2(\F_3)\)</span>. Let
+<span class="math inline">\(A\in\GL_2(\Z)\)</span> lift <span class="math inline">\(D\)</span>, with <span class="math inline">\(\det A=\varepsilon=\pm1\)</span>. Then <span class="math inline">\(g=m^{-1}\ell A\)</span> fixes every marked point, has
+orientation <span class="math inline">\(\varepsilon\)</span>, and <span class="math inline">\(h'=ghg^{-1}\)</span>.</p>
+<p>We claim <span class="math inline">\(\varepsilon=1\)</span>. Let <span class="math inline">\(\widehat\Pi\)</span> be the completed fundamental group of <span class="math inline">\(T\setminus T[3]\)</span> and
+<span class="math inline">\(\eta\)</span> as in Lemma <a class="ref" href="#lemma-16">16</a>(c). The outer automorphism <span class="math inline">\(\theta\)</span> of <span class="math inline">\(\widehat\Pi\)</span> induced by <span class="math inline">\(\eta^{-1}eg\)</span>
+commutes with the outer action of each <span class="math inline">\(h\in H\)</span>. The quotient of <span class="math inline">\(T\setminus T[3]\)</span> by <span class="math inline">\(H\)</span> is a once-punctured
+torus, with fundamental group free on two generators <span class="math inline">\(A_1,B_1\)</span> and <span class="math inline">\(\Pi\)</span> the kernel of its abelianization modulo
+<span class="math inline">\(3\)</span>. Conjugation embeds its completion in <span class="math inline">\(\Aut(\widehat\Pi)\)</span> as the preimage of the outer action of <span class="math inline">\(H\)</span>, so
+<span class="math inline">\(\theta\)</span> extends to an automorphism <span class="math inline">\(\Theta\)</span> of this free profinite group of rank two, inducing the identity on
+<span class="math inline">\(H\)</span>. A loop around the puncture lies in <span class="math inline">\(\Pi\)</span> and is one of the nine puncture loops of <span class="math inline">\(T\setminus T[3]\)</span>; by
+Lemma <a class="ref" href="#lemma-16">16</a>(c) and the orientation of <span class="math inline">\(g\)</span>, <span class="math inline">\(\Theta\)</span> maps it to a conjugate of its <span class="math inline">\(\varepsilon\)</span>-th
+power. In the quotient of class two this loop is <span class="math inline">\([A_1,B_1]\)</span>, which <span class="math inline">\(\Theta\)</span> raises to the power <span class="math inline">\(\det\Theta^{\ab}\)</span>.
+So <span class="math inline">\(\varepsilon=\det\Theta^{\ab}\equiv1\bmod3\)</span>, and <span class="math inline">\(\varepsilon=1\)</span>.</p>
+<p>Hence <span class="math inline">\(c_1=(eg)^{-1}\)</span> is pure and <span class="math inline">\(\alpha'=\Ad(c_1)\circ\alpha\)</span> fixes <span class="math inline">\(H\)</span> pointwise. The normalizer of <span class="math inline">\(H\)</span> in
+<span class="math inline">\(\Gamma\)</span> is <span class="math inline">\(H\rtimes\SL_2(\Z)\)</span>, the affine maps; its subgroup <span class="math inline">\(\mathcal N_0=\SL_2(\Z)\)</span> fixing the origin is mapped
+isomorphically to <span class="math inline">\(\Gamma_{1,1}\)</span> by forgetting the eight other points, so its closure <span class="math inline">\(\overline{\mathcal N_0}\)</span> is
+<span class="math inline">\(\Gh_{1,1}\)</span>. By Lemma <a class="ref" href="#lemma-9">9</a>(b), <span class="math inline">\(\alpha'\)</span> preserves <span class="math inline">\(N_{\widehat\Gamma}(H)=H\overline{\mathcal N_0}\)</span>, and it
+preserves the stabilizer of the origin; so it preserves <span class="math inline">\(\overline{\mathcal N_0}\)</span>. By Lemmas
+<a class="ref" href="#lemma-16">16</a>(b) and <a class="ref" href="#lemma-17">17</a>(a),
+<span class="math display">\[\alpha'|_{\overline{\mathcal N_0}}=\Ad(c_2)\circ\Phi_F\quad\text{on }\Gh_{1,1},\qquad c_2\in\Gh_{1,1}.\]</span>
+In particular <span class="math inline">\(\alpha'\)</span> fixes the central involution <span class="math inline">\(\iota=-1\)</span> of <span class="math inline">\(\overline{\mathcal N_0}\)</span>.</p>
+<p><em>Step 2: the quotient by <span class="math inline">\(\iota\)</span>.</em> Let <span class="math inline">\(C=C_\Gamma(\iota)\)</span>. The quotient <span class="math inline">\(S=T/\iota\)</span> is a sphere with four
+branch points <span class="math inline">\(b_0,\dots,b_3\)</span>, the images of <span class="math inline">\(T[2]\)</span>, with <span class="math inline">\(b_0\)</span> the image of the origin, and four more marked
+points <span class="math inline">\(t_1,\dots,t_4\)</span>, the images of the pairs <span class="math inline">\(\pm t\)</span> of points of order three. By Birman and Hilden [<a href="#bib-BH">4</a>],
+<span class="math inline">\(C/\langle\iota\rangle\)</span> is the group <span class="math inline">\(\mathcal D\)</span> of mapping classes of <span class="math inline">\(S\)</span> that fix <span class="math inline">\(b_0\)</span> and preserve
+<span class="math inline">\(\{b_1,b_2,b_3\}\)</span> and <span class="math inline">\(\{t_1,\dots,t_4\}\)</span>. We claim
+<span class="math display">\[C_{\widehat\Gamma}(\iota)=\overline C\cong\widehat C,\qquad \widehat C/\langle\iota\rangle=\widehat{\mathcal D}.\]</span>
+The first equality is Lemma <a class="ref" href="#lemma-9">9</a>(b). For the second, mark also the three points of
+<span class="math inline">\(T[2]\setminus0\)</span>: let <span class="math inline">\(\Gamma^+=\Gamma_{1,[9]+[3]}\)</span> and <span class="math inline">\(C^+=C_{\Gamma^+}(\iota)\)</span>. Forgetting the three points
+maps <span class="math inline">\(C^+\)</span> isomorphically to <span class="math inline">\(C\)</span>, since a homeomorphism commuting with <span class="math inline">\(\iota\)</span> preserves its fixed points
+[<a href="#bib-BH">4</a>]. Now
+<span class="math inline">\(T\)</span> minus the twelve points is an unramified double cover of <span class="math inline">\(S\)</span> minus eight points; let <span class="math inline">\(\Pi^+\subset\Phi\)</span> be
+their fundamental groups. The completion of <span class="math inline">\(\Gamma_{0,[8]}\)</span> acts faithfully on <span class="math inline">\(\widehat\Phi\)</span> by outer
+automorphisms: for the pure group this is Asada’s theorem in genus zero [<a href="#bib-As">2</a>], and an element with a nontrivial
+permutation moves the conjugacy classes of the puncture loops. Hence so does <span class="math inline">\(\widehat{\mathcal D}\)</span>. If <span class="math inline">\(z\in\widehat{C^+}\)</span> acts trivially on
+<span class="math inline">\(\widehat{\Pi^+}\)</span>, its image in <span class="math inline">\(\widehat{\mathcal D}\)</span> is represented by an automorphism of <span class="math inline">\(\widehat\Phi\)</span> that is
+the identity on the open subgroup <span class="math inline">\(\widehat{\Pi^+}\)</span>; such an automorphism is the identity, because the centralizer
+of an open subgroup of a nonabelian free profinite group is trivial. So <span class="math inline">\(z\in\langle\iota\rangle\)</span>, and <span class="math inline">\(z=1\)</span>
+because <span class="math inline">\(\iota\)</span> permutes the punctures. Thus <span class="math inline">\(\widehat{C^+}\)</span> embeds in <span class="math inline">\(\widehat{\Gamma^+}\)</span>. Finally the kernel
+<span class="math inline">\(\widehat{K_3}\)</span> of <span class="math inline">\(\widehat{\Gamma^+}\to\widehat\Gamma\)</span> is the completion of the fundamental group <span class="math inline">\(K_3\)</span> of the
+space of three unordered points of <span class="math inline">\(T\setminus T[3]\)</span>, by (F) applied to the three successive point-pushing
+kernels for ordered points and passage to a subgroup of finite index; the discrete centralizer of <span class="math inline">\(\iota\)</span> in <span class="math inline">\(K_3\)</span> is
+trivial, so by Lemma <a class="ref" href="#lemma-9">9</a>(b), applied to <span class="math inline">\(K_3\rtimes\langle\iota\rangle\)</span>, its centralizer in
+<span class="math inline">\(\widehat{K_3}\)</span> is trivial. Hence <span class="math inline">\(\widehat{C^+}\to\overline C\)</span> is injective, which proves the claim; the last
+equality is right exactness of completion.</p>
+<p>So <span class="math inline">\(\alpha'\)</span> induces an automorphism <span class="math inline">\(\delta_8\)</span> of <span class="math inline">\(\widehat{\mathcal D}\)</span>. The pure subgroup <span class="math inline">\(\Gamma_{0,8}\)</span> of
+<span class="math inline">\(\mathcal D\)</span> is the image of the classes in <span class="math inline">\(C\)</span> that fix each pair <span class="math inline">\(\pm t\)</span> and act trivially on <span class="math inline">\(T[2]\)</span>. By
+Lemma <a class="ref" href="#lemma-16">16</a>(a),(c), <span class="math inline">\(\alpha'\)</span> preserves the closure of this group, and <span class="math inline">\(\delta_8\)</span> acts on
+<span class="math inline">\(\mathcal D/\Gamma_{0,8}=\mathfrak S_{\{b_1,b_2,b_3\}}\times\mathfrak S_{\{t_j\}}\)</span> by conjugation by a permutation
+<span class="math inline">\(\sigma_2\)</span> of <span class="math inline">\(b_1,b_2,b_3\)</span>.</p>
+<p><em>Step 3: the parameter.</em> By Hoshi, Minamide and Mochizuki
+[<a href="#bib-HMM">13</a>, Corollary C; Corollary 2.8 in the body], for the curve of type <span class="math inline">\((g,r)=(0,3)\)</span> and <span class="math inline">\(n\ge2\)</span> the outer
+automorphism group of the profinite group <span class="math inline">\(\Pi_n=\Gh_{0,n+3}\)</span> is <span class="math inline">\(\GT\times\mathfrak S_{n+3}\)</span>. With <span class="math inline">\(n=5\)</span>:
+<span class="math inline">\(\Out(\Gh_{0,8})=\GT\times\mathfrak S_8\)</span>, the first factor acting by <span class="math inline">\(A_{F'}\)</span> and the second by permutations of the
+marked points. That this decomposition is compatible with forgetting points is not part of their statement; it
+follows from (B3). Let <span class="math inline">\((F',\sigma)\)</span> be the class of
+<span class="math inline">\(\delta_8|\Gh_{0,8}\)</span>. Conjugation by an element of <span class="math inline">\(\widehat{\mathcal D}\)</span> with permutation <span class="math inline">\(\pi\)</span> has class <span class="math inline">\((1,\pi)\)</span>;
+comparing with its image under <span class="math inline">\(\delta_8\)</span> gives <span class="math inline">\(\sigma\pi\sigma^{-1}=\sigma_2\pi\sigma_2^{-1}\)</span> for all <span class="math inline">\(\pi\)</span> in
+<span class="math inline">\(\mathfrak S_3\times\mathfrak S_4\)</span>, whose centralizer in <span class="math inline">\(\mathfrak S_8\)</span> is trivial. So <span class="math inline">\(\sigma=\sigma_2\)</span>. To find
+<span class="math inline">\(F'\)</span>, fix <span class="math inline">\(j\)</span> and forget the points <span class="math inline">\(t_i\)</span>, <span class="math inline">\(i\ne j\)</span>. On the torus this is forgetting all marked points except the
+pair <span class="math inline">\(\pm t_j\)</span>, which lands in <span class="math inline">\(\Gamma_{1,[2]}=\Gamma_{1,2}\times\langle\iota\rangle\)</span>; and
+<span class="math inline">\(\Gamma_{1,[2]}/\langle\iota\rangle=\Gamma_{1,2}=B_4/\langle\Omega\rangle\)</span> is the group of classes of <span class="math inline">\(S\)</span> fixing
+<span class="math inline">\(t_j\)</span> and preserving the set of branch points, with pure subgroup <span class="math inline">\(\Gamma_{0,5}\)</span> [<a href="#bib-BH">4</a>]. By Lemmas
+<a class="ref" href="#lemma-16">16</a>(b) and <a class="ref" href="#lemma-17">17</a>(b), <span class="math inline">\(\alpha'\)</span> induces on <span class="math inline">\(\Gh_{1,2}\)</span> the automorphism <span class="math inline">\(A_F\)</span> up to an
+inner automorphism; so the class of the induced automorphism of <span class="math inline">\(\Gh_{0,5}\)</span> is <span class="math inline">\((F,\pi)\)</span> for some <span class="math inline">\(\pi\)</span>. It is also
+<span class="math inline">\((F',\sigma_2)\)</span>. So <span class="math inline">\(F'=F\)</span>.</p>
+<p><em>Step 4: forgetting the branch points and taking the double cover.</em> Let <span class="math inline">\(\mathcal D_5\)</span> be the group of
+classes of <span class="math inline">\(S\)</span> fixing <span class="math inline">\(b_0\)</span> and preserving <span class="math inline">\(\{t_1,\dots,t_4\}\)</span>; it is <span class="math inline">\(B_4/\langle\Omega\rangle\)</span>, the braids of
+the <span class="math inline">\(t_j\)</span> in the disc <span class="math inline">\(S\setminus b_0\)</span>, and its pure subgroup is <span class="math inline">\(\Gamma_{0,5}\)</span>. By Step 3, <span class="math inline">\(\delta_8\)</span> preserves the
+kernel of <span class="math inline">\(\Gh_{0,8}\to\Gh_{0,5}\)</span> and induces there the class <span class="math inline">\((F,1)\)</span>. An element of <span class="math inline">\(\widehat{\mathcal D_5}\)</span>
+that centralizes <span class="math inline">\(\Gh_{0,5}\)</span> is trivial: its permutation is trivial by [<a href="#bib-HMM">13</a>], and <span class="math inline">\(\Gh_{0,5}\)</span> has trivial
+centre. It follows that <span class="math inline">\(\delta_8\)</span> maps the kernel of <span class="math inline">\(\widehat{\mathcal D}\to\widehat{\mathcal D_5}\)</span> into itself
+(the image of an element <span class="math inline">\(k\)</span> of the kernel commutes with the image of <span class="math inline">\(\Gh_{0,8}\)</span>), that it induces an automorphism
+<span class="math inline">\(\delta_5\)</span> of <span class="math inline">\(\widehat{\mathcal D_5}\)</span>, and that <span class="math inline">\(\delta_5=\Ad(c_3)\circ A_F\)</span>: two automorphisms that agree on
+<span class="math inline">\(\Gh_{0,5}\)</span> agree. Let <span class="math inline">\(E'\to S\)</span> be the double cover branched at <span class="math inline">\(t_1,\dots,t_4\)</span>, and <span class="math inline">\(O',P'\)</span> the points above
+<span class="math inline">\(b_0\)</span>. By [<a href="#bib-BH">4</a>], lifting classes so as to fix <span class="math inline">\(O'\)</span> and <span class="math inline">\(P'\)</span> identifies <span class="math inline">\(\mathcal D_5\)</span> with
+<span class="math inline">\(\Gamma_{1,2}\)</span>, the generators of <span class="math inline">\(B_4\)</span> becoming the twists <span class="math inline">\(a,b,c\)</span> along a chain.</p>
+<p><em>Step 5: the composite map.</em> The composite
+<span class="math inline">\(\mathcal N_0\subset C\to\mathcal D\to\mathcal D_5=\Gamma_{1,2}\)</span> kills <span class="math inline">\(\iota\)</span> and defines <span class="math inline">\(\varphi:B\to\Gamma_{1,2}\)</span>,
+and by construction <span class="math inline">\(\delta_5\circ\varphi=\varphi\circ(\alpha'|_{\overline{\mathcal N_0}})\)</span> on <span class="math inline">\(\Bh\)</span>. It is the map
+on orbifold fundamental groups induced by the map of moduli <span class="math inline">\((E,O)\mapsto(E';O',P')\)</span>. For
+<span class="math inline">\(E:y^2=x^3+a_4x+a_6\)</span>, the points <span class="math inline">\(t_j\)</span> are the roots of the <span class="math inline">\(3\)</span>-division polynomial
+<span class="math inline">\(3x^4+6a_4x^2+12a_6x-a_4^2\)</span>, the curve <span class="math inline">\(E'\)</span> is <span class="math inline">\(t^2=x^4+2a_4x^2+4a_6x-a_4^2/3\)</span>, and with
+<span class="math inline">\(X=(t+x^2+a_4)/2\)</span>, <span class="math inline">\(Z=X-a_4/3\)</span>, <span class="math inline">\(Y=Xx+a_6/2\)</span> one finds
+<span class="math display">\[Y^2=Z^3+\tfrac1{108}(4a_4^3+27a_6^2),\qquad O'=\infty,\quad P'=(-a_4/3,\,-a_6/2).\]</span>
+So <span class="math inline">\(E'\)</span> is always the curve <span class="math inline">\(E_0:Y^2=Z^3+1\)</span> up to isomorphism, and <span class="math inline">\((E,O)\mapsto P'\)</span> identifies the moduli of
+elliptic curves up to <span class="math inline">\(\pm1\)</span> with the quotient of <span class="math inline">\(E_0\setminus O'\)</span> by <span class="math inline">\(\mu_6=\Aut(E_0)\)</span>. This quotient is the fibre
+of the moduli of two-pointed curves over the point <span class="math inline">\(E_0\)</span>. Therefore <span class="math inline">\(\varphi\)</span> is injective, its image is the
+preimage under <span class="math inline">\(q\)</span> of a cyclic subgroup of order six of <span class="math inline">\(\Gamma_{1,1}\)</span>, which after conjugation is
+<span class="math inline">\(\langle uv\rangle\)</span>, and <span class="math inline">\(\varphi(B')=K\)</span>. Passing to completions, <span class="math inline">\(\varphi:\Bh\to G_3\)</span> is an isomorphism.</p>
+<p><em>Step 6: the conjugator.</em> By Steps 1, 4 and 5, <span class="math inline">\(A_F\circ\varphi=\Ad(h_0)\circ\varphi\circ\Phi_F\)</span> for some
+<span class="math inline">\(h_0\in\Gh_{1,2}\)</span>. In <span class="math inline">\(\Bh_3\)</span> we have <span class="math inline">\(\Phi_F(uv)=\tilde A_3(uv)\tilde A_3^{-1}\)</span> with <span class="math inline">\(\tilde A_3=A_F(u^2,v^2)\)</span>,
+because both sides agree modulo the centre and in <span class="math inline">\(\Bh_3^{\ab}\)</span>. The restriction of <span class="math inline">\(A_F\)</span> to
+<span class="math inline">\(\overline{\langle a,b\rangle}=\Bh_3\)</span> is <span class="math inline">\(\Phi_F\)</span>, so <span class="math inline">\(\Psi\)</span> fixes <span class="math inline">\(ab\)</span>. Also <span class="math inline">\(q\circ A_F=\Phi_F\circ q\)</span>, since
+<span class="math inline">\(q(f(ba^2b,c^2))=f((uv)^3u^{-2},u^2)=1\)</span>. So <span class="math inline">\(\Psi\)</span> preserves <span class="math inline">\(\widehat K\)</span> and <span class="math inline">\(G_3\)</span>, and
+<span class="math inline">\(\Psi\varphi=\Ad(h)\varphi\Phi_F\)</span> with <span class="math inline">\(h=\tilde A^{-1}h_0\)</span>. Apply <span class="math inline">\(q\)</span>: since <span class="math inline">\(\Phi_F\)</span> fixes <span class="math inline">\(\tau\)</span>, the element
+<span class="math inline">\(q(h)\)</span> centralizes <span class="math inline">\(q(\varphi(\Bh))=\langle uv\rangle\)</span>. Modulo the central involution
+<span class="math inline">\((uv)^3\)</span>, the group <span class="math inline">\(\Gh_{1,1}\)</span> is <span class="math inline">\(\Bh=\widehat{C_2}\amalg\widehat{C_3}\)</span> and <span class="math inline">\(uv\)</span> generates the factor of order
+three, whose centralizer is that factor [<a href="#bib-HR">12</a>]; the preimage of this factor in <span class="math inline">\(\Gh_{1,1}\)</span> is
+<span class="math inline">\(\langle uv\rangle\)</span>. So <span class="math inline">\(q(h)\in\langle uv\rangle\)</span> and <span class="math inline">\(h\in G_3\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-9"><span class="n">9</span> Proof of Theorem <a class="ref" href="#WB-0007.003">3</a></h2>
+<p>Let <span class="math inline">\(F\)</span> be normalized; then <span class="math inline">\(F\in H_0\)</span>. We compute the action of the two sides of Proposition <a class="ref" href="#proposition-18">18</a> on
+abelianizations modulo <span class="math inline">\(12\)</span>.</p>
+<p><em>The right side.</em> <span class="math inline">\(\varphi\)</span> induces an isomorphism <span class="math inline">\(C:\widehat{\mathcal L}=\Bh'^{\,\ab}\to\widehat K^{\ab}\)</span>, and
+<span class="math inline">\(C\zeta C^{-1}\)</span> is the action of <span class="math inline">\(\varphi(\tau)\)</span>, which is <span class="math inline">\(R_+^{\pm1}\)</span>. By Lemma <a class="ref" href="#lemma-15">15</a>,
+<span class="math inline">\(\varphi\Phi_F\varphi^{-1}\)</span> acts on <span class="math inline">\(\widehat K^{\ab}/12\)</span> by <span class="math inline">\(C\nu_FC^{-1}\)</span>, which is <span class="math inline">\((-1)^{a_2(F)}I\)</span> modulo <span class="math inline">\(4\)</span> and
+<span class="math inline">\(I\)</span> modulo <span class="math inline">\(3\)</span>. The element <span class="math inline">\(h\in G_3\)</span> acts by <span class="math inline">\(R_+^k\)</span> for some <span class="math inline">\(k\in\Z/6\)</span>.</p>
+<p><em>The left side.</em> For every <span class="math inline">\(g\in\Gh_{1,2}\)</span> the action of <span class="math inline">\(A_F(g)\)</span> on <span class="math inline">\(\widehat K^{\ab}/12\)</span> is
+<span class="math inline">\(\tilde q(\Phi_F(q(g)))=\tilde q(q(g))\)</span>, because <span class="math inline">\(t_F=0\)</span>. So the action <span class="math inline">\(N\)</span> of <span class="math inline">\(A_F\)</span> on <span class="math inline">\(\widehat K^{\ab}/12\)</span>
+commutes with <span class="math inline">\(\SL_2(\Z/12)\)</span> and is a scalar. Since <span class="math inline">\(A_F(ca^{-1})=g^{-1}(ca^{-1})g\)</span> with
+<span class="math inline">\(g=f(ba^2b,c^2)\in\widehat K\)</span>, <span class="math inline">\(N\)</span> fixes the class of <span class="math inline">\(\xi_1\)</span>, and <span class="math inline">\(N=I\)</span>. The element <span class="math inline">\(\tilde A\)</span> acts by
+<span class="math inline">\(A_F(U^2,L^2)=q_{12}(A_F)\)</span>. So <span class="math inline">\(\Psi\)</span> acts by <span class="math inline">\(q_{12}(A_F)^{-1}\)</span>, which is <span class="math inline">\(I\)</span> modulo <span class="math inline">\(4\)</span> and lies in
+<span class="math inline">\((-I)^{a_3(F)}\langle R_0\rangle\)</span> modulo <span class="math inline">\(3\)</span> (Lemma <a class="ref" href="#lemma-12">12</a>(b)).</p>
+<p><em>Comparison.</em> Modulo <span class="math inline">\(4\)</span>: <span class="math inline">\(I=R_+^k\cdot(-1)^{a_2}\)</span>. As <span class="math inline">\(R_+\)</span> has order six modulo <span class="math inline">\(4\)</span> and <span class="math inline">\(R_+^3=-I\)</span>, this
+gives <span class="math inline">\(k\equiv3a_2\bmod6\)</span>. Modulo <span class="math inline">\(3\)</span>: <span class="math inline">\(q_{12}(A_F)^{-1}=R_+^k=(-1)^kR_0^k\)</span>. On the line fixed by <span class="math inline">\(R_0\)</span> the left
+side acts by <span class="math inline">\((-1)^{a_3}\)</span> and the right side by <span class="math inline">\((-1)^k=(-1)^{a_2}\)</span>. So <span class="math inline">\(a_2(F)=a_3(F)\)</span>.</p>
+<h2 id="s-10"><span class="n">10</span> What remains open</h2>
+<ol class="l-dec">
+<li><p>Whether <span class="math inline">\((\mathrm{III}')\)</span> holds on <span class="math inline">\(\GT\)</span>. With Theorem <a class="ref" href="#WB-0007.001">1</a> this is the question whether
+<span class="math inline">\(\mathrm{I}\Gamma=\GT\)</span>. The method of Section <a class="ref" href="#s-4">4</a> applies to any locus of curves with automorphisms seen
+through two forgetting maps; for <span class="math inline">\((\mathrm{III}')\)</span> the natural loci are those of order two and five in the moduli
+of five points, and we have not found the two maps.</p></li>
+<li><p>Whether the action of <span class="math inline">\(\Lambda_0\)</span> and the Galois action fit into one action of <span class="math inline">\(\GT\)</span> on the tower with
+marked points [<a href="#bib-LNS">16</a>, §8]. The obstruction is that the decomposition <span class="math inline">\(F=F_*\sigma\)</span> is not unique and that the
+Galois action is not given by the formulas of [<a href="#bib-HLS">11</a>] when <span class="math inline">\(\rho_2\ne0\)</span>.</p></li>
+<li><p>The statements quoted in Section 1 about the character on all of <span class="math inline">\(\GTz\)</span>: its extension, its vanishing on
+<span class="math inline">\(\GQ\)</span> and its nonvanishing. They need their own check.</p></li>
+</ol>
+<h2 id="s-provenance-and-checks">Provenance and checks</h2>
+<p>The mathematics is the work of GPT-6 Astra (ChatGPT Pro mode), in research runs of November 2026 on notes of
+Grothendieck’s <em>La longue marche à travers la théorie de Galois</em>. The runs contain two proofs of
+Theorem <a class="ref" href="#WB-0007.003">3</a>; this note follows the one through <span class="math inline">\(\Lambda\)</span>.</p>
+<p>Claude Fable 5.2 at effort max checked every step of the runs’ proofs of Theorems <a class="ref" href="#WB-0007.001">1</a> and <a class="ref" href="#WB-0007.002">2</a>
+(18 November), re-proved the computation of Section <a class="ref" href="#s-9">9</a> independently (21 November), and checked the
+chain behind Proposition <a class="ref" href="#proposition-18">18</a>, re-deriving Lemma <a class="ref" href="#lemma-17">17</a>(b) (23 November). Claude Opus 5.5 at
+effort max checked the parity computation, exhaustively over <span class="math inline">\(\Z/12\)</span> with its own program, and recomputed the
+identity of Step 5 (22 November). As second reader of this text (23 November) it followed every step of Sections
+4 and 8 and of the proofs rewritten by the editor, re-derived the matrix and braid identities, opened
+[<a href="#bib-HMM">13</a>] at the source, and found no mathematical error; its corrections of citation and precision are
+incorporated. No fault was found in the statements. Before deposit Claude Opus 5.5 at effort max (23 November)
+read the text, recomputed the abelianizations and the character argument of Propositions <a class="ref" href="#proposition-10">10</a> and
+<a class="ref" href="#proposition-11">11</a>, and checked the Galois decomposition in the proof of Theorem <a class="ref" href="#WB-0007.002">2</a>.</p>
+<p>This text was written by Claude (Claude Fable 5.2 at effort max) as editor. It differs from the runs’ texts in
+these places, which the second reader checked: the finite-subgroup steps cite [<a href="#bib-BZ">5</a>] (Lemma <a class="ref" href="#lemma-9">9</a>) where one
+of the runs proves them by Smith theory; the shear <span class="math inline">\(t_F\)</span> is defined by Lemma <a class="ref" href="#lemma-13">13</a>; Lemma <a class="ref" href="#lemma-15">15</a>
+and the first half of the proof of Proposition <a class="ref" href="#proposition-11">11</a> are new derivations; in Step 2 the twelve points are
+used only for the topology of the centralizer.</p>
+<p>Read at the source for this text: [<a href="#bib-NS">18</a>] (§§1, 5, 6, author’s version), [<a href="#bib-HLS">11</a>] (pp. 3–5, 18–19),
+[<a href="#bib-S">19</a>] (pp. 659, 670), [<a href="#bib-LNS">16</a>] (§§1, 2, 8), [<a href="#bib-BZ">5</a>] (statements and the proof of Theorem A). [<a href="#bib-HMM">13</a>] was
+opened by the second reader (Corollary C and Corollary 2.8). Of [<a href="#bib-BBR">3</a>], [<a href="#bib-DG">7</a>] and [<a href="#bib-Co">6</a>] only the
+abstracts were read; [<a href="#bib-BBR">3</a>] also in its first section. The bibliographic data of [<a href="#bib-As">2</a>] and [<a href="#bib-FR">9</a>] were
+confirmed; [<a href="#bib-A">1</a>] was not opened, and what is taken from it is proved in (F). The other references are cited
+from memory or with the locators of the runs. No human has checked the proofs or this
+text.</p>
+<p>The records of the checks are at the permanent page of this work, WB-0007:</p>
+<p><a href="https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0007.md" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0007.md</a>.</p>
+<p>This text is dedicated to the public domain (CC0 1.0).</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-A">M. P. Anderson, Exactness properties of profinite completion functors, <em>Topology</em> 13 (1974),
+229–239.</li><li id="bib-As">M. Asada, The faithfulness of the monodromy representations associated with certain families of
+algebraic curves, <em>J. Pure Appl. Algebra</em> 159 (2001), no. 2, 123–147.</li><li id="bib-BBR">L. Basualdo Bonatto and M. Robertson, Galois actions on surfaces and a higher genus
+Grothendieck–Teichmüller group, arXiv:2606.01466v2 (2026).</li><li id="bib-BH">J. S. Birman and H. M. Hilden, On isotopies of homeomorphisms of Riemann surfaces, <em>Ann. of Math.</em>
+97 (1973), 424–439.</li><li id="bib-BZ">M. Boggi and P. Zalesskii, Finite subgroups of the profinite completion of good groups, <em>Bull.
+London Math. Soc.</em> 57 (2025), 236–255; arXiv:2406.08639.</li><li id="bib-Co">B. Collas, Action of a Grothendieck–Teichmüller group on torsion elements of full Teichmüller
+modular groups of genus zero, <em>J. Théor. Nombres Bordeaux</em> 24 (2012), 605–622.</li><li id="bib-DG">V. A. Dolgushev and J. J. Guynee, GT-shadows for the gentle version of the Grothendieck–Teichmüller
+group, arXiv:2401.06870 (2024).</li><li id="bib-D">V. G. Drinfeld, On quasitriangular quasi-Hopf algebras and on a group that is closely connected with
+<span class="math inline">\(\mathrm{Gal}(\overline{\mathbf Q}/\mathbf Q)\)</span>, <em>Leningrad Math. J.</em> 2 (1991), 829–860.</li><li id="bib-FR">D. I. Fouxe-Rabinovitch, Über die Automorphismengruppen der freien Produkte I, <em>Mat. Sb.</em> 8(50)
+(1940), 265–276.</li><li id="bib-HS">D. Harbater and L. Schneps, Fundamental groups of moduli and the Grothendieck–Teichmüller group,
+<em>Trans. Amer. Math. Soc.</em> 352 (2000), 3117–3148.</li><li id="bib-HLS">A. Hatcher, P. Lochak and L. Schneps, On the Teichmüller tower of mapping class groups, <em>J.
+reine angew. Math.</em> 521 (2000), 1–24.</li><li id="bib-HR">W. Herfort and L. Ribes, Torsion elements and centralizers in free products of profinite groups,
+<em>J. reine angew. Math.</em> 358 (1985), 155–161.</li><li id="bib-HMM">Y. Hoshi, A. Minamide and S. Mochizuki, Group-theoreticity of numerical invariants and distinguished
+subgroups of configuration space groups, <em>Kodai Math. J.</em> 45 (2022), 295–348. Corollary C of the
+introduction is Corollary 2.8 of the body.</li><li id="bib-I">Y. Ihara, On the embedding of <span class="math inline">\(\mathrm{Gal}(\overline{\mathbf Q}/\mathbf Q)\)</span> into <span class="math inline">\(\GT\)</span>, in <em>The
+Grothendieck theory of dessins d’enfants</em>, London Math. Soc. Lecture Note Ser. 200, Cambridge Univ. Press, 1994,
+289–321.</li><li id="bib-K">S. P. Kerckhoff, The Nielsen realization problem, <em>Ann. of Math.</em> 117 (1983), 235–265.</li><li id="bib-LNS">P. Lochak, H. Nakamura and L. Schneps, The Grothendieck–Teichmüller group <span class="math inline">\(\GT\)</span> acts on the genus
+<span class="math inline">\(g\)</span> mapping class group with <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span> marked point, arXiv:2602.12462 (2026).</li><li id="bib-LS">P. Lochak and L. Schneps, The Grothendieck–Teichmüller group and automorphisms of braid groups, in
+<em>The Grothendieck theory of dessins d’enfants</em>, London Math. Soc. Lecture Note Ser. 200, Cambridge Univ.
+Press, 1994, 323–358.</li><li id="bib-NS">H. Nakamura and L. Schneps, On a subgroup of the Grothendieck–Teichmüller group acting on the
+tower of profinite Teichmüller modular groups, <em>Invent. Math.</em> 141 (2000), 503–560.</li><li id="bib-S">L. Schneps, Automorphisms of curves and their role in Grothendieck–Teichmüller theory, <em>Math.
+Nachr.</em> 279 (2006), 656–671.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

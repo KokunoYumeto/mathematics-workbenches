@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The first L²-Betti number of aspherical manifolds and Poincaré duality groups of dimension at least three | Mathematics workbenches</title><meta name="description" content="The \(L^2\) -Betti numbers \(\bt{p}\) of a finite complex measure the square-summable harmonic \(p\) -chains on its universal cover. Singer’s conjecture says that for a closed aspherical manifold of dimension \(n\) , one whose universal cover is contractible, they vanish outside the middle degree \("><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"thetheoremx": "\\Alph{theoremx}", "Z": "\\mathbb{Z}", "R": "\\mathbb{R}", "F": "\\mathbb{F}", "Gam": "\\Gamma", "lt": "\\ell^2", "bt": ["b^{(2)}_{#1}", 1], "Hom": "\\operatorname{Hom}", "Dsp": "\\mathcal{D}", "Cay": "\\mathcal{C}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0014</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">The first <span class="math inline">\(L^2\)</span>-Betti number of aspherical manifolds and Poincaré duality
+groups of dimension at least three</h1><p class="meta">WB-0014 · <a href="https://hexagonmath.org/2611.01043">hexagon:2611.01043</a> · <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench/tree/main/work/WB-0014/v1">source, checks and records</a> · 25 November 2026</p><p class="meta">Field: <a href="../../index.html#homotopy-and-categories-workbench">Homotopy and categories</a></p></div>
+<p class="ai">AI-produced. The method is that of
+OpenAI’s manuscript [<a href="#bib-O">10</a>], which this paper cites for the main argument and does
+not reproduce. The reductions of Section <a class="ref" href="#s-2">2</a> were found by GPT-6
+Astra (OpenAI, ChatGPT Pro mode), and the text was written by Claude Fable 5.2
+(Anthropic) at effort max; see Section <a class="ref" href="#s-6">6</a> for who proved, wrote
+and checked what. No human has checked this text. To the extent that any rights
+exist in it, they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>The <span class="math inline">\(L^2\)</span>-Betti numbers <span class="math inline">\(\bt{p}\)</span> of a finite complex measure the square-summable
+harmonic <span class="math inline">\(p\)</span>-chains on its universal cover. Singer’s conjecture says that for a
+closed aspherical manifold of dimension <span class="math inline">\(n\)</span>, one whose universal cover is
+contractible, they vanish outside the middle degree <span class="math inline">\(n/2\)</span>. A manuscript of OpenAI dated 25 September 2026,
+released on 6 October 2026, proves the conjecture in dimension four; it is not refereed.
+Its proof assumes <span class="math inline">\(\bt{1}&gt;0\)</span>, builds from functions of finite energy on the
+fundamental group <span class="math inline">\(\Gam\)</span> a compact boundary on which <span class="math inline">\(\Gam\)</span> acts, and reaches a
+contradiction; dimension four enters only in a preliminary section. We show that
+the same argument gives <span class="math inline">\(\bt{1}=\bt{n-1}=0\)</span> for every finite aspherical Poincaré
+complex of formal dimension <span class="math inline">\(n\ge3\)</span>, hence for every closed aspherical topological
+manifold of dimension at least three (Theorem A), and for every finitely presented
+Poincaré duality group of dimension <span class="math inline">\(n\ge3\)</span> (Theorem B). To do so we state what
+Sections 3–10 of the manuscript prove as a criterion for groups (Theorem C): a
+finitely presented torsion-free group with one end, with
+<span class="math inline">\(H^2(\Gam;\F_2\Gam)=0\)</span> and with no splitting over a finite or two-ended subgroup, has
+<span class="math inline">\(\bt{1}=0\)</span>; and we prove, in every dimension <span class="math inline">\(n\ge3\)</span>, the facts about <span class="math inline">\(\Gam\)</span> that the
+criterion needs. Theorems A and B depend on the manuscript’s argument, which we
+cite and do not reproduce. One AI referee has followed that argument line by line
+and found no fault; no human has checked it, or this paper.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Results</a></li><li><a href="#s-2"><span class="n">2</span> The reductions</a></li><li><a href="#s-3"><span class="n">3</span> The criterion</a></li><li><a href="#s-4"><span class="n">4</span> Proofs of Theorems A and B</a></li><li><a href="#s-5"><span class="n">5</span> Remarks</a></li><li><a href="#s-6"><span class="n">6</span> Provenance and checks</a></li><li><a href="#s-7"><span class="n">7</span> What remains open</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0014.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 27 checks: 6 computation or formal certificate, 16 targeted proof check, 5 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Appendix of the stage-two report: Sun, arXiv:1707.04587v4, Section 4 definitions and Corollary 1.3; Proposition 7.9, Corollary 7.10] opened: discrete convergence group on a compact metrizable space, elementary = preserves a nonempty set of at most two points (p.14-15); Corollary 1.3, non-elementary convergence groups are acylindrically hyperbolic (p.3); Proposition 7.9 and Corollary 7.10 (p.30-31). Statements read, proofs not read</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Appendix of the stage-two report: Osin, arXiv:1501.03066v2, Theorem 1.1 and Problem 3.3] opened: Theorem 1.1 (p.2), Problem 3.3 (p.6) as quoted. The consequence drawn in the appendix is this referee&#x27;s own deduction and has no check event by anyone else</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper PDF: build and pages] pdflatex three passes, 12 pages, 0 overfull boxes, no undefined references; every page rendered at 80 dpi and looked at (contact sheets of pages 1-12 after the second build; pages 9-12 again after the last build, which changed one sentence on page 10): no overflow, the table breaks cleanly over pages 8-9</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 search for later work (25 Nov 2026)] Hexagon catalogue, all 1,560 works, keyword filter on title and abstract: nothing on the subject; openai/math: licence Apache-2.0, no issue mentioning Singer, preprint directory unchanged; arXiv API, newest first, six queries: nothing after 6 Oct 2026 on the manuscript or an extension, nothing settling Osin&#x27;s Problem 3.3; web search, standard mode, two queries: nothing. Keyword searches only; Reddit, MathOverflow and blogs not searched</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Theorems A and B (deductions)] followed; manifold paragraph with Hanner Thm 3.2-3.3 (p. 392), West (5.3) (p. 13), Spanier Thm 10.2 and Rem. 10.3 (pp. 197-198) opened in free copies; wording repair R3 on Spanier</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Section 3.1 and Table 1: numbering and statements against OpenAI paper.pdf and build/*.tex (commit adc7f124, 6 Oct 2026)] PDF text extracted: Lemmas 2.1-2.7 in the order described; 38 numbered statements 3.1-10.3 as in the table; every description matches its statement</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Section 3.2 (five places where Sections 3-10 call on Section 2; no other use of Q, dimension or duality)] every ref to found:* labels, every citation and every occurrence of four/duality/torsion/one-ended/splitting/finitely presented in Sections 3-10 listed and read in context: exactly the five places (compactification l.4-9; dynamics l.242-249; boundary-topology l.116, 175; pretree l.5-7 with blocks l.334; conclusion l.117-131). Confirmed</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Table 1, column uses directly] per-statement reference extraction (deps.py) and reading: rows 4.5 (+3.5, BoT L6.2, P6.4), 6.5 (+(G5), pretree l.391-395), 7.4 (+6.2, blocks l.334-336), 9.6 (+7.4) omit a direct input; row 6.3 may add BoT. Repair R5</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Section 3.3, outside results used by Sections 3-10] all citations of Sections 3-10 listed: Bowditch Treelike Lemma 6.2 and Proposition 6.4 (dynamics l.165-169) missing from the list; Theorem 6.1 description omits no infinite torsion; KLSW, Bowditch 1998 and 2001 cited for methods only. Repair R6</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Section 3.4: which sections are identical to the reproduction] whitespace-normalized sentence comparison of preprint Sections 3-10 with Q02-solution.tex: Sections 3, 4, 5, 7, 8 verbatim; 3 sentences differ in 6, 10 in 9, 4 in 10. Consistent with the paper except that 4 and 5 are also identical (repair R7, optional)</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 claim: no use of dimension four in Sections 3-10 of the preprint] confirmed: only the last proof after 10.3 (conclusion.tex, Lemma 2.3 with b_4, b_3), replaced by the paper; Section 11 is outside Sections 3-10</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [Bestvina-Feighn, Stable actions of groups on real trees, Invent. Math. 121 (1995), Theorem 9.5 (p. 288)] GDZ scan p. 288 rendered and read: case (1) splitting over E-by-cyclic with E fixing an arc, case (2) line. With trivial arc stabilizers: (1) excluded by (G5); (2) makes the group free abelian, where b_1^(2)=0 anyway. Bowditch paraphrase accurate</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Section 1.3: Lott-Lueck Theorem 0.1] GDZ scan of Invent. Math. 120, p. 16 read: orientable nonexceptional connected sums with infinite pi_1. Matches for orientable M; repair R8 (orientation cover)</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Section 1.3: Davis-Okun Theorem 11.3.2] arXiv math/0102104v1 p. 53: S a GHS^{n-1}, n&gt;=3, beta_1 = beta_{n-1} = 0. Matches</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Section 1.1: Davis, Poincare duality groups, Defs 3.1-3.2, Thm 3.3, Thm 7.15] Surveys on Surgery Theory 1 (Ranicki archive): Def. 3.2 and Thm 7.15 (PD^n groups not finitely presented, n&gt;=4). Matches; pages 167-193 confirmed</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Section 1.3: Di Cerbo-Hunter-Thrasher, arXiv:2601.08804v1] introduction: still open even in degree one on negatively curved spaces in dimensions n&gt;=4 [DS22 Section 7]; repeated in Section 3. Matches</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 abstract: release date of the OpenAI preprint] README dated 25 Sep 2026; only commit 6 Oct 2026; history.md calls it the October 6 release. Abstract says released in September: repair R4</li><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1, applying the independent check; main session 329fb1e6, 25 Nov 2026): [T1 Section 1.1: the von Neumann dimension is zero only for the zero space and is the same for V and W (repair R1, applied in a longer form)] faithfulness as in R1. Equality is now proved in place: polar decomposition T = U|T| with U equivariant; u = U on V and 0 on the complement, so that u*u and uu* are the projections onto V and W; Parseval gives sum_j |u d_{1,j}|^2 = sum_{i,j,g} |&lt;u d_{1,j}, d_{g,i}&gt;|^2 = sum_{i,j,g} |&lt;d_{g^-1,j}, u* d_{1,i}&gt;|^2 = sum_i |u* d_{1,i}|^2. R1 as worded took the equality of the traces from Lueck&#x27;s book; nothing is taken from the book any more, which is cited at chapter level for the theory. The display and the two sentences around it are the writer&#x27;s and have not been read by anyone else</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1, applying the independent check; main session 329fb1e6, 25 Nov 2026): [T1 Section 1.1: the identity sum_j |u d_{1,j}|^2 = sum_i |u* d_{1,i}|^2 for an equivariant operator u] numerical check for the group S_3: a random complex equivariant u from l2(G)^2 to l2(G)^3 commutes with left translation and gives 70.5325495622 on both sides; the polar part of a random equivariant T is equivariant and dim V = dim W = 2 (script t1_checks2.py in the session scratchpad). A sanity check, not a proof</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1, applying the independent check; main session 329fb1e6, 25 Nov 2026): [T1 Table 1, column of inputs, rows 4.5, 6.3, 6.5, 7.4, 9.6 (repair R5)] each correction of the checker read by the writer in the manuscript&#x27;s source before it was applied: dynamics.tex l.160-170 (Bowditch Treelike Lemma 6.2, Proposition 6.4 quoted between 4.3 and 4.4) and l.242-249 (proof of 4.5: loxodromic; the stabilizer statement); pretree.tex l.164-165 (6.3: the infinite-order classification); pretree.tex l.391-395 (6.5: a finite edge stabilizer would give a splitting, against the hypotheses); blocks.tex l.333-336 (7.4 uses 6.2); path-pushing.tex l.324 (9.6 uses 7.4). All five confirmed and applied</li><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1, applying the independent check; main session 329fb1e6, 25 Nov 2026): [T1 Section 3.3, outside results (repair R6)] Lemma 6.2 and Proposition 6.4 of Bowditch&#x27;s Treelike structures added to the list and to the bibliography; &#x27;no infinite torsion subgroup&#x27; added to Theorem 6.1; Lemma 1.4 now ends &#x27;then the dendrite is a single point&#x27;. Both added statements had been opened by the writer in stage one (author manuscript p.54 and p.55) and the run&#x27;s Lemma supp:elements, which proves both for compact metric spaces, had been followed then (stage-one events); leaving them out of the paper&#x27;s list was the writer&#x27;s oversight. The parenthesis reads &#x27;quoted after statement 4.3 and used from statement 4.5 on&#x27;, which is what the source shows</li><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1, applying the independent check; main session 329fb1e6, 25 Nov 2026): [T1 Section 1.3 and reference [R]: credit to the r/math comment (repair R9, as amended by the main session after the user&#x27;s paste)] written from the main session&#x27;s record RECORDS_r_math_comment_20261125.md of the user&#x27;s paste of 25 Nov 2026 (comment pf4k77i by u/Apprehensive_Sand951, thread &#x27;AI in mathematics, October 10, 2026&#x27;): the conditional observation with one quoted clause of 11 words, the dimension-three remark, &#x27;gives no proof&#x27;, and the plain statement that the paper proves the observation as Theorem A, on the same condition. The step from L2-harmonic 1-forms to b_1 = 0 for smooth manifolds is Dodziuk&#x27;s theorem, cited through Lueck&#x27;s book at chapter level; the book has not been opened. No agent of ours has opened the comment at its address</li><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1, applying the independent check; main session 329fb1e6, 25 Nov 2026): [T1 repairs R3, R4, R8, R10] R4 and R8 applied as given. R3 applied with &#x27;corresponds to cap product&#x27; in place of &#x27;is cap product&#x27;: the writer has not opened Spanier&#x27;s paper and the check file does not say in which direction its duality map runs. R10 applied in a form that says no more than the check file: the proof of Lemma 1.4 has been read by one reader; the construction of an R-tree (Levitt; Bowditch) and Tukia&#x27;s theorem are not opened; Bestvina-Feighn is opened at its statement. The checker&#x27;s clause that the rest of the proof is immediate was not taken over: in the line case of Bestvina-Feighn&#x27;s Theorem 9.5 the group is free abelian and needs its own argument. Section 3.4, Section 6 (Sources, Checks) and Section 7 (items 2, 3) rewritten to describe the independent check</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1, applying the independent check; main session 329fb1e6, 25 Nov 2026): [T1 paper PDF after the repairs: build and pages] auxiliary files removed, pdflatex three passes: 14 pages (12 before), 0 overfull boxes, 0 underfull boxes, no undefined references, no rerun warning. Every page rendered at 80 dpi and looked at, two pages to an image: no overflow; the table starts on page 9 because its caption, head and first row do not fit under the text of page 8, which is about nine lines short; the third column of the table is set ragged right. The changed passages were read again in the text extracted from the PDF</li><li><b>2026-11-25</b>, targeted proof check; 329fb1e6 (main session; Claude Opus 5.5 at effort max; every page read, 25 Nov ~06:10-06:20 UTC): [Section 1.1, the Parseval identity: the dimension is the same for V and W (written after the independent check)] holds: &lt;u delta_{1,j}, delta_{g,i}&gt; = &lt;delta_{g^-1,j}, u* delta_{1,i}&gt; by equivariance; summing gives dim V = dim W; dimension 0 only for pi = 0 by translating delta_1</li><li><b>2026-11-25</b>, used and rechecked in this run; 329fb1e6 (main session; Claude Opus 5.5 at effort max; every page read, 25 Nov ~06:10-06:20 UTC): [Section 2 as printed (Lemmas 2.1-2.10, Corollaries 2.3, 2.6) and Section 4 (proofs of Theorems A and B)] no error: followed to the end on the page (torsion via cohomology of cyclic groups; Shapiro with duality over F_2; one end from H^1 = 0; the tree cocycle; the comparison lemma; D = ker d_1 and its orthogonal decomposition; both duality arguments)</li><li><b>2026-11-25</b>, targeted proof check; 329fb1e6 (main session; Claude Opus 5.5 at effort max; every page read, 25 Nov ~06:10-06:20 UTC): [Section 6: the comment [11] is earlier than the run of 22-23 Oct 2026] holds: the user&#x27;s record of the thread, 11 Oct 2026 02:30 UTC (USER_INPUTS P1135)</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Results</h2>
+<h3 id="s-1.1"><span class="n">1.1</span> Definitions</h3>
+<p>Throughout, <span class="math inline">\(\Gam\)</span> is a discrete group and <span class="math inline">\(k=\F_2\)</span>.</p>
+<p><em><span class="math inline">\(L^2\)</span>-Betti numbers.</em> Let <span class="math inline">\(C_*\)</span> be a chain complex of left <span class="math inline">\(\Z\Gam\)</span>-modules
+that are free with a given finite basis in the degrees considered, <span class="math inline">\(C_p=\Z\Gam^{r_p}\)</span>.
+Completing <span class="math inline">\(\Z\Gam\)</span> to the Hilbert space <span class="math inline">\(\lt(\Gam)\)</span> of square-summable functions makes
+each boundary map a bounded operator
+<span class="math inline">\(\partial_p:\lt(\Gam)^{r_p}\to\lt(\Gam)^{r_{p-1}}\)</span> that commutes with the action of <span class="math inline">\(\Gam\)</span>
+on the other side. The space of <em>harmonic <span class="math inline">\(p\)</span>-chains</em> is
+<span class="math inline">\(\mathcal H_p(C)=\ker\partial_p\cap\ker\partial_{p+1}^*\)</span>, a closed <span class="math inline">\(\Gam\)</span>-invariant
+subspace. Its <em>von Neumann dimension</em> is
+<span class="math inline">\(\sum_j\langle\pi\delta_{1,j},\delta_{1,j}\rangle\)</span>, where <span class="math inline">\(\pi\)</span> is the orthogonal
+projection onto it and <span class="math inline">\(\delta_{g,j}\)</span> is the unit vector at <span class="math inline">\(g\)</span> in the
+<span class="math inline">\(j\)</span>-th coordinate; it is a real number <span class="math inline">\(\ge0\)</span>, it is <span class="math inline">\(0\)</span> only for the zero space,
+and it is the same for two such subspaces <span class="math inline">\(V,W\)</span> between which there is a bounded
+<span class="math inline">\(\Gam\)</span>-equivariant bijection <span class="math inline">\(T\)</span>. Indeed, the dimension equals
+<span class="math inline">\(\sum_j\|\pi\delta_{1,j}\|^2\)</span>, and <span class="math inline">\(\pi\)</span> commutes with the action of <span class="math inline">\(\Gam\)</span>, in
+which <span class="math inline">\(g\)</span> moves <span class="math inline">\(\delta_{h,j}\)</span> to <span class="math inline">\(\delta_{gh,j}\)</span>, so the dimension is <span class="math inline">\(0\)</span> only if
+<span class="math inline">\(\pi=0\)</span>. The polar decomposition <span class="math inline">\(T=U|T|\)</span> has a <span class="math inline">\(\Gam\)</span>-equivariant unitary
+<span class="math inline">\(U:V\to W\)</span>. Let <span class="math inline">\(u\)</span> be <span class="math inline">\(U\)</span> on <span class="math inline">\(V\)</span> and zero on the orthogonal complement of <span class="math inline">\(V\)</span>.
+Then <span class="math inline">\(u^*u\)</span> and <span class="math inline">\(uu^*\)</span> are the projections onto <span class="math inline">\(V\)</span> and <span class="math inline">\(W\)</span>, and <span class="math inline">\(u\)</span> and <span class="math inline">\(u^*\)</span>
+commute with the action, so that
+<span class="math display">\[\sum_j\|u\delta_{1,j}\|^2=\sum_{i,j,g}|\langle u\delta_{1,j},\delta_{g,i}\rangle|^2
+ =\sum_{i,j,g}|\langle\delta_{g^{-1},j},u^*\delta_{1,i}\rangle|^2=\sum_i\|u^*\delta_{1,i}\|^2 ;\]</span>
+the two ends are the dimensions of <span class="math inline">\(V\)</span> and of <span class="math inline">\(W\)</span>. For the theory of this
+dimension see [<a href="#bib-L">9</a>, Chapter 1]. We write
+<span class="math inline">\(\bt{p}(C)\)</span> for the dimension of <span class="math inline">\(\mathcal H_p(C)\)</span>. The quotient <span class="math inline">\(\ker\partial_p/\overline{\operatorname{im}
+\partial_{p+1}}\)</span>, the <em>reduced homology</em>, is identified with
+<span class="math inline">\(\mathcal H_p(C)\)</span> by orthogonal projection.</p>
+<p>For a finite connected CW complex <span class="math inline">\(Q\)</span> with fundamental group <span class="math inline">\(\Gam\)</span> and universal
+cover <span class="math inline">\(\widetilde Q\)</span>, the cellular chain complex <span class="math inline">\(C_*(\widetilde Q)\)</span> is such a
+complex, with one lift of each cell as basis, and
+<span class="math inline">\(\bt{p}(\widetilde Q)=\bt{p}(C_*(\widetilde Q))\)</span>. For a finitely presented group
+<span class="math inline">\(\Gam\)</span> we put <span class="math inline">\(\bt{1}(\Gam)=\bt{1}(\widetilde K)\)</span>, where <span class="math inline">\(K\)</span> is the two-dimensional
+complex of a finite presentation. By Lemma <a class="ref" href="#WB-0014.010">2.7</a> this does not depend
+on the presentation, and <span class="math inline">\(\bt{1}(\widetilde Q)=\bt{1}(\Gam)\)</span> for every finite
+connected complex <span class="math inline">\(Q\)</span> with fundamental group <span class="math inline">\(\Gam\)</span>.</p>
+<p><em>Poincaré complexes.</em> A <em>finite Poincaré complex of formal dimension
+<span class="math inline">\(n\)</span></em> is a finite connected CW complex <span class="math inline">\(Q\)</span> with a homomorphism <span class="math inline">\(w:\Gam=\pi_1(Q)\to\{\pm1\}\)</span>
+and a class <span class="math inline">\([Q]\in H_n(Q;\Z^w)\)</span>, where <span class="math inline">\(\Z^w\)</span> is <span class="math inline">\(\Z\)</span> with <span class="math inline">\(\Gam\)</span> acting through <span class="math inline">\(w\)</span>,
+such that cap product with <span class="math inline">\([Q]\)</span> is an isomorphism
+<span class="math inline">\(H^i(Q;V)\to H_{n-i}(Q;\Z^w\otimes V)\)</span> for every integer <span class="math inline">\(i\)</span> and every left
+<span class="math inline">\(\Z\Gam\)</span>-module <span class="math inline">\(V\)</span> [<a href="#bib-W">13</a>]. The number <span class="math inline">\(n\)</span> need not be the largest dimension of a
+cell. The complex is <em>aspherical</em> if <span class="math inline">\(\widetilde Q\)</span> is contractible.</p>
+<p><em>Duality groups.</em> A group <span class="math inline">\(\Gam\)</span> is a <em>Poincaré duality group of dimension
+<span class="math inline">\(n\)</span></em>, for short a <span class="math inline">\(PD(n)\)</span> group, if the trivial module <span class="math inline">\(\Z\)</span> has a resolution of
+finite length by finitely generated projective <span class="math inline">\(\Z\Gam\)</span>-modules, <span class="math inline">\(H^i(\Gam;\Z\Gam)=0\)</span> for
+<span class="math inline">\(i\ne n\)</span>, and <span class="math inline">\(H^n(\Gam;\Z\Gam)\)</span> is infinite cyclic as an abelian group [<a href="#bib-Da">3</a>]. Such
+a group need not be finitely presented [<a href="#bib-Da">3</a>, Theorem 7.15]. Its <span class="math inline">\(L^2\)</span>-Betti
+numbers are those of a finite projective resolution (Section <a class="ref" href="#s-2.3">2.3</a>).</p>
+<p><em>Ends and splittings.</em> A finitely generated group has <em>one end</em> if its
+Cayley graph is infinite and removing any finite set of vertices leaves exactly one
+infinite component. A group is <em>two-ended</em> if it has an infinite cyclic
+subgroup of finite index. A <em>splitting</em> of <span class="math inline">\(\Gam\)</span> over a subgroup <span class="math inline">\(J\)</span> is an
+action of <span class="math inline">\(\Gam\)</span> on a simplicial tree, without inversions of edges, with one orbit of
+edges and no fixed vertex, in which <span class="math inline">\(J\)</span> is the stabilizer of an edge. By Bass–Serre
+theory this is the same as a decomposition of <span class="math inline">\(\Gam\)</span> as a non-trivial amalgamated free
+product or HNN extension over <span class="math inline">\(J\)</span>.</p>
+<h3 id="s-1.2"><span class="n">1.2</span> Statements</h3>
+<article class="stmt theoremx" id="WB-0014.001"><p class="sh"><a class="num" href="#WB-0014.001">Theorem A</a>. <a class="tag" href="../../t/WB-0014.001/index.html" title="permanent address of this statement">WB-0014.001</a></p><div class="st it"><p>Let <span class="math inline">\(Q\)</span> be a finite aspherical Poincaré complex of formal dimension <span class="math inline">\(n\ge3\)</span>,
+with any orientation character <span class="math inline">\(w\)</span>. Then
+<span class="math display">\[\bt{1}(\widetilde Q)=\bt{n-1}(\widetilde Q)=0 .\]</span>
+Moreover <span class="math inline">\(\bt{0}(\widetilde Q)=\bt{n}(\widetilde Q)=0\)</span> and <span class="math inline">\(\bt{p}(\widetilde Q)=0\)</span>
+for <span class="math inline">\(p&gt;n\)</span>. The same holds for every closed connected aspherical topological
+manifold of dimension <span class="math inline">\(n\ge3\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0014.009">Corollary 2.6</a>, <a href="#WB-0014.003">Theorem C</a>, <a href="#WB-0014.010">Lemma 2.7</a>, <a href="#WB-0014.012">Lemma 2.9</a>, <a href="#WB-0014.004">Lemma 2.1</a></p></article>
+<article class="stmt theoremx" id="WB-0014.002"><p class="sh"><a class="num" href="#WB-0014.002">Theorem B</a>. <a class="tag" href="../../t/WB-0014.002/index.html" title="permanent address of this statement">WB-0014.002</a></p><div class="st it"><p>Let <span class="math inline">\(\Gam\)</span> be a finitely presented Poincaré duality group of dimension <span class="math inline">\(n\ge3\)</span>.
+Then <span class="math inline">\(\bt{1}(\Gam)=\bt{n-1}(\Gam)=0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0014.013">Lemma 2.10</a>, <a href="#WB-0014.005">Lemma 2.2</a>, <a href="#WB-0014.006">Corollary 2.3</a>, <a href="#WB-0014.007">Lemma 2.4</a>, <a href="#WB-0014.008">Lemma 2.5</a>, <a href="#WB-0014.009">Corollary 2.6</a>, <a href="#WB-0014.003">Theorem C</a></p></article>
+<article class="stmt theoremx" id="WB-0014.003"><p class="sh"><a class="num" href="#WB-0014.003">Theorem C</a> <span class="ttl">(OpenAI [<a href="#bib-O">10</a>], Sections 3–10)</span>. <a class="tag" href="../../t/WB-0014.003/index.html" title="permanent address of this statement">WB-0014.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(\Gam\)</span> be a finitely presented torsion-free group. Suppose that <span class="math inline">\(\Gam\)</span> has one
+end, that <span class="math inline">\(H^2(\Gam;\F_2\Gam)=0\)</span>, and that <span class="math inline">\(\Gam\)</span> has no splitting over a finite or
+two-ended subgroup. Then <span class="math inline">\(\bt{1}(\Gam)=0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0014.001">Theorem A</a>, <a href="#WB-0014.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>68 checks: 4 computation or formal certificate, 60 targeted proof check, 2 used and rechecked in this run, 1 carried as background without fault found, 1 refuted, with the refined statement&#x27;s id</summary><ul><li><b>2026-11-24</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, OLDER_RUNS finder, intake pile 24 Nov): [Q02 Lemma found:model (R1), Q02-solution.tex l.253-296] followed: torsion excluded by restriction of the finite free resolution to a prime cyclic subgroup; infinite since mod-2 duality gives H_n(Q;F_2)=F_2; manifold case via Hanner and West (cited, not opened). No gap</li><li><b>2026-11-24</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, OLDER_RUNS finder, intake pile 24 Nov): [Q02 Lemma found:reduction (L2 duality b_p = b_{n-p}), l.391-518] followed the cap chain map with the stated signs, the mapping-cone contraction, the reversed-adjoint identification and the orientation unitary U_w. No gap</li><li><b>2026-11-24</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, OLDER_RUNS finder, intake pile 24 Nov): [Q02 Lemma found:duality (R2), l.522-581] followed: mod-2 cap duality H^i(G;V)=H_{n-i}(G;V), homological Shapiro H^i(G;k[G/J])=H_{n-i}(J;k); H^1,H^2(G;kG)=0 need n-1&gt;0, n-2&gt;0; H^1(G;k[G/Z])=H_{n-1}(Z;k)=0 needs n-1&gt;=2; two-ended subgroups are infinite cyclic (Wall Lemma 4.1, not opened). The only dimension inputs are these, all valid for n&gt;=3. No gap</li><li><b>2026-11-24</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, OLDER_RUNS finder, intake pile 24 Nov): [Q02 Lemmas found:ends, found:trees (R3, R4 algebraic part), l.606-698] followed: one end from H^1(G;kG)=0; finite-support correction from H^2(G;kG)=0 checked on the resolution, not the presentation complex; no splitting over finite or cyclic subgroups by the cocycle c(g) in k[G/J] and the bound (T). No gap</li><li><b>2026-11-24</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, OLDER_RUNS finder, intake pile 24 Nov): [Q02 (B) = Bowditch 1999 Lemma 1.4, l.711-734 (the referee&#x27;s main open citation)] opened Bowditch, Connectedness properties of limit sets (author PDF, Free or receipted/free/authors/bowditch/bhb-connected.pdf, p.6): Lemma 1.4 reads: G finitely presented one-ended with no infinite torsion subgroup, minimal convergence action on a dendrite D, every two-ended subgroup over which G splits parabolic on D =&gt; D a point. Matches (B) exactly. Treelike structures (bhb-treelike.pdf) Theorem 5.23 (D is a dendrite for separable M) and Lemma 6.5 (quotient of a convergence action by an invariant upper-semicontinuous decomposition is a convergence action) also opened: they say what l.727-729 uses</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma compact:potential (orig. 3.1), Q02-solution.tex l.983-1048] followed to the end: Riesz minimizer of f(b)-f(a) on the closed space D; span of the representers dense, so one minimizer lies outside D_0; 0&lt;=f&lt;=1 by clipping and uniqueness; not constant at infinity (soft threshold); both level sides connected (replacing f by t on a component missing b lowers the energy strictly); S(f,t) dually connected by simple connectivity. Holds. Uses: simply connected triangular Cayley 2-complex, D_0 != D. No dimension</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma compact:wall-components (orig. 3.2), l.1056-1067] followed: immediate from compact:potential and local finiteness. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma compact:good-boxes (orig. 3.3), l.1085-1146] followed: Tonelli and Schur bound give finitely many interactions for almost every pair of endpoints (also for two levels of one function); after deleting the finite set E each dual component of a cut meets at most two components of the cut graph, each edge of E at most two; the box is a union of such components; bigons and repeated vertices; countable invariant basis. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma compact:localized-energy (orig. 3.4), l.1172-1209] followed: |dh_{O,U}| &lt;= |d psi_O| &lt;= max_i |dF_i| in the three cases of an edge; cut inclusion S(h_{O,U},t) in the union of S(F_i,a_i+t), S(F_i,b_i-t) for all but countably many t in (0,1). Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 construction of X, the action, the metric rho and the bound (compact:edge-lengths), l.1211-1253 (unnumbered)] followed: vertices isolated and dense, X compact metrizable, left translation is a coordinate permutation, lambda in l2 by Minkowski. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma compact:boundary (orig. 3.5), l.1255-1280] followed: B nonempty; not a point since f is a coordinate and is not constant at infinity; connected by l2 edge lengths and one end. Holds. Uses one end</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma compact:near-path (orig. 3.6), l.1289-1360] followed: component identities extend to X; selected component U_O(x); small good box with three properties; its selected component lies inside U_O(x) for each tested box; every tested coordinate within tolerance on it; the neighbourhood V; sequential form. Holds</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Section 3 mechanics on a finite model (connected level sides, dual connectivity, co-area identity, component bound of compact:good-boxes, inequalities of compact:localized-energy)] finite triangulated grid, two sizes: 0 violations at 1,964 level classes of four two-point minimizers and for 436 random boxes; co-area identity to 1e-11. Evidence on a finite example only (there D_0 = D); script and output in CONFERENCE/checks/q02_s3_finite_sanity.py and q02_s3_finite_sanity_output.txt</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 estimate (4.1) rho(u,us) -&gt; 0, l.1373-1383 (eq:dyn-right-move)] followed: free action on cellular edges and lambda in l2. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma dyn:length (orig. 4.1), l.1394-1437] followed: Tonelli identity; pairing of an l2 function with translates of lambda tends to 0; diameter bound for the translated endpoints of a dually connected edge set, constant depending only on the presentation. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma dyn:walls (orig. 4.2), l.1439-1467] followed: summable subsequence gives length sums tending to 0 at almost every level; one anchor per dual component moved to a by (4.1); localized coordinates via the cut inclusion; both directions at once. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Proposition dyn:convergence (orig. 4.3), l.1471-1524] followed: reduction to vertices; two cuts at generic regular levels; no edge inside the r-side lies in the inverse translate of the second cut; the g_n-image of a path inside the r-side component from v_n to an endpoint of the first cut joins a point near s to a point near a without crossing the second cut: contradiction; proper discontinuity on distinct triples. Holds. No dimension, no cohomology</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma supp:elements, l.3963-4039 (printed in Section 11, used by Section 4)] followed: infinite-order elements have one or two fixed points; full convergence of powers; compact fundamental set; the cyclic group of gamma has finite index in the pointwise stabilizer of the two fixed points; an element fixing one endpoint fixes the other. Holds. Same argument as Bowditch, Treelike structures p.54-55</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 citation at l.1526-1529: Bowditch, Treelike structures, Lemma 6.2] author manuscript bhbowditch.com/papers/bhb-treelike.pdf p.54: every element of a convergence group on a compact Hausdorff space with at least three points is elliptic, parabolic or loxodromic. Matches the use; not a proof input (supp:elements re-proves it)</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 citation at l.1529-1531: Bowditch, Treelike structures, Proposition 6.4 and the paragraph before] same manuscript p.55: the stabiliser of a fixed point of a loxodromic is virtually cyclic; Proposition 6.4. Matches the use; not a proof input</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma dyn:parabolic (orig. 4.4), l.1537-1586] followed: h^n and h^-n tend to p as vertices; coset escape; three first-passage vertices with distinct limits; the conjugates g_n h g_n^-1 almost fix them, impossible in both cases. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Proposition dyn:minimal (orig. 4.5), l.1588-1615] followed: invariant sets with two points are dense; a global fixed point gives a loxodromic element fixing it, so a virtually cyclic group, against one end. Holds. Uses torsion-freeness and one end</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma topo:thin-walls (orig. 5.1), l.1638-1681] followed: finite length sum at almost every level; tails of the wall have finitely many dual components covering E(F,t) with total diameter tending to 0; localized coordinates via the cut inclusion. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Proposition topo:dimension (orig. 5.2), l.1683-1727] followed: H^1-null compact set has small clopen partitions; locally constant sign of F-t off E(F,t) by compact:near-path; sign-tuple sets small; cover of multiplicity at most two. Holds: dim B &lt;= 1</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Proposition topo:cech (orig. 5.3), l.1737-1841] followed: d alpha has finite support; it is a cocycle on the resolution extended past the presentation complex; H^2(Gamma;F_2 Gamma)=0 gives finite-support eta with d eta = d alpha; alpha - eta = dl; germs l_i locally constant by compact:near-path; l_i + l_j = d_ij; refinement r*d = delta c (the added lines 1829-1840 are correct). Holds. The only use of H^2 = 0 in Sections 3-5</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 citation at l.1213-1214: Keller-Lenz-Schmidt-Wojciechowski, Note on uniformly transient graphs, Section 4] arXiv:1412.0815v1: Section 4 treats the Royden compactification (Definition 4.1). Accurate pointer for context; not a proof input</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 claim: Sections 3-5 use no formal dimension, no duality beyond H^2(Gamma;F_2 Gamma)=0, and no splitting hypothesis] every proof of l.949-1848 read for its inputs, and the text searched for every reference to Section 2: only found:duality at l.1733 and l.1792 (for H^2 = 0) and supp:elements. Inputs: triangular finite presentation, one end, torsion-free, D_0 != D, H^2 = 0. Holds</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 claim (l.224-230): Sections 3-5 reproduce the Sections 3-5 of the OpenAI preprint] diff against compactification.tex, dynamics.tex, boundary-topology.tex of the preprint source: identical except l.1533-1535 and l.1829-1840 (additions); the 14 public source files (github.com/openai/math, one commit of 6 Oct 2026) have the same git blob hashes as the local copies</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma found:comparison (orig. 2.2), l.331-387] no event on 24 Nov; followed: comparison maps and homotopies, dimension of kernel and image by projections, additivity; only P_0,P_1,P_2 enter. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma found:gradient (R5, orig. 2.7), l.758-816] no event on 24 Nov; this is the passage from b_1^(2)&gt;0 to D_0 != D that Section 3 starts from. Followed: D = ker d_1 closed; closure of im d_0 is D_0; harmonic space identified through found:comparison; real versus complex; truncation; no constant limit. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 extension to finitely presented integral PD(n) groups, l.822-936] no event on 24 Nov; followed: reversed dual of a finite projective resolution resolves Z^w after splitting off its negative part; mod-2 reduction; duality H^i = H_{n-i} over F_2; Hilbert dual of a non-orthogonal summand; torsion-free and infinite. Holds</li><li><b>2026-11-25</b>, carried as background without fault found; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemmas found:model, found:reduction, found:duality, found:ends, found:trees, l.253-698] read once for the setting; not rechecked here (checked on 24 Nov by a24b3bc642b5dfddf, Claude Opus 5.5 at effort high)</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 (B) = Bowditch, Connectedness properties of limit sets, Lemma 1.4, l.711-722] author manuscript bhbowditch.com/papers/bhb-connected.pdf p.6: statement read, it is the implication (B). Second opening (first: a24b3bc642b5dfddf, Claude Opus 5.5 at effort high, 24 Nov)</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Section 7: Lemmas block:graph, block:near-path, Propositions block:retraction, block:setting, l.2256-2593] read for the interfaces with Sections 3-5 and followed to the end (single reading, after the stage-one verdict): they use compact:near-path, dyn:convergence, dyn:minimal, dyn:parabolic, topo:dimension, topo:cech exactly as proved. Hold, given pret:tree and pret:parabolic-cuts</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Section 10: Lemmas end:restriction, end:paths-in-regions, end:continuum and the proofs of thm:main, thm:group, l.3424-3584] followed to the end (single reading, after the stage-one verdict). Hold, given push:local-connected (Section 9, proofs not read in this run); the arc theorem cited from Kamiya 1930 at l.3505-3513 not opened</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Proposition pret:package (orig. 6.1), l.1893-1944: the cited statements of Bowditch, Treelike structures] author manuscript bhb-treelike.pdf, each statement opened and found as cited: Lemma 3.13 and the remark after it (p.29), Theorem 3.19 (p.30), Lemma 3.28 (p.36), Lemma 3.34 (p.40), Lemmas 4.2-4.4 with the transfinite process (p.41-44), Theorem 5.23 and D(M) = Phi modulo the minimal codense relation (p.51, 60), Lemma 6.5 (p.56), Lemma 6.8 (p.58), Lemma 6.9 (p.59-60), Lemma 6.10 (p.60), Lemma 6.11 (p.61, for any minimal action on a continuum with a cut point). Single reading, after the stage-one verdict</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma pret:parabolic-cuts (orig. 6.2), l.1954-1980] followed (single reading, after the stage-one verdict): Lemma 1.4 makes D(B) a point; Bowditch Theorem 6.1 (opened, p.52, with its definition of a parabolic fixed point) then makes every cut point parabolic; torsion-freeness gives a parabolic element. Holds. The only use of no splitting over two-ended subgroups in Sections 3-10</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma pret:parabolic-star (orig. 6.3), l.1992-2015] followed (single reading): compact invariant sets contain the fixed point; support formula; finite intervals between points adjacent to a. Holds; it is the remark after Bowditch Lemma 6.10</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 facing points, l.2043-2065 (= Bowditch Lemma 6.13 and the paragraph before, p.61-62)] statement and proof compared with the source: same statement, same argument</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma pret:invariant-class (orig. 6.4), l.2067-2181] followed (single reading) and compared with Bowditch&#x27;s proof of Theorem 6.1 (p.62-63): the least ordinal with a fixed class exists since D(B) is a point; not 0 (Lemma 6.11); not a limit (finite generation); not a higher successor (no inversions by facing points; an edge with infinite stabilizer is a leaf edge, by the second fixed point and pret:parabolic-star; the remaining tree has finite edge stabilizers, Lemma 6.6, p.57). Holds. Bowditch Lemma 6.12 is not used</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (Q02 referee, stage one; launched by main session 329fb1e6, 25 Nov 2026): [Q02 Proposition pret:tree (orig. 6.5), l.2189-2253] followed (single reading): P lies in the invariant class by density of an orbit; separation compatibility; minimality; finite quotient; a finite edge stabilizer would give a splitting over a finite subgroup. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma ann:extension (orig. 8.1), Q02-solution.tex l.2642-2689] followed twice: Mayer-Vietoris by hand for U = L minus x and V; cocycle c_ij well defined (intersections of different parents lie in a compact set and have diameter below delta) and closed mod 2; Cech H^1(L;F_2)=0 in finite-cover form gives a_alpha on a refinement; f_U, f_V well defined in the three overlap cases; f_U constant since L minus x is connected. Holds. Only use of Cech H^1 = 0 in Sections 8-9</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma ann:component (orig. 8.2), l.2701-2751] followed twice, both cases: x not a deleted vertex (near-path inside a neighbourhood free of deleted vertices); x a deleted vertex on L (only if I in L): labels on a punctured neighbourhood, three colourings each contradicting ann:extension. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 annuli and their order, l.2760-2773 (unnumbered)] sigma &lt; tau iff sigma^+ union tau^- = Y: irreflexive, transitive; negative sides increase and positive sides decrease along a chain. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma ann:system (orig. 8.3), l.2775-2852] followed twice: all but finitely many g squeeze the complement of a small ball; seed annuli are annuli; every translate of a level-i seed has a side of diameter below 2^-i; finitely many annuli with two sides at least delta; chains of any length from a closed F to a neighbourhood of x. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma ann:depth (orig. 8.4), l.2865-2893] followed twice: equivariance; D(F,v) finite when F meets H and v in H (both sides of every annulus in a chain have diameter at least min(dist(h,L),dist(v,L))); depth at least N near any x in L minus F. Holds. Every later use has a point of H in F and v in H (push:shrinking, push:depth-comparison, definition of I_m, push:translated-deletions)</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma push:shrinking (orig. 9.1), l.2928-2945] followed twice: a chain with more than N(eps,d_0) members has a negative side of diameter below eps containing F_n; g_n^-1 in F_n tends to q in L. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma push:depth-comparison (orig. 9.2), l.2947-3009] followed twice: pruning of at most N(r/2,d_0)+1 annuli at the end of a maximal chain F_n -&gt; 1 and at most N(d_0,r)+1 at the start of a maximal chain 1 -&gt; b; the retained chains concatenate because U and V are disjoint; case t &lt;= N(d_0,r)+1; threshold on n and constant C_r independent of b; final assertion D({1},b_n) -&gt; infinity. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 definition of C(u) and I_m, l.3071-3086 (unnumbered)] minimum over all representatives exists (finite depths); I = H gives C(u) = {u}. Consistent with every later use</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma push:component-labels (orig. 9.3), l.3088-3119] followed twice, both cases: deleted vertices do not accumulate in L minus A (representatives tend to x by the comparison rho(gp_i,g)-&gt;0; a chain of length m from A to a neighbourhood of x); Q_m from ann:component; finite sets leave I_m. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma push:translated-deletions (orig. 9.4), l.3132-3166] followed twice, both cases: the negation yields pairwise distinct vertices with increasing indices (quantifiers checked); representatives b_n tend to z different from q; depth comparison gives depth above m_n+1 against depth below m_n+1. Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma push:eventual-labels (orig. 9.5), l.3168-3214] followed twice, both cases: T = (I cap O) minus S has g_n T inside I_{m_n+1}; one component C of K[T] approached on V_z; g_n C connected in K[I_{m_n+1}]; classes of eventual equality open; L minus q connected. Holds. Thresholds depend on the points, as the lemma says</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma push:majority (orig. 9.6), l.3227-3259] followed twice: contradiction along a deep sequence, using push:eventual-labels at two points of Z, and at two points of Z and two of sZ; uniqueness of the majority label. Holds. M = M(A,Z,S), not effective</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 choice of the finite set S, l.3261-3278 (unnumbered)] edge moves a_e^-1 b_e give representatives g, gs of the endpoints of every edge; parabolic h_i added when I in L. Correct</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma push:refinement (orig. 9.7), l.3280-3343] followed twice, both proofs: I in L: J_m(g) = Q_{m+1}(v) for every representative g of v in I_m (g h_i^j stays in C(v), anchors tend to v, Q_{m+1} locally constant at v also when v is deleted at level m+1); adjacent vertices have equal Q_{m+1}. I = H: J_m constant along paths; J_m(g) = Q_{m+1}(x) for group vertices near x by convergence. Holds for every m &gt;= M and all x,y</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Proposition push:local-connected (orig. 9.8), l.3347-3421] followed twice, both cases: Q_m constant on one neighbourhood V for all m &gt;= M; paths P_m in K[I_m] inside O; mesh -&gt; 0 for all edges of K[I_m]; limit set C compact, connected (delta/3 argument), inside closure(O) cap L, contains x and y. Holds: L is locally connected</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 claim: Sections 8-9 reproduce OpenAI&#x27;s Sections 8-9; edits in Sections 6, 9, 10] diff against annuli.tex (identical), path-pushing.tex (figure inlined; limit argument l.3391-3416 rewritten, correct), blocks.tex (identical), pretree.tex (four small edits, correct), conclusion.tex (three edits, correct; l.3562-3584 new)</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemma pret:invariant-class (orig. 6.4), l.2067-2181: second reading] second reading against Bowditch&#x27;s proof of Theorem 6.1 (author manuscript p.61-63): least ordinal exists since D(B) = Phi modulo the minimal codense relation is a point; not 0; not a limit; not a higher successor (facing points, second fixed point, pret:parabolic-star, leaf deletion, Lemma 6.6). Holds</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 use of D(B) as the terminal quotient (l.2073-2074): Bowditch, Treelike structures, Lemma 5.15 and the following paragraph] author manuscript p.50: f: M -&gt; Psi is surjective and D(M) is Psi with the quotient topology. Matches</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 citation at l.3505-3513: Kamiya 1930, unnumbered theorem p.301] free copy at J-STAGE (jstage.jst.go.jp/article/jjm1924/7/0/7_0_301/_pdf), 4 pages: a continuous image of a closed interval contains a simple arc between any two of its points; proof p.301-304. Matches the use. The paper does not name the ambient space; its proof works on the parameter interval</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 Lemmas found:duality (l.522-581) and found:trees (l.652-698): reread] single rereading in stage two (first check: a24b3bc642b5dfddf, Claude Opus 5.5 at effort high, 24 Nov): Shapiro in homology and the degrees n-1 &gt; 0, n-2 &gt; 0, n-1 &gt;= 2; the crossing cocycle, the bound (T), bounded orbits, the collapse argument. No fault</li><li><b>2026-11-25</b>, targeted proof check; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, Q02 referee, stage two; resumed by main session 329fb1e6, 25 Nov 2026): [Q02 thm:group and Statement E: the chain of Sections 2-10 as a whole] every numbered result of Sections 3-10 followed to the end by this referee (3-5 twice in stage one; 8-9 twice in stage two; 6, 7, 10 once, pret:invariant-class twice); Section 2: three parts by this referee, five lemmas by a24b3bc642b5dfddf (Claude Opus 5.5 at effort high). No fault found. Rests on Bowditch&#x27;s Lemma 1.4 and Theorem 6.1 with the Treelike machinery (statements opened, proofs not refereed) and on Moore&#x27;s arc theorem. One referee; no independent re-proof; no formal check</li><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Section 3.2 and Table 1 (where Sections 3-10 of the OpenAI manuscript call on its Section 2; inputs of the 38 statements)] written from the stage-one and stage-two readings and from text searches of the reproduction for every reference to Section 2 (found:duality at two places in 5.3; the standing assumptions at the openings of Sections 3 and 6; torsion-freeness and one end in 4.5; the last proof). The statement of the manuscript&#x27;s theorem and the order of the seven lemmas of its Section 2 were confirmed in its source files introduction.tex and foundations.tex; the proofs of its Section 2 were not read; paper.pdf was not opened, so the printed numbers are those of the source order and of the October answer&#x27;s inventory</li><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Theorems A and B (deductions from Theorem C and Section 2)] deductions written by the writer; short. Not read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [Bowditch, Connectedness properties of limit sets, Lemma 1.4 (with Lemmas 1.1-1.3), proof] proof read in full in the author manuscript (pp. 3-6). Under torsion-freeness and (G5): arc stabilizers trivial so stable; Lemmas 1.1-1.2 not needed; Lemma 1.3 reduces to one use of Bestvina-Feighn. Not opened: Levitt 1998, Bowditch Topology 1998 (R-tree from a dendrite action), Tukia 1994</li><li><b>2026-11-25</b>, computation or formal certificate; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1, applying the independent check; main session 329fb1e6, 25 Nov 2026): [T1 Section 3.4: which sections of the reproduction are identical to the manuscript&#x27;s source (repair R7, not applied as worded)] sentence comparison in both directions by the writer (scripts t1_sentcmp.py and t1_checks2.py in the session scratchpad; build/*.tex against Q02-solution.tex): Sections 3, 7 and 8 identical; Section 4: the reproduction adds one sentence (l.1533-1535, a pointer to its Lemma supp:elements); Section 5: the last sentence of the proof of 5.3 is replaced by six sentences that spell the step out (ending at l.1840); Sections 6, 9, 10: 3, 11 and 4 sentences differ. So Sections 4 and 5 do not agree sentence for sentence, as R7 proposed to write; Section 3.4 of the paper now states the differences</li><li><b>2026-11-25</b>, refuted, with the refined statement&#x27;s id; 329fb1e6 (main session; Claude Opus 5.5 at effort max; every page read, 25 Nov ~06:10-06:20 UTC): [Section 3.3: the description of Bowditch, Treelike structures, Theorem 6.1] the description carried &#x27;with no infinite torsion subgroup&#x27; (inserted by the checker&#x27;s R6); Bowditch&#x27;s statement (author&#x27;s manuscript, Section 6) has no such hypothesis; removed; the referee&#x27;s stage two had read it the same way</li><li><b>2026-11-25</b>, targeted proof check; 329fb1e6 (main session; Claude Opus 5.5 at effort max; every page read, 25 Nov ~06:10-06:20 UTC): [Section 3.3: the description of Bowditch, Connectedness properties of limit sets, Lemma 1.4] matches the statement (author&#x27;s manuscript, Section 1): finitely presented, one-ended, no infinite torsion subgroup; &#x27;parabolic on D&#x27; is his &#x27;fixes a point&#x27;</li></ul></details></article>
+<p>For <span class="math inline">\(n=3\)</span> Theorem <a class="ref" href="#WB-0014.001">A</a> gives the vanishing of all <span class="math inline">\(L^2\)</span>-Betti numbers, and
+for <span class="math inline">\(n=4\)</span> of all but <span class="math inline">\(\bt{2}\)</span>, which is the theorem of [<a href="#bib-O">10</a>]. For <span class="math inline">\(n\ge5\)</span> it says
+nothing about the degrees <span class="math inline">\(2,\dots,n-2\)</span>.</p>
+<h3 id="s-1.3"><span class="n">1.3</span> What is whose</h3>
+<ul>
+<li><p>The method, and the whole argument behind Theorem <a class="ref" href="#WB-0014.003">C</a>, are OpenAI’s
+[<a href="#bib-O">10</a>]. That manuscript states its theorem for formal dimension four. Its
+Sections 3–10 are written under the assumption <span class="math inline">\(\bt{1}&gt;0\)</span> for a complex of formal
+dimension four; Theorem <a class="ref" href="#WB-0014.003">C</a> is what they prove when they are read for their
+hypotheses. Section <a class="ref" href="#s-3">3</a> says exactly where they call on dimension
+four, and reports the check on which that reading rests.</p></li>
+<li><p>That the method gives every dimension <span class="math inline">\(n\ge3\)</span> was observed in public by
+the commenter <code>Apprehensive_Sand951</code> in the <code>r/math</code> thread
+<em>AI in mathematics, October 10, 2026</em> [<a href="#bib-R">11</a>]. The comment says that,
+should the proof of [<a href="#bib-O">10</a>] hold up, its method also shows that “any closed
+aspherical manifold of dimension <span class="math inline">\(\ge3\)</span> has no <span class="math inline">\(L^2\)</span>-harmonic <span class="math inline">\(1\)</span>-forms”, and
+that in dimension three this would prove Singer’s conjecture without
+geometrization. It is conditional on [<a href="#bib-O">10</a>] and gives no proof. For a smooth
+manifold, the absence of non-zero <span class="math inline">\(L^2\)</span>-harmonic <span class="math inline">\(1\)</span>-forms on the universal
+cover is the equation <span class="math inline">\(\bt{1}=0\)</span>, by the <span class="math inline">\(L^2\)</span> Hodge–de Rham theorem of Dodziuk
+[<a href="#bib-L">9</a>, Chapter 1]. This paper proves that observation, as
+Theorem <a class="ref" href="#WB-0014.001">A</a>; like the observation, the theorem rests on the argument of
+[<a href="#bib-O">10</a>].</p></li>
+<li><p>New here are the reductions of Section <a class="ref" href="#s-2">2</a> for every
+<span class="math inline">\(n\ge3\)</span> and for <span class="math inline">\(PD(n)\)</span> groups, the statement of Theorem <a class="ref" href="#WB-0014.003">C</a> with the
+account of what Sections 3–10 of [<a href="#bib-O">10</a>] use, and with them the proofs of Theorems <a class="ref" href="#WB-0014.001">A</a>
+and <a class="ref" href="#WB-0014.002">B</a>.</p></li>
+<li><p>Known before: for closed aspherical three-manifolds the vanishing follows
+from the computation of Lott and Lück [<a href="#bib-LL">8</a>, Theorem 0.1] and geometrization (stated there for
+orientable manifolds; a nonorientable closed aspherical three-manifold is
+handled by its orientation double cover, since <span class="math inline">\(L^2\)</span>-Betti numbers multiply by
+the degree of a finite cover);
+for right-angled Coxeter groups whose nerve is a flag triangulation of a
+generalized homology sphere, Davis and Okun proved <span class="math inline">\(\bt{1}=\bt{n-1}=0\)</span> in every
+dimension <span class="math inline">\(n\ge3\)</span> [<a href="#bib-DO">4</a>, Theorem 11.3.2]. In January 2026 the vanishing of
+<span class="math inline">\(\bt{1}\)</span> was described as unknown even for closed negatively curved manifolds of
+dimension at least four [<a href="#bib-DHT">5</a>].</p></li>
+</ul>
+<h3 id="s-1.4"><span class="n">1.4</span> Status</h3>
+<p>Theorem <a class="ref" href="#WB-0014.003">C</a> is as reliable as the argument of [<a href="#bib-O">10</a>], which is an
+unrefereed manuscript. What has been checked, by whom,
+and what has not, is in Sections <a class="ref" href="#s-6">6</a> and <a class="ref" href="#s-7">7</a>. Until a human
+reader has gone through Sections 3–10 of [<a href="#bib-O">10</a>],
+Theorems <a class="ref" href="#WB-0014.001">A</a> and <a class="ref" href="#WB-0014.002">B</a> should be cited with that condition.</p>
+<h2 id="s-2"><span class="n">2</span> The reductions</h2>
+<p>In this section <span class="math inline">\(Q\)</span> is a finite aspherical Poincaré complex of formal dimension
+<span class="math inline">\(n\)</span> and <span class="math inline">\(\Gam=\pi_1(Q)\)</span>. Since <span class="math inline">\(\widetilde Q\)</span> is contractible, <span class="math inline">\(C_*(\widetilde Q)\)</span> is
+a resolution of <span class="math inline">\(\Z\)</span> by finitely generated free <span class="math inline">\(\Z\Gam\)</span>-modules, and homology and
+cohomology of <span class="math inline">\(Q\)</span> with coefficients in a <span class="math inline">\(\Z\Gam\)</span>-module are those of <span class="math inline">\(\Gam\)</span>.</p>
+<article class="stmt lemma" id="WB-0014.004"><p class="sh"><a class="num" href="#WB-0014.004">Lemma 2.1</a>. <a class="tag" href="../../t/WB-0014.004/index.html" title="permanent address of this statement">WB-0014.004</a></p><div class="st it"><p>If <span class="math inline">\(n\ge1\)</span>, the group <span class="math inline">\(\Gam\)</span> is finitely presented, torsion-free and infinite.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0014.009">Corollary 2.6</a>, <a href="#WB-0014.013">Lemma 2.10</a>, <a href="#WB-0014.001">Theorem A</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Lemma 2.1 (finiteness properties)] proof written afresh by the writer; mathematics of Q02 found:model, first part (checked 24 Nov by a24b3bc642b5dfddf, Claude Opus 5.5 at effort high). This text has not been read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Lemma 2.1 (finiteness)] followed to the end; same mathematics as Q02 found:model (checked 24 Nov). Holds</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The two-skeleton of <span class="math inline">\(Q\)</span> gives a finite presentation. Let <span class="math inline">\(m\)</span> be the largest
+dimension of a cell of <span class="math inline">\(Q\)</span>. If <span class="math inline">\(\Gam\)</span> had an element of prime order <span class="math inline">\(p\)</span>, generating
+a subgroup <span class="math inline">\(C\)</span>, then <span class="math inline">\(C_*(\widetilde Q)\)</span> would be a free resolution of <span class="math inline">\(\Z\)</span> over
+<span class="math inline">\(\Z C\)</span> of length <span class="math inline">\(m\)</span>, so that <span class="math inline">\(H^j(C;\Z)=0\)</span> for <span class="math inline">\(j&gt;m\)</span>; but <span class="math inline">\(H^{2r}(C;\Z)=\Z/p\)</span> for
+all <span class="math inline">\(r\ge1\)</span>. So <span class="math inline">\(\Gam\)</span> is torsion-free. If <span class="math inline">\(\Gam\)</span> were finite it would be trivial and
+<span class="math inline">\(Q\)</span> contractible; duality with <span class="math inline">\(V=\F_2\)</span> would give
+<span class="math inline">\(H_n(Q;\F_2)\cong H^0(Q;\F_2)=\F_2\)</span> with <span class="math inline">\(n\ge1\)</span>, which is absurd.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0014.005"><p class="sh"><a class="num" href="#WB-0014.005">Lemma 2.2</a>. <a class="tag" href="../../t/WB-0014.005/index.html" title="permanent address of this statement">WB-0014.005</a></p><div class="st it"><p>For every left <span class="math inline">\(k\Gam\)</span>-module <span class="math inline">\(V\)</span> and every <span class="math inline">\(i\)</span> there is an isomorphism
+<span class="math inline">\(H^i(\Gam;V)\cong H_{n-i}(\Gam;V)\)</span>. For every subgroup <span class="math inline">\(J\)</span> of <span class="math inline">\(\Gam\)</span> and every <span class="math inline">\(i\)</span>,
+<span class="math display">\[H^i(\Gam;k[\Gam/J])\cong H_{n-i}(J;k),\]</span>
+where <span class="math inline">\(k[\Gam/J]\)</span> is the permutation module with basis the left cosets of <span class="math inline">\(J\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0014.006">Corollary 2.3</a>, <a href="#WB-0014.002">Theorem B</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+On a vector space over <span class="math inline">\(\F_2\)</span> the sign <span class="math inline">\(w\)</span> acts trivially, so
+<span class="math inline">\(\Z^w\otimes V\cong V\)</span>, and the first statement is the duality of <span class="math inline">\(Q\)</span>. For the
+second, <span class="math inline">\(k[\Gam/J]\cong k\Gam\otimes_{kJ}k\)</span> as left <span class="math inline">\(k\Gam\)</span>-modules. If <span class="math inline">\(P_*\)</span> is a
+resolution of <span class="math inline">\(k\)</span> by free right <span class="math inline">\(k\Gam\)</span>-modules, then
+<span class="math inline">\(P_*\otimes_{k\Gam}(k\Gam\otimes_{kJ}k)\cong P_*\otimes_{kJ}k\)</span>, and <span class="math inline">\(P_*\)</span> is also a
+resolution by free right <span class="math inline">\(kJ\)</span>-modules. Taking homology gives
+<span class="math inline">\(H_j(\Gam;k[\Gam/J])\cong H_j(J;k)\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0014.006"><p class="sh"><a class="num" href="#WB-0014.006">Corollary 2.3</a>. <a class="tag" href="../../t/WB-0014.006/index.html" title="permanent address of this statement">WB-0014.006</a></p><div class="st it"><p>If <span class="math inline">\(n\ge3\)</span>, then <span class="math inline">\(H^1(\Gam;k\Gam)=0\)</span> and <span class="math inline">\(H^2(\Gam;k\Gam)=0\)</span>, and <span class="math inline">\(H^1(\Gam;k[\Gam/J])=0\)</span> when
+<span class="math inline">\(J\)</span> is trivial or infinite cyclic.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0014.005">Lemma 2.2</a>. <b>Used by:</b> <a href="#WB-0014.009">Corollary 2.6</a>, <a href="#WB-0014.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Lemma 2.2 and Corollary 2.3 (duality over F_2, Shapiro, vanishing for n &gt;= 3)] proof written afresh; mathematics of Q02 found:duality (checked 24 Nov by a24b3bc642b5dfddf, Claude Opus 5.5 at effort high; reread by the writer). Not read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Lemma 2.2 and Corollary 2.3 (duality over F_2, Shapiro, vanishing for n&gt;=3)] followed: Z^w tensor V = V over F_2; homological Shapiro; degree conditions n-1&gt;0, n-2&gt;0, n-1&gt;=2. Holds</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By Lemma <a class="ref" href="#WB-0014.005">2.2</a> these groups are <span class="math inline">\(H_{n-1}(1;k)\)</span>, <span class="math inline">\(H_{n-2}(1;k)\)</span> and
+<span class="math inline">\(H_{n-1}(J;k)\)</span>. The first two vanish because <span class="math inline">\(n-1\)</span> and <span class="math inline">\(n-2\)</span> are positive. An
+infinite cyclic group has a free resolution of length one, so its homology
+vanishes in degrees <span class="math inline">\(\ge2\)</span>, and <span class="math inline">\(n-1\ge2\)</span>.</p>
+<p class="qed">□</p></div>
+<p>The next two lemmas concern an arbitrary finitely generated group.</p>
+<article class="stmt lemma" id="WB-0014.007"><p class="sh"><a class="num" href="#WB-0014.007">Lemma 2.4</a>. <a class="tag" href="../../t/WB-0014.007/index.html" title="permanent address of this statement">WB-0014.007</a></p><div class="st it"><p>An infinite finitely generated group <span class="math inline">\(\Gam\)</span> with <span class="math inline">\(H^1(\Gam;k\Gam)=0\)</span> has one end.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0014.009">Corollary 2.6</a>, <a href="#WB-0014.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Lemma 2.4 (H^1(G;F_2 G)=0 and infinite gives one end)] proof written afresh; mathematics of Q02 found:ends, first part. Not read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Lemma 2.4 (H^1(G;F_2 G)=0 and infinite give one end)] followed: Phi bijection and Phi(da)=Phi(a)d; Phi(df) kills the image of P_2; f-u constant contradiction; finitely many components of G-A. Holds</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(G\)</span> be the Cayley graph of a finite generating set, and
+<span class="math inline">\(C_1\to C_0\to k\to0\)</span> its augmented chain complex over <span class="math inline">\(k\)</span>, which is exact
+because <span class="math inline">\(G\)</span> is connected; <span class="math inline">\(C_0\)</span> and <span class="math inline">\(C_1\)</span> are finitely generated free
+<span class="math inline">\(k\Gam\)</span>-modules. Choose a free module <span class="math inline">\(P_2\)</span> mapping onto the kernel of
+<span class="math inline">\(C_1\to C_0\)</span> and continue to a free resolution <span class="math inline">\(P_*\)</span> of <span class="math inline">\(k\)</span> with <span class="math inline">\(P_0=C_0\)</span>,
+<span class="math inline">\(P_1=C_1\)</span>. For <span class="math inline">\(i=0,1\)</span>, a <span class="math inline">\(k\)</span>-valued cochain <span class="math inline">\(a\)</span> on the <span class="math inline">\(i\)</span>-cells of <span class="math inline">\(G\)</span> with
+finite support defines the homomorphism
+<span class="math inline">\(\Phi(a):C_i\to k\Gam\)</span>, <span class="math inline">\(\Phi(a)(c)=\sum_{g\in\Gam}a(g^{-1}c)\,g\)</span>; every homomorphism
+<span class="math inline">\(C_i\to k\Gam\)</span> is of this form for exactly one <span class="math inline">\(a\)</span> (take the coefficient of the
+identity), and <span class="math inline">\(\Phi(da)=\Phi(a)\circ\partial\)</span>.</p>
+<p>Suppose that for some finite set <span class="math inline">\(A\)</span> of vertices the graph <span class="math inline">\(G-A\)</span> has two infinite
+components, and let <span class="math inline">\(f\)</span> be the indicator function of one of them. Then <span class="math inline">\(df\)</span> has
+finite support, since an edge on which <span class="math inline">\(f\)</span> changes meets <span class="math inline">\(A\)</span>. For a finite cycle
+<span class="math inline">\(z\)</span> in <span class="math inline">\(C_1\)</span> and <span class="math inline">\(g\in\Gam\)</span> we have <span class="math inline">\(df(g^{-1}z)=f(\partial g^{-1}z)=0\)</span>, so
+<span class="math inline">\(\Phi(df)\)</span> vanishes on the image of <span class="math inline">\(P_2\)</span> and is a cocycle of
+<span class="math inline">\(\Hom_{k\Gam}(P_*,k\Gam)\)</span>. As <span class="math inline">\(H^1(\Gam;k\Gam)=0\)</span>, there is a cochain <span class="math inline">\(u\)</span> of finite
+support on the vertices with <span class="math inline">\(\Phi(df)=\Phi(u)\circ\partial=\Phi(du)\)</span>, that is,
+<span class="math inline">\(d(f-u)=0\)</span>. Then <span class="math inline">\(f-u\)</span> is constant, although it equals <span class="math inline">\(f\)</span> outside a finite set
+and <span class="math inline">\(f\)</span> takes each of its two values infinitely often. So <span class="math inline">\(G-A\)</span> has at most one
+infinite component; it has one, because <span class="math inline">\(G\)</span> is infinite and locally finite, so
+that <span class="math inline">\(G-A\)</span> has finitely many components.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0014.008"><p class="sh"><a class="num" href="#WB-0014.008">Lemma 2.5</a>. <a class="tag" href="../../t/WB-0014.008/index.html" title="permanent address of this statement">WB-0014.008</a></p><div class="st it"><p>Let <span class="math inline">\(\Gam\)</span> be a group and <span class="math inline">\(J\)</span> a subgroup with <span class="math inline">\(H^1(\Gam;k[\Gam/J])=0\)</span>. Then <span class="math inline">\(\Gam\)</span> has no
+splitting over <span class="math inline">\(J\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0014.009">Corollary 2.6</a>, <a href="#WB-0014.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Lemma 2.5 (no splitting over J when H^1(G;F_2[G/J])=0)] followed: cocycle c(gh)=c(g)+gc(h) mod 2, bound by 2|supp v|, bounded orbit gives a fixed vertex without inversions. New in form (splittings only); holds</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Suppose <span class="math inline">\(\Gam\)</span> acts on a tree <span class="math inline">\(T\)</span> without inversions, with one orbit <span class="math inline">\(E\)</span> of edges,
+and that <span class="math inline">\(J\)</span> is the stabilizer of an edge <span class="math inline">\(e\)</span>. Then <span class="math inline">\(ge\mapsto gJ\)</span> identifies <span class="math inline">\(E\)</span>
+with <span class="math inline">\(\Gam/J\)</span> as a <span class="math inline">\(\Gam\)</span>-set. Fix a vertex <span class="math inline">\(o\)</span>, and for <span class="math inline">\(g\in\Gam\)</span> let
+<span class="math inline">\(c(g)\in k[E]\)</span> be the sum of the edges on the geodesic from <span class="math inline">\(o\)</span> to <span class="math inline">\(go\)</span>. The path
+from <span class="math inline">\(o\)</span> to <span class="math inline">\(go\)</span> followed by the <span class="math inline">\(g\)</span>-translate of the path from <span class="math inline">\(o\)</span> to <span class="math inline">\(ho\)</span> ends
+at <span class="math inline">\(gho\)</span>, and reducing it to the geodesic removes edges in pairs; hence
+<span class="math display">\[c(gh)=c(g)+g\,c(h),\]</span>
+so <span class="math inline">\(c\)</span> is a <span class="math inline">\(1\)</span>-cocycle of <span class="math inline">\(\Gam\)</span> with values in <span class="math inline">\(k[E]\cong k[\Gam/J]\)</span>. By hypothesis
+there is <span class="math inline">\(v\in k[E]\)</span> with <span class="math inline">\(c(g)=gv-v\)</span> for all <span class="math inline">\(g\)</span>. A geodesic contains each of its
+edges once, so the distance from <span class="math inline">\(o\)</span> to <span class="math inline">\(go\)</span> is the number of edges in <span class="math inline">\(c(g)\)</span>,
+which is at most twice the number of edges in <span class="math inline">\(v\)</span>. The orbit of <span class="math inline">\(o\)</span> is therefore
+bounded. A group acting on a tree with a bounded orbit fixes the centre of the
+subtree spanned by that orbit, which is a vertex or the midpoint of an edge; as
+no edge is inverted, <span class="math inline">\(\Gam\)</span> fixes a vertex. So the action is not a splitting.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0014.009"><p class="sh"><a class="num" href="#WB-0014.009">Corollary 2.6</a>. <a class="tag" href="../../t/WB-0014.009/index.html" title="permanent address of this statement">WB-0014.009</a></p><div class="st it"><p>If <span class="math inline">\(n\ge3\)</span>, the group <span class="math inline">\(\Gam\)</span> is finitely presented and torsion-free, it has one end,
+<span class="math inline">\(H^2(\Gam;\F_2\Gam)=0\)</span>, and <span class="math inline">\(\Gam\)</span> has no splitting over a finite or two-ended subgroup.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0014.004">Lemma 2.1</a>, <a href="#WB-0014.006">Corollary 2.3</a>, <a href="#WB-0014.007">Lemma 2.4</a>, <a href="#WB-0014.008">Lemma 2.5</a>. <b>Used by:</b> <a href="#WB-0014.001">Theorem A</a>, <a href="#WB-0014.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Lemma 2.5 and Corollary 2.6 (no splitting over J when H^1(G;F_2[G/J])=0; the hypotheses of Theorem C for n &gt;= 3)] proof written afresh, stated for a splitting (one edge orbit); mathematics of Q02 found:trees. Uses Wall, Poincare complexes I, Lemma 4.1 (not opened by a reader of ours). Not read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Corollary 2.6 with Wall, Poincare complexes I, Lemma 4.1 (p. 231)] Wall Lemma 4.1 opened (Ranicki archive copy of Ann. Math. 86): finite normal F with quotient Z or Z_2*Z_2, from an infinite cyclic subgroup of finite index. Corollary holds</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Lemma <a class="ref" href="#WB-0014.004">2.1</a>, Corollary <a class="ref" href="#WB-0014.006">2.3</a> and
+Lemma <a class="ref" href="#WB-0014.007">2.4</a> give all but the last statement. A finite subgroup of <span class="math inline">\(\Gam\)</span>
+is trivial. A two-ended group has a finite normal subgroup with quotient infinite
+cyclic or infinite dihedral [<a href="#bib-W">13</a>, Lemma 4.1]; in a torsion-free group the
+finite subgroup is trivial and the dihedral case is excluded, so a two-ended
+subgroup of <span class="math inline">\(\Gam\)</span> is infinite cyclic. Corollary <a class="ref" href="#WB-0014.006">2.3</a> and
+Lemma <a class="ref" href="#WB-0014.008">2.5</a> now exclude both kinds of splitting.</p>
+<p class="qed">□</p></div>
+<h3 id="s-2.1"><span class="n">2.1</span> The first <span class="math inline">\(L^2\)</span>-Betti number and functions of finite energy</h3>
+<article class="stmt lemma" id="WB-0014.010"><p class="sh"><a class="num" href="#WB-0014.010">Lemma 2.7</a>. <a class="tag" href="../../t/WB-0014.010/index.html" title="permanent address of this statement">WB-0014.010</a></p><div class="st it"><p>Let <span class="math inline">\(P_*\)</span> and <span class="math inline">\(P'_*\)</span> be complexes of left <span class="math inline">\(\Z\Gam\)</span>-modules, free with given finite
+bases in degrees <span class="math inline">\(0,1,2\)</span>, each with a surjection <span class="math inline">\(P_0\to\Z\)</span> such that
+<span class="math inline">\(P_2\to P_1\to P_0\to\Z\to0\)</span> is exact. Then <span class="math inline">\(\bt{1}(P)=\bt{1}(P')\)</span>. If <span class="math inline">\(P_*\)</span> and
+<span class="math inline">\(P'_*\)</span> are bounded complexes of finitely generated free modules and are chain
+homotopy equivalent, then <span class="math inline">\(\bt{p}(P)=\bt{p}(P')\)</span> for all <span class="math inline">\(p\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0014.012">Lemma 2.9</a>, <a href="#WB-0014.013">Lemma 2.10</a>, <a href="#WB-0014.001">Theorem A</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Lemma 2.7 (comparison of partial resolutions; homotopy invariance)] new formulation with harmonic chains in place of modules over the von Neumann algebra; proof by the writer (comparison maps and a homotopy in degrees 0, 1 extend to bounded operators and are inverse on reduced homology). Replaces Q02 found:comparison. Not read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Lemma 2.7 (comparison, harmonic chains)] followed: lifts f_i,g_i (i&lt;=2), homotopies h_0,h_1, preservation of ker d_1 and closure of im d_2, g_1f_1=1 on reduced homology. Holds given faithfulness and invariance of von Neumann dimension under bounded equivariant bijections; that citation (Lueck 1.1) not opened; two-line proof supplied as repair R1</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Since the modules are free and the complexes exact in degrees <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, the
+identity of <span class="math inline">\(\Z\)</span> lifts to maps <span class="math inline">\(f_i:P_i\to P'_i\)</span> and <span class="math inline">\(g_i:P'_i\to P_i\)</span>,
+<span class="math inline">\(i=0,1,2\)</span>, commuting with the boundary maps, and there are <span class="math inline">\(h_0:P_0\to P_1\)</span> and
+<span class="math inline">\(h_1:P_1\to P_2\)</span> with <span class="math inline">\(g_0f_0-1=\partial h_0\)</span> and
+<span class="math inline">\(g_1f_1-1=\partial h_1+h_0\partial\)</span>: first <span class="math inline">\(g_0f_0-1\)</span> has image in the kernel of
+the augmentation, which is the image of <span class="math inline">\(\partial_1\)</span>; then
+<span class="math inline">\(g_1f_1-1-h_0\partial\)</span> has image in <span class="math inline">\(\ker\partial_1=\operatorname{im}\partial_2\)</span>.
+All these maps are matrices over <span class="math inline">\(\Z\Gam\)</span> and extend to bounded <span class="math inline">\(\Gam\)</span>-equivariant
+operators on the completions. So <span class="math inline">\(f_1\)</span> maps <span class="math inline">\(\ker\partial_1\)</span> to <span class="math inline">\(\ker\partial'_1\)</span>
+and the closure of <span class="math inline">\(\operatorname{im}\partial_2\)</span> into that of
+<span class="math inline">\(\operatorname{im}\partial'_2\)</span>, and induces a bounded equivariant map of reduced
+homology in degree one; so does <span class="math inline">\(g_1\)</span>; and <span class="math inline">\(g_1f_1\)</span> induces the identity, because
+<span class="math inline">\(g_1f_1-1\)</span> maps <span class="math inline">\(\ker\partial_1\)</span> into <span class="math inline">\(\operatorname{im}\partial_2\)</span>. By symmetry
+the two maps are inverse to each other, and the dimensions agree. The second
+statement is proved in the same way from a chain homotopy equivalence.</p>
+<p class="qed">□</p></div>
+<p>In particular <span class="math inline">\(\bt{1}(\Gam)\)</span> is well defined, <span class="math inline">\(\bt{1}(\widetilde Q)=\bt{1}(\Gam)\)</span> for
+every finite connected CW complex <span class="math inline">\(Q\)</span> with fundamental group <span class="math inline">\(\Gam\)</span>, since
+<span class="math inline">\(C_*(\widetilde Q)\)</span> is exact in degree one, and <span class="math inline">\(\bt{p}(\widetilde Q)\)</span> is an
+invariant of the homotopy type of <span class="math inline">\(Q\)</span>, because a homotopy equivalence of finite
+complexes lifts to a chain homotopy equivalence of the cellular chain complexes of
+the universal covers.</p>
+<p>Let now <span class="math inline">\(\Gam\)</span> have a finite presentation with relators of length at most three; any
+finite presentation can be brought to this form by adding a generator for each
+proper prefix of length at least two of a longer relator. Let <span class="math inline">\(\Cay\)</span> be its Cayley
+two-complex, the universal cover of the presentation complex, and <span class="math inline">\(G\)</span> its graph,
+with set of edges <span class="math inline">\(E\)</span>. For <span class="math inline">\(f:\Gam\to\R\)</span> let <span class="math inline">\(df(e)\)</span> be the difference of the values
+of <span class="math inline">\(f\)</span> at the ends of the oriented edge <span class="math inline">\(e\)</span>, and put
+<span class="math display">\[\Dsp=\Bigl\{df:\ \sum_{e\in E}|df(e)|^2&lt;\infty\Bigr\},\qquad
+ \Dsp_0=\overline{\{df:\ f\text{ of finite support}\}}\subset\lt(E;\R).\]</span></p>
+<article class="stmt lemma" id="WB-0014.011"><p class="sh"><a class="num" href="#WB-0014.011">Lemma 2.8</a>. <a class="tag" href="../../t/WB-0014.011/index.html" title="permanent address of this statement">WB-0014.011</a></p><div class="st it"><p>The space <span class="math inline">\(\Dsp\)</span> is closed in <span class="math inline">\(\lt(E;\R)\)</span> and contains <span class="math inline">\(\Dsp_0\)</span>, and <span class="math inline">\(\bt{1}(\Gam)&gt;0\)</span> if
+and only if <span class="math inline">\(\Dsp\ne\Dsp_0\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Lemma 2.8 (b_1 &gt; 0 iff D differs from D_0)] proof written afresh; mathematics of Q02 found:gradient (checked 25 Nov by the writer in stage one). Not read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Lemma 2.8 (b_1&gt;0 iff D != D_0)] followed: D = ker d_1 by simple connectivity; D_0 = closure of im d_0; D minus D_0 = real harmonic 1-chains. Holds</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(d_0=\partial_1^*\)</span> and <span class="math inline">\(d_1=\partial_2^*\)</span> for the adjoints of the completed
+boundary maps of <span class="math inline">\(C_*(\Cay)\)</span>; on real cochains they are the cellular coboundary
+maps, and they are bounded because every edge lies on a bounded number of
+two-cells. A square-summable real <span class="math inline">\(1\)</span>-cochain <span class="math inline">\(a\)</span> with <span class="math inline">\(d_1a=0\)</span> is a cocycle on
+the simply connected complex <span class="math inline">\(\Cay\)</span>, hence <span class="math inline">\(a=df\)</span> for a function <span class="math inline">\(f\)</span>, obtained by
+summing <span class="math inline">\(a\)</span> along paths from a base vertex. So <span class="math inline">\(\Dsp=\ker d_1\)</span>, which is closed.
+Functions of finite support are dense in <span class="math inline">\(\lt(\Gam;\R)\)</span> and <span class="math inline">\(d_0\)</span> is bounded, so
+<span class="math inline">\(\Dsp_0\)</span> is the closure of the image of <span class="math inline">\(d_0\)</span>. The orthogonal complement of <span class="math inline">\(\Dsp_0\)</span>
+in <span class="math inline">\(\Dsp\)</span> is therefore <span class="math inline">\(\ker d_1\cap\ker d_0^*=\ker\partial_2^*\cap\ker\partial_1\)</span>,
+the space of real harmonic <span class="math inline">\(1\)</span>-chains. The boundary maps have integer matrices,
+so the space of complex harmonic <span class="math inline">\(1\)</span>-chains is its complexification, and it is
+non-zero exactly when its dimension <span class="math inline">\(\bt{1}(\Gam)\)</span> is positive.</p>
+<p class="qed">□</p></div>
+<h3 id="s-2.2"><span class="n">2.2</span> Duality for <span class="math inline">\(L^2\)</span>-Betti numbers</h3>
+<article class="stmt lemma" id="WB-0014.012"><p class="sh"><a class="num" href="#WB-0014.012">Lemma 2.9</a>. <a class="tag" href="../../t/WB-0014.012/index.html" title="permanent address of this statement">WB-0014.012</a></p><div class="st it"><p>Let <span class="math inline">\(Q\)</span> be a finite Poincaré complex of formal dimension <span class="math inline">\(n\)</span>. Then
+<span class="math inline">\(\bt{p}(\widetilde Q)=\bt{n-p}(\widetilde Q)\)</span> for every integer <span class="math inline">\(p\)</span>, where
+<span class="math inline">\(\bt{p}=0\)</span> for <span class="math inline">\(p&lt;0\)</span>. If <span class="math inline">\(\Gam\)</span> is infinite then <span class="math inline">\(\bt{0}(\widetilde Q)=0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0014.010">Lemma 2.7</a>. <b>Used by:</b> <a href="#WB-0014.013">Lemma 2.10</a>, <a href="#WB-0014.001">Theorem A</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Lemma 2.9 (duality for L2-Betti numbers of a finite Poincare complex)] proof written afresh and shortened; mathematics of Q02 found:reduction (checked 24 Nov by a24b3bc642b5dfddf, Claude Opus 5.5 at effort high, with the signs). The chain-level cap product is cited from Wall, Section 1 (not opened by a reader of ours). Not read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Lemma 2.9 (L2 duality) with Wall Section 1 (pp. 214-215)] followed; Wall Section 1 opened: definition with coefficients Lambda, Lemma 1.1 with chain-level cap product and the Whitehead step; adjoint identification R_{a-dagger} = U_w R_a* U_w checked. Holds</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(C=C_*(\widetilde Q)\)</span>, and let <span class="math inline">\(C^{n-*}\)</span> be the complex with
+<span class="math inline">\(\Hom_{\Z\Gam}(C_{n-p},\Z\Gam)\)</span> in degree <span class="math inline">\(p\)</span>, regarded as a complex of left modules
+by means of the anti-automorphism <span class="math inline">\(g\mapsto w(g)g^{-1}\)</span> of <span class="math inline">\(\Z\Gam\)</span>. Cap product
+with a cycle representing <span class="math inline">\([Q]\)</span> is defined on chains, by a cellular approximation
+of the diagonal, and gives a chain map <span class="math inline">\(C^{n-*}\to C\)</span> of <span class="math inline">\(\Z\Gam\)</span>-modules which
+induces the duality isomorphisms for <span class="math inline">\(V=\Z\Gam\)</span> [<a href="#bib-W">13</a>, Section 1]; so it is an
+isomorphism on homology. Both
+complexes are bounded and consist of finitely generated free modules, so the
+mapping cone of this map is a bounded exact complex of free modules, hence
+contractible, and the map is a chain homotopy equivalence. By
+Lemma <a class="ref" href="#WB-0014.010">2.7</a>, <span class="math inline">\(\bt{p}(C^{n-*})=\bt{p}(C)\)</span>.</p>
+<p>In the dual bases, the boundary map of <span class="math inline">\(C^{n-*}\)</span> in degree <span class="math inline">\(p\)</span> is, up to sign,
+the adjoint <span class="math inline">\(\partial_{n-p+1}^*\)</span> conjugated by the unitary operator <span class="math inline">\(U_w\)</span> of
+<span class="math inline">\(\lt(\Gam)\)</span> that multiplies the basis vector <span class="math inline">\(\delta_g\)</span> by <span class="math inline">\(w(g)\)</span>; this operator
+fixes <span class="math inline">\(\delta_1\)</span>, so conjugation by it does not change von Neumann dimensions.
+Hence the harmonic <span class="math inline">\(p\)</span>-chains of <span class="math inline">\(C^{n-*}\)</span> correspond to
+<span class="math inline">\(\ker\partial_{n-p+1}^*\cap\ker\partial_{n-p}\)</span>, the harmonic <span class="math inline">\((n-p)\)</span>-chains of
+<span class="math inline">\(C\)</span>, and <span class="math inline">\(\bt{p}(C^{n-*})=\bt{n-p}(C)\)</span>.</p>
+<p>A harmonic <span class="math inline">\(0\)</span>-chain is a square-summable function on the vertices of
+<span class="math inline">\(\widetilde Q\)</span> that is killed by <span class="math inline">\(\partial_1^*\)</span>, that is, has equal values at the
+two ends of every edge. The one-skeleton is connected, so the function is
+constant, and it is zero when there are infinitely many vertices.</p>
+<p class="qed">□</p></div>
+<h3 id="s-2.3"><span class="n">2.3</span> Poincaré duality groups</h3>
+<p>Let <span class="math inline">\(\Gam\)</span> be a <span class="math inline">\(PD(n)\)</span> group, <span class="math inline">\(P_*\)</span> a resolution of <span class="math inline">\(\Z\)</span> of finite length by finitely
+generated projective left <span class="math inline">\(\Z\Gam\)</span>-modules, and <span class="math inline">\(w:\Gam\to\{\pm1\}\)</span> the character
+through which <span class="math inline">\(\Gam\)</span> acts on the right on <span class="math inline">\(H^n(\Gam;\Z\Gam)\cong\Z\)</span>. A finitely generated
+projective module is the image <span class="math inline">\(\Z\Gam^r e\)</span> of an idempotent matrix <span class="math inline">\(e\)</span>; its
+completion is the range of <span class="math inline">\(e\)</span> on <span class="math inline">\(\lt(\Gam)^r\)</span>, a closed invariant subspace, and
+the definitions of Section <a class="ref" href="#s-1.1">1.1</a> and the second statement of
+Lemma <a class="ref" href="#WB-0014.010">2.7</a> apply to complexes
+of such modules: a homomorphism between two of them is given by a matrix over
+<span class="math inline">\(\Z\Gam\)</span>, and the lifts and homotopies in the proof of that lemma exist for
+projective modules by their lifting property. We put
+<span class="math inline">\(\bt{p}(\Gam)=\bt{p}(P)\)</span>; for <span class="math inline">\(p=1\)</span> and <span class="math inline">\(\Gam\)</span> finitely presented this is the number
+defined before, by the argument of Lemma <a class="ref" href="#WB-0014.010">2.7</a>.</p>
+<article class="stmt lemma" id="WB-0014.013"><p class="sh"><a class="num" href="#WB-0014.013">Lemma 2.10</a>. <a class="tag" href="../../t/WB-0014.013/index.html" title="permanent address of this statement">WB-0014.013</a></p><div class="st it"><p>Let <span class="math inline">\(\Gam\)</span> be a <span class="math inline">\(PD(n)\)</span> group with <span class="math inline">\(n\ge1\)</span>. Then <span class="math inline">\(\Gam\)</span> is torsion-free and infinite;
+<span class="math inline">\(H^i(\Gam;V)\cong H_{n-i}(\Gam;V)\)</span> for every <span class="math inline">\(k\Gam\)</span>-module <span class="math inline">\(V\)</span> and every <span class="math inline">\(i\)</span>, so that
+the conclusion of Lemma <a class="ref" href="#WB-0014.005">2.2</a> holds for <span class="math inline">\(\Gam\)</span>; and
+<span class="math inline">\(\bt{p}(\Gam)=\bt{n-p}(\Gam)\)</span> for every <span class="math inline">\(p\)</span>, with <span class="math inline">\(\bt{0}(\Gam)=0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0014.004">Lemma 2.1</a>, <a href="#WB-0014.010">Lemma 2.7</a>, <a href="#WB-0014.012">Lemma 2.9</a>. <b>Used by:</b> <a href="#WB-0014.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 targeted proof check, 2 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1; main session 329fb1e6, 25 Nov 2026): [T1 paper Lemma 2.10 (PD(n) groups)] proof written afresh; mathematics of Q02 l.822-936 (checked 25 Nov by the writer in stage one). Not read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; Claude Opus 5.5 at effort high (agent a24b3bc642b5dfddf, independent checker of T1; main session 329fb1e6, 25 Nov 2026): [T1 Lemma 2.10 (PD(n) groups)] followed: torsion, removal of negative degrees of D, D ~ P-bar^w, Hom(L,ZG) tensor V = Hom(L,V), Q_H on im e* inverse e*|_H (both identities checked). Holds; two compressed sentences (repair R2, optional)</li><li><b>2026-11-25</b>, used and rechecked in this run; Claude Fable 5.2 at effort max (agent aee0b161c47a54e8f, writer of the paper T1, applying the independent check; main session 329fb1e6, 25 Nov 2026): [T1 Lemma 2.10, last paragraph: b_0 of a PD(n) group with n &gt;= 1 is zero (repair R2, part b, replaced by a direct proof; part a applied)] the sentence the checker found compressed is replaced by a direct proof for any projective resolution: a harmonic 0-chain xi is orthogonal to the kernel of the augmentation; for x of augmentation 1, &lt;xi, gx&gt; = &lt;xi, x&gt; for all g, and the left side tends to 0 along distinct g because x has finite support and xi is square-summable; so xi is orthogonal to P_0 and is zero. This needs neither a resolution that begins with a Cayley graph (R2 as worded) nor finite generation. Part a applied as given, with the clause that a homomorphism of projective modules is given by a matrix. The new paragraph is the writer&#x27;s and has not been read by anyone else</li><li><b>2026-11-25</b>, targeted proof check; 329fb1e6 (main session; Claude Opus 5.5 at effort max; every page read, 25 Nov ~06:10-06:20 UTC): [Lemma 2.10, last paragraph: b_0^(2)(Gamma) = 0 for any finite projective resolution (written after the independent check)] holds: a harmonic 0-chain is orthogonal to ker(epsilon); &lt;xi, gx&gt; = &lt;xi, x&gt; and &lt;xi, gx&gt; -&gt; 0 along distinct g, so xi is orthogonal to the dense P_0</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Torsion is excluded as in Lemma <a class="ref" href="#WB-0014.004">2.1</a>, since <span class="math inline">\(P_*\)</span> restricts to a
+projective resolution of finite length over a subgroup of prime order. The
+trivial group has <span class="math inline">\(H^0(\Gam;\Z\Gam)=\Z\)</span>, so it is not a <span class="math inline">\(PD(n)\)</span> group for <span class="math inline">\(n\ge1\)</span>.</p>
+<p>Let <span class="math inline">\(D_*\)</span> be the complex of right modules with <span class="math inline">\(\Hom_{\Z\Gam}(P_{n-j},\Z\Gam)\)</span> in
+degree <span class="math inline">\(j\)</span>. Its homology in degree <span class="math inline">\(j\)</span> is <span class="math inline">\(H^{n-j}(\Gam;\Z\Gam)\)</span>, which is <span class="math inline">\(\Z^w\)</span> for
+<span class="math inline">\(j=0\)</span> and zero otherwise. If <span class="math inline">\(D_j\ne0\)</span> for some <span class="math inline">\(j&lt;0\)</span>, the boundary map onto the
+lowest such module is surjective and splits, and a contractible summand can be
+removed; repeating this, <span class="math inline">\(D_*\)</span> is chain homotopy equivalent to a resolution of the
+right module <span class="math inline">\(\Z^w\)</span> by finitely generated projective modules. The complex
+<span class="math inline">\(\overline P^{\,w}_*\)</span>, which is <span class="math inline">\(P_*\)</span> with the right action <span class="math inline">\(x\cdot g=w(g)g^{-1}x\)</span>,
+is another such resolution. So <span class="math inline">\(D_*\)</span> and <span class="math inline">\(\overline P^{\,w}_*\)</span> are chain homotopy
+equivalent.</p>
+<p>Tensoring with a left <span class="math inline">\(k\Gam\)</span>-module <span class="math inline">\(V\)</span>: for finitely generated projective <span class="math inline">\(L\)</span> the
+natural map <span class="math inline">\(\Hom_{\Z\Gam}(L,\Z\Gam)\otimes_{\Z\Gam}V\to\Hom_{\Z\Gam}(L,V)\)</span> is an
+isomorphism, so the homology of <span class="math inline">\(D_*\otimes_{\Z\Gam}V\)</span> in degree <span class="math inline">\(j\)</span> is
+<span class="math inline">\(H^{n-j}(\Gam;V)\)</span>; that of <span class="math inline">\(\overline P^{\,w}_*\otimes_{\Z\Gam}V\)</span> is
+<span class="math inline">\(H_j(\Gam;\Z^w\otimes V)=H_j(\Gam;V)\)</span>. This is the duality.</p>
+<p>For the <span class="math inline">\(L^2\)</span>-Betti numbers, the chain homotopy equivalence and
+Lemma <a class="ref" href="#WB-0014.010">2.7</a> give <span class="math inline">\(\bt{j}(D)=\bt{j}(\overline P^{\,w})=\bt{j}(\Gam)\)</span>,
+the last equality as in the proof of Lemma <a class="ref" href="#WB-0014.012">2.9</a>. For a projective
+module with idempotent <span class="math inline">\(e\)</span> and completion <span class="math inline">\(H=\operatorname{im}e\)</span>, the completion
+of the dual module is <span class="math inline">\(\operatorname{im}e^*\)</span>, and orthogonal projection onto <span class="math inline">\(H\)</span>
+maps it isomorphically to <span class="math inline">\(H\)</span>, with inverse the restriction of <span class="math inline">\(e^*\)</span>; under these
+isomorphisms the boundary maps of <span class="math inline">\(D_*\)</span> become the adjoints of those of <span class="math inline">\(P_*\)</span>. So
+<span class="math inline">\(\bt{j}(D)=\bt{n-j}(\Gam)\)</span>.</p>
+<p>Finally <span class="math inline">\(\bt{0}(\Gam)=0\)</span>. A harmonic <span class="math inline">\(0\)</span>-chain of <span class="math inline">\(P_*\)</span> is an element <span class="math inline">\(\xi\)</span> of
+the completion of <span class="math inline">\(P_0\)</span> that is orthogonal to the image of <span class="math inline">\(P_1\)</span>, which is the
+kernel of the augmentation <span class="math inline">\(\varepsilon:P_0\to\Z\)</span>. Choose <span class="math inline">\(x\in P_0\)</span> with
+<span class="math inline">\(\varepsilon(x)=1\)</span>. For <span class="math inline">\(g\in\Gam\)</span> the element <span class="math inline">\(gx-x\)</span> lies in that kernel, so
+<span class="math inline">\(\langle\xi,gx\rangle=\langle\xi,x\rangle\)</span>. As <span class="math inline">\(x\)</span> has finite support and <span class="math inline">\(\xi\)</span>
+is square-summable, <span class="math inline">\(\langle\xi,gx\rangle\)</span> tends to <span class="math inline">\(0\)</span> along every sequence of
+distinct elements <span class="math inline">\(g\)</span> of the infinite group <span class="math inline">\(\Gam\)</span>. Hence
+<span class="math inline">\(\langle\xi,x\rangle=0\)</span>, so <span class="math inline">\(\xi\)</span> is orthogonal to <span class="math inline">\(P_0=\ker\varepsilon+\Z x\)</span>,
+which spans a dense subspace of the completion, and <span class="math inline">\(\xi=0\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> The criterion</h2>
+<h3 id="s-3.1"><span class="n">3.1</span> The manuscript</h3>
+<p>The theorem of [<a href="#bib-O">10</a>] is: <em>for a finite aspherical Poincaré complex of
+formal dimension four, with any orientation character, <span class="math inline">\(\bt{p}(\widetilde Q)=0\)</span>
+for all <span class="math inline">\(p\ne2\)</span>.</em> Its Section 2 proves seven lemmas about <span class="math inline">\(\Gam=\pi_1(Q)\)</span> in
+dimension four, numbered 2.1 to 2.7 there: finiteness properties of <span class="math inline">\(\Gam\)</span> and a four-dimensional model of <span class="math inline">\(Q\)</span>; the
+comparison of resolutions; duality for <span class="math inline">\(L^2\)</span>-Betti numbers; the vanishing of
+<span class="math inline">\(H^i(\Gam;\F_2\Gam)\)</span> for <span class="math inline">\(i=1,2\)</span>; one end; the absence of splittings; and the
+passage from <span class="math inline">\(\bt{1}&gt;0\)</span> to <span class="math inline">\(\Dsp\ne\Dsp_0\)</span>. Our Section <a class="ref" href="#s-2">2</a> replaces these for all <span class="math inline">\(n\ge3\)</span>.</p>
+<p>Sections 3 to 10 of [<a href="#bib-O">10</a>] assume <span class="math inline">\(\bt{1}(\widetilde Q)&gt;0\)</span> and reach a
+contradiction through 38 numbered statements, 3.1 to 10.3. In outline: from a
+function of finite energy that is not constant at infinity they build a compact
+metrizable space <span class="math inline">\(X=\Gam\sqcup B\)</span> on which <span class="math inline">\(\Gam\)</span> acts (Section 3); the action on the
+boundary <span class="math inline">\(B\)</span> is a minimal convergence action (Section 4); <span class="math inline">\(B\)</span> is a continuum of
+covering dimension at most one with vanishing first Čech cohomology over
+<span class="math inline">\(\F_2\)</span> (Section 5); if <span class="math inline">\(B\)</span> has cut points, they are fixed points of parabolic
+elements and are the vertices of a tree, and a block <span class="math inline">\(L\)</span> of <span class="math inline">\(B\)</span> without cut points
+inherits these properties (Sections 6 and 7); <span class="math inline">\(L\)</span> is locally connected (Sections 8
+and 9); and a locally connected continuum of dimension at most one with vanishing
+first Čech cohomology has a cut point (Section 10).</p>
+<h3 id="s-3.2"><span class="n">3.2</span> Where Sections 3–10 call on Section 2</h3>
+<p>Consider the following statements about a group <span class="math inline">\(\Gam\)</span> with a finite presentation
+whose relators have length at most three, with Cayley two-complex <span class="math inline">\(\Cay\)</span>.</p>
+<ul class="l-custom">
+<li><p>(G0) <span class="math inline">\(\Dsp\ne\Dsp_0\)</span>. This is the assumption to be refuted.</p></li>
+<li><p>(G1) <span class="math inline">\(\Gam\)</span> is finitely presented: <span class="math inline">\(\Cay\)</span> is simply connected and each edge
+lies on a bounded number of two-cells.</p></li>
+<li><p>(G2) <span class="math inline">\(\Gam\)</span> has one end.</p></li>
+<li><p>(G3) <span class="math inline">\(\Gam\)</span> is torsion-free.</p></li>
+<li><p>(G4) <span class="math inline">\(H^2(\Gam;\F_2\Gam)=0\)</span>.</p></li>
+<li><p>(G5) <span class="math inline">\(\Gam\)</span> has no splitting over a finite or two-ended subgroup.</p></li>
+</ul>
+<p>Sections 3–10 of [<a href="#bib-O">10</a>] refer to its Section 2 in five places, and nowhere else
+do they use the complex <span class="math inline">\(Q\)</span>, its dimension, or duality:</p>
+<ol class="l-dec">
+<li><p>the opening of Section 3 lists its inputs: the group, the complex <span class="math inline">\(\Cay\)</span> and
+its graph, with (G1) and (G2), and the strict inclusion (G0);</p></li>
+<li><p>the proof of Proposition 4.5 uses (G2) and (G3);</p></li>
+<li><p>the proof of Proposition 5.3 cites Lemma 2.4 of [<a href="#bib-O">10</a>], twice, and only
+for (G4): a <span class="math inline">\(2\)</span>-cochain of finite support of the form <span class="math inline">\(d\alpha\)</span> vanishes on the
+two-cycles of <span class="math inline">\(\Cay\)</span>, hence is a cocycle on a free resolution that extends the
+chains of <span class="math inline">\(\Cay\)</span>, and by (G4) it is the coboundary of a cochain of finite support;</p></li>
+<li><p>the opening of Section 6 assumes (G1), (G2), (G3) and (G5), and these are
+what Sections 6 and 7 use;</p></li>
+<li><p>the last proof, after statement 10.3, uses Lemma 2.3 of [<a href="#bib-O">10</a>], duality
+for <span class="math inline">\(L^2\)</span>-Betti numbers, to pass from <span class="math inline">\(\bt{1}=0\)</span> to the other degrees.</p></li>
+</ol>
+<p>Read with (G0)–(G5) as hypotheses in place of items 1–4, Sections 3–10 of
+[<a href="#bib-O">10</a>] prove that (G1)–(G5) contradict (G0). With Lemma <a class="ref" href="#WB-0014.011">2.8</a>,
+this is Theorem <a class="ref" href="#WB-0014.003">C</a>.</p>
+<p>Table <a class="ref" href="#l-tab-audit">1</a> lists the 38 statements with the hypotheses each proof
+uses directly, besides earlier statements of the table. The statements are
+described in our words; for their exact form see [<a href="#bib-O">10</a>].</p>
+<table>
+<caption>The numbered statements of Sections 3–10 of [<a href="#bib-O">10</a>] and what their
+proofs use.</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="anchor" id="l-tab-audit"></span></th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">No.</td>
+<td style="text-align: left;">Statement, in brief</td>
+<td style="text-align: left;">Uses directly</td>
+</tr>
+<tr>
+<td style="text-align: left;">No.</td>
+<td style="text-align: left;">Statement, in brief</td>
+<td style="text-align: left;">Uses directly</td>
+</tr>
+<tr>
+<td style="text-align: left;">3.1</td>
+<td style="text-align: left;">a function <span class="math inline">\(f\)</span> of finite energy with values in <span class="math inline">\([0,1]\)</span>, not constant at infinity, whose level sets have connected sides and connected cuts</td>
+<td style="text-align: left;">(G0), (G1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">3.2</td>
+<td style="text-align: left;">cuts of the coordinate functions have finitely many components</td>
+<td style="text-align: left;">3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">3.3</td>
+<td style="text-align: left;">boxes with generic sides have finitely many graph components; a countable invariant basis of such boxes</td>
+<td style="text-align: left;">(G1), 3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">3.4</td>
+<td style="text-align: left;">the localized coordinates have finite energy, and their cuts lie in cuts of the first coordinates</td>
+<td style="text-align: left;">3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">3.5</td>
+<td style="text-align: left;">the boundary <span class="math inline">\(B\)</span> of <span class="math inline">\(X=\Gam\sqcup B\)</span> is a continuum with more than one point</td>
+<td style="text-align: left;">(G2), 3.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">3.6</td>
+<td style="text-align: left;">vertices near a point of <span class="math inline">\(B\)</span> are joined by graph paths near that point</td>
+<td style="text-align: left;">3.3, 3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.1</td>
+<td style="text-align: left;">the total length of a translated cut tends to zero; a bound for the diameter of a connected cut</td>
+<td style="text-align: left;">(G1)</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.2</td>
+<td style="text-align: left;">translated cuts collapse to the limit of the translating elements</td>
+<td style="text-align: left;">3.2, 3.4, 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.3</td>
+<td style="text-align: left;">if <span class="math inline">\(g_j\to a\)</span> and <span class="math inline">\(g_j^{-1}\to b\)</span> then <span class="math inline">\(g_j\to a\)</span> uniformly on compact subsets of <span class="math inline">\(X\setminus\{b\}\)</span></td>
+<td style="text-align: left;">4.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.4</td>
+<td style="text-align: left;">for the fixed point <span class="math inline">\(p\)</span> of a parabolic element, <span class="math inline">\(g\)</span> and <span class="math inline">\(gp\)</span> become close as <span class="math inline">\(g\)</span> leaves finite sets</td>
+<td style="text-align: left;">4.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.5</td>
+<td style="text-align: left;">every orbit in <span class="math inline">\(B\)</span> is dense</td>
+<td style="text-align: left;">(G2), (G3), 3.5, 4.3, 4.4, [<a href="#bib-BoT">2</a>]</td>
+</tr>
+<tr>
+<td style="text-align: left;">5.1</td>
+<td style="text-align: left;">almost every cut accumulates on a subset of <span class="math inline">\(B\)</span> of one-dimensional Hausdorff measure zero</td>
+<td style="text-align: left;">3.2, 3.4, 4.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">5.2</td>
+<td style="text-align: left;"><span class="math inline">\(B\)</span> has covering dimension at most one</td>
+<td style="text-align: left;">3.6, 5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">5.3</td>
+<td style="text-align: left;"><span class="math inline">\(\check H^1(B;\F_2)=0\)</span></td>
+<td style="text-align: left;">(G1), (G4), 3.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">6.1</td>
+<td style="text-align: left;">Bowditch’s completed pretree of cut points and the dendritic quotient of <span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">[<a href="#bib-BoT">2</a>]</td>
+</tr>
+<tr>
+<td style="text-align: left;">6.2</td>
+<td style="text-align: left;">the dendritic quotient is a point, and cut points have infinite stabilizers without loxodromic elements</td>
+<td style="text-align: left;">(G1), (G2), (G3), (G5), [<a href="#bib-BoC">1</a>], [<a href="#bib-BoT">2</a>]</td>
+</tr>
+<tr>
+<td style="text-align: left;">6.3</td>
+<td style="text-align: left;">the fixed points of a parabolic element in the pretree</td>
+<td style="text-align: left;">6.1, [<a href="#bib-BoT">2</a>]</td>
+</tr>
+<tr>
+<td style="text-align: left;">6.4</td>
+<td style="text-align: left;">an invariant class of the pretree with finite intervals</td>
+<td style="text-align: left;">(G1), (G2), (G3), 6.1–6.3, [<a href="#bib-BoT">2</a>]</td>
+</tr>
+<tr>
+<td style="text-align: left;">6.5</td>
+<td style="text-align: left;">a simplicial tree with finite quotient containing the cut points, with infinite edge stabilizers</td>
+<td style="text-align: left;">(G1), (G2), (G5), 6.1, 6.2, 6.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">7.1</td>
+<td style="text-align: left;">a graph on the cut points next to a vertex of the tree that is not a cut point</td>
+<td style="text-align: left;">(G1), 6.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">7.2</td>
+<td style="text-align: left;">paths in that graph near a point of <span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">3.6, 4.4, 7.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">7.3</td>
+<td style="text-align: left;">a retraction of <span class="math inline">\(B\)</span> onto a block <span class="math inline">\(L\)</span>; <span class="math inline">\(L\)</span> has no cut point, dimension at most one, <span class="math inline">\(\check H^1(L;\F_2)=0\)</span></td>
+<td style="text-align: left;">4.5, 5.2, 5.3, 6.5, 7.1, 7.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">7.4</td>
+<td style="text-align: left;">the common setting: a subgroup <span class="math inline">\(H\)</span>, the space <span class="math inline">\(H\sqcup L\)</span>, a graph with finitely many orbits</td>
+<td style="text-align: left;">(G3), 3.6, 4.3, 4.4, 6.2, 7.1–7.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">8.1</td>
+<td style="text-align: left;">a locally constant function to <span class="math inline">\(\F_2\)</span> on a punctured neighbourhood in <span class="math inline">\(L\)</span> extends over the point</td>
+<td style="text-align: left;">properties of <span class="math inline">\(L\)</span> in 7.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">8.2</td>
+<td style="text-align: left;">points of <span class="math inline">\(L\)</span> away from deleted vertices have a well-defined graph component</td>
+<td style="text-align: left;">7.4, 8.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">8.3</td>
+<td style="text-align: left;">an invariant system of annuli</td>
+<td style="text-align: left;">7.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">8.4</td>
+<td style="text-align: left;">the annular depth</td>
+<td style="text-align: left;">8.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">9.1</td>
+<td style="text-align: left;">translates of a closed set by elements of large depth shrink to a point</td>
+<td style="text-align: left;">8.3, 8.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">9.2</td>
+<td style="text-align: left;">a comparison of depths, uniform away from that point</td>
+<td style="text-align: left;">8.3, 8.4, 9.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">9.3</td>
+<td style="text-align: left;">component labels at each depth</td>
+<td style="text-align: left;">7.4, 8.2, 8.3, 8.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">9.4</td>
+<td style="text-align: left;">few deleted vertices after translation, away from that point</td>
+<td style="text-align: left;">7.4, 9.1, 9.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">9.5</td>
+<td style="text-align: left;">labels of two points agree eventually</td>
+<td style="text-align: left;">7.3, 8.2, 9.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">9.6</td>
+<td style="text-align: left;">a threshold for the majority label of three points</td>
+<td style="text-align: left;">7.4, 9.1, 9.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">9.7</td>
+<td style="text-align: left;">beyond the threshold, greater depth does not separate equal labels</td>
+<td style="text-align: left;">7.4, 9.3, 9.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">9.8</td>
+<td style="text-align: left;"><span class="math inline">\(L\)</span> is locally connected</td>
+<td style="text-align: left;">7.4, 9.3, 9.7</td>
+</tr>
+<tr>
+<td style="text-align: left;">10.1</td>
+<td style="text-align: left;">restriction is onto in first Čech cohomology when the dimension is at most one</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">10.2</td>
+<td style="text-align: left;">connected open subsets of a locally connected compact metric space are path connected</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">10.3</td>
+<td style="text-align: left;">a locally connected continuum with more than one point, dimension at most one and <span class="math inline">\(\check H^1=0\)</span> has a cut point</td>
+<td style="text-align: left;">10.1, 10.2, [<a href="#bib-K">7</a>]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s-3.3"><span class="n">3.3</span> The outside results used by the manuscript</h3>
+<p>Besides elementary analysis and topology, Sections 3–10 of [<a href="#bib-O">10</a>] use the
+following published results.</p>
+<ul>
+<li><p>Bowditch [<a href="#bib-BoC">1</a>, Lemma 1.4]: if a finitely presented one-ended group with no
+infinite torsion subgroup acts as a minimal convergence group on a dendrite,
+in such a way that every two-ended subgroup over which the group splits fixes a
+point of the dendrite, then the dendrite is a single point. Under (G5) the condition on
+splittings is empty. This is the only place where splittings over two-ended
+subgroups enter.</p></li>
+<li><p>Bowditch [<a href="#bib-BoT">2</a>]: Theorem 6.1, that for a minimal convergence action of a
+finitely generated one-ended group on a
+continuum a cut point whose stabilizer is finite or contains a loxodromic
+element makes the dendritic quotient non-trivial; Lemma 6.2, that in a
+convergence action on a compact Hausdorff space with at least three points an
+element of infinite order is parabolic, with one fixed point, or loxodromic,
+with two, and Proposition 6.4 with the paragraph before it, that a point
+stabilizer containing a loxodromic element is virtually cyclic (both are quoted
+after statement 4.3 and used from statement 4.5 on); and, for statement 6.1 of
+the table, Theorem 3.19, Lemmas 3.13, 3.28, 3.34,
+4.2–4.4, Theorem 5.23, and Lemmas 6.5, 6.6, 6.8–6.11 and 6.13.</p></li>
+<li><p>Moore’s theorem that a continuous image of an interval contains an arc
+between any two of its points, in the form of [<a href="#bib-K">7</a>].</p></li>
+</ul>
+<h3 id="s-3.4"><span class="n">3.4</span> The check</h3>
+<p>The reading in Section <a class="ref" href="#s-3.2">3.2</a> rests on the following checks;
+details and dates are in Section <a class="ref" href="#s-6">6</a>. The text read line by
+line was a reproduction of Sections 3–10 of [<a href="#bib-O">10</a>], compared with the source
+files of [<a href="#bib-O">10</a>]. Sections 3, 7 and 8 are identical. In Section 4 the
+reproduction adds one sentence; in Section 5 it spells out the last step of the
+proof of 5.3; in Section 9 it rewrites the limit argument at the end of 9.8; in
+Section 10 it gives statement 10.1 for the coefficients <span class="math inline">\(\F_2\)</span> only and writes
+the last proof for general <span class="math inline">\(n\)</span>; the other differences, in Sections 6, 9 and 10,
+are of wording. One AI referee followed the proof of
+every one of the 38 statements to the end, those of Sections 3, 4, 5, 8 and 9
+twice, with attention to the five places of Section <a class="ref" href="#s-3.2">3.2</a> and to
+every use of (G1)–(G5), and found no step that fails and no further use of
+Section 2. An earlier AI referee had passed Sections 3, 4, 5, 7, 8 and 10
+and the arguments of Section 6, without opening the results of Bowditch, and had
+examined Section 9 only in part. A second reader, Claude Opus 5.5 at effort
+high, then read Sections 8 and 9 line by line in the manuscript’s own source
+before seeing the first referee’s report, every case of every proof, and found
+that all twelve statements hold; it agrees with the first referee on each of
+them, and finds both forms of the limit argument at the end of 9.8 correct. A third AI reader compared
+Section <a class="ref" href="#s-3.2">3.2</a> and Table <a class="ref" href="#l-tab-audit">1</a> with the manuscript
+itself, its PDF and its source: the numbers and the descriptions of the
+statements, the five places, and, statement by statement, the references made
+in each proof. The results of Bowditch and of Kamiya were opened at the
+statements listed above and are used as stated. Their proofs were not examined,
+except that of Lemma 1.4 of [<a href="#bib-BoC">1</a>], which the third reader read; what it
+rests on is in Section <a class="ref" href="#s-7">7</a>.</p>
+<h2 id="s-4"><span class="n">4</span> Proofs of Theorems A and B</h2>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0014.001">A</a>.</em>
+By Corollary <a class="ref" href="#WB-0014.009">2.6</a> the group <span class="math inline">\(\Gam=\pi_1(Q)\)</span> satisfies the hypotheses of
+Theorem <a class="ref" href="#WB-0014.003">C</a>, so <span class="math inline">\(\bt{1}(\Gam)=0\)</span>. By Lemma <a class="ref" href="#WB-0014.010">2.7</a>,
+<span class="math inline">\(\bt{1}(\widetilde Q)=\bt{1}(\Gam)=0\)</span>. Lemma <a class="ref" href="#WB-0014.012">2.9</a> gives
+<span class="math inline">\(\bt{n-1}(\widetilde Q)=\bt{1}(\widetilde Q)=0\)</span> and
+<span class="math inline">\(\bt{n}(\widetilde Q)=\bt{0}(\widetilde Q)=0\)</span>, since <span class="math inline">\(\Gam\)</span> is infinite by
+Lemma <a class="ref" href="#WB-0014.004">2.1</a>, and <span class="math inline">\(\bt{p}(\widetilde Q)=\bt{n-p}(\widetilde Q)=0\)</span> for
+<span class="math inline">\(p&gt;n\)</span>.</p>
+<p>A closed connected topological manifold <span class="math inline">\(M\)</span> of dimension <span class="math inline">\(n\)</span> has the homotopy
+type of a finite CW complex: it is a compact absolute neighbourhood retract
+[<a href="#bib-Ha">6</a>, Theorems 3.2 and 3.3], and such a space is homotopy equivalent to a
+finite complex [<a href="#bib-We">14</a>, Corollary 5.3]. It satisfies Poincaré duality with its
+orientation character and all local coefficients
+[<a href="#bib-Sp">12</a>, Theorem 10.2 and Remark 10.3]: the duality isomorphism there is
+defined from the Thom class, for Čech–Alexander cohomology; for the pair
+<span class="math inline">\((M,\emptyset)\)</span> it corresponds to cap product with the fundamental class, and
+on a manifold Čech–Alexander and singular cohomology agree. This passes to
+the finite complex.
+If <span class="math inline">\(M\)</span> is aspherical, so is the complex, and the first part applies; the
+<span class="math inline">\(L^2\)</span>-Betti numbers of <span class="math inline">\(M\)</span> are those of the complex, which by
+Lemma <a class="ref" href="#WB-0014.010">2.7</a> do not depend on its choice.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0014.002">B</a>.</em>
+By Lemma <a class="ref" href="#WB-0014.013">2.10</a>, <span class="math inline">\(\Gam\)</span> is torsion-free and infinite and satisfies the
+conclusion of Lemma <a class="ref" href="#WB-0014.005">2.2</a>, hence that of
+Corollary <a class="ref" href="#WB-0014.006">2.3</a>, whose proof uses nothing else. Lemmas
+<a class="ref" href="#WB-0014.007">2.4</a> and <a class="ref" href="#WB-0014.008">2.5</a> then show, as in
+Corollary <a class="ref" href="#WB-0014.009">2.6</a>, that <span class="math inline">\(\Gam\)</span> has one end and no splitting over a finite
+or two-ended subgroup, and <span class="math inline">\(H^2(\Gam;\F_2\Gam)=0\)</span>. Since <span class="math inline">\(\Gam\)</span> is finitely presented
+by hypothesis, Theorem <a class="ref" href="#WB-0014.003">C</a> gives <span class="math inline">\(\bt{1}(\Gam)=0\)</span>, and Lemma <a class="ref" href="#WB-0014.013">2.10</a>
+gives <span class="math inline">\(\bt{n-1}(\Gam)=\bt{1}(\Gam)=0\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Remarks</h2>
+<article class="stmt remark" id="remark-5.1"><p class="sh"><a class="num" href="#remark-5.1">Remark 5.1</a> <span class="ttl">(Dimension two)</span>.</p><div class="st">
+<p>The bound <span class="math inline">\(n\ge3\)</span> is sharp. For a closed orientable surface of genus <span class="math inline">\(g\ge2\)</span>,
+<span class="math inline">\(H^2(\Gam;\F_2\Gam)\cong H_0(1;\F_2)=\F_2\)</span> by Lemma <a class="ref" href="#WB-0014.005">2.2</a>, so (G4) fails,
+and indeed <span class="math inline">\(\bt{1}=2g-2\)</span>. In the proofs above the dimension is used in
+Corollary <a class="ref" href="#WB-0014.006">2.3</a> only, through <span class="math inline">\(n-2&gt;0\)</span> and <span class="math inline">\(n-1\ge2\)</span>.</p>
+</div></article>
+<article class="stmt remark" id="remark-5.2"><p class="sh"><a class="num" href="#remark-5.2">Remark 5.2</a> <span class="ttl">(Finite presentation)</span>.</p><div class="st">
+<p>Theorem <a class="ref" href="#WB-0014.002">B</a> assumes that the group is finitely presented. The argument of
+[<a href="#bib-O">10</a>] uses a finite presentation from its first step, in the connectedness of
+cuts, and Bowditch’s lemma assumes one.</p>
+</div></article>
+<article class="stmt remark" id="remark-5.3"><p class="sh"><a class="num" href="#remark-5.3">Remark 5.3</a> <span class="ttl">(What Sections 3 and 4 use)</span>.</p><div class="st">
+<p>Statements 3.1 to 4.5 of Table <a class="ref" href="#l-tab-audit">1</a> use (G0)–(G3) only: neither the
+vanishing of <span class="math inline">\(H^2(\Gam;\F_2\Gam)\)</span> nor the absence of splittings. What they say about
+arbitrary finitely presented torsion-free groups with one end and <span class="math inline">\(\bt{1}&gt;0\)</span>,
+which exist, is left to a separate note.</p>
+</div></article>
+<h2 id="s-6"><span class="n">6</span> Provenance and checks</h2>
+<p>This paper is AI-produced. No human has proved, written or checked any part of
+it.</p>
+<p><strong>Sources.</strong> The argument for Theorem <a class="ref" href="#WB-0014.003">C</a> is that of the
+manuscript [<a href="#bib-O">10</a>] of OpenAI, dated 25 September 2026 and released on 6 October
+2026; we cite it and do not reproduce it. That the method gives every dimension
+<span class="math inline">\(n\ge3\)</span> was observed in the comment [<a href="#bib-R">11</a>], which gives no proof and is
+earlier than the run described next. The reductions of Section 2 of [<a href="#bib-O">10</a>] in
+every dimension <span class="math inline">\(n\ge3\)</span>, with their proofs, the group criterion in the form of
+Theorem <a class="ref" href="#WB-0014.003">C</a>, and the extension to finitely presented <span class="math inline">\(PD(n)\)</span> groups are
+due to a run of GPT-6 Astra (OpenAI, ChatGPT Pro mode) of 22–23 October 2026, in
+answer to a question we had put to it after reading [<a href="#bib-O">10</a>]; that run also
+reproduced Sections 3–10 of [<a href="#bib-O">10</a>] with a table of the inputs of each
+statement.</p>
+<p><strong>The text.</strong> The present text was written by Claude Fable 5.2 at effort
+max. Section <a class="ref" href="#s-2">2</a> follows the mathematics of the run and is
+written afresh; it defines <span class="math inline">\(L^2\)</span>-Betti numbers through harmonic chains, where the
+run used modules over the von Neumann algebra, and its Lemma <a class="ref" href="#WB-0014.010">2.7</a>
+is proved accordingly. Section <a class="ref" href="#s-3">3</a>, with
+Table <a class="ref" href="#l-tab-audit">1</a>, is the writer’s reading of [<a href="#bib-O">10</a>].</p>
+<p><strong>Checks.</strong> The run’s version of the reductions was checked in two
+passes: its Lemmas on finiteness, duality for <span class="math inline">\(L^2\)</span>-Betti numbers, duality over
+<span class="math inline">\(\F_2\)</span>, ends and splittings by Claude Opus 5.5 at effort high (24 November 2026),
+and its comparison lemma, its gradient lemma and its treatment of <span class="math inline">\(PD(n)\)</span> groups
+by Claude Fable 5.2 at effort max (25 November 2026). Sections 3–10 of [<a href="#bib-O">10</a>],
+in the run’s reproduction, were read by Claude Opus 5.5 at effort max (Message
+Batches API, 23 October 2026), which passed Sections 3, 4, 5, 7, 8 and 10
+and the arguments of Section 6, left the citations of Bowditch unopened and
+examined Section 9 only in part; and by Claude
+Fable 5.2 at effort max (25 November 2026), as described in
+Section <a class="ref" href="#s-3.4">3.4</a>. The second of these readers is the writer of this text.
+The finished text was then checked independently by Claude Opus 5.5 at effort
+high (25 November 2026). It followed every proof of
+Section <a class="ref" href="#s-2">2</a> to the end and found no error. It compared
+Section <a class="ref" href="#s-3">3</a> with the manuscript’s PDF and source; this
+confirmed the numbering, the descriptions of the statements and the five places
+of Section <a class="ref" href="#s-3.2">3.2</a>, and it corrected the inputs in five rows of
+Table <a class="ref" href="#l-tab-audit">1</a> (4.5, 6.3, 6.5, 7.4 and 9.6) and the list of outside
+results, where Lemma 6.2 and Proposition 6.4 of [<a href="#bib-BoT">2</a>] were missing. It read
+the proof of Lemma 1.4 of [<a href="#bib-BoC">1</a>], and it opened [<a href="#bib-W">13</a>], [<a href="#bib-LL">8</a>],
+[<a href="#bib-DO">4</a>], [<a href="#bib-Da">3</a>], [<a href="#bib-DHT">5</a>], [<a href="#bib-Ha">6</a>], [<a href="#bib-We">14</a>] and [<a href="#bib-Sp">12</a>] at the
+statements used. Its repairs were made, some of them in a different form; none changes a theorem
+or a lemma.
+Passages written or reworded after that check were read by the writer and
+then, with every page of this text, by Claude Opus 5.5 at effort max (25
+November 2026); the mathematical ones are the proof in Section <a class="ref" href="#s-1.1">1.1</a>
+that the dimension is the same for <span class="math inline">\(V\)</span> and <span class="math inline">\(W\)</span>, and the last paragraph of the
+proof of Lemma <a class="ref" href="#WB-0014.013">2.10</a>. That reading also removed from the description of
+Theorem 6.1 of [<a href="#bib-BoT">2</a>] in Section <a class="ref" href="#s-3">3</a> a hypothesis on
+torsion which Bowditch’s statement does not contain. Nothing
+is formalized. The record of every check, with model, effort and date, is in the
+file <code>CHECK_EVENTS.tsv</code> that accompanies this paper in its workbench,
+reached from <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>;
+<code>PROVENANCE.md</code> lists every contributor and says in which copy each
+citation was confirmed, and which citations have not been opened by a reader of
+ours.</p>
+<h2 id="s-7"><span class="n">7</span> What remains open</h2>
+<ol class="l-dec">
+<li><p>A reading of the whole of Sections 3–10 of [<a href="#bib-O">10</a>] by a human who knows
+convergence groups.</p></li>
+<li><p>The results on which Bowditch’s Lemma 1.4 of [<a href="#bib-BoC">1</a>] rests. Its proof
+has been read by one AI reader. It uses the construction of an <span class="math inline">\(\R\)</span>-tree from a
+minimal convergence action on a dendrite (Levitt; Bowditch) and a theorem of
+Tukia on free abelian subgroups of convergence groups, which no reader of ours
+has opened, and the theorem of Bestvina and Feighn on stable actions of
+finitely presented groups on <span class="math inline">\(\R\)</span>-trees, which has been opened at its
+statement.</p></li>
+<li><p>The degrees <span class="math inline">\(2,\dots,n-2\)</span> for <span class="math inline">\(n\ge5\)</span>, on which the method gives nothing.</p></li>
+<li><p>Whether Theorem <a class="ref" href="#WB-0014.002">B</a> holds for <span class="math inline">\(PD(n)\)</span> groups that are not finitely
+presented.</p></li>
+</ol></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-BoC">B. H. Bowditch, <em>Connectedness properties of limit sets</em>,
+Trans. Amer. Math. Soc. <strong>351</strong> (1999), 3673–3686; Lemma 1.4 (author’s
+manuscript, p. 6).</li><li id="bib-BoT">B. H. Bowditch, <em>Treelike structures arising from continua and
+convergence groups</em>, Mem. Amer. Math. Soc. <strong>139</strong> (1999), no. 662;
+numbering of the author’s manuscript: Lemma 3.13, Theorem 3.19, Lemmas 3.28, 3.34,
+4.2–4.4, 5.15, Theorem 5.23, Theorem 6.1, Lemma 6.2, Proposition 6.4,
+Lemmas 6.5, 6.6, 6.8–6.11, 6.13.</li><li id="bib-Da">M. W. Davis, <em>Poincaré duality groups</em>, in: Surveys on Surgery
+Theory, vol. 1, Ann. of Math. Stud. <strong>145</strong>, Princeton Univ. Press, 2000,
+167–193; Definitions 3.1 and 3.2, Theorems 3.3 and 7.15.</li><li id="bib-DO">M. W. Davis and B. Okun, <em>Vanishing theorems and conjectures for
+the <span class="math inline">\(\ell^2\)</span>-homology of right-angled Coxeter groups</em>, Geom. Topol. <strong>5</strong>
+(2001), 7–74; Theorem 11.3.2.</li><li id="bib-DHT">L. F. Di Cerbo, H. Hunter and A. K. Thrasher, <em>Price inequality
+and the growth of harmonic functions on non-positively curved manifolds</em>,
+arXiv:2601.08804; the introduction.</li><li id="bib-Ha">O. Hanner, <em>Some theorems on absolute neighborhood retracts</em>,
+Ark. Mat. <strong>1</strong> (1951), 389–408; Theorems 3.2 and 3.3.</li><li id="bib-K">H. Kamiya, <em>An elementary proof of a theorem of L. Moore’s on
+continuous curves</em>, Japan. J. Math. <strong>7</strong> (1930), 301–304; the theorem on
+p. 301.</li><li id="bib-LL">J. Lott and W. Lück, <em><span class="math inline">\(L^2\)</span>-topological invariants of
+<span class="math inline">\(3\)</span>-manifolds</em>, Invent. Math. <strong>120</strong> (1995), 15–60; Theorem 0.1.</li><li id="bib-L">W. Lück, <em><span class="math inline">\(L^2\)</span>-Invariants: Theory and Applications to Geometry
+and <span class="math inline">\(K\)</span>-Theory</em>, Ergeb. Math. Grenzgeb. (3) <strong>44</strong>, Springer, 2002; Chapter 1.</li><li id="bib-O">OpenAI, <em>The Singer conjecture in dimension four</em>, manuscript
+dated 25 September 2026, with its TeX source, at
+<a href="https://github.com/openai/math/tree/main/preprints/The-Singer-conjecture-in-dimension-four-September-25-2026" class="uri">https://github.com/openai/math/tree/main/preprints/The-Singer-conjecture-in-dimension-four-September-25-2026</a>
+(Apache License 2.0; released there on 6 October 2026); Sections 2–10.</li><li id="bib-R"><code>Apprehensive_Sand951</code>, comment <code>pf4k77i</code> in the thread
+<em>AI in mathematics, October 10, 2026</em>, <code>r/math</code>,
+<a href="https://www.reddit.com/r/math/comments/1x2iy00/comment/pf4k77i/" class="uri">https://www.reddit.com/r/math/comments/1x2iy00/comment/pf4k77i/</a>.</li><li id="bib-Sp">E. Spanier, <em>Singular homology and cohomology with local
+coefficients and duality for manifolds</em>, Pacific J. Math. <strong>160</strong> (1993),
+165–200; Theorem 10.2 and Remark 10.3.</li><li id="bib-W">C. T. C. Wall, <em>Poincaré complexes. I</em>, Ann. of Math. (2)
+<strong>86</strong> (1967), 213–245; Section 1 and Lemma 4.1.</li><li id="bib-We">J. E. West, <em>Mapping Hilbert cube manifolds to ANR’s: a solution
+of a conjecture of Borsuk</em>, Ann. of Math. (2) <strong>106</strong> (1977), 1–18;
+Corollary 5.3.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

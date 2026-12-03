@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thakur&#x27;s descent bound and the minimum field of a geometric isogeny class | Mathematics workbenches</title><meta name="description" content="Thakur’s Proposition 2.9 proposes a class-number bound for the field of an abelian variety with imaginary quadratic endomorphism center. The Weil number \(12-4\sqrt{-23}\) contradicts that bound: its geometrically simple threefold has minimum exponent nine, although the center has class number three"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Q": "\\mathbf Q", "Z": "\\mathbf Z", "F": "\\mathbf F", "C": "\\mathbf C", "OO": "\\mathcal O", "pp": "\\mathfrak p", "End": "\\operatorname{End}", "ind": "\\operatorname{ind}", "inv": "\\operatorname{inv}", "Nrd": "\\operatorname{Nrd}", "ord": "\\operatorname{ord}", "Cl": "\\operatorname{Cl}", "den": "\\operatorname{den}", "lcm": "\\operatorname{lcm}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0025</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Thakur’s descent bound and the minimum field
+of a geometric isogeny class</h1><p class="meta">WB-0025 · <a href="https://hexagonmath.org/2611.01439">hexagon:2611.01439</a>, version 2 · <a href="https://github.com/KokunoYumeto/algebraic-cycles-and-motives-workbench/tree/main/work/WB-0025/v2">source, checks and records</a> · 30 November 2026; version~2, 2 December 2026</p><p class="meta">Field: <a href="../../index.html#algebraic-cycles-and-motives-workbench">Algebraic cycles and motives</a></p></div>
+<p class="ai">AI-produced.
+The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the
+closing paragraph for who proved, wrote and checked what. No human has checked this text.
+To the extent that any rights exist in it, they are dedicated to the public domain under
+CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Thakur’s Proposition 2.9 proposes a class-number bound for the field of
+an abelian variety with imaginary quadratic endomorphism center.
+The Weil number <span class="math inline">\(12-4\sqrt{-23}\)</span> contradicts that bound: its
+geometrically simple threefold has minimum exponent nine, although
+the center has class number three. We give the complete calculation,
+and an exact formula that also allows noncentral Frobenius for every
+geometrically simple class with CM center. First compute the minimum
+central exponent from an ideal class and a unit norm. The unrestricted
+minimum divides it, and the quotient divides the degree of the
+geometric division algebra. The admissible quotients are determined
+by factors of explicit radical polynomials and their local Brauer
+indices. A threefold over <span class="math inline">\(\F_3\)</span> attains the largest possible lowering
+factor. This finite divisor formula does not give a sharp bound in
+class numbers and Brauer indices alone; we show that Stark’s
+class-number conjecture implies existence of such a bound. For an
+abelian CM center, the central minimum divides twice the class number
+times the division index. A primitive sextic CM center of class number
+one has a commutative geometric endomorphism algebra and minimum
+exponent three, so that particular bound does not extend to all CM centers.
+A uniform bound at division index one would also bound prime
+half-degrees of CM centers without an imaginary quadratic subfield.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The descent problem and the results</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Honda–Tate theory and compatible elements</a></li><li><a href="#s-4"><span class="n">4</span> The central exponent from ideals and units</a></li><li><a href="#s-5"><span class="n">5</span> Divisors and the radical factor formula</a></li><li><a href="#s-6"><span class="n">6</span> Two threefolds</a></li><li><a href="#s-7"><span class="n">7</span> Bounds depending only on class number and index</a></li><li><a href="#s-8"><span class="n">8</span> What remains open</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0025.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026, every proof followed, and every page of the deposit looked at; no fault found. Read in their LaTeX sources for this check: Thakur&#x27;s arXiv:2001.00210v1 (Definitions 2.1 and 2.3, Propositions 2.4 and 2.9 with the proof of 2.9, the Honda-Tate formulas of Section 1) and arXiv:1803.05954v2 (Lemma 5.3), and Section 5 of Brooks, Jetchev and Wesolowski, arXiv:1609.09793 (Lemma 5.5: the totally positive units modulo norms form an F_2-vector space; Section 5.3: the Shimura class group); every locator of the paper holds. Literature and Hexagon searched: nothing on the least field of a geometric isogeny class.</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting version 2: [the paper as a whole: the added paragraph] Citation check against the source. Opened in their arXiv sources on 1 December 2026: Marseglia, arXiv:2003.09977, the section &#x27;Field of definition&#x27;; Silverberg and Zarhin, arXiv:1409.0592.</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting version 2: [the paper as a whole: the statements] Citation check against the source. The statements of version 2 compared with those of version 1 by program: the same fifteen statements and the same proofs, word for word.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The descent problem and the results</h2>
+<p>For a geometrically simple abelian variety <span class="math inline">\(A/\overline{\F}_p\)</span>, a
+<em>model of its geometric isogeny class over <span class="math inline">\(\F_{p^n}\)</span></em> is an
+abelian variety over that field whose base change is isogenous to
+<span class="math inline">\(A\)</span>. We do not prescribe a polarization or an isogeny over an earlier
+field of definition. The least positive such <span class="math inline">\(n\)</span> is denoted by
+<span class="math inline">\(n_{\min}\)</span>.</p>
+<p>Suppose the geometric rational endomorphism algebra
+<span class="math inline">\(D=\End^0(A)\)</span> has center a CM field <span class="math inline">\(K\)</span>, and write
+<span class="math inline">\(d^2=[D:K]\)</span>. Since <span class="math inline">\(A\)</span> is geometrically simple, <span class="math inline">\(D\)</span> is a division
+algebra. After a finite extension all its endomorphisms are defined,
+and Frobenius belongs to <span class="math inline">\(K\)</span>. Let <span class="math inline">\(n_0\)</span> be the least exponent of a
+model whose Frobenius is central in <span class="math inline">\(D\)</span>, and fix such a Frobenius
+<span class="math inline">\(\alpha\in K\)</span> over <span class="math inline">\(\F_{p^{n_0}}\)</span>. The choice of an identification
+of endomorphism algebras is understood throughout. Every positive
+power of <span class="math inline">\(\alpha\)</span> generates <span class="math inline">\(K\)</span> over <span class="math inline">\(\Q\)</span>.</p>
+<p>The number <span class="math inline">\(n_0\)</span> has an explicit ideal-theoretic formula in
+Proposition <a class="ref" href="#WB-0025.008">4.1</a>. The first theorem controls exactly
+how much noncentral Frobenius can reduce it.</p>
+<article class="stmt theorem" id="WB-0025.001"><p class="sh"><a class="num" href="#WB-0025.001">Theorem 1.1</a> <span class="ttl">(Divisor reduction)</span>. <a class="tag" href="../../t/WB-0025.001/index.html" title="permanent address of this statement">WB-0025.001</a></p><div class="st it">
+<p>With the preceding hypotheses, if the geometric isogeny class has a
+model over <span class="math inline">\(\F_{p^n}\)</span>, it has a model over
+<span class="math inline">\(\F_{p^{\gcd(n,n_0)}}\)</span>. Consequently
+<span class="anchor" id="eq-1"></span><span class="math display">\[n_{\min}\mid n_0,\qquad \frac{n_0}{n_{\min}}\mid d,
+ \qquad \frac{n_0}{d}\le n_{\min}\le n_0.\tag{1}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.007">Lemma 3.1</a>, <a href="#WB-0025.008">Proposition 4.1</a>. <b>Used by:</b> <a href="#WB-0025.002">Theorem 1.2</a>, <a href="#WB-0025.014">Proposition 7.1</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 3 targeted proof check</summary><ul><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Theorem 1.1 [E:ARCHIVE_SA_REMAINDERS:fd-divisor]] Scope: FD1: author reconstruction of divisor reduction Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:21-24.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root: [Theorem 1.1 [E:ARCHIVE_SA_REMAINDERS:fd-divisor]] Scope: FD1 reconstruction before reading full proof, with preliminary author sketches available; not strictly statement-only. Found: No gap found conditional on the named classical inputs. Source texts were not independently opened by this reviewer. See corrected scope in the check record. Record: records/research/independent_reviews/FD1_FD4.md:1-35.</li><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra (ChatGPT Pro mode), agent /root/fundamental_group: [Theorem 1.1 [E:ARCHIVE_SA_REMAINDERS:fd-divisor]] Scope: FD1 reconstructed from statement-only document; neither author full proof nor root reconstruction opened. Exact Waterhouse Honda–Tate formulas checked at pp. 526–527. Found: No gap found under the named classical inputs; FD3 remains the stated conditional implication. Same-model re-proof, not human review or formal certification. Record: records/research/independent_reviews/FD1_FD4_BY_FUNDAMENTAL_GROUP.md:1-186.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 1.1] Followed: Bezout&#x27;s combination x = beta^a1 alpha^a2 with x^(n_0 k) = alpha^(hk) and the compatible-element lemma; the reduced norm nu^(n_0 k) = alpha^(dnk) gives a central model at exponent dn, so n_0 | dn.</li></ul></details></article>
+<p>Thus the search for the least field takes place among a finite set of
+divisors, whose lowering factors divide the Brauer index. This
+assertion concerns the minimum; it does not assert that every
+admissible exponent is a multiple of that minimum.</p>
+<p>Here is an exact arithmetic test for those divisors. Put
+<span class="math display">\[M=[K:\Q]d=2\dim A,\qquad
+ b=\lcm\{m\ge1:\varphi(m)\le M\},\]</span>
+where <span class="math inline">\(\varphi\)</span> is Euler’s totient. For each positive divisor
+<span class="math inline">\(t\)</span> of <span class="math inline">\(\gcd(n_0,d)\)</span>, factor
+<span class="anchor" id="eq-2"></span><span class="math display">\[X^{tb}-\alpha^b\tag{2}\]</span>
+over <span class="math inline">\(K\)</span>. If <span class="math inline">\(f\)</span> is one of its monic irreducible factors, write
+<span class="math inline">\(L_f=K[X]/(f)\)</span>, <span class="math inline">\(r_f=\deg f\)</span>, and
+<span class="math inline">\(c_f=\ind(D\otimes_K L_f)\)</span>. Define
+<span class="math display">\[\mathcal T=\{t\mid\gcd(n_0,d):
+       r_f c_f=d\text{ for some factor }f\text{ of (2)}\}.\]</span></p>
+<article class="stmt theorem" id="WB-0025.002"><p class="sh"><a class="num" href="#WB-0025.002">Theorem 1.2</a> <span class="ttl">(The minimum with noncentral Frobenius)</span>. <a class="tag" href="../../t/WB-0025.002/index.html" title="permanent address of this statement">WB-0025.002</a></p><div class="st it">
+<p>The set <span class="math inline">\(\mathcal T\)</span> contains <span class="math inline">\(1\)</span>, and
+<span class="anchor" id="eq-3"></span><span class="math display">\[n_{\min}=\frac{n_0}{\max\mathcal T}.\tag{3}\]</span>
+Each index <span class="math inline">\(c_f\)</span> is the least common multiple of the denominators
+of
+<span class="anchor" id="eq-4"></span><span class="math display">\[[L_{f,w}:K_v]\inv_v(D)\quad\text{in }\Q/\Z,
+                 \qquad v\mid p,\quad w\mid v.\tag{4}\]</span>
+The expression <span class="math inline">\(\alpha^b\)</span>, and hence the test, is independent of
+which central Frobenius at exponent <span class="math inline">\(n_0\)</span> was chosen compatibly with
+<span class="math inline">\(D\)</span>. Formula <a class="ref" href="#eq-3">(3)</a> is a finite formula in ideal classes,
+unit norms, radical factors, and local degrees; it does not require
+enumeration of all Weil polynomials over candidate finite fields.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.010">Lemma 5.1</a>, <a href="#WB-0025.007">Lemma 3.1</a>, <a href="#WB-0025.001">Theorem 1.1</a></p><details class="checks" data-pagefind-ignore><summary>7 checks: 1 independent re-proof, 1 computation or formal certificate, 3 targeted proof check, 1 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Theorem 1.2 [E:ARCHIVE_SA_REMAINDERS:fd-radical-minimum]] Scope: FD2: author reconstruction of radical and index formula Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:25-28.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root: [Theorem 1.2 [E:ARCHIVE_SA_REMAINDERS:fd-radical-minimum]] Scope: FD2 reconstruction before reading full proof, with preliminary author sketches available; not strictly statement-only. Found: No gap found conditional on the named classical inputs. Source texts were not independently opened by this reviewer. See corrected scope in the check record. Record: records/research/independent_reviews/FD1_FD4.md:1-35.</li><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra (ChatGPT Pro mode), agent /root/fundamental_group: [Theorem 1.2 [E:ARCHIVE_SA_REMAINDERS:fd-radical-minimum]] Scope: FD2 reconstructed from statement-only document; neither author full proof nor root reconstruction opened. Exact Waterhouse Honda–Tate formulas checked at pp. 526–527. Found: No gap found under the named classical inputs; FD3 remains the stated conditional implication. Same-model re-proof, not human review or formal certification. Record: records/research/independent_reviews/FD1_FD4_BY_FUNDAMENTAL_GROUP.md:1-186.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Theorem 1.2 [E:ARCHIVE_SA_REMAINDERS:fd-radical-minimum]] Scope: Finite totient list and cyclotomic exponent at M=6. Found: Exact Python assertions passed. This is an arithmetic computation, not formal certification of field embeddings or Honda–Tate realization. Record: papers/finite_field_descent/arithmetic_results.txt:1-5.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Theorem 1.2 [E:milne-cft-2020:brauer-local-global-index; cited input: Milne&#x27;s Class field theory, local invariants and the index over a number field]] Scope: Read the primary source at the exact locators stated in the audit; foundational theorem not independently reproved. Found: The cited input has the required hypotheses and conclusion. The Stark entry is explicitly a conjecture, not an established general bound. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:37-42.</li><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Theorem 1.2 [E:NIGHT_GROTHENDIECK_QUESTIONS:prop:finite-test; earlier records of a run of ours, unpublished: the finite root-of-unity procedure]] Scope: Complete finite-root-of-unity criterion and enumeration proof read and checked. Found: No gap found in the finite procedure; the new radical formula has stronger geometric-simple/CM hypotheses and is not claimed to generalize the procedure for all abelian varieties. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:13-16.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 1.2] Followed: phi(m)^2 &gt;= m/2 on prime powers, so b is finite; zeta = beta^t alpha^-1 lies in K(beta), of degree at most M, so zeta^b = 1; the converse by the embedding criterion and the compatible-element lemma; the index test by local invariants over a number field.</li></ul></details></article>
+<p>The local index condition preserves the dimension of the geometric
+simple factor. Merely finding a root of a Frobenius number is
+insufficient: a root can define a different-dimensional Honda–Tate
+class. This is also the defect in the proposed class-number bound.</p>
+<article class="stmt theorem" id="WB-0025.003"><p class="sh"><a class="num" href="#WB-0025.003">Theorem 1.3</a> <span class="ttl">(The threefold of minimum exponent nine)</span>. <a class="tag" href="../../t/WB-0025.003/index.html" title="permanent address of this statement">WB-0025.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(K=\Q(\sqrt{-23})\)</span> and <span class="math inline">\(\gamma=12-4\sqrt{-23}\)</span>.
+The simple Honda–Tate variety of <span class="math inline">\(\gamma\)</span> over <span class="math inline">\(\F_{512}\)</span> is a
+geometrically simple threefold with characteristic polynomial
+<span class="math inline">\((T^2-24T+512)^3\)</span>. Its geometric division algebra has degree three
+over <span class="math inline">\(K\)</span>, with invariants <span class="math inline">\(2/3\)</span> and <span class="math inline">\(1/3\)</span> at the two places above
+<span class="math inline">\(2\)</span>, and zero elsewhere. The class number of <span class="math inline">\(K\)</span> is three. Its
+geometric isogeny class has a model over <span class="math inline">\(\F_{2^e}\)</span> if and only if
+<span class="math inline">\(9\mid e\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.012">Lemma 6.2</a>, <a href="#WB-0025.013">Lemma 6.3</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 computation or formal certificate, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Theorem 1.3 [E:NIGHT_GROTHENDIECK_QUESTIONS:thm:main@papers_A15_finite_fields_main]] Scope: Existing counterexample: complete proof check Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:9-12.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Theorem 1.3 [E:NIGHT_GROTHENDIECK_QUESTIONS:thm:main@papers_A15_finite_fields_main]] Scope: Trace, norm, elementary class obstruction and rational slope arithmetic in the nine-exponent example. Found: Exact Python assertions passed. This is an arithmetic computation, not formal certification of field embeddings or Honda–Tate realization. Record: papers/finite_field_descent/arithmetic_results.txt:1-5.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Theorem 1.3 [E:thakur-2001.00210:prop-2.9; the statement this theorem contradicts: Thakur&#x27;s class-number bound, read at its source]] Scope: Opened attached arXiv v1 LaTeX at Definition 2.3 and Proposition 2.9 with full proof; checked source author against arXiv metadata. Found: The generator of p^h has slopes 1,0 and need not retain the required division algebra or dimension. Existing E:NIGHT_GROTHENDIECK_QUESTIONS:thm:main@papers_A15_finite_fields_main refutes the proposed exponent h. Correct author is Steve Thakur. (The cited proposition fails as Theorem 1.3 states.) Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:17-20.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 1.3] Followed: the reduced norm gives z^3 = +-gamma^e, so 3 | e; only +-1 lie in a subfield of D containing K; the local cube lemma over Q_2 makes beta central; then (beta) = 2^k p^k forces 3 | k. Recomputed: gamma = 12 - 4 sqrt(-23) has norm 512 and trace 24, (gamma) = p^6 p-bar^3; h = 3 by the Minkowski bound 2 sqrt(23)/pi &lt; 4; every 2-adic unit is a cube. Thakur&#x27;s Proposition 2.9, read at its source, promises a model over F_8, which this excludes.</li></ul></details></article>
+<p>This contradicts <a href="#bib-Thakur2020">Thakur (2020, Definition 2.3 and Proposition 2.9,
+p. 6)</a>, even if his model requirement is weakened to a
+geometric isogeny. His Proposition 2.4, pp. 4–5, constructs
+Frobenius numbers by principalizing prime ideals and combining a
+generator with its conjugate. That construction gives the sufficient
+bound <span class="math inline">\(h_Kd\)</span> for the imaginary quadratic case. Theorem
+<a class="ref" href="#WB-0025.003">1.3</a> shows that bound can be attained. The central formula
+and the threefold calculation first appeared in the records of an
+earlier run of the same model (23 November 2026, unpublished); their
+proofs are included here so that the descent argument is self-contained.</p>
+<article class="stmt proposition" id="WB-0025.004"><p class="sh"><a class="num" href="#WB-0025.004">Proposition 1.4</a> <span class="ttl">(A noncentral Frobenius that lowers the field)</span>. <a class="tag" href="../../t/WB-0025.004/index.html" title="permanent address of this statement">WB-0025.004</a></p><div class="st it">
+<p>The polynomial <span class="math inline">\(T^6-6T^3+27\)</span> is the Frobenius polynomial of a
+geometrically simple abelian threefold over <span class="math inline">\(\F_3\)</span>. Its geometric
+endomorphism algebra has degree three over <span class="math inline">\(\Q(\sqrt{-2})\)</span>, and
+its central minimum exponent is three. Its unrestricted minimum
+exponent is one. Thus the first inequality in
+<a class="ref" href="#eq-1">(1)</a> can be an equality with <span class="math inline">\(d&gt;1\)</span> and CM center.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.010">Lemma 5.1</a>, <a href="#WB-0025.007">Lemma 3.1</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 2 computation or formal certificate, 2 targeted proof check</summary><ul><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 1.4 [E:ARCHIVE_SA_REMAINDERS:fd-maximal-lowering]] Scope: FD4: author check of maximum lowering example Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:33-36.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root: [Proposition 1.4 [E:ARCHIVE_SA_REMAINDERS:fd-maximal-lowering]] Scope: FD4 reconstruction before reading full proof, with preliminary author sketches available; not strictly statement-only. Found: No gap found conditional on the named classical inputs. Source texts were not independently opened by this reviewer. See corrected scope in the check record. Record: records/research/independent_reviews/FD1_FD4.md:1-35.</li><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra (ChatGPT Pro mode), agent /root/fundamental_group: [Proposition 1.4 [E:ARCHIVE_SA_REMAINDERS:fd-maximal-lowering]] Scope: FD4 reconstructed from statement-only document; neither author full proof nor root reconstruction opened. Exact Waterhouse Honda–Tate formulas checked at pp. 526–527. Found: No gap found under the named classical inputs; FD3 remains the stated conditional implication. Same-model re-proof, not human review or formal certification. Record: records/research/independent_reviews/FD1_FD4_BY_FUNDAMENTAL_GROUP.md:1-186.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 1.4 [E:ARCHIVE_SA_REMAINDERS:fd-maximal-lowering]] Scope: Trace, norm, sextic polynomial and cancellation of Brauer fractions in the lowering example. Found: Exact Python assertions passed. This is an arithmetic computation, not formal certification of field embeddings or Honda–Tate realization. Record: papers/finite_field_descent/arithmetic_results.txt:1-5.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 1.4] Recomputed with sympy: the minimal polynomial of a cube root of 3 + 3 sqrt(-2) is T^6 - 6T^3 + 27; reran the paper&#x27;s check_arithmetic.py: its output is identical to the stored one.</li></ul></details></article>
+<article class="stmt proposition" id="WB-0025.005"><p class="sh"><a class="num" href="#WB-0025.005">Proposition 1.5</a> <span class="ttl">(A class-number-one nonabelian center)</span>. <a class="tag" href="../../t/WB-0025.005/index.html" title="permanent address of this statement">WB-0025.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(\theta\)</span> be a root of
+<span class="math display">\[F(T)=T^6-3T^5+9T^4-13T^3+14T^2-8T+2.\]</span>
+Then <span class="math inline">\(K=\Q(\theta)\)</span> is a CM field of degree six and class number
+one, with complex conjugation <span class="math inline">\(\bar\theta=1-\theta\)</span>, and has no
+imaginary quadratic subfield. Put
+<span class="math display">\[\pi=-\theta^5+3\theta^4-9\theta^3+12\theta^2-13\theta+5,
+ \qquad \alpha=3\bar\pi.\]</span>
+The Honda–Tate variety of <span class="math inline">\(\alpha\)</span> over <span class="math inline">\(\F_{27}\)</span> is a
+geometrically simple threefold with geometric rational endomorphism
+algebra <span class="math inline">\(K\)</span> and minimum exponent <span class="math inline">\(n_{\min}=3\)</span>. Its Frobenius polynomial is
+<span class="math display">\[T^6-6T^5+45T^4-216T^3+1215T^2-4374T+19683.\]</span>
+In particular <span class="math inline">\(h_K=d=1\)</span> and <span class="math inline">\(n_{\min}&gt;2h_Kd\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>7 checks: 1 independent re-proof, 2 computation or formal certificate, 2 targeted proof check, 1 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra (ChatGPT Pro mode), agent /root/fundamental_group: [Proposition 1.5 [E:ARCHIVE_SA_REMAINDERS:fd-class-one-nonabelian]] Scope: Whole single-example statement, from statement alone; classical Honda–Tate and Minkowski granted Found: Reconstructed maximal order, class number one using explicit norm-5 and norm-19 generators, absence of an imaginary quadratic subfield via relative discriminant norm 23, exact Weil polynomial, geometric simplicity and d=1, and n_min=3 from unramified valuation denominators. Independently executed exact polynomial and residue computations. Record: records/research/independent_reviews/FD_CLASS_ONE_BY_FUNDAMENTAL_GROUP.md.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 1.5 [E:ARCHIVE_SA_REMAINDERS:fd-class-one-nonabelian]] Scope: FD8: class-one nonabelian center with minimum three Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:68-82.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 1.5 [E:ARCHIVE_SA_REMAINDERS:fd-class-one-nonabelian]] Scope: Executed the complete Python3 standard-library checker of polynomial reductions, determinant norms, order discriminant, unit equation, all small-prime roots and Weil identities. Found: All exact assertions passed. The program certifies finite arithmetic data; the manuscript supplies the class-number and Honda–Tate deductions. No proof-assistant or general number-field class-group certification is claimed. Record: papers/finite_field_descent/class_one_results.txt:1-7.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root: [Proposition 1.5 [E:ARCHIVE_SA_REMAINDERS:fd-class-one-nonabelian]] Scope: Read the complete new proposition and proof and entire exact integer-arithmetic certificate; reran check_class_one.py successfully. Preliminary author sketches and written proof were available. Found: No fault found in irreducibility, order-discriminant bound, every small-prime calculation, class-number certificate, stable CM field, Honda–Tate invariants and exact minimum3. No independent-re-proof claim and no unrestricted bound-gate closure. Record: records/research/finite_field_descent/CHECK_NOTES.md:68-82.</li><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 1.5 [E:milne-ant-2020:dedekind-factorization; cited input: Dedekind&#x27;s factorization in Milne&#x27;s Algebraic number theory]] Scope: Theorem3.41 full displayed proof and Remark3.43, printed pp62–63, read in the primary ANT v3.08 PDF. Found: The prime-to-index hypothesis is satisfied at3,5,7,11,13,17,19 because none divides the computed order discriminant; the prime2 is handled without this theorem. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:68-82.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 1.5 [E:boutteaux-louboutin-2002:sextic-class-number-one; context: Boutteaux and Louboutin on sextic CM fields of class number one]] Scope: Opened the primary PDF; read opening pp3–4 and Proposition1 displayed proof, Corollary17 statement and selected Tables4–6 passages. No complete classification-proof audit. Found: Contextual class-number-one sextic comparison only. The descent example has its own elementary proof and does not assume this classification or identify itself with a row without an explicit isomorphism. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:68-82.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 1.5] Recomputed independently with sympy (checks/before_posting/a1_independent_check.py and its output): F = -G(T - T^2); disc Z[theta] = -2^4 23 37^2; F irreducible; the factorization patterns of F modulo 3, 5, 7, 11, 13, 17, 19; N(theta) = N(1 - theta) = 2; u z^3 = 2 with u a unit; N(a5) = 5, N(a19) = 19; pi pi-bar = 3 and both sextics; by hand the Minkowski bound (about 22.6 &lt; 23) and the sign changes of G. Reran the paper&#x27;s check_class_one.py: its output is identical to the stored one.</li></ul></details></article>
+<p><strong>Context and scope.</strong>
+Honda–Tate theory, in the form of <a href="#bib-Tate1971">Tate (1971, Theorem 1 and Remark 2,
+p. 96)</a>, supplies the existence, dimensions, and local
+endomorphism invariants. The embedding test is an elementary
+consequence of the centralizer theorem for division algebras
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Theorem 11.7.1 and Lemma 11.7.4). Enumeration of
+Weil polynomials and comparison after extension are established
+computational methods; see <a href="#bib-DKRV2020">Dupuy et al. (2020, §§3.1 and 3.4)</a>.
+Theorems <a class="ref" href="#WB-0025.001">1.1</a>–<a class="ref" href="#WB-0025.002">1.2</a> use the known
+central Frobenius to replace unrestricted enumeration by a divisor
+and field-embedding problem.</p>
+<p>Two neighbouring questions have been studied. For an irreducible ordinary
+Weil polynomial over a given finite field, <a href="#bib-Marseglia2022">Marseglia (2022, section “Field of
+definition”)</a> lists the Weil polynomials over subfields that
+extend to it and decides, by Deligne’s modules, over which subfields a given
+abelian variety of the class can be defined; the variety and its field are
+fixed there and the endomorphism algebra is commutative, while here only the
+geometric isogeny class is given. <a href="#bib-SilverbergZarhin2015">Silverberg and Zarhin (2015)</a> give conditions
+on level structures under which abelian varieties over a finite field that are
+isogenous over an extension are already isogenous over the field itself.</p>
+<p>In cote 15, scan 100 of his Montpellier notes, Grothendieck asks for
+geometric realizations of Frobenius numbers satisfying specified
+arithmetic conditions (<a href="#bib-GrothendieckND">Grothendieck, n.d.</a>). The present problem is
+the weight-one, fixed-geometric-isogeny-class refinement. It does not
+decide his wider realization question. The exact formula here is for
+geometrically simple classes with CM center; it does not include
+products of different simple factors or the rational center of a
+supersingular elliptic curve.</p>
+<p>If <span class="math inline">\(K/\Q\)</span> is abelian, the characteristic splits completely in <span class="math inline">\(K\)</span>
+and <span class="math inline">\(n_{\min}\mid n_0\mid2h_Kd\)</span>; see
+Proposition <a class="ref" href="#WB-0025.014">7.1</a>. Proposition
+<a class="ref" href="#WB-0025.005">1.5</a> shows that the same numerical bound
+fails for a nonabelian CM center. For arbitrary CM centers,
+a uniform sharp estimate using only <span class="math inline">\(h_K\)</span> and <span class="math inline">\(d\)</span>, with no dependence
+on the degree or splitting of <span class="math inline">\(K\)</span>, remains unproved here. Section
+<a class="ref" href="#s-7">7</a> explains its relation to Stark’s class-number
+conjecture. It also makes precise why a family disproving every such
+bound would have consequences beyond the descent problem.
+Precisely, if all CM fields of class number <span class="math inline">\(H\)</span> have degree at most
+<span class="math inline">\(C(H)\)</span>, then every class considered here with <span class="math inline">\(h_K=H\)</span> satisfies
+<span class="math display">\[n_{\min}\le 2Hd\,\lcm(1,2,\ldots,C(H)).\]</span>
+Stark’s conjecture that there are finitely many CM fields of each
+fixed class number implies this bounded-degree hypothesis. Neither
+the hypothesis nor sharpness of the displayed bound is asserted
+unconditionally.</p>
+<article class="stmt proposition" id="WB-0025.006"><p class="sh"><a class="num" href="#WB-0025.006">Proposition 1.6</a> <span class="ttl">(Prime half-degrees test a uniform bound)</span>. <a class="tag" href="../../t/WB-0025.006/index.html" title="permanent address of this statement">WB-0025.006</a></p><div class="st it">
+<p>Let <span class="math inline">\(\ell\)</span> be an odd prime and let <span class="math inline">\(K\)</span> be a CM field of degree
+<span class="math inline">\(2\ell\)</span> with no imaginary quadratic subfield. For infinitely many
+rational primes <span class="math inline">\(p\)</span>, there is a geometrically simple abelian variety
+over <span class="math inline">\(\overline{\F}_p\)</span> of dimension <span class="math inline">\(\ell\)</span>, with geometric rational
+endomorphism algebra <span class="math inline">\(K\)</span>, whose minimum exponent satisfies
+<span class="math display">\[\ell\mid n_{\min}\mid2\ell h_K.\]</span>
+Consequently a uniform bound <span class="math inline">\(B(H,1)\)</span> for minima with class number
+<span class="math inline">\(H\)</span> and geometric division index one would bound the prime
+half-degrees of all such fields <span class="math inline">\(K\)</span> of class number <span class="math inline">\(H\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.008">Proposition 4.1</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra (ChatGPT Pro mode), agent /root: [Proposition 1.6 [E:ARCHIVE_SA_REMAINDERS:fd-prime-half-degree]] Scope: Complete prime half-degree theorem from statement alone before author proof exposure, with permitted Chebotarev, principalization and Honda--Tate inputs Found: Passed: direct two-cycle splitting type, explicit Weil number, geometric stability and endomorphism field, ell divisibility and full gcd proof of n_min dividing2ell h_K. No fixed-class-number unbounded family or general bound inferred. Record: records/research/independent_reviews/PRIME_HALF_DEGREE_BY_ROOT.md:1-59.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 1.6 [E:ARCHIVE_SA_REMAINDERS:fd-prime-half-degree]] Scope: FD9: prime half-degrees test the uniform bound Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:88-98.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 1.6 [E:ARCHIVE_SA_REMAINDERS:fd-prime-half-degree]] Scope: Read the entire completed coordinator statement-only reconstruction only after its independent outcome. Found: The alternative direct gcd/Weil-number argument for upper divisibility and all splitting, stability and invariant calculations check. This author reading is not a second independent event. Record: records/research/finite_field_descent/CHECK_NOTES.md:88-98.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 1.6 [E:milne-ant-2020:chebotarev-8.31; cited input: Chebotarev&#x27;s theorem in Milne&#x27;s Algebraic number theory]] Scope: Opened the precise Theorem8.31 statement and surrounding Frobenius-cycle discussion on printed p147 in ANT v3.08. Its proof is referred to CFT and is granted, not independently audited. Found: The nonempty conjugacy class of an order-ell element supplies infinitely many unramified rational primes of the specified two-cycle splitting type. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:88-98.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 1.6] Followed: complex conjugation is central and fixed-point-free on the embeddings; an element of order l has two l-cycles exchanged by it; Chebotarev; beta = p^t eta/eta-bar and alpha = p^(2t) beta^(l-2) with slopes (l-1)/l and 1/l; the invariants vanish, so l | n_min | 2 l h_K.</li></ul></details></article>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The stable central Frobenius records the slopes and the eventual
+center. A compatible algebraic element of the geometric division
+algebra gives the same geometric class exactly because its
+centralizer has the Honda–Tate invariants and the correct dimension.
+This principle lets us work inside one division algebra.</p>
+<p>A noncentral Frobenius commutes with the chosen central one.
+Bézout’s identity therefore combines them into a Frobenius at the
+greatest common divisor of their exponents. A suitable positive power
+of the resulting element is a positive power of the central
+Frobenius, which proves its integrality even though Bézout’s
+coefficients may be negative. Applying reduced norm gives the
+additional divisibility by the degree of the division algebra.</p>
+<p>At a divisor <span class="math inline">\(n_0/t\)</span>, the ratio of the <span class="math inline">\(t\)</span>th power of a candidate
+Frobenius to <span class="math inline">\(\alpha\)</span> is a root of unity in a subfield of <span class="math inline">\(D\)</span>.
+A uniform cyclotomic exponent kills it. The candidates consequently
+occur among the roots of <a class="ref" href="#eq-2">(2)</a>. Their fields embed in
+<span class="math inline">\(D\)</span> precisely when the degree times the scalar-extension index is
+<span class="math inline">\(d\)</span>. The Brauer–Hasse–Noether theorem turns this index into the
+local calculation <a class="ref" href="#eq-4">(4)</a>.</p>
+<p>The explicit threefolds show why both the ideal class and the
+local extension matter. Over <span class="math inline">\(\F_{512}\)</span> a local cube obstruction
+forces all proposed Frobenius elements to be central. Over <span class="math inline">\(\F_3\)</span>
+a cubic radical is totally ramified at both relevant places, splits
+the division algebra there, and gives a smaller field. The
+class-number-one example over <span class="math inline">\(\F_{27}\)</span> has residue degrees three;
+these cancel its nonintegral slopes in the Brauer invariants without
+removing the denominator obstruction to a smaller field.</p>
+<h2 id="s-3"><span class="n">3</span> Honda–Tate theory and compatible elements</h2>
+<p>This section identifies the algebraic elements that yield the same
+geometrically simple class. We use the following standard
+Honda–Tate formulas. For a Weil <span class="math inline">\(q=p^a\)</span> number <span class="math inline">\(\pi\)</span>, let
+<span class="math inline">\(E=\Q(\pi)\)</span> and let <span class="math inline">\(D_\pi\)</span> be the division algebra of its
+simple isogeny class. At <span class="math inline">\(v\mid p\)</span>,
+<span class="anchor" id="eq-5"></span><span class="math display">\[\inv_v(D_\pi)=[E_v:\Q_p]\frac{v(\pi)}{v(q)}\pmod\Z,
+ \qquad 2\dim A_\pi=[E:\Q]\ind(D_\pi).\tag{5}\]</span>
+The finite invariants away from <span class="math inline">\(p\)</span> are zero; at a real place the
+invariant is <span class="math inline">\(1/2\)</span>. The characteristic polynomial is the minimal
+polynomial of <span class="math inline">\(\pi\)</span> raised to <span class="math inline">\(\ind(D_\pi)\)</span>
+(<a href="#bib-Tate1971">Tate, 1971</a>, Theorem 1 and Remark 2, p. 96). We use the
+positive sign convention of that reference.</p>
+<p>All geometric endomorphisms of <span class="math inline">\(A\)</span> are defined over some finite
+field: choose finitely many generators of its endomorphism ring and
+a common field of definition. Over such a field the Frobenius is
+central. A sufficiently divisible power of any central Frobenius
+therefore generates <span class="math inline">\(K\)</span> by <a class="ref" href="#eq-5">(5)</a>, and the same is true
+after every further extension. For each <span class="math inline">\(j&gt;0\)</span>, such a power of
+<span class="math inline">\(\alpha^j\)</span> generates <span class="math inline">\(K\)</span>, whereas <span class="math inline">\(\alpha^j\)</span> already belongs
+to <span class="math inline">\(K\)</span>. Thus <span class="math inline">\(\Q(\alpha^j)=K\)</span> for every <span class="math inline">\(j&gt;0\)</span>.</p>
+<article class="stmt lemma" id="WB-0025.007"><p class="sh"><a class="num" href="#WB-0025.007">Lemma 3.1</a> <span class="ttl">(Compatible elements)</span>. <a class="tag" href="../../t/WB-0025.007/index.html" title="permanent address of this statement">WB-0025.007</a></p><div class="st it">
+<p>Suppose <span class="math inline">\(x\in D\)</span> and there are positive integers <span class="math inline">\(u,v,n\)</span> such
+that
+<span class="math display">\[x^u=\alpha^v,\qquad nu=n_0v.\]</span>
+Then <span class="math inline">\(x\)</span> is the Frobenius of a model of the geometric isogeny
+class over <span class="math inline">\(\F_{p^n}\)</span>. More precisely, put <span class="math inline">\(L=K(x)\)</span> and
+<span class="math inline">\(r=[L:K]\)</span>. Then <span class="math inline">\(L=\Q(x)\)</span>, <span class="math inline">\(r\mid d\)</span>, and the finite-field
+endomorphism division algebra is the centralizer <span class="math inline">\(C_D(L)\)</span>,
+which has degree <span class="math inline">\(d/r\)</span> over <span class="math inline">\(L\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.010">Lemma 5.1</a>. <b>Used by:</b> <a href="#WB-0025.008">Proposition 4.1</a>, <a href="#WB-0025.001">Theorem 1.1</a>, <a href="#WB-0025.002">Theorem 1.2</a>, <a href="#WB-0025.004">Proposition 1.4</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Lemma 3.1 [E:ARCHIVE_SA_REMAINDERS:fd-compatible]] Scope: FD2: author reconstruction of radical and index formula Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:25-28.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Lemma 3.1 [E:tate-1971:theorem-1-remark-2; cited input: the Honda-Tate formulas in Tate&#x27;s Bourbaki expose]] Scope: Read the primary source at the exact locators stated in the audit; foundational theorem not independently reproved. Found: The cited input has the required hypotheses and conclusion. The Stark entry is explicitly a conjecture, not an established general bound. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:37-42.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.1] Followed: K[x] is a field; the slopes transported; the centralizer theorem; the Honda-Tate dimension equals dim A; Tate&#x27;s isogeny theorem over F_(p^(nu)); the transported Frobenius equals x up to conjugation in D (Skolem-Noether).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The algebra <span class="math inline">\(K[x]\)</span> is a field because it is a finite-dimensional
+commutative subalgebra of a division algebra. The relation gives
+<span class="math inline">\(K=\Q(\alpha^v)\subseteq\Q(x)\)</span>, so <span class="math inline">\(L=\Q(x)\)</span>.
+Since <span class="math inline">\(\alpha\)</span> is integral, <span class="math inline">\(x\)</span> is integral. Every embedding of
+<span class="math inline">\(L\)</span> in <span class="math inline">\(\C\)</span> sends <span class="math inline">\(x\)</span> to a number of absolute value
+<span class="math inline">\(p^{n_0v/(2u)}=p^{n/2}\)</span>. Thus <span class="math inline">\(x\)</span> is a Weil <span class="math inline">\(p^n\)</span> number.</p>
+<p>The centralizer theorem makes <span class="math inline">\(C=C_D(L)\)</span> a division algebra of
+center <span class="math inline">\(L\)</span> and degree <span class="math inline">\(d/r\)</span>, and identifies the Brauer class of
+<span class="math inline">\(C\)</span> with the restriction of that of <span class="math inline">\(D\)</span> to <span class="math inline">\(L\)</span>. In particular
+<span class="math inline">\(r\mid d\)</span>. These assertions also follow from the simple-module
+calculation in Lemma <a class="ref" href="#WB-0025.010">5.1</a> below.</p>
+<p>For a place <span class="math inline">\(w\)</span> of <span class="math inline">\(L\)</span> above <span class="math inline">\(v\mid p\)</span>, the power relation says
+that the normalized slope of <span class="math inline">\(x\)</span> at <span class="math inline">\(w\)</span> is the slope of <span class="math inline">\(\alpha\)</span>
+at <span class="math inline">\(v\)</span>. Formula <a class="ref" href="#eq-5">(5)</a> consequently gives
+<span class="math display">\[\inv_w(D_x)=[L_w:K_v]\inv_v(D)=\inv_w(C).\]</span>
+The other finite invariants are zero. There are no real places,
+since <span class="math inline">\(L\)</span> contains the CM field <span class="math inline">\(K\)</span>. The local invariant
+classification therefore identifies <span class="math inline">\(D_x\)</span> with <span class="math inline">\(C\)</span>
+(<a href="#bib-MilneCFT2020">Milne, 2020b</a>, IV, Remark 4.4; VIII, Theorems 2.6 and 4.2). The
+Honda–Tate variety of <span class="math inline">\(x\)</span> has dimension
+<span class="math display">\[\frac{[L:\Q]}2\frac dr
+             =\frac{[K:\Q]d}2=\dim A.\]</span>
+Over <span class="math inline">\(\F_{p^{nu}}=\F_{p^{n_0v}}\)</span> its Frobenius is
+<span class="math inline">\(\alpha^v\)</span>. Its dimension agrees with that of the simple variety
+of <span class="math inline">\(\alpha^v\)</span>, so their characteristic polynomials agree.
+Tate’s isogeny theorem gives an isogeny over that field, proving
+the assertion.</p>
+<p class="qed">□</p></div>
+<p>The converse is the elementary compatibility that will be used
+repeatedly. If <span class="math inline">\(B/\F_{p^n}\)</span> is geometrically isogenous to <span class="math inline">\(A\)</span>,
+transport Frobenius through a geometric quasi-isogeny to obtain
+<span class="math inline">\(\beta\in D\)</span>. The quasi-isogeny is defined over a finite common
+extension. Taking its exponent to be <span class="math inline">\(nn_0k\)</span> gives
+<span class="anchor" id="eq-6"></span><span class="math display">\[\beta^{n_0k}=\alpha^{nk}
+                      \quad\text{for some }k&gt;0.\tag{6}\]</span>
+This is equality of elements, not only equality of their valuations.</p>
+<h2 id="s-4"><span class="n">4</span> The central exponent from ideals and units</h2>
+<p>This section computes <span class="math inline">\(n_0\)</span> before noncentral Frobenius is allowed.
+Choose any central model over <span class="math inline">\(\F_{p^N}\)</span>, with Frobenius
+<span class="math inline">\(\pi_0\in K\)</span>. For <span class="math inline">\(v\mid p\)</span> write
+<span class="math inline">\(e_v=\ord_v(p)\)</span> and let <span class="math inline">\(f_v\)</span> be the residue degree. Put
+<span class="math display">\[\lambda_v=\frac{\ord_v(\pi_0)}{Ne_v},\qquad
+ a=\lcm_{v\mid p}\den(e_v\lambda_v),\qquad
+ I=\prod_{v\mid p}\pp_v^{ae_v\lambda_v}.\]</span>
+Let <span class="math inline">\(t\)</span> be the order of <span class="math inline">\([I]\)</span> in the ideal class group <span class="math inline">\(\Cl(K)\)</span>,
+choose a generator <span class="math inline">\((\eta)=I^t\)</span>, and let <span class="math inline">\(K^+\)</span> denote the
+maximal totally real subfield of <span class="math inline">\(K\)</span>. The quotient
+<span class="math display">\[u=\frac{\eta\bar\eta}{p^{at}}\]</span>
+is a totally positive unit of <span class="math inline">\(K^+\)</span>.</p>
+<article class="stmt proposition" id="WB-0025.008"><p class="sh"><a class="num" href="#WB-0025.008">Proposition 4.1</a> <span class="ttl">(Central minimum)</span>. <a class="tag" href="../../t/WB-0025.008/index.html" title="permanent address of this statement">WB-0025.008</a></p><div class="st it">
+<p>Let <span class="math inline">\(s\)</span> be the order of the class of <span class="math inline">\(u\)</span> in
+<span class="math display">\[\OO_{K^+}^{\times,+}/N_{K/K^+}(\OO_K^\times).\]</span>
+Then <span class="math inline">\(s\in\{1,2\}\)</span> and is independent of the chosen generator
+<span class="math inline">\(\eta\)</span>. The central model exponents are exactly the positive
+multiples of
+<span class="anchor" id="eq-7"></span><span class="math display">\[n_0=ats.\tag{7}\]</span>
+Moreover
+<span class="anchor" id="eq-8"></span><span class="math display">\[a\mid d\lcm_{v\mid p}f_v,\qquad
+ n_0\mid 2h_Ka\mid 2h_Kd\lcm_{v\mid p}f_v.\tag{8}\]</span>
+If <span class="math inline">\(D=K\)</span>, then <span class="math inline">\(n_{\min}=n_0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.007">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0025.009">Corollary 4.2</a>, <a href="#WB-0025.001">Theorem 1.1</a>, <a href="#WB-0025.014">Proposition 7.1</a>, <a href="#WB-0025.015">Proposition 7.2</a>, <a href="#WB-0025.006">Proposition 1.6</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 4.1 [E:NIGHT_GROTHENDIECK_QUESTIONS:prop:central-cm]] Scope: Existing central formula: complete proof check Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:5-8.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 4.1] Followed: I I-bar = (p)^a from lambda_v + lambda_vbar = 1; u is a totally positive unit; s in {1, 2} because N(z) = z^2 for totally positive real units; the converse by Kronecker&#x27;s theorem; a | d lcm f_v.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The Weil identity gives <span class="math inline">\(\lambda_v+\lambda_{\bar v}=1\)</span>,
+including at primes fixed by conjugation, and hence
+<span class="math inline">\(I\bar I=(p)^a\)</span>. This proves the assertion about <span class="math inline">\(u\)</span>.
+Changing <span class="math inline">\(\eta\)</span> multiplies <span class="math inline">\(u\)</span> by the norm of a unit. For a
+totally positive real unit <span class="math inline">\(z\)</span>, <span class="math inline">\(N_{K/K^+}(z)=z^2\)</span>;
+therefore the indicated quotient has exponent at most two.</p>
+<p>If <span class="math inline">\(\rho\in K\)</span> is a central Frobenius at exponent <span class="math inline">\(n\)</span>, then
+compatibility over a common finite field forces
+<span class="math inline">\(\ord_v(\rho)=ne_v\lambda_v\)</span>. Thus <span class="math inline">\(a\mid n\)</span>.
+Writing <span class="math inline">\(n=am\)</span>, the ideal of <span class="math inline">\(\rho\)</span> is <span class="math inline">\(I^m\)</span>, so <span class="math inline">\(t\mid m\)</span>.
+Write <span class="math inline">\(m=tr\)</span>. Then <span class="math inline">\(\rho=\eta^r\varepsilon\)</span> for a unit
+<span class="math inline">\(\varepsilon\)</span>, and the Weil condition is
+<span class="math display">\[\rho\bar\rho=p^{atr}
+       \quad\Longleftrightarrow\quad
+      u^rN_{K/K^+}(\varepsilon)=1.\]</span>
+This is possible exactly when <span class="math inline">\(s\mid r\)</span>.</p>
+<p>Conversely choose <span class="math inline">\(\varepsilon\)</span> with norm <span class="math inline">\(u^{-s}\)</span> and put
+<span class="math inline">\(\rho=\eta^s\varepsilon\)</span>. Its ideal is integral and
+<span class="math inline">\(\rho\bar\rho=p^{ats}\)</span>, so it is a Weil number. The quotient
+<span class="math inline">\(\rho^N/\pi_0^{ats}\)</span> is a unit at every finite place and has
+absolute value one under every complex embedding. By Kronecker’s
+theorem it is a root of unity. After raising to its order, the two
+powers agree. Lemma <a class="ref" href="#WB-0025.007">3.1</a>, applied with the original
+central model in place of <span class="math inline">\(\alpha\)</span>, supplies the required model
+at exponent <span class="math inline">\(ats\)</span>. Its base extensions give every positive
+multiple. This proves <a class="ref" href="#eq-7">(7)</a>.</p>
+<p>For completeness, the instance of Kronecker’s theorem just used has
+an elementary proof. If an algebraic integer and all its conjugates
+have absolute value one, the monic polynomials of its positive
+powers have bounded integral coefficients and bounded degree.
+Only finitely many such polynomials occur, so their roots form a
+finite set. Two positive powers agree, and the integer is a root
+of unity.</p>
+<p>The local invariant of <span class="math inline">\(D\)</span> is <span class="math inline">\(e_v f_v\lambda_v\)</span> modulo
+<span class="math inline">\(\Z\)</span>, and its denominator divides <span class="math inline">\(d\)</span>. Consequently
+<span class="math inline">\(\den(e_v\lambda_v)\mid df_v\)</span>. Taking least common multiples,
+and using <span class="math inline">\(t\mid h_K\)</span> and <span class="math inline">\(s\mid2\)</span>, gives
+<a class="ref" href="#eq-8">(8)</a>. When <span class="math inline">\(D=K\)</span>, every transported Frobenius
+is central.</p>
+<p class="qed">□</p></div>
+<p>The unit quotient is the one appearing in polarized ideal-class
+theory; compare <a href="#bib-BrooksEtAl2017">Brooks et al. (2017, Lemma 5.5 and §5.3)</a>.
+Here it measures exactly the correction from a principal ideal to
+a generator with the required Weil norm.</p>
+<article class="stmt corollary" id="WB-0025.009"><p class="sh"><a class="num" href="#WB-0025.009">Corollary 4.2</a> <span class="ttl">(Imaginary quadratic center)</span>. <a class="tag" href="../../t/WB-0025.009/index.html" title="permanent address of this statement">WB-0025.009</a></p><div class="st it">
+<p>Suppose <span class="math inline">\(K\)</span> is imaginary quadratic, <span class="math inline">\(p\)</span> splits as
+<span class="math inline">\(\pp\bar\pp\)</span>, and <span class="math inline">\(D\)</span> has degree <span class="math inline">\(d&gt;1\)</span> with local invariants
+<span class="math inline">\(j/d\)</span> and <span class="math inline">\((d-j)/d\)</span>, where <span class="math inline">\(0&lt;j&lt;d\)</span> and <span class="math inline">\(\gcd(j,d)=1\)</span>.
+Let <span class="math inline">\(t=\ord_{\Cl(K)}[\pp]\)</span>. Then
+<span class="math display">\[n_0=\frac{dt}{\gcd(t,2j-d)}.\]</span>
+In particular <span class="math inline">\(n_{\min}\le h_Kd\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.008">Proposition 4.1</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Corollary 4.2 [E:NIGHT_GROTHENDIECK_QUESTIONS:prop:central]] Scope: Existing central formula: complete proof check Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:5-8.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 4.2] Recomputed: [I] = [p]^(2j - d) has order t/gcd(t, 2j - d) and s = 1, so n_0 = dt/gcd(t, 2j - d); 9 for the threefold over F_512.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The slopes equal <span class="math inline">\(j/d\)</span> and <span class="math inline">\((d-j)/d\)</span>, because they lie in
+<span class="math inline">\([0,1]\)</span> and their residues modulo <span class="math inline">\(\Z\)</span> are nonzero. Therefore
+<span class="math inline">\(a=d\)</span> and <span class="math inline">\(I=\pp^j\bar\pp^{d-j}\)</span>. Its class has order
+<span class="math inline">\(t/\gcd(t,2j-d)\)</span>. The positive unit group of <span class="math inline">\(\Q\)</span> is trivial,
+so <span class="math inline">\(s=1\)</span>. Proposition <a class="ref" href="#WB-0025.008">4.1</a> gives the result.
+The case <span class="math inline">\(2j=d\)</span> cannot occur with geometric center <span class="math inline">\(K\)</span>: the
+slopes would both be <span class="math inline">\(1/2\)</span>, forcing a power of Frobenius to be
+rational and contradicting stability of the center.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Divisors and the radical factor formula</h2>
+<p>We now prove Theorems <a class="ref" href="#WB-0025.001">1.1</a> and
+<a class="ref" href="#WB-0025.002">1.2</a>. The essential field-embedding criterion is
+included to expose the dimension condition.</p>
+<article class="stmt lemma" id="WB-0025.010"><p class="sh"><a class="num" href="#WB-0025.010">Lemma 5.1</a> <span class="ttl">(Embedding criterion)</span>. <a class="tag" href="../../t/WB-0025.010/index.html" title="permanent address of this statement">WB-0025.010</a></p><div class="st it">
+<p>Let <span class="math inline">\(D\)</span> be a central division algebra of degree <span class="math inline">\(d\)</span> over a
+characteristic-zero field <span class="math inline">\(K\)</span>, and let <span class="math inline">\(L/K\)</span> be finite of degree
+<span class="math inline">\(r\)</span>. Put <span class="math inline">\(c=\ind(D\otimes_K L)\)</span>. Then <span class="math inline">\(L\)</span> embeds as a
+<span class="math inline">\(K\)</span>-subfield of <span class="math inline">\(D\)</span> if and only if <span class="math inline">\(rc=d\)</span>. Under such an
+embedding, <span class="math inline">\(C_D(L)\)</span> is a division algebra of center <span class="math inline">\(L\)</span>,
+degree <span class="math inline">\(d/r\)</span>, and Brauer class <span class="math inline">\([D\otimes_K L]\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0025.007">Lemma 3.1</a>, <a href="#WB-0025.002">Theorem 1.2</a>, <a href="#WB-0025.004">Proposition 1.4</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Lemma 5.1 [E:ARCHIVE_SA_REMAINDERS:fd-field-embedding]] Scope: FD2: author reconstruction of radical and index formula Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:25-28.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Lemma 5.1 [E:stacks-project:centralizer-maximal-subfield; cited input: the Stacks project, the centralizer theorem and maximal subfields]] Scope: Read the primary source at the exact locators stated in the audit; foundational theorem not independently reproved. Found: The cited input has the required hypotheses and conclusion. The Stark entry is explicitly a conjecture, not an established general bound. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:37-42.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 5.1] Followed: the simple module of D tensor L has K-dimension rdc and is free over D, so d | rc; D itself as a module gives rc | d; the converse embeds L through End_D(D).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(D\otimes_K L=M_s(C)\)</span>, where <span class="math inline">\(C\)</span> is a division algebra
+of degree <span class="math inline">\(c\)</span> over <span class="math inline">\(L\)</span> and <span class="math inline">\(sc=d\)</span>. Its simple left module
+<span class="math inline">\(C^s\)</span> has dimension <span class="math inline">\(sc^2=dc\)</span> over <span class="math inline">\(L\)</span>, hence dimension
+<span class="math inline">\(rdc\)</span> over <span class="math inline">\(K\)</span>. Restricted to <span class="math inline">\(D\)</span>, it is a free left
+<span class="math inline">\(D\)</span>-module, so <span class="math inline">\(d\mid rc\)</span>.</p>
+<p>If <span class="math inline">\(L\)</span> embeds in <span class="math inline">\(D\)</span>, left multiplication by <span class="math inline">\(D\)</span> and right
+multiplication by <span class="math inline">\(L\)</span> make <span class="math inline">\(D\)</span> a module for <span class="math inline">\(D\otimes_K L\)</span>.
+Its dimension is <span class="math inline">\(d^2\)</span> over <span class="math inline">\(K\)</span>. Every finite module for the
+matrix algebra is a direct sum of simple modules, so <span class="math inline">\(rc\mid d\)</span>.
+Together these divisibilities force <span class="math inline">\(rc=d\)</span>.</p>
+<p>Conversely, if <span class="math inline">\(rc=d\)</span>, a simple module for <span class="math inline">\(D\otimes_K L\)</span>
+has dimension <span class="math inline">\(d^2\)</span> over <span class="math inline">\(K\)</span> and is free of rank one over
+<span class="math inline">\(D\)</span>. The commuting action of <span class="math inline">\(L\)</span> embeds it in
+<span class="math inline">\(\End_D(D)\simeq D^{\mathrm{op}}\)</span>, hence also in <span class="math inline">\(D\)</span>, because
+<span class="math inline">\(L\)</span> is commutative. The centralizer theorem gives center <span class="math inline">\(L\)</span> and
+degree <span class="math inline">\(d/r\)</span> for <span class="math inline">\(C_D(L)\)</span>. The same module calculation identifies
+its Brauer class with the scalar extension of <span class="math inline">\(D\)</span>; equivalently,
+<span class="math inline">\(D\otimes_K L\simeq M_r(C_D(L))\)</span>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0025.001">1.1</a>.</em>
+Take the transported Frobenius <span class="math inline">\(\beta\)</span> of a model at exponent
+<span class="math inline">\(n\)</span>, so <a class="ref" href="#eq-6">(6)</a> holds. Let
+<span class="math inline">\(h=\gcd(n,n_0)\)</span>, and choose integers <span class="math inline">\(a_1,a_2\)</span> with
+<span class="math inline">\(a_1n+a_2n_0=h\)</span>. Since <span class="math inline">\(\alpha\)</span> is central,
+<span class="math inline">\(x=\beta^{a_1}\alpha^{a_2}\)</span> is a well-defined nonzero element
+of <span class="math inline">\(D\)</span>, and
+<span class="math display">\[x^{n_0k}=\alpha^{hk}.\]</span>
+Both exponents on the right and on the left are positive.
+Lemma <a class="ref" href="#WB-0025.007">3.1</a> gives a model at exponent <span class="math inline">\(h\)</span>.
+Taking <span class="math inline">\(n=n_{\min}\)</span> forces <span class="math inline">\(h=n_{\min}\)</span>, proving
+<span class="math inline">\(n_{\min}\mid n_0\)</span>.</p>
+<p>Let <span class="math inline">\(\nu=\Nrd_{D/K}(\beta)\)</span>. Reduced norm of a central
+scalar <span class="math inline">\(z\)</span> is <span class="math inline">\(z^d\)</span>, so
+<span class="math display">\[\nu^{n_0k}=\alpha^{dnk}.\]</span>
+Lemma <a class="ref" href="#WB-0025.007">3.1</a> gives a central model at exponent
+<span class="math inline">\(dn\)</span>. Proposition <a class="ref" href="#WB-0025.008">4.1</a> now gives <span class="math inline">\(n_0\mid dn\)</span>.
+With <span class="math inline">\(n=n_{\min}\)</span> and the first divisibility already proved,
+this says <span class="math inline">\(n_0/n_{\min}\mid d\)</span> and proves the bounds.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0025.002">1.2</a>.</em>
+The cyclotomic exponent <span class="math inline">\(b\)</span> is finite. Indeed,
+<span class="math inline">\(\varphi(m)^2/m\ge1/2\)</span>: for a prime power <span class="math inline">\(\ell^a\)</span> the
+factor is <span class="math inline">\(\ell^{a-2}(\ell-1)^2\)</span>, and only the factor at
+<span class="math inline">\(\ell=2,a=1\)</span> can be less than one. Thus
+<span class="math inline">\(\varphi(m)\le M\)</span> implies <span class="math inline">\(m\le2M^2\)</span>.</p>
+<p>Suppose a model exists at exponent <span class="math inline">\(n=n_0/t\)</span>. Transport its
+Frobenius to <span class="math inline">\(\beta\in D\)</span>, and put <span class="math inline">\(L=K(\beta)\)</span>.
+Compatibility gives that <span class="math inline">\(\zeta=\beta^t\alpha^{-1}\)</span> is a
+root of unity. Every subfield of <span class="math inline">\(D\)</span> has degree at most <span class="math inline">\(d\)</span>
+over <span class="math inline">\(K\)</span>, so <span class="math inline">\([L:\Q]\le M\)</span>. If <span class="math inline">\(\zeta\)</span> has order <span class="math inline">\(m\)</span>,
+then <span class="math inline">\(\varphi(m)\le[L:\Q]\le M\)</span>, hence <span class="math inline">\(m\mid b\)</span>.
+Therefore
+<span class="math display">\[\beta^{tb}=\alpha^b.\]</span>
+The minimal polynomial of <span class="math inline">\(\beta\)</span> over <span class="math inline">\(K\)</span> is a factor <span class="math inline">\(f\)</span>
+of <a class="ref" href="#eq-2">(2)</a>. Since <span class="math inline">\(L\)</span> embeds in <span class="math inline">\(D\)</span>,
+Lemma <a class="ref" href="#WB-0025.010">5.1</a> gives <span class="math inline">\(r_fc_f=d\)</span>.</p>
+<p>Conversely, take a factor <span class="math inline">\(f\)</span> with <span class="math inline">\(r_fc_f=d\)</span>. The embedding
+criterion places <span class="math inline">\(L_f\)</span> inside <span class="math inline">\(D\)</span>. Its distinguished root
+<span class="math inline">\(\beta\)</span> satisfies <span class="math inline">\(\beta^{tb}=\alpha^b\)</span>; applying
+Lemma <a class="ref" href="#WB-0025.007">3.1</a> gives a model at exponent <span class="math inline">\(n_0/t\)</span>.
+Theorem <a class="ref" href="#WB-0025.001">1.1</a> says that the minimum is among these
+exponents with <span class="math inline">\(t\mid\gcd(n_0,d)\)</span>, proving
+<a class="ref" href="#eq-3">(3)</a>. The linear factor <span class="math inline">\(X-\alpha\)</span> works at
+<span class="math inline">\(t=1\)</span>, so the maximum exists.</p>
+<p>The division algebra <span class="math inline">\(D\)</span> is split at every finite place away
+from <span class="math inline">\(p\)</span>, and <span class="math inline">\(L_f\)</span> has no real places. Scalar extension
+multiplies a local Brauer invariant by the local degree. Over a
+number field the index equals the order of the Brauer class and
+hence the least common multiple of the local denominators
+(<a href="#bib-MilneCFT2020">Milne, 2020b</a>, IV, Remark 4.4(b)–(c), p. 141; VIII, Theorem 2.6,
+p. 233, and Theorem 4.2, p. 241).
+This is <a class="ref" href="#eq-4">(4)</a>.</p>
+<p>Finally, any two compatible central Frobenius numbers at exponent
+<span class="math inline">\(n_0\)</span> have a root-of-unity ratio in <span class="math inline">\(K\)</span> by
+<a class="ref" href="#eq-6">(6)</a>. Its order divides <span class="math inline">\(b\)</span>, so their
+<span class="math inline">\(b\)</span>th powers agree.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Two threefolds</h2>
+<p>This section checks both ends of the bound
+<span class="math inline">\(n_0/d\le n_{\min}\le n_0\)</span> by explicit arithmetic.</p>
+<h3 id="s-6.1"><span class="n">6.1</span> The maximum lowering factor</h3>
+<div class="proof">
+<p><em>Proof of Proposition <a class="ref" href="#WB-0025.004">1.4</a>.</em>
+Put <span class="math inline">\(s^2=-2\)</span>, <span class="math inline">\(K=\Q(s)\)</span>, and <span class="math inline">\(\eta=1+s\)</span>.
+Since <span class="math inline">\(N_{K/\Q}(\eta)=3\)</span> and <span class="math inline">\((3)=\pp\bar\pp\)</span>,
+where <span class="math inline">\(\pp=(\eta)\)</span>, the element
+<span class="math display">\[\alpha=3\eta=3+3s\]</span>
+has ideal <span class="math inline">\(\pp^2\bar\pp\)</span>, norm <span class="math inline">\(27\)</span>, and minimal polynomial
+<span class="math inline">\(T^2-6T+27\)</span>. Its Honda–Tate algebra has invariants <span class="math inline">\(2/3\)</span>
+and <span class="math inline">\(1/3\)</span>, so its simple variety over <span class="math inline">\(\F_{27}\)</span> has dimension
+three. Unequal valuations keep <span class="math inline">\(\Q(\alpha^m)=K\)</span> and the
+index three for every <span class="math inline">\(m&gt;0\)</span>, proving geometric simplicity.
+Integer valuations force central exponents to be multiples of
+three, and <span class="math inline">\(\alpha\)</span> realizes exponent three.</p>
+<p>Choose <span class="math inline">\(\beta\)</span> with <span class="math inline">\(\beta^3=\alpha\)</span>. At either prime above
+<span class="math inline">\(3\)</span>, the valuation of <span class="math inline">\(\alpha\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span>, prime to three.
+In an extension containing <span class="math inline">\(\beta\)</span>, its valuation has denominator
+three, so the ramification index is divisible by three. Since the
+polynomial has degree three, it is irreducible over each completion
+and the resulting extension has local degree three. Thus
+<span class="math inline">\(L=K(\beta)\)</span> has degree three over <span class="math inline">\(K\)</span> and splits the degree-three
+algebra at both nonsplit places. It splits it everywhere, so
+Lemma <a class="ref" href="#WB-0025.010">5.1</a> embeds <span class="math inline">\(L\)</span> in <span class="math inline">\(D\)</span>.
+Lemma <a class="ref" href="#WB-0025.007">3.1</a> supplies a geometrically isogenous
+threefold over <span class="math inline">\(\F_3\)</span> with Frobenius <span class="math inline">\(\beta\)</span>. Its finite-field
+endomorphism algebra is the field <span class="math inline">\(L\)</span>, and
+<span class="math display">\[(T^3-\alpha)(T^3-\bar\alpha)=T^6-6T^3+27\]</span>
+is its characteristic polynomial. Exponent one is the smallest
+positive exponent, completing the proof.</p>
+<p class="qed">□</p></div>
+<h3 id="s-6.2"><span class="n">6.2</span> The class-number counterexample</h3>
+<p>Put <span class="math inline">\(s^2=-23\)</span> and <span class="math inline">\(\omega=(1+s)/2\)</span>. Then
+<span class="math display">\[\OO_K=\Z[\omega],\quad \omega^2-\omega+6=0,\quad
+ \pp=(2,\omega),\quad \bar\pp=(2,\omega-1).\]</span>
+The prime <span class="math inline">\(2\)</span> splits, with both completions equal to <span class="math inline">\(\Q_2\)</span>.
+Since
+<span class="math display">\[(2-\omega)(1+\omega)=8,\qquad
+ \gamma=8(2-\omega),\]</span>
+we obtain
+<span class="anchor" id="eq-9"></span><span class="math display">\[(2-\omega)=\pp^3,\qquad
+ (\gamma)=\pp^6\bar\pp^3,\qquad
+ \gamma\bar\gamma=512,\qquad\gamma+\bar\gamma=24.\tag{9}\]</span></p>
+<article class="stmt lemma" id="WB-0025.011"><p class="sh"><a class="num" href="#WB-0025.011">Lemma 6.1</a>. <a class="tag" href="../../t/WB-0025.011/index.html" title="permanent address of this statement">WB-0025.011</a></p><div class="st it"><p>The prime ideal <span class="math inline">\(\pp\)</span> has order three in <span class="math inline">\(\Cl(K)\)</span>, and <span class="math inline">\(h_K=3\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>2 checks: 1 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Lemma 6.1 [E:NIGHT_GROTHENDIECK_QUESTIONS:lem:class]] Scope: Existing counterexample: complete proof check Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:9-12.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Lemma 6.1 [E:milne-ant-2020:minkowski-bound; cited input: Milne&#x27;s Algebraic number theory, the Minkowski bound]] Scope: Read the primary source at the exact locators stated in the audit; foundational theorem not independently reproved. Found: The cited input has the required hypotheses and conclusion. The Stark entry is explicitly a conjecture, not an established general bound. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:37-42.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The norm of <span class="math inline">\((a+bs)/2\)</span> is <span class="math inline">\((a^2+23b^2)/4\)</span>, with <span class="math inline">\(a,b\)</span>
+integers of the same parity. Norm two would require
+<span class="math inline">\(a^2+23b^2=8\)</span>, which is impossible. Thus <span class="math inline">\(\pp\)</span> is not
+principal, while <a class="ref" href="#eq-9">(9)</a> makes <span class="math inline">\(\pp^3\)</span> principal.
+The imaginary quadratic Minkowski bound is
+<span class="math inline">\(2\sqrt{23}/\pi&lt;4\)</span> (<a href="#bib-Milne2020">Milne, 2020a</a>, Theorem 4.3, p. 70).
+Every class has a representative of norm one, two, or three.
+The primes above three are <span class="math inline">\(\mathfrak q=(3,\omega)\)</span> and its
+conjugate, and <span class="math inline">\((\omega)=\pp\mathfrak q\)</span>. Hence their
+classes are <span class="math inline">\([\pp]^{-1}\)</span> and <span class="math inline">\([\pp]\)</span>. These exhaust the
+possible classes, proving the assertion.</p>
+<p class="qed">□</p></div>
+<p>The number <span class="math inline">\(\gamma\)</span> is Weil of weight one over <span class="math inline">\(\F_{512}\)</span>.
+By <a class="ref" href="#eq-5">(5)</a>, its two invariants are <span class="math inline">\(2/3\)</span> and <span class="math inline">\(1/3\)</span>,
+and its simple variety has dimension three and the asserted
+characteristic polynomial. Every power of <span class="math inline">\(\gamma\)</span> has unequal
+valuations at the two primes above two. Its field remains <span class="math inline">\(K\)</span>
+and its division index remains three after every extension.
+Thus the variety is geometrically simple. The endomorphism algebra
+has dimension eighteen over <span class="math inline">\(\Q\)</span> after every extension, so its
+geometric algebra is exactly <span class="math inline">\(D\)</span>.</p>
+<article class="stmt lemma" id="WB-0025.012"><p class="sh"><a class="num" href="#WB-0025.012">Lemma 6.2</a>. <a class="tag" href="../../t/WB-0025.012/index.html" title="permanent address of this statement">WB-0025.012</a></p><div class="st it"><p>A subfield <span class="math inline">\(L\subseteq D\)</span> containing <span class="math inline">\(K\)</span> has degree one or
+three over <span class="math inline">\(K\)</span>, and its roots of unity are <span class="math inline">\(\{1,-1\}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0025.003">Theorem 1.3</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 computation or formal certificate, 1 used and rechecked in this run</summary><ul><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Lemma 6.2 [E:NIGHT_GROTHENDIECK_QUESTIONS:lem:torsion]] Scope: Existing counterexample: complete proof check Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:9-12.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Lemma 6.2 [E:NIGHT_GROTHENDIECK_QUESTIONS:lem:torsion]] Scope: Complete list of m with phi(m) dividing six, using the proved bound m&lt;=72. Found: Exact Python assertions passed. This is an arithmetic computation, not formal certification of field embeddings or Honda–Tate realization. Record: papers/finite_field_descent/arithmetic_results.txt:1-5.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+A maximal subfield of a division algebra of degree three has
+degree three over its center (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Lemma 11.7.4).
+Thus <span class="math inline">\([L:\Q]\)</span> is two or six. If a primitive <span class="math inline">\(m\)</span>th root of
+unity lies in <span class="math inline">\(L\)</span>, then <span class="math inline">\(\varphi(m)\)</span> divides six, leaving
+<span class="math inline">\(m=1,2,3,4,6,7,9,14,18\)</span>. Orders divisible by three or four
+would put <span class="math inline">\(\Q(\sqrt{-3})\)</span> or <span class="math inline">\(\Q(i)\)</span> in <span class="math inline">\(L\)</span>; its
+compositum with <span class="math inline">\(K\)</span> has degree four and cannot lie in <span class="math inline">\(L\)</span>.
+For orders seven or fourteen, <span class="math inline">\(L\)</span> would be <span class="math inline">\(\Q(\zeta_7)\)</span>,
+whose unique quadratic subfield is <span class="math inline">\(\Q(\sqrt{-7})\)</span>, not
+<span class="math inline">\(K\)</span>. To see that identification directly,
+<span class="math inline">\(z=\zeta_7+\zeta_7^2+\zeta_7^4\)</span> satisfies <span class="math inline">\(z^2+z+2=0\)</span>.
+Only orders one and two remain.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0025.013"><p class="sh"><a class="num" href="#WB-0025.013">Lemma 6.3</a>. <a class="tag" href="../../t/WB-0025.013/index.html" title="permanent address of this statement">WB-0025.013</a></p><div class="st it"><p>If <span class="math inline">\(D_2\)</span> is a division algebra of degree three over <span class="math inline">\(\Q_2\)</span>
+and <span class="math inline">\(x^3=c^3\)</span> with <span class="math inline">\(c\in\Q_2^\times\)</span>, then <span class="math inline">\(x=c\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0025.003">Theorem 1.3</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 used and rechecked in this run</summary><ul><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Lemma 6.3 [E:NIGHT_GROTHENDIECK_QUESTIONS:lem:local]] Scope: Existing counterexample: complete proof check Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:9-12.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The factorization <span class="math inline">\((x-c)(x^2+cx+c^2)=0\)</span> holds because <span class="math inline">\(c\)</span>
+is central. If <span class="math inline">\(x\ne c\)</span>, absence of zero divisors gives
+<span class="math inline">\((x/c)^2+x/c+1=0\)</span>. This polynomial is irreducible over
+<span class="math inline">\(\Q_2\)</span> by reduction modulo two. It would give a quadratic
+subfield of a degree-three division algebra, contrary to the
+maximal-subfield degree formula.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0025.003">1.3</a>.</em>
+It remains to determine all model exponents. Suppose a model exists
+at <span class="math inline">\(e\)</span>, and transport its Frobenius to <span class="math inline">\(\beta\in D\)</span>.
+Compatibility gives <span class="math inline">\(\beta^{9m}=\gamma^{em}\)</span> for some
+<span class="math inline">\(m&gt;0\)</span>. Its reduced norm <span class="math inline">\(z=\Nrd(\beta)\in K\)</span> satisfies
+<span class="math inline">\((z^3\gamma^{-e})^{3m}=1\)</span>. The only roots of unity in <span class="math inline">\(K\)</span>
+are <span class="math inline">\(\pm1\)</span>, so <span class="math inline">\(z^3=\pm\gamma^e\)</span> and
+<span class="math display">\[(z)=(2)^e\pp^e.\]</span>
+The order-three class of <span class="math inline">\(\pp\)</span> forces <span class="math inline">\(3\mid e\)</span>.
+Write <span class="math inline">\(e=3k\)</span>. In <span class="math inline">\(L=K(\beta)\)</span> the element
+<span class="math inline">\(\beta^3\gamma^{-k}\)</span> is a root of unity. Lemma
+<a class="ref" href="#WB-0025.012">6.2</a> gives <span class="math inline">\(\beta^3=\pm\gamma^k\)</span>.
+At either completion above two its right side has valuation
+<span class="math inline">\(6k\)</span> or <span class="math inline">\(3k\)</span>. Every <span class="math inline">\(2\)</span>-adic unit is a cube by Hensel’s lemma,
+since <span class="math inline">\(T^3-u\)</span> has the simple root one modulo two. Thus
+<span class="math inline">\(\pm\gamma^k=c^3\)</span> in <span class="math inline">\(\Q_2\)</span>.</p>
+<p>The completion of <span class="math inline">\(D\)</span> is a division algebra of degree three,
+so Lemma <a class="ref" href="#WB-0025.013">6.3</a> makes the image of <span class="math inline">\(\beta\)</span> central
+there. For every <span class="math inline">\(y\in D\)</span>, the commutator <span class="math inline">\(\beta y-y\beta\)</span>
+becomes zero in that completion. Faithfulness of scalar extension
+shows it was zero already. Hence <span class="math inline">\(\beta\in K\)</span>. Now
+<span class="math inline">\(\beta^3=\pm\gamma^k\)</span> gives <span class="math inline">\((\beta)=(2)^k\pp^k\)</span>,
+so <span class="math inline">\(3\mid k\)</span> and <span class="math inline">\(9\mid e\)</span>. Conversely, every multiple of
+nine is available by base extension of the Honda–Tate variety.
+The other assertions were established above.</p>
+<p class="qed">□</p></div>
+<p>The failure in the class-number-only argument can be seen without
+any abstract comparison. The generator
+<span class="math inline">\(\eta=2-\omega=(3-s)/2\)</span> of <span class="math inline">\(\pp^3\)</span> is Weil of norm eight,
+but its slopes are one and zero. Its Honda–Tate variety is an
+ordinary elliptic curve with polynomial <span class="math inline">\(T^2-3T+8\)</span>, not the
+threefold with slopes <span class="math inline">\(2/3\)</span> and <span class="math inline">\(1/3\)</span>. Principalizing the ideal
+has not preserved the division algebra or the dimension.</p>
+<h2 id="s-7"><span class="n">7</span> Bounds depending only on class number and index</h2>
+<p>This section separates the exact minimum formula from uniform
+bounds that omit the CM center’s degree. The ideal-stabilizer and
+root-of-unity argument used below also appears in the proof of
+<a href="#bib-Thakur2018">Thakur (2018, Lemma 5.3)</a>. Here it is applied to the geometric
+center, with the explicit condition <span class="math inline">\(\Q(\alpha^r)=K\)</span> for every <span class="math inline">\(r&gt;0\)</span>.</p>
+<article class="stmt proposition" id="WB-0025.014"><p class="sh"><a class="num" href="#WB-0025.014">Proposition 7.1</a> <span class="ttl">(Abelian geometric center)</span>. <a class="tag" href="../../t/WB-0025.014/index.html" title="permanent address of this statement">WB-0025.014</a></p><div class="st it">
+<p>In the setting of Section 1, suppose that <span class="math inline">\(K/\Q\)</span> is abelian.
+Then <span class="math inline">\(p\)</span> splits completely in <span class="math inline">\(K\)</span>, and
+<span class="math display">\[n_{\min}\mid n_0\mid2h_Kd.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.008">Proposition 4.1</a>, <a href="#WB-0025.001">Theorem 1.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 7.1 [E:ARCHIVE_SA_REMAINDERS:fd-abelian-center]] Scope: FD7: abelian geometric-center bound Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:56-62.</li><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra (ChatGPT Pro mode), agent /root/fundamental_group: [Proposition 7.1 [E:ARCHIVE_SA_REMAINDERS:fd-abelian-center]] Scope: Abelian CM-center complete-splitting and divisibility statement reconstructed from statement alone; no author proof supplied or consulted. Found: No gap found. The argument uses stable Frobenius powers, equal decomposition groups, Kronecker, and the central-exponent construction. Sharpness and arbitrary-CM bound are not asserted. Record: records/research/independent_reviews/FD1_FD4_BY_FUNDAMENTAL_GROUP.md:1-186.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 7.1] Followed: in an abelian Galois group the decomposition groups above p coincide; sigma(alpha)/alpha is a unit of absolute value one, hence a root of unity; Q(alpha^r) = K forces sigma = 1; then a = d and n_0 | 2 h_K d.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(H\)</span> be the decomposition subgroup of a prime of <span class="math inline">\(K\)</span> above <span class="math inline">\(p\)</span>.
+Since <span class="math inline">\(\operatorname{Gal}(K/\Q)\)</span> is abelian, the decomposition
+subgroup at every prime above <span class="math inline">\(p\)</span> is <span class="math inline">\(H\)</span>. Thus each <span class="math inline">\(\sigma\in H\)</span>
+fixes all those primes. The ideal of <span class="math inline">\(\alpha\)</span> is supported above <span class="math inline">\(p\)</span>,
+so <span class="math inline">\(\sigma(\alpha)/\alpha\)</span> is an algebraic unit. Under every complex
+embedding its absolute value is one, because both numerator and
+denominator are conjugates of the Weil number <span class="math inline">\(\alpha\)</span>. Kronecker’s
+argument, recalled in Section 4, makes this quotient a root of unity.
+For some <span class="math inline">\(r&gt;0\)</span>, therefore, <span class="math inline">\(\sigma(\alpha^r)=\alpha^r\)</span>. But
+<span class="math inline">\(\Q(\alpha^r)=K\)</span>, so <span class="math inline">\(\sigma=1\)</span>. This proves <span class="math inline">\(H=1\)</span> and complete
+splitting of <span class="math inline">\(p\)</span>, including the absence of ramification.</p>
+<p>Now <span class="math inline">\(e_v=f_v=1\)</span> at every prime above <span class="math inline">\(p\)</span>. The Honda–Tate invariant
+is <span class="math inline">\(\lambda_v\)</span> modulo <span class="math inline">\(\Z\)</span>, so the least common denominator of the
+slopes is the division index <span class="math inline">\(d\)</span>. In the notation of
+Proposition <a class="ref" href="#WB-0025.008">4.1</a>, this gives <span class="math inline">\(a=d\)</span>.
+The ideal-class order <span class="math inline">\(t\)</span> divides <span class="math inline">\(h_K\)</span>, and the unit-norm order
+<span class="math inline">\(s\)</span> divides two. Hence <span class="math inline">\(n_0=ats\mid2h_Kd\)</span>.
+The first divisibility is Theorem <a class="ref" href="#WB-0025.001">1.1</a>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-7.1"><span class="n">7.1</span> The residue-degree obstruction at class number one</h3>
+<p>Non-normal sextic CM fields of class number one are studied by
+<a href="#bib-BoutteauxLouboutin2002">Boutteaux and Louboutin (2002, Corollary 17 and Tables 4–6)</a>.
+The following particular computation includes its own class-number
+proof; no classification or class-group output is assumed.</p>
+<div class="proof">
+<p><em>Proof of Proposition <a class="ref" href="#WB-0025.005">1.5</a>.</em>
+Put <span class="math inline">\(z=\theta(1-\theta)\)</span> and
+<span class="math inline">\(G(Z)=Z^3-6Z^2+8Z-2\)</span>. Then <span class="math inline">\(F(T)=-G(T-T^2)\)</span>.
+The cubic <span class="math inline">\(G\)</span> has no rational root and has one real root in each of
+<span class="math inline">\((1/4,1/2)\)</span>, <span class="math inline">\((1,2)\)</span> and <span class="math inline">\((4,5)\)</span>, as its endpoint signs show.
+For each such root, the quadratic <span class="math inline">\(T^2-T+z\)</span> has negative
+discriminant. Thus <span class="math inline">\(F\)</span> is irreducible, <span class="math inline">\(K\)</span> is a totally imaginary
+quadratic extension of the totally real cubic <span class="math inline">\(\Q(z)\)</span>, and
+complex conjugation sends <span class="math inline">\(\theta\)</span> to <span class="math inline">\(1-\theta\)</span>.</p>
+<p>A direct discriminant calculation gives
+<span class="anchor" id="eq-10"></span><span class="math display">\[\operatorname{disc}(\Z[\theta])=-503792=-2^4\cdot23\cdot37^2.\tag{10}\]</span>
+We need only that the field discriminant divides this order
+discriminant; no maximal-order computation is required. If a
+quadratic field <span class="math inline">\(J\)</span> were contained in <span class="math inline">\(K\)</span>, discriminant
+transitivity would imply
+<span class="math inline">\(|\operatorname{disc}(J)|^3\mid503792\)</span>. The prime exponents
+in <a class="ref" href="#eq-10">(10)</a> would then force
+<span class="math inline">\(|\operatorname{disc}(J)|\mid2\)</span>, impossible for a quadratic field.
+In particular, <span class="math inline">\(K\)</span> has no imaginary quadratic subfield.
+It is not normal over <span class="math inline">\(\Q\)</span>: a Galois group of order six with
+central complex conjugation must be cyclic, and its quadratic
+subfield would then be imaginary.</p>
+<p>Minkowski’s bound (<a href="#bib-Milne2020">Milne, 2020a</a>, Theorem 4.3, p. 70) gives an
+integral ideal in each ideal class of norm at most
+<span class="math display">\[\left(\frac4\pi\right)^3\frac{6!}{6^6}
+       \sqrt{|\operatorname{disc}(K)|}
+ \le \left(\frac4\pi\right)^3\frac5{324}\sqrt{503792}&lt;23.\]</span>
+It suffices to principalize every prime ideal of norm at most <span class="math inline">\(22\)</span>.
+For primes <span class="math inline">\(3,5,7,11,13,17,19\)</span>, none divides the order
+discriminant. Factorization modulo the prime therefore computes
+the prime ideals, by <a href="#bib-Milne2020">Milne (2020a, Theorem 3.41 and Remark 3.43,
+pp. 62–63)</a>. At <span class="math inline">\(3\)</span> one has
+<span class="math display">\[F(T)\equiv(T^3+T^2+T+2)(T^3+2T^2+1)\pmod3.\]</span>
+Both cubics have no root in <span class="math inline">\(\F_3\)</span>, so both are irreducible.
+There are consequently two primes of norm <span class="math inline">\(27\)</span> and none of
+smaller norm over <span class="math inline">\(3\)</span>. For the other primes the complete sets
+of linear roots are
+<span class="math display">\[\begin{array}{c|rrrrrr}
+ p&amp;5&amp;7&amp;11&amp;13&amp;17&amp;19\\ \hline
+ \{a:F(a)=0\text{ in }\F_p\}&amp;\{2,4\}&amp;\varnothing&amp;
+ \varnothing&amp;\varnothing&amp;\varnothing&amp;\{6,14\}.
+\end{array}\]</span>
+Any higher residue degree over these primes has norm at least
+<span class="math inline">\(5^2&gt;22\)</span>. Hence only the two primes each of norms <span class="math inline">\(5\)</span> and <span class="math inline">\(19\)</span>
+need to be considered.</p>
+<p>The prime <span class="math inline">\(2\)</span> can be handled without knowing the index of
+<span class="math inline">\(\Z[\theta]\)</span>. Set <span class="math inline">\(u=13z^2-74z+81\)</span>. Polynomial reduction gives
+<span class="math display">\[u z^3=2,\qquad u^3-59u^2+39u-1=0.\]</span>
+Thus <span class="math inline">\(u\)</span> is an algebraic unit. Since
+<span class="math inline">\(N_{K/\Q}(\theta)=N_{K/\Q}(1-\theta)=2\)</span> and
+<span class="math inline">\(\theta+(1-\theta)=1\)</span>, these two principal ideals are distinct
+prime ideals, and
+<span class="math inline">\((2)=(\theta)^3(1-\theta)^3\)</span> is the entire factorization of <span class="math inline">\(2\)</span>.</p>
+<p>For the other small primes put
+<span class="math display">\[a_5=\theta^5-3\theta^4+8\theta^3-11\theta^2+9\theta-3,
+ \qquad a_{19}=-\theta^3+2\theta^2-5\theta+3.\]</span>
+Their norms are respectively <span class="math inline">\(5\)</span> and <span class="math inline">\(19\)</span>. Modulo <span class="math inline">\(5\)</span>, the
+polynomial for <span class="math inline">\(a_5\)</span> is zero at <span class="math inline">\(4\)</span> and is <span class="math inline">\(4\)</span> at <span class="math inline">\(2\)</span>.
+Modulo <span class="math inline">\(19\)</span>, that for <span class="math inline">\(a_{19}\)</span> is zero at <span class="math inline">\(6\)</span> and is <span class="math inline">\(13\)</span> at
+<span class="math inline">\(14\)</span>. Conjugation interchanges each pair of roots. Therefore
+<span class="math inline">\(a_5,\bar a_5\)</span> and <span class="math inline">\(a_{19},\bar a_{19}\)</span> generate all four
+remaining prime ideals. This proves <span class="math inline">\(h_K=1\)</span>.
+All displayed norms, discriminants, reductions and finite root
+checks are verified by the accompanying integer-arithmetic program;
+the preceding argument explains why those finite checks suffice.</p>
+<p>Direct reduction also gives
+<span class="math display">\[\pi\bar\pi=3,\qquad N_{K/\Q}(\pi)=27,\]</span>
+and <span class="math inline">\(\pi\)</span> satisfies
+<span class="math inline">\(T^6-2T^5+5T^4-8T^3+15T^2-18T+27\)</span>.
+Thus <span class="math inline">\(\pi\)</span> is a Weil <span class="math inline">\(3\)</span>-number and <span class="math inline">\((\pi)\)</span> is one of the two
+primes over <span class="math inline">\(3\)</span>, since both have norm <span class="math inline">\(27\)</span>. Consequently
+<span class="math inline">\(\alpha=3\bar\pi\)</span> is a Weil <span class="math inline">\(27\)</span>-number with valuations <span class="math inline">\(1,2\)</span>
+at those two unramified primes. Its slopes are <span class="math inline">\(1/3,2/3\)</span>.
+The two local Honda–Tate invariants are therefore
+<span class="math inline">\(3(1/3)\)</span> and <span class="math inline">\(3(2/3)\)</span> modulo <span class="math inline">\(\Z\)</span>, both zero.</p>
+<p>Every positive power of <span class="math inline">\(\alpha\)</span> generates <span class="math inline">\(K\)</span>. Indeed its field
+is either totally real or CM: complex conjugation acts on it by
+<span class="math inline">\(\alpha^r\mapsto27^r/\alpha^r\)</span>, and this agrees with ordinary
+conjugation under every embedding. It cannot be totally real,
+because a real Weil number has square equal to its field size,
+which would force both slopes to be <span class="math inline">\(1/2\)</span>. A proper CM subfield
+of this degree-six field would be imaginary quadratic, already
+excluded. Honda–Tate theory now shows that <span class="math inline">\(\alpha\)</span> and all its
+positive powers define simple threefolds with endomorphism algebra
+<span class="math inline">\(K\)</span>. The variety is geometrically simple and its geometric
+endomorphism algebra is <span class="math inline">\(K\)</span>.</p>
+<p>Every Frobenius of a geometric isogeny model is therefore central.
+Compatibility forces its valuations at the two primes over <span class="math inline">\(3\)</span>
+to be <span class="math inline">\(n/3,2n/3\)</span> at exponent <span class="math inline">\(n\)</span>. Integrality requires <span class="math inline">\(3\mid n\)</span>,
+whereas <span class="math inline">\(\alpha\)</span> gives exponent three. Thus <span class="math inline">\(n_{\min}=3\)</span>.
+Substitution <span class="math inline">\(T\mapsto T/3\)</span> in the polynomial of <span class="math inline">\(\bar\pi\)</span>
+gives the stated Frobenius polynomial of <span class="math inline">\(\alpha\)</span>.</p>
+<p class="qed">□</p></div>
+<p>The example disproves the numerical bound <span class="math inline">\(2h_Kd\)</span> for arbitrary
+CM centers. It does not give unbounded minima with fixed
+<span class="math inline">\((h_K,d)\)</span> and does not disprove existence of another bound in
+those two invariants.</p>
+<p>For an integer <span class="math inline">\(C&gt;0\)</span> put <span class="math inline">\(L(C)=\lcm(1,2,\ldots,C)\)</span>.</p>
+<article class="stmt proposition" id="WB-0025.015"><p class="sh"><a class="num" href="#WB-0025.015">Proposition 7.2</a> <span class="ttl">(A consequence of Stark’s conjecture)</span>. <a class="tag" href="../../t/WB-0025.015/index.html" title="permanent address of this statement">WB-0025.015</a></p><div class="st it">
+<p>Suppose the degrees of CM fields of class number <span class="math inline">\(H\)</span> are bounded
+by a finite integer <span class="math inline">\(C(H)\)</span>. Every geometrically simple class with
+CM geometric center <span class="math inline">\(K\)</span> of class number <span class="math inline">\(H\)</span> and geometric division
+index <span class="math inline">\(d\)</span> then satisfies
+<span class="math display">\[n_{\min}\le2HdL(C(H)).\]</span>
+In particular, Stark’s conjecture that there are only finitely
+many CM fields of each fixed class number implies existence of a
+bound depending only on <span class="math inline">\((h_K,d)\)</span>. A sequence with fixed
+<span class="math inline">\((h_K,d)\)</span> and unbounded minimum exponents would contradict that
+conjecture.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0025.008">Proposition 4.1</a></p><details class="checks" data-pagefind-ignore><summary>8 checks: 1 independent re-proof, 2 targeted proof check, 5 carried as background without fault found</summary><ul><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 7.2 [E:ARCHIVE_SA_REMAINDERS:fd-stark-bound]] Scope: FD3: author check of conditional class-number bound Found: No gap found in the complete argument at the cited check record; scope and foundational inputs are stated there. Record: records/research/finite_field_descent/CHECK_NOTES.md:29-32.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra (ChatGPT Pro mode), agent /root: [Proposition 7.2 [E:ARCHIVE_SA_REMAINDERS:fd-stark-bound]] Scope: FD3 reconstruction before reading full proof, with preliminary author sketches available; not strictly statement-only. Found: No gap found conditional on the named classical inputs. Source texts were not independently opened by this reviewer. See corrected scope in the check record. Record: records/research/independent_reviews/FD1_FD4.md:1-35.</li><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra (ChatGPT Pro mode), agent /root/fundamental_group: [Proposition 7.2 [E:ARCHIVE_SA_REMAINDERS:fd-stark-bound]] Scope: FD3 reconstructed from statement-only document; neither author full proof nor root reconstruction opened. Exact Waterhouse Honda–Tate formulas checked at pp. 526–527. Found: No gap found under the named classical inputs; FD3 remains the stated conditional implication. Same-model re-proof, not human review or formal certification. Record: records/research/independent_reviews/FD1_FD4_BY_FUNDAMENTAL_GROUP.md:1-186.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 7.2 [E:ARCHIVE_SA_REMAINDERS:fd-stark-bound]] Scope: Read Aaron Wong2007 Definition1.18/Theorem1.19 printedp22 and complete final proof Section4.5 printedp52; preceding analytic inputs not audited. Found: The fixed bounded-relative-degree tower hypothesis persists; prime-half-degree centers force a tower step at least that prime. This source screen gives no arbitrary-CM fixed-class degree bound and no main-gate movement. Record: records/research/finite_field_descent/LITERATURE.md:1-75.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 7.2 [E:ARCHIVE_SA_REMAINDERS:fd-stark-bound]] Scope: Renewed arbitrary-CM bound search; reread Wong Theorem1.2 and Remark1.3 pp288–290 and screened Schmidt2005 introduction and Theorem4.2 statement, not its complete proof. Found: No unrestricted bound input was verified. The Schmidt extension hypothesis supplies no proper complex base field in the primitive prime-half-degree subclass, and normal-closure class numbers are uncontrolled. Record: records/research/finite_field_descent/PRIME_HALF_DEGREE_BOUND_TEST.md:1-117.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 7.2 [E:stark-class-number:fixed-class-finiteness; cited input: Stark&#x27;s class-number conjecture as Wong states it, used only as a hypothesis]] Scope: Read the primary source at the exact locators stated in the audit; foundational theorem not independently reproved. Found: The cited input has the required hypotheses and conclusion. The Stark entry is explicitly a conjecture, not an established general bound. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/CHECK_NOTES.md:37-42.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 7.2 [E:stark-class-number:fixed-class-finiteness; cited input: Stark&#x27;s class-number conjecture as Wong states it, used only as a hypothesis]] Scope: Additional primary-source reread of Wong 2022 pp.288–290 Theorem 1.2 and Remark 1.3, with strong searches including 2024–2026. Found: Fixed-degree/ineffective finiteness was distinguished from all-degree CM finiteness. The cited all-CM extension remains conditional on Artin; no later unconditional all-CM theorem was found in these searches. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/LITERATURE.md:1-75.</li><li><b>2026-11-27</b>, carried as background without fault found; GPT-6 Astra (ChatGPT Pro mode), agent /root/finite_field_descent: [Proposition 7.2 [E:dixit-2601.18408:BS-almost-S_n; context: Dixit&#x27;s Brauer-Siegel descent theorem, used as no premise]] Scope: Read primary v1 LaTeX lines65–255, including full introduction, Definition1.3, Theorem1.4 and its remark, and Theorem1.6. Full proofs not audited. Found: The stated transfer keeps base BS/GBS and structural/discriminant hypotheses; it is contextual and supplies no unrestricted CM degree bound or input to the descent proofs. Record: the run&#x27;s research/finite_field_descent/CHECK_EVENTS.tsv (here checks/research/finite_field_descent/CHECK_EVENTS_of_the_run.tsv), research/finite_field_descent/LITERATURE.md:1-75.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Each residue degree <span class="math inline">\(f_v\)</span> is at most <span class="math inline">\([K:\Q]\le C(H)\)</span>,
+so <span class="math inline">\(\lcm_{v\mid p}f_v\)</span> divides <span class="math inline">\(L(C(H))\)</span>.
+Proposition <a class="ref" href="#WB-0025.008">4.1</a> and <span class="math inline">\(n_{\min}\le n_0\)</span>
+give the estimate. A finite set of CM fields has bounded degree.
+Conversely the displayed estimate prevents unbounded minima when
+the degrees are bounded; any counterexample sequence must therefore
+contain infinitely many distinct CM fields of the same class number.</p>
+<p class="qed">□</p></div>
+<p>The formulation of Stark’s conjecture and its proof for broad
+classes of fields are discussed by <a href="#bib-Wong2022">Wong (2022, §1, pp. 288–290)</a>.
+The implication just proved requires only bounded degree, a weaker
+hypothesis than the full finiteness assertion. It supplies neither
+a sharp function of <span class="math inline">\(H,d\)</span> nor an equivalence with Stark’s conjecture.
+In particular, the appearance of residue degrees in
+<a class="ref" href="#eq-8">(8)</a> is not by itself evidence that no bound
+in class number and Brauer index can exist.
+More recent Brauer–Siegel descent results also retain hypotheses:
+<a href="#bib-Dixit2026">Dixit (2026, Theorem 1.4)</a> passes the property from an almost
+<span class="math inline">\(S_n\)</span> base family to quadratic extensions under additional
+discriminant and disjointness conditions. Those conditions do not
+provide a degree bound for arbitrary CM centers here.</p>
+<h3 id="s-7.2"><span class="n">7.2</span> Prime half-degrees</h3>
+<div class="proof">
+<p><em>Proof of Proposition <a class="ref" href="#WB-0025.006">1.6</a>.</em>
+Let <span class="math inline">\(L\)</span> be the normal closure of <span class="math inline">\(K\)</span>, and let <span class="math inline">\(G=\operatorname{Gal}(L/\Q)\)</span>.
+Its action on the <span class="math inline">\(2\ell\)</span> embeddings of <span class="math inline">\(K\)</span> is faithful and transitive.
+Complex conjugation <span class="math inline">\(c\)</span> is central in <span class="math inline">\(G\)</span> and acts without fixed
+points on these embeddings. Indeed the embedded copies of <span class="math inline">\(K\)</span>
+generate <span class="math inline">\(L\)</span>, and conjugation commutes with every embedding of a
+CM field. Since <span class="math inline">\(\ell\mid|G|\)</span>, Cauchy’s theorem supplies an
+element <span class="math inline">\(s\)</span> of order <span class="math inline">\(\ell\)</span>. It has a nontrivial orbit of length
+<span class="math inline">\(\ell\)</span>. Conjugation must send that orbit to a second orbit:
+otherwise it would give a fixed-point-free involution of an
+odd-cardinality set. Thus <span class="math inline">\(s\)</span> has two <span class="math inline">\(\ell\)</span>-cycles, interchanged
+by <span class="math inline">\(c\)</span>.</p>
+<p>Chebotarev’s theorem (<a href="#bib-Milne2020">Milne, 2020a</a>, Theorem 8.31, p. 147)
+supplies infinitely many rational primes, unramified in <span class="math inline">\(L\)</span>, with
+Frobenius conjugate to <span class="math inline">\(s\)</span>. The corresponding splitting in <span class="math inline">\(K\)</span> is
+<span class="math display">\[p\OO_K=\pp\bar\pp,\qquad
+ e_{\pp}=e_{\bar\pp}=1,\qquad
+ f_{\pp}=f_{\bar\pp}=\ell.\]</span>
+Fix such a prime. Let <span class="math inline">\(t\)</span> be the order of <span class="math inline">\([\pp]\)</span> in <span class="math inline">\(\Cl(K)\)</span>,
+and choose <span class="math inline">\((\eta)=\pp^t\)</span>. The element
+<span class="math display">\[\beta=p^t\eta/\bar\eta\]</span>
+has ideal <span class="math inline">\(\pp^{2t}\)</span>, so is integral, and satisfies
+<span class="math inline">\(\beta\bar\beta=p^{2t}\)</span>. Put
+<span class="math display">\[\alpha=p^{2t}\beta^{\ell-2},\qquad N=2t\ell.\]</span>
+Then <span class="math inline">\(\alpha\)</span> is a Weil <span class="math inline">\(p^N\)</span>-number with ideal
+<span class="math inline">\(\pp^{2t(\ell-1)}\bar\pp^{2t}\)</span> and slopes
+<span class="math inline">\((\ell-1)/\ell,1/\ell\)</span>.</p>
+<p>Every positive power of <span class="math inline">\(\alpha\)</span> generates <span class="math inline">\(K\)</span>. Its generated
+field is stable under conjugation and is nonreal, since its two
+conjugate-prime valuations differ. It is therefore a CM subfield
+whose degree is an even divisor of <span class="math inline">\(2\ell\)</span>. The only proper
+possibility is imaginary quadratic, excluded by hypothesis.
+The two Honda–Tate invariants are
+<span class="math inline">\(\ell(\ell-1)/\ell\)</span> and <span class="math inline">\(\ell/\ell\)</span> modulo <span class="math inline">\(\Z\)</span>, both zero.
+Thus the associated endomorphism algebra is <span class="math inline">\(K\)</span> and the dimension
+is <span class="math inline">\(\ell\)</span>. The same field and invariants persist after every finite
+extension, proving geometric simplicity and geometric
+endomorphism algebra <span class="math inline">\(K\)</span>.</p>
+<p>Any model Frobenius belongs to this field. At exponent <span class="math inline">\(n\)</span> its
+valuations at the two unramified primes are
+<span class="math inline">\(n/\ell,n(\ell-1)/\ell\)</span>, possibly interchanged. Their integrality
+forces <span class="math inline">\(\ell\mid n\)</span>. Since all model Frobenius elements are central,
+Proposition <a class="ref" href="#WB-0025.008">4.1</a> says that the minimum divides the
+constructed model exponent <span class="math inline">\(N=2t\ell\)</span>. Finally <span class="math inline">\(t\mid h_K\)</span>,
+which gives the other divisibility. Applying a proposed <span class="math inline">\(B(H,1)\)</span>
+to these classes gives <span class="math inline">\(\ell\le n_{\min}\le B(H,1)\)</span>.</p>
+<p class="qed">□</p></div>
+<p>This necessary condition does not assert that fields in the indicated
+subclass exist in unbounded degree at a fixed class number. It is
+neither an unbounded-minimum family nor an equivalence with the
+full Stark conjecture.</p>
+<h2 id="s-8"><span class="n">8</span> What remains open</h2>
+<p>Formula <a class="ref" href="#eq-3">(3)</a> determines the minimum from central
+arithmetic and a finite list of explicit field-embedding tests.
+Its remaining computational cost is factorization of radical
+polynomials and calculation of their local degrees. A more compact
+formula removing those tests has not been proved here. The sharp
+uniform bound in class numbers and Brauer indices alone is also
+undetermined; the class-number-one example excludes the unchanged
+abelian-center bound <span class="math inline">\(2h_Kd\)</span>. Proposition <a class="ref" href="#WB-0025.015">7.2</a> constrains the proposed
+alternative of an unbounded family: such a family with fixed
+invariants would refute Stark’s conjecture. No such family is
+constructed.</p>
+<p>For a product of geometric simple factors, noncentral Frobenius
+may permute isogenous factors. The division-algebra argument here
+would need to be replaced by a matrix-algebra descent calculation
+with multiplicities. This lies outside the geometrically simple
+hypothesis of the present statements.</p>
+<p><strong>Method and availability.</strong>
+This paper is AI-produced. The mathematics and text were produced by a run of
+GPT-6 Astra (OpenAI, ChatGPT Pro mode) on 26 and 27 November 2026.
+The author checks include reconstruction of the central ideal and
+unit-norm formula, the complete arithmetic of the three explicit threefolds,
+and the compatible-element and field-embedding arguments.
+One separate worker reconstructed the four principal deductions
+before reading their full proofs, with preliminary author sketches
+available. A second worker reconstructed those deductions and the
+abelian-center assertion from their statements alone, without
+consulting either the proofs or the first reconstruction. That worker
+also separately reconstructed the class-number-one sextic example
+from its statement alone. The second worker checked the Honda–Tate formulas in
+<a href="#bib-Waterhouse1969">Waterhouse (1969, Chapter 2, pp. 526–527)</a>; the primary inputs
+used in the paper are cited
+at their exact statements. The first worker also separately
+reconstructed the prime-half-degree assertion from its statement
+alone, before opening its proof. These are same-model checks, not
+human review or formal verification, and do not supply new proofs
+of the expressly cited classical inputs. No human has checked
+this paper.
+Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max
+read every proof and every page, recomputed the arithmetic of the three
+examples independently, reran both programs, and read the cited
+statements of <a href="#bib-Thakur2020">Thakur (2020)</a> and <a href="#bib-Thakur2018">Thakur (2018)</a> in their arXiv sources.
+Version 2 (2 December 2026) adds the paragraph on <a href="#bib-Marseglia2022">Marseglia (2022)</a> and <a href="#bib-SilverbergZarhin2015">Silverberg and Zarhin (2015)</a>
+in Section 1, written by Claude Opus 5.5 at effort max after opening both in their arXiv sources and after a search of the
+web, arXiv and Hexagon on 1 December 2026. No statement or proof is changed.
+The text is dedicated to the public domain under
+<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.
+Editable sources, computations, and statement checks are associated
+with the <a href="https://github.com/KokunoYumeto/algebraic-cycles-and-motives-workbench">algebraic-cycles-and-motives workbench</a>;
+the permanent address of its records is
+<a href="https://github.com/KokunoYumeto/mathematics-workbenches">mathematics-workbenches</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-BoutteauxLouboutin2002"><span class="lab">[Boutteaux and Louboutin, 2002]</span>Boutteaux, G., &amp; Louboutin, S. (2002).
+The class number one problem for the non-normal sextic CM-fields.
+Part 2. <em>Acta Mathematica et Informatica Universitatis
+Ostraviensis, 10</em>(1), 3–23.
+<a href="https://dml.cz/dmlcz/120573" class="uri">https://dml.cz/dmlcz/120573</a>.</li><li id="bib-BrooksEtAl2017"><span class="lab">[Brooks et al., 2017]</span>Brooks, E. H., Jetchev, D., &amp; Wesolowski, B. (2017).
+Isogeny graphs of ordinary abelian varieties.
+<em>Research in Number Theory, 3</em>, Article 28.
+Lemma 5.5 and §5.3.
+<a href="https://doi.org/10.1007/s40993-017-0087-5" class="uri">https://doi.org/10.1007/s40993-017-0087-5</a></li><li id="bib-Dixit2026"><span class="lab">[Dixit, 2026]</span>Dixit, A. B. (2026). <em>Brauer–Siegel theorem for families of
+number fields over almost <span class="math inline">\(S_n\)</span> fields</em> (arXiv:2601.18408v1,
+January 26). Definition 1.3 and Theorem 1.4.
+<a href="https://arxiv.org/abs/2601.18408v1" class="uri">https://arxiv.org/abs/2601.18408v1</a></li><li id="bib-DKRV2020"><span class="lab">[Dupuy et al., 2020]</span>Dupuy, T., Kedlaya, K. S., Roe, D., &amp; Vincent, C. (2020).
+<em>Isogeny classes of abelian varieties over finite fields in the
+LMFDB</em> (arXiv:2003.05380v2). §3.1, pp. 12–13;
+§3.4, pp. 14–15.
+<a href="https://arxiv.org/abs/2003.05380v2" class="uri">https://arxiv.org/abs/2003.05380v2</a></li><li id="bib-GrothendieckND"><span class="lab">[Grothendieck, n.d.]</span>Grothendieck, A. (n.d.).
+<em>Notes on motives over finite fields</em> [Unpublished manuscript].
+Archives Grothendieck, Université de Montpellier, cote 15,
+scan 100 (manuscript footer 99).
+<a href="https://grothendieck.umontpellier.fr/" class="uri">https://grothendieck.umontpellier.fr/</a></li><li id="bib-Marseglia2022"><span class="lab">[Marseglia, 2022]</span>Marseglia, S. (2022). Computing base extensions of ordinary abelian
+varieties over finite fields. <em>International Journal of Number
+Theory, 18</em>(9), 1957–1974. Read in the version arXiv:2003.09977.
+<a href="https://doi.org/10.1142/S1793042122501007" class="uri">https://doi.org/10.1142/S1793042122501007</a></li><li id="bib-Milne2020"><span class="lab">[Milne, 2020a]</span>Milne, J. S. (2020a). <em>Algebraic number theory</em>
+(Version 3.08). Theorem 3.41 and Remark 3.43, pp. 62–63;
+Theorem 4.3, p. 70; Theorem 8.31, p. 147.
+<a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf" class="uri">https://www.jmilne.org/math/CourseNotes/ANT.pdf</a></li><li id="bib-MilneCFT2020"><span class="lab">[Milne, 2020b]</span>Milne, J. S. (2020b). <em>Class field theory</em>
+(Version 4.03). IV, Proposition 4.3 and Remark 4.4, p. 141;
+VIII, Theorem 2.6, p. 233, and Theorem 4.2, p. 241.
+<a href="https://www.jmilne.org/math/CourseNotes/CFT.pdf" class="uri">https://www.jmilne.org/math/CourseNotes/CFT.pdf</a></li><li id="bib-SilverbergZarhin2015"><span class="lab">[Silverberg and Zarhin, 2015]</span>Silverberg, A., &amp; Zarhin, Yu. G. (2015). Isogenies of abelian varieties
+over finite fields. <em>Designs, Codes and Cryptography, 77</em>(2–3),
+427–439. Read in the version arXiv:1409.0592.
+<a href="https://doi.org/10.1007/s10623-015-0078-2" class="uri">https://doi.org/10.1007/s10623-015-0078-2</a></li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors. (2026).
+<em>The Stacks Project</em>. Theorem 11.7.1 and Lemma 11.7.4.
+<a href="https://stacks.math.columbia.edu/tag/074W" class="uri">https://stacks.math.columbia.edu/tag/074W</a></li><li id="bib-Tate1971"><span class="lab">[Tate, 1971]</span>Tate, J. (1971). Classes d’isogénie des variétés abéliennes
+sur un corps fini (d’après T. Honda).
+In <em>Séminaire Bourbaki, 1968/69</em>, exposé 352
+(pp. 95–110). Springer. Theorem 1 and Remark 2, p. 96.
+<a href="https://numdam.org/item/SB_1968-1969__11__95_0/" class="uri">https://numdam.org/item/SB_1968-1969__11__95_0/</a></li><li id="bib-Thakur2018"><span class="lab">[Thakur, 2018]</span>Thakur, S. (2018). <em>On some abelian varieties of type IV</em>
+(arXiv:1803.05954v2, August 15). Lemma 5.3, ideal-stabilizer argument.
+<a href="https://arxiv.org/abs/1803.05954v2" class="uri">https://arxiv.org/abs/1803.05954v2</a></li><li id="bib-Thakur2020"><span class="lab">[Thakur, 2020]</span>Thakur, S. (2020).
+<em>Isogenies of certain abelian varieties over finite fields with
+<span class="math inline">\(p\)</span>-ranks zero</em> (arXiv:2001.00210v1, January 1).
+Definition 2.1, p. 3; Proposition 2.4, pp. 4–5;
+Definition 2.3 and Proposition 2.9, p. 6.
+<a href="https://arxiv.org/abs/2001.00210v1" class="uri">https://arxiv.org/abs/2001.00210v1</a></li><li id="bib-Waterhouse1969"><span class="lab">[Waterhouse, 1969]</span>Waterhouse, W. C. (1969). Abelian varieties over finite fields.
+<em>Annales scientifiques de l’École Normale Supérieure,
+4e série, 2</em>(4), 521–560. Chapter 2, pp. 526–527.
+<a href="https://doi.org/10.24033/asens.1183" class="uri">https://doi.org/10.24033/asens.1183</a></li><li id="bib-Wong2022"><span class="lab">[Wong, 2022]</span>Wong, P.-J. (2022). On Stark’s class number conjecture and the
+generalised Brauer–Siegel conjecture.
+<em>Bulletin of the Australian Mathematical Society, 106</em>(2),
+288–300. §1.
+<a href="https://doi.org/10.1017/S0004972721001076" class="uri">https://doi.org/10.1017/S0004972721001076</a></li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

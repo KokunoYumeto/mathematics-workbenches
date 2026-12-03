@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flatness of graded algebras and Deligne&#x27;s formal-projectivity criterion | Mathematics workbenches</title><meta name="description" content="Unsigned graded-algebra notes in the Grothendieck archive and Deligne’s letter of 17 October 1966 ask how a module decomposition or a continuous lifting property can detect flatness. We answer the three graded flatness questions in the notes and identify the hypotheses needed for their section and H"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "Ext": "\\operatorname{Ext}", "Tor": "\\operatorname{Tor}", "cont": "\\mathrm{cont}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0035</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Flatness of graded algebras and
+Deligne’s formal-projectivity criterion</h1><p class="sub">Cohomology and motives IV: schemes, XI</p><p class="meta">WB-0035 · <a href="https://hexagonmath.org/2611.01484">hexagon:2611.01484</a> · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0035/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p><p class="meta">Cites, among these works: <a href="../WB-0029/index.html">Pro-Tor comparison and algebraic residue-field lifting, after Deligne</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Unsigned graded-algebra notes in the Grothendieck archive and Deligne’s letter of
+17 October 1966 ask how a module decomposition or a continuous
+lifting property can detect flatness. We answer the three graded
+flatness questions in the notes and identify the hypotheses needed
+for their section and Hilbert-series assertions. A split graded
+quotient in the proposed decomposition is flat over the middle
+algebra only in the degenerate case where the first algebra has
+no positive degrees. We also write out Deligne’s equivalence
+between flatness and formal projectivity for a finite module over
+a Noetherian local target, with the target’s maximal-ideal topology.
+A constructive refinement gives strict formal projectivity through
+cofinal free quotients over Artinian base quotients.
+The proofs use elementary graded decomposition, the local criterion
+for flatness and Artin–Rees.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Two ways to recognize flatness</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> The graded flatness classification</a></li><li><a href="#s-4"><span class="n">4</span> Sections, kernels and Hilbert series</a></li><li><a href="#s-5"><span class="n">5</span> Formal projectivity and the target topology</a></li><li><a href="#s-6"><span class="n">6</span> The archival statements and their scope</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0035.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 22 checks: 1 independent re-proof, 5 targeted proof check, 14 used and rechecked in this run, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Full available source statement and every substantive clause compared with the final paper. Original source availability, inherited context and historical checks retained; this is a source-exposed comparison, not promotion of an earlier check. Outcome: This claim is flatness iff topological formal projectivity for a finite B-module under local Noetherian A-to-B, with m-adic topology on A and n-adic topology on M. Scan065 uses target n-powers in a pro-Tor/ind-Ext argument. A instead quotients the finite source module by powers of an ideal of A. Its source-ideal conclusion is not a proof of the whole topological-module equivalence. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Complete canonical ega-060 object and full scans060-065 transcriptions [Original event type: canonical-source-reading; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Target n-adic topology and arbitrary discrete coefficient modules confirmed; source-adic B1 links do not establish whole-result equality. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Original cote23 scan064 printedleaf63 and scan065 printedleaf64, full images actually viewed [Original event type: original-source-inspection; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Original confirms finite B-module, A m-adic and M n-adic, Artinian reduction, arbitrary-module Ext test and uniform vanishing concern. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: EGA0_IV19.2.1-19.2.5 complete statements/proofs [Original event type: primary-source-reading; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Exact formal-projectivity definition uses A/J-modules for an open J. Induced-module-topology hypothesis of19.2.4 cannot be silently used for n-adic topology. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: EGA0_IV19.7.1 statement and complete numbered proof19.7.1.1 [Original event type: primary-source-reading; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Known strict-projectivity special case uses flat local algebra and formally smooth closed fibre; no whole arbitrary-finite-module equivalence asserted. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Pinned Stacks0EGU complete statement/proof, more-algebra28867-28997 [Original event type: primary-source-reading; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Exact finite-complex pro-homology comparison applies over B with ideal n. Reuses known theorem, not a new Artin-Rees theorem. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Pinned Stacks00MK complete statement/proof, algebra23583 onward [Original event type: primary-source-reading; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Residue-Tor vanishing gives A-flatness for finite B-module and local Noetherian map, with no finite-A hypothesis. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Pinned Stacks0523 complete statement/proof, algebra23808 onward [Original event type: primary-source-reading; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: All powers M/m^sM flat over A/m^s imply M A-flat in the local case. One residue level is not substituted for this condition. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Full target-adic equivalence via Artinian quotients, continuous Ext, arbitrary k-vector coefficients, identity-class uniformity, and target-adic0EGU [Original event type: proof-review; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Pass after exposure. V=Tor1(X_r,k) detects a uniform zero transition. Finite-B Nakayama and00MK finish;0523 returns to general A. No completeness or regular-fibre assumption. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: A=k[[x]], B=A[[t]], M=B, quotient to discrete B/xB [Original event type: topology-scope-check; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Pass. Quotient is source-(x)-adically continuous but not target-(x,t)-adically continuous; no cofinality can be assumed. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Full root_A3 A18/A19 and PaperVII regular-parameter quotient corollary reread [Original event type: whole-result-comparison; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Related square-zero preservation and strict-projectivity special case only. PaperVII does not settle arbitrary finite M or singular closed fibre; no false same relation. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: PaperIX source-ideal pro-Tor statement compared with target n-adic proof [Original event type: whole-result-comparison; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Common known0EGU input, different whole statements and filtrations. Target comparison requires applying0EGU over B, not identifying n and mB. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Crossref metadata for Suzuki1966/1968 and primary-indexed1969 bibliography reference [Original event type: bibliographic-verification; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Titles, authors, years and DOI identities verified;1966pp193-196 and1968pp919-922. Metadata does not verify theorem scope. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Euclid current/legacy/download, AMS PDF, JSTOR2035340 PDF URL; exact-title/repository searches [Original event type: primary-source-access-gate; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Unresolved. Euclid challenge HTML, AMS403, JSTOR HTML not PDF. No original Suzuki theorem/proof opened and no whole-result overlap or nonoverlap certified. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-G-2; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full dual-number counterexample including all hypotheses and conormal tensor map [Original event type: proof-review; original identity: E:RESEARCH_SA23:SA23-G-2; original exposure and exact earlier/final version scope retained.]. Outcome: Pass after exposure; one-dimensional source maps to zero, so C is not B-flat despite finite free components and good decomposition. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Stacks0GMT full statement/proof more-algebra14753-14766;0FND full statement/proof and preceding setup derived9479-9568 [Original event type: primary-source-comparison; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Exact field-valued Ext-Tor specialization verified; arbitrary dimensions and unbounded free resolutions allowed. Added known-result credit is sufficient and accurate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: New nilpotent-local cofinal-free-quotient assertion including non-Noetherian R; deduction of exact EGA19.2.3 strict projectivity [Original event type: statement-only-auxiliary-reconstruction; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Pass relative to already-reviewed formal C. Nonzero finite-S flat N forces R Noetherian; continuous lift to a minimal free cover is surjective by nilpotence. Paired m^q and cofinal open A-submodules give free quotients. Preserved before any new proof exposure; not source-free. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_STRICT_PROJECTIVITY_STATEMENT_ONLY.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Printed finite-flag proof and strict corollary read only after auxiliary proof c68d1d14 preserved; full00IN,051F,0G2X primary units opened [Original event type: post-preservation-proof-comparison; original identity: E:DOSSIER_EGA_SGA:C-SA23-ega-060; original exposure and exact earlier/final version scope retained.]. Outcome: Pass. Direct flag argument uses exact nilpotent-local arbitrary-rank basis theorem and finite-S Artin-Rees; h corrections give an open kernel. Same auxiliary result as preserved distinct argument; no retrospective source-free claim. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SCOPE_ADDITIONS.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-G-2; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statement and every substantive mathematical or documentary clause compared with the final source. This is a source-exposed identity comparison, not a new historical or independent proof check. Outcome: The identical F_2 dual-number rings, degree, maps, section, bijective comparison map, finite-free graded components and failed C-over-B flatness are exhibited. The tensor witness is written explicitly. The old program claim is historical provenance and is not a new computation event. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-060; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Full available source statement and every substantive mathematical or documentary clause compared with the final source. This is a source-exposed identity comparison, not a new historical or independent proof check. Outcome: Both assert flatness iff ordinary formal projectivity for a local map of Noetherian local rings, M finite over the target, the source maximal-adic topology on A and target maximal-adic topology on M. Every open source ideal and arbitrary discrete quotient-module target are included. Deligne supplies the assertion and proof outline; the uniform pro-zero test is completed explicitly. Neither the source-adic Paper IX assertion nor the new strict-projectivity corollary is equated with this whole statement. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (1,980 works): nothing on graded flatness decompositions or formal projectivity.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [the paper as a whole: its EGA citations] Citation check against the source. Checked against our French edition of EGA IV, part 1, with pages: 19.2.1 (p. 78) is the paper&#x27;s paraphrase word for word; 19.2.3 (p. 78) is the strict condition with open submodules V_lambda of the A-module M (no B-submodules required) and its proof that it implies formal projectivity; 19.7.1.1 (p. 105) obtains strict formal projectivity from regularity of the closed fibre, deduced from its formal smoothness (19.6.5, 15.1.20, 15.1.16); 19.4.6 (p. 88) and 19.4.7 (pp. 88-89) as located. Right as cited; no change.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Two ways to recognize flatness</h2>
+<p>This eleventh paper of <em>Cohomology and motives IV: schemes</em>
+continues the local algebra of Papers VII, IX and X. It treats two
+questions in Grothendieck’s <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c23">cote 23</a>: the graded-algebra assertions
+on scans 096–099, and the formal-projectivity proposition stated
+by Deligne on scans 064–065 of his letter of 17 October 1966
+(<a href="#bib-ArchiveGraded">Montpellier Grothendieck Archive, n.d.</a>; <a href="#bib-Deligne1966">Deligne, 1966</a>). In the graded problem, the issue
+is which module structures a tensor-product decomposition controls.
+In the topological problem, the issue is whether continuous lifting
+against all discrete modules detects ordinary flatness.</p>
+<p>All rings are commutative with identity, and a finite module means
+a finitely generated module. Let <span class="math inline">\(K\)</span> be a ring and let <span class="math inline">\(A,B,C\)</span> be
+nonnegatively graded <span class="math inline">\(K\)</span>-algebras with <span class="math inline">\(A_0=B_0=C_0=K\)</span>. Their
+structure maps and all algebra homomorphisms below preserve degrees.
+Write <span class="math inline">\(A_+=\bigoplus_{n&gt;0}A_n\)</span> for the augmentation ideal. Given
+<span class="math display">\[A\xrightarrow{\psi}B\xrightarrow{\varphi}C,
+ \qquad \varphi u=\mathrm{id}_C,\]</span>
+where <span class="math inline">\(u:C\to B\)</span> is graded and <span class="math inline">\(K\)</span>-linear, define
+<span class="anchor" id="eq-1"></span><span class="math display">\[v_u:A\otimes_K C\longrightarrow B,
+ \qquad a\otimes c\longmapsto\psi(a)u(c).\tag{1}\]</span>
+This is a map of graded <span class="math inline">\(A\)</span>-modules; the section <span class="math inline">\(u\)</span> need not
+be multiplicative. The graded notes call the splitting and the
+bijectivity of <span class="math inline">\(v_u\)</span> the good conditions on scan 098.</p>
+<article class="stmt maintheorem" id="WB-0035.001"><p class="sh"><a class="num" href="#WB-0035.001">Theorem A</a> <span class="ttl">(The graded flatness classification)</span>. <a class="tag" href="../../t/WB-0035.001/index.html" title="permanent address of this statement">WB-0035.001</a></p><div class="st it">
+<p>Suppose <span class="math inline">\(v_u\)</span> is an isomorphism. Then <span class="math inline">\(\psi\)</span> is injective, and
+<span class="math display">\[\begin{align*}
+ B\text{ is flat over }A
+ &amp;\quad\Longleftrightarrow\quad C\text{ is flat over }K,\\
+ B\text{ is flat over }K
+ &amp;\quad\Longleftrightarrow\quad A\text{ and }C\text{ are flat over }K,\\
+ C\text{ is flat over }B
+ &amp;\quad\Longleftrightarrow\quad A=K.\end{align*}\]</span>
+For each of the properties flat, projective and finite projective,
+every <span class="math inline">\(B_n\)</span> has that property over <span class="math inline">\(K\)</span> if and only if every <span class="math inline">\(A_n\)</span>
+and every <span class="math inline">\(C_n\)</span> has it. No finiteness assumption on the graded
+components and no condition on <span class="math inline">\(\varphi\psi(A_+)\)</span> is required.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>14 checks: 1 independent re-proof, 9 targeted proof check, 1 used and rechecked in this run, 3 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: Complete generated standalone statement and proof read after source exposure. All connected nonnegative graded hypotheses, the linear section and comparison map are expanded. Base change and direct summands prove the first flatness equivalences. Flatness of the quotient forces I/I²=0; positive grading then forces I=0, and the tensor bidegree argument gives A+=0. Every degree is a finite sum of tensor products; arbitrary projectivity and finite projectivity remain separate. No augmentation equation or finite generation is inserted. Outcome: Passed in the stated scope. Final unit SHA256 7d6f209ebd515e9d4152e5d3b4ef4c34af0c476a5d30557305c21006dac783db. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/algebra/theorem-graded-flatness-classification.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: Entire A/B/C packet, SHA c27ab080fe01a610e0778e05b347cd2e618115a48cc50a2562802e5a4af31e5b [Original event type: statement-packet-review; original identity: E:VOL_III_D_SCHEMES:paper11-statement-packet; original exposure and exact earlier/final version scope retained.]. Outcome: All hypotheses and explicit failures pass. A3 needs no augmentation; B correctly adds it. No component-finiteness needed except Hilbert and finite-projective clauses. Source-aware, not blind. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: Pinned Stacks00HC,00HI,00M6,05CF,00NX complete units and proofs [Original event type: primary-source-reading; original identity: E:VOL_III_D_SCHEMES:paper11-statement-packet; original exposure and exact earlier/final version scope retained.]. Outcome: Exact standard flatness, conormal-Tor, arbitrary projective/direct-summand, and finite locally free inputs verified.05CF replaces section-level00NV for arbitrary projectivity. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_SOURCE_SCOPE.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: Complete687-line TeX, full56-line bibliography source and generated bbl; TeX bcf319ea4be1d25a9ff7e4a03969b1244721dec8582f6d61710a21166ace3846; bib9d391db7a5dc50785e882f258c34cdd320d82140541279954cc7cd4ff220cafd [Original event type: expert-reading; original identity: E:VOL_III_D_SCHEMES:paper11-flatness-projectivity; original exposure and exact earlier/final version scope retained.]. Outcome: All10 numbered units, archive scope and actual credit pass after exposure. Proper-name/acronym protection requested in two internal bibliography titles. Separate blind proof remains unopened. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: Separate complete nine-page rendered-PDF text reading, title through all seven references; PDF8fb3e233d8ffe3165e56e1637dec49678eee3d13931ef19c37ad7f5e46eb24fa [Original event type: newcomer-reading; original identity: E:VOL_III_D_SCHEMES:paper11-flatness-projectivity; original exposure and exact earlier/final version scope retained.]. Outcome: Pass. Three optional clarity edits sent: explicit Theorem B(i), pro-zero invariance across the comparison, and remove unexplained smallest qualifier. Bibliography capitalization fix remains. No page-image inspection or blind-proof exposure claimed. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: TeX bc8687e8057d8c163ae30c662fbe925c5bc69da8a650bb397876dbddda604f29; bib7879153fc678bde871559decb19658e80106832c56a319c1530685f98c4ebfc5; all changed passages and full revised bib read [Original event type: final-targeted-confirmation; original identity: E:VOL_III_D_SCHEMES:paper11-flatness-projectivity; original exposure and exact earlier/final version scope retained.]. Outcome: Pass. Three reader edits, exact EGA special-case wording,0GMT credit, proper-name capitalization and current disclosure checked. Samepage is formatting only. No completed blind-reproof or final page-view claim; parent owns remaining gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: Entire892-line fourteen-unit TeX, full56-line bib and generated bbl; TeX9f241d6195685ee9d638e6eed4c2b7667234a3011ba29e69326485468f6f7a52; bib19c0a29e3f17c05822aa2c0084f2ade33d6390434bb7981adf01b4719722d787 [Original event type: expert-reading-expanded-scope; original identity: E:VOL_III_D_SCHEMES:paper11-flatness-projectivity; original exposure and exact earlier/final version scope retained.]. Outcome: All14 units pass. Four subsequent precision passages checked at8deb68da; reversing only them reproduces complete-read hash. Unsigned archival-hand qualification requested; expanded newcomer pass pending final PDF. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: All eleven final PDF pages, title through all proofs and seven references, read in three complete untruncated returns; PDF 4716bd8790d48f4c995692cde2ba0f4efc76120421f85a1802b48f816d7207b0 [Original event type: newcomer-reading-expanded-scope; original identity: E:VOL_III_D_SCHEMES:paper11-flatness-projectivity; original exposure and exact earlier/final version scope retained.]. Outcome: Pass for all fourteen units. Augmentation, exact polynomial sections, noninjective normalization, arbitrary test modules, target topology, finite flag and cofinal free quotients are explicit. Unsigned archive attribution and dated Deligne credit are distinguished. No page-image inspection claimed. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: Final TeX 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2; full final bib 3ddf5ea5bc1f83c830999d1eb93edc53f1fc542498d86ca6e0b3effe21fbbabd; PDF 4716bd8790d48f4c995692cde2ba0f4efc76120421f85a1802b48f816d7207b0 [Original event type: final-targeted-confirmation-expanded-scope; original identity: E:VOL_III_D_SCHEMES:paper11-flatness-projectivity; original exposure and exact earlier/final version scope retained.]. Outcome: Pass. All three precision fixes, unsigned working-hand qualification, revised title, institutional archive bibliography, samepage wrapper, bibliography hyphenation and disclosure checked. Suzuki exact-source gate remains unresolved; no novelty/nonoverlap or human/formal verification claim. Separate worker full proof still unopened by auditor. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER11_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: Actual complete final eleven-page visual inspection and clean final build imported from the parent record; this is not a page-image inspection by the integrator. Outcome: Parent publication gate passed22:02:15UTC at source 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2 and PDF 4716bd8790d48f4c995692cde2ba0f4efc76120421f85a1802b48f816d7207b0. All fourteen printed units are in scope. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/flatness_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: One preserved composite statement-only reconstruction of A/B/C and their five examples, with the independently obtained nilpotent-local arbitrary-rank R-linear cofinal-free-quotient Lemma5.5. Only the designated statement packet was opened before preservation; no source proof or literature was opened. This is one same-model reconstruction event shared by the applicable units, not nine independent workers or nine separate reconstructions. Outcome: Pass in exactly the preserved assertion/example and Lemma5.5 scopes. No separate blind verification of the final polynomial/normalized-lift units or the final named strict-projectivity corollary is inferred. No human or formal verification. Record: the run&#x27;s checks/records/flatness_blind/VOL_III_D_SCHEMES_11_reconstruction_original.md ; checks/records/flatness_blind/VOL_III_D_SCHEMES_11_check_event.json.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/flatness_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-graded-flatness-classification]] Scope: One separate internal audit of the preserved statement-only reconstruction, including all supplied assertions/examples and the exact cofinal-free-quotient Lemma5.5. It used the same worker&#x27;s own proof and the parent&#x27;s request to scrutinize that lemma, with no source-paper or literature exposure. It is a same-model self-audit, not a new independent reconstruction. Outcome: Pass in exactly the preserved assertion/example and Lemma5.5 scopes. No separate blind verification of the final polynomial/normalized-lift units or the final named strict-projectivity corollary is inferred. No human or formal verification. Record: the run&#x27;s checks/records/flatness_blind/VOL_III_D_SCHEMES_11_reconstruction_audit.md ; checks/records/flatness_blind/VOL_III_D_SCHEMES_11_check_event.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Followed: psi injective from u_0 = id; base change and composition of flatness; the direct summands A tensor C_0 and A_0 tensor C; for C flat over B, I = I^2 with I homogeneous and I_0 = 0 forces I = 0 by degree induction, and then a tensor 1 - 1 tensor phi psi(a) in the kernel of the injective v_u gives A_+ = 0.</li></ul></details></article>
+<p>This proves the second and third implications asked for on scan 098
+and replaces the first by its exact boundary. Even when every
+component is finite free, flatness of <span class="math inline">\(A\)</span> over <span class="math inline">\(K\)</span> does not imply
+flatness of <span class="math inline">\(C\)</span> over <span class="math inline">\(B\)</span>: the dual numbers over <span class="math inline">\(\mathbf F_2\)</span> give
+an example in Section <a class="ref" href="#s-3">3</a>.
+The injectivity and componentwise assertions restore the positive
+claims on scans 097–098. They are elementary consequences of the
+decomposition, rather than new general flatness criteria.</p>
+<p>The related assertions about changing <span class="math inline">\(u\)</span> require a further
+hypothesis. Say that the two algebra maps are
+<em>compatible with the augmentation</em> if
+<span class="anchor" id="eq-2"></span><span class="math display">\[\varphi\psi(A_+)=0.\tag{2}\]</span>
+This condition is not written in the diagram on scan 096.</p>
+<article class="stmt maintheorem" id="WB-0035.002"><p class="sh"><a class="num" href="#WB-0035.002">Theorem B</a> <span class="ttl">(Sections and the Hilbert-series test)</span>. <a class="tag" href="../../t/WB-0035.002/index.html" title="permanent address of this statement">WB-0035.002</a></p><div class="st it">
+<p>In the graded setting above, suppose <a class="ref" href="#eq-2">(2)</a> holds,
+without initially assuming <span class="math inline">\(v_u\)</span> bijective.</p>
+<ol class="l-romanp">
+<li><p><span class="math inline">\(\ker\varphi=\psi(A_+)B\)</span> if and only if <span class="math inline">\(v_u\)</span> is surjective.</p></li>
+<li><p>If <span class="math inline">\(v_u\)</span> is bijective for one graded <span class="math inline">\(K\)</span>-linear section,
+it is bijective for every such section.</p></li>
+<li><p>Suppose all <span class="math inline">\(A_n,B_n,C_n\)</span> are finite projective over <span class="math inline">\(K\)</span>,
+and <span class="math inline">\(v_u\)</span> is surjective. For <span class="math inline">\(x\in\Spec K\)</span>, put
+<span class="math display">\[P_{D,x}(T)=\sum_{n\geq0}
+ \dim_{\kappa(x)}(D_n\otimes_K\kappa(x))T^n
+ \quad(D=A,B,C).\]</span>
+Then <span class="math inline">\(P_{B,x}\leq P_{A,x}P_{C,x}\)</span> coefficientwise.
+The map <span class="math inline">\(v_u\)</span> is bijective if and only if equality holds for
+every <span class="math inline">\(x\)</span>. If <span class="math inline">\(K\)</span> is local, equality at its closed point suffices.</p></li>
+</ol>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-graded-section-hilbert]] Scope: Complete generated standalone statement and proof read after source exposure. The augmentation equation is explicit. The kernel argument decreases degree, and the section-change operator is locally nilpotent on each total degree even when components have infinite rank. Hilbert inequalities and equality tests require an existing surjection and finite projectivity. The all-prime test and local closed-point test have exactly their stated hypotheses. Hilbert series is defined in the unit. Outcome: Passed in the stated scope. Final unit SHA256 d59145adf4e2597383fcb6886f0bb41cae15a8f374941a3c0477dce65426205b. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/algebra/theorem-graded-section-hilbert.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Theorem B [E:VOL_III_D_SCHEMES:theorem-graded-section-hilbert]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B] Followed: (i) degree induction, and phi v_u = epsilon_A tensor id under augmentation compatibility; (ii) w = 1 + N with N strictly lowering the C-degree, nilpotent in each total degree; (iii) a degreewise surjection of finite projective modules with equal ranks at every point is an isomorphism, and over a local K the closed point suffices by Nakayama.</li></ul></details></article>
+<p>Part (i) corrects the proposed kernel criterion on scan 096;
+part (ii) answers the question in the margin of scan 097;
+part (iii) gives the Hilbert-series test with its necessary
+surjectivity hypothesis. Section <a class="ref" href="#s-4">4</a> proves
+that omitting these hypotheses makes the corresponding statements
+false. In particular, over a field, the two algebra sections
+<span class="math inline">\(t\mapsto t\)</span> and <span class="math inline">\(t\mapsto x\)</span> of
+<span class="math inline">\(K[x,t]\to K[t]\)</span>, <span class="math inline">\(x,t\mapsto t\)</span>, give different answers to
+bijectivity in <a class="ref" href="#eq-1">(1)</a>. Every graded piece in that
+example is finite free.</p>
+<p>For the local question, let <span class="math inline">\((A,\mathfrak m)\to(B,\mathfrak n)\)</span>
+be a local homomorphism and give a <span class="math inline">\(B\)</span>-module <span class="math inline">\(M\)</span> its
+<span class="math inline">\(\mathfrak n\)</span>-adic topology. The definition of formal projectivity
+over the <span class="math inline">\(\mathfrak m\)</span>-adically topologized ring <span class="math inline">\(A\)</span> is the
+following: for every open ideal <span class="math inline">\(J\subset A\)</span>, every surjection
+<span class="math inline">\(P\twoheadrightarrow Q\)</span> of discrete <span class="math inline">\(A/J\)</span>-modules, and every
+continuous <span class="math inline">\(A\)</span>-linear map <span class="math inline">\(M\to Q\)</span>, there is a continuous
+<span class="math inline">\(A\)</span>-linear lift <span class="math inline">\(M\to P\)</span>. This is <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.2.1">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>,
+Definition 19.2.1</a> (<a href="#bib-EGAIVone">Grothendieck and Dieudonné, 1964</a>). The modules <span class="math inline">\(P,Q\)</span> can be
+arbitrarily large.</p>
+<article class="stmt maintheorem" id="WB-0035.003"><p class="sh"><a class="num" href="#WB-0035.003">Theorem C</a> <span class="ttl">(Deligne’s formal-projectivity criterion)</span>. <a class="tag" href="../../t/WB-0035.003/index.html" title="permanent address of this statement">WB-0035.003</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,\mathfrak m)\to(B,\mathfrak n)\)</span> be a local homomorphism
+of Noetherian local rings and let <span class="math inline">\(M\)</span> be a finite <span class="math inline">\(B\)</span>-module.
+Give <span class="math inline">\(A\)</span> its <span class="math inline">\(\mathfrak m\)</span>-adic topology and <span class="math inline">\(M\)</span> its
+<span class="math inline">\(\mathfrak n\)</span>-adic topology. Then <span class="math inline">\(M\)</span> is formally projective
+over <span class="math inline">\(A\)</span> if and only if it is flat over <span class="math inline">\(A\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem C [E:VOL_III_D_SCHEMES:theorem-target-adic-formal-projectivity]] Scope: Complete generated standalone statement and proof read after source exposure. The source m-adic and target n-adic topologies and the full lifting property for all open source ideals and arbitrary discrete quotient modules are included. The positive proof cites the external Paper VII continuous-Ext criterion. The converse uses all source powers, arbitrary vector targets, natural Ext–Tor identification, the uniform identity-class lemma, target-adic Artin–Rees on finite B-terms and local Nakayama. Only the pro-zero lemma is an internal unit dependency; no current graded theorem is used. Outcome: Passed in the stated scope. Final unit SHA256 e6db3ca32fce07c48fa3781b9ce3988098d1d88ac19159d075790788cf15a8a3. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/more-algebra/theorem-target-adic-formal-projectivity.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Theorem C [E:VOL_III_D_SCHEMES:theorem-target-adic-formal-projectivity]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem C] Followed: reduction to Artinian A (formal projectivity and flatness both tested on the M/m^sM; Stacks 0523); the continuous Ext criterion (formal projectivity iff the colimit of Ext^1(M/n^rM, N) vanishes for all N); the m-adic filtration reduces to k-vector spaces; Ext^1(X, N) = Hom_k(Tor_1(X, k), N); Lemma 5.1 makes the Tor system pro-zero; Artin-Rees over B (Stacks 0EGU) compares it with H/n^rH for H = Tor_1^A(M, k); Nakayama and the local criterion (Stacks 00MK).</li></ul></details></article>
+<p>This is Deligne’s proposition and proof outline on scans 064–065,
+with the uniform-vanishing step written explicitly. His letter
+points to <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.7.1.1">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.7.1.1</a>, as a special case.
+That argument obtains strict formal projectivity from regularity
+of the closed fibre, deduced there from its formal smoothness.
+Theorem C requires
+neither a regular closed fibre nor completeness. It does not
+identify the <span class="math inline">\(\mathfrak n\)</span>-adic topology with the
+<span class="math inline">\(\mathfrak mB\)</span>-adic topology; those topologies can differ.
+Corollary <a class="ref" href="#WB-0035.014">5.3</a> gives a
+constructive strengthening: suitable open <span class="math inline">\(A\)</span>-submodule quotients
+are free over the Artinian quotients of <span class="math inline">\(A\)</span>. This proves strict
+formal projectivity as defined in <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.2.3">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.2.3</a>,
+without requiring these open submodules to be <span class="math inline">\(B\)</span>-submodules.</p>
+<h3 id="s-credit-and-context">Credit and context</h3>
+<p>The graded questions, the proposed section criterion and the
+Hilbert-series argument occur on unsigned pages in the
+Grothendieck archive. Their placement there does not by itself
+identify the working hand. The local theorem and
+its route through Ext, Tor and Artin–Rees are Deligne’s. Our
+contribution is the complete exposition of these assertions at
+their stated scope, the explicit counterexamples, the polynomial
+corollary of scan 099 with its hypotheses and normalization
+made explicit, and the quantifier check in Deligne’s
+passage from Ext to pro-Tor. The cofinal-quotient argument in
+Section 5 also gives a constructive proof of the implication
+from flatness to formal projectivity, with the stronger
+strict-projectivity conclusion.
+No priority claim is made for these elementary deductions.</p>
+<p>The flatness facts used in Theorem A are base change and
+composition of flat maps, Stacks, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00HI">00HI</a> and 00HC.
+For Theorem B, finite projectivity is used through the equivalent
+finite locally free description, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00NX">00NX</a>. Theorem C uses the
+local criterion for flatness, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MK">00MK</a>, its reduction modulo all
+powers, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0523">0523</a>, and the Artin–Rees comparison of homology
+systems, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0EGU">0EGU</a> (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>). These known theorems are used
+with their exact hypotheses and are not reproved.</p>
+<p>Paper VII, Theorem B(i), treats preservation of formal
+projectivity under a square-zero extension and proves the
+continuous Ext criterion used below (<a href="#bib-VolumeVII">Cohomology and motives IV: schemes, 2026b</a>).
+Paper IX, Theorem A, treats the associated comparison of pro-Tor
+systems (<a href="#bib-VolumeIX">Cohomology and motives IV: schemes, 2026a</a>). Here the
+finite complex is formed directly over the target ring, so it
+applies to its maximal-ideal topology. The difference in topology
+is part of the mathematical statement.</p>
+<p>As a recent neighbouring use of graded base change, the
+characteristic-zero section of OpenAI’s <em>Artinian
+Lex-Plus-Powers Betti Theorem</em> uses a finitely generated
+coefficient field, extension of scalars and faithful-flat
+descent of regular sequences (<a href="#bib-OpenAI2026Artinian">OpenAI, 2026</a>).
+Theorem B isolates a more elementary issue that arises before a
+numerical Hilbert comparison can detect an isomorphism:
+the comparison map must already be surjective. We use no
+Lex-Plus-Powers assertion here.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The graded decomposition gives <span class="math inline">\(B\)</span> as an induced <span class="math inline">\(A\)</span>-module.
+Base change along <span class="math inline">\(A\to K\)</span> recovers <span class="math inline">\(C\)</span>, and the degree-zero
+summands recover <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> as <span class="math inline">\(K\)</span>-module retracts of <span class="math inline">\(B\)</span>.
+These observations explain the first two flatness equivalences
+and the componentwise statements. The last equivalence uses a
+different fact: a flat quotient has zero conormal module. A
+homogeneous ideal with no degree-zero part cannot equal its
+square unless it vanishes. Nonnegative grading is essential to
+that induction.</p>
+<p>Augmentation compatibility makes <span class="math inline">\(\varphi v_u\)</span> the projection
+onto the summand <span class="math inline">\(K\otimes C\)</span>. A change of section then changes
+the inverse decomposition by an operator that strictly lowers
+the <span class="math inline">\(C\)</span>-degree. Its geometric-series inverse is finite in every
+total degree. No finite generation is needed for this argument.
+Finite projectivity enters only when equal Hilbert coefficients
+are used to turn an existing surjection into an isomorphism.</p>
+<p>For the local theorem, first reduce the source ring modulo all
+powers of its maximal ideal. Over an Artinian source, formal
+projectivity is the vanishing of a filtered colimit of Ext groups
+against every module. A finite filtration reduces the test
+modules to residue-field vector spaces. Duality identifies their
+Ext groups with Hom out of Tor. Testing against the entire Tor
+space and its identity map makes the vanishing uniform. Finally,
+Artin–Rees compares this pro-Tor system with the reductions of
+one finite module. Nakayama’s lemma and the local flatness
+criterion finish the proof. Finiteness over <span class="math inline">\(B\)</span>, rather than
+over <span class="math inline">\(A\)</span>, is exactly what makes that last module finite.</p>
+<p>For the strict form, work over a local base with nilpotent maximal
+ideal. Artin–Rees supplies a finite sequence of target-adic
+neighbourhoods. A residue-field basis adapted to their images
+lifts to a basis of the flat module. The span of the chosen
+deep basis vectors has free quotient; repeated Artin–Rees
+reduction makes this span open after finitely many steps.
+Applying this construction to the Artinian quotients of the
+original base gives the required cofinal free quotients.</p>
+<h2 id="s-3"><span class="n">3</span> The graded flatness classification</h2>
+<p>This section proves Theorem A and exhibits the failed implication
+in the first flatness question on scan 098.</p>
+<div class="proof">
+<p><em>Proof of Theorem A.</em>
+The degree-zero component of <span class="math inline">\(u\)</span> is the identity of <span class="math inline">\(K\)</span>, since
+<span class="math inline">\(\varphi_0\)</span> is the identity. Thus the restriction of <span class="math inline">\(v_u\)</span> to
+<span class="math inline">\(A\otimes_K C_0=A\)</span> is <span class="math inline">\(\psi\)</span>, and <span class="math inline">\(\psi\)</span> is injective.</p>
+<p>By hypothesis <span class="math inline">\(B\simeq A\otimes_K C\)</span> as an <span class="math inline">\(A\)</span>-module. If <span class="math inline">\(C\)</span>
+is <span class="math inline">\(K\)</span>-flat, base change makes <span class="math inline">\(B\)</span> flat over <span class="math inline">\(A\)</span>. Conversely,
+base change of an <span class="math inline">\(A\)</span>-flat <span class="math inline">\(B\)</span> along the augmentation <span class="math inline">\(A\to K\)</span>
+gives the flat <span class="math inline">\(K\)</span>-module
+<span class="math display">\[K\otimes_A B\simeq K\otimes_A(A\otimes_K C)\simeq C.\]</span>
+This uses Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00HI">00HI</a>. If both <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> are <span class="math inline">\(K\)</span>-flat,
+the same base change and composition of flatness, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00HC">00HC</a>,
+show that <span class="math inline">\(A\otimes_K C\)</span> is <span class="math inline">\(K\)</span>-flat. Conversely,
+<span class="math inline">\(A\otimes_K C_0\)</span> and <span class="math inline">\(A_0\otimes_K C\)</span> are direct summands
+of <span class="math inline">\(A\otimes_K C\)</span> as <span class="math inline">\(K\)</span>-modules, so their flatness follows
+from that of <span class="math inline">\(B\)</span>.</p>
+<p>More precisely, in each degree
+<span class="anchor" id="eq-3"></span><span class="math display">\[B_n\simeq\bigoplus_{i+j=n} A_i\otimes_K C_j.\tag{3}\]</span>
+The two endpoint summands are <span class="math inline">\(A_n\)</span> and <span class="math inline">\(C_n\)</span> when <span class="math inline">\(n&gt;0\)</span>,
+and the degree-zero statement is <span class="math inline">\(K\simeq K\otimes_K K\)</span>.
+Direct summands preserve each of flatness, projectivity and
+finite projectivity. Conversely, tensor products of two flat
+modules are flat; tensor products of two projective modules
+are projective, since each is a direct summand of a free
+module; and in the finite projective case the free modules
+can be taken finite. The sum in <a class="ref" href="#eq-3">(3)</a>
+is finite. Applying these standard module properties gives all
+three componentwise equivalences. The projective descriptions
+are Stacks, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?05CF">05CF</a> and 00NX.</p>
+<p>It remains to determine when <span class="math inline">\(C\)</span> is <span class="math inline">\(B\)</span>-flat. Set
+<span class="math inline">\(I=\ker\varphi\)</span>. Since <span class="math inline">\(\varphi\)</span> is split surjective, <span class="math inline">\(C=B/I\)</span>;
+the ideal <span class="math inline">\(I\)</span> is homogeneous and <span class="math inline">\(I_0=0\)</span>. Flatness of <span class="math inline">\(C\)</span>
+would make <span class="math inline">\(I\otimes_B C\to B\otimes_B C\)</span> injective.
+This map is zero, so <span class="math inline">\(I/I^2=0\)</span>, equivalently <span class="math inline">\(I=I^2\)</span>.
+The same calculation is the conormal form of Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00M6">00M6</a>.
+In degree one, <span class="math inline">\((I^2)_1=0\)</span>, so <span class="math inline">\(I_1=0\)</span>. If <span class="math inline">\(I_d=0\)</span> for
+<span class="math inline">\(d&lt;n\)</span>, every product contributing to <span class="math inline">\((I^2)_n\)</span> has two
+positive degrees less than <span class="math inline">\(n\)</span>, and is zero. Induction gives
+<span class="math inline">\(I=0\)</span>. Thus <span class="math inline">\(\varphi\)</span> is an isomorphism and <span class="math inline">\(u=\varphi^{-1}\)</span>.</p>
+<p>For <span class="math inline">\(a\in A_n\)</span> with <span class="math inline">\(n&gt;0\)</span>, set <span class="math inline">\(c=\varphi\psi(a)\in C_n\)</span>.
+Then
+<span class="math display">\[v_u(a\otimes1-1\otimes c)=\psi(a)-u(c)=0.\]</span>
+The two terms lie in distinct direct summands of
+<a class="ref" href="#eq-3">(3)</a>. Injectivity of <span class="math inline">\(v_u\)</span> therefore
+gives <span class="math inline">\(a=0\)</span>. Hence <span class="math inline">\(A=K\)</span>. Conversely, if <span class="math inline">\(A=K\)</span>, then <span class="math inline">\(v_u=u\)</span>
+is an isomorphism and <span class="math inline">\(\varphi=u^{-1}\)</span>; consequently <span class="math inline">\(C\)</span> is
+free of rank one as a <span class="math inline">\(B\)</span>-module.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0035.004"><p class="sh"><a class="num" href="#WB-0035.004">Example 3.1</a> <span class="ttl">(A good decomposition with a nonflat quotient)</span>. <a class="tag" href="../../t/WB-0035.004/index.html" title="permanent address of this statement">WB-0035.004</a></p><div class="st">
+<p>Let <span class="math inline">\(K=\mathbf F_2\)</span>, <span class="math inline">\(A=B=K[e]/(e^2)\)</span> with <span class="math inline">\(e\)</span> in degree one,
+<span class="math inline">\(C=K\)</span>, <span class="math inline">\(\psi=\mathrm{id}\)</span>, <span class="math inline">\(\varphi(e)=0\)</span>, and <span class="math inline">\(u\)</span> the
+constant section. Then <span class="math inline">\(v_u:A\otimes_K K\to A\)</span> is an
+isomorphism. All graded pieces are finite free: their ranks
+are <span class="math inline">\(1,1,0,\ldots\)</span> for <span class="math inline">\(A,B\)</span> and <span class="math inline">\(1,0,0,\ldots\)</span> for <span class="math inline">\(C\)</span>.
+Nevertheless <span class="math inline">\(C\)</span> is not flat over <span class="math inline">\(B\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 2 computation or formal certificate, 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 3.1 [E:VOL_III_D_SCHEMES:example-graded-dual-number-nonflat]] Scope: Complete generated standalone statement and proof read after source exposure. All F2 dual-number maps, grading, section and comparison are explicit. The quotient is not flat because tensoring the inclusion of the square-zero ideal gives a zero map with nonzero source. All graded components and the bijective comparison satisfy the stated good conditions. Outcome: Passed in the stated scope. Final unit SHA256 a99e7d8304ac019489d4eab21d0bf69a7f638506b26c61ac0fc2a41668c3628a. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/algebra/example-graded-dual-number-nonflat.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Example 3.1 [E:VOL_III_D_SCHEMES:example-graded-dual-number-nonflat]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Example 3.1 [E:VOL_III_D_SCHEMES:example-graded-dual-number-nonflat]] Scope: Parent independent exact implementation of the four finite dual-number diagrams, ring axioms, balanced tensor map and degree ranks. These finite checks cover only E,K,H,Q. They are not a proof of general theorems or a computation of the polynomial example. Outcome: PASS at recorded run time21:14:42UTC; program SHA256 beae4e81d6426c76d30029e2c97c5719b198b2ba313e27d5956d53a5a9a70799. This is an exact finite computation, not proof-assistant verification. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_finite_checks.json.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Example 3.1 [E:VOL_III_D_SCHEMES:example-graded-dual-number-nonflat]] Scope: Parent actual rerun of the attached algebra_finite_checks.py, with exit0 and preserved standard output. These finite checks cover only E,K,H,Q. They are not a proof of general theorems or a computation of the polynomial example. Outcome: PASS at recorded run time21:14:42UTC; program SHA256 bfbe2ced0a21613bd1f4e64f2e0cb3d8d667314c47006cc04092cab339fb74c0. This is an exact finite computation, not proof-assistant verification. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_finite_checks.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 3.1] Checked: I/I^2 = (e) is one-dimensional and maps to zero in C.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(I=(e)\)</span>. The injection <span class="math inline">\(I\hookrightarrow B\)</span> becomes
+<span class="math display">\[I\otimes_B C=I/I^2\longrightarrow B\otimes_B C=C.\]</span>
+Its source is one-dimensional over <span class="math inline">\(K\)</span> and its target image is
+zero, because <span class="math inline">\(e\)</span> maps to zero in <span class="math inline">\(C\)</span>. Thus tensoring with <span class="math inline">\(C\)</span>
+does not preserve this injection. This checks the proposed
+implication under even the finite-projective good conditions.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Sections, kernels and Hilbert series</h2>
+<p>This section proves the corrected section criterion and shows
+which hypotheses each archival assertion needs.</p>
+<div class="proof">
+<p><em>Proof of Theorem B.</em>
+Assume first <span class="math inline">\(\ker\varphi=\psi(A_+)B\)</span>. For <span class="math inline">\(b\in B_n\)</span>,
+the difference <span class="math inline">\(b-u\varphi(b)\)</span> lies in this kernel. Taking
+homogeneous components, write it as a finite sum
+<span class="math inline">\(\sum_j\psi(a_j)b_j\)</span> with <span class="math inline">\(\deg a_j&gt;0\)</span> and
+<span class="math inline">\(\deg b_j&lt;n\)</span>. In degree zero the map <span class="math inline">\(v_u\)</span> is the identity.
+Induction on <span class="math inline">\(n\)</span> expresses each <span class="math inline">\(b_j\)</span> as an image of <span class="math inline">\(v_u\)</span>,
+and its <span class="math inline">\(A\)</span>-linearity expresses <span class="math inline">\(b\)</span> as such an image too.
+Thus <span class="math inline">\(v_u\)</span> is surjective.</p>
+<p>Conversely, by augmentation compatibility,
+<span class="anchor" id="eq-4"></span><span class="math display">\[\varphi v_u=(\epsilon_A\otimes\mathrm{id}_C):
+ A\otimes_K C\longrightarrow C,\tag{4}\]</span>
+where <span class="math inline">\(\epsilon_A:A\to K\)</span> is the augmentation. If <span class="math inline">\(v_u\)</span> is
+surjective and <span class="math inline">\(b\in\ker\varphi\)</span>, choose <span class="math inline">\(z\)</span> with <span class="math inline">\(v_u(z)=b\)</span>.
+Equation <a class="ref" href="#eq-4">(4)</a> says the <span class="math inline">\(A_0\otimes C\)</span>
+component of <span class="math inline">\(z\)</span> is zero. All its other components have
+positive <span class="math inline">\(A\)</span>-degree, so <span class="math inline">\(b\in\psi(A_+)B\)</span>. The reverse
+inclusion follows from <a class="ref" href="#eq-2">(2)</a>. This proves (i).</p>
+<p>For (ii), suppose <span class="math inline">\(v_u\)</span> is bijective and let <span class="math inline">\(u'\)</span> be another
+graded section. Put <span class="math inline">\(w=v_u^{-1}v_{u'}=1+N\)</span>, an <span class="math inline">\(A\)</span>-linear
+endomorphism of <span class="math inline">\(A\otimes_K C\)</span>. For a homogeneous <span class="math inline">\(c\in C_j\)</span>,
+the difference <span class="math inline">\(u'(c)-u(c)\)</span> belongs to <span class="math inline">\(\ker\varphi\)</span>.
+By <a class="ref" href="#eq-4">(4)</a>, its inverse image under <span class="math inline">\(v_u\)</span> has
+only positive <span class="math inline">\(A\)</span>-degrees, hence only <span class="math inline">\(C\)</span>-degrees less than <span class="math inline">\(j\)</span>.
+<span class="math inline">\(A\)</span>-linearity then shows that <span class="math inline">\(N\)</span> strictly lowers <span class="math inline">\(C\)</span>-degree
+on every summand <span class="math inline">\(A_i\otimes C_j\)</span>. On total degree <span class="math inline">\(n\)</span>,
+<span class="math inline">\(N^{n+1}=0\)</span>. The inverse of <span class="math inline">\(1+N\)</span> in that degree is
+<span class="math inline">\(1-N+N^2-\cdots+(-N)^n\)</span>. The inverses in all degrees give
+a graded inverse, proving that <span class="math inline">\(v_{u'}\)</span> is bijective.</p>
+<p>For (iii), the map in each degree is a surjection from the
+finite projective module on the right of
+<a class="ref" href="#eq-3">(3)</a> onto <span class="math inline">\(B_n\)</span>. Tensoring with
+<span class="math inline">\(\kappa(x)\)</span> preserves surjectivity and gives the asserted
+inequality of dimensions. If equality holds, the surjection
+splits because <span class="math inline">\(B_n\)</span> is projective. Its kernel is a finite
+projective direct summand of the source and has rank zero
+at every prime, so is zero by the finite locally free
+description, Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00NX">00NX</a>. Thus every <span class="math inline">\(v_{u,n}\)</span> is an
+isomorphism. The converse follows by taking dimensions.
+When <span class="math inline">\(K\)</span> is local, equality at its closed point says that
+this finite kernel has zero residue module; Nakayama’s
+lemma already makes it zero. This proves the last assertion.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0035.005"><p class="sh"><a class="num" href="#WB-0035.005">Corollary 4.1</a> <span class="ttl">(The degree-one form of the kernel criterion)</span>. <a class="tag" href="../../t/WB-0035.005/index.html" title="permanent address of this statement">WB-0035.005</a></p><div class="st it">
+<p>In the graded setting of Section 1, suppose <span class="math inline">\(A\)</span> is generated
+as a <span class="math inline">\(K\)</span>-algebra by <span class="math inline">\(A_1\)</span>. Then <span class="math inline">\(\ker\varphi=\psi(A_+)B\)</span>
+if and only if <span class="math inline">\(\ker(\varphi_1)=\psi(A_1)\)</span> and the ideal
+<span class="math inline">\(\ker\varphi\)</span> is generated by its degree-one part.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 4.1 [E:VOL_III_D_SCHEMES:corollary-graded-degree-one-kernel]] Scope: Complete generated standalone statement and proof read after source exposure. The full diagram, degree-one generation premise and kernel ideal are restated. Generation of A by A1 identifies A+B with the ideal generated by its degree-one image. Equality of degree-one kernels plus generation is exactly equivalent to whole kernel equality. No augmentation equation or bijective comparison is assumed. Outcome: Passed in the stated scope. Final unit SHA256 f6df9340a4ad0e87cf17230dd8ba69c649392f4867795cca573d6b2b98a53be6. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; stacks_units/algebra/corollary-graded-degree-one-kernel.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Corollary 4.1 [E:VOL_III_D_SCHEMES:corollary-graded-degree-one-kernel]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 4.1] Checked: psi(A_+)B = psi(A_1)B when A is generated in degree one, and its degree-one part is psi(A_1).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Generation of <span class="math inline">\(A\)</span> in degree one gives
+<span class="math inline">\(\psi(A_+)B=\psi(A_1)B\)</span>. The degree-one component of this
+ideal is exactly <span class="math inline">\(\psi(A_1)\)</span>, since <span class="math inline">\(B_0=K\)</span> and <span class="math inline">\(B\)</span> has
+no negative degrees. The kernel equality therefore implies
+both conditions. Conversely, those two conditions give
+<span class="math inline">\(\ker\varphi=\ker(\varphi_1)B=\psi(A_1)B=\psi(A_+)B\)</span>.
+This proves the marginal refinement on scan 096; it needs
+no additional compatibility assumption.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0035.006"><p class="sh"><a class="num" href="#WB-0035.006">Example 4.2</a> <span class="ttl">(Surjectivity without the kernel equality)</span>. <a class="tag" href="../../t/WB-0035.006/index.html" title="permanent address of this statement">WB-0035.006</a></p><div class="st">
+<p>Without augmentation compatibility, Theorem B(i) fails. Take
+<span class="math inline">\(K=\mathbf F_2\)</span>, <span class="math inline">\(A=B=C=K[e]/(e^2)\)</span>, and let both maps
+and the section be the identity. Then <span class="math inline">\(v_u\)</span> is surjective
+but <span class="math inline">\(\ker\varphi\ne\psi(A_+)B\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 4.2 [E:VOL_III_D_SCHEMES:example-graded-kernel-missing-augmentation]] Scope: Complete generated standalone statement and proof read after source exposure. The identical dual-number maps and multiplication comparison are explicit. Comparison is surjective, its required kernel equality fails since ker(phi)=0 but psi(A+)B is nonzero. The omitted augmentation condition is precisely what fails. Outcome: Passed in the stated scope. Final unit SHA256 fc3ff80ca9599bbe1a36b8c0ed0c11b87e7472291677944abd0e54e76b40957e. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/algebra/example-graded-kernel-missing-augmentation.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Example 4.2 [E:VOL_III_D_SCHEMES:example-graded-kernel-missing-augmentation]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 4.2] Checked: the multiplication map is surjective while ker phi = 0 and psi(A_+)B = (e).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Here <span class="math inline">\(v_u\)</span> is multiplication, which is surjective because
+<span class="math inline">\(1\otimes b\)</span> maps to <span class="math inline">\(b\)</span>. On the other hand,
+<span class="math inline">\(\ker\varphi=0\)</span>, whereas <span class="math inline">\(\psi(A_+)B=(e)\ne0\)</span>.
+The omitted condition would have required <span class="math inline">\(e\)</span> to map to zero
+under <span class="math inline">\(\varphi\psi\)</span>; it maps to itself.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0035.007"><p class="sh"><a class="num" href="#WB-0035.007">Example 4.3</a> <span class="ttl">(A change of algebra section destroys bijectivity)</span>. <a class="tag" href="../../t/WB-0035.007/index.html" title="permanent address of this statement">WB-0035.007</a></p><div class="st">
+<p>Let <span class="math inline">\(K\)</span> be a field, <span class="math inline">\(A=K[x]\)</span>, <span class="math inline">\(B=K[x,t]\)</span>, <span class="math inline">\(C=K[t]\)</span>, with
+each variable in degree one. Put <span class="math inline">\(\psi(x)=x\)</span> and
+<span class="math inline">\(\varphi(x)=\varphi(t)=t\)</span>. Both <span class="math inline">\(u(t)=t\)</span> and <span class="math inline">\(u'(t)=x\)</span>
+are graded algebra sections of <span class="math inline">\(\varphi\)</span>. The map <span class="math inline">\(v_u\)</span>
+is an isomorphism, but <span class="math inline">\(v_{u'}\)</span> is neither injective nor
+surjective. Every graded component is finite free over <span class="math inline">\(K\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0035.010">Corollary 4.6</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 4.3 [E:VOL_III_D_SCHEMES:example-graded-section-dependence]] Scope: Complete generated standalone statement and proof read after source exposure. Both polynomial sections really split phi with x,t mapping to t. One comparison is a polynomial isomorphism; the other identifies two independent variables and has image K[x], missing t. The field hypothesis, grading and finite-free components are explicit. Outcome: Passed in the stated scope. Final unit SHA256 0d4be5a974d146f722724931a6d9a9af87b68450cd0445fa9fe8b16d928740fb. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/algebra/example-graded-section-dependence.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Example 4.3 [E:VOL_III_D_SCHEMES:example-graded-section-dependence]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 4.3] Checked: X, T -&gt; x, t is an isomorphism; X, T -&gt; x, x has image K[x] and kernel containing X - T.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Identify <span class="math inline">\(A\otimes_K C\)</span> with <span class="math inline">\(K[X,T]\)</span>. The first map sends
+<span class="math inline">\(X\)</span> to <span class="math inline">\(x\)</span> and <span class="math inline">\(T\)</span> to <span class="math inline">\(t\)</span>, and is the usual polynomial
+isomorphism. The second sends both <span class="math inline">\(X\)</span> and <span class="math inline">\(T\)</span> to <span class="math inline">\(x\)</span>.
+Its image is <span class="math inline">\(K[x]\)</span>, which omits <span class="math inline">\(t\)</span>, and its kernel contains
+the nonzero polynomial <span class="math inline">\(X-T\)</span>. Each section is a right inverse
+because <span class="math inline">\(\varphi(x)=\varphi(t)=t\)</span>. In total degree <span class="math inline">\(n\)</span>, the
+dimensions of <span class="math inline">\(A_n,C_n\)</span> are one and that of <span class="math inline">\(B_n\)</span> is <span class="math inline">\(n+1\)</span>.
+Thus finite projectivity does not repair section independence
+when augmentation compatibility is absent.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0035.008"><p class="sh"><a class="num" href="#WB-0035.008">Example 4.4</a> <span class="ttl">(Splitting gives no Hilbert upper bound)</span>. <a class="tag" href="../../t/WB-0035.008/index.html" title="permanent address of this statement">WB-0035.008</a></p><div class="st">
+<p>Let <span class="math inline">\(K=\mathbf F_2\)</span>, <span class="math inline">\(A=C=K\)</span>, <span class="math inline">\(B=K[e]/(e^2)\)</span>, and use
+the augmentation <span class="math inline">\(B\to C\)</span> and constant inclusions for
+<span class="math inline">\(\psi,u\)</span>. All graded pieces are finite free, but
+<span class="math inline">\(P_B=1+T\)</span> and <span class="math inline">\(P_AP_C=1\)</span>. Hence the coefficientwise upper
+bound fails in degree one.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 4.4 [E:VOL_III_D_SCHEMES:example-graded-splitting-no-hilbert-bound]] Scope: Complete generated standalone statement and proof read after source exposure. The constants/dual-number/constant diagram has an actual split augmentation. In degree one the proposed upper bound is zero whereas B has dimension one. No computation is claimed for a general theorem by this unit reading. Outcome: Passed in the stated scope. Final unit SHA256 18803704305e9b30a7fa45afadd165b74148df91005e467c12820fda927214b0. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/algebra/example-graded-splitting-no-hilbert-bound.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Example 4.4 [E:VOL_III_D_SCHEMES:example-graded-splitting-no-hilbert-bound]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 4.4] Checked: P_B = 1 + T against P_A P_C = 1.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The constant section splits the augmentation. The only
+positive-degree piece in these three algebras is <span class="math inline">\(B_1=Ke\)</span>,
+so the stated Hilbert series follow directly. The map
+<span class="math inline">\(v_u:K\to B\)</span> has image the constants, and is not surjective.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0035.009"><p class="sh"><a class="num" href="#WB-0035.009">Example 4.5</a> <span class="ttl">(Equal Hilbert series give no surjectivity)</span>. <a class="tag" href="../../t/WB-0035.009/index.html" title="permanent address of this statement">WB-0035.009</a></p><div class="st">
+<p>Let <span class="math inline">\(K=\mathbf F_2\)</span>, <span class="math inline">\(A=B=K[e]/(e^2)\)</span>, <span class="math inline">\(C=K\)</span>, and let
+both <span class="math inline">\(\psi:A\to B\)</span> and <span class="math inline">\(\varphi:B\to C\)</span> kill <span class="math inline">\(e\)</span>.
+Use the constant section <span class="math inline">\(u\)</span>. Augmentation compatibility
+holds, all graded pieces are finite free, and
+<span class="math inline">\(P_A=P_B=1+T\)</span>, <span class="math inline">\(P_C=1\)</span>. Nevertheless <span class="math inline">\(v_u\)</span> is not bijective.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 4.5 [E:VOL_III_D_SCHEMES:example-graded-hilbert-equality-no-surjectivity]] Scope: Complete generated standalone statement and proof read after source exposure. Both algebra maps kill e, the section is constants, the Hilbert series agree and augmentation compatibility holds. The comparison has only constants as image, so prior surjectivity cannot be dropped. Outcome: Passed in the stated scope. Final unit SHA256 9b1d3e209a201b581c90e0264a33bd1768c881fdb8648c0eb58dbba3b9322ed3. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/algebra/example-graded-hilbert-equality-no-surjectivity.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Example 4.5 [E:VOL_III_D_SCHEMES:example-graded-hilbert-equality-no-surjectivity]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 4.5] Checked: v_u = psi has image K and kernel Ke while P_A = P_B = 1 + T and P_C = 1.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The map <span class="math inline">\(\psi\)</span> is the composite of augmentation and inclusion
+of constants, so is a graded algebra map. Under
+<span class="math inline">\(A\otimes_K K=A\)</span>, the map <span class="math inline">\(v_u\)</span> is this same <span class="math inline">\(\psi\)</span>.
+It has image <span class="math inline">\(K\subsetneq B\)</span> and kernel <span class="math inline">\(Ke\ne0\)</span>.
+The Hilbert identity therefore does not supply the missing
+surjectivity, even with the other stated hypotheses.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0035.010"><p class="sh"><a class="num" href="#WB-0035.010">Corollary 4.6</a> <span class="ttl">(The polynomial-extension conclusion)</span>. <a class="tag" href="../../t/WB-0035.010/index.html" title="permanent address of this statement">WB-0035.010</a></p><div class="st it">
+<p>Assume augmentation compatibility and let
+<span class="math inline">\(C=K[t_1,\ldots,t_r]\)</span>, with each <span class="math inline">\(t_i\)</span> homogeneous of positive
+degree. The good conditions of Section 1 hold if and only if
+there is a graded <span class="math inline">\(A\)</span>-algebra isomorphism
+<span class="math display">\[A[T_1,\ldots,T_r]\xrightarrow{\sim}B\]</span>
+carrying the constant inclusion to <span class="math inline">\(\psi\)</span> and carrying <span class="math inline">\(\varphi\)</span>
+to the quotient map induced by <span class="math inline">\(A\to K\)</span> and <span class="math inline">\(T_i\mapsto t_i\)</span>.
+With these polynomial generators fixed, such isomorphisms
+correspond exactly to graded algebra sections <span class="math inline">\(C\to B\)</span> of <span class="math inline">\(\varphi\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0035.007">Example 4.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 4.6 [E:VOL_III_D_SCHEMES:corollary-graded-polynomial-extension]] Scope: Complete generated standalone statement and proof read after source exposure. The full augmented connected graded setup and fixed positive variable weights are repeated. A section gives the expected polynomial presentation under good conditions; the converse returns to the originally chosen linear section by the exact section-independence theorem. Presentations correspond to algebra sections. The separate polynomial example supplies the failure without augmentation. Outcome: Passed in the stated scope. Final unit SHA256 82db3317462627dbce1e26886afec11d9f7b3f771dd9100a65325fbdd39fcedd. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; stacks_units/algebra/corollary-graded-polynomial-extension.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Corollary 4.6 [E:VOL_III_D_SCHEMES:corollary-graded-polynomial-extension]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 4.6] Followed: a multiplicative section from homogeneous lifts, bijective by Theorem B(ii), is an A-algebra isomorphism from the polynomial ring; the converse transports the constant section.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Under the good conditions, choose homogeneous lifts <span class="math inline">\(b_i\in B\)</span>
+of the <span class="math inline">\(t_i\)</span>. The map <span class="math inline">\(u_0:C\to B\)</span> defined by <span class="math inline">\(t_i\mapsto b_i\)</span>
+is a graded algebra section. Theorem B(ii) makes <span class="math inline">\(v_{u_0}\)</span>
+bijective. Since <span class="math inline">\(u_0\)</span> is multiplicative and <span class="math inline">\(B\)</span> is commutative,
+<span class="math inline">\(v_{u_0}\)</span> is an <span class="math inline">\(A\)</span>-algebra map. The identification
+<span class="math inline">\(A\otimes_K C=A[T_1,\ldots,T_r]\)</span> gives the required isomorphism,
+and augmentation compatibility gives the required quotient map.
+Conversely, such an isomorphism transports the constant
+polynomial section to a section whose comparison map is
+bijective. Theorem B(ii) then gives bijectivity for the
+initially chosen graded linear section as well.
+The two constructions are inverse because an
+<span class="math inline">\(A\)</span>-algebra map from a polynomial algebra is determined by
+the images of the <span class="math inline">\(T_i\)</span>. This proves Corollary 2 on scan 099
+with its augmentation hypothesis explicit. Example 
+<a class="ref" href="#WB-0035.007">4.3</a> shows that this
+hypothesis cannot be dropped from the quotient diagram.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0035.011"><p class="sh"><a class="num" href="#WB-0035.011">Proposition 4.7</a> <span class="ttl">(Normalizing lifts of indecomposables)</span>. <a class="tag" href="../../t/WB-0035.011/index.html" title="permanent address of this statement">WB-0035.011</a></p><div class="st it">
+<p>Let <span class="math inline">\(\varphi:B\twoheadrightarrow C=K[t_1,\ldots,t_r]\)</span> be
+a surjective map of the connected graded algebras of Section 1,
+with <span class="math inline">\(\deg(t_i)&gt;0\)</span>. Let <span class="math inline">\(\sigma:C_+/C_+^2\to B_+\)</span> be a graded
+<span class="math inline">\(K\)</span>-linear right inverse of the map induced by <span class="math inline">\(\varphi\)</span>.
+Define <span class="math inline">\(u_0:C\to B\)</span> by <span class="math inline">\(u_0(t_i)=\sigma(\overline t_i)\)</span>.
+Then <span class="math inline">\(\theta=\varphi u_0\)</span> is a graded algebra automorphism
+of <span class="math inline">\(C\)</span>, and <span class="math inline">\(u_0\theta^{-1}\)</span> is a graded algebra section of
+<span class="math inline">\(\varphi\)</span>. The map <span class="math inline">\(u_0\)</span> itself need not be a section, and
+the normalization need not be injective as a function of <span class="math inline">\(\sigma\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 4.7 [E:VOL_III_D_SCHEMES:proposition-graded-indecomposable-normalization]] Scope: Complete generated standalone statement and proof read after source exposure. Both positive ideals and the indecomposable quotient are defined. A lift sends each generator to itself plus a decomposable expression in strictly smaller weights, so the induced endomorphism is triangular and invertible over arbitrary K. Composition with its inverse is an algebra section. The weighted x,y example shows raw lifts need not be sections and normalization need not be injective. Outcome: Passed in the stated scope. Final unit SHA256 0cf53fc10eb6f59bf590c0d9cf12be186834ce77b0a75f247ff39fb6292ab01b. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/algebra/proposition-graded-indecomposable-normalization.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Proposition 4.7 [E:VOL_III_D_SCHEMES:proposition-graded-indecomposable-normalization]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 4.7] Checked: theta(t_i) = t_i + p_i with p_i decomposable in lower-degree variables, inverted recursively; the example y -&gt; y + x^2 with deg x = 1, deg y = 2 normalizes to the identity, like the standard lift.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The classes <span class="math inline">\(\overline t_i\)</span> are a homogeneous <span class="math inline">\(K\)</span>-basis of
+<span class="math inline">\(C_+/C_+^2\)</span>. The right-inverse condition gives
+<span class="math inline">\(\theta(t_i)=t_i+p_i\)</span>, where <span class="math inline">\(p_i\in C_+^2\)</span> is homogeneous
+of degree <span class="math inline">\(\deg(t_i)\)</span>. Every monomial in <span class="math inline">\(p_i\)</span> has at least
+two positive-degree factors; each variable occurring in it
+therefore has degree strictly less than <span class="math inline">\(\deg(t_i)\)</span>.
+Order the variables by degree. Recursively replacing
+<span class="math inline">\(t_i\)</span> by <span class="math inline">\(t_i-p_i\)</span> expressed in the already inverted
+lower-degree variables constructs a graded inverse of <span class="math inline">\(\theta\)</span>.
+Both composite substitutions fix every generator, by induction
+on degree, so this is a two-sided inverse over any <span class="math inline">\(K\)</span>.
+It follows that <span class="math inline">\(\varphi u_0\theta^{-1}=\mathrm{id}_C\)</span>.</p>
+<p>For the failure of the unnormalized assertion, take a field <span class="math inline">\(K\)</span>,
+<span class="math inline">\(B=C=K[x,y]\)</span>, <span class="math inline">\(\varphi=\mathrm{id}\)</span>, <span class="math inline">\(\deg x=1\)</span> and
+<span class="math inline">\(\deg y=2\)</span>. The choices <span class="math inline">\(\sigma(\overline x)=x\)</span> and
+<span class="math inline">\(\sigma(\overline y)=y+x^2\)</span> define the required graded
+linear lift. They give <span class="math inline">\(u_0(x)=x\)</span>, <span class="math inline">\(u_0(y)=y+x^2\)</span>, so
+<span class="math inline">\(\varphi u_0\ne\mathrm{id}\)</span>. Its normalization is the
+identity, which is also the normalization of the standard
+lift <span class="math inline">\(\overline x\mapsto x\)</span>, <span class="math inline">\(\overline y\mapsto y\)</span>.
+Thus every such lift yields a section after normalization,
+but raw indecomposable lifts do not parameterize sections
+bijectively as the final bracket on scan 099 suggests.</p>
+<p class="qed">□</p></div>
+<p>The four finite examples over <span class="math inline">\(\mathbf F_2\)</span> are also checked by the
+program <em>Graded flatness checks</em>, available through the
+workbench. It forms the balanced tensor relations for the
+nonflat quotient and checks the finite algebra maps and ranks.
+The written calculations above are the proofs of the examples.</p>
+<h2 id="s-5"><span class="n">5</span> Formal projectivity and the target topology</h2>
+<p>This section gives Deligne’s argument with the uniform
+vanishing and finite-module hypotheses made explicit.</p>
+<p>For an inverse system <span class="math inline">\((V_r)\)</span> of modules, say it is
+<em>pro-zero</em> if, for every <span class="math inline">\(r\)</span>, some transition
+<span class="math inline">\(V_s\to V_r\)</span> with <span class="math inline">\(s\geq r\)</span> is the zero map. This is
+stronger than the vanishing of its ordinary inverse limit.
+The following elementary test identifies the quantifier
+needed in the proof. It is the zero-object, vector-space
+specialization of the pro-object description in Stacks,
+Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0G2X">0G2X</a>; the short identity test is written out here.</p>
+<article class="stmt lemma" id="WB-0035.012"><p class="sh"><a class="num" href="#WB-0035.012">Lemma 5.1</a> <span class="ttl">(Testing all vector-space targets)</span>. <a class="tag" href="../../t/WB-0035.012/index.html" title="permanent address of this statement">WB-0035.012</a></p><div class="st it">
+<p>Let <span class="math inline">\(k\)</span> be a field and <span class="math inline">\((V_r)\)</span> an inverse sequence of
+<span class="math inline">\(k\)</span>-vector spaces. Then <span class="math inline">\((V_r)\)</span> is pro-zero if and only if
+<span class="math display">\[\varinjlim_r\Hom_k(V_r,N)=0
+ \quad\text{for every }k\text{-vector space }N.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Special case of:</b> <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0G2X">Tag <span class="tagno">0G2X</span></a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-prozero-vector-space-test]] Scope: Complete generated standalone statement and proof read after source exposure. The arbitrary-dimensional inverse sequence and each Hom-to-N colimit are explicit. One direction kills every functional by a zero transition; the converse tests the identity in N=Vn and forces a single whole transition to vanish. This is the known zero-object specialization of Stacks0G2X, with no finite-dimensional duality shortcut. Outcome: Passed in the stated scope. Final unit SHA256 6b04ffd58a13169566e1353625ad83b86bab6e1c25c4d688dbc643512019c0e0. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/categories/lemma-prozero-vector-space-test.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-prozero-vector-space-test]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 5.1] Checked: the identity of V_r must die in the colimit, so some transition V_s -&gt; V_r is zero.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+If a transition <span class="math inline">\(V_s\to V_r\)</span> is zero, precomposition kills
+every map <span class="math inline">\(V_r\to N\)</span>. Thus pro-zero implies all the displayed
+colimits vanish. Conversely, fix <span class="math inline">\(r\)</span> and take <span class="math inline">\(N=V_r\)</span>.
+The class of <span class="math inline">\(\mathrm{id}_{V_r}\)</span> must die in the filtered
+colimit. At some <span class="math inline">\(s\geq r\)</span>, its image is the transition
+<span class="math inline">\(V_s\to V_r\)</span>, so that transition is zero. Since <span class="math inline">\(r\)</span> was
+arbitrary, the inverse system is pro-zero.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem C.</em>
+For <span class="math inline">\(s\geq1\)</span>, put <span class="math inline">\(A_s=A/\mathfrak m^s\)</span>,
+<span class="math inline">\(B_s=B/\mathfrak m^sB\)</span> and <span class="math inline">\(M_s=M/\mathfrak m^sM\)</span>.
+Give <span class="math inline">\(M_s\)</span> its quotient <span class="math inline">\(\mathfrak n\)</span>-adic topology.
+An <span class="math inline">\(A\)</span>-linear map from <span class="math inline">\(M\)</span> to an <span class="math inline">\(A_s\)</span>-module factors
+through <span class="math inline">\(M_s\)</span>, and it is continuous exactly when the induced
+map from <span class="math inline">\(M_s\)</span> is continuous. Every open ideal of <span class="math inline">\(A\)</span>
+contains a power of <span class="math inline">\(\mathfrak m\)</span>. The lifting definition
+therefore says that <span class="math inline">\(M\)</span> is formally projective precisely
+when every <span class="math inline">\(M_s\)</span> is formally projective over the discrete
+Artinian local ring <span class="math inline">\(A_s\)</span>.</p>
+<p>Likewise, flatness of <span class="math inline">\(M\)</span> implies flatness of all <span class="math inline">\(M_s\)</span>
+by base change. Conversely, if all <span class="math inline">\(M_s\)</span> are flat over
+<span class="math inline">\(A_s\)</span>, Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0523">0523</a>, applied with the ideal
+<span class="math inline">\(\mathfrak m\subset A\)</span> and the finite <span class="math inline">\(B\)</span>-module <span class="math inline">\(M\)</span>,
+gives flatness after localization at every prime of <span class="math inline">\(B\)</span>
+containing <span class="math inline">\(\mathfrak mB\)</span>. In particular it gives flatness
+at <span class="math inline">\(\mathfrak n\)</span>; since <span class="math inline">\(B\)</span> is local, this is <span class="math inline">\(M\)</span> itself.
+It is enough to prove the theorem when <span class="math inline">\(A\)</span> is Artinian.</p>
+<p>Assume now that <span class="math inline">\((A,\mathfrak m)\)</span> is Artinian local, and
+write <span class="math inline">\(k=A/\mathfrak m\)</span>. For <span class="math inline">\(r\geq1\)</span>, put
+<span class="math inline">\(X_r=M/\mathfrak n^rM\)</span>, and, for any <span class="math inline">\(A\)</span>-module <span class="math inline">\(N\)</span>, put
+<span class="math display">\[T^i(N)=\varinjlim_r\Ext_A^i(X_r,N).\]</span>
+The continuous Ext criterion in the proof of Paper VII,
+Theorem B(i) (<a href="#bib-VolumeVII">Cohomology and motives IV: schemes, 2026b</a>), gives
+<span class="anchor" id="eq-5"></span><span class="math display">\[M\text{ formally projective over }A
+ \quad\Longleftrightarrow\quad T^1(N)=0
+ \text{ for every }A\text{-module }N.\tag{5}\]</span>
+It applies here because the source ring is discrete and
+<span class="math inline">\(\mathfrak n^rM\)</span> is a decreasing basis of open submodules.
+Explicitly, <span class="math inline">\(T^0(N)=\Hom_{A,\cont}(M,N)\)</span>, and the criterion
+is the lifting condition read in the long exact Ext sequence;
+the converse uses an embedding into an injective module.</p>
+<p>There is a finite integer <span class="math inline">\(h\)</span> with <span class="math inline">\(\mathfrak m^h=0\)</span>.
+Every <span class="math inline">\(A\)</span>-module <span class="math inline">\(N\)</span>, however large, has the finite filtration
+<span class="math display">\[N\supset\mathfrak mN\supset\cdots\supset\mathfrak m^hN=0,\]</span>
+whose quotients are <span class="math inline">\(k\)</span>-vector spaces. Filtered colimits of
+modules are exact. The long exact Ext sequences of these
+successive extensions show that <span class="math inline">\(T^1\)</span> vanishes on every
+<span class="math inline">\(A\)</span>-module if and only if it vanishes on every <span class="math inline">\(k\)</span>-vector
+space. No finite-length assumption on <span class="math inline">\(N\)</span> is used.</p>
+<p>For a <span class="math inline">\(k\)</span>-vector space <span class="math inline">\(N\)</span>, and any <span class="math inline">\(A\)</span>-module <span class="math inline">\(X\)</span>, there
+is a natural isomorphism
+<span class="anchor" id="eq-6"></span><span class="math display">\[\Ext_A^1(X,N)\simeq
+ \Hom_k\bigl(\Tor_1^A(X,k),N\bigr).\tag{6}\]</span>
+This is the field-valued form of derived tensor–restriction
+adjunction, Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0GMT">0GMT</a>. To check this form directly,
+take a free <span class="math inline">\(A\)</span>-resolution <span class="math inline">\(F_\bullet\to X\)</span>.
+The complexes <span class="math inline">\(\Hom_A(F_\bullet,N)\)</span> and
+<span class="math inline">\(\Hom_k(F_\bullet\otimes_A k,N)\)</span> are naturally equal,
+and the exactness of <span class="math inline">\(\Hom_k(-,N)\)</span> identifies their first
+cohomology with Hom from the first homology of
+<span class="math inline">\(F_\bullet\otimes_A k\)</span>. This argument also proves
+naturality for the transition maps <span class="math inline">\(X_s\to X_r\)</span>.
+Consequently <a class="ref" href="#eq-5">(5)</a>, finite filtration,
+and Lemma <a class="ref" href="#WB-0035.012">5.1</a> give
+<span class="anchor" id="eq-7"></span><span class="math display">\[M\text{ formally projective}
+ \quad\Longleftrightarrow\quad
+ \bigl\{\Tor_1^A(X_r,k)\bigr\}_r\text{ is pro-zero}.\tag{7}\]</span>
+The vector spaces in the lemma may be infinite-dimensional;
+testing the identity of each one is what yields a zero
+transition uniformly on the whole space.</p>
+<p>Choose a free resolution <span class="math inline">\(P_\bullet\to k\)</span> over <span class="math inline">\(A\)</span> with
+each <span class="math inline">\(P_i\)</span> finite free, possible because <span class="math inline">\(A\)</span> is Noetherian
+and <span class="math inline">\(k\)</span> is finite. The three-term complex
+<span class="math display">\[P_2\otimes_A M\longrightarrow P_1\otimes_A M
+ \longrightarrow P_0\otimes_A M\]</span>
+consists of finite <span class="math inline">\(B\)</span>-modules. Its middle homology is
+<span class="math inline">\(H=\Tor_1^A(M,k)\)</span>, also finite over the Noetherian ring <span class="math inline">\(B\)</span>.
+Reduction of this complex modulo <span class="math inline">\(\mathfrak n^r\)</span> has middle
+homology <span class="math inline">\(\Tor_1^A(X_r,k)\)</span>. Apply the known Artin–Rees
+homology comparison, Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0EGU">0EGU</a>, with coefficient
+ring <span class="math inline">\(B\)</span> and ideal <span class="math inline">\(\mathfrak n\)</span>. It gives an isomorphism
+of pro-modules
+<span class="anchor" id="eq-8"></span><span class="math display">\[\bigl\{\Tor_1^A(X_r,k)\bigr\}_r
+ \simeq \{H/\mathfrak n^rH\}_r.\tag{8}\]</span>
+The two systems are therefore pro-zero simultaneously.
+All transition maps on the right are surjective. If that
+system is pro-zero, some transition onto <span class="math inline">\(H/\mathfrak nH\)</span>
+is zero, and therefore <span class="math inline">\(H/\mathfrak nH=0\)</span>. Nakayama’s
+lemma gives <span class="math inline">\(H=0\)</span>. Conversely, <span class="math inline">\(H=0\)</span> plainly makes the
+system pro-zero. Thus formal projectivity is equivalent to
+<span class="math inline">\(\Tor_1^A(M,k)=0\)</span>. By the local criterion for flatness,
+Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MK">00MK</a>, this is equivalent to <span class="math inline">\(A\)</span>-flatness of
+the finite <span class="math inline">\(B\)</span>-module <span class="math inline">\(M\)</span>. The reduction to the Artinian
+quotients already proved now finishes the general case.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0035.013"><p class="sh"><a class="num" href="#WB-0035.013">Lemma 5.2</a> <span class="ttl">(Cofinal free quotients over a nilpotent local base)</span>. <a class="tag" href="../../t/WB-0035.013/index.html" title="permanent address of this statement">WB-0035.013</a></p><div class="st it">
+<p>Let <span class="math inline">\((R,\mathfrak a)\)</span> be a local ring with <span class="math inline">\(\mathfrak a^h=0\)</span>
+for some <span class="math inline">\(h\geq1\)</span>, let <span class="math inline">\((S,\mathfrak t)\)</span> be a Noetherian local
+<span class="math inline">\(R\)</span>-algebra, and let <span class="math inline">\(N\)</span> be a finite <span class="math inline">\(S\)</span>-module that is flat
+over <span class="math inline">\(R\)</span>. For every <span class="math inline">\(r\geq1\)</span> there are an <span class="math inline">\(R\)</span>-submodule <span class="math inline">\(G\)</span>
+and an integer <span class="math inline">\(s\geq r\)</span> such that
+<span class="math display">\[\mathfrak t^sN\subseteq G\subseteq\mathfrak t^rN,
+ \qquad N/G\text{ is free over }R.\]</span>
+The submodule <span class="math inline">\(G\)</span> is open in the <span class="math inline">\(\mathfrak t\)</span>-adic topology;
+it need not be an <span class="math inline">\(S\)</span>-submodule.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0035.014">Corollary 5.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 5.2 [E:VOL_III_D_SCHEMES:lemma-cofinal-free-artinian-base]] Scope: Complete generated standalone statement and proof read after source exposure. R is any local ring with nilpotent maximal ideal, not necessarily Noetherian. S is Noetherian local and N finite over S and R-flat. Artin–Rees applies over S to the finite S-submodule aN. A basis adapted to a finite increasing residue flag lifts by051F. Exactly h R-linear projection corrections show a sufficiently deep target-adic power is killed. G is only R-linear, the quotient is free in arbitrary rank, and no compatible infinite filtration basis is assumed. Outcome: Passed in the stated scope. Final unit SHA256 3df0d9a1c965944150bf064824eeaeab34ee15647b9b8d2797182caa623eea13. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; checks/stacks_units/more-algebra/lemma-cofinal-free-artinian-base.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Lemma 5.2 [E:VOL_III_D_SCHEMES:lemma-cofinal-free-artinian-base]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 5.2] Followed: Artin-Rees for aN in N gives c; the flag V_0 in ... in V_h with r_i = r + (h - i)c; an adapted basis lifted into the right t-adic layers is an R-basis (Stacks 051F); z - g in a t^(r_(i+1)) N, iterated h times, gives t^(r_0) N in G.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The submodule <span class="math inline">\(\mathfrak aN\)</span> is a finite <span class="math inline">\(S\)</span>-module because
+<span class="math inline">\(N\)</span> is finite and <span class="math inline">\(S\)</span> is Noetherian. Artin–Rees, Stacks,
+Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00IN">00IN</a>, gives <span class="math inline">\(c\geq1\)</span> such that
+<span class="math display">\[\mathfrak t^jN\cap\mathfrak aN
+ \subseteq\mathfrak a\mathfrak t^{j-c}N
+ \quad(j\geq c).\]</span>
+Set <span class="math inline">\(r_i=r+(h-i)c\)</span> for <span class="math inline">\(0\leq i\leq h\)</span>, and put
+<span class="math display">\[V_i=(\mathfrak t^{r_i}N+\mathfrak aN)/\mathfrak aN
+ \subseteq N/\mathfrak aN.\]</span>
+These vector spaces over <span class="math inline">\(k=R/\mathfrak a\)</span> form a finite
+increasing flag <span class="math inline">\(V_0\subseteq\cdots\subseteq V_h\)</span>.
+Extend bases successively to choose a basis of
+<span class="math inline">\(N/\mathfrak aN\)</span> adapted to this entire finite flag.
+For a basis vector in <span class="math inline">\(V_h\)</span>, lift it in
+<span class="math inline">\(\mathfrak t^{r_i}N\)</span> for the smallest <span class="math inline">\(i\)</span> such that it
+belongs to <span class="math inline">\(V_i\)</span>. Lift the remaining basis vectors arbitrarily.
+Since <span class="math inline">\(r_i\)</span> decreases with <span class="math inline">\(i\)</span>, all the lifts of the basis
+vectors spanning <span class="math inline">\(V_i\)</span> lie in <span class="math inline">\(\mathfrak t^{r_i}N\)</span>.
+The basis-lifting theorem over a local ring with nilpotent
+maximal ideal, Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?051F">051F</a>, says that these lifts form
+a free <span class="math inline">\(R\)</span>-basis of <span class="math inline">\(N\)</span>. It applies in arbitrary rank.</p>
+<p>Let <span class="math inline">\(G\)</span> be the span of the lifted basis vectors belonging
+to <span class="math inline">\(V_h\)</span>, and let <span class="math inline">\(\pi:N\to F=N/G\)</span> be the quotient.
+The module <span class="math inline">\(F\)</span> is free and <span class="math inline">\(G\subseteq\mathfrak t^rN\)</span>.
+If <span class="math inline">\(z\in\mathfrak t^{r_i}N\)</span> with <span class="math inline">\(i&lt;h\)</span>, choose a finite
+<span class="math inline">\(R\)</span>-linear combination <span class="math inline">\(g\)</span> of the lifted basis vectors for
+<span class="math inline">\(V_i\)</span> with the same image as <span class="math inline">\(z\)</span> modulo <span class="math inline">\(\mathfrak aN\)</span>.
+Then <span class="math inline">\(g\in G\cap\mathfrak t^{r_i}N\)</span>, and
+<span class="math display">\[z-g\in\mathfrak t^{r_i}N\cap\mathfrak aN
+ \subseteq\mathfrak a\mathfrak t^{r_{i+1}}N.\]</span>
+Consequently
+<span class="math inline">\(\pi(\mathfrak t^{r_i}N)\subseteq
+\mathfrak a\pi(\mathfrak t^{r_{i+1}}N)\)</span>.
+Iterating exactly <span class="math inline">\(h\)</span> times gives
+<span class="math inline">\(\pi(\mathfrak t^{r_0}N)\subseteq\mathfrak a^hF=0\)</span>.
+Thus <span class="math inline">\(\mathfrak t^{r_0}N\subseteq G\)</span>, proving the result
+with <span class="math inline">\(s=r_0\)</span>. Only an <span class="math inline">\(R\)</span>-linear projection was used.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0035.014"><p class="sh"><a class="num" href="#WB-0035.014">Corollary 5.3</a> <span class="ttl">(Strict formal projectivity in the local criterion)</span>. <a class="tag" href="../../t/WB-0035.014/index.html" title="permanent address of this statement">WB-0035.014</a></p><div class="st it">
+<p>Under the hypotheses of Theorem C, the following are equivalent:
+<span class="math inline">\(M\)</span> is <span class="math inline">\(A\)</span>-flat; <span class="math inline">\(M\)</span> is formally projective for the specified
+topologies; and <span class="math inline">\(M\)</span> is strictly formally projective.
+More precisely, if these conditions hold, then for every
+<span class="math inline">\(q\geq r\geq1\)</span> there is an open <span class="math inline">\(A\)</span>-submodule <span class="math inline">\(W\subset M\)</span>
+such that
+<span class="math display">\[\mathfrak m^qM\subseteq W\subseteq\mathfrak n^rM,
+ \qquad M/W\text{ is free over }A/\mathfrak m^q.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0035.013">Lemma 5.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 5.3 [E:VOL_III_D_SCHEMES:corollary-target-adic-strict-projectivity]] Scope: Complete generated standalone statement and proof read after source exposure. The exact ordinary and strict formal-projectivity definitions are included. For every q&gt;=r&gt;=1, the cofinal lemma over A/m^q gives an open A-linear W containing m^qM and contained in n^rM with free quotient over A/m^q. The paired neighborhoods give the stated EGA definition; compatibility of chosen bases and B-stability of W are not asserted. The ordinary equivalence and strict-implies-ordinary implication are correctly cited. Outcome: Passed in the stated scope. Final unit SHA256 2ad73a0391bd6c73f134e502875f0ee1695b8bd140437bde274c72636b58dfd7. Final manuscript SHA256 6674a7152c6293051a9504a621f358ea7c036a4dc51eea75647cb463696481b2. All fourteen complete generated units were read; the exact subsequent extraction corrections were read and the final native harness compiled with exit0, no overfull boxes and no unresolved references/citations. This is a source-aware extraction review, not another blind reconstruction, numerical experiment, human review or formal verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper11_units_and_identity_review.md ; stacks_units/more-algebra/corollary-target-adic-strict-projectivity.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Corollary 5.3 [E:VOL_III_D_SCHEMES:corollary-target-adic-strict-projectivity]] Scope: Complete printed statement, complete proof and exact opened known-input comparison, including final clarifications [Imported original proof-review event; source-aware root review.]. Outcome: No mathematical gap found at the stated scope. Source-aware root review after exposure; blind main-theorem and auxiliary chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_11_page_review.md ; checks/records/VOL_III_D_SCHEMES_11_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 5.3] Checked: W, the inverse image of G, contains m^q M, lies in n^r M (q &gt;= r), is open, and M/W is free over A/m^q; strict formal projectivity then gives formal projectivity, and Theorem C flatness.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Assume <span class="math inline">\(M\)</span> is <span class="math inline">\(A\)</span>-flat. Apply
+Lemma <a class="ref" href="#WB-0035.013">5.2</a> to
+<span class="math inline">\(R=A/\mathfrak m^q\)</span>, <span class="math inline">\(S=B/\mathfrak m^qB\)</span> and
+<span class="math inline">\(N=M/\mathfrak m^qM\)</span>. Let <span class="math inline">\(W\)</span> be the inverse image of <span class="math inline">\(G\)</span>.
+It is open, contains <span class="math inline">\(\mathfrak m^qM\)</span>, and satisfies
+<span class="math display">\[W\subseteq\mathfrak m^qM+\mathfrak n^rM
+ =\mathfrak n^rM,\]</span>
+where the equality uses <span class="math inline">\(q\geq r\)</span> and locality. Its quotient
+is the free <span class="math inline">\(R\)</span>-module <span class="math inline">\(N/G\)</span>. Taking the pairs of open
+ideals <span class="math inline">\(\mathfrak m^q\)</span> and open submodules <span class="math inline">\(W\)</span> for all
+<span class="math inline">\(q\geq r\)</span> gives simultaneously cofinal systems in the two
+topologies. Their projective quotients are precisely the
+condition called strict formal projectivity in
+<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.2.3">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.2.3</a>. That same paragraph proves
+strict formal projectivity implies formal projectivity.
+Theorem C then gives flatness, completing the equivalence.
+No compatibility of the chosen free bases as <span class="math inline">\(q\)</span> varies
+is required or asserted.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> The archival statements and their scope</h2>
+<p>This section records exactly which assertions of the two
+sources are answered. In scans 096–099, the direction of
+the displayed map <span class="math inline">\(u:C\to B\)</span> and the stated surjectivity
+mean that <span class="math inline">\(u\)</span> is a right inverse of <span class="math inline">\(\varphi\)</span>, although the
+wording calls it a left inverse. We use the displayed
+splitting condition <span class="math inline">\(\varphi u=\mathrm{id}\)</span>.</p>
+<p>On scan 096, the kernel criterion implies surjectivity by
+degree induction, while the converse needs augmentation
+compatibility. Corollary <a class="ref" href="#WB-0035.005">4.1</a>
+also proves its marginal refinement when <span class="math inline">\(A\)</span> is generated in
+degree one. On scan 097, injectivity of <span class="math inline">\(\psi\)</span> and the
+componentwise flat/projective equivalences hold under the
+literal bijectivity hypothesis. Its marginal section
+question has the positive answer in Theorem B(ii), and
+Example <a class="ref" href="#WB-0035.007">4.3</a> shows why
+the additional compatibility cannot be omitted.</p>
+<p>The Hilbert passage on scan 097 explicitly invokes only the
+splitting assumption for its inequality. That reading is
+refuted by Example <a class="ref" href="#WB-0035.008">4.4</a>.
+The proposed converse from Hilbert equality, and hence the
+corresponding equivalence in Corollary 1 on scan 098,
+also need surjectivity. Example <a class="ref" href="#WB-0035.009">4.5</a>
+checks this even under augmentation compatibility.
+With surjectivity restored, the finite-projective
+equivalences and the local closed-point test follow from
+Theorems A and B. The page contains deletions and marginal
+revisions; the examples address the written hypotheses,
+without assigning an unrecorded final intention to their author.</p>
+<p>Corollary <a class="ref" href="#WB-0035.010">4.6</a> proves the
+polynomial-extension conclusion on scan 099 with augmentation
+compatibility. Proposition <a class="ref" href="#WB-0035.011">4.7</a>
+distinguishes exact polynomial-generator lifts from arbitrary
+lifts modulo decomposables and gives the normalization required
+for the last bracket of that page.</p>
+<p>For Deligne’s proposition on scans 064–065, Theorem C
+proves both directions for exactly the two specified
+maximal-ideal topologies. Lemma <a class="ref" href="#WB-0035.012">5.1</a>
+replaces the abbreviated passage through products of Ext
+groups by a direct test against arbitrary vector spaces.
+The Artin–Rees step concerns finite <span class="math inline">\(B\)</span>-modules obtained
+from a resolution over <span class="math inline">\(A\)</span> with finite free terms, so it needs no
+assumption that <span class="math inline">\(M\)</span> be finite over <span class="math inline">\(A\)</span>.</p>
+<h3 id="s-what-remains-open">What remains open</h3>
+<p>No assertion of the two graded flatness and formal-projectivity
+families treated here is left with a proof gap. This paper
+does not address Deligne’s distinct simplification proposals
+for <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.4.6">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.4.6</a>–<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.4.7">19.4.7</a>, on the remainder
+of scan 065. The Noetherian and finite-module hypotheses
+are not removed. Strict formal projectivity concerns suitable
+open <span class="math inline">\(A\)</span>-submodules; it does not assert that the usual
+quotients <span class="math inline">\(M/\mathfrak n^rM\)</span> are flat over <span class="math inline">\(A\)</span>.</p>
+<h3 id="s-method-and-availability">Method and availability</h3>
+<p>The mathematics and text were produced by GPT-6 Astra
+(OpenAI), ChatGPT Pro mode, on 29 November 2026. The three main statements
+were reconstructed from their statements alone by a separate
+instance of the same model, and the resulting proofs were
+reviewed in full. The finite calculations were rerun
+and independently implemented. These are same-model checks.
+Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page; the citations of EGA were checked against the French edition of the EGA, FGA and SGA site
+<a href="https://kokunoyumeto.github.io/ega-fga-sga/" class="uri">https://kokunoyumeto.github.io/ega-fga-sga/</a>.
+No human or proof assistant has verified this paper.
+Our text is dedicated to the public domain under CC0 1.0.
+Programs and check records are available at
+<a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">the schemes and moduli workbench</a>;
+the permanent address of the records is
+<a href="https://github.com/KokunoYumeto/mathematics-workbenches">the mathematics workbenches register</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-VolumeIX"><span class="lab">[Cohomology and motives IV: schemes, 2026a]</span>Cohomology and motives IV: schemes.
+Pro-Tor comparison and algebraic residue-field lifting, after
+Deligne, 2026a.
+Paper IX of this series, hexagon:2611.01474, Theorem A.</li><li id="bib-VolumeVII"><span class="lab">[Cohomology and motives IV: schemes, 2026b]</span>Cohomology and motives IV: schemes.
+Cohen lifting for Noetherian adic algebras, after Grothendieck,
+2026b.
+Paper VII of this series, Theorem B(i) and its proof.</li><li id="bib-Deligne1966"><span class="lab">[Deligne, 1966]</span>Pierre Deligne.
+Letter to Alexander Grothendieck, 17 October 1966, 1966.
+URL <a href="https://grothendieck.umontpellier.fr/23.pdf" class="uri">https://grothendieck.umontpellier.fr/23.pdf</a>.
+Montpellier archive, cote 23, scans 060–065; archive footer pages
+59–64.</li><li id="bib-EGAIVone"><span class="lab">[Grothendieck and Dieudonné, 1964]</span>Alexander Grothendieck and Jean Dieudonné.
+Éléments de géométrie algébrique. IV: Étude
+locale des schémas et des morphismes de schémas, première partie.
+<em>Publications Mathématiques de l’IHÉS</em>, 20:
+5–259, 1964.
+<a href="https://doi.org/10.1007/BF02684747">doi:10.1007/BF02684747</a>.
+URL <a href="https://www.numdam.org/item/PMIHES_1964__20__5_0/" class="uri">https://www.numdam.org/item/PMIHES_1964__20__5_0/</a>.</li><li id="bib-ArchiveGraded"><span class="lab">[Montpellier Grothendieck Archive, n.d.]</span>Montpellier Grothendieck Archive.
+Notes on graded algebras and flatness.
+Montpellier mathematical archive, cote 23, n.d.
+URL <a href="https://grothendieck.umontpellier.fr/23.pdf" class="uri">https://grothendieck.umontpellier.fr/23.pdf</a>.
+Unsigned graded-algebra notes, working hand unconfirmed; scans
+096–099; manuscript footer pages 95–98.</li><li id="bib-OpenAI2026Artinian"><span class="lab">[OpenAI, 2026]</span>OpenAI.
+The Artinian Lex-Plus-Powers Betti Theorem.
+OpenAI mathematics repository, September 2026.
+URL
+<a href="https://github.com/openai/math/tree/main/preprints/The-Artinian-Lex-Plus-Powers-Betti-Theorem-September-23-2026" class="uri">https://github.com/openai/math/tree/main/preprints/The-Artinian-Lex-Plus-Powers-Betti-Theorem-September-23-2026</a>.
+23 September; section “Arbitrary regular-sequence length and
+characteristic-zero fields”.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors.
+The Stacks Project, 2026.
+URL <a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

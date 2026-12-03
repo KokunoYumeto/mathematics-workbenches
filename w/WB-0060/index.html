@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Early heat collisions and phase labels in the circular unitary ensemble, after Ben Arous and Bourgade | Mathematics workbenches</title><meta name="description" content="We prove that the early collisions of a Haar-unitary characteristic polynomial under negative angular heat flow have a Poisson limit at time scale \(N^{-8/3}\) , by transferring Ben Arous and Bourgade’s extreme-gap theorem. Every root is accounted for throughout each bounded rescaled window, and eac"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "ord": "\\operatorname{ord}", "He": "\\operatorname{He}", "Tr": "\\operatorname{Tr}", "rank": "\\operatorname{rank}", "diag": "\\operatorname{diag}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0060</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Early heat collisions and phase labels in the circular unitary ensemble, after Ben Arous and Bourgade</h1><p class="meta">WB-0060 · <a href="https://hexagonmath.org/2612.00030">hexagon:2612.00030</a>, version 2 · <a href="https://github.com/KokunoYumeto/zeta-and-l-functions-workbench/tree/main/work/WB-0060/v2">source, checks and records</a> · 2 December 2026</p><p class="meta">Field: <a href="../../index.html#zeta-and-l-functions-workbench">Zeta and L-functions</a></p></div>
+<p class="ai">AI-produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode. The closing section identifies the proof checks, including the review by Claude Opus 5.5 (Anthropic), effort max. No human has checked this text. To the extent that any rights exist in it, they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>We prove that the early collisions of a Haar-unitary characteristic polynomial under negative angular heat flow have a Poisson limit at time scale <span class="math inline">\(N^{-8/3}\)</span>, by transferring Ben Arous and Bourgade’s extreme-gap theorem. Every root is accounted for throughout each bounded rescaled window, and each colliding pair remains nonreal for the rest of that window. A deterministic theorem identifies the unique collision of an isolated pair, including its complementary-divisor correction and unrestricted real drift; its first two time coefficients agree with Csordas, Smith and Varga’s earlier Lehmer-pair bound. We also prove independence of an exterior phase and each fixed local spacing. This gives an adjacent-sign agreement probability rigorously enclosed near <span class="math inline">\(0.66654660183721072\)</span> and, using Forrester and Lebowitz’s spacing local limit, asymptotically independent distant signs. A uniform two-point Palm estimate gives mean-square convergence of the empirical positive-sign fraction to one half with error <span class="math inline">\(O(N^{-2/\pi^2})\)</span>. The mathematics and text are AI-produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode; separate instances checked the proofs, and no human has checked the paper.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> From extreme gaps to collisions and phase labels</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> The collision of a pair and its complementary divisor</a></li><li><a href="#s-4"><span class="n">4</span> Exhaustion of the early CUE collisions</a></li><li><a href="#s-5"><span class="n">5</span> The joint phase and gap limit</a></li><li><a href="#s-6"><span class="n">6</span> A uniform two-point estimate and empirical balance</a></li><li><a href="#s-7"><span class="n">7</span> Distant signs from the known spacing local limit</a></li><li><a href="#s-8"><span class="n">8</span> The exact adjacent probability and a finite enclosure</a></li><li><a href="#s-9"><span class="n">9</span> What remains open for the Riemann zeros</a></li><li><a href="#s-method-and-availability">Method and availability</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0060.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 5 checks: 1 computation or formal certificate, 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026 (every proof followed, the pages of the deposit looked at); no fault found. The closing note says: Read every proof and every page, recomputed E(1),...,E(8) and the adjacent probability by Gauss-Legendre quadrature at 60 digits, checked the expansion of Theorem A on explicit polynomials, and compared the label and collision statements with simulated Haar matrices.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. The formulas of Ben Arous-Bourgade and of Csordas, Smith and Varga recomputed where they are used.</li><li><b>2026-12-02</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: the computations redone] On 2 December 2026 (13:0x UTC): A_adj recomputed at 50 digits, the series identity checked, and the phase labels simulated to N = 500, with programs of fork 2&#x27;s own.</li><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, the SER_ALPOGE_I_ZEROS stage 2 (prompt 03, first chat): its review of version 1 (Theorem A reconstructed from its statement by one instance and checked by another; B-E checked; 69 controls and the 768-bit certificate rerun): [the paper as a whole: every statement, proof, computation and citation] Version 2 (2 December 2026). Theorems A-D of version 1 are kept; the proof now accounts for every root throughout each bounded early-time window. New Theorem E: in one Haar matrix the fraction L_N of positive phase labels satisfies E(L_N - 1/2)^2 &lt;= C N^(-2/pi^2), uniformly in the radius r &lt;= r_0 &lt; 1 and the offset. The critical-value remainder in the proof of</li><li><b>2026-12-02</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), 2 December 2026, before posting: [the paper as a whole: every change read] Pro&#x27;s review (Theorem A reconstructed from its statement by one instance and checked by another; B-E proofs checked; 69 controls and the 768-bit certificate rerun). Fork 2 (Claude Opus 5.5 at effort max, 2 Dec 13:0x UTC) recomputed A_adj at 50 digits, checked the series identity and simulated the labels to N = 500. Main (Claude Opus 5.5 at effort max) read the proof of Theorem E step by step (the rotation average and its 1-periodicity, the triangle-wave weights 8/(pi^2 k^2), |det| &lt;= exp(-D/2) with D_Q &gt;= D_P - 2, the jump-energy identity, both endpoint integrals giving (4/pi^2) log(1+N l) - C, l &gt;= d*/(8 pi k (1+H)), Campbell with rho_2 &lt;= (N/2 pi)^2) and found it sound; read the new critical-value remainder (O(kappa^3)) and the change to Bornemann&#x27;s (4.1) (the max-trace-norm form; it cannot move the enclosure).</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> From extreme gaps to collisions and phase labels</h2>
+<p>This paper belongs to the series <em>After Alpöge’s theorem: the zeros of zeta</em>. Its random-matrix theorems do not require a hypothesis on zeta. This is version 2 of <a href="https://hexagonmath.org/2612.00030v1">hexagon:2612.00030</a>. It includes the earlier version’s Theorems A–D, expands the argument accounting for every root after collision, and adds Theorem <a class="ref" href="#WB-0060.008">E</a>, the uniform empirical balance theorem. In the final application of the deterministic theorem to the completed zeta function, Alpöge’s theorem (<a href="#bib-alpoge">Alpöge, 2026</a>, p. 1) supplies the real initial divisor.</p>
+<p>Two small gaps can have the same length and different heat dynamics because the other zeros influence their motion. The first task is to control that influence uniformly, then account for every root after the first collision. The second task concerns a sign attached to an eigenangle by a global phase: a local spacing limit alone does not determine its correlation with a neighboring sign. The joint phase–gap limit below supplies that missing information.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> A deterministic pair with its full complementary divisor</h3>
+<p>An entire function is <em>real</em> if it is real on the real axis. For a real entire function of order at most one, write
+<span class="math display">\[f_{-a}(z)=e^{aD^2}f(z),\qquad D=\frac{d}{dz},\qquad a\ge0.\]</span>
+Equivalently, <span class="math inline">\(f_{-a}(z)=\mathbb E f(z+\sqrt{2a}\,V)\)</span> for a standard real Gaussian <span class="math inline">\(V\)</span>. Thus <span class="math inline">\(a\)</span> is the magnitude of negative time in the convention <span class="math inline">\(\partial_t f_t=-\partial_z^2f_t\)</span>. Order at most one guarantees convergence of this Gaussian transform and its derivatives on compact sets.</p>
+<article class="stmt maintheorem" id="WB-0060.001"><p class="sh"><a class="num" href="#WB-0060.001">Theorem A</a> <span class="ttl">(An isolated pair)</span>. <a class="tag" href="../../t/WB-0060.001/index.html" title="permanent address of this statement">WB-0060.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(f\)</span> be real entire of order at most one with real zeros, and let <span class="math inline">\(b-\delta/2,b+\delta/2\)</span> be adjacent simple zeros, where <span class="math inline">\(\delta&gt;0\)</span>. Define
+<span class="math display">\[G(z)=\frac{f(z)}{(z-b)^2-\delta^2/4},\quad
+ L=G'(b)/G(b),\quad S=\sum_{G(\xi)=0}(b-\xi)^{-2},\quad
+ \kappa=\delta^2S.\]</span>
+There is an absolute <span class="math inline">\(\kappa_0&gt;0\)</span> such that every pair with <span class="math inline">\(\kappa&lt;\kappa_0\)</span> has exactly one collision of its two continued zeros during <span class="math inline">\(0\le a\le\delta^2/4\)</span>. This collision is double, and
+<span class="math display">\[a_c=\delta^2\left(\frac18+\frac\kappa{32}+O(\kappa^2)\right),
+ \qquad z_c=b-2a_cL+O(\delta\kappa^{3/2}).\]</span>
+The constants in these estimates are absolute. The two zeros are real before <span class="math inline">\(a_c\)</span> and form a nonreal conjugate pair afterwards on the stated interval.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0060.005">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0060.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 1 computation or formal certificate, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Theorem A [E:ZETA_HEAT:thm:isolated-pair]] Outcome: PASS at final printed scope; complete expert reading and independent dossier reconciliation. Record: the run&#x27;s records/cue/V_CHECK_EVENTS.tsv :: Paper V thm-cue-isolated-pair; records/cue/SER_ALPOGE_I_ZEROS_V_REVIEW.md; records/inventory_work/CUE_blind_reproof.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Theorem A [E:ZETA_HEAT:thm:isolated-pair]] Outcome: PASS for the argument at stated scope; final publication gates separate. Record: the run&#x27;s records/heat/ROOT_CHECK_EVENTS.tsv :: records/HEAT_CUE_ROOT_AUDIT.md; returns/ZETA_HEAT/workbench/paper/sections/isolated_pair.tex:37-50.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory in SER_ALPOGE_I_ZEROS: [Theorem A [packet:C1]] Outcome: PASS with exact kappa/32 time correction and O(delta*kappa^(3/2)) centered displacement. Record: the run&#x27;s records/inventory_work/CHECK_EVENTS.tsv :: Isolated pair: exact removal of arbitrary drift, heat expansion, unique collision and no return on the stated interval. Evidence: CUE_blind_reproof.md, C1.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem A] Own program: the expansion of the collision time and place on explicit polynomials at three scales; the two-angle example and the Lehmer-pair series.</li></ul></details></article>
+<p>The error in the time depends on the inverse-square mass of every complementary zero. The spatial formula allows the logarithmic drift <span class="math inline">\(L\)</span> to be arbitrarily large. The theorem concerns the two zeros continued from the stated pair, even when other parts of the divisor have their own collisions. Section <a class="ref" href="#s-3">3</a> proves the theorem and compares the time coefficients with the Lehmer-pair bound of <a href="#bib-csv">Csordas et al. (1994, Definition 1 and Theorem 1, pp. 109–110)</a>.</p>
+<h3 id="s-1.2"><span class="n">1.2</span> The first and all early CUE collisions</h3>
+<p>The <em>circular unitary ensemble</em>, abbreviated CUE, is Haar probability measure on the unitary group <span class="math inline">\(U(N)\)</span>. Order its eigenangles by
+<span class="math inline">\(0\le\theta_1&lt;\cdots&lt;\theta_N&lt;2\pi\)</span> and unwrap them by <span class="math inline">\(\theta_{i+N}=\theta_i+2\pi\)</span>. Put
+<span class="math display">\[Z_N(z)=\prod_{i=1}^N2\sin\frac{z-\theta_i}{2},\qquad
+ Z_{N,-a}=e^{aD^2}Z_N,\qquad
+ \delta_N=\min_i(\theta_{i+1}-\theta_i),\]</span>
+and define the first loss of real zeros by
+<span class="math display">\[A_N=\inf\{a&gt;0:Z_{N,-a}\text{ has a nonreal zero}\}.\]</span>
+Zeros are counted modulo <span class="math inline">\(2\pi\)</span>; the divisor is periodic even when the function is antiperiodic. The notation <span class="math inline">\(X_N=O_{\mathbb P}(c_N)\)</span> means that <span class="math inline">\(X_N/c_N\)</span> is bounded in probability. A Poisson point process with intensity <span class="math inline">\(\mu\)</span> has independent Poisson counts of means <span class="math inline">\(\mu(B)\)</span> on disjoint measurable sets <span class="math inline">\(B\)</span> of finite intensity. Point-process convergence below is vague convergence in distribution on bounded time windows, with the circular position in <span class="math inline">\(\mathbb R/(2\pi\mathbb Z)\)</span>.</p>
+<article class="stmt maintheorem" id="WB-0060.002"><p class="sh"><a class="num" href="#WB-0060.002">Theorem B</a> <span class="ttl">(First collision and the early collision process)</span>. <a class="tag" href="../../t/WB-0060.002/index.html" title="permanent address of this statement">WB-0060.002</a></p><div class="st it">
+<p>For <span class="math inline">\(N\ge2\)</span>, almost surely <span class="math inline">\(0&lt;A_N&lt;\infty\)</span>. Moreover,
+<span class="math display">\[\frac{8A_N}{\delta_N^2}=1+O_{\mathbb P}(N^{-1/3}),\qquad
+ \lim_{N\to\infty}\mathbb P\left(
+   \frac{8N^{8/3}A_N}{(72\pi)^{2/3}}&gt;v\right)=e^{-v^{3/2}}
+ \quad(v\ge0).\]</span>
+With probability tending to one the first colliding pair starts at the smallest cyclic gap.
+For each real double collision, let <span class="math inline">\(a_{N,j}&gt;0\)</span> be its negative-time magnitude and <span class="math inline">\(b_{N,j}\)</span> its circular location. On bounded rescaled time intervals the point process
+<span class="math display">\[\sum_j\delta_{(8N^{8/3}a_{N,j}/(72\pi)^{2/3},\,b_{N,j})}\]</span>
+converges to the Poisson process with intensity
+<span class="math display">\[\frac32\sqrt v\,dv\,\frac{db}{2\pi}.\]</span>
+With probability tending to one, every collision on such an interval is double, creates one nonreal conjugate pair, and that pair remains nonreal for the rest of the interval. In particular the number of nonreal pairs at rescaled time <span class="math inline">\(v\)</span> converges to <span class="math inline">\(\operatorname{Poisson}(v^{3/2})\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0060.001">Theorem A</a>, <a href="#WB-0060.005">Lemma 3.1</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 1 computation or formal certificate, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Theorem B [E:ZETA_HEAT:thm:cue-collisions]] Outcome: PASS at final printed scope; complete expert reading and independent dossier reconciliation. Record: the run&#x27;s records/cue/V_CHECK_EVENTS.tsv :: Paper V thm-cue-collisions; records/cue/SER_ALPOGE_I_ZEROS_V_REVIEW.md; records/inventory_work/CUE_blind_reproof.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Theorem B [E:ZETA_HEAT:thm:cue-collisions]] Outcome: PASS for the argument at stated scope; final publication gates separate. Record: the run&#x27;s records/heat/ROOT_CHECK_EVENTS.tsv :: records/HEAT_CUE_ROOT_AUDIT.md; returns/ZETA_HEAT/workbench/paper/sections/cue_collisions.tex:15-33.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory in SER_ALPOGE_I_ZEROS: [Theorem B [packet:C2]] Outcome: PASS conditional on permitted Ben Arous–Bourgade gap theorem; triple-event probability O(N^-1/3). Record: the run&#x27;s records/inventory_work/CHECK_EVENTS.tsv :: CUE no-three-point bound, isolation of all early pairs, mapping of marked extreme-gap PPP, first gap and nonreturn. Evidence: CUE_blind_reproof.md, C2.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem B] Own simulation: 8 A_N / delta_N^2 &gt;= 1 for Haar U(24) samples.</li></ul></details></article>
+<p>The collision time is the square of the extreme-gap scale, up to a controlled relative error. The last assertion is stronger than a first-collision statement: every zero is accounted for throughout the time window, including after some zeros have already left the real axis.</p>
+<h3 id="s-1.3"><span class="n">1.3</span> An exterior phase and its local signs</h3>
+<p>Choose an index <span class="math inline">\(I\)</span> uniformly from <span class="math inline">\(\{1,\ldots,N\}\)</span>, independently after choosing the matrix. For fixed <span class="math inline">\(r\in[0,1)\)</span> and an arbitrary real offset <span class="math inline">\(\alpha\)</span>, define
+<span class="math display">\[\phi_{N,r}(x)=\Im\sum_{l=1}^N\log(1-r e^{i(x-\theta_l)}),
+ \qquad
+ W_{N,i}=i-\frac{N\theta_i}{2\pi}-\alpha-
+                   \frac{\phi_{N,r}(\theta_i)}\pi,\]</span>
+<span class="math display">\[\eta_{N,i}=\operatorname{sgn}\sin(\pi W_{N,i}),\qquad
+ D_{j,N}=\frac{N(\theta_{I+j}-\theta_I)}{2\pi}.\]</span>
+The logarithm is its power series in <span class="math inline">\(r\)</span>. The value of <span class="math inline">\(\operatorname{sgn}\)</span> at zero is immaterial for the limits. Extend <span class="math inline">\(W\)</span> and <span class="math inline">\(\eta\)</span> using the unwrapped angles; they are periodic in the index. The parameter <span class="math inline">\(\alpha\)</span> is distinct from the heat-time magnitude <span class="math inline">\(a\)</span>.</p>
+<p>Set <span class="math inline">\(k(x)=\sin(\pi x)/(\pi x)\)</span>, with <span class="math inline">\(k(0)=1\)</span>. The unit-intensity sine process is the determinantal point process whose <span class="math inline">\(m\)</span>-point correlation is <span class="math inline">\(\det[k(x_u-x_v)]_{u,v=1}^m\)</span>. Its <em>reduced Palm process at zero</em> means the process conditioned to have a point at zero, with that point removed. Its kernel is
+<span class="math display">\[K^0(x,y)=k(x-y)-k(x)k(y).\]</span>
+Let <span class="math inline">\(D_j\)</span> be its <span class="math inline">\(j\)</span>th point to the right of zero. A point uniform modulo two means Haar probability measure on <span class="math inline">\(\mathbb R/(2\mathbb Z)\)</span>.</p>
+<article class="stmt maintheorem" id="WB-0060.003"><p class="sh"><a class="num" href="#WB-0060.003">Theorem C</a> <span class="ttl">(The joint phase and gap limit)</span>. <a class="tag" href="../../t/WB-0060.003/index.html" title="permanent address of this statement">WB-0060.003</a></p><div class="st it">
+<p>For every fixed positive integer <span class="math inline">\(j\)</span>, the pair
+<span class="math inline">\((W_{N,I}\bmod2,D_{j,N})\)</span> converges in distribution to <span class="math inline">\((V,D_j)\)</span>,
+where <span class="math inline">\(V\)</span> is uniform modulo two and independent of the <span class="math inline">\(j\)</span>th positive
+point <span class="math inline">\(D_j\)</span> of the reduced Palm sine process. If
+<span class="math inline">\(d_2(v)=\min_{m\in\mathbb Z}|v-2m|\)</span>, then
+<span class="math display">\[\lim_{N\to\infty}\mathbb P(\eta_{N,I}=1)=\tfrac12,
+ \qquad
+ \lim_{N\to\infty}\mathbb E(\eta_{N,I}\eta_{N,I+j})
+       =\mathbb E\{1-2d_2(j-D_j)\}.\]</span>
+These limits hold uniformly when <span class="math inline">\(r\)</span> ranges in a fixed compact subset
+of <span class="math inline">\([0,1)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0060.006">Corollary 7.1</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 1 computation or formal certificate, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Theorem C [E:ZETA_HEAT:thm:cue-labels]] Outcome: PASS at final printed scope; complete expert reading and independent dossier reconciliation. Record: the run&#x27;s records/cue/V_CHECK_EVENTS.tsv :: Paper V thm-cue-labels; records/cue/SER_ALPOGE_I_ZEROS_V_REVIEW.md; records/inventory_work/CUE_blind_reproof.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Theorem C [E:ZETA_HEAT:thm:cue-labels]] Outcome: PASS for the argument at stated scope; final publication gates separate. Record: the run&#x27;s records/heat/ROOT_CHECK_EVENTS.tsv :: records/HEAT_CUE_ROOT_AUDIT.md; returns/ZETA_HEAT/workbench/paper/sections/cue_labels.tex:28-42.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory in SER_ALPOGE_I_ZEROS: [Theorem C [packet:C3]] Outcome: PASS by projection determinant contraction, finite-rank Palm perturbations and absolutely controlled local Janossy expansion. Record: the run&#x27;s records/inventory_work/CHECK_EVENTS.tsv :: Joint modulo-two phase equidistribution with local Palm gaps, smooth exterior phase, and sign correlations. Evidence: CUE_blind_reproof.md, C3.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem C] Own simulation: label agreement for Haar U(40).</li></ul></details></article>
+<p>The limiting phase is independent of the local gap, not merely uniform on its own. This is what permits the sign correlation to be calculated. The sign law is independent of the fixed offset <span class="math inline">\(\alpha\)</span> and of <span class="math inline">\(r\)</span> in the stated range. Corollary <a class="ref" href="#WB-0060.006">7.1</a> also gives
+<span class="math display">\[\lim_{j\to\infty}\lim_{N\to\infty}
+ \mathbb P(\eta_{N,I}=\varepsilon,\eta_{N,I+j}=\varepsilon')=\tfrac14
+ \quad(\varepsilon,\varepsilon'\in\{-1,1\}).\]</span>
+This is an iterated limit; no growing-<span class="math inline">\(j\)</span> uniformity in <span class="math inline">\(N\)</span> is asserted.</p>
+<h3 id="s-1.4"><span class="n">1.4</span> The adjacent agreement probability</h3>
+<p>Let <span class="math inline">\(K_s\)</span> be the integral operator with kernel <span class="math inline">\(k(x-y)\)</span> on <span class="math inline">\(L^2(0,s)\)</span>, and put
+<span class="math inline">\(E(s)=\det(I-K_s)\)</span>. This Fredholm determinant is the probability that an interval of length <span class="math inline">\(s\)</span> contains no sine-process point. Define
+<span class="math display">\[A_{\rm adj}=\lim_{N\to\infty}
+       \mathbb P(\eta_{N,I}=\eta_{N,I+1}).\]</span></p>
+<article class="stmt maintheorem" id="WB-0060.007"><p class="sh"><a class="num" href="#WB-0060.007">Theorem D</a> <span class="ttl">(Adjacent-label agreement)</span>. <a class="tag" href="../../t/WB-0060.007/index.html" title="permanent address of this statement">WB-0060.007</a></p><div class="st it">
+<p>The adjacent agreement probability in Theorem <a class="ref" href="#WB-0060.003">C</a> is
+<span class="math display">\[A_{\rm adj}=1-2\sum_{n\ge1}(-1)^{n+1}E(n).\]</span>
+The series converges absolutely, and rigorous bounds are
+<span class="math display">\[\begin{gathered}
+ 0.6665466018372107200719020708703781&lt;A_{\rm adj},\\
+ A_{\rm adj}&lt;0.6665466018372107200719020708703783.
+\end{gathered}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Supersedes:</b> Theorem D of v1 (WB-0060.004), revised in v2</p></article>
+<p>The enclosure follows from finite determinants and explicit operator-norm error bounds. Its decimal width is not an estimate of an asymptotic or statistical error. The proof in Section <a class="ref" href="#s-8">8</a> gives the exact finite expression, the truncation bounds and the arithmetic precision.</p>
+<h3 id="s-1.5"><span class="n">1.5</span> Empirical balance in a single matrix</h3>
+<p>The fair marginal in Theorem <a class="ref" href="#WB-0060.003">C</a> concerns one marked
+point. The following result controls the proportion actually observed
+among all eigenangles of one large matrix.</p>
+<article class="stmt maintheorem" id="WB-0060.008"><p class="sh"><a class="num" href="#WB-0060.008">Theorem E</a> <span class="ttl">(Empirical half proportions)</span>. <a class="tag" href="../../t/WB-0060.008/index.html" title="permanent address of this statement">WB-0060.008</a></p><div class="st it">
+<p>Fix <span class="math inline">\(r_0&lt;1\)</span>. For each <span class="math inline">\(N\)</span>, use the labels above with arbitrary
+<span class="math inline">\(0\le r_N\le r_0\)</span> and arbitrary real offsets <span class="math inline">\(\alpha_N\)</span>.
+Almost surely no label is zero. There is a constant <span class="math inline">\(C_{r_0}\)</span>,
+independent of <span class="math inline">\(N,r_N,\alpha_N\)</span>, such that, for <span class="math inline">\(N\ge3\)</span>,
+<span class="anchor" id="eq-1"></span><span class="math display">\[\mathbb E\left[\left(\frac1N\sum_{i=1}^N\eta_{N,i}\right)^2\right]
+                         \le C_{r_0}N^{-2/\pi^2}.\tag{1}\]</span>
+In particular, for the observed positive-label fraction
+<span class="math inline">\(L_N=N^{-1}\#\{i:\eta_{N,i}=1\}\)</span>,
+<span class="math display">\[\mathbb E(L_N-1/2)^2\le\frac{C_{r_0}}4N^{-2/\pi^2},\qquad
+ \mathbb P(|L_N-1/2|&gt;\varepsilon)
+     \le\frac{C_{r_0}}{4\varepsilon^2}N^{-2/\pi^2}.\]</span>
+Thus <span class="math inline">\(L_N\to1/2\)</span> in <span class="math inline">\(L^2\)</span> and in probability, uniformly over these
+radii and offsets.</p>
+</div></article>
+<p>The exponent is not asserted to be optimal. This statement concerns
+an empirical fraction; the iterated distant-neighbor limit alone does
+not supply the uniform two-point estimate needed for it.</p>
+<h3 id="s-1.6"><span class="n">1.6</span> Credit, context and scope</h3>
+<p>The extreme-gap input is due to <a href="#bib-ben-arous-bourgade">Ben Arous and Bourgade (2013, Theorem 1.1, p. 2650; Corollary 1.2, p. 2651)</a>. The new step in Theorem <a class="ref" href="#WB-0060.002">B</a> is the uniform dynamical transfer: complementary-divisor control, identification of the first pair, and exhaustion of all roots on the early time window. The isolated-pair expansion in Theorem <a class="ref" href="#WB-0060.001">A</a> has the same first two time coefficients as the earlier lower bound of Csordas, Smith and Varga; it also identifies the continued pair, its drift, the unique crossing and the interval without return.</p>
+<p><a href="#bib-HallHo2022">Hall and Ho (2025, Section 1.3, Conjectures 1.4 and 1.8)</a>
+formulate macroscopic empirical-root predictions for high-degree
+polynomials. <a href="#bib-HHJK2025">Hall et al. (2025, Theorem 2.6 and Sections 2.3 and 6.4)</a>
+prove empirical-zero limits for random polynomials with the stated
+independent-coefficient profiles, and relate such limits to free
+probability, including a Haar-unitary example. Their Section 2.3
+also distinguishes the conjectural extension to actual Haar
+characteristic polynomials. <a href="#bib-Assiotis2026">Assiotis (2026, Section 1, planar-target theorem)</a>
+proves matrix heat-flow convergence for its scalar and elliptic
+Gaussian sources. The additive flows just cited use the polynomial
+variable and <span class="math inline">\(\partial_z^2\)</span>. Hall and Ho also formulate a related
+multiplicative conjecture, with operator
+<span class="math inline">\(z^2\partial_z^2-(N-2)z\partial_z-N\)</span>
+(Conjecture 1.8 and Section 6).
+The CUE evolution here uses the angular variable:
+<span class="math inline">\(\partial_\theta^2=-(w\partial_w)^2\)</span> for <span class="math inline">\(w=e^{i\theta}\)</span>, with
+the factor <span class="math inline">\(w^{-N/2}\)</span> in the real characteristic polynomial.
+<a href="#bib-Kabluchko2024">Kabluchko (2024, Section 2.5.2, Theorem 2.16)</a>
+already proves an empirical-root limit for trigonometric polynomials
+under <span class="math inline">\(e^{-\sigma^2\partial_\theta^2/(2N)}\)</span>, at scale <span class="math inline">\(N^{-1}\)</span>,
+in the direction preserving real roots. Theorem <a class="ref" href="#WB-0060.002">B</a>
+concerns the opposite heat direction and controls the first finitely
+many angular collisions at scale <span class="math inline">\(N^{-8/3}\)</span>.</p>
+<p>The determinantal and Palm kernels are established structures. <a href="#bib-Nishigaki2026">Nishigaki (2026, Sections 2 and 4, gap-ratio subsection)</a> treats consecutive CUE spacings and their ratio using Janossy densities, including finite-size corrections. Theorem <a class="ref" href="#WB-0060.003">C</a> adds an explicitly defined global phase and proves its independence jointly with a local spacing. The continuous-density local limit for distant sine-process neighbors is already proved by <a href="#bib-ForresterLebowitz2014">Forrester and Lebowitz (2014, Theorem 1 and Section 3, “Conditioning with fixed eigenvalues”)</a>; only its Fourier and sign consequences are derived here. The determinant continuity input for the numerical enclosure is classical and is stated by <a href="#bib-Bornemann2010">Bornemann (2010, Section 4, equation (4.1))</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ingredient or conclusion</th>
+<th style="text-align: left;">Scope and credit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Extreme CUE gaps</td>
+<td style="text-align: left;">Ben Arous–Bourgade’s marked Poisson limit.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Local heat pair</td>
+<td style="text-align: left;">Theorem <a class="ref" href="#WB-0060.001">A</a>; its first two time coefficients match the Csordas–Smith–Varga bound.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Early collisions</td>
+<td style="text-align: left;">Theorem <a class="ref" href="#WB-0060.002">B</a>: uniform transfer, root exhaustion and no return on bounded rescaled windows.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phase and gap</td>
+<td style="text-align: left;">Theorem <a class="ref" href="#WB-0060.003">C</a>: a joint product limit with an explicit sign correlation.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Distant labels</td>
+<td style="text-align: left;">Forrester–Lebowitz’s known local limit, followed by Corollary <a class="ref" href="#WB-0060.006">7.1</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Adjacent probability</td>
+<td style="text-align: left;">Theorem <a class="ref" href="#WB-0060.007">D</a>: an alternating Fredholm identity and rigorous finite-dimensional enclosure.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Empirical balance</td>
+<td style="text-align: left;">Theorem <a class="ref" href="#WB-0060.008">E</a>: a uniform two-point Palm estimate and a mean-square power bound.</td>
+</tr>
+</tbody>
+</table>
+<p>No assertion here implies simplicity of all Riemann zeros or an arithmetic Poisson law. The theorem for an isolated zeta pair requires that pair to be simple and that its complementary inverse-square mass satisfy the stated smallness condition. An arithmetic transfer of the full collision law requires additional estimates specified in the final section.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>For Theorem <a class="ref" href="#WB-0060.001">A</a>, divide the complementary canonical product by its tangent exponential. This removes the entire drift exactly. A Gaussian transform of the centered product leaves a quadratic with a controlled even correction and a smaller odd correction. Its unique critical value increases through zero, proving both the collision formula and the absence of a second crossing on the stated interval.</p>
+<p>For Theorem <a class="ref" href="#WB-0060.002">B</a>, a three-point determinantal estimate excludes clusters of three on a scale larger than the extreme gaps. It bounds every complementary inverse-square sum. The resulting pair and singleton disks remain disjoint under heat flow and contain all <span class="math inline">\(N\)</span> roots. This last count is essential after the first collision, when an argument based only on real-root velocities would no longer apply. The Ben Arous–Bourgade process can then be mapped by squaring its gap coordinate.</p>
+<p>For Theorem <a class="ref" href="#WB-0060.003">C</a>, even phase Fourier modes vanish by rotation. Odd modes contain an interval-parity jump. The squared Hilbert–Schmidt leakage outside the CUE projection grows logarithmically; the compressed multiplication determinant therefore vanishes. Inserting a bounded local count observable changes the corresponding norm by a bounded amount. This proves the required joint limit. For Theorem <a class="ref" href="#WB-0060.007">D</a>, the Palm gap density is the second derivative of a void probability. Integrating the triangular agreement function twice produces the alternating series. Taylor approximation of the Fourier-feature operator then makes the numerical error explicit.</p>
+<p>For Theorem <a class="ref" href="#WB-0060.008">E</a>, an exact rotation average turns the square-wave labels into an absolutely convergent sum over odd phase harmonics. Each harmonic is a two-point Palm determinant. The symbol has two sign jumps; integrating the projection kernel near both endpoints gives their full logarithmic energy, with a bounded smooth-phase error. The resulting frequency factor is summable against the autocorrelation weights, and its spatial singularity is integrable. This proves the finite-<span class="math inline">\(N\)</span> bound with exponent <span class="math inline">\(2/\pi^2\)</span> uniformly over the stated radii and offsets.</p>
+<h2 id="s-3"><span class="n">3</span> The collision of a pair and its complementary divisor</h2>
+<p>This section proves a local collision formula which keeps every complementary zero and the full real drift. Throughout, <span class="math inline">\(D\)</span> denotes differentiation in the spatial variable, and negative heat time is written <span class="math inline">\(t=-a\)</span>, so <span class="math inline">\(f_{-a}=e^{aD^2}f\)</span>.</p>
+<article class="stmt lemma" id="WB-0060.005"><p class="sh"><a class="num" href="#WB-0060.005">Lemma 3.1</a> <span class="ttl">(A centered canonical product)</span>. <a class="tag" href="../../t/WB-0060.005/index.html" title="permanent address of this statement">WB-0060.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(G\)</span> be real entire of order at most one, with real zeros and <span class="math inline">\(G(b)\ne0\)</span> for <span class="math inline">\(b\in\mathbb R\)</span>. Put
+<span class="math display">\[L=G'(b)/G(b),\quad S=\sum_{G(\xi)=0}(b-\xi)^{-2},\quad
+ R(h)=G(b+h)/(G(b)e^{Lh}),\]</span>
+where the zeros are repeated according to multiplicity. Then
+<span class="math display">\[R(h)=\prod_{G(\xi)=0}
+       \left(1+\frac h{b-\xi}\right)e^{-h/(b-\xi)},
+ \qquad |R(h)|\le e^{S|h|^2/2}.\]</span>
+Moreover, with <span class="math inline">\(T_3=\sum_{G(\xi)=0}(b-\xi)^{-3}\)</span>,
+<span class="math display">\[R(h)=1-\tfrac12Sh^2+\tfrac13T_3h^3+E_4(h),\qquad
+ |T_3|\le S^{3/2},\quad
+ |E_4(h)|\le C S^2|h|^4e^{2S|h|^2},\]</span>
+for an absolute constant <span class="math inline">\(C\)</span>. Also
+<span class="math inline">\(|R(h)-1|\le8S|h|^2e^{2S|h|^2}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0060.001">Theorem A</a>, <a href="#WB-0060.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Lemma 3.1 [E:ZETA_HEAT:lem:centered-product]] Outcome: PASS at final printed scope; complete expert reading and independent dossier reconciliation. Record: the run&#x27;s records/cue/V_CHECK_EVENTS.tsv :: Paper V lem-cue-centered-product; records/cue/SER_ALPOGE_I_ZEROS_V_REVIEW.md; records/inventory_work/CUE_blind_reproof.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Lemma 3.1 [E:ZETA_HEAT:lem:centered-product]] Outcome: PASS for the argument at stated scope; final publication gates separate. Record: the run&#x27;s records/heat/ROOT_CHECK_EVENTS.tsv :: records/HEAT_CUE_ROOT_AUDIT.md; returns/ZETA_HEAT/workbench/paper/sections/isolated_pair.tex:6-26.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory in SER_ALPOGE_I_ZEROS: [Lemma 3.1 [packet:C1]] Outcome: PASS with exact kappa/32 time correction and O(delta*kappa^(3/2)) centered displacement. Record: the run&#x27;s records/inventory_work/CHECK_EVENTS.tsv :: Isolated pair: exact removal of arbitrary drift, heat expansion, unique collision and no return on the stated interval. Evidence: CUE_blind_reproof.md, C1.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The genus-one Hadamard product has at most a linear exponential factor. Centering it at <span class="math inline">\(b\)</span> and matching the value and logarithmic derivative gives the product written above. For <span class="math inline">\(u\in\mathbb C\)</span>, the inequality
+<span class="math inline">\(\log(1+v)\le v\)</span> with <span class="math inline">\(v=2\Re u+|u|^2\ge-1\)</span> gives
+<span class="math inline">\(|(1+u)e^{-u}|\le e^{|u|^2/2}\)</span>; a zero factor satisfies the same inequality directly. Multiplying and taking the locally uniform limit proves the growth bound.</p>
+<p>The expansion of <span class="math inline">\(\log R\)</span> at zero gives the quadratic and cubic coefficients. The inequality
+<span class="math inline">\(\sum |b-\xi|^{-3}\le(\sum |b-\xi|^{-2})^{3/2}\)</span> proves the stated bound for <span class="math inline">\(T_3\)</span>.
+For <span class="math inline">\(S&gt;0\)</span> put <span class="math inline">\(v=h\sqrt S\)</span>. On <span class="math inline">\(|v|=1\)</span> the normalized function is bounded by <span class="math inline">\(e^{1/2}\)</span>. Cauchy’s coefficient bound and the geometric series bound the remainder after degree three by <span class="math inline">\(2e^{1/2}|v|^4\)</span> on <span class="math inline">\(|v|\le1/2\)</span>. Outside that disk, the global growth estimate and the three explicit coefficients are bounded by a fixed multiple of <span class="math inline">\(|v|^4e^{2|v|^2}\)</span>. The same argument after degree one gives the claimed bound with constant <span class="math inline">\(8\)</span>. For <span class="math inline">\(S=0\)</span> the product is empty and both remainders vanish.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0060.001">A</a>.</em>
+Set <span class="math inline">\(a=\delta^2\tau\)</span> and <span class="math inline">\(z=b-2aL+\delta w\)</span>. The exact operator identity
+<span class="math display">\[e^{aD^2}(e^{Lh}p(h))
+   =e^{Lh+aL^2}(e^{aD^2}p)(h+2aL)\]</span>
+follows by expanding <span class="math inline">\((D+L)^2\)</span>, whose three terms commute. It also follows by completing the Gaussian square. With <span class="math inline">\(V\)</span> a standard real Gaussian it yields
+<span class="math display">\[\frac{f_{-\delta^2\tau}(b-2\delta^2\tau L+\delta w)}
+ {\delta^2G(b)e^{\delta wL-\delta^2\tau L^2}}
+ =J(\tau,w)
+ =\mathbb E\bigl[(Y^2-1/4)R(\delta Y)\bigr],
+ \quad Y=w+\sqrt{2\tau}V.\]</span>
+All denominators are nonzero. The heat transform of an entire function of order at most one exists for every bounded complex heat parameter by Gaussian domination. The expectation above is even in <span class="math inline">\(\sqrt\tau\)</span> and therefore defines a holomorphic function of <span class="math inline">\(\tau\)</span> through zero.</p>
+<p>Lemma <a class="ref" href="#WB-0060.005">3.1</a> now gives, uniformly on fixed bounded complex <span class="math inline">\((\tau,w)\)</span> sets,
+<span class="math display">\[\begin{align*}
+ J(\tau,w)&amp;=w^2+2\tau-\tfrac14-\tfrac\kappa2P_4(\tau,w)
+             +\eta_3P_5(\tau,w)+O(\kappa^2),\\
+ P_4(\tau,w)&amp;=w^4+(12\tau-\tfrac14)w^2+12\tau^2-\tfrac12\tau,\\
+ P_5(\tau,w)&amp;=w^5+(20\tau-\tfrac14)w^3
+                       +(60\tau^2-\tfrac32\tau)w,\\
+ \eta_3&amp;=\delta^3T_3/3,\qquad |\eta_3|\le\kappa^{3/2}/3.\end{align*}\]</span>
+For completeness, the integrated remainder is bounded by a constant times
+<span class="math display">\[\kappa^2\mathbb E[(1+|V|)^6e^{C\kappa(1+V^2)}]=O(\kappa^2)\]</span>
+for small absolute <span class="math inline">\(\kappa\)</span>. Cauchy’s formula gives the same remainder order for every fixed derivative on a smaller compact set. The correction of order <span class="math inline">\(\kappa\)</span> is even in <span class="math inline">\(w\)</span>, and that of order <span class="math inline">\(\kappa^{3/2}\)</span> is odd.</p>
+<p>For real <span class="math inline">\(0\le\tau\le1/4\)</span>, the polynomial <span class="math inline">\(w^2+2\tau-1/4\)</span> has exactly two roots in <span class="math inline">\(|w|&lt;2\)</span>, and its modulus on the boundary is at least <span class="math inline">\(15/4\)</span>. Rouché’s theorem therefore tracks exactly two roots of <span class="math inline">\(J\)</span> in the moving disk. Likewise <span class="math inline">\(J_w=2w+O(\kappa)\)</span> has exactly one zero there. Since <span class="math inline">\(J_{ww}=2+O(\kappa)\)</span>, this critical point is a real analytic function <span class="math inline">\(w_*(\tau)\)</span>. Evaluating <span class="math inline">\(J_w\)</span> at zero and using the parity just noted gives
+<span class="math inline">\(w_*(\tau)=O(\kappa^{3/2})\)</span>. Taylor’s formula then gives
+<span class="math display">\[J(\tau,w_*(\tau))-J(\tau,0)
+ =J_w(\tau,0)w_*(\tau)+O(w_*(\tau)^2)=O(\kappa^3).\]</span>
+Thus the odd cubic term changes the critical value only within the stated
+<span class="math inline">\(O(\kappa^2)\)</span> remainder.</p>
+<p>The critical value <span class="math inline">\(D(\tau)=J(\tau,w_*(\tau))\)</span> satisfies
+<span class="math display">\[D(\tau)=2\tau-\tfrac14
+       -\tfrac\kappa2(12\tau^2-\tfrac12\tau)+O(\kappa^2),
+ \qquad D'(\tau)=2+O(\kappa)&gt;0.\]</span>
+Its signs at <span class="math inline">\(0\)</span> and <span class="math inline">\(1/4\)</span> are opposite, so it has exactly one zero <span class="math inline">\(\tau_c\)</span>. First <span class="math inline">\(\tau_c=1/8+O(\kappa)\)</span>. At <span class="math inline">\(\tau=1/8\)</span> the expression <span class="math inline">\(12\tau^2-\tau/2\)</span> equals <span class="math inline">\(1/8\)</span>, whence
+<span class="math inline">\(\tau_c=1/8+\kappa/32+O(\kappa^2)\)</span>.
+At this point <span class="math inline">\(J_{ww}\ne0\)</span> and <span class="math inline">\(D'\ne0\)</span>. The local quadratic factor thus has a simple discriminant zero. Positivity of <span class="math inline">\(J_{ww}\)</span> and <span class="math inline">\(D'\)</span> gives two real roots before the crossing and a conjugate pair after it. No further collision can occur because <span class="math inline">\(J_w\)</span> has only one zero and its critical value is strictly increasing. Returning to the original coordinates proves the result, including the spatial error. For <span class="math inline">\(S=0\)</span> all formulas reduce exactly to the heat transform of a quadratic times a linear exponential.</p>
+<p class="qed">□</p></div>
+<p>The classical Lehmer-pair quantity of Csordas, Smith and Varga is
+<span class="math display">\[g=\sum_{\xi\ne b\pm\delta/2}
+ \bigl((b-\delta/2-\xi)^{-2}+(b+\delta/2-\xi)^{-2}\bigr).\]</span>
+Their Definition 1 and Theorem 1 (<a href="#bib-csv">Csordas et al., 1994</a>, pp. 109–110) use
+<span class="math inline">\(\delta^2g&lt;4/5\)</span> and give
+<span class="math inline">\(((1-5\delta^2g/4)^{4/5}-1)/(8g)\le\Lambda\)</span>.
+Here <span class="math inline">\(\Lambda\)</span> is their real-zero boundary for the heat parameter. The comparison uses the zero and heat coordinates of that statement; it is unchanged by the simultaneous rescaling <span class="math inline">\(z\mapsto cz\)</span>, <span class="math inline">\(t\mapsto c^2t\)</span>.
+Termwise symmetric expansion, justified by <span class="math inline">\(\delta^2S\to0\)</span>, gives
+<span class="math inline">\(g=2S+O(\delta^2S^2)\)</span>. The first two terms of their bound are consequently
+<span class="math inline">\(-\delta^2/8-\delta^4S/32+O(\delta^6S^2)\)</span>, matching the negative of the collision time above. The theorem identifies the continued local pair and its unique crossing.</p>
+<p>The two-angle example makes the normalization visible. For
+<span class="math inline">\(f(z)=2\cos(\delta/2)-2\cos(z-b)\)</span> with <span class="math inline">\(0&lt;\delta&lt;\pi\)</span>,
+<span class="math display">\[f_{-a}(z)=2\cos(\delta/2)-2e^{-a}\cos(z-b),\qquad
+ a_c=-\log\cos(\delta/2)=\delta^2/8+\delta^4/192+O(\delta^6).\]</span>
+The complementary periodic divisor has
+<span class="math inline">\(S=(2\sin^2(\delta/4))^{-1}-8/\delta^2=1/6+O(\delta^2)\)</span>, giving the same second coefficient.</p>
+<h2 id="s-4"><span class="n">4</span> Exhaustion of the early CUE collisions</h2>
+<p>This section proves the whole-window assertion of Theorem <a class="ref" href="#WB-0060.002">B</a>, including the roots after the first loss of reality.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0060.002">B</a>.</em>
+We first control the entire finite divisor. Write
+<span class="math inline">\(Z_N(z)=\sum_{k=0}^Nc_ke^{i(k-N/2)z}\)</span>. Its endpoint coefficients <span class="math inline">\(c_0,c_N\)</span> are nonzero. Heat multiplication changes <span class="math inline">\(c_k\)</span> to <span class="math inline">\(c_ke^{-a(k-N/2)^2}\)</span>. Multiplication by <span class="math inline">\(e^{iNz/2}\)</span> gives a polynomial of degree <span class="math inline">\(N\)</span> in <span class="math inline">\(w=e^{iz}\)</span> with nonzero constant coefficient. On each compact interval of <span class="math inline">\(a\)</span>, its roots lie in a compact annulus: the usual polynomial root bound applies to the polynomial and its reciprocal. A zero therefore cannot leave the real axis by escape to imaginary infinity at a finite time. A simple real zero stays real by conjugation and the implicit function theorem. The first loss of reality must occur at a real collision.</p>
+<p>Before that time, the real angles <span class="math inline">\(y_i(a)\)</span> satisfy
+<span class="math display">\[y_i'(a)=-\sum_{j\ne i}\cot\frac{y_i(a)-y_j(a)}2.\]</span>
+This follows by differentiating <span class="math inline">\(Z_{N,-a}(y_i(a))=0\)</span> and its sine product. On an empty adjacent arc of length <span class="math inline">\(g=y_{i+1}-y_i\)</span>, the mutual terms give <span class="math inline">\(-2\cot(g/2)\)</span> to <span class="math inline">\(g'\)</span>. Each other cotangent difference is negative before the overall minus sign, since the arc contains no pole. Thus
+<span class="math display">\[g'\ge-2\cot(g/2),\qquad (g^2)'\ge-8.\]</span>
+Equivalently,
+<span class="math display">\[(\cos(g/2))'\le\cos(g/2).\]</span>
+Hence a closing gap has closing time at least <span class="math inline">\(-\log\cos(g(0)/2)\)</span>.
+A nonpositive initial cosine rules out closing by this inequality.
+Since <span class="math inline">\(\delta_N&lt;\pi\)</span> almost surely,
+<span class="math display">\[A_N\ge-\log\cos(\delta_N/2)\ge\delta_N^2/8.\]</span>
+Positivity follows. For even <span class="math inline">\(N\)</span>, the constant Fourier coefficient is almost surely nonzero and eventually dominates, leaving no real zeros. For odd <span class="math inline">\(N\)</span>, the nonzero frequencies <span class="math inline">\(\pm1/2\)</span> eventually dominate and leave one simple real zero per period. The relevant coefficients are nonzero real analytic functions of the angles: this can be checked when all angles tend to zero, where the product tends to <span class="math inline">\((2\sin(z/2))^N\)</span>. Their zero sets have Lebesgue measure zero, hence zero CUE probability. Uniform <span class="math inline">\(C^1\)</span> convergence after the appropriate rescaling proves the asserted eventual real-zero counts. This proves finiteness of <span class="math inline">\(A_N\)</span>.</p>
+<p>Put <span class="math inline">\(\ell_N=N^{-7/6}\)</span>. With probability tending to one, no circular arc of length <span class="math inline">\(\ell_N\)</span> contains three eigenangles. Indeed, with
+<span class="math inline">\(v(x)=(1,e^{ix},\ldots,e^{i(N-1)x})/\sqrt{2\pi}\)</span>, the three-point intensity is
+<span class="math inline">\(\|v(x_1)\wedge v(x_2)\wedge v(x_3)\|^2\)</span>.
+Successive divided differences extract <span class="math inline">\(\prod_{i&lt;j}(x_i-x_j)\)</span>, and the norms of <span class="math inline">\(v,v',v''\)</span> are respectively <span class="math inline">\(O(N^{1/2}),O(N^{3/2}),O(N^{5/2})\)</span>. Hence
+<span class="math display">\[\rho_3(x_1,x_2,x_3)\le CN^9\prod_{i&lt;j}|x_i-x_j|^2.\]</span>
+Integrating over triples in a forward arc of length <span class="math inline">\(\ell_N\)</span> gives expected count at most <span class="math inline">\(CN^9\ell_N^8=O(N^{-1/3})\)</span>. Every offending arc has such a triple with its first point as the initial endpoint. Markov’s inequality proves the claim.</p>
+<p>Ben Arous–Bourgade (<a href="#bib-ben-arous-bourgade">Ben Arous and Bourgade, 2013</a>, Theorem 1.1, p. 2650; Corollary 1.2, p. 2651) prove that the marked gaps <span class="math inline">\((N^{4/3}\delta,\theta)\)</span> converge to a Poisson process with intensity
+<span class="math inline">\(u^2du/(24\pi)\,d\theta/(2\pi)\)</span>. In particular
+<span class="math display">\[\frac{N^{4/3}\delta_N}{(72\pi)^{1/3}}\Longrightarrow Y,
+ \qquad \mathbb P(Y&gt;y)=e^{-y^3},\]</span>
+and the ratio of the second-smallest to smallest gap converges to a variable strictly larger than one almost surely.
+On the no-triples event, once <span class="math inline">\(\delta_N\le\ell_N/2\)</span>, every complementary periodic zero of the minimum pair is at distance at least <span class="math inline">\(\ell_N/2\)</span> from its midpoint. At most two zeros lie in each interval of length <span class="math inline">\(\ell_N\)</span>, so summing the inverse-square shells gives <span class="math inline">\(S_N\le C\ell_N^{-2}\)</span>. Consequently
+<span class="math inline">\(\kappa_N=\delta_N^2S_N=O_{\mathbb P}(N^{-1/3})\)</span>.
+Theorem <a class="ref" href="#WB-0060.001">A</a> gives a collision at
+<span class="math inline">\(a_{\min}=\delta_N^2(1+\kappa_N/4+O(\kappa_N^2))/8\)</span>.
+The global lower bound and <span class="math inline">\(A_N\le a_{\min}\)</span> prove the ratio estimate. With probability tending to one, the square of every other initial gap divided by <span class="math inline">\(8\)</span> exceeds <span class="math inline">\(a_{\min}\)</span>, by the joint extreme-gap limit. The differential inequality therefore identifies the first pair. Squaring the limit variable <span class="math inline">\(Y\)</span> proves the stated Weibull law.</p>
+<p>To pass all early collisions, including those after the first one, fix <span class="math inline">\(A&gt;0\)</span> and set
+<span class="math display">\[s_N=N^{-4/3},\quad T_N=As_N^2,\quad
+ B_N=N^{1/24},\quad h_N=B_Ns_N.\]</span>
+On the no-triples event, call every gap <span class="math inline">\(\delta\le h_N\)</span> a pair and every remaining point a singleton. For large <span class="math inline">\(N\)</span>, <span class="math inline">\(2h_N&lt;\ell_N\)</span>, so the pairs are disjoint. A pair is at distance at least <span class="math inline">\(\ell_N-h_N\)</span> from every other zero. Singletons are mutually at distance at least <span class="math inline">\(h_N\)</span>.</p>
+<p>We record explicitly the uniform local estimate used for this partition. After removing a singleton at <span class="math inline">\(b\)</span>, scale the exact conjugated Gaussian transform by <span class="math inline">\(\sqrt T\)</span>, write <span class="math inline">\(\tau=a/T\)</span>, and obtain
+<span class="math display">\[I(\tau,u)=\mathbb E[Y R(\sqrt T Y)]=u+O(TS),
+ \quad Y=u+\sqrt{2\tau}V.\]</span>
+For a pair use <span class="math inline">\(R_0^2=\delta^2+T\)</span>, <span class="math inline">\(d=\delta/R_0\le1\)</span>, and <span class="math inline">\(\tau=a/R_0^2\le1\)</span> to obtain
+<span class="math display">\[J(\tau,u)=\mathbb E[(Y^2-d^2/4)R(R_0Y)]
+           =u^2+2\tau-d^2/4+O(R_0^2S).\]</span>
+The bounds of Lemma <a class="ref" href="#WB-0060.005">3.1</a> dominate every remainder and every fixed derivative on bounded complex sets, uniformly in <span class="math inline">\(0&lt;d\le1\)</span>. For sufficiently small <span class="math inline">\(TS\)</span> or <span class="math inline">\(R_0^2S\)</span>, Rouché on <span class="math inline">\(|u|=2\)</span> gives exactly one or two roots, respectively. The singleton is simple and real. In the pair case <span class="math inline">\(J_u\)</span> has one zero, <span class="math inline">\(J_{uu}=2+O(R_0^2S)&gt;0\)</span> on the real disk, and the critical value has derivative <span class="math inline">\(2+O(R_0^2S)&gt;0\)</span>. Its initial value is negative because the initial two roots are <span class="math inline">\(\pm d/2\)</span>. Thus the pair has at most one collision and cannot return to the real axis during the interval. When its collision lies in the interval, Theorem <a class="ref" href="#WB-0060.001">A</a> gives its time, by uniqueness of continuation from the same initial two roots. This establishes the uniform estimate even when <span class="math inline">\(\delta^2/T\)</span> tends to zero.</p>
+<p>For each pair, shell summation and the cotangent product give
+<span class="math display">\[S_{\rm pair}\le C\ell_N^{-2},\qquad
+ |L_{\rm pair}|\le C\ell_N^{-1}\log(2/\ell_N).\]</span>
+For each singleton they give
+<span class="math display">\[S_{\rm single}\le C(h_N^{-2}+\ell_N^{-2}),\qquad
+ |L_{\rm single}|\le C(h_N^{-1}+\ell_N^{-1}\log(2/\ell_N)).\]</span>
+The inverse-square estimates include all periodic copies. For the first logarithmic derivative use the finite cotangent sum, bounded by the harmonic sum of the circular distance shells; the two pair cotangents cancel at the midpoint. These estimates imply
+<span class="math display">\[(\delta^2+T_N)S_{\rm pair}=O(N^{-1/4}),\qquad
+ T_NS_{\rm single}=O_A(B_N^{-2}+N^{-1/3}).\]</span>
+Hence the uniform local estimates apply simultaneously to all clusters.
+The moving pair disks have radii <span class="math inline">\(O_A(h_N)=o(\ell_N)\)</span> and center shifts <span class="math inline">\(O_A(T_N\ell_N^{-1}\log(2/\ell_N))=o(\ell_N)\)</span>. The singleton disks have radius <span class="math inline">\(O_A(s_N)\)</span> and center shifts
+<span class="math inline">\(O_A(T_N/h_N+T_N\ell_N^{-1}\log(2/\ell_N))=o(s_N)\)</span>.
+They remain disjoint modulo <span class="math inline">\(2\pi\)</span>. Their root counts add to <span class="math inline">\(N\)</span>, and the polynomial in <span class="math inline">\(w\)</span> has degree <span class="math inline">\(N\)</span> throughout, so these disks exhaust every root at every time in <span class="math inline">\([0,T_N]\)</span>.</p>
+<p>For the pairs,
+<span class="math inline">\(a_c=\delta^2(1+O(N^{-1/4}))/8\)</span> uniformly. Only gaps <span class="math inline">\(\delta=O_A(s_N)\)</span> can collide in this interval; their sharper interaction bound is <span class="math inline">\(\delta^2S=O_A(N^{-1/3})\)</span>. Their collision positions differ from their initial left endpoints by <span class="math inline">\(o(1)\)</span>. The early collision process is therefore the image of the extreme-gap process, up to uniformly vanishing displacements, under
+<span class="math display">\[(y,b)\longmapsto(y^2,b),\qquad
+ y=N^{4/3}\delta/(72\pi)^{1/3}.\]</span>
+The source intensity becomes <span class="math inline">\(3y^2dy\,db/(2\pi)\)</span> in this coordinate and then <span class="math inline">\((3/2)\sqrt v\,dv\,db/(2\pi)\)</span> after squaring. Tightness of counts in bounded windows follows from the cited point-process convergence, and the limiting process has no atoms at deterministic boundaries. This justifies the displacement comparison and gives all asserted count limits.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> The joint phase and gap limit</h2>
+<p>This section proves Theorem <a class="ref" href="#WB-0060.003">C</a> by testing phase Fourier modes together with local gap events. Hilbert–Schmidt norm is denoted by <span class="math inline">\(\|\cdot\|_{\rm HS}\)</span>; for a finite-rank operator it is the square root of the sum of its squared singular values.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0060.003">C</a>.</em>
+Use circle measure <span class="math inline">\(d\theta/(2\pi)\)</span> and let <span class="math inline">\(P_N\)</span> project onto
+<span class="math inline">\(1,e^{i\theta},\ldots,e^{i(N-1)\theta}\)</span>. Expanding both determinants
+in the squared Vandermonde density and integrating coordinate by
+coordinate proves
+<span class="anchor" id="eq-2"></span><span class="math display">\[\mathbb E\prod_l u(\theta_l)
+       =\det(P_NuP_N|_{\operatorname{ran}P_N}).\tag{2}\]</span>
+Conditioning the marked point to be <span class="math inline">\(x\)</span> replaces <span class="math inline">\(P_N\)</span> by
+<span class="math inline">\(Q_{N,x}=P_N-|v_x\rangle\langle v_x|\)</span>, where
+<span class="math inline">\(v_x(\theta)=P_N(\theta,x)/\sqrt N\)</span>. This follows from the Schur
+complement of the marked row and column of the correlation determinant.
+The marked point is uniform on the circle.</p>
+<p>For a finite-rank orthogonal projection <span class="math inline">\(Q\)</span> and <span class="math inline">\(|u|=1\)</span>, the positive
+contraction <span class="math inline">\(Qu^*(1-Q)uQ\)</span> gives
+<span class="anchor" id="eq-3"></span><span class="math display">\[|\det(QuQ)|^2
+ \le\exp\{-\|(1-Q)uQ\|_{\rm HS}^2\}.\tag{3}\]</span>
+For <span class="math inline">\(P_N\)</span>, counting the Fourier basis vectors that leave its range
+under multiplication by a Fourier mode gives
+<span class="math display">\[F_N(u):=\|(1-P_N)uP_N\|_{\rm HS}^2
+       =\sum_{n\in\mathbb Z}\min(N,|n|)|\widehat u(n)|^2.\]</span>
+A rank-one removal changes this quantity by at most one: for <span class="math inline">\(P=Q+R\)</span>,
+<span class="math inline">\(\operatorname{rank}R=1\)</span>, the difference is
+<span class="math inline">\(-\|RuQ\|_{\rm HS}^2+\|(1-P)uR\|_{\rm HS}^2\in[-1,1]\)</span>.</p>
+<p>Consider a nonconstant Fourier mode <span class="math inline">\(e^{i\pi kW_{N,I}}\)</span>. If <span class="math inline">\(k\)</span> is
+even, simultaneous rotation of the matrix leaves the exterior phase
+and cyclic gaps invariant and averages <span class="math inline">\(e^{-ikN\theta_I/2}\)</span> to zero.
+This conclusion continues to hold after multiplying by any bounded
+function of the cyclic gaps. If <span class="math inline">\(k\)</span> is odd, condition on <span class="math inline">\(x\)</span>.
+Since <span class="math inline">\(I=1+\#\{\theta_l\in(0,x):l\ne I\}\)</span>, the mode is, up to a
+scalar of modulus one, the determinant in <a class="ref" href="#eq-2">(2)</a>
+with projection <span class="math inline">\(Q_{N,x}\)</span> and multiplier
+<span class="math display">\[u_x(\theta)=(-1)^{\mathbf1_{(0,x)}(\theta)}
+     \exp\{-ik\Im\log(1-r e^{i(x-\theta)})\}.\]</span>
+It has two jumps of absolute size two. Two integrations by parts on
+its smooth pieces show
+<span class="math display">\[\widehat u_x(n)=\frac{J_0+J_xe^{-inx}}{2\pi in}+O_{x,k,r}(n^{-2}),
+ \qquad |J_0|=|J_x|=2.\]</span>
+For fixed <span class="math inline">\(0&lt;x&lt;2\pi\)</span>, the cross sum
+<span class="math inline">\(\sum_{n\le N}e^{inx}/n\)</span> is bounded. Hence
+<span class="math inline">\(F_N(u_x)\ge(4/\pi^2)\log N+O_{x,k,r}(1)\)</span>, and
+<a class="ref" href="#eq-3">(3)</a> proves that the odd mode tends to zero.
+Dominated convergence integrates over <span class="math inline">\(x\)</span>. Bounds for the smooth
+factor are uniform on every indicated range of <span class="math inline">\(r\)</span>.</p>
+<p>For the joint assertion fix <span class="math inline">\(s&gt;0\)</span> and let <span class="math inline">\(J\)</span> be the arc of length
+<span class="math inline">\(2\pi s/N\)</span> following <span class="math inline">\(x\)</span>. In the determinant replace <span class="math inline">\(u_x\)</span> by
+<span class="math inline">\(w=u_x z^{\mathbf1_J}\)</span>, <span class="math inline">\(|z|\le1\)</span>. Then
+<span class="math display">\[\|(w-u_x)Q_{N,x}\|_{\rm HS}^2
+ \le4\operatorname{Tr}(Q_{N,x}\mathbf1_JQ_{N,x})\le4s.\]</span>
+For a contraction multiplier <span class="math inline">\(w\)</span>, the operator
+<span class="math inline">\(I-(QwQ)^*(QwQ)\)</span> is the sum of <span class="math inline">\(Q(1-|w|^2)Q\)</span> and
+<span class="math inline">\(Qw^*(1-Q)wQ\)</span>. The determinant of <span class="math inline">\(QwQ\)</span> therefore has the same bound as
+<a class="ref" href="#eq-3">(3)</a> with exponent at least
+<span class="math display">\[\bigl(\|(1-Q)u_xQ\|_{\rm HS}-2\sqrt s\bigr)_+^2.\]</span>
+It tends to infinity uniformly for <span class="math inline">\(z\)</span> on any circle <span class="math inline">\(|z|=b&lt;1\)</span>.
+Cauchy coefficient extraction proves vanishing of every odd mixed
+mode against <span class="math inline">\(\mathbf1_{\#J=l}\)</span>, for fixed <span class="math inline">\(l\)</span>. The event
+<span class="math inline">\(D_{j,N}&gt;s\)</span> is the union <span class="math inline">\(\#J\le j-1\)</span>, so all its nonconstant
+mixed modes vanish. The even modes already vanish by rotation.</p>
+<p>Rescaling by <span class="math inline">\(N/(2\pi)\)</span>, and removing a scalar phase, makes
+<span class="math inline">\(Q_{N,x}\)</span> converge on compact intervals to <span class="math inline">\(K^0\)</span>. Its count
+generating functions converge: in the Fredholm series Hadamard’s
+bound gives a summable majorant <span class="math inline">\(s^m/m!\)</span>. The limiting gap has no
+atoms, since the intensity is continuous, and the finite gaps are
+tight because cyclic summation gives <span class="math inline">\(\mathbb ED_{j,N}=j\)</span>.
+These facts and the mixed Fourier identities identify the joint
+limit as the product measure in the theorem.</p>
+<p>Finally,
+<span class="math display">\[\mathbb E\sup_x|\phi'_{N,r}(x)|
+ \le\sum_{m\ge1}r^m\mathbb E|\operatorname{Tr}U_N^m|
+ \le\sum_{m\ge1}r^m\sqrt m&lt;\infty.\]</span>
+The identity <span class="math inline">\(\mathbb E|\operatorname{Tr}U_N^m|^2=\min(m,N)\)</span> follows
+by integrating the two-point determinant against the Fourier factor
+<span class="math inline">\(e^{im(\theta-\psi)}\)</span>.
+Thus the phase change over a tight scaled gap tends to zero in
+probability, and
+<span class="math display">\[W_{N,I+j}-W_{N,I}=j-D_{j,N}+o_{\mathbb P}(1).\]</span>
+For uniform <span class="math inline">\(V\)</span> modulo two, the signs at <span class="math inline">\(V\)</span> and <span class="math inline">\(V+v\)</span> agree with
+probability <span class="math inline">\(1-d_2(v)\)</span>. Their discontinuity sets have zero limiting
+measure, which completes the proof.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> A uniform two-point estimate and empirical balance</h2>
+<p>We prove Theorem <a class="ref" href="#WB-0060.008">E</a> by a finite-dimensional
+estimate that keeps every Fourier mode and both sign discontinuities.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0060.008">E</a>.</em>
+Put <span class="math inline">\(p=2/\pi^2\)</span>, <span class="math inline">\(H=r_0/(1-r_0)\)</span> and
+<span class="math inline">\(g_r(t)=\Im\log(1-re^{it})\)</span>. The convergent power series gives
+<span class="math inline">\(\|g_r'\|_\infty\le H\)</span> for all <span class="math inline">\(r\le r_0\)</span>.
+Write <span class="math inline">\(f(w)=\operatorname{sgn}\sin(\pi w)\)</span> and
+<span class="math inline">\(M_N=N^{-1}\sum_i f(W_{N,i})\)</span>.</p>
+<p><strong>Rotation and the exact harmonic weights.</strong>
+Rotate a fixed configuration through <span class="math inline">\(t\in[0,2\pi)\)</span> and follow its
+physical points. If <span class="math inline">\(q(t)\)</span> angles cross the chosen cut, the coordinate
+at each point changes by the same amount
+<span class="math inline">\(q(t)-Nt/(2\pi)\)</span>. For a point crossing the cut, the index decrement
+by <span class="math inline">\(N\)</span> cancels the angle decrement by <span class="math inline">\(2\pi\)</span>. Its exterior phase
+is unchanged. Since <span class="math inline">\(q(t)\)</span> is an integer, it multiplies every sign
+by the same factor <span class="math inline">\((-1)^{q(t)}\)</span>, which disappears on squaring.
+The squared empirical mean is one-periodic in a common phase shift.
+Haar rotation invariance therefore gives
+<span class="anchor" id="eq-4"></span><span class="math display">\[\mathbb E M_N^2=\mathbb E\int_0^1
+       \left\{\frac1N\sum_i f(W_{N,i}-u)\right\}^2du.\tag{4}\]</span>
+In particular this second moment is exactly independent of <span class="math inline">\(\alpha\)</span>.
+For a fixed configuration each coordinate can be an integer at only
+finitely many rotation angles. Thus every label is almost surely
+nonzero. The same argument makes a uniformly marked coordinate
+uniform modulo one, so for every integrable one-periodic <span class="math inline">\(h\)</span>,
+<span class="anchor" id="eq-5"></span><span class="math display">\[\mathbb E h(W_{N,I})=\int_0^1h(u)\,du.\tag{5}\]</span></p>
+<p>The square wave has the triangular autocorrelation
+<span class="math display">\[R(s)=\int_0^1f(u)f(u+s)\,du=1-2d_2(s)
+ =\frac8{\pi^2}\sum_{\substack{k\ge1\\k\ \mathrm{odd}}}
+                         \frac{\cos(\pi ks)}{k^2}.\]</span>
+The Fourier coefficients follow by integrating the two linear pieces
+of the triangular function. The series is absolutely convergent and
+its coefficients sum to one. With <span class="math inline">\(S_k=\sum_i e^{i\pi kW_{N,i}}\)</span>,
+equation <a class="ref" href="#eq-4">(4)</a> becomes
+<span class="anchor" id="eq-6"></span><span class="math display">\[\mathbb E M_N^2=\frac8{\pi^2N^2}
+       \sum_{\substack{k\ge1\\k\ \mathrm{odd}}}
+                          \frac{\mathbb E|S_k|^2}{k^2}.\tag{6}\]</span>
+Absolute convergence justifies the finite point sums and expectation;
+the last displayed summands are nonnegative.</p>
+<p><strong>The two-point Palm determinant.</strong>
+Use the CUE projection <span class="math inline">\(P=P_N\)</span> on
+<span class="math inline">\(L^2([0,2\pi),d\theta)\)</span> with kernel
+<span class="math display">\[P_N(x,y)=\frac1{2\pi}\sum_{j=0}^{N-1}e^{ij(x-y)},\qquad
+ |P_N(x,y)|^2=\frac{\sin^2(N(x-y)/2)}{4\pi^2\sin^2((x-y)/2)}.\]</span>
+Conditioning on distinct eigenangles <span class="math inline">\(x,y\)</span> removes their two
+evaluation vectors: the reduced Palm process has the orthogonal
+projection <span class="math inline">\(Q\le P\)</span> of rank <span class="math inline">\(N-2\)</span>. This follows from the Schur
+complement of the two rows in the CUE density determinant. The vectors
+are independent because constant and linear polynomials distinguish
+two distinct circle points. The density of the remaining points and
+finite determinant expansion give, for any bounded multiplier <span class="math inline">\(u\)</span>,
+<span class="math inline">\(\mathbb E_Q\prod u(\theta)=\det(QuQ|_{\operatorname{ran}Q})\)</span>.</p>
+<p>Let <span class="math inline">\(I=(x,y)\)</span> be the positively oriented arc, <span class="math inline">\(d=|I|\)</span> and
+<span class="math inline">\(d_*=\min(d,2\pi-d)\)</span>. For odd <span class="math inline">\(k\)</span>, the unwrapped index difference
+is one plus the number of unmarked points in <span class="math inline">\(I\)</span>. Hence
+<span class="anchor" id="eq-7"></span><span class="math display">\[\left|\mathbb E^{x,y} e^{i\pi k(W_y-W_x)}\right|
+ =|\det(QuQ|_{\operatorname{ran}Q})|,
+ \quad
+ u(\theta)=(-1)^{\mathbf1_I(\theta)}
+ e^{-ik[g_r(y-\theta)-g_r(x-\theta)]}.\tag{7}\]</span>
+The marked points themselves contribute only a deterministic phase
+of modulus one. The offset cancels. The smooth phase of <span class="math inline">\(u\)</span> has
+derivative bounded by <span class="math inline">\(2kH\)</span>.</p>
+<p>For a finite-rank projection <span class="math inline">\(V\)</span> and a multiplier of modulus one put
+<span class="math inline">\(\mathcal D_V(u)=\operatorname{rank}V-\|VuV\|_{\rm HS}^2\)</span>.
+The squared singular values of <span class="math inline">\(VuV\)</span> lie in <span class="math inline">\([0,1]\)</span>, whence
+<span class="math display">\[|\det(VuV|_{\operatorname{ran}V})|
+ \le e^{-\mathcal D_V(u)/2}.\]</span>
+Writing <span class="math inline">\(P=Q+(P-Q)\)</span> orthogonally, the squared Hilbert–Schmidt norm
+of <span class="math inline">\(PuP\)</span> is the sum of its four block norms. It follows that
+<span class="math inline">\(\mathcal D_Q(u)\ge\mathcal D_P(u)-2\)</span>. Also the projection identity
+and <span class="math inline">\(|u|=1\)</span> give
+<span class="anchor" id="eq-8"></span><span class="math display">\[\mathcal D_P(u)=\frac12\iint
+        |u(v)-u(w)|^2|P_N(v,w)|^2\,dv\,dw.\tag{8}\]</span>
+These facts cost at most a factor <span class="math inline">\(e\)</span> under Palm conditioning,
+uniformly even when the two marked points approach each other.</p>
+<p><strong>Both endpoint energies.</strong>
+Choose
+<span class="math display">\[\ell=\min\left\{d_*/4,\,[8k(1+H)]^{-1}\right\}.\]</span>
+Across either jump take points at positive distances <span class="math inline">\(a,b\)</span> from its
+endpoint with <span class="math inline">\(a+b=s\le\ell\)</span>. These two triangular regions, and
+their reversed orientations, are disjoint. If <span class="math inline">\(\psi\)</span> is the smooth
+phase of <span class="math inline">\(u\)</span>, the opposite signs give
+<span class="math display">\[|u(v)-u(w)|^2=4\cos^2((\psi(v)-\psi(w))/2)
+                        \ge4-4k^2H^2s^2.\]</span>
+In <a class="ref" href="#eq-8">(8)</a> the two orientations cancel the factor
+one half, and integration over <span class="math inline">\(a+b=s\)</span> contributes a factor <span class="math inline">\(s\)</span>.
+Using <span class="math inline">\(\sin(s/2)\le s/2\)</span> for the positive term and
+<span class="math inline">\(|P_N(v,w)|^2\le C/s^2\)</span> for the error gives
+<span class="math display">\[\mathcal D_P(u)\ge\frac8{\pi^2}\int_0^{N\ell}
+                \frac{\sin^2(t/2)}t\,dt-Ck^2H^2\ell^2.\]</span>
+The error is bounded absolutely. For all <span class="math inline">\(X\ge0\)</span>,
+<span class="math display">\[\int_0^X\frac{\sin^2(t/2)}t\,dt\ge\tfrac12\log(1+X)-C:\]</span>
+for <span class="math inline">\(X\le1\)</span> use nonnegativity, and otherwise write
+<span class="math inline">\(2\sin^2(t/2)=1-\cos t\)</span> and integrate <span class="math inline">\(\cos t/t\)</span> by parts
+on <span class="math inline">\([1,X]\)</span>. Therefore
+<span class="anchor" id="eq-9"></span><span class="math display">\[\mathcal D_P(u)\ge\frac4{\pi^2}\log(1+N\ell)-C.\tag{9}\]</span>
+There is no logarithmic loss in its coefficient. Since <span class="math inline">\(d_*\le\pi\)</span>,
+<span class="math inline">\(\ell\ge d_*/[8\pi k(1+H)]\)</span>. Combining the last bound with
+the determinant inequality proves
+<span class="anchor" id="eq-10"></span><span class="math display">\[\left|\mathbb E^{x,y}e^{i\pi k(W_y-W_x)}\right|
+ \le C_{r_0}k^p(1+Nd_*)^{-p},
+ \qquad p=2/\pi^2,\quad k\ge1\text{ odd}.\tag{10}\]</span>
+The estimate holds for every mode, without restricting <span class="math inline">\(k\)</span> relative
+to <span class="math inline">\(N\)</span>; its right side may exceed one.</p>
+<p><strong>Summation and the empirical bound.</strong>
+The two-point intensity satisfies
+<span class="math inline">\(\rho_{2,N}(x,y)\le N^2/(4\pi^2)\)</span>. Campbell’s formula and
+<a class="ref" href="#eq-10">(10)</a> give
+<span class="math display">\[\frac1{N^2}\mathbb E|S_k|^2
+ \le\frac1N+C_{r_0}k^p
+   \iint(1+Nd_{\mathbb T}(x,y))^{-p}\,dx\,dy
+ \le\frac1N+C_{r_0}k^pN^{-p}.\]</span>
+Here the last double integral is <span class="math inline">\(4\pi\int_0^\pi(1+Nt)^{-p}dt\)</span>;
+it is <span class="math inline">\(O(N^{-p})\)</span> because <span class="math inline">\(p&lt;1\)</span>. Inserting this estimate into
+<a class="ref" href="#eq-6">(6)</a> yields
+<span class="anchor" id="eq-11"></span><span class="math display">\[\mathbb E M_N^2\le\frac1N+
+ C_{r_0}N^{-p}\sum_{\substack{k\ge1\\k\ \mathrm{odd}}}k^{p-2}
+ \le C_{r_0}N^{-2/\pi^2}.\tag{11}\]</span>
+The series converges because <span class="math inline">\(p&lt;1\)</span>. Every bound is uniform in the
+specified radii and offsets. Almost surely <span class="math inline">\(M_N=2L_N-1\)</span>, so the
+mean-square conclusion follows, and Chebyshev’s inequality gives
+the probability bound.</p>
+<p class="qed">□</p></div>
+<p>The two-Palm subspace is also
+<span class="math inline">\((z-e^{ix})(z-e^{iy})\mathbb C[z]_{\le N-3}\)</span> inside
+<span class="math inline">\(\mathbb C[z]_{\le N-1}\)</span>, with its circle inner product. The proof
+uses its orthogonal projection and codimension two. It makes no
+claim about the optimal exponent or an arithmetic analogue.</p>
+<h2 id="s-7"><span class="n">7</span> Distant signs from the known spacing local limit</h2>
+<p>The continuous-density local limit of Forrester and Lebowitz supplies the fixed-frequency information needed for signs separated by many eigenangles.</p>
+<article class="stmt corollary" id="WB-0060.006"><p class="sh"><a class="num" href="#WB-0060.006">Corollary 7.1</a> <span class="ttl">(Distant labels)</span>. <a class="tag" href="../../t/WB-0060.006/index.html" title="permanent address of this statement">WB-0060.006</a></p><div class="st it">
+<p>Let <span class="math inline">\(f_j\)</span> be the density of <span class="math inline">\(D_j\)</span>, extended by zero on the negative half-line, and let <span class="math inline">\(\sigma_j=\sqrt{\log j}/\pi\)</span> for <span class="math inline">\(j\ge2\)</span>. Then
+<span class="math display">\[\int_{\mathbb R}\left|\sigma_j f_j(j+\sigma_j y)
+ -(2\pi)^{-1/2}e^{-y^2/2}\right|dy\longrightarrow0,
+ \qquad
+ \mathbb E e^{ib(D_j-j)}\longrightarrow0\quad(b\ne0).\]</span>
+The limiting correlations in Theorem <a class="ref" href="#WB-0060.003">C</a> tend to zero as <span class="math inline">\(j\to\infty\)</span>, and all four two-sign probabilities tend to <span class="math inline">\(1/4\)</span> in the iterated limit stated in Section 1.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0060.003">Theorem C</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Corollary 6.1 [E:ZETA_HEAT:thm:palm-local-limit]] Outcome: PASS at final printed scope; complete expert reading and independent dossier reconciliation. Record: the run&#x27;s records/cue/V_CHECK_EVENTS.tsv :: Paper V cor-cue-distant-labels; records/cue/SER_ALPOGE_I_ZEROS_V_REVIEW.md; records/inventory_work/CUE_blind_reproof.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root in SER_ALPOGE_I_ZEROS: [Corollary 6.1 [E:ZETA_HEAT:thm:palm-local-limit]] Outcome: PASS for the argument at stated scope; final publication gates separate. Record: the run&#x27;s records/heat/ROOT_CHECK_EVENTS.tsv :: records/HEAT_CUE_ROOT_AUDIT.md; returns/ZETA_HEAT/workbench/paper/sections/cue_labels.tex:152-162.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory in SER_ALPOGE_I_ZEROS: [Corollary 6.1 [packet:C4]] Outcome: KNOWN RESULT plus direct consequences. Not credited as a new independent local-limit theorem. Record: the run&#x27;s records/inventory_work/CHECK_EVENTS.tsv :: Opened Forrester–Lebowitz primary Theorem1 and bulk conditioned-spacing LCLT; checked Scheffe and Fourier consequences. Evidence: CUE_blind_reproof.md, C4.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Theorem 1 and the final bulk-spacing paragraph of Section 3, “Conditioning with fixed eigenvalues,” in <a href="#bib-ForresterLebowitz2014">Forrester and Lebowitz (2014)</a> prove the pointwise Gaussian density limit for this Palm spacing. Their variance scale is <span class="math inline">\((\log j)/\pi^2\)</span>; a possible neighbor-index shift of one is negligible compared with <span class="math inline">\(\sigma_j\to\infty\)</span>. Set <span class="math inline">\(g_j(y)=\sigma_jf_j(j+\sigma_j y)\)</span> and <span class="math inline">\(\varphi(y)=(2\pi)^{-1/2}e^{-y^2/2}\)</span>. Both have integral one. Pointwise convergence gives <span class="math inline">\(\min(g_j,\varphi)\to\varphi\)</span>; domination by <span class="math inline">\(\varphi\)</span> and the identity
+<span class="math display">\[\|g_j-\varphi\|_1=2-2\int_{\mathbb R}\min(g_j,\varphi)\]</span>
+prove the stated <span class="math inline">\(L^1\)</span> convergence. Consequently, for fixed <span class="math inline">\(b\ne0\)</span>,
+<span class="math display">\[\left|\mathbb E e^{ib(D_j-j)}-e^{-b^2\sigma_j^2/2}\right|
+ \le\|g_j-\varphi\|_1\longrightarrow0.\]</span>
+The triangular correlation has the absolutely convergent Fourier series
+<span class="math display">\[1-2d_2(t)=\frac8{\pi^2}\sum_{\substack{n\ge1\\n\ \mathrm{odd}}}
+                         \frac{\cos(n\pi t)}{n^2}.\]</span>
+The preceding fixed-frequency limit and dominated convergence make its expectation at <span class="math inline">\(j-D_j\)</span> tend to zero. For each fixed <span class="math inline">\(j\)</span>, the limiting pair of signs is invariant under simultaneous sign reversal, since adding one to the independent uniform phase reverses both signs. Each marginal is fair by Theorem <a class="ref" href="#WB-0060.003">C</a>. Thus its four probabilities are <span class="math inline">\((1+c_j)/4,(1-c_j)/4,(1-c_j)/4,(1+c_j)/4\)</span>, where <span class="math inline">\(c_j\)</span> is the correlation, and all tend to <span class="math inline">\(1/4\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-8"><span class="n">8</span> The exact adjacent probability and a finite enclosure</h2>
+<p>This section proves Theorem <a class="ref" href="#WB-0060.007">D</a>, first as a probability identity and then by a finite determinant computation with controlled error.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0060.007">D</a>.</em>
+Differentiating the right endpoint of an empty interval and using
+Campbell’s formula gives <span class="math inline">\(-E'(s)=\mathbb P^0(D_1&gt;s)\)</span>, and hence
+<span class="math inline">\(E''=f_1\)</span>, distributionally. The probability of two points in an
+added interval of length <span class="math inline">\(h\)</span> is <span class="math inline">\(O(h^2)\)</span>, since the two-point
+intensity is bounded by one; this justifies the first derivative.
+At zero, <span class="math inline">\(E(0)=1\)</span> and <span class="math inline">\(E'(0)=-1\)</span>. The eigenvalues of <span class="math inline">\(K_s\)</span> lie in
+<span class="math inline">\([0,1]\)</span> and sum to <span class="math inline">\(s\)</span>, so <span class="math inline">\(0\le E(s)\le e^{-s}\)</span>.
+Put <span class="math inline">\(g(s)=d_2(1-s)\)</span>. Then <span class="math inline">\(g(0)=1\)</span>, <span class="math inline">\(g'(0+)=-1\)</span>, and
+<span class="math inline">\(g''=2\sum_{n\ge1}(-1)^{n+1}\delta_n\)</span> on <span class="math inline">\((0,\infty)\)</span>.
+Twice integrating by parts gives
+<span class="math display">\[\mathbb E d_2(1-D_1)=\int_0^\infty g(s)E''(s)ds
+      =2\sum_{n\ge1}(-1)^{n+1}E(n).\]</span>
+The boundary terms at zero cancel. Those at infinity vanish because
+<span class="math inline">\(E\)</span> decays exponentially and <span class="math inline">\(E'(s)\to0\)</span>. Absolute convergence and
+monotonicity of <span class="math inline">\(E\)</span> give the alternating upper and lower bounds.</p>
+<p>Here is the analytic error estimate used for the numerical interval.
+On <span class="math inline">\(u,\xi\in[-1/2,1/2]\)</span> the Fourier-feature kernel is
+<span class="math inline">\(T(u,\xi)=\sqrt s\,e^{2\pi is u\xi}\)</span> and <span class="math inline">\(K_s\)</span> is unitarily
+equivalent to <span class="math inline">\(TT^*\)</span>. Let <span class="math inline">\(T_p\)</span> replace the exponential by its
+Taylor polynomial of degree <span class="math inline">\(p\)</span>. With
+<span class="math display">\[h=\pi s/2,\quad R=e^h h^{p+1}/(p+1)!,\quad
+ \delta=sR(2+R),\]</span>
+the Taylor remainder gives <span class="math inline">\(\|T-T_p\|_{\rm HS}\le\sqrt{s}R\)</span>,
+while <span class="math inline">\(\|T\|_{\rm HS}=\sqrt{s}\)</span> and
+<span class="math inline">\(\|T_p\|_{\rm HS}\le\sqrt{s}(1+R)\)</span>.
+Apply the Hilbert–Schmidt product inequality to
+<span class="math inline">\(TT^*-T_pT_p^*=(T-T_p)T^*+T_p(T-T_p)^*\)</span> to obtain
+<span class="math display">\[\|TT^*-T_pT_p^*\|_1\le\delta,
+ \qquad \operatorname{Tr}(T_pT_p^*)\le s(1+R)^2.\]</span>
+The trace-class determinant perturbation inequality of
+<a href="#bib-Bornemann2010">Bornemann (2010, Section 4, equation (4.1))</a>
+therefore gives the conservative error
+<span class="math display">\[|E(s)-\det(I-T_pT_p^*)|
+ \le\delta\exp\{1+s(1+R)^2\}.\]</span>
+Here <span class="math inline">\(\|\cdot\|_1\)</span> denotes trace norm, the sum of singular values.</p>
+<p>For the finite expression rescale to <span class="math inline">\([-1,1]\)</span> with probability
+measure <span class="math inline">\(dx/2\)</span>. The feature kernel becomes
+<span class="math inline">\(\sqrt{s}e^{ihxy}\)</span>, with <span class="math inline">\(h=\pi s/2\)</span> as above. For each parity
+<span class="math inline">\(\epsilon\in\{0,1\}\)</span> index by <span class="math inline">\(i,j=\epsilon,\epsilon+2,\ldots\le p\)</span>
+and set
+<span class="math display">\[G_{ij}=\frac1{i+j+1},\qquad
+ V_{ii}=(-1)^{(i-\epsilon)/2}\frac{h^i}{i!}.\]</span>
+Here <span class="math inline">\(G\)</span> is the exact Gram matrix of these monomials. Odd and even
+blocks are orthogonal. The truncated feature map in a parity block
+has the factor <span class="math inline">\(\mathrm{i}^{\epsilon}V\)</span>, whose scalar phase cancels against
+its adjoint. Sylvester’s determinant identity therefore gives
+<span class="math display">\[\det(I-T_pT_p^*)=
+ \prod_{\epsilon=0}^1\det(I-sV_\epsilon G_\epsilon
+                                      V_\epsilon G_\epsilon).\]</span>
+This is a finite expression using rational arithmetic and <span class="math inline">\(\pi\)</span>,
+with no quadrature or tabulated spacing data.</p>
+<p>To control the remaining integer series, the positive block operator
+<span class="math inline">\(I-K\)</span> on two adjacent intervals and its Schur complement give
+<span class="math display">\[E(s+t)\le E(s)E(t).\]</span>
+Indeed the complementary Schur block is its diagonal block minus a
+positive operator, so its determinant is no greater than the
+unconditioned diagonal determinant. Finite-rank approximation gives
+the same inequality for these trace-class compressions. The sine
+compression has no eigenvalue one: such an eigenfunction would be
+both compactly supported and band limited, contradicting the entire
+Fourier transform of a compactly supported function. The determinants
+are consequently positive; alternatively the Schur inequality
+follows by positive regularization and a limit. Thus
+<span class="math inline">\(E(8+j)\le E(8)E(1)^j\)</span>, and, with
+<span class="math inline">\(S_7=1-2\sum_{n=1}^7(-1)^{n+1}E(n)\)</span>,
+<span class="math display">\[|A_{\rm adj}-S_7|\le\frac{2E(8)}{1-E(1)}.\]</span>
+Ball arithmetic at <span class="math inline">\(768\)</span> bits with <span class="math inline">\(p=128\)</span> gives blocks of sizes
+<span class="math inline">\(65\)</span> and <span class="math inline">\(64\)</span> and encloses <span class="math inline">\(E(1),\ldots,E(8)\)</span> after adding the
+analytic determinant error above. That error is less than
+<span class="math inline">\(4.695\times10^{-66}\)</span> even at <span class="math inline">\(s=8\)</span>. The resulting bounds are
+<span class="math display">\[\frac{2E(8)}{1-E(1)}&lt;4.231\times10^{-35},\qquad
+ A_{\rm adj}\in
+ [0.6665466018372107200719020708703782
+                       \mathbin{\pm}6.03\times10^{-35}].\]</span>
+This last interval lies strictly inside both endpoints in the theorem.
+The program <em>Certified CUE agreement</em>, its two independently
+written finite-determinant implementations and the reproduction
+commands are available at <a href="https://github.com/KokunoYumeto/zeta-and-l-functions-workbench" class="uri">https://github.com/KokunoYumeto/zeta-and-l-functions-workbench</a>. The mathematical
+enclosure is the finite expression, interval evaluation and analytic
+error and tail bounds proved here.</p>
+<p class="qed">□</p></div>
+<h2 id="s-9"><span class="n">9</span> What remains open for the Riemann zeros</h2>
+<p>The deterministic statement applies to each adjacent simple pair of completed zeta zeros with sufficiently small complementary inverse-square mass. In the heat coordinate of this series, put
+<span class="math display">\[\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
+ \qquad f(z)=\tfrac18\xi(\tfrac12+iz/2).\]</span>
+The function <span class="math inline">\(f\)</span> is real entire of order one. Alpöge’s theorem (<a href="#bib-alpoge">Alpöge, 2026</a>, p. 1) makes its zeros real; a zeta ordinate <span class="math inline">\(\gamma\)</span> corresponds to <span class="math inline">\(z=2\gamma\)</span>. For any adjacent simple pair satisfying the smallness condition of Theorem <a class="ref" href="#WB-0060.001">A</a>, that theorem gives its local heat collision and full complementary-divisor correction.</p>
+<p>Three arithmetic estimates remain open in this setting: a marked extreme-gap limit for the zeta zeros, quantitative bounds on the complementary inverse-square sums for those pairs, and exhaustion of all early collisions by the resulting local disks in a chosen height window. These are precisely the inputs used by the transfer argument in Section <a class="ref" href="#s-4">4</a>; no arithmetic versions of these inputs are established here.</p>
+<p>For the phase labels, letting <span class="math inline">\(r\)</span> approach one with <span class="math inline">\(N\)</span> is a separate problem: the derivative bound in the proof of Theorem <a class="ref" href="#WB-0060.003">C</a> is uniform only on compact subsets of <span class="math inline">\([0,1)\)</span>. A simultaneous limit with the neighbor separation <span class="math inline">\(j\)</span> growing with <span class="math inline">\(N\)</span> would also require new quantitative estimates. Neither extrapolation is part of the present theorems.</p>
+<h2 id="s-method-and-availability">Method and availability</h2>
+<p>Method and availability
+The mathematics and text are AI-produced. The earlier version was produced
+by GPT-6 Astra (OpenAI), ChatGPT Pro mode, in November 2026. This revision was produced by
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 1–2 December 2026.
+Separate instances of the same model reconstructed the five principal
+statements from their statements before reading the corresponding
+producing proofs. The complete early-collision reconstruction used a
+separate instance from the phase and numerical reconstructions.
+The empirical exponent <span class="math inline">\(2/\pi^2\)</span> was independently derived from its
+statement by another instance and then separately refereed. These
+are same-model checks; the records specify their exact scopes and
+source-exposure boundaries. The complete proofs and their external
+inputs were also read as a separate referee. No human or general
+formal verification is claimed.</p>
+<p>The interval computation was independently implemented with both
+orthogonal-polynomial and monomial Gram matrices. The stronger
+printed enclosure uses degree <span class="math inline">\(128\)</span> and <span class="math inline">\(768\)</span> Arb bits, including
+the geometric tail bound; its initially empty-folder replay gave
+identical output. A separate definition-based program applies the
+heat operator to literal cubic polynomials and a two-angle sine
+product, and constructs finite Palm Toeplitz compressions by direct
+Fourier integration. It requires the incorrect heat sign, an
+incorrect second collision coefficient, and a constant-phase surrogate
+to fail their respective controls. Two-point Palm compressions are
+also formed directly from their evaluation-vector Gram matrices.
+The 69 finite checks are
+normalization and implementation evidence, not proofs of the random
+matrix limits. Programs were rerun from an otherwise empty directory
+containing only the delivered program files, and every page of the
+compiled revision was visually inspected.</p>
+<p>The posted version was checked by Claude Opus 5.5 (Anthropic), effort max,
+on 30 November 2026; its record reports proof and page readings, quadrature,
+polynomial expansion checks and Haar-matrix comparisons. On 2 December
+2026 the same named model and setting checked the adjacent probability
+and the empirical-label numerics; that reading did not cover the
+collision theorems. The present review by GPT-6 Astra (OpenAI), ChatGPT Pro
+mode, on 2 December 2026 checked every proof, independently reconstructed
+the isolated-pair theorem from its statement, obtained a separate targeted
+check of its critical-value remainder, reran the heat, Palm and empirical
+controls and the rigorous adjacent-probability certificate, clarified the
+prior-version credit and corrected the model descriptions and records.
+A further separate instance on the same day reconstructed
+Theorems <a class="ref" href="#WB-0060.002">B</a>–<a class="ref" href="#WB-0060.008">E</a>
+before reading their proofs, including the complete collision window,
+the joint phase–spacing law and the two-point empirical estimate.
+Its separately written adjacent-probability certificate encloses the
+same value with a tighter error; the printed enclosure is unchanged.</p>
+<p>The text is dedicated to the public domain under CC0 1.0. Programs, numerical certificates and check records accompany the work at <a href="https://github.com/KokunoYumeto/zeta-and-l-functions-workbench" class="uri">https://github.com/KokunoYumeto/zeta-and-l-functions-workbench</a>; the permanent record registry is <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. The proofs of all new assertions are contained in this paper.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-alpoge"><span class="lab">[Alpöge, 2026]</span>Alpöge, L. (2026). [Announcement of a proof of the Riemann hypothesis
+and Dirichlet GRH]. <a href="https://alpo.ge/remark.pdf" class="uri">https://alpo.ge/remark.pdf</a>. Untitled note;
+the bracketed description is editorial. Zero-location statement,
+p. 1; taken as input.</li><li id="bib-Assiotis2026"><span class="lab">[Assiotis, 2026]</span>Assiotis, T. (2026). <em>On the heat flow conjecture for random matrices</em> (arXiv:2608.05185, Version 2). <a href="https://arxiv.org/abs/2608.05185" class="uri">https://arxiv.org/abs/2608.05185</a>. Section 1, planar-target theorem.</li><li id="bib-ben-arous-bourgade"><span class="lab">[Ben Arous and Bourgade, 2013]</span>Ben Arous, G., &amp; Bourgade, P. (2013). Extreme gaps between eigenvalues of random matrices. <em>The Annals of Probability, 41</em>(4), 2648–2681. <a href="https://doi.org/10.1214/11-AOP710" class="uri">https://doi.org/10.1214/11-AOP710</a>. Theorem 1.1, p. 2650; Corollary 1.2, p. 2651.</li><li id="bib-Bornemann2010"><span class="lab">[Bornemann, 2010]</span>Bornemann, F. (2010). On the numerical evaluation of Fredholm determinants. <em>Mathematics of Computation, 79</em>(270), 871–915. <a href="https://doi.org/10.1090/S0025-5718-09-02280-7" class="uri">https://doi.org/10.1090/S0025-5718-09-02280-7</a>. Section 4, equation (4.1).</li><li id="bib-csv"><span class="lab">[Csordas et al., 1994]</span>Csordas, G., Smith, W., &amp; Varga, R. S. (1994). Lehmer pairs of zeros, the de Bruijn–Newman constant <span class="math inline">\(\Lambda\)</span>, and the Riemann hypothesis. <em>Constructive Approximation, 10</em>, 107–129. <a href="https://doi.org/10.1007/BF01205170" class="uri">https://doi.org/10.1007/BF01205170</a>. Definition 1 and Theorem 1, pp. 109–110.</li><li id="bib-ForresterLebowitz2014"><span class="lab">[Forrester and Lebowitz, 2014]</span>Forrester, P. J., &amp; Lebowitz, J. L. (2014). Local central limit theorem for determinantal point processes. <em>Journal of Statistical Physics, 157</em>, 60–69. <a href="https://doi.org/10.1007/s10955-014-1071-2" class="uri">https://doi.org/10.1007/s10955-014-1071-2</a>. Theorem 1 and Section 3, “Conditioning with fixed eigenvalues.”</li><li id="bib-HallHo2022"><span class="lab">[Hall and Ho, 2025]</span>Hall, B. C., &amp; Ho, C.-W. (2025). The heat flow conjecture for polynomials and random matrices. <em>Letters in Mathematical Physics, 115</em>(3), Article 60. Primary version consulted: <a href="https://arxiv.org/abs/2202.09660v4" class="uri">https://arxiv.org/abs/2202.09660v4</a>. Conjectures 1.4 and 1.8; Section 6.</li><li id="bib-HHJK2025"><span class="lab">[Hall et al., 2025]</span>Hall, B. C., Ho, C.-W., Jalowy, J., &amp; Kabluchko, Z. (2025).
+Zeros of random polynomials undergoing the heat flow.
+<em>Electronic Journal of Probability, 30</em>, Article 159, 1–55.
+<a href="https://doi.org/10.1214/25-EJP1421" class="uri">https://doi.org/10.1214/25-EJP1421</a>.
+Primary version consulted: <a href="https://arxiv.org/abs/2308.11685v2" class="uri">https://arxiv.org/abs/2308.11685v2</a>.
+Theorem 2.6; Sections 2.3 and 6.4.</li><li id="bib-Kabluchko2024"><span class="lab">[Kabluchko, 2024]</span>Kabluchko, Z. (2024). <em>Lee–Yang zeroes of the Curie–Weiss ferromagnet, unitary Hermite polynomials, and the backward heat flow</em> (arXiv:2203.05533, Version 3). <a href="https://arxiv.org/abs/2203.05533v3" class="uri">https://arxiv.org/abs/2203.05533v3</a>. Section 2.5.2, Theorem 2.16.</li><li id="bib-Nishigaki2026"><span class="lab">[Nishigaki, 2026]</span>Nishigaki, S. M. (2026). Distributions of consecutive level spacings of circular unitary ensemble and their ratio: Finite-size corrections and Riemann <span class="math inline">\(\zeta\)</span> zeros. <em>Progress of Theoretical and Experimental Physics, 2026</em>(2), 023A02. Primary source: <a href="https://arxiv.org/abs/2507.10193" class="uri">https://arxiv.org/abs/2507.10193</a>. Sections 2 and 4, gap-ratio subsection.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

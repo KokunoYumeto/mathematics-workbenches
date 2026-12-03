@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grothendieck&#x27;s collar question: hyperbolic metrics need not increase | Mathematics workbenches</title><meta name="description" content="Grothendieck asks how the hyperbolic metric with geodesic boundary changes when an inward collar is removed from a bordered conformal surface. We give the exact nonlinear boundary problem and its shape derivative, and prove that the answer depends on the shape of the cut. Constant normal-width cuts "><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"R": "\\mathbb R", "sech": "\\operatorname{sech}", "arsinh": "\\operatorname{arsinh}", "E": "\\mathcal E", "Lop": "\\mathcal L", "themainthm": "\\Alph{mainthm}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0050</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Grothendieck’s collar question: hyperbolic metrics need not increase</h1><p class="meta">WB-0050 · <a href="https://hexagonmath.org/2612.00007">hexagon:2612.00007</a> · <a href="https://github.com/KokunoYumeto/combinatorial-geometry-and-topology-workbench/tree/main/work/WB-0050/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#combinatorial-geometry-and-topology-workbench">Combinatorial geometry and topology</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Grothendieck asks how the hyperbolic metric with geodesic boundary changes when an inward collar is removed from a bordered conformal surface. We give the exact nonlinear boundary problem and its shape derivative, and prove that the answer depends on the shape of the cut. Constant normal-width cuts increase the metric strictly. On every compact hyperbolic surface with nonempty geodesic boundary, however, analytic inward cuts arbitrarily close to the original boundary can produce a conformal factor with both signs. A completely specified example on a pair of pants is certified by an explicit global supersolution of the nonlinear equation. The input is classical bordered uniformization, the hyperbolic collar theorem and elementary elliptic comparison.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The collar question and the answer</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> The exact equation and the positive comparison</a></li><li><a href="#s-4"><span class="n">4</span> The shape derivative</a></li><li><a href="#s-5"><span class="n">5</span> Oscillating inward cuts on every surface</a></li><li><a href="#s-6"><span class="n">6</span> The completely fixed pair of pants</a></li><li><a href="#s-7"><span class="n">7</span> Scope and method</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0050.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 6 checks: 4 targeted proof check, 1 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [the paper as a whole [E:RESEARCH_SA22:A2-collar-shape]] Outcome: root read both complete independent proofs after freeze; no mathematical correction requested; source-informed status explicit. Record: the run&#x27;s audits/conformal/VOL_IV_B_COMBINATORIAL_collar_root_review.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [the paper as a whole [E:RESEARCH_SA22:A2-collar-shape]] Outcome: passed complete 560-line expert reading by another prior-exposed worker; every sign and budget rederived; no substantive correction. Record: the run&#x27;s audits/surface/VOL_IV_B_COMBINATORIAL_collar_full_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [the paper as a whole [E:RESEARCH_SA22:A2-collar-shape]] Outcome: passed complete11-page newcomer reading and visual inspection; final editorial removal affected only pages2–3, both rechecked; zero box/reference/build warnings. Record: the run&#x27;s audits/conformal/VOL_IV_B_COMBINATORIAL_collar_paper_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [the paper as a whole [E:RESEARCH_SA22:A2-collar-shape]] Outcome: opened and matched Grothendieck scans020–021 with doubts/audits; Rupflin primary TeX Lemmas2.1/2.9(ii); McMullen Th2.18 pp22–24; HMP primary TeX and journal Th3.8; distinct hypotheses preserved. Record: the run&#x27;s LITERATURE.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026 (every proof followed, the pages of the deposit looked at); no fault found. The closing note says: Read every proof and every page, compared the question with the manuscript page, and recomputed the collar mode, the curvature formulas and both rational error budgets.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. The manuscript page of the collar question compared (text of record).</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The collar question and the answer</h2>
+<p>This paper belongs to <em>Shapes and stratifications, II: combinatorial geometry and topology, conformal surgery, and his teaching</em>. In <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c67">cote 67, scan 021</a>, Grothendieck asks for a useful comparison between the canonical hyperbolic metrics before and after deleting an open boundary collar, with a pair of pants as a particular example [<a href="#bib-Grothendieck67">1</a>]. The preceding leaf relates the question to a proposed description of pants by disks on the sphere. The collar question itself imposes no equidistance condition on the new boundary and asserts no monotonicity theorem.</p>
+<p>Throughout, <span class="math inline">\((M,g)\)</span> is a compact connected oriented smooth surface with nonempty geodesic boundary, Gaussian curvature <span class="math inline">\(-1\)</span> and Euler characteristic <span class="math inline">\(\chi(M)&lt;0\)</span>. Write its boundary components as <span class="math inline">\(B_1,\ldots,B_b\)</span>, of lengths <span class="math inline">\(L_1,\ldots,L_b\)</span>. In a disjoint inward Fermi collar of <span class="math inline">\(B_i\)</span>, let <span class="math inline">\(r\ge0\)</span> be distance from the old boundary and <span class="math inline">\(s\in\R/L_i\mathbb Z\)</span> its original arclength coordinate. Then
+<span class="anchor" id="eq-1"></span><span class="math display">\[g=dr^2+\cosh^2r\,ds^2.\tag{1}\]</span>
+After deleting disjoint smooth open boundary collars without changing the diffeomorphism type, denote the remaining compact surface by <span class="math inline">\(M'\)</span>. Bordered uniformization gives its unique conformally compatible hyperbolic metric with geodesic boundary, which we write
+<span class="math display">\[g'=e^{2u}g|_{M'}.\]</span>
+Thus <span class="math inline">\(u&gt;0\)</span> at a point means that every nonzero tangent vector has greater length in <span class="math inline">\(g'\)</span> there; <span class="math inline">\(u&lt;0\)</span> means the reverse.</p>
+<p>The normal <span class="math inline">\(n\)</span> always points <em>out of <span class="math inline">\(M'\)</span></em>. Our signed boundary curvature is the outward component of the acceleration of a unit tangent:
+<span class="anchor" id="eq-2"></span><span class="math display">\[k_g=g(\nabla_TT,n).\tag{2}\]</span>
+Our Laplacian is <span class="math inline">\(\Delta_g=\operatorname{div}_g\nabla\)</span>. These conventions matter: at a constant-width cut <span class="math inline">\(r=d\)</span>, the normal is <span class="math inline">\(-\partial_r\)</span> and <span class="math inline">\(k_g=\tanh d\)</span>.</p>
+<article class="stmt mainthm" id="WB-0050.001"><p class="sh"><a class="num" href="#WB-0050.001">Theorem A</a> <span class="ttl">(Shape response and failure of pointwise order)</span>. <a class="tag" href="../../t/WB-0050.001/index.html" title="permanent address of this statement">WB-0050.001</a></p><div class="st it">
+<p>Let <span class="math inline">\((M,g)\)</span> satisfy the hypotheses above. Choose smooth positive periodic functions <span class="math inline">\(a_i(s)\)</span>, and for sufficiently small <span class="math inline">\(\epsilon&gt;0\)</span> cut along
+<span class="math display">\[r=\epsilon a_i(s),\qquad i=1,\ldots,b.\]</span>
+Write <span class="math inline">\(M_\epsilon\)</span> for the remaining surface and <span class="math inline">\(g'_\epsilon=e^{2u_\epsilon}g|_{M_\epsilon}\)</span> for its geodesic-boundary hyperbolic metric. After any smooth family of identifications <span class="math inline">\(F_\epsilon:M\to M_\epsilon\)</span> with <span class="math inline">\(F_0=\mathrm{id}\)</span>,
+<span class="anchor" id="eq-3"></span><span class="math display">\[u_\epsilon\circ F_\epsilon=\epsilon h+O(\epsilon^2)
+ \quad\text{in }C^2(M),\qquad
+ (\Delta_g-2)h=0,\quad \partial_nh=a_i-a_i''\text{ on }B_i.\tag{3}\]</span>
+The derivative <span class="math inline">\(h\)</span> is independent of the identifications; the primes mean differentiation in original boundary arclength.</p>
+<p>For every sufficiently large integer <span class="math inline">\(N\)</span>, take
+<span class="anchor" id="eq-4"></span><span class="math display">\[k=\frac{2\pi N}{L_1},\qquad
+ a_1(s)=1+\frac12\cos(ks),\qquad a_i=1\quad(i&gt;1).\tag{4}\]</span>
+Then, for all sufficiently small positive <span class="math inline">\(\epsilon\)</span>, the function <span class="math inline">\(u_\epsilon\)</span> is negative at the new first-boundary point with <span class="math inline">\(s=\pi/k\)</span> and positive somewhere else. The new boundaries are analytic, embedded, disjoint and strictly inward. For every fixed finite <span class="math inline">\(m\)</span> they can be made arbitrarily close to the original boundaries in <span class="math inline">\(C^m\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Theorem A [E:RESEARCH_SA22:A2-collar-shape]] Outcome: passed exact shape derivative, all-surface high-frequency construction by exact mode and energy/Fourier proofs, arbitrarily small fixed-finite-Cm analytic cuts and both metric signs. Record: the run&#x27;s audits/conformal/VOL_IV_B_COMBINATORIAL_collar_paper_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Theorem A [E:RESEARCH_SA22:A2-collar]] Outcome: passed separate same-model statement-only reconstruction of equations, strict comparison, derivative and every-surface analytic nonorder; frozen before proof exposure. Record: the run&#x27;s audits/inventory/INDEPENDENT_COLLAR_GENERAL.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem A] Recomputed: the collar mode and the curvature formulas.</li></ul></details></article>
+<p>The theorem applies to every compact hyperbolic pair of pants and every compact one-holed torus, as well as every other surface in the stated class. It shows why an inclusion of bordered surfaces alone does not decide the pointwise order of their geodesic-boundary metrics. The boundary curvature enters the comparison through its normal derivative, and an oscillation of the cut changes that datum by its second arclength derivative.</p>
+<p>The next result removes the unspecified frequency and perturbation threshold in one fixed example. A hyperbolic pair of pants is a sphere with three disks removed, equipped with a curvature <span class="math inline">\(-1\)</span> metric and geodesic boundary.</p>
+<article class="stmt mainthm" id="WB-0050.002"><p class="sh"><a class="num" href="#WB-0050.002">Theorem B</a> <span class="ttl">(A fixed analytic example)</span>. <a class="tag" href="../../t/WB-0050.002/index.html" title="permanent address of this statement">WB-0050.002</a></p><div class="st it">
+<p>Let <span class="math inline">\((M,g)\)</span> be the hyperbolic pair of pants whose three boundary lengths are <span class="math inline">\(2\pi\)</span>. On <span class="math inline">\(B_1\)</span>, choose <span class="math inline">\(s=0\)</span> at the foot of the shortest perpendicular to <span class="math inline">\(B_2\)</span>. Put
+<span class="anchor" id="eq-5"></span><span class="math display">\[N=10^4,\qquad \epsilon=10^{-14},\qquad
+ a_1(s)=1+\tfrac12\cos(Ns),\qquad a_2=a_3=1.\tag{5}\]</span>
+Delete the collars <span class="math inline">\(0\le r&lt;\epsilon a_i(s)\)</span>. They are analytic, embedded, disjoint and strictly inward. For the resulting geodesic-boundary hyperbolic metric <span class="math inline">\(g'=e^{2u}g\)</span>, the point on the first new boundary with <span class="math inline">\(s=\pi/N\)</span> satisfies
+<span class="anchor" id="eq-6"></span><span class="math display">\[u&lt;-2999\cdot10^{-14}&lt;0.\tag{6}\]</span>
+The same function is positive at another point of the remaining pair of pants.</p>
+</div><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 1 computation or formal certificate, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Theorem B [E:RESEARCH_SA22:A2-collar-explicit]] Outcome: passed fixed 2pi-boundary pants, frequency10000 and epsilon10^-14, exact nonlinear supersolution with strict u&lt;−2999epsilon and positive values elsewhere. Record: the run&#x27;s audits/conformal/VOL_IV_B_COMBINATORIAL_collar_paper_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Theorem B [E:RESEARCH_SA22:A2-collar-explicit]] Outcome: passed separate same-model statement-only fixed nonlinear example, with stronger −2999epsilon bound; frozen before proof exposure. Record: the run&#x27;s audits/inventory/INDEPENDENT_COLLAR_EXPLICIT.md.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Theorem B [E:RESEARCH_SA22:A2-collar-explicit]] Outcome: passed fresh exact SymPy mode/cutoff identities and rational budgets; portable program rerun; not a proof-assistant certificate or numerical PDE solve. Record: the run&#x27;s audits/inventory/INDEPENDENT_COLLAR_BOUNDS.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem B] Recomputed: both rational error budgets (0.0100000003 and 1.25e-13) and the final bound -2999 epsilon.</li></ul></details></article>
+<h3 id="s-known-inputs-and-what-is-proved-here">Known inputs and what is proved here</h3>
+<p>The uniformization and curvature formulas are classical. Rupflin proves existence and uniqueness for prescribed constant boundary curvatures, including zero [<a href="#bib-Rupflin">4</a>, Lemma 2.1, p. 3120]; her linearized estimate includes the coercive Neumann operator used here [<a href="#bib-Rupflin">4</a>, Lemma 2.9(ii), equation (2.22), pp. 3126–3127]. Her sign convention for geodesic curvature is the negative of <a class="ref" href="#eq-2">(2)</a>. We derive the boundary condition below in our convention. The disjoint collar width is the classical collar theorem, used in the form recorded by McMullen [<a href="#bib-McMullen">3</a>, Theorem 2.18 and proof, pp. 22–24].</p>
+<p>A nearby comparison appears in Hassannezhad, Métras and Perrin [<a href="#bib-HMP">2</a>, Theorem 3.8 and its proof]: their initially geodesic boundary and pinched negative Gaussian curvature allow a bounded conformal comparison with a hyperbolic metric. The newly cut boundaries in Theorems <a class="ref" href="#WB-0050.001">A</a> and <a class="ref" href="#WB-0050.002">B</a> have a different boundary-curvature datum. That hypothesis is essential to the distinction between the two questions. No Steklov eigenvalue estimate is needed here.</p>
+<p>The contribution of this paper is the shape-dependent answer to Grothendieck’s question: the first variation, the universal sign-changing family, and a completely specified nonlinear counterexample. The positive comparison for constant-width cuts is included as the short consequence of the exact equation that identifies the valid monotonic regime. We do not attribute a false monotonicity assertion to Grothendieck, and we do not claim a closed-form metric for every cut.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>We first translate the geometric uniformization into an elliptic equation with Neumann boundary data. Nonnegative outward curvature gives positivity by a negative-part energy test and the boundary maximum principle. This handles equidistant cuts and fixes the signs before the perturbation argument.</p>
+<p>For a moving graph <span class="math inline">\(r=\epsilon a(s)\)</span>, the linearized curvature is <span class="math inline">\(a-a''\)</span>. The operator <span class="math inline">\(\Delta_g-2\)</span> with Neumann boundary condition has no constant kernel, so the implicit-function theorem gives the shape response on a fixed surface. The derivative does not depend on the chosen identification because the unperturbed conformal factor is zero.</p>
+<p>High-frequency boundary data have an explicit decaying solution in a conformal collar coordinate. A cutoff produces only an exponentially small interior error; a constant barrier controls its correction. At a negative crest the boundary value is <span class="math inline">\(-k/2\)</span> up to a bounded term. This proves Theorem <a class="ref" href="#WB-0050.001">A</a>. A second energy proof explains the same mechanism through a growing Fourier coefficient and a small mean, without using the exact separated solution.</p>
+<p>The fixed example needs an additional argument: an unspecified perturbation remainder cannot certify a particular <span class="math inline">\(\epsilon\)</span>. We instead construct a global supersolution of the exact nonlinear equation. Disjoint collars, an explicit <span class="math inline">\(C^2\)</span> cutoff and rational bounds control every interior and boundary error. Comparison then gives <a class="ref" href="#eq-6">(6)</a>. In both the general and fixed examples, Gauss–Bonnet forces positive values elsewhere because deleting a collar decreases the old area while preserving the new hyperbolic area.</p>
+<h2 id="s-3"><span class="n">3</span> The exact equation and the positive comparison</h2>
+<p>This section derives the equation and treats the cuts for which its boundary data have a definite sign.</p>
+<article class="stmt proposition" id="WB-0050.003"><p class="sh"><a class="num" href="#WB-0050.003">Proposition 3.1</a>. <a class="tag" href="../../t/WB-0050.003/index.html" title="permanent address of this statement">WB-0050.003</a></p><div class="st it"><p>For every smooth collar cut <span class="math inline">\(M'\subset M\)</span> as above, the conformal factor is the unique smooth solution
+<span class="anchor" id="eq-7"></span><span class="math display">\[\Delta_g u=e^{2u}-1\quad\text{on }M',\qquad
+          \partial_nu=k_g\quad\text{on }\partial M'.\tag{7}\]</span>
+Moreover,
+<span class="anchor" id="eq-8"></span><span class="math display">\[\int_{M'}e^{2u}\,dA_g=-2\pi\chi(M),\qquad
+ L_{g'}(B)=\int_Be^u\,ds_g\tag{8}\]</span>
+for each new boundary component <span class="math inline">\(B\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Proposition 3.1 [E:RESEARCH_SA22:A2-collar-general]] Outcome: passed signed curvature equations, uniqueness, area and boundary-length identities. Record: the run&#x27;s audits/conformal/VOL_IV_B_COMBINATORIAL_collar_paper_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Proposition 3.1 [E:RESEARCH_SA22:A2-collar]] Outcome: passed separate same-model statement-only reconstruction of equations, strict comparison, derivative and every-surface analytic nonorder; frozen before proof exposure. Record: the run&#x27;s audits/inventory/INDEPENDENT_COLLAR_GENERAL.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Bordered uniformization gives the smooth metric <span class="math inline">\(g'\)</span> [<a href="#bib-Rupflin">4</a>, Lemma 2.1]. The Gaussian curvature formula is
+<span class="math display">\[K_{e^{2u}g}=e^{-2u}(-1-\Delta_g u).\]</span>
+For the boundary formula, the conformal connection satisfies
+<span class="math display">\[\nabla'_XY=\nabla_XY+du(X)Y+du(Y)X-g(X,Y)\nabla u.\]</span>
+Taking the normal component at a <span class="math inline">\(g\)</span>-unit tangent and then normalizing the new tangent and normal gives
+<span class="math display">\[k_{e^{2u}g}=e^{-u}(k_g-\partial_nu).\]</span>
+The equations for curvature <span class="math inline">\(-1\)</span> and geodesic boundary are therefore exactly <a class="ref" href="#eq-7">(7)</a>. Conversely, any smooth solution defines such a metric. If <span class="math inline">\(u_1,u_2\)</span> are solutions, their difference <span class="math inline">\(v\)</span> satisfies
+<span class="math display">\[\Delta_gv=cv,\qquad\partial_nv=0,\qquad
+ c=2\int_0^1e^{2((1-t)u_2+tu_1)}\,dt&gt;0.\]</span>
+Multiplying by <span class="math inline">\(v\)</span> and integrating gives
+<span class="math inline">\(-\int_{M'}|\nabla v|^2=\int_{M'}cv^2\)</span>, hence <span class="math inline">\(v=0\)</span>.
+Gauss–Bonnet for the new metric, with geodesic boundary and unchanged Euler characteristic, gives the area in <a class="ref" href="#eq-8">(8)</a>. Conformal scaling of arclength gives its second formula.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0050.004"><p class="sh"><a class="num" href="#WB-0050.004">Proposition 3.2</a>. <a class="tag" href="../../t/WB-0050.004/index.html" title="permanent address of this statement">WB-0050.004</a></p><div class="st it"><p>If <span class="math inline">\(k_g\ge0\)</span> on all of <span class="math inline">\(\partial M'\)</span> and <span class="math inline">\(k_g&gt;0\)</span> somewhere, then <span class="math inline">\(u&gt;0\)</span> throughout <span class="math inline">\(M'\)</span>, including its boundary. In particular, for constant normal-width cuts with at least one positive width, every boundary corresponding to an old boundary of length <span class="math inline">\(L_i\)</span> and cut at width <span class="math inline">\(d_i\ge0\)</span> has
+<span class="anchor" id="eq-9"></span><span class="math display">\[L_{g'}(B_i')&gt;L_i\cosh d_i.\tag{9}\]</span>
+This includes an unchanged boundary, <span class="math inline">\(d_i=0\)</span>, when a different boundary is cut.</p>
+</div><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Proposition 3.2 [E:RESEARCH_SA22:A2-collar]] Outcome: passed negative-part test, strict interior and boundary positivity, constant-width length comparison including unchanged boundary. Record: the run&#x27;s audits/conformal/VOL_IV_B_COMBINATORIAL_collar_paper_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Proposition 3.2 [E:RESEARCH_SA22:A2-collar]] Outcome: passed separate same-model statement-only reconstruction of equations, strict comparison, derivative and every-surface analytic nonorder; frozen before proof exposure. Record: the run&#x27;s audits/inventory/INDEPENDENT_COLLAR_GENERAL.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(u_- =\min(u,0)\)</span>. Green’s formula and <a class="ref" href="#eq-7">(7)</a> give
+<span class="math display">\[\int_{M'}(e^{2u}-1)u_-\,dA_g
+ =\int_{\partial M'}k_gu_-\,ds_g-\int_{M'}|\nabla u_-|^2\,dA_g\le0.\]</span>
+The integrand on the left is positive wherever <span class="math inline">\(u&lt;0\)</span>, so <span class="math inline">\(u\ge0\)</span>. Write
+<span class="math inline">\((\Delta_g-c_u)u=0\)</span>, with <span class="math inline">\(c_u=(e^{2u}-1)/u\)</span> away from zero and <span class="math inline">\(c_u=2\)</span> at zero. This is a smooth positive coefficient. The boundary data exclude <span class="math inline">\(u\equiv0\)</span>, and connectedness and the strong maximum principle give positivity in the interior. At a boundary zero the boundary-point lemma would give <span class="math inline">\(\partial_nu&lt;0\)</span>, contradicting <span class="math inline">\(k_g\ge0\)</span>.</p>
+<p>For a constant-width graph <span class="math inline">\(r=d_i\)</span> in <a class="ref" href="#eq-1">(1)</a>, the unit tangent acceleration is <span class="math inline">\(-\tanh d_i\,\partial_r\)</span> and the outward normal is <span class="math inline">\(-\partial_r\)</span>. Thus <span class="math inline">\(k_g=\tanh d_i\)</span>. Its old-metric length is <span class="math inline">\(L_i\cosh d_i\)</span>. Since <span class="math inline">\(e^u&gt;1\)</span> at every boundary point, <a class="ref" href="#eq-8">(8)</a> proves <a class="ref" href="#eq-9">(9)</a>.</p>
+<p class="qed">□</p></div>
+<p>This is also the simplest instructive example: deleting a constant inward collar of width <span class="math inline">\(d&gt;0\)</span> from a boundary of length <span class="math inline">\(L\)</span> first changes that curve’s old-metric length to <span class="math inline">\(L\cosh d\)</span>, and uniformization increases it further. The sign-changing example will use the same positive displacement with a small oscillation of its shape.</p>
+<h2 id="s-4"><span class="n">4</span> The shape derivative</h2>
+<p>We compute the boundary curvature before differentiating the moving-domain equation.</p>
+<article class="stmt lemma" id="WB-0050.005"><p class="sh"><a class="num" href="#WB-0050.005">Lemma 4.1</a>. <a class="tag" href="../../t/WB-0050.005/index.html" title="permanent address of this statement">WB-0050.005</a></p><div class="st it"><p>For a graph <span class="math inline">\(r=f(s)\)</span>, with the remaining region on the side <span class="math inline">\(r\ge f(s)\)</span>, put <span class="math inline">\(c=\cosh f\)</span> and <span class="math inline">\(p=f'\)</span>. Its outward unit normal and curvature are
+<span class="anchor" id="eq-10"></span><span class="math display">\[n=\frac{-c\partial_r+(p/c)\partial_s}{\sqrt{c^2+p^2}},\qquad
+ k_g=\frac{\sinh f(c^2+2p^2)-c f''}{(c^2+p^2)^{3/2}}.\tag{10}\]</span>
+Consequently, for every fixed smooth <span class="math inline">\(a\)</span>,
+<span class="anchor" id="eq-11"></span><span class="math display">\[k_g(\epsilon a)=\epsilon(a-a'')+O(\epsilon^3)\tag{11}\]</span>
+in every fixed finite differentiability norm.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0050.006">Proposition 4.2</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Lemma 4.1 [E:RESEARCH_SA22:A2-collar-shape]] Outcome: passed outward graph normal, exact graph curvature and cubic remainder for a fixed smooth displacement. Record: the run&#x27;s audits/conformal/VOL_IV_B_COMBINATORIAL_collar_paper_audit.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The graph velocity is <span class="math inline">\(p\partial_r+\partial_s\)</span>, of squared norm <span class="math inline">\(c^2+p^2\)</span>, and the displayed vector is its outward unit normal. The nonzero connection coefficients needed here are
+<span class="math display">\[\Gamma^r_{ss}=-\sinh r\cosh r,\qquad
+ \Gamma^s_{rs}=\Gamma^s_{sr}=\tanh r.\]</span>
+The acceleration of the graph velocity is
+<span class="math inline">\((f''-c\sinh f)\partial_r+2\tanh f\,p\partial_s\)</span>.
+Its scalar product with <span class="math inline">\(n\)</span>, divided by the squared speed, gives <a class="ref" href="#eq-10">(10)</a>. Substitution of <span class="math inline">\(f=\epsilon a\)</span> gives the linear term. The expression is odd in <span class="math inline">\(\epsilon\)</span>, its denominator is even and nonzero near zero, and its coefficients depend smoothly on <span class="math inline">\(a\)</span> and its derivatives. This proves the stated cubic remainder in each fixed norm.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0050.006"><p class="sh"><a class="num" href="#WB-0050.006">Proposition 4.2</a>. <a class="tag" href="../../t/WB-0050.006/index.html" title="permanent address of this statement">WB-0050.006</a></p><div class="st it"><p>The expansion and identification independence in <a class="ref" href="#eq-3">(3)</a> hold for every fixed collection of smooth functions <span class="math inline">\(a_i&gt;0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0050.005">Lemma 4.1</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), current run 2026-11-30, ChatGPT Pro mode: [Proposition 4.2 [E:RESEARCH_SA22:A2-collar-shape]] Outcome: passed fixed-domain pullback, coercive Holder Neumann inverse, no compatibility condition and identification-independent derivative. Record: the run&#x27;s audits/conformal/VOL_IV_B_COMBINATORIAL_collar_paper_audit.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Choose smooth diffeomorphisms <span class="math inline">\(F_\epsilon:M\to M_\epsilon\)</span> equal to the identity at zero; a boundary collar map <span class="math inline">\(r\mapsto r+\epsilon\eta(r)a_i(s)\)</span>, with a cutoff equal to one near the boundary, provides such a choice for small <span class="math inline">\(\epsilon\)</span>. Let
+<span class="math display">\[g_\epsilon=F_\epsilon^*g,\qquad
+                 U_\epsilon=u_\epsilon\circ F_\epsilon.\]</span>
+Pulling <a class="ref" href="#eq-7">(7)</a> to the fixed <span class="math inline">\(M\)</span> gives
+<span class="math display">\[\Delta_{g_\epsilon}U_\epsilon=e^{2U_\epsilon}-1,\qquad
+ \partial_{n_\epsilon}U_\epsilon=k_g(\epsilon a_i)\circ F_\epsilon.\]</span>
+At <span class="math inline">\((\epsilon,U)=(0,0)\)</span>, the derivative in <span class="math inline">\(U\)</span> is
+<span class="anchor" id="eq-12"></span><span class="math display">\[v\longmapsto\bigl((\Delta_g-2)v,\partial_nv\bigr).\tag{12}\]</span>
+It is an isomorphism from <span class="math inline">\(C^{2,\alpha}(M)\)</span> to
+<span class="math inline">\(C^{0,\alpha}(M)\times C^{1,\alpha}(\partial M)\)</span> for <span class="math inline">\(0&lt;\alpha&lt;1\)</span>. Indeed the form
+<span class="anchor" id="eq-13"></span><span class="math display">\[\E(v,w)=\int_M\bigl(\langle\nabla v,\nabla w\rangle_g+2vw\bigr)\,dA_g\tag{13}\]</span>
+is coercive on <span class="math inline">\(H^1(M)\)</span>. The trace theorem and the Hilbert-space representation theorem give a unique weak solution for arbitrary interior and boundary data; this is also the zero-boundary-curvature case of Rupflin’s linear estimate [<a href="#bib-Rupflin">4</a>, Lemma 2.9(ii)]. Elliptic boundary regularity gives the stated Hölder inverse. One can reduce to homogeneous Neumann data by a collar extension and use reflection across the old geodesic boundary for local estimates. The positive zeroth-order term removes the constant kernel, so there is no mean compatibility condition.</p>
+<p>The implicit-function theorem now gives smooth dependence on <span class="math inline">\(\epsilon\)</span> and a <span class="math inline">\(C^2\)</span> Taylor expansion. Differentiating the coefficients of either pulled-back operator contributes zero because <span class="math inline">\(U_0=0\)</span>. Lemma <a class="ref" href="#WB-0050.005">4.1</a> identifies the derivative of the boundary datum as <span class="math inline">\(a_i-a_i''\)</span>, proving <a class="ref" href="#eq-3">(3)</a>. If another family of identifications is chosen, its transition is the identity plus <span class="math inline">\(\epsilon\)</span> times a vector field to first order. Its effect on the derivative is the derivative of the constant function <span class="math inline">\(U_0=0\)</span> along that field, which vanishes. Thus <span class="math inline">\(h\)</span> is independent of the choice.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Oscillating inward cuts on every surface</h2>
+<p>We prove Theorem <a class="ref" href="#WB-0050.001">A</a> first by an explicit collar solution and then give an energy interpretation of the same sign change.</p>
+<h3 id="s-5.1"><span class="n">5.1</span> An exact collar mode</h3>
+<p>Set <span class="math inline">\(t=\arctan(\sinh r)\)</span>. Since <span class="math inline">\(dt/dr=\sech r\)</span> and <span class="math inline">\(\cosh r=\sec t\)</span>, the metric and linearized operator become
+<span class="anchor" id="eq-14"></span><span class="math display">\[g=\sec^2t\,(dt^2+ds^2),\qquad
+ \Lop=\Delta_g-2=\cos^2t\,(\partial_t^2+\partial_s^2)-2.\tag{14}\]</span>
+For <span class="math inline">\(k&gt;0\)</span> define
+<span class="anchor" id="eq-15"></span><span class="math display">\[\phi_k(t)=e^{-kt}(k-\tan t).\tag{15}\]</span>
+Direct differentiation gives
+<span class="anchor" id="eq-16"></span><span class="math display">\[\phi_k''=(k^2+2\sec^2t)\phi_k,\qquad
+ \phi_k(0)=k,\qquad\phi_k'(0)=-(k^2+1).\tag{16}\]</span>
+Thus <span class="math inline">\(\phi_k(t)\cos(ks)\)</span> solves <span class="math inline">\(\Lop w=0\)</span> on the collar.</p>
+<p>Choose a fixed smooth cutoff <span class="math inline">\(\eta(t)\)</span> supported in an embedded first-boundary collar and equal to one for <span class="math inline">\(0\le t\le\delta\)</span>, where <span class="math inline">\(\delta&gt;0\)</span> is fixed. Extend
+<span class="math display">\[w_k=\tfrac12\eta(t)\phi_k(t)\cos(ks)\]</span>
+by zero to <span class="math inline">\(M\)</span>. It has outward derivative <span class="math inline">\(\tfrac12(1+k^2)\cos(ks)\)</span> on <span class="math inline">\(B_1\)</span> and zero on the other boundaries. The residual
+<span class="math display">\[E_k=\Lop w_k
+ =\cos^2t\bigl(\tfrac12\eta''\phi_k+\eta'\phi_k'\bigr)\cos(ks)\]</span>
+is supported where <span class="math inline">\(t\ge\delta\)</span>. Since the collar and cutoff are fixed,
+<span class="anchor" id="eq-17"></span><span class="math display">\[\|E_k\|_\infty=O(k^2e^{-k\delta}).\tag{17}\]</span>
+Let <span class="math inline">\(v_k\)</span> solve <span class="math inline">\(\Lop v_k=-E_k\)</span> with homogeneous Neumann data. Constants <span class="math inline">\(\pm\|E_k\|_\infty/2\)</span> are upper and lower comparison functions, so
+<span class="anchor" id="eq-18"></span><span class="math display">\[\|v_k\|_\infty\le\tfrac12\|E_k\|_\infty.\tag{18}\]</span>
+For example, subtract the upper constant, multiply the differential inequality by its positive part and integrate; the Neumann boundary term is zero and the energy <a class="ref" href="#eq-13">(13)</a> is positive. The lower bound follows in the same way.</p>
+<p>Let <span class="math inline">\(h_0\)</span> solve <span class="math inline">\(\Lop h_0=0\)</span> with <span class="math inline">\(\partial_nh_0=1\)</span> on every boundary. Then
+<span class="math display">\[h=h_0+w_k+v_k\]</span>
+is exactly the first variation for <a class="ref" href="#eq-4">(4)</a>. At <span class="math inline">\(t=0\)</span>, <span class="math inline">\(s=\pi/k\)</span>,
+<span class="math display">\[h\le\|h_0\|_\infty-\frac{k}{2}+O(k^2e^{-k\delta})&lt;0\]</span>
+for all sufficiently large <span class="math inline">\(N\)</span>. Fix such an <span class="math inline">\(N\)</span>. Proposition <a class="ref" href="#WB-0050.006">4.2</a> gives a negative value of <span class="math inline">\(u_\epsilon\)</span> at the corresponding new boundary point for all sufficiently small <span class="math inline">\(\epsilon&gt;0\)</span>. The functions <span class="math inline">\(a_i\)</span> are analytic and at least <span class="math inline">\(1/2\)</span>, so the cuts are strictly inward, analytic, embedded and disjoint for small <span class="math inline">\(\epsilon\)</span>. Their defining graphs <span class="math inline">\(\epsilon a_i\)</span> tend to zero in every prescribed finite <span class="math inline">\(C^m\)</span> norm.</p>
+<p>The cut removes positive old-metric area. Since both old and new metrics have geodesic boundary on surfaces of the same Euler characteristic,
+<span class="anchor" id="eq-19"></span><span class="math display">\[\int_{M_\epsilon}(e^{2u_\epsilon}-1)\,dA_g
+ =\operatorname{Area}_g(M)-\operatorname{Area}_g(M_\epsilon)&gt;0.\tag{19}\]</span>
+Hence <span class="math inline">\(u_\epsilon&gt;0\)</span> somewhere. Together with the shape derivative, this proves Theorem <a class="ref" href="#WB-0050.001">A</a>. Continuity also gives interior regions of each sign.</p>
+<h3 id="s-5.2"><span class="n">5.2</span> A second proof from energy and Fourier coefficients</h3>
+<p>The existence of a negative response also follows from a variational argument, which exhibits the source of the high-frequency amplification. Fix a first-boundary Fermi collar <span class="math inline">\(0\le r\le R\)</span>, and let <span class="math inline">\(z_k\)</span> solve
+<span class="math display">\[\Lop z_k=0,\qquad
+ \partial_nz_k=(1+k^2)\cos(ks)\text{ on }B_1,\qquad
+ \partial_nz_k=0\text{ on the other boundaries}.\]</span>
+Let <span class="math inline">\(\psi\)</span> solve the same interior equation with boundary datum <span class="math inline">\(1\)</span> on <span class="math inline">\(B_1\)</span> and zero elsewhere. The symmetry of <a class="ref" href="#eq-13">(13)</a> gives
+<span class="anchor" id="eq-20"></span><span class="anchor" id="eq-21"></span><span class="math display">\[\begin{align*}
+ (1+k^2)\int_{B_1}z_k\cos(ks)\,ds&amp;=\E(z_k,z_k), \tag{20}\\
+ \int_{B_1}z_k\,ds&amp;=(1+k^2)\int_{B_1}\psi\cos(ks)\,ds. \tag{21}\end{align*}\]</span>
+The function <span class="math inline">\(\psi\)</span> is smooth. Put <span class="math inline">\(K_3=\int_{B_1}|\psi'''|\,ds\)</span>. Three integrations by parts on the periodic boundary imply, for <span class="math inline">\(k\ge1\)</span>,
+<span class="anchor" id="eq-22"></span><span class="math display">\[\left|\int_{B_1}z_k\,ds\right|\le\frac{2K_3}{k}.\tag{22}\]</span></p>
+<p>For a lower bound on the cosine coefficient, use the test function
+<span class="math display">\[v_k(r,s)=(1-r/R)e^{-kr}\cos(ks)\quad(0\le r\le R),
+ \qquad v_k=0\text{ elsewhere}.\]</span>
+Its zero extension is in <span class="math inline">\(H^1(M)\)</span> because its trace at <span class="math inline">\(r=R\)</span> is zero. Writing <span class="math inline">\(\zeta=1-r/R\)</span> and integrating in <span class="math inline">\(s\)</span> gives
+<span class="math display">\[\begin{align*}
+ \E(v_k,v_k)=\frac{L_1}{2}\int_0^R e^{-2kr}
+ \bigl\{\cosh r\,(\zeta'-k\zeta)^2
+ +(k^2\sech r+2\cosh r)\zeta^2\bigr\}\,dr.\end{align*}\]</span>
+If <span class="math inline">\(k\ge\max(1,R^{-1})\)</span>, then <span class="math inline">\(|\zeta'|\le k\)</span>, <span class="math inline">\(0\le\zeta\le1\)</span>, and
+<span class="anchor" id="eq-23"></span><span class="math display">\[\E(v_k,v_k)\le C_Rk,\qquad
+ C_R=\frac{L_1(6\cosh R+1)}4.\tag{23}\]</span>
+Indeed the expression in braces is at most
+<span class="math inline">\((6\cosh R+1)k^2\)</span>, and <span class="math inline">\(\int_0^R e^{-2kr}\,dr\le1/(2k)\)</span>.
+The boundary trace of <span class="math inline">\(v_k\)</span> is <span class="math inline">\(\cos(ks)\)</span>, so
+<span class="math inline">\(\E(z_k,v_k)=(1+k^2)L_1/2\)</span>.
+Cauchy–Schwarz for <span class="math inline">\(\E\)</span> and <a class="ref" href="#eq-20">(20)</a> now yield
+<span class="anchor" id="eq-24"></span><span class="math display">\[\int_{B_1}z_k\cos(ks)\,ds
+ \ge\frac{(1+k^2)L_1^2}{4C_Rk}\ge c_Rk,
+ \qquad c_R=\frac{L_1}{6\cosh R+1}&gt;0.\tag{24}\]</span></p>
+<p>The solution <span class="math inline">\(h_0\)</span> used above is positive by the linear version of the negative-part and boundary maximum-principle argument in Proposition <a class="ref" href="#WB-0050.004">3.2</a>. Let <span class="math inline">\(M_0=\int_{B_1}h_0\,ds\)</span>. The response for <a class="ref" href="#eq-4">(4)</a> is <span class="math inline">\(h=h_0+z_k/2\)</span>, and <a class="ref" href="#eq-22">(22)</a>–<a class="ref" href="#eq-24">(24)</a> give
+<span class="math display">\[\int_{B_1}h(1-\cos(ks))\,ds
+ \le2M_0+\frac{K_3}{k}-\frac{c_Rk}{2}&lt;0\]</span>
+for large <span class="math inline">\(k\)</span>. Its weight is nonnegative, so <span class="math inline">\(h\)</span> is negative at some boundary point. The shape expansion and <a class="ref" href="#eq-19">(19)</a> again produce both signs for the nonlinear metric. This argument proves the existence of a negative point; the exact collar mode additionally locates one at <span class="math inline">\(s=\pi/k\)</span>.</p>
+<h2 id="s-6"><span class="n">6</span> The completely fixed pair of pants</h2>
+<p>We now prove Theorem <a class="ref" href="#WB-0050.002">B</a> by an upper comparison function for the exact nonlinear equation. All constants in this section are explicit.</p>
+<h3 id="s-6.1"><span class="n">6.1</span> Disjoint collars and a cutoff</h3>
+<p>Double the pair of pants across its geodesic boundaries. The collar theorem gives disjoint inward Fermi collars of width
+<span class="math display">\[w=\arsinh\frac1{\sinh\pi}\]</span>
+on the original pair of pants [<a href="#bib-McMullen">3</a>, Theorem 2.18 and proof]. In the coordinate <span class="math inline">\(t=\arctan(\sinh r)\)</span>, they contain <span class="math inline">\(0\le t\le1/25\)</span>. To see the strict inclusion without a decimal estimate, use
+<span class="math display">\[\pi&lt;\frac{10}{3},\quad e&lt;3,\quad 3^{1/3}&lt;\frac32
+ \quad\Longrightarrow\quad \sinh\pi&lt;\frac{81}{4}.\]</span>
+Also <span class="math inline">\(\sin x\le x\)</span> and <span class="math inline">\(\cos x\ge1-x\)</span> give
+<span class="math display">\[\tan(1/25)&lt;\frac1{24}&lt;\frac4{81}&lt;\frac1{\sinh\pi}.\]</span>
+All three cut curves lie in <span class="math inline">\(t&lt;1/50\)</span>, since
+<span class="math inline">\(t=\arctan(\sinh r)\le r\le3\epsilon/2\)</span>.</p>
+<p>Set <span class="math inline">\(d=1/50\)</span>. Choose the following explicit <span class="math inline">\(C^2\)</span> cutoff:
+<span class="anchor" id="eq-25"></span><span class="math display">\[\eta(t)=
+ \begin{cases}
+ 1,&amp;0\le t\le d,\\
+ 1-10z^3+15z^4-6z^5,&amp;d\le t\le2d,\quad z=(t-d)/d,\\
+ 0,&amp;t\ge2d.
+ \end{cases}\tag{25}\]</span>
+For the polynomial in the middle interval,
+<span class="math display">\[\frac{d\eta}{dz}=-30z^2(1-z)^2,\qquad
+ \frac{d^2\eta}{dz^2}=-60z(1-z)(1-2z).\]</span>
+Its first two derivatives vanish at both joins, it decreases from <span class="math inline">\(1\)</span> to <span class="math inline">\(0\)</span>, and
+<span class="anchor" id="eq-26"></span><span class="math display">\[0\le\eta\le1,\qquad
+ |\eta'|\le\frac{375}{4}&lt;100,\qquad
+ |\eta''|\le37500&lt;40000.\tag{26}\]</span>
+Only <span class="math inline">\(C^2\)</span> regularity is needed for comparison; the cut curves themselves are analytic.</p>
+<h3 id="s-6.2"><span class="n">6.2</span> A global upper comparison function</h3>
+<p>In each of the three disjoint collars define <span class="math inline">\(q_i(t)=-t\eta(t)\)</span> and extend it by zero outside that collar. Set
+<span class="math display">\[Q=q_1+q_2+q_3,\qquad
+ H=\tfrac12\eta(t)\phi_N(t)\cos(Ns)\]</span>
+with <span class="math inline">\(H\)</span> supported only in the first collar and <span class="math inline">\(\phi_N\)</span> as in <a class="ref" href="#eq-15">(15)</a>. On the remaining pair of pants put
+<span class="anchor" id="eq-27"></span><span class="math display">\[U=\epsilon(2000+2Q+H).\tag{27}\]</span>
+This is a globally defined <span class="math inline">\(C^2\)</span> function.</p>
+<p>At any point, at most one <span class="math inline">\(q_i\)</span> is nonzero. Since
+<span class="math inline">\(q_i''=-2\eta'-t\eta''\)</span> and <span class="math inline">\(|q_i|\le1/25\)</span>, equations
+<a class="ref" href="#eq-14">(14)</a> and <a class="ref" href="#eq-26">(26)</a> give
+<span class="anchor" id="eq-28"></span><span class="math display">\[|\Lop q_i|\le200+\frac{40000}{25}+\frac2{25}
+                           =\frac{45002}{25}.\tag{28}\]</span>
+The exact identity <a class="ref" href="#eq-16">(16)</a> cancels the uncut part of <span class="math inline">\(\Lop H\)</span>, leaving
+<span class="math display">\[\Lop H=\cos^2t\bigl(\tfrac12\eta''\phi_N+\eta'\phi_N'\bigr)\cos(Ns).\]</span>
+Its support has <span class="math inline">\(1/50\le t\le1/25\)</span>. On this interval
+<span class="math inline">\(\tan t&lt;1/24\)</span>, <span class="math inline">\(\sec^2t&lt;2\)</span>, and
+<span class="math display">\[0&lt;\phi_N\le Ne^{-Nt},\qquad
+ |\phi_N'|\le e^{-Nt}(N^2+N\tan t+\sec^2t)
+             &lt;e^{-Nt}(N^2+1000).\]</span>
+Consequently,
+<span class="anchor" id="eq-29"></span><span class="math display">\[\begin{align*}
+ |\Lop H|
+ &amp;&lt;[20000N+100(N^2+1000)]e^{-200}\\
+ &amp;&lt;10^{11}e^{-200}&lt;10^{-49}&lt;1. \tag{29}\end{align*}\]</span>
+The exponential estimate uses only <span class="math inline">\(e&gt;2\)</span> and <span class="math inline">\(2^{10}&gt;10^3\)</span>.
+Combining <a class="ref" href="#eq-28">(28)</a>–<a class="ref" href="#eq-29">(29)</a> gives
+<span class="anchor" id="eq-30"></span><span class="math display">\[\frac{\Lop U}{\epsilon}
+ \le-4000+2\frac{45002}{25}+1=-\frac{9971}{25}&lt;0.\tag{30}\]</span>
+Since <span class="math inline">\(e^{2U}-1\ge2U\)</span> for every real <span class="math inline">\(U\)</span>, this proves the exact nonlinear inequality
+<span class="anchor" id="eq-31"></span><span class="math display">\[\Delta_g U\le e^{2U}-1.\tag{31}\]</span>
+It remains to verify the boundary derivative inequality.</p>
+<h3 id="s-6.3"><span class="n">6.3</span> The new boundary and its error bounds</h3>
+<p>Write a new boundary in the conformal coordinates as <span class="math inline">\(t=\beta(s)\)</span>, with the remaining side <span class="math inline">\(t\ge\beta(s)\)</span>. Its outward normal and curvature are
+<span class="anchor" id="eq-32"></span><span class="math display">\[n_g=\frac{\cos\beta}{\sqrt{1+(\beta')^2}}
+           (\beta'\partial_s-\partial_t),\qquad
+ k_g=\frac{\cos\beta}{\sqrt{1+(\beta')^2}}
+       \left(\tan\beta-\frac{\beta''}{1+(\beta')^2}\right).\tag{32}\]</span>
+For the curvature formula, the outward flat curvature of the graph is
+<span class="math inline">\(-\beta''/(1+(\beta')^2)^{3/2}\)</span>. The conformal exponent of the metric is
+<span class="math inline">\(-\log\cos t\)</span>, whose outward flat normal derivative is
+<span class="math inline">\(-\tan\beta/\sqrt{1+(\beta')^2}\)</span>. The boundary transformation formula from Proposition <a class="ref" href="#WB-0050.003">3.1</a> gives <a class="ref" href="#eq-32">(32)</a>.</p>
+<p>Every cut lies where <span class="math inline">\(\eta=1\)</span>. On the second and third boundaries,
+<span class="math inline">\(f=\epsilon\)</span>, <span class="math inline">\(\beta=\arctan(\sinh\epsilon)\)</span> is constant, <span class="math inline">\(Q=-\beta\)</span> and <span class="math inline">\(H=0\)</span>. Hence
+<span class="math display">\[\partial_nU=2\epsilon\cos\beta\ge\sin\beta=k_g,\]</span>
+because <span class="math inline">\(\sinh\epsilon&lt;2\epsilon\)</span> for <span class="math inline">\(0&lt;\epsilon\le1\)</span>.</p>
+<p>On the first boundary put
+<span class="math display">\[a=1+\tfrac12\cos(Ns),\qquad f=\epsilon a,\qquad
+ \beta=\arctan(\sinh f).\]</span>
+Then
+<span class="math display">\[\begin{align*}
+ 0&lt;f&amp;\le\tfrac32\epsilon,&amp; |f'|&amp;\le\tfrac12\epsilon N,&amp;
+ |a''|&amp;\le\tfrac12N^2,\\
+ \beta'&amp;=\sech f\,\epsilon a',&amp;
+ \beta''&amp;=\sech f\,\epsilon a''-\sech f\tanh f\,\epsilon^2(a')^2.\end{align*}\]</span>
+After dividing the positive factor
+<span class="math inline">\(\epsilon\cos\beta/\sqrt{1+(\beta')^2}\)</span>, the desired inequality
+<span class="math inline">\(\partial_nU\ge k_g\)</span> is
+<span class="anchor" id="eq-33"></span><span class="math display">\[2-\tfrac12\phi_N'(\beta)\cos(Ns)
+   -\tfrac12N\beta'\phi_N(\beta)\sin(Ns)
+ \ge\frac{\tan\beta-\beta''/(1+(\beta')^2)}{\epsilon}.\tag{33}\]</span>
+We check it uniformly, including the tangential term in the normal derivative.</p>
+<p>On the tiny interval occupied by the new boundary, <span class="math inline">\(0&lt;\phi_N\le N\)</span> and
+<span class="math inline">\(\phi_N''\le N(N^2+4)\)</span> by <a class="ref" href="#eq-16">(16)</a>. The left side of
+<a class="ref" href="#eq-33">(33)</a> differs from
+<span class="math inline">\(2+\tfrac12(N^2+1)\cos(Ns)\)</span> by at most
+<span class="anchor" id="eq-34"></span><span class="math display">\[\begin{align*}
+ E_{\mathrm{left}}
+ &amp;=\tfrac12N(N^2+4)\tfrac32\epsilon
+   +\tfrac12N\left(\tfrac12\epsilon N\right)N\\
+ &amp;=\frac{100000003}{10000000000}&lt;\frac{11}{1000}. \tag{34}\end{align*}\]</span>
+The first term controls <span class="math inline">\(\phi_N'(\beta)-\phi_N'(0)\)</span>, using
+<span class="math inline">\(\beta\le f\le3\epsilon/2\)</span>; the second controls the tangential term.</p>
+<p>The right side differs from
+<span class="math inline">\(a-a''=1+\tfrac12(N^2+1)\cos(Ns)\)</span> by less than <span class="math inline">\(10^{-12}\)</span>.
+Here is a bound accounting for every term. Put
+<span class="math inline">\(f_*=3\epsilon/2\)</span> and <span class="math inline">\(p_*=\epsilon N/2\)</span>. For <span class="math inline">\(0\le f\le1\)</span> use
+<span class="math display">\[\sinh f-f\le f^3,\qquad
+ 1-\sech f\le f^2/2,\qquad
+ |\tanh f|\le f,\qquad |\beta'|\le|f'|.\]</span>
+The coefficient of <span class="math inline">\(a''\)</span> changes by at most
+<span class="math inline">\(1-\sech f/(1+(\beta')^2)\le f^2/2+(\beta')^2\)</span>.
+The remaining derivative term in <span class="math inline">\(\beta''\)</span> is bounded by
+<span class="math inline">\(\epsilon(N^2/4)f_*\)</span>. Thus the total error is at most
+<span class="anchor" id="eq-35"></span><span class="math display">\[\begin{align*}
+ E_{\mathrm{right}}
+ &amp;=\frac{f_*^3}{\epsilon}
+   +\frac{N^2}{2}\left(\frac{f_*^2}{2}+p_*^2\right)
+   +\epsilon\frac{N^2}{4}f_*\\
+ &amp;=\frac{10000000750000027}{80000000000000000000000000000}
+   &lt;10^{-12}. \tag{35}\end{align*}\]</span>
+These inequalities can also be checked directly: <span class="math inline">\(1-\sech f\le f^2/2\)</span> follows by integrating
+<span class="math inline">\(\sech f\tanh f\le f\)</span>, and the bound for <span class="math inline">\(\sinh f-f\)</span> follows from its power series on <span class="math inline">\([0,1]\)</span>.</p>
+<p>The two leading expressions in <a class="ref" href="#eq-33">(33)</a> differ by <span class="math inline">\(1\)</span>. Equations <a class="ref" href="#eq-34">(34)</a>–<a class="ref" href="#eq-35">(35)</a> therefore leave a margin
+<span class="math display">\[1-E_{\mathrm{left}}-E_{\mathrm{right}}&gt;\frac{98}{100}.\]</span>
+We have proved the strict first-boundary inequality, and hence
+<span class="anchor" id="eq-36"></span><span class="math display">\[\partial_nU\ge k_g\tag{36}\]</span>
+on all boundary components.</p>
+<h3 id="s-6.4"><span class="n">6.4</span> Comparison and the negative point</h3>
+<p>Let <span class="math inline">\(u\)</span> be the exact uniformization factor and set <span class="math inline">\(w=u-U\)</span>. Equations
+<a class="ref" href="#eq-7">(7)</a>, <a class="ref" href="#eq-31">(31)</a> and
+<a class="ref" href="#eq-36">(36)</a> imply
+<span class="math display">\[\Delta_gw\ge cw,\qquad \partial_nw\le0,\]</span>
+where <span class="math inline">\(c\)</span> is the positive divided difference of the exponential,
+<span class="math display">\[c=2\int_0^1e^{2((1-t)U+tu)}\,dt&gt;0.\]</span>
+Multiplying the interior inequality by <span class="math inline">\(w_+=\max(w,0)\)</span> and integrating yields
+<span class="math display">\[\int_{M'}c w_+^2\,dA_g
+ \le\int_{\partial M'}w_+\partial_nw\,ds_g
+       -\int_{M'}|\nabla w_+|^2\,dA_g\le0.\]</span>
+Thus <span class="math inline">\(u\le U\)</span> throughout the cut pair of pants. This comparison does not use a Taylor expansion of the unknown solution.</p>
+<p>At <span class="math inline">\(s=\pi/N\)</span> the first graph has <span class="math inline">\(f=\epsilon/2\)</span> and
+<span class="math inline">\(\beta=\arctan(\sinh(\epsilon/2))\le\epsilon/2\)</span>. Here <span class="math inline">\(Q=-\beta\)</span> and
+<span class="math inline">\(\cos(Ns)=-1\)</span>, so
+<span class="math display">\[\frac{U}{\epsilon}
+ =2000-2\beta-\tfrac12e^{-N\beta}(N-\tan\beta).\]</span>
+Since <span class="math inline">\(e^{-N\beta}\ge1-N\beta\)</span> and
+<span class="math inline">\(\tan\beta=\sinh(\epsilon/2)&lt;\epsilon\)</span>,
+<span class="math display">\[e^{-N\beta}(N-\tan\beta)
+ \ge(1-N\epsilon/2)(N-\epsilon)
+ \ge N-N^2\epsilon/2-\epsilon&gt;N-2.\]</span>
+It follows that
+<span class="math display">\[u\le U&lt;\epsilon\left(2000-\frac{N-2}{2}\right)
+                              =-2999\epsilon.\]</span>
+All graph widths are at least <span class="math inline">\(\epsilon/2\)</span> and lie inside the disjoint collars. They remove positive area and preserve the diffeomorphism type. Equation <a class="ref" href="#eq-19">(19)</a> then proves positivity elsewhere. This completes Theorem <a class="ref" href="#WB-0050.002">B</a>.</p>
+<h2 id="s-7"><span class="n">7</span> Scope and method</h2>
+<p>The exact Neumann problem answers the metric-comparison question for any smooth collar preserving the topological type. Nonnegative outward boundary curvature gives a strict pointwise increase when it is positive somewhere. Arbitrary analytic inward cuts admit no uniform pointwise order, even arbitrarily close to the old boundary on each fixed surface. The numerical example certifies one particular frequency and width, rather than estimating an unspecified perturbation threshold.</p>
+<p>Grothendieck’s additional request for an explicit pants metric in his proposed disk parameters is not resolved by a closed-form formula here. The equation and its first variation give an exact characterization and local response. No claim is made about nonsmooth cuts, changes of topology, or a uniform frequency threshold over all surfaces. These questions require additional hypotheses beyond those used in the proofs above.</p>
+<p>The mathematics and text were produced by GPT-6 Astra (OpenAI; ChatGPT Pro mode, 19 and 23 November 2026), and revised and checked by the same model in the same mode on 30 November 2026. Earlier same-model checks of the equations, shape response and explicit example were recorded on 19 November. The 23 November readings were source-informed checks. For this paper a separate instance of the same model, given the statements and published background before seeing the proofs, independently reconstructed the general theorem and the fixed nonlinear example. Its general proof used a decaying Fermi-coordinate approximation with an <span class="math inline">\(O(\sqrt{k})\)</span> uniform error, and its separate global supersolution proved the displayed numerical bound. Both complete proofs were subsequently checked against the arguments here. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page, compared the question with the manuscript page, and recomputed the collar mode, the curvature formulas and both rational error budgets. No human has checked the mathematics.</p>
+<p>The exact symbolic identity for the collar mode and the rational error budgets were recomputed. The program and its certificate, named <em>Collar comparison bounds</em>, are in the <a href="https://github.com/KokunoYumeto/combinatorial-geometry-and-topology-workbench">workbench</a>; the index of the records is at <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. All analytic inequalities needed for the proof are written in this paper. This text is dedicated to the public domain under CC0 1.0.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-Grothendieck67">Alexandre Grothendieck.
+Notes on conformal surgery and related questions, Montpellier
+archive, cote 67.
+Fonds Grothendieck, Université de Montpellier.
+Scans 020–021. <a href="https://grothendieck.umontpellier.fr/67.pdf" class="uri">https://grothendieck.umontpellier.fr/67.pdf</a>.</li><li id="bib-HMP">Asma Hassannezhad, Antoine Métras, and Hélène Perrin.
+Geometric bounds for low Steklov eigenvalues of finite volume
+hyperbolic surfaces.
+<em>The Journal of Geometric Analysis</em>, 35:158, 2025.</li><li id="bib-McMullen">Curtis T. McMullen.
+Complex dynamics and renormalization.
+Author’s online book text.
+Theorem 2.18.
+<a href="https://abel.math.harvard.edu/~ctm/papers/home/text/papers/real/book.pdf" class="uri">https://abel.math.harvard.edu/~ctm/papers/home/text/papers/real/book.pdf</a>.</li><li id="bib-Rupflin">Melanie Rupflin.
+Hyperbolic metrics on surfaces with boundary.
+<em>The Journal of Geometric Analysis</em>, 31:3117–3136, 2021.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

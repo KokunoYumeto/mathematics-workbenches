@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rational tangents from arithmetic correspondences: Grothendieck&#x27;s geometric splitting question | Mathematics workbenches</title><meta name="description" content="Grothendieck asked how the splittings induced by ordinary tangent vectors can be distinguished inside a completed Kummer packet. For the projective line minus three points over a number field, we recognize precisely those splittings as common images under two open homomorphisms from one finite cover"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Q": "\\mathbb Q", "Z": "\\mathbb Z", "R": "\\mathbb R", "C": "\\mathbb C", "A": "\\mathbb A", "G": "\\mathbb G", "PP": "\\mathbb P", "HH": "\\mathbb H", "Zhat": "\\widehat{\\Z}", "Tate": "\\widehat{\\Z}(1)", "kbar": "\\overline{k}", "Kbar": "\\overline{K}", "et": "\\mathrm{\\acute et}", "etale": "\\'etale", "cont": "\\mathrm{cont}", "wh": ["\\widehat{#1}", 1], "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Pic": "\\operatorname{Pic}", "Hom": "\\operatorname{Hom}", "Sec": "\\operatorname{Sec}", "im": "\\operatorname{im}", "ord": "\\operatorname{ord}", "sgn": "\\operatorname{sgn}", "PGL": "\\operatorname{PGL}", "PSL": "\\operatorname{PSL}", "Cl": "\\operatorname{Cl}", "themaintheorem": "\\Alph{maintheorem}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0068</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Rational tangents from arithmetic correspondences</h1><p class="sub">Grothendieck’s geometric splitting question</p><p class="meta">WB-0068 · <a href="https://hexagonmath.org/2612.00025">hexagon:2612.00025</a> · <a href="https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench/tree/main/work/WB-0068/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#k-theory-and-galois-groups-workbench">K-theory and Galois groups</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Grothendieck asked how the splittings induced by ordinary tangent vectors
+can be distinguished inside a completed Kummer packet. For the projective
+line minus three points over a number field, we recognize precisely those
+splittings as common images under two open homomorphisms from one finite
+cover, with local inertia degrees one and two. The proof uses Mochizuki’s
+Hom theorem, marked Belyi maps, and the cusp-packet theorem of Stix.
+If both homomorphisms are required to be injective, the answer over the
+rationals is exactly the two tangents with parameters sixteen and minus
+sixteen. More generally, unequal local degrees force the parameter to
+be sixteen times a root of unity. For relative curves we identify the
+cusp normalizer with the punctured normal-line group under an explicit
+homotopy hypothesis. A generic rational tangent then extends uniquely
+whenever its section extends. The full generic arithmetic marking
+determines the geometric subset, whereas a concrete automorphism of an
+unmarked relative curve diagram does not preserve it. Finally we compute
+the unit defect in a local test and the exact idelic gluing obstruction
+over the rationals.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Grothendieck’s question and the results</a></li><li><a href="#s-2"><span class="n">2</span> Cusp packets and tangent coordinates</a></li><li><a href="#s-3"><span class="n">3</span> The two-map recognition theorem</a></li><li><a href="#s-4"><span class="n">4</span> What finite étale correspondences can recognize</a></li><li><a href="#s-5"><span class="n">5</span> Normal lines and completed splitting torsors</a></li><li><a href="#s-6"><span class="n">6</span> The relative normalizer and the generic tangent</a></li><li><a href="#s-7"><span class="n">7</span> Marked and unmarked relative diagrams</a></li><li><a href="#s-8"><span class="n">8</span> Local arithmetic tests and their exact defects</a></li><li><a href="#s-9"><span class="n">9</span> Scope and remaining questions</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0068.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 2 checks: 1 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026 (every proof followed, the pages of the deposit looked at); no fault found. The closing note says: Read every proof and every page, compared the question with the transcription of the manuscript page, opened the marked Belyi theorem, and recomputed the rational functions and the expansion of lambda.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Opened: Scherr-Zieve, Theorem 1.1 (the source of arXiv:1310.2555); cote 149, scan 085 (text of record): the subset of geometric splittings that he asks to characterize.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Grothendieck’s question and the results</h2>
+<p>This paper, in the series <em>The Galois theory of the tower, II:
+sections and points</em>, concerns the distinction between a rational tangent
+vector and a section at a rational cusp. Grothendieck makes that
+distinction in <em>La Longue Marche à travers la théorie de Galois</em>,
+<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/149/">cote 149</a>, manuscript p. 42, scan 85, after discussing the relative
+normalizer extension and its generic arithmetic marking in scans 79–84
+(<a href="#bib-grothendieck">Grothendieck, n.d.</a>). He asks for a description of the geometric
+splittings in terms of the profinite description of the geometry.
+The existence of a splitting and the recognition of a geometric
+splitting are different problems.</p>
+<p>Here is the distinction over a number field <span class="math inline">\(K\)</span>. At a rational cusp of a
+hyperbolic curve, nonzero tangent vectors form a torsor under <span class="math inline">\(K^\times\)</span>.
+All conjugacy classes of cusp sections form a torsor under
+<span class="math display">\[\wh{K^\times}:=\varprojlim_{n\geq1}K^\times/(K^\times)^n
+       \simeq H^1(G_K,\Tate),
+ \qquad G_K=\Gal(\Kbar/K).\]</span>
+The transition maps are the natural quotient maps, and the index set is
+ordered by divisibility. The Kummer map
+<span class="math inline">\(\kappa_K:K^\times\to\wh{K^\times}\)</span> is injective. Its image is
+proper. The word <em>geometric</em> below means that the parameter lies
+in this ordinary multiplicative group. It does not mean every section
+of a cusp normalizer. We use the full profinite fundamental group
+throughout.</p>
+<p>Put <span class="math inline">\(U_K=\PP^1_K\setminus\{0,1,\infty\}\)</span>, with its standard
+coordinate <span class="math inline">\(z\)</span>, and let
+<span class="math display">\[E_K=\pi_1(U_K),\qquad
+ \Delta_K=\pi_1(U_{\Kbar}),\qquad
+ 1\longrightarrow\Delta_K\longrightarrow E_K
+       \longrightarrow G_K\longrightarrow1.\]</span>
+Base points are chosen compatibly; changing them has the usual
+geometric inner ambiguity. Fix a lift of the cusp <span class="math inline">\(0\)</span> and its inertia
+subgroup <span class="math inline">\(I_0\subset\Delta_K\)</span>. The normalizer <span class="math inline">\(N_{E_K}(I_0)\)</span> maps
+onto <span class="math inline">\(G_K\)</span> with kernel <span class="math inline">\(I_0\simeq\Tate\)</span>. Write <span class="math inline">\(s_t\)</span> for the
+section induced by the tangent vector <span class="math inline">\(v\)</span> with <span class="math inline">\(dz(v)=t\in K^\times\)</span>.
+Its coordinate, relative to <span class="math inline">\(s_1\)</span>, is <span class="math inline">\(\kappa_K(t)\)</span>.</p>
+<p>If <span class="math inline">\(H\subset E_K\)</span> is an open subgroup mapping onto <span class="math inline">\(G_K\)</span>, its
+corresponding finite étale cover is geometrically connected.
+A <em>cusp inertia subgroup</em> of <span class="math inline">\(H\)</span> is an intersection
+<span class="math inline">\(H\cap aI_i a^{-1}\)</span>, where <span class="math inline">\(I_i\)</span> is one of the three peripheral
+inertia subgroups and <span class="math inline">\(a\in\Delta_K\)</span>. Thus the term refers to a
+closed subgroup, not merely its conjugacy class. The peripheral
+classes can also be recognized by the established cyclotomic-normalizer
+criterion, recalled in Section <a class="ref" href="#s-2">2</a>.</p>
+<article class="stmt maintheorem" id="WB-0068.001"><p class="sh"><a class="num" href="#WB-0068.001">Theorem A</a> <span class="ttl">(Two open homomorphisms)</span>. <a class="tag" href="../../t/WB-0068.001/index.html" title="permanent address of this statement">WB-0068.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(K\)</span> be a number field and let
+<span class="math inline">\(s:G_K\to N_{E_K}(I_0)\)</span> be a continuous section. Its geometric
+conjugacy class is <span class="math inline">\([s_t]\)</span> for some <span class="math inline">\(t\in K^\times\)</span> if and only if
+there are an open subgroup <span class="math inline">\(H\subset E_K\)</span> mapping onto <span class="math inline">\(G_K\)</span>,
+a cusp inertia subgroup <span class="math inline">\(J\subset H\)</span>, a continuous section
+<span class="math inline">\(\sigma:G_K\to N_H(J)\)</span>, and continuous open homomorphisms
+<span class="math inline">\(p,q:H\to E_K\)</span> over <span class="math inline">\(G_K\)</span>, such that
+<span class="anchor" id="eq-1"></span><span class="math display">\[\begin{gathered}
+ p|_J:J\xrightarrow{\sim}I_0,\qquad
+ q(j)=p(j)^2\quad(j\in J),\\
+ [p\sigma]=[q\sigma]=[s]
+       \quad\text{modulo conjugation by }\Delta_K.
+ \end{gathered}\tag{1}\]</span>
+No geometricity condition is imposed on <span class="math inline">\(\sigma\)</span>.
+The same test after restriction to some finite extension of <span class="math inline">\(K\)</span>
+is equivalent to the test over <span class="math inline">\(K\)</span>.
+For every prescribed <span class="math inline">\(t\in K^\times\)</span>, the data <span class="math inline">\(H,J,p,q\)</span> can be
+chosen so that the common image in <a class="ref" href="#eq-1">(1)</a>, as
+<span class="math inline">\(\sigma\)</span> varies in that cusp packet, is uniquely <span class="math inline">\([s_t]\)</span>.</p>
+<p>The inputs are the open Hom theorem for hyperbolic curves over number
+fields, the marked Belyi theorem, and the injectivity of cusp packets.
+No surjectivity assertion in the section conjecture is assumed.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.004">Proposition 2.1</a>, <a href="#WB-0068.006">Lemma 2.3</a>, <a href="#WB-0068.005">Lemma 2.2</a>. <b>Used by:</b> <a href="#WB-0068.007">Proposition 2.4</a>, <a href="#WB-0068.002">Theorem B</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 2 computation or formal certificate, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem A [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem A [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Recorded activity: independent computation. Explicit rational-map witnesses reimplemented in SymPy; boundary fibres, degrees, ramification totals and leading coefficients passed. Does not check external Hom/uniformization theorems. Record: the run&#x27;s code/VOL_I_B_SECTIONS_verify_tangent_witnesses.py; code/VOL_I_B_SECTIONS_verify_tangent_witnesses.json.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem A [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Recorded activity: same-model independent reproof from supplied statement. Same-model statement-only reproof of two-open-map ramification 1/2 tangent recognition; no source proof inspected. Conditional on granted open Hom, marked Belyi and cusp-packet injectivity inputs; verify those externally before publication. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_tangent_correspondence_reproof.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Theorem A [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole printed statement and proof checked in thm-tangents-twohom; no substantive fault found at the explicit hypotheses. Two-map recognition from Mochizuki A/16.5, Scherr–Zieve1.1, Stix2012 Prop11/16 and Thm17. Includes prescribed unique image and finite-extension descent. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Theorem A [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem A] Own program: the witness for the tangent two (branch values, fibres, common image 2).</li></ul></details></article>
+<p>Theorem <a class="ref" href="#WB-0068.001">A</a> gives a relation entirely in the
+arithmetic tripod and its open subgroups. It recognizes the ordinary
+tangents even though the source section ranges over a whole completed
+packet. Allowing open maps is essential for this particular relation.</p>
+<article class="stmt maintheorem" id="WB-0068.002"><p class="sh"><a class="num" href="#WB-0068.002">Theorem B</a> <span class="ttl">(The finite étale restriction)</span>. <a class="tag" href="../../t/WB-0068.002/index.html" title="permanent address of this statement">WB-0068.002</a></p><div class="st it">
+<p>In Theorem <a class="ref" href="#WB-0068.001">A</a>, over <span class="math inline">\(\Q\)</span>, require in addition
+that <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be injective. The selected classes are exactly
+<span class="math inline">\([s_{16}]\)</span> and <span class="math inline">\([s_{-16}]\)</span>.</p>
+<p>Over an arbitrary number field <span class="math inline">\(K\)</span>, every common image selected by
+this restricted test has parameter in <span class="math inline">\(16\mu(K)\)</span>, where <span class="math inline">\(\mu(K)\)</span>
+denotes the roots of unity in <span class="math inline">\(K\)</span>. The same inclusion holds if the
+local inertia degrees <span class="math inline">\(1,2\)</span> are replaced by any unequal positive
+integers <span class="math inline">\(d,e\)</span>, with both maps injective and open and with the same
+common-image equation. In particular the union of all these tests
+over <span class="math inline">\(\Q\)</span> still gives exactly <span class="math inline">\([s_{16}]\)</span> and <span class="math inline">\([s_{-16}]\)</span>.</p>
+<p>The injectivity condition is equivalent to the two reconstructed
+maps of curves being finite étale. The normalization of the number
+<span class="math inline">\(16\)</span> is the coordinate <span class="math inline">\(z\)</span> on <span class="math inline">\(U_K\)</span> fixed above.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.001">Theorem A</a>, <a href="#WB-0068.009">Lemma 4.1</a>, <a href="#WB-0068.006">Lemma 2.3</a>, <a href="#WB-0068.010">Lemma 4.2</a>, <a href="#WB-0068.005">Lemma 2.2</a>, <a href="#WB-0068.008">Example 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 2 computation or formal certificate, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem B [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem B [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Recorded activity: independent computation. Explicit rational-map witnesses reimplemented in SymPy; boundary fibres, degrees, ramification totals and leading coefficients passed. Does not check external Hom/uniformization theorems. Record: the run&#x27;s code/VOL_I_B_SECTIONS_verify_tangent_witnesses.py; code/VOL_I_B_SECTIONS_verify_tangent_witnesses.json.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, Fermat auditor in a separate statement-first role: [Theorem B [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Recorded activity: independent reproof. Supplied F46 reconstructed from statement and primary literature without opening LM6 proof or tangent outlines. Proved16mu(K) containment for arbitrary unequal positive degrees and arbitrary completed cusp parameters, exact±16 overQ for(1,2) and union of unequal degrees, equal-degree failure, and s2 counterexample using grantedF45 only for its open-Hom membership. Rational commensurator and explicit covers derived before reading Filom; external anabelian theorem carried. Both witnesses rerun exactly. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_tangent_F46_reproof.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Theorem B [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Whole printed statement and proof checked in thm-tangents-finite; no substantive fault found at the explicit hypotheses. Finite-étale restriction; classical lambda normalization CDT(1.0.2), rational commensurator compared with Filom3.1. Exact Q equality and general16mu(K) containment only; unequal degrees required. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Theorem B [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem B] Own program: the two degree-two correspondences (fibres over 0, 1 and infinity with multiplicities, common images 16 and -16); lambda = 16q - ... and Landen&#x27;s identity lambda(tau)(1+u)^2 = 4u, u^2 = lambda(2 tau), to q^120.</li></ul></details></article>
+<p>There is no claim here that every element of <span class="math inline">\(16\mu(K)\)</span> occurs over
+every number field. Nor does an equal-degree test have this conclusion:
+taking <span class="math inline">\(p=q\)</span> makes every section in the chosen packet a common image.
+Section <a class="ref" href="#s-4">4</a> proves the unequal-degree statement
+without dividing by <span class="math inline">\(e-d\)</span> in a completed multiplicative group.</p>
+<p>The relative question asks whether the analogous geometric subset is
+preserved by automorphisms of a diagram of profinite groups. A boundary
+section of a smooth relative curve has a normal line <span class="math inline">\(V\)</span>; a nowhere-zero
+section of <span class="math inline">\(V\)</span> gives a section of its punctured-line fundamental group.
+Theorem <a class="ref" href="#WB-0068.014">6.1</a> identifies that group with a cusp
+normalizer under a stated homotopy hypothesis. The following example
+shows why the precise marking of the diagram matters.</p>
+<article class="stmt maintheorem" id="WB-0068.003"><p class="sh"><a class="num" href="#WB-0068.003">Theorem C</a> <span class="ttl">(An unmarked relative diagram)</span>. <a class="tag" href="../../t/WB-0068.003/index.html" title="permanent address of this statement">WB-0068.003</a></p><div class="st it">
+<p>Let
+<span class="math display">\[S=\Spec\Q[t,t^{-1}],\qquad
+ U=S\times_{\Q}U_{\Q},\]</span>
+and mark the relative cusp <span class="math inline">\(0\)</span>, its inertia <span class="math inline">\(I\)</span>, and the constant
+normal basis <span class="math inline">\(b_0\)</span>. Set <span class="math inline">\(\Pi=\pi_1(U)\)</span>, <span class="math inline">\(G=\pi_1(S)\)</span> and
+<span class="math inline">\(N=N_\Pi(I)\)</span>. The diagram
+<span class="math display">\[I\subset N\subset\Pi\longrightarrow G\longrightarrow G_{\Q},\]</span>
+together with the section <span class="math inline">\(G\to N\)</span> from <span class="math inline">\(b_0\)</span> and the section
+<span class="math inline">\(G_{\Q}\to G\)</span> from <span class="math inline">\(t=1\)</span>, has an automorphism which fixes <span class="math inline">\(I\)</span> and
+<span class="math inline">\(G_{\Q}\)</span> pointwise but sends the class induced by <span class="math inline">\(t b_0\)</span> to a
+class induced by no nowhere-zero global normal vector.
+The automorphism is permitted to act nontrivially on <span class="math inline">\(G\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0068.018">Corollary 7.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem C [E:K17:prop:archive-unmarked-curve]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem C [E:K17:prop:archive-unmarked-curve]] Outcome: Recorded activity: same-model independent reproof from supplied statement. Same-model statement-only reproof of base-unit slope automorphism; no source proof inspected. Actual cusp normalizer preserved because inertia is fixed. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_tangent_reproof.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Theorem C [E:K17:prop:archive-unmarked-curve]] Outcome: Whole printed statement and proof checked in thm-tangents-unmarked; no substantive fault found at the explicit hypotheses. Full relative product-diagram counterexample. SGA1 XIII4.6 supplies Künneth; base group is allowed to move. No assertion with base fixed pointwise. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Theorem C [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<p>Consequently these data do not support an isomorphism-invariant rule
+selecting exactly the global geometric tangents. In contrast,
+Proposition <a class="ref" href="#WB-0068.017">7.1</a> proves functorial recognition
+when the diagram includes the generic Galois group, its map to <span class="math inline">\(G\)</span>,
+and its restriction to the Galois group of an identified number field.
+Its principal geometric step is
+Theorem <a class="ref" href="#WB-0068.016">6.3</a>: a generic rational vector whose
+section extends to a normal base extends uniquely as a nowhere-zero
+global vector. That step needs no finite-generation assumption on
+the Picard group.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> Earlier work and the division of credit</h3>
+<p>Deligne constructs tangential base points and their relative
+specialization functor (<a href="#bib-deligne">Deligne, 1989</a>, §§15.19 and 15.26).
+Hoshi, Matsumoto and Nakayama give a recent log-geometric formulation
+of tangential morphisms, their composition and their dependence on a
+first-order conormal basis (<a href="#bib-hmn">Hoshi et al., 2026</a>, Propositions 1–4 and Remark 1).
+That construction starts from geometric tangential data; the question
+here is how to recognize their image among all cusp sections.
+Stix develops Nakamura’s description of inertia and cusp sections:
+the packet is a Kummer torsor, its map to the full section set is
+injective under the applicable arithmetic hypotheses, and peripheral
+inertia is group-theoretically recognizable
+(<a href="#bib-stix">Stix, 2012</a>, Propositions 11 and 16; Theorems 17 and 30).
+These results describe the whole packet. They do not identify its
+ordinary tangent subset by the relation of
+Theorem <a class="ref" href="#WB-0068.001">A</a>.</p>
+<p>Mochizuki’s Hom theorems reconstruct dominant maps of hyperbolic curves
+from open homomorphisms, and reconstruct regular function fields from
+their marked Galois groups (<a href="#bib-mochizuki">Mochizuki, 1999</a>, Theorems A and B; Theorems 16.5
+and 17.1). We use these theorems as established inputs.
+Scherr and Zieve’s marked Belyi theorem places a suitable source curve
+inside a finite étale cover of the tripod
+(<a href="#bib-scherrzieve">Scherr and Zieve, 2014</a>, Theorem 1.1). The new recognition relation results
+from combining those inputs with an exact comparison of two local
+Kummer maps. The finite étale calculation uses the classical
+uniformization of the tripod and its lambda expansion, in the
+normalization of <a href="#bib-cdt">Calegari et al. (2025, §1, equation (1.0.2))</a>; it does not use
+their unbounded-denominators theorem.
+Filom classifies pairs of Belyi functions with a common boundary which
+generate the source function field (<a href="#bib-filom">Filom, 2018</a>, Theorem 3.1 and proof,
+pp. 415–417). His proof uses the rational commensurator of
+the level-two group. Our coefficient calculation uses that classical
+commensurator but needs no function-field generation assumption; it
+extracts an arithmetic condition on a common section image.</p>
+<p>Wickelgren computes lower-central-series obstructions to sections and
+the Kummer coordinates of rational tangential points
+(<a href="#bib-wickelgren">Wickelgren, 2012</a>, §§3.3–3.5, Corollary 3.12 and Lemma 3.16).
+Those obstructions concern images in nilpotent quotients. The present
+recognition theorem instead tests a given full cusp section by
+homomorphisms of full arithmetic curve groups.
+The relative marked statement below is a consequence of the known
+Hom theorems together with a generic-to-global argument; it is not
+a new field reconstruction theorem. The unmarked example shows a
+specific failure of functorial recognition after the generic marking
+is omitted.</p>
+<p>The cohomological facts needed to pass from ordinary units to their
+power completion are standard Kummer theory and Jannsen’s
+continuous-cohomology comparison. We state the relevant limit
+hypotheses in Section <a class="ref" href="#s-5">5</a>. Section <a class="ref" href="#s-8">8</a>
+computes the resulting local arithmetic tests explicitly, including
+the unit ambiguity over a general number field and the restriction
+on valuation support in idelic gluing over <span class="math inline">\(\Q\)</span>.</p>
+<h3 id="s-1.2"><span class="n">1.2</span> Proof overview</h3>
+<p>The main difficulty in Theorem <a class="ref" href="#WB-0068.001">A</a> is that the
+unknown source section is allowed a completed Kummer parameter.
+The Hom theorem turns the group maps into two maps of curves.
+Near the selected cusp they have the forms <span class="math inline">\(a u+\cdots\)</span> and
+<span class="math inline">\(b u^2+\cdots\)</span>. A source parameter <span class="math inline">\(\beta\)</span> therefore has images
+<span class="math inline">\(\kappa_K(a)+\beta\)</span> and <span class="math inline">\(\kappa_K(b)+2\beta\)</span>. Equality forces
+<span class="math inline">\(\beta=\kappa_K(a/b)\)</span> and common image <span class="math inline">\(\kappa_K(a^2/b)\)</span>.
+Conversely, the maps <span class="math inline">\(u\)</span> and <span class="math inline">\(u^2/t\)</span> have unique common tangent
+image <span class="math inline">\(t\)</span>. A marked Belyi map embeds their domain into the one
+arithmetic tripod. The complete argument is in
+Section <a class="ref" href="#s-3">3</a>.</p>
+<p>For Theorem <a class="ref" href="#WB-0068.002">B</a>, injectivity first forces the
+maps to be finite étale, by Euler characteristic and
+Riemann–Hurwitz. Their complex uniformizations differ by a rational
+projective transformation commensurating the level-two modular group.
+At a common cusp the leading coefficient of lambda is <span class="math inline">\(16\)</span>.
+Eliminating the source parameter leaves a torsion class after
+subtracting <span class="math inline">\(\kappa_K(16)\)</span>. The torsion in <span class="math inline">\(\wh{K^\times}\)</span> is
+exactly <span class="math inline">\(\mu(K)\)</span>, so every common image lies in <span class="math inline">\(16\mu(K)\)</span>.
+Two degree-two maps give each sign over <span class="math inline">\(\Q\)</span>; see
+Section <a class="ref" href="#s-4">4</a>.</p>
+<p>For Theorem <a class="ref" href="#WB-0068.003">C</a>, the product curve group has
+two separate geometric factors. Scaling the base inertia by a
+profinite unit preserves the diagram and its constant splittings.
+It changes the slope of the tangent <span class="math inline">\(t b_0\)</span> from an integer to a
+nonintegral profinite integer. Global units of <span class="math inline">\(\Q[t,t^{-1}]\)</span> have
+integer slopes, so none realizes the new section. In the marked
+setting, all-exponent Kummer ramification makes the orders of a
+generic tangent coefficient vanish at every prime divisor of the
+base. Normality then extends the coefficient and its inverse.
+Sections <a class="ref" href="#s-6">6</a> and <a class="ref" href="#s-7">7</a>
+give these arguments.</p>
+<h2 id="s-2"><span class="n">2</span> Cusp packets and tangent coordinates</h2>
+<p>This section fixes the local conventions and the arithmetic facts used
+to interpret the correspondence relation.
+For a field <span class="math inline">\(F\)</span> of characteristic zero write <span class="math inline">\(T=\Tate\)</span> with its
+cyclotomic <span class="math inline">\(G_F\)</span>-action. Cohomology of profinite groups with this
+coefficient means continuous cohomology. Multiplication in a field is
+written additively after applying <span class="math inline">\(\kappa_F\)</span>.</p>
+<article class="stmt proposition" id="WB-0068.004"><p class="sh"><a class="num" href="#WB-0068.004">Proposition 2.1</a> <span class="ttl">(Known cusp-packet facts)</span>. <a class="tag" href="../../t/WB-0068.004/index.html" title="permanent address of this statement">WB-0068.004</a></p><div class="st it">
+<p>Let <span class="math inline">\(X/F\)</span> be a smooth hyperbolic curve, with <span class="math inline">\(F\)</span> finitely generated
+over <span class="math inline">\(\Q\)</span>, and let <span class="math inline">\(c\)</span> be an <span class="math inline">\(F\)</span>-rational point of its boundary.
+For a lift of <span class="math inline">\(c\)</span>, let <span class="math inline">\(I_c\)</span> denote its inertia. Then
+<span class="math display">\[1\longrightarrow I_c\simeq T\longrightarrow N_{\pi_1(X)}(I_c)
+       \longrightarrow G_F\longrightarrow1\]</span>
+is the cusp decomposition extension. A nonzero <span class="math inline">\(F\)</span>-rational tangent
+splits it. Its <span class="math inline">\(I_c\)</span>-conjugacy classes of sections form a torsor under
+<span class="math inline">\(H^1(G_F,T)\)</span> and inject into the geometric conjugacy classes of
+sections of <span class="math inline">\(\pi_1(X)\to G_F\)</span>. Distinct rational cusps have disjoint
+packets. In the geometric group, <span class="math inline">\(I_c\)</span> is self-normalizing; the
+normalizer of any nontrivial closed subgroup of <span class="math inline">\(I_c\)</span> is the same
+cusp normalizer in the corresponding arithmetic group.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0068.001">Theorem A</a>, <a href="#WB-0068.014">Theorem 6.1</a>, <a href="#WB-0068.017">Proposition 7.1</a>, <a href="#WB-0068.022">Proposition 8.4</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 3 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 2.1 [E:LM6_POINTS_AS_SECTIONS:st:F.17]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 2.1 [E:LM6_POINTS_AS_SECTIONS:st:A.14]] Outcome: Recorded activity: primary-source proof and scope match. Stix2012 Theorem30 and Cor31–32 pp11–12 matched with number-field non-Tate hypothesis; full short proof read. Earlier source Theorem20 numbering must not be combined with 2012 version. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_tangent_outline.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Proposition 2.1 [E:LM6_POINTS_AS_SECTIONS:st:F.17]] Outcome: Whole printed statement and proof checked in prop-tangents-packet; no substantive fault found at the explicit hypotheses. Known: Stix2012 Prop11/Lemma14, Prop16, Thm17/Remark18, Thm30/Cor31–32. Finitely generated characteristic-zero scope; no new cusp-packet theorem. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Proposition 2.1 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<p>These are the normalizer and packet results of
+<a href="#bib-stix">Stix (2012, Proposition 11, p. 7; Proposition 16, Theorem 17 and
+Remark 18, p. 8)</a>, with the finitely generated characteristic-zero
+hypotheses in force. We shall also use the recognition of peripheral
+inertia from the cyclotomic action in an open normalizer
+(<a href="#bib-stix">Stix, 2012</a>, Theorem 30 and Corollaries 31–32, pp. 11–12).
+Thus the peripheral subgroups in the main theorem may be specified
+by these intrinsic properties. Their orientation is the Kummer
+orientation arising from a local parameter.</p>
+<article class="stmt lemma" id="WB-0068.005"><p class="sh"><a class="num" href="#WB-0068.005">Lemma 2.2</a> <span class="ttl">(Kummer injectivity and torsion)</span>. <a class="tag" href="../../t/WB-0068.005/index.html" title="permanent address of this statement">WB-0068.005</a></p><div class="st it">
+<p>If <span class="math inline">\(F\)</span> is finitely generated over <span class="math inline">\(\Q\)</span>, then
+<span class="math inline">\(\kappa_F:F^\times\to\wh{F^\times}\)</span> is injective and
+<span class="math inline">\(T^{G_F}=0\)</span>. If <span class="math inline">\(K\)</span> is a number field, the torsion subgroup of
+<span class="math inline">\(\wh{K^\times}\)</span> is exactly <span class="math inline">\(\kappa_K(\mu(K))\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0068.001">Theorem A</a>, <a href="#WB-0068.002">Theorem B</a>, <a href="#WB-0068.012">Lemma 5.2</a>, <a href="#WB-0068.016">Theorem 6.3</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 4 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 2.2 [E:LM6_POINTS_AS_SECTIONS:st:F.17]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 2.2 [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 2.2 [E:K17:F149-FULLINJ]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Lemma 2.2 [E:LM6_POINTS_AS_SECTIONS:st:F.17]] Outcome: Whole printed statement and proof checked in lem-tangents-kummer; no substantive fault found at the explicit hypotheses. Ordinary Kummer injection and full-completion torsion calculation; Stacks031T and Milne5.1 are known inputs. Infinite-rank free divisor group retained. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Lemma 2.2 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(k\)</span> be the algebraic closure of <span class="math inline">\(\Q\)</span> in <span class="math inline">\(F\)</span>; it is a number
+field. Choose a normal projective <span class="math inline">\(k\)</span>-model of <span class="math inline">\(F\)</span>. If
+<span class="math inline">\(x\in\bigcap_n(F^\times)^n\)</span>, its order at every prime divisor is
+divisible by every positive integer and hence is zero. A normal
+noetherian domain is the intersection of its height-one localizations
+inside its fraction field (<a href="#bib-stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?031T">031T</a>). Applying this
+fact on affine opens to <span class="math inline">\(x\)</span> and <span class="math inline">\(x^{-1}\)</span> shows that they are global
+regular functions on the projective model. They therefore lie in
+<span class="math inline">\(k\)</span>; the constant field is algebraically closed in <span class="math inline">\(F\)</span>. Every
+<span class="math inline">\(n\)</span>th root of <span class="math inline">\(x\)</span> lying in <span class="math inline">\(F\)</span> is algebraic over <span class="math inline">\(k\)</span> and hence
+also lies in <span class="math inline">\(k\)</span>. Its finite-prime orders vanish. Dirichlet’s unit
+theorem (<a href="#bib-milneant">Milne, 2020</a>, Theorem 5.1) now places <span class="math inline">\(x\)</span> in the
+intersection of all power subgroups of the finitely generated group
+<span class="math inline">\(\mathcal O_k^\times\)</span>, which is <span class="math inline">\(\{1\}\)</span>. This proves injectivity.
+The roots of unity of <span class="math inline">\(F\)</span> belong to <span class="math inline">\(k\)</span> and form a finite group.
+There is consequently no nonzero compatible system of roots of unity
+fixed by <span class="math inline">\(G_F\)</span>, which proves <span class="math inline">\(T^{G_F}=0\)</span>.</p>
+<p>For the torsion assertion, the valuation sequence identifies
+<span class="math inline">\(K^\times/\mu(K)\)</span> as an extension of the free abelian group of
+principal fractional ideals by the free abelian group
+<span class="math inline">\(\mathcal O_K^\times/\mu(K)\)</span>. The extension splits because its
+quotient is free. Thus <span class="math inline">\(K^\times=\mu(K)\times B\)</span> for a free
+abelian group <span class="math inline">\(B\)</span>, possibly of infinite rank. If <span class="math inline">\((e_i)\)</span> is a basis,
+the coordinate maps embed
+<span class="math display">\[\wh B=\varprojlim_n B/nB\ \longrightarrow\prod_i\Zhat.\]</span>
+Indeed zero in every coordinate implies zero in the direct sum
+<span class="math inline">\(B/nB\)</span> for each <span class="math inline">\(n\)</span>. The target is torsion-free. Since
+<span class="math inline">\(\wh{K^\times}=\mu(K)\times\wh B\)</span>, all its torsion is in
+<span class="math inline">\(\mu(K)\)</span>, independently of the chosen splitting.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0068.006"><p class="sh"><a class="num" href="#WB-0068.006">Lemma 2.3</a> <span class="ttl">(The local map on a packet)</span>. <a class="tag" href="../../t/WB-0068.006/index.html" title="permanent address of this statement">WB-0068.006</a></p><div class="st it">
+<p>Let <span class="math inline">\(f:X\to Y\)</span> be a dominant morphism of smooth curves over a
+characteristic-zero field <span class="math inline">\(F\)</span>, and suppose a rational boundary point
+<span class="math inline">\(c\)</span> maps to a rational boundary point <span class="math inline">\(d\)</span>. For parameters <span class="math inline">\(u\)</span> at <span class="math inline">\(c\)</span>
+and <span class="math inline">\(z\)</span> at <span class="math inline">\(d\)</span>, write
+<span class="math display">\[f^*z=a u^m(1+uA(u)),\qquad a\in F^\times,\quad m&gt;0.\]</span>
+On Kummer packet coordinates the induced map is
+<span class="anchor" id="eq-2"></span><span class="math display">\[\beta\longmapsto\kappa_F(a)+m\beta.\tag{2}\]</span>
+Inertia maps by multiplication by <span class="math inline">\(m\)</span>. A tangent with <span class="math inline">\(du(v)=t\)</span>
+has parameter <span class="math inline">\(\kappa_F(t)\)</span>; a conormal parameter changed from <span class="math inline">\(u\)</span>
+to <span class="math inline">\(a u\)</span> changes its reference section by <span class="math inline">\(-\kappa_F(a)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0068.001">Theorem A</a>, <a href="#WB-0068.002">Theorem B</a>, <a href="#WB-0068.012">Lemma 5.2</a>, <a href="#WB-0068.014">Theorem 6.1</a>, <a href="#WB-0068.024">Proposition 8.6</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 2.3 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Lemma 2.3 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole printed statement and proof checked in lem-tangents-localmap; no substantive fault found at the explicit hypotheses. Local leading coefficient formula proved directly from root towers; Deligne15.18–26 supplies known tangential functor and normal/conormal convention. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Lemma 2.3 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Orient inertia by <span class="math inline">\(\zeta:u^{1/n}\mapsto\zeta_nu^{1/n}\)</span> and
+use <span class="math inline">\(\kappa_F(a)(g)=g(a^{1/n})/a^{1/n}\)</span>. In <span class="math inline">\(F[[u]]\)</span> the unit
+<span class="math inline">\(1+uA(u)\)</span> has a unique <span class="math inline">\(n\)</span>th root with constant term one.
+Its coefficients are determined successively, since at each step
+the new coefficient is multiplied by the invertible integer <span class="math inline">\(n\)</span>.
+The tower of roots of <span class="math inline">\(f^*z\)</span> is therefore, up to this uniquely
+normalized factor, the product of roots of <span class="math inline">\(a\)</span> and the <span class="math inline">\(m\)</span>th powers
+of roots of <span class="math inline">\(u\)</span>. Galois action on this product gives
+<a class="ref" href="#eq-2">(2)</a> at every level and in the inverse limit.
+The geometric action gives multiplication by <span class="math inline">\(m\)</span> on inertia.</p>
+<p>The section fixing roots of <span class="math inline">\(a u\)</span> differs from the section fixing
+roots of <span class="math inline">\(u\)</span> by <span class="math inline">\(-\kappa_F(a)\)</span>. A tangent <span class="math inline">\(du(v)=t\)</span> uses the
+normalized coordinate <span class="math inline">\(u/t\)</span> and hence has class <span class="math inline">\(+\kappa_F(t)\)</span>.
+This also shows that higher terms in a change of parameter do not
+affect the tangent class. The construction is the local form of
+Deligne’s tangential specialization (<a href="#bib-deligne">Deligne, 1989</a>, §15).</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0068.007"><p class="sh"><a class="num" href="#WB-0068.007">Proposition 2.4</a> <span class="ttl">(The isolated extension)</span>. <a class="tag" href="../../t/WB-0068.007/index.html" title="permanent address of this statement">WB-0068.007</a></p><div class="st it">
+<p>For a number field <span class="math inline">\(K\)</span>, automorphisms of <span class="math inline">\(T\rtimes G_K\)</span> inducing
+the identity on both <span class="math inline">\(T\)</span> and <span class="math inline">\(G_K\)</span> act transitively on its
+<span class="math inline">\(T\)</span>-conjugacy classes of sections. In particular this isolated
+extension does not determine its ordinary tangent subset invariantly.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.001">Theorem A</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 3 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 2.4 [E:LM6_POINTS_AS_SECTIONS:st:F.18]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 2.4 [E:K17:prop:archive-bare-extension]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Proposition 2.4 [E:LM6_POINTS_AS_SECTIONS:st:F.18]] Outcome: Whole printed statement and proof checked in prop-tangents-bare; no substantive fault found at the explicit hypotheses. Merged cocycle-translation observation; isolated extension only. Full-curve recognition is separate. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Proposition 2.4 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+If <span class="math inline">\(b:G_K\to T\)</span> is a continuous cocycle, the formula
+<span class="math display">\[(a,g)\longmapsto(a+b(g),g)\]</span>
+defines a continuous group automorphism, with inverse obtained by
+replacing <span class="math inline">\(b\)</span> by <span class="math inline">\(-b\)</span>. The cocycle identity is exactly the condition
+that it preserve multiplication. It sends the zero section to the
+class of <span class="math inline">\(b\)</span>. Thus the action is transitive.
+The ordinary subset is proper. For example, a nonintegral
+<span class="math inline">\(\alpha\in\Zhat\)</span> defines <span class="math inline">\(2^\alpha\in\wh{\Q^\times}\)</span>,
+whose <span class="math inline">\(2\)</span>-adic prime valuation in <span class="math inline">\(\Zhat\)</span> is <span class="math inline">\(\alpha\)</span>, so it is not
+the class of a rational number. For any number field one can use a
+nonintegral profinite exponent on an element with nonzero valuation;
+choose the exponent so that this valuation is not an ordinary integer.
+The same transitivity therefore moves an ordinary parameter outside
+the ordinary subset. This concerns the isolated extension; the full
+curve group in Theorem <a class="ref" href="#WB-0068.001">A</a> supplies more data.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> The two-map recognition theorem</h2>
+<p>We prove Theorem <a class="ref" href="#WB-0068.001">A</a> by translating its group
+relation into a comparison of two local coefficients.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0068.001">A</a>.</em>
+The open subgroup <span class="math inline">\(H\)</span> corresponds to a connected finite étale
+cover <span class="math inline">\(V\to U_K\)</span>. Since <span class="math inline">\(H\to G_K\)</span> is onto, <span class="math inline">\(V\)</span> is
+geometrically connected. Its chosen cusp inertia <span class="math inline">\(J\)</span> is the inertia
+of a boundary point <span class="math inline">\(c\)</span> of the smooth completion <span class="math inline">\(\overline V\)</span>.
+The section <span class="math inline">\(\sigma\)</span> normalizes <span class="math inline">\(J\)</span> and maps onto <span class="math inline">\(G_K\)</span>, so <span class="math inline">\(c\)</span>
+is <span class="math inline">\(K\)</span>-rational by the decomposition-group description in
+Proposition <a class="ref" href="#WB-0068.004">2.1</a>.</p>
+<p>Mochizuki’s open Hom theorem realizes <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>, up to their
+geometric inner ambiguity, as dominant <span class="math inline">\(K\)</span>-morphisms
+<span class="math display">\[P,Q:V\longrightarrow U_K\]</span>
+(<a href="#bib-mochizuki">Mochizuki, 1999</a>, Theorem A, p. 3; Theorem 16.5 and the following full
+profinite statement, p. 86).
+They extend to the smooth proper completions. Their nontrivial
+inertia images imply <span class="math inline">\(P(c)=Q(c)=0\)</span>: a map extending to an interior
+point kills the corresponding local inertia. Their inertia indices
+are the positive local degrees. A <span class="math inline">\(K\)</span>-rational parameter <span class="math inline">\(u\)</span> at <span class="math inline">\(c\)</span>
+therefore gives
+<span class="math display">\[P=a u(1+uA(u)),\qquad Q=b u^2(1+uB(u)),
+       \qquad a,b\in K^\times.\]</span></p>
+<p>Let <span class="math inline">\(\beta\in\wh{K^\times}\)</span> be the parameter of <span class="math inline">\(\sigma\)</span> relative
+to the tangent <span class="math inline">\(du=1\)</span>. Both image sections belong to the packet at
+<span class="math inline">\(0\)</span>, because they normalize a nontrivial subgroup of <span class="math inline">\(I_0\)</span>.
+Lemma <a class="ref" href="#WB-0068.006">2.3</a> gives their parameters as
+<span class="math inline">\(\kappa_K(a)+\beta\)</span> and <span class="math inline">\(\kappa_K(b)+2\beta\)</span>.
+Packet injectivity in Proposition <a class="ref" href="#WB-0068.004">2.1</a> turns
+the equality of geometric conjugacy classes into equality of these
+parameters. Thus
+<span class="anchor" id="eq-3"></span><span class="math display">\[\beta=\kappa_K(a/b),\qquad [s]=[s_{a^2/b}].\tag{3}\]</span>
+This proves the implication from the relation to an ordinary tangent.
+In particular the source parameter is forced to be ordinary; it was
+not an assumption on <span class="math inline">\(\sigma\)</span>.</p>
+<p>Conversely fix <span class="math inline">\(t\in K^\times\)</span> and put
+<span class="math display">\[W=\PP^1_K\setminus
+    \bigl(\{0,1,\infty\}\cup\{u:u^2=t\}\bigr).\]</span>
+The functions <span class="math inline">\(P(u)=u\)</span> and <span class="math inline">\(Q(u)=u^2/t\)</span> define dominant maps
+<span class="math inline">\(W\to U_K\)</span>. At <span class="math inline">\(u=0\)</span> their local degrees are one and two, and
+the tangent of value <span class="math inline">\(t\)</span> has common image of value <span class="math inline">\(t\)</span>.
+The finite complement of <span class="math inline">\(W\)</span> is Galois-stable, including when the
+roots of <span class="math inline">\(u^2=t\)</span> are not rational. By the marked Belyi theorem
+(<a href="#bib-scherrzieve">Scherr and Zieve, 2014</a>, Theorem 1.1), there is a finite map
+<span class="math inline">\(b:\PP^1_K\to\PP^1_K\)</span> whose branch values lie in
+<span class="math inline">\(\{0,1,\infty\}\)</span> and which sends every point of this complement
+into that set. Consequently
+<span class="math display">\[V=b^{-1}(U_K)\subset W,
+       \qquad b:V\longrightarrow U_K\]</span>
+is a geometrically connected finite étale cover. It places
+<span class="math inline">\(\pi_1(V)\)</span> inside <span class="math inline">\(E_K\)</span> as an open subgroup <span class="math inline">\(H\)</span> mapping onto
+<span class="math inline">\(G_K\)</span>. The cusp at <span class="math inline">\(u=0\)</span>, its inertia <span class="math inline">\(J\)</span>, and its tangent of
+value <span class="math inline">\(t\)</span> give the required section <span class="math inline">\(\sigma\)</span>.</p>
+<p>The induced maps <span class="math inline">\(p,q:H\to E_K\)</span> are open. For <span class="math inline">\(P\)</span>, the map is
+the open immersion <span class="math inline">\(V\subset U_K\)</span>, which is surjective on
+fundamental groups. For <span class="math inline">\(Q\)</span>, it factors as the open immersion
+<span class="math display">\[V\subset\PP^1_K\setminus\{0,\infty,u^2=t\}\]</span>
+followed by the finite étale degree-two map <span class="math inline">\(u\mapsto u^2/t\)</span>.
+An open immersion of normal curves is surjective on fundamental
+groups because every connected finite étale cover remains connected
+on a nonempty open subset. A finite étale map has open image.
+Both maps are therefore open over <span class="math inline">\(G_K\)</span>.
+Their inertia maps are exactly those in
+<a class="ref" href="#eq-1">(1)</a>. The ramification of <span class="math inline">\(b\)</span> at <span class="math inline">\(0\)</span> does
+not enter these two inertia degrees; those are the degrees of
+<span class="math inline">\(P,Q\)</span>.</p>
+<p>For these fixed maps, the common-image equation is
+<span class="math inline">\(\beta=\kappa_K(1/t)+2\beta\)</span>, so its only source parameter is
+<span class="math inline">\(\kappa_K(t)\)</span> and its only image is <span class="math inline">\([s_t]\)</span>. This proves the
+prescribed-image assertion as well as the converse. Geometric
+changes of paths conjugate the subgroups and maps and do not
+alter the relation. After two inertia representatives have been
+aligned, a remaining geometric conjugator preserving their cusp
+lies in <span class="math inline">\(I_0\)</span>, by Proposition <a class="ref" href="#WB-0068.004">2.1</a>; it acts
+trivially on <span class="math inline">\(I_0\)</span> and preserves the displayed inertia equations.</p>
+<p>It remains to prove descent. Suppose the relation holds after a
+finite extension, and enlarge it to a finite Galois extension
+<span class="math inline">\(L/K\)</span>. The implication already proved over <span class="math inline">\(L\)</span> gives
+<span class="math display">\[\operatorname{res}_{L/K}(\alpha)=\kappa_L(v),
+       \qquad v\in L^\times,\]</span>
+where <span class="math inline">\(\alpha\)</span> is the coordinate of <span class="math inline">\(s\)</span>. The left-hand side is
+<span class="math inline">\(\Gal(L/K)\)</span>-invariant. Lemma <a class="ref" href="#WB-0068.005">2.2</a> implies
+<span class="math inline">\(\gamma(v)=v\)</span> for every <span class="math inline">\(\gamma\in\Gal(L/K)\)</span>, so <span class="math inline">\(v\in K^\times\)</span>.
+Restriction <span class="math inline">\(H^1(G_K,T)\to H^1(G_L,T)\)</span> is injective. To see
+this directly, adjust a cocycle by a coboundary so that it vanishes
+on <span class="math inline">\(G_L\)</span>. The cocycle identity then makes each of its values fixed
+by <span class="math inline">\(G_L\)</span>. Those fixed values vanish by
+Lemma <a class="ref" href="#WB-0068.005">2.2</a>. Thus <span class="math inline">\(\alpha=\kappa_K(v)\)</span>,
+and the construction over <span class="math inline">\(K\)</span> gives the required relation.
+Restriction of a relation over <span class="math inline">\(K\)</span> gives one over every finite
+extension by base change, which proves the other implication.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0068.008"><p class="sh"><a class="num" href="#WB-0068.008">Example 3.1</a> <span class="ttl">(A witness for the tangent two)</span>. <a class="tag" href="../../t/WB-0068.008/index.html" title="permanent address of this statement">WB-0068.008</a></p><div class="st">
+<p>Over <span class="math inline">\(\Q\)</span> take
+<span class="math display">\[b(u)=2u^2-u^4,\qquad P(u)=u,\qquad Q(u)=u^2/2.\]</span>
+The derivative <span class="math inline">\(b'(u)=4u(1-u^2)\)</span> shows that its finite branch
+values are <span class="math inline">\(0,1\)</span>; infinity supplies the third. Moreover
+<span class="math display">\[b^{-1}\{0,1,\infty\}
+   =\{0,1,-1,\sqrt2,-\sqrt2,\infty\}.\]</span>
+Deleting these six points gives a finite étale cover of <span class="math inline">\(U_\Q\)</span>
+and a common domain for <span class="math inline">\(P,Q\)</span>. At zero the leading coefficients
+are <span class="math inline">\(1\)</span> and <span class="math inline">\(1/2\)</span>, so <a class="ref" href="#eq-3">(3)</a> gives the
+unique common image <span class="math inline">\(s_2\)</span>. All these assertions follow directly
+from the displayed polynomial identities.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0068.002">Theorem B</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 computation or formal certificate, 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Example 3.1 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Recorded activity: independent computation. Explicit rational-map witnesses reimplemented in SymPy; boundary fibres, degrees, ramification totals and leading coefficients passed. Does not check external Hom/uniformization theorems. Record: the run&#x27;s code/VOL_I_B_SECTIONS_verify_tangent_witnesses.py; code/VOL_I_B_SECTIONS_verify_tangent_witnesses.json.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Example 3.1 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole printed statement and proof checked in ex-tangents-two; no substantive fault found at the explicit hypotheses. Explicit degree-four Belyi witness for tangent2, newly reimplemented and checked exactly. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Example 3.1 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<h2 id="s-4"><span class="n">4</span> What finite étale correspondences can recognize</h2>
+<p>The restriction in Theorem <a class="ref" href="#WB-0068.002">B</a> is governed by
+the complex uniformization of the tripod. We first justify the
+translation from an injective group map to a covering of curves.</p>
+<article class="stmt lemma" id="WB-0068.009"><p class="sh"><a class="num" href="#WB-0068.009">Lemma 4.1</a> <span class="ttl">(Injective open Hom maps)</span>. <a class="tag" href="../../t/WB-0068.009/index.html" title="permanent address of this statement">WB-0068.009</a></p><div class="st it">
+<p>Let <span class="math inline">\(V,W\)</span> be smooth affine hyperbolic curves over a number field <span class="math inline">\(K\)</span>.
+A dominant morphism <span class="math inline">\(f:V\to W\)</span> inducing an injective open map on
+arithmetic fundamental groups is finite étale. Conversely every
+finite étale morphism induces such a map.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0068.002">Theorem B</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 4.1 [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, Fermat auditor in a separate statement-first role: [Lemma 4.1 [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Recorded activity: independent reproof. Supplied F46 reconstructed from statement and primary literature without opening LM6 proof or tangent outlines. Proved16mu(K) containment for arbitrary unequal positive degrees and arbitrary completed cusp parameters, exact±16 overQ for(1,2) and union of unequal degrees, equal-degree failure, and s2 counterexample using grantedF45 only for its open-Hom membership. Rational commensurator and explicit covers derived before reading Filom; external anabelian theorem carried. Both witnesses rerun exactly. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_tangent_F46_reproof.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Lemma 4.1 [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Whole printed statement and proof checked in lem-tangents-injective; no substantive fault found at the explicit hypotheses. Euler-characteristic deduction from SGA1 XIII2.12 and Stacks0C1D; open Hom injectivity equivalent to finite étaleness in stated affine hyperbolic scope. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Lemma 4.1 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The open image of <span class="math inline">\(\pi_1(V)\)</span> defines a connected finite étale cover
+<span class="math inline">\(W'\to W\)</span>. Since <span class="math inline">\(f_*\)</span> has that image, the finite-cover lifting
+criterion gives a lift <span class="math inline">\(r:V\to W'\)</span>. Its map on arithmetic
+fundamental groups, and therefore on geometric fundamental groups,
+is an isomorphism. The latter groups are free profinite of ranks
+<span class="math inline">\(1-\chi(V)\)</span> and <span class="math inline">\(1-\chi(W')\)</span>, by the presentation of affine
+curve groups (<a href="#bib-sgaone">Grothendieck and Raynaud, 1971</a>, Exposé XIII, Corollaire 2.12).
+Their ranks agree, so <span class="math inline">\(\chi(V)=\chi(W')&lt;0\)</span>.</p>
+<p>Extend <span class="math inline">\(r\)</span> to the smooth proper completions, with degree <span class="math inline">\(a\geq1\)</span>.
+The inverse image of the boundary of <span class="math inline">\(W'\)</span> is contained in the
+boundary of <span class="math inline">\(V\)</span>. Let <span class="math inline">\(R_{\mathrm{int}}\)</span> be the total ramification
+degree over interior points of <span class="math inline">\(W'\)</span>, including ramification at any
+deleted source point, and let <span class="math inline">\(m\)</span> count the additional deleted source
+points mapping to that interior. Riemann–Hurwitz
+(<a href="#bib-stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0C1D">0C1D</a>), followed by subtraction of the boundary
+cardinalities, gives
+<span class="anchor" id="eq-4"></span><span class="math display">\[\chi(V)=a\chi(W')-R_{\mathrm{int}}-m.\tag{4}\]</span>
+For completeness, if <span class="math inline">\(r'\)</span> is the number of target boundary points,
+the sum of ramification indices over them is <span class="math inline">\(a r'\)</span>; subtracting
+their number of preimages cancels exactly the boundary part of
+Riemann–Hurwitz. The <span class="math inline">\(m\)</span> further deletions account for the remaining
+term. All quantities other than <span class="math inline">\(\chi(W')\)</span> on the right of
+<a class="ref" href="#eq-4">(4)</a> are nonnegative. Equality of the two Euler
+characteristics implies
+<span class="math inline">\(R_{\mathrm{int}}+m=(a-1)\chi(W')\)</span>, hence <span class="math inline">\(a=1\)</span> and
+<span class="math inline">\(R_{\mathrm{int}}=m=0\)</span>. The proper map is then an isomorphism and
+the open boundaries agree. Thus <span class="math inline">\(r\)</span> is an isomorphism and <span class="math inline">\(f\)</span> is
+finite étale. The converse is the finite-cover correspondence.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0068.010"><p class="sh"><a class="num" href="#WB-0068.010">Lemma 4.2</a> <span class="ttl">(The coefficient relation at a common cusp)</span>. <a class="tag" href="../../t/WB-0068.010/index.html" title="permanent address of this statement">WB-0068.010</a></p><div class="st it">
+<p>Let <span class="math inline">\(P,Q:V\to U_K\)</span> be finite étale maps, and suppose a
+<span class="math inline">\(K\)</span>-rational cusp <span class="math inline">\(c\)</span> maps to <span class="math inline">\(0\)</span> under both. If a <span class="math inline">\(K\)</span>-rational
+parameter <span class="math inline">\(u\)</span> at <span class="math inline">\(c\)</span> gives
+<span class="math display">\[P=A u^d+O(u^{d+1}),\qquad Q=B u^e+O(u^{e+1}),
+       \qquad A,B\in K^\times,\]</span>
+then
+<span class="anchor" id="eq-5"></span><span class="math display">\[A^e/B^d=16^{e-d}\xi\quad\text{for some }\xi\in\mu(K).\tag{5}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0068.002">Theorem B</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 4.2 [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, Fermat auditor in a separate statement-first role: [Lemma 4.2 [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Recorded activity: independent reproof. Supplied F46 reconstructed from statement and primary literature without opening LM6 proof or tangent outlines. Proved16mu(K) containment for arbitrary unequal positive degrees and arbitrary completed cusp parameters, exact±16 overQ for(1,2) and union of unequal degrees, equal-degree failure, and s2 counterexample using grantedF45 only for its open-Hom membership. Rational commensurator and explicit covers derived before reading Filom; external anabelian theorem carried. Both witnesses rerun exactly. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_tangent_F46_reproof.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Lemma 4.2 [E:LM6_POINTS_AS_SECTIONS:st:F.46]] Outcome: Whole printed statement and proof checked in lem-tangents-coefficients; no substantive fault found at the explicit hypotheses. Local coefficient identity from lambda16 and rational commensurator. Full argument printed; classical method credited to Filom3.1 and CDT(1.0.2). This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Lemma 4.2 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Fix an embedding <span class="math inline">\(K\hookrightarrow\C\)</span>. Let
+<span class="math inline">\(\Gamma=\overline\Gamma(2)\subset\PSL_2(\R)\)</span> denote the image
+of the principal congruence group of level two. In the standard
+uniformization,
+<span class="anchor" id="eq-6"></span><span class="math display">\[U_K(\C)=\Gamma\backslash\HH,\qquad
+ z=\lambda(\tau)=16q+O(q^2),\qquad q=e^{\pi i\tau}.\tag{6}\]</span>
+The product expansion and normalization appear in
+<a href="#bib-cdt">Calegari et al. (2025, §1, equation (1.0.2))</a>. The covering <span class="math inline">\(P\)</span> identifies the
+universal cover of <span class="math inline">\(V(\C)\)</span> with <span class="math inline">\(\HH\)</span> and its deck group with
+a finite-index subgroup <span class="math inline">\(\Lambda\subset\Gamma\)</span>. A lift of the
+second covering is an automorphism of <span class="math inline">\(\HH\)</span>, so
+<span class="math display">\[Q(\tau)=\lambda(\alpha\tau),\qquad
+       \alpha\in\PSL_2(\R),\]</span>
+and <span class="math inline">\(\alpha\Lambda\alpha^{-1}\)</span> is also of finite index in
+<span class="math inline">\(\Gamma\)</span>. Thus <span class="math inline">\(\alpha\)</span> commensurates <span class="math inline">\(\Gamma\)</span>.</p>
+<p>We give the commensurator calculation needed here. The fixed points
+of parabolic elements of <span class="math inline">\(\Gamma\)</span> are exactly <span class="math inline">\(\PP^1(\Q)\)</span>.
+An integral parabolic matrix has a rational eigenline. Conversely
+every rational point is the image of infinity under an element of
+<span class="math inline">\(\PSL_2(\Z)\)</span>, and a positive power of the conjugate of an integral
+translation lies in <span class="math inline">\(\Gamma\)</span>. Passing to a finite-index subgroup
+does not change this set of parabolic fixed points, since a positive
+power of each group element belongs to that subgroup. A commensurator
+therefore permutes <span class="math inline">\(\PP^1(\Q)\)</span>. In particular its images of
+<span class="math inline">\(0,1,\infty\)</span> are three distinct rational projective points. The
+unique projective transformation with those images has rational
+coefficients, so
+<span class="math display">\[\alpha\in\PGL_2^+(\Q).\]</span>
+Conversely a positive-determinant rational matrix commensurates
+<span class="math inline">\(\PSL_2(\Z)\)</span>: the lattices <span class="math inline">\(\Z^2\)</span> and its image are
+commensurable, and their simultaneous stabilizer has finite index
+in both lattice stabilizers. Intersecting with the finite-index
+subgroup <span class="math inline">\(\Gamma\)</span> proves that the commensurator is precisely
+<span class="math inline">\(\PGL_2^+(\Q)\)</span>.</p>
+<p>The cusp <span class="math inline">\(0\)</span> of <span class="math inline">\(U_K\)</span> is represented by infinity in
+<a class="ref" href="#eq-6">(6)</a>. Since <span class="math inline">\(P(c)=Q(c)=0\)</span>, change the two
+covering lifts by elements of <span class="math inline">\(\Gamma\)</span> so that the chosen lift of
+<span class="math inline">\(c\)</span> is infinity and <span class="math inline">\(\alpha(\infty)=\infty\)</span>. We may thus write
+<span class="math display">\[\alpha\tau=a\tau+b,\qquad a\in\Q_{&gt;0},\quad b\in\Q.\]</span>
+The width of the source cusp is <span class="math inline">\(2d\)</span>, so its analytic parameter is
+<span class="math inline">\(q_c=e^{\pi i\tau/d}\)</span>. The local degree of <span class="math inline">\(Q\)</span> implies <span class="math inline">\(a=e/d\)</span>.
+With <span class="math inline">\(\zeta=e^{\pi i b}\)</span> we obtain
+<span class="math display">\[P=16q_c^d+O(q_c^{2d}),\qquad
+ Q=16\zeta q_c^e+O(q_c^{2e}).\]</span>
+Here <span class="math inline">\(\zeta\)</span> is a root of unity. Write
+<span class="math inline">\(q_c=\gamma u+O(u^2)\)</span>, where <span class="math inline">\(\gamma\in\C^\times\)</span> need
+not be algebraic. Then <span class="math inline">\(A=16\gamma^d\)</span> and
+<span class="math inline">\(B=16\zeta\gamma^e\)</span>, so the change of parameter cancels from
+<span class="math display">\[A^e/B^d=16^{e-d}\zeta^{-d}.\]</span>
+The left side and <span class="math inline">\(16^{e-d}\)</span> lie in <span class="math inline">\(K\)</span>, hence
+<span class="math inline">\(\xi=\zeta^{-d}\)</span> belongs to <span class="math inline">\(\mu(K)\)</span>. This proves
+<a class="ref" href="#eq-5">(5)</a>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0068.002">B</a>.</em>
+The Hom theorem gives maps <span class="math inline">\(P,Q:V\to U_K\)</span> as in the proof of
+Theorem <a class="ref" href="#WB-0068.001">A</a>. Lemma <a class="ref" href="#WB-0068.009">4.1</a>
+proves that the additional group hypothesis is exactly that both
+maps be finite étale. It also makes
+<span class="math inline">\(q\circ p^{-1}:p(H)\to q(H)\)</span> an isomorphism of open arithmetic
+subgroups.</p>
+<p>Allow local degrees <span class="math inline">\(d,e&gt;0\)</span> with <span class="math inline">\(d\ne e\)</span>. Let <span class="math inline">\(\beta\)</span> be the
+source packet parameter and <span class="math inline">\(\alpha\)</span> the common target parameter.
+By Lemma <a class="ref" href="#WB-0068.006">2.3</a>,
+<span class="math display">\[\alpha=\kappa_K(A)+d\beta=\kappa_K(B)+e\beta.\]</span>
+Multiplying the first equality by <span class="math inline">\(e\)</span> and the second by <span class="math inline">\(d\)</span> and
+subtracting, Lemma <a class="ref" href="#WB-0068.010">4.2</a> gives
+<span class="anchor" id="eq-7"></span><span class="math display">\[(e-d)\bigl(\alpha-\kappa_K(16)\bigr)=\kappa_K(\xi),
+       \qquad\xi\in\mu(K).\tag{7}\]</span>
+The right-hand side has finite order. Since <span class="math inline">\(e-d\ne0\)</span>, the element
+<span class="math inline">\(\alpha-\kappa_K(16)\)</span> has finite order as well. By
+Lemma <a class="ref" href="#WB-0068.005">2.2</a>, it belongs to
+<span class="math inline">\(\kappa_K(\mu(K))\)</span>. Hence every common image is an ordinary
+tangent of parameter in <span class="math inline">\(16\mu(K)\)</span>. No cancellation of an integer
+in the completion has been used.</p>
+<p>Over <span class="math inline">\(\Q\)</span>, the only possible parameters are <span class="math inline">\(16\)</span> and <span class="math inline">\(-16\)</span>.
+Both occur on
+<span class="math display">\[V=\PP^1_{\Q}\setminus\{0,1,-1,\infty\},\qquad
+ P(u)=\frac{4u}{(1+u)^2},\quad
+ Q_+(u)=u^2,\quad Q_-(u)=\frac{u^2}{u^2-1}.\]</span>
+For <span class="math inline">\(P\)</span>, the inverse images of <span class="math inline">\(0,1,\infty\)</span> are respectively
+<span class="math inline">\(\{0,\infty\}\)</span>, <span class="math inline">\(\{1\}\)</span>, <span class="math inline">\(\{-1\}\)</span>, with the latter two
+points double. For <span class="math inline">\(Q_+\)</span> they are <span class="math inline">\(\{0\}\)</span>, <span class="math inline">\(\{1,-1\}\)</span>,
+<span class="math inline">\(\{\infty\}\)</span>, with zero and infinity double. The map <span class="math inline">\(Q_-\)</span>
+is <span class="math inline">\(Q_+\)</span> followed by the automorphism <span class="math inline">\(x\mapsto x/(x-1)\)</span>
+of the tripod, so it has the same complete boundary preimage and
+the same ramification support. Each restriction is therefore finite
+étale of degree two.</p>
+<p>At <span class="math inline">\(u=0\)</span> the leading coefficients of <span class="math inline">\(P,Q_+,Q_-\)</span> are
+<span class="math inline">\(4,1,-1\)</span>, with local degrees <span class="math inline">\(1,2,2\)</span>. The source tangent <span class="math inline">\(4\)</span>
+has common image <span class="math inline">\(16\)</span> for <span class="math inline">\(P,Q_+\)</span>, and the source tangent <span class="math inline">\(-4\)</span>
+has common image <span class="math inline">\(-16\)</span> for <span class="math inline">\(P,Q_-\)</span>. The finite étale map <span class="math inline">\(P\)</span>
+identifies <span class="math inline">\(\pi_1(V)\)</span> with the required open subgroup of <span class="math inline">\(E_\Q\)</span>.
+Thus both parameters satisfy the original degrees-one-and-two test,
+as well as its union over unequal degrees.</p>
+<p>Finally, Example <a class="ref" href="#WB-0068.008">3.1</a> selects <span class="math inline">\(s_2\)</span> using open
+maps, while <span class="math inline">\(2\notin\{16,-16\}\)</span>. This proves strictness of the
+finite étale restriction. When <span class="math inline">\(d=e\)</span>, the left side of
+<a class="ref" href="#eq-7">(7)</a> is zero; the example <span class="math inline">\(p=q\)</span> confirms
+that no conclusion of this form follows.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Normal lines and completed splitting torsors</h2>
+<p>We now pass from a cusp over a field to a boundary section over a
+base. This section separates the line-bundle obstruction from the
+subset of splittings given by its ordinary global frames.</p>
+<p>For an abelian group <span class="math inline">\(M\)</span> write
+<span class="math inline">\(\wh M=\varprojlim_n M/nM\)</span> and
+<span class="math inline">\(TM=\varprojlim_n M[n]\)</span>, with multiplication by <span class="math inline">\(m/n\)</span> as transition
+from level <span class="math inline">\(m\)</span> to level <span class="math inline">\(n\)</span> in the second system. For unit groups
+the first quotient is written multiplicatively. We use continuous
+étale cohomology of inverse systems, not the cohomology of the
+inverse-limit sheaf on the small étale site.</p>
+<article class="stmt lemma" id="WB-0068.011"><p class="sh"><a class="num" href="#WB-0068.011">Lemma 5.1</a> <span class="ttl">(The limiting Kummer calculation)</span>. <a class="tag" href="../../t/WB-0068.011/index.html" title="permanent address of this statement">WB-0068.011</a></p><div class="st it">
+<p>Let <span class="math inline">\(S\)</span> be a connected normal noetherian <span class="math inline">\(\Q\)</span>-scheme. Set
+<span class="math inline">\(A_S=\Gamma(S,\mathcal O_S)^\times\)</span>, <span class="math inline">\(P_S=\Pic(S)\)</span> and
+<span class="math inline">\(B_S=H^2_{\et}(S,\G_m)\)</span>. There are exact sequences
+<span class="anchor" id="eq-8"></span><span class="anchor" id="eq-9"></span><span class="math display">\[\begin{align*}
+ 0&amp;\longrightarrow\wh{A_S}\longrightarrow
+ H^1_{\cont}(S,T)\longrightarrow TP_S\longrightarrow0, \tag{8}\\
+ 0&amp;\longrightarrow\wh{P_S}\longrightarrow
+ \varprojlim_n H^2_{\et}(S,\mu_n)
+       \longrightarrow TB_S\longrightarrow0. \tag{9}\end{align*}\]</span>
+If the torsion subgroup of <span class="math inline">\(P_S\)</span> has bounded exponent, then
+<span class="math inline">\(TP_S=0\)</span> and
+<span class="math display">\[H^1_{\cont}(S,T)=\wh{A_S},\qquad
+ H^2_{\cont}(S,T)=\varprojlim_n H^2_{\et}(S,\mu_n).\]</span>
+The one-prime assertions hold on any connected normal noetherian
+scheme <span class="math inline">\(S\)</span> on which a fixed prime <span class="math inline">\(\ell\)</span> is invertible, with the
+<span class="math inline">\(\ell\)</span>-power inverse systems and bounded <span class="math inline">\(\ell\)</span>-primary Picard torsion.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0068.014">Theorem 6.1</a>, <a href="#WB-0068.015">Corollary 6.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 5.1 [E:K17:F149-KUM]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Lemma 5.1 [E:K17:F149-KUM]] Outcome: Whole printed statement and proof checked in lem-tangents-limits; no substantive fault found at the explicit hypotheses. Known finite Kummer exact sequence Stacks03PL and Jannsen(3.1)/(3.27); full-power inverse-limit and bounded-Picard-torsion refinements proved here. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Lemma 5.1 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The finite étale Kummer sequence gives
+<span class="math display">\[\begin{align*}
+ 0&amp;\longrightarrow A_S/A_S^n\longrightarrow H^1(S,\mu_n)
+          \longrightarrow P_S[n]\longrightarrow0,\\
+ 0&amp;\longrightarrow P_S/nP_S\longrightarrow H^2(S,\mu_n)
+          \longrightarrow B_S[n]\longrightarrow0.\end{align*}\]</span>
+For <span class="math inline">\(n\mid m\)</span>, the left transitions are quotient maps and the
+right transitions are multiplication by <span class="math inline">\(m/n\)</span>. The left systems
+are surjective; their first derived inverse limits vanish.
+Taking limits therefore gives the two exact sequences, with the
+degree-one middle term initially written as
+<span class="math inline">\(\varprojlim_nH^1(S,\mu_n)\)</span>.</p>
+<p>Use the cofinal sequence <span class="math inline">\(n=r!\)</span>. Jannsen’s comparison
+(<a href="#bib-jannsen">Jannsen, 1988</a>, equation (3.1), p. 216; Kummer system (3.27), p. 222)
+is
+<span class="math display">\[0\longrightarrow\varprojlim{}^1 H^{j-1}(S,\mu_n)
+ \longrightarrow H^j_{\cont}(S,T)
+ \longrightarrow\varprojlim H^j(S,\mu_n)\longrightarrow0.\]</span>
+The groups <span class="math inline">\(H^0(S,\mu_n)\)</span> are finite: a section is determined
+at the generic point of the normal connected scheme and satisfies
+a polynomial of degree <span class="math inline">\(n\)</span>. Their inverse system is
+Mittag–Leffler, so the degree-one derived limit vanishes.</p>
+<p>Suppose the torsion of <span class="math inline">\(P_S\)</span> is killed by <span class="math inline">\(h\)</span>. For fixed <span class="math inline">\(n\)</span>,
+the transition <span class="math inline">\(P_S[m]\to P_S[n]\)</span> is zero whenever <span class="math inline">\(m/n\)</span> is
+divisible by <span class="math inline">\(h\)</span>. For all sufficiently large such levels, the image
+of <span class="math inline">\(H^1(S,\mu_m)\)</span> in <span class="math inline">\(H^1(S,\mu_n)\)</span> is therefore contained in
+<span class="math inline">\(A_S/A_S^n\)</span>, and it contains all of that group by surjectivity of
+the unit transitions. These stabilized images prove the
+Mittag–Leffler property in degree one and <span class="math inline">\(TP_S=0\)</span>. This removes
+the degree-two derived-limit term and proves the remaining
+assertions. The <span class="math inline">\(\ell\)</span>-power proof uses the cofinal transitions
+with <span class="math inline">\(m/n\)</span> a sufficiently large power of <span class="math inline">\(\ell\)</span> and is identical.</p>
+<p class="qed">□</p></div>
+<p>The finite Kummer sequence itself is a known input
+(<a href="#bib-stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03PL">03PL</a>). Lemma <a class="ref" href="#WB-0068.011">5.1</a> records
+the limit hypotheses needed for this application. An étale
+<span class="math inline">\(K(\pi,1)\)</span> is a scheme whose cohomology with finite locally constant
+coefficients is computed by its fundamental group. That hypothesis
+alone does not remove every derived-limit term. The power completion
+<span class="math inline">\(\wh{A_S}\)</span> need not be compact when its power quotients are infinite.</p>
+<article class="stmt lemma" id="WB-0068.012"><p class="sh"><a class="num" href="#WB-0068.012">Lemma 5.2</a> <span class="ttl">(Frames and section classes)</span>. <a class="tag" href="../../t/WB-0068.012/index.html" title="permanent address of this statement">WB-0068.012</a></p><div class="st it">
+<p>For a split extension <span class="math inline">\(1\to T\to E\to G\to1\)</span> with <span class="math inline">\(T\)</span>
+abelian, the <span class="math inline">\(T\)</span>-conjugacy classes of continuous splittings form a
+torsor under <span class="math inline">\(H^1(G,T)\)</span>. If a trivial line bundle on <span class="math inline">\(S\)</span> supplies
+such an extension through its punctured-line group, its global normal
+frames act by the unit Kummer map
+<span class="math inline">\(A_S\to H^1(S,T)\)</span>. This action is injective when the function
+field of <span class="math inline">\(S\)</span> is finitely generated over <span class="math inline">\(\Q\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.006">Lemma 2.3</a>, <a href="#WB-0068.005">Lemma 2.2</a>. <b>Used by:</b> <a href="#WB-0068.014">Theorem 6.1</a>, <a href="#WB-0068.015">Corollary 6.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 5 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 5.2 [E:LM6_POINTS_AS_SECTIONS:st:F.17]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 5.2 [E:K17:F149-SPLIT]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 5.2 [E:K17:F149-FULLINJ]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 5.2 [E:K17:F149-TORSOR]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Lemma 5.2 [E:K17:F149-TORSOR]] Outcome: Whole printed statement and proof checked in lem-tangents-frames; no substantive fault found at the explicit hypotheses. Cocycle torsor and ordinary unit image consolidated; distinguish cocycles from conjugacy classes and units from their completion. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Lemma 5.2 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Choose a splitting <span class="math inline">\(s_0\)</span>. Every other splitting is uniquely
+<span class="math inline">\(s(g)=a(g)s_0(g)\)</span>, and the homomorphism condition is precisely
+the continuous cocycle identity for <span class="math inline">\(a:G\to T\)</span>. Conjugating by
+<span class="math inline">\(T\)</span> changes <span class="math inline">\(a\)</span> by a coboundary. This gives the torsor of classes;
+the raw splittings are described by cocycles, not by their cohomology
+classes. Two normal frames have a unique ratio in <span class="math inline">\(A_S\)</span>. At every
+level their root towers differ by the Kummer cocycle of that ratio,
+as in Lemma <a class="ref" href="#WB-0068.006">2.3</a>. Finite <span class="math inline">\(\mu_n\)</span>-torsors
+identify group and étale cohomology in degree one; the finite
+degree-zero invariant groups remove the inverse-limit obstruction.
+Finally, embedding <span class="math inline">\(A_S\)</span> in the function field and applying
+Lemma <a class="ref" href="#WB-0068.005">2.2</a> proves injectivity.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0068.013"><p class="sh"><a class="num" href="#WB-0068.013">Example 5.3</a> <span class="ttl">(A one-prime local class outside the unit image)</span>. <a class="tag" href="../../t/WB-0068.013/index.html" title="permanent address of this statement">WB-0068.013</a></p><div class="st">
+<p>Let <span class="math inline">\(S_\ell=\Spec\Z[1/\ell]\)</span> for a prime <span class="math inline">\(\ell\)</span>. Its Picard
+group is zero and its units are <span class="math inline">\(\{\pm1\}\ell^{\Z}\)</span>. The
+<span class="math inline">\(\ell\)</span>-power form of Lemma <a class="ref" href="#WB-0068.011">5.1</a> gives
+<span class="math display">\[H^1_{\cont}(S_\ell,\Z_\ell(1))\simeq
+ \begin{cases}
+ \Z_\ell,&amp;\ell\ne2,\\
+ \Z/2\Z\oplus\Z_2,&amp;\ell=2.
+ \end{cases}\]</span>
+The valuation coordinate
+<span class="math inline">\(\alpha_\ell=(1-\ell^2)^{-1}\in\Z_\ell\setminus\Z\)</span>
+is realized by the compatible Kummer classes of <span class="math inline">\(\ell^{a_r}\)</span>,
+where <span class="math inline">\(a_r\equiv\alpha_\ell\pmod{\ell^r}\)</span>. It is not the
+class of a global unit, whose valuation would be an integer.
+Thus even when the line is trivial, its full local splitting torsor
+is larger than its frame torsor. This is an <span class="math inline">\(\ell\)</span>-primary statement
+on <span class="math inline">\(S_\ell\)</span>; it does not apply étale Kummer theory to the
+noninvertible primes on that scheme.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Example 5.3 [E:K17:F149-UNIT]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Example 5.3 [E:K17:F149-UNIT]] Outcome: Whole printed statement and proof checked in ex-tangents-oneprime; no substantive fault found at the explicit hypotheses. Explicit one-prime Kummer class on Spec Z[1/ell]; no all-prime étale assertion where primes are noninvertible. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Example 5.3 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<h2 id="s-6"><span class="n">6</span> The relative normalizer and the generic tangent</h2>
+<p>This section identifies the relative group which carries the frame
+torsor and proves that its geometric subset can be tested generically.
+All normal and conormal conventions are fixed explicitly.</p>
+<article class="stmt theorem" id="WB-0068.014"><p class="sh"><a class="num" href="#WB-0068.014">Theorem 6.1</a> <span class="ttl">(Relative normal-line comparison)</span>. <a class="tag" href="../../t/WB-0068.014/index.html" title="permanent address of this statement">WB-0068.014</a></p><div class="st it">
+<p>Let <span class="math inline">\(S\)</span> be a connected smooth scheme of finite type over a field of
+characteristic zero, let <span class="math inline">\(X\to S\)</span> be a smooth proper relative curve,
+and let <span class="math inline">\(D\subset X\)</span> be finite étale over <span class="math inline">\(S\)</span>. Suppose the
+geometric fibres of <span class="math inline">\(U=X\setminus D\)</span> are hyperbolic. Fix a boundary
+section <span class="math inline">\(g:S\to D\)</span> and assume the exact sequence
+<span class="anchor" id="eq-10"></span><span class="math display">\[1\longrightarrow\pi_1(U_{\bar s})\longrightarrow\pi_1(U)
+       \longrightarrow\pi_1(S)\longrightarrow1.\tag{10}\]</span>
+Let <span class="math inline">\(V\)</span> be the normal line of <span class="math inline">\(g(S)\)</span> in <span class="math inline">\(X\)</span>, and let <span class="math inline">\(V^\times\)</span>
+be its complement of the zero section. With compatible tangential
+base points, geometric cusp inertia <span class="math inline">\(I\simeq T\)</span> has an extension
+<span class="anchor" id="eq-11"></span><span class="math display">\[1\longrightarrow I\longrightarrow\pi_1(V^\times)
+       \longrightarrow\pi_1(S)\longrightarrow1,\tag{11}\]</span>
+and tangential specialization induces an isomorphism
+<span class="math display">\[\pi_1(V^\times)\xrightarrow{\sim}N_{\pi_1(U)}(I)\]</span>
+over <span class="math inline">\(\pi_1(S)\)</span> and on <span class="math inline">\(I\)</span>. The tame formal-tube extension is
+identified with these extensions as well.</p>
+<p>At each level <span class="math inline">\(n\)</span>, the image in <span class="math inline">\(H^2_{\et}(S,\mu_n)\)</span> of the
+pushed-out extension class is the Kummer Chern class
+<span class="math inline">\(\delta_n(V)\)</span>, with the root-cover orientation specified in the proof.
+Using the conormal line <span class="math inline">\(V^\vee\)</span> negates the class. If <span class="math inline">\(S\)</span> is an
+étale <span class="math inline">\(K(\pi,1)\)</span> and the torsion of <span class="math inline">\(\Pic(S)\)</span> has bounded
+exponent, the same comparison holds in <span class="math inline">\(H^2_{\cont}(S,T)\)</span>.
+If <span class="math inline">\(\Pic(S)\)</span> is finitely generated, the extension splits exactly
+when <span class="math inline">\(V\)</span> is trivial. A global normal frame then supplies a splitting,
+and its change by a unit acts by the uncompleted unit Kummer map.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.004">Proposition 2.1</a>, <a href="#WB-0068.006">Lemma 2.3</a>, <a href="#WB-0068.011">Lemma 5.1</a>, <a href="#WB-0068.012">Lemma 5.2</a>. <b>Used by:</b> <a href="#WB-0068.015">Corollary 6.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 4 targeted proof check, 2 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem 6.1 [E:LM6_POINTS_AS_SECTIONS:st:F.17]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem 6.1 [E:K17:F149-CHERN-LOCAL]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem 6.1 [E:K17:thm:archive-relative]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem 6.1 [E:K17:thm:archive-relative]] Outcome: Recorded activity: primary-source dependency match. Deligne1989 §15.19 p239 and §15.26 p242 opened; SGA1 XIII4.1 and second XIII4.4 example read in attached English reader. Relative tame specialization and right exactness scope match; left injection remains explicitly assumed. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_tangent_outline.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Theorem 6.1 [E:K17:thm:archive-relative]] Outcome: Whole printed statement and proof checked in thm-tangents-relative; no substantive fault found at the explicit hypotheses. Relative normalizer comparison under explicit injective homotopy sequence; Deligne15.19/15.26 and SGA1 XIII4.1/4.4/5.2–5.6. Root-cover Chern orientation; splitting equivalence under Pic finitely generated. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Theorem 6.1 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Deligne’s relative tangential construction is an exact functor from
+tame covers of <span class="math inline">\(U\)</span> to covers of the punctured normal line
+(<a href="#bib-deligne">Deligne, 1989</a>, §15.19, p. 239; §15.26, p. 242).
+Every finite étale cover of <span class="math inline">\(U\)</span> is tame along <span class="math inline">\(D\)</span> here: <span class="math inline">\(X\)</span> is
+regular, <span class="math inline">\(D\)</span> is a relative normal-crossings divisor, and all residue
+characteristics are zero. The local Kummer description and its
+descent are the generalized Abhyankar lemma
+(<a href="#bib-sgaone">Grothendieck and Raynaud, 1971</a>, Exposé XIII, Propositions 5.2 and 5.5,
+Corollaires 5.3 and 5.6). The resulting map
+<span class="math display">\[\phi:\pi_1(V^\times)\longrightarrow\pi_1(U)\]</span>
+is over <span class="math inline">\(G=\pi_1(S)\)</span> and on a geometric fibre is the cusp-inertia
+map <span class="math inline">\(I\to\pi_1(U_{\bar s})\)</span>.</p>
+<p>The line bundle compactifies as a projective-line bundle with the
+disjoint zero and infinity sections. The relative homotopy theorem
+(<a href="#bib-sgaone">Grothendieck and Raynaud, 1971</a>, Exposé XIII, Proposition 4.1 and second example 4.4)
+therefore gives the right-exact sequence
+<span class="math display">\[I\longrightarrow\pi_1(V^\times)\longrightarrow G
+       \longrightarrow1.\]</span>
+Its allowed prime set is all primes in characteristic zero. The
+first map is injective: its composite with <span class="math inline">\(\phi\)</span> is the cusp
+injection into <span class="math inline">\(\pi_1(U_{\bar s})\)</span>, followed by the injection
+in <a class="ref" href="#eq-10">(10)</a>. This proves
+<a class="ref" href="#eq-11">(11)</a>. In particular left injectivity
+has been deduced using the explicitly assumed homotopy sequence,
+not from right exactness alone.</p>
+<p>The boundary section preserves the geometric conjugacy class of <span class="math inline">\(I\)</span>.
+For <span class="math inline">\(h\in G\)</span>, choose a lift <span class="math inline">\(e\in\pi_1(U)\)</span>. There is
+<span class="math inline">\(a\in\pi_1(U_{\bar s})\)</span> with <span class="math inline">\(eIe^{-1}=aIa^{-1}\)</span>, so
+<span class="math inline">\(a^{-1}e\)</span> is in the normalizer. It follows that the normalizer
+surjects onto <span class="math inline">\(G\)</span>. Its geometric kernel is exactly <span class="math inline">\(I\)</span>, by
+geometric self-normalization in
+Proposition <a class="ref" href="#WB-0068.004">2.1</a>. This geometric assertion
+holds over every algebraically closed field of characteristic zero:
+descend the curve and its marked cusp to a finitely generated field
+over <span class="math inline">\(\Q\)</span> and use invariance of the geometric fundamental group
+under extension of algebraically closed fields
+(<a href="#bib-sgaone">Grothendieck and Raynaud, 1971</a>, Exposé XIII, Proposition 4.6).
+Since <span class="math inline">\(I\)</span> is normal in
+<span class="math inline">\(\pi_1(V^\times)\)</span>, the map <span class="math inline">\(\phi\)</span> takes values in this normalizer.
+It induces the identity on their common kernel and quotient. Its
+kernel is consequently zero; to lift a normalizer element, lift its
+image in <span class="math inline">\(G\)</span> and correct by an element of <span class="math inline">\(I\)</span>. Thus <span class="math inline">\(\phi\)</span> is
+surjective as well. A continuous bijection of profinite groups is
+a homeomorphism, proving the claimed isomorphism. Deligne’s
+relative formal-coordinate equivalence identifies the tame formal
+tube with the same group.</p>
+<p>We specify the Chern-class convention. Let normal frames <span class="math inline">\(b_i\)</span>
+have transitions <span class="math inline">\(b_j=g_{ij}b_i\)</span>; if <span class="math inline">\(v=x_i b_i=x_jb_j\)</span>,
+then <span class="math inline">\(x_i=g_{ij}x_j\)</span>. On étale refinements choose
+<span class="math inline">\(h_{ij}^n=g_{ij}\)</span>. The standard fibre root covers <span class="math inline">\(y_i^n=x_i\)</span>
+are identified by <span class="math inline">\(y_i=h_{ij}y_j\)</span>. Their defect on triples is
+<span class="math inline">\(h_{ij}h_{jk}h_{ki}\in\mu_n\)</span>. We use this root-cover action
+as the identification <span class="math inline">\(I/nI=\mu_n\)</span> and the usual obstruction
+class for the extension. The defect is precisely the Kummer
+boundary of <span class="math inline">\(V\)</span>.</p>
+<p>Equivalently, the gerbe of lifts of <span class="math inline">\(V\)</span> through the <span class="math inline">\(n\)</span>th-power
+map on line bundles is the gerbe of fibrewise standard root
+covers of <span class="math inline">\(V^\times\)</span>. Its group-extension obstruction is the
+pushout of <a class="ref" href="#eq-11">(11)</a>, and the preceding
+calculation gives its image in étale cohomology. An étale
+refinement or its associated hypercover computes this boundary;
+no single Zariski cover is assumed to compute all of <span class="math inline">\(H^2\)</span>.
+Higher formal-coordinate terms have unique normalized roots by
+Lemma <a class="ref" href="#WB-0068.006">2.3</a>. Dualizing the line inverts the
+transitions and negates the class, as does reversing the inertia
+orientation.</p>
+<p>For an étale <span class="math inline">\(K(\pi,1)\)</span>, finite locally constant cohomology
+agrees with group cohomology. Apply this to each <span class="math inline">\(\mu_n\)</span> and
+use Lemma <a class="ref" href="#WB-0068.011">5.1</a>; bounded Picard torsion removes
+the degree-two derived limit. This proves the continuous comparison.</p>
+<p>Finally suppose <span class="math inline">\(\Pic(S)\)</span> is finitely generated. A group splitting
+kills each pushed-out extension class, and hence each
+<span class="math inline">\(\delta_n(V)\)</span>. The finite Kummer sequence implies
+<span class="math inline">\([V]\in n\Pic(S)\)</span> for every <span class="math inline">\(n\)</span>. The intersection of these
+subgroups in a finitely generated abelian group is zero, so <span class="math inline">\(V\)</span>
+is trivial. Conversely a normal frame is a section of
+<span class="math inline">\(V^\times\to S\)</span> and induces a fundamental-group splitting.
+Lemma <a class="ref" href="#WB-0068.012">5.2</a> gives the stated unit action.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0068.015"><p class="sh"><a class="num" href="#WB-0068.015">Corollary 6.2</a> <span class="ttl">(Arithmetic bases)</span>. <a class="tag" href="../../t/WB-0068.015/index.html" title="permanent address of this statement">WB-0068.015</a></p><div class="st it">
+<p>In Theorem <a class="ref" href="#WB-0068.014">6.1</a>, if <span class="math inline">\(S\)</span> is a connected smooth
+scheme of finite type over <span class="math inline">\(\Q\)</span>, the extension splits if and only
+if <span class="math inline">\(V\)</span> is trivial. When it splits, its classes form a torsor under
+<span class="math inline">\(\wh{\Gamma(S,\mathcal O_S)^\times}\)</span>, and the global normal
+frames give an injective subtorsor under
+<span class="math inline">\(\Gamma(S,\mathcal O_S)^\times\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.014">Theorem 6.1</a>, <a href="#WB-0068.011">Lemma 5.1</a>, <a href="#WB-0068.012">Lemma 5.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 3 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Corollary 6.2 [E:LM6_POINTS_AS_SECTIONS:st:F.17]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Corollary 6.2 [E:K17:F149-SPLIT]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Corollary 6.2 [E:LM6_POINTS_AS_SECTIONS:st:F.17]] Outcome: Whole printed statement and proof checked in cor-tangents-arithmeticbase; no substantive fault found at the explicit hypotheses. GJRW Prop6.1 supplies Picard finite generation for normal finite-type Q bases; no new finiteness theorem. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Corollary 6.2 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The Picard group of a normal scheme of finite type over an absolutely
+finitely generated field is finitely generated
+(<a href="#bib-gjrw">Guralnick et al., 1996</a>, Proposition 6.1). Apply
+Theorem <a class="ref" href="#WB-0068.014">6.1</a>,
+Lemma <a class="ref" href="#WB-0068.011">5.1</a>, and
+Lemma <a class="ref" href="#WB-0068.012">5.2</a>. A connected smooth scheme over
+<span class="math inline">\(\Q\)</span> is integral, so its function field is finitely generated over
+<span class="math inline">\(\Q\)</span> and the required unit injectivity applies.</p>
+<p class="qed">□</p></div>
+<article class="stmt theorem" id="WB-0068.016"><p class="sh"><a class="num" href="#WB-0068.016">Theorem 6.3</a> <span class="ttl">(A generic tangent extends uniquely)</span>. <a class="tag" href="../../t/WB-0068.016/index.html" title="permanent address of this statement">WB-0068.016</a></p><div class="st it">
+<p>Keep the hypotheses of Theorem <a class="ref" href="#WB-0068.014">6.1</a> and
+suppose <span class="math inline">\(S\)</span> is integral and normal, with function field <span class="math inline">\(K\)</span>
+finitely generated over <span class="math inline">\(\Q\)</span>. An <span class="math inline">\(I\)</span>-conjugacy class <span class="math inline">\(s\)</span> of
+sections of <span class="math inline">\(\pi_1(V^\times)\to\pi_1(S)\)</span> is induced by a
+nowhere-zero global normal vector if and only if its pullback to
+<span class="math inline">\(G_K\)</span> is induced by a vector in <span class="math inline">\(V_K^\times(K)\)</span>. That global
+vector is unique. No finite-generation hypothesis on <span class="math inline">\(\Pic(S)\)</span>
+is required for this equivalence.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.005">Lemma 2.2</a>. <b>Used by:</b> <a href="#WB-0068.017">Proposition 7.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem 6.3 [E:K17:thm:archive-generic]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Theorem 6.3 [E:K17:thm:archive-generic]] Outcome: Whole printed statement and proof checked in thm-tangents-generic; no substantive fault found at the explicit hypotheses. Generic-to-global ordinary tangent criterion; finite Kummer, all-prime valuation divisibility and Stacks031T; no Picard finiteness assumption. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Theorem 6.3 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The map <span class="math inline">\(G_K\to G=\pi_1(S)\)</span> is onto: a connected finite
+étale cover of a normal integral scheme has connected generic
+fibre. The natural map of the generic and relative line extensions
+induces the identity on <span class="math inline">\(I\)</span> and <span class="math inline">\(G_K\)</span>, hence identifies
+<span class="anchor" id="eq-12"></span><span class="math display">\[\pi_1(V_K^\times)=\pi_1(V^\times)\times_GG_K.\tag{12}\]</span>
+The same argument, using <a class="ref" href="#eq-10">(10)</a>, gives
+<span class="math inline">\(\pi_1(U_K)=\pi_1(U)\times_GG_K\)</span>.</p>
+<p>A global vector clearly gives its generic vector. Conversely
+suppose <span class="math inline">\(s_K\)</span> is induced by <span class="math inline">\(v\in V_K^\times(K)\)</span>. On an affine
+open <span class="math inline">\(W\)</span> trivializing <span class="math inline">\(V\)</span>, choose a frame <span class="math inline">\(b\)</span> and write <span class="math inline">\(v=xb\)</span>
+with <span class="math inline">\(x\in K^\times\)</span>. The difference between <span class="math inline">\(s|_W\)</span> and the
+section from <span class="math inline">\(b\)</span> is a class in <span class="math inline">\(H^1(\pi_1(W),T)\)</span>. At level <span class="math inline">\(n\)</span>
+it gives a class in <span class="math inline">\(H^1(W,\mu_n)\)</span> whose generic restriction is
+<span class="math inline">\(\kappa_{K,n}(x)\)</span>.</p>
+<p>For a codimension-one point <span class="math inline">\(w\in W\)</span>, the local ring
+<span class="math inline">\(A=\mathcal O_{S,w}\)</span> is a discrete valuation ring. Its Picard
+group is zero. Restricting the class to <span class="math inline">\(\Spec A\)</span> and applying
+finite Kummer theory gives
+<span class="math display">\[x=a_n y_n^n,\qquad a_n\in A^\times,\quad y_n\in K^\times.\]</span>
+Consequently <span class="math inline">\(\ord_w(x)\)</span> is divisible by every positive integer
+and is zero. The normal-domain intersection theorem
+(<a href="#bib-stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?031T">031T</a>) shows that both <span class="math inline">\(x\)</span> and <span class="math inline">\(x^{-1}\)</span> belong
+to <span class="math inline">\(\mathcal O(W)\)</span>. Thus <span class="math inline">\(v\)</span> extends to a nowhere-zero section
+on <span class="math inline">\(W\)</span>. These extensions agree on overlaps because they agree in
+the function field, and they give a global vector.</p>
+<p>Its section class agrees with <span class="math inline">\(s\)</span> after restriction to <span class="math inline">\(G_K\)</span>.
+Inflation <span class="math inline">\(H^1(G,I)\to H^1(G_K,I)\)</span> is injective: if an inflated
+cocycle becomes the coboundary of <span class="math inline">\(a\in I\)</span> on <span class="math inline">\(G_K\)</span>, its value
+on every lift of an element of <span class="math inline">\(G\)</span> is that same coboundary, so the
+original cocycle already is a coboundary on <span class="math inline">\(G\)</span>. The new global
+vector therefore induces exactly <span class="math inline">\(s\)</span>.</p>
+<p>If two global vectors induce the same section, their ratio is a
+unit in <span class="math inline">\(\mathcal O(S)^\times\subset K^\times\)</span> whose full
+Kummer class is zero. Lemma <a class="ref" href="#WB-0068.005">2.2</a> forces the
+ratio to be one. This proves uniqueness and the theorem.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> Marked and unmarked relative diagrams</h2>
+<p>We first explain how a generic arithmetic marking determines the
+geometric subset, and then prove the failure after that marking is
+omitted in Theorem <a class="ref" href="#WB-0068.003">C</a>.</p>
+<article class="stmt proposition" id="WB-0068.017"><p class="sh"><a class="num" href="#WB-0068.017">Proposition 7.1</a> <span class="ttl">(Recognition from the generic arithmetic marking)</span>. <a class="tag" href="../../t/WB-0068.017/index.html" title="permanent address of this statement">WB-0068.017</a></p><div class="st it">
+<p>In Theorem <a class="ref" href="#WB-0068.016">6.3</a>, suppose the profinite data
+include the marked cusp inertia and the diagram
+<span class="anchor" id="eq-13"></span><span class="math display">\[\pi_1(U)\longrightarrow G=\pi_1(S)
+       \longleftarrow G_K\longrightarrow G_k,\tag{13}\]</span>
+where <span class="math inline">\(k\)</span> is an identified number field, <span class="math inline">\(K/k\)</span> is a regular finitely
+generated extension, and the last map is restriction. Within the
+class of diagrams arising from this geometric situation, every
+isomorphism of the marked data preserves the subset of splitting
+classes induced by global nowhere-zero normal vectors. This gives
+functorial determination of that subset.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.016">Theorem 6.3</a>, <a href="#WB-0068.004">Proposition 2.1</a>. <b>Used by:</b> <a href="#WB-0068.018">Corollary 7.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 targeted proof check, 2 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 7.1 [E:K17:prop:archive-marked-recognition]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 7.1 [E:K17:prop:archive-marked-recognition]] Outcome: Recorded activity: primary-source dependency match. Mochizuki1999 TheoremsA/B plus16.5, profinite remark and17.1 opened at pp3–4 and86–87. Exact full profinite geometric-conjugacy Hom inputs match marked field and curve reconstruction; deep proof not independently re-proved. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_tangent_outline.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Proposition 7.1 [E:K17:prop:archive-marked-recognition]] Outcome: Whole printed statement and proof checked in prop-tangents-marked; no substantive fault found at the explicit hypotheses. Known Mochizuki field/curve Hom reconstruction plus generic extension. Identified number-field marking and regular extension required; realizable diagrams only. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Proposition 7.1 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+We use only the isomorphism consequences of Mochizuki’s full
+profinite Hom theorems. The field theorem reconstructs <span class="math inline">\(K\)</span> from
+<span class="math inline">\(G_K\to G_k\)</span> in the category of regular finitely generated
+extensions of the identified field <span class="math inline">\(k\)</span>
+(<a href="#bib-mochizuki">Mochizuki, 1999</a>, Theorem B, p. 4; Theorem 17.1, p. 87).
+For transcendence degree zero, <span class="math inline">\(K=k\)</span>. These fields are sub-<span class="math inline">\(p\)</span>-adic,
+as required by the theorem. Its uniqueness statement means that
+isomorphisms of the marked Galois groups come from the corresponding
+field isomorphisms, with the stated inner ambiguity.</p>
+<p>Form from <a class="ref" href="#eq-13">(13)</a> the fibre product
+<span class="math display">\[\Pi_K=\pi_1(U)\times_GG_K.\]</span>
+The curve version of <a class="ref" href="#eq-12">(12)</a> identifies
+this with the arithmetic fundamental group of the generic
+hyperbolic curve <span class="math inline">\(U_K\)</span>. The curve Hom theorem
+(<a href="#bib-mochizuki">Mochizuki, 1999</a>, Theorem A, p. 3; Theorem 16.5 and its full profinite
+extension, p. 86) reconstructs that curve over <span class="math inline">\(K\)</span>.
+The marked inertia determines its cusp in the smooth proper
+completion. Consequently the normal line <span class="math inline">\(V_K\)</span> at that cusp and
+the functorial tangential specialization of its rational vectors
+are determined as well.</p>
+<p>This yields the following concrete membership test. Choose any
+<span class="math inline">\(b\in V_K^\times(K)\)</span> and let <span class="math inline">\(s_b\)</span> denote its section. Then
+<span class="anchor" id="eq-14"></span><span class="math display">\[s\text{ is induced by a global normal vector}\quad
+ \Longleftrightarrow\quad
+ [s_K]-[s_b]\in\kappa_K(K^\times)\subset H^1(G_K,I).\tag{14}\]</span>
+The forward implication is restriction. For the reverse implication,
+a representative <span class="math inline">\(a\in K^\times\)</span> supplies the vector <span class="math inline">\(ab\)</span> at the
+generic point, and Theorem <a class="ref" href="#WB-0068.016">6.3</a> extends it
+uniquely over <span class="math inline">\(S\)</span>. Changing <span class="math inline">\(b\)</span> by an element of <span class="math inline">\(K^\times\)</span>
+translates the difference by an element of the same Kummer subgroup,
+so the condition is independent of the choice.</p>
+<p>Finally, an isomorphism of two realizations of
+<a class="ref" href="#eq-13">(13)</a> first gives the field isomorphism and
+then the curve isomorphism just described. The latter extends to
+the smooth proper completions and carries the marked cusp to the
+marked cusp. Its derivative bijects the nonzero normal vectors.
+Naturality of tangential specialization identifies their section
+classes. After the inertia representatives are aligned, the remaining
+geometric inner ambiguity belongs to <span class="math inline">\(I\)</span>, by
+Proposition <a class="ref" href="#WB-0068.004">2.1</a>, and disappears in
+<span class="math inline">\(I\)</span>-conjugacy classes. Thus it preserves
+<a class="ref" href="#eq-14">(14)</a>, proving functoriality.</p>
+<p class="qed">□</p></div>
+<p>The proposition assumes realizability in the stated geometric category.
+It neither recognizes arbitrary profinite diagrams as realizable nor
+gives a decision procedure using finitely many finite quotients. Its
+field and curve reconstructions are the cited anabelian theorems;
+the extension of a generic tangent is the additional argument of
+Theorem <a class="ref" href="#WB-0068.016">6.3</a>.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0068.003">C</a>.</em>
+Set <span class="math inline">\(\Gamma=G_\Q\)</span> and use <span class="math inline">\(t=1\)</span> to split the arithmetic sequence
+of <span class="math inline">\(S\)</span>. Its geometric group and arithmetic group are
+<span class="math display">\[A=\pi_1(S_{\overline\Q})=\Tate,\qquad G=A\rtimes\Gamma.\]</span>
+The Kummer covers <span class="math inline">\(v^n=t\)</span>, with the compatible points <span class="math inline">\(v=1\)</span>
+above <span class="math inline">\(t=1\)</span>, identify the action of <span class="math inline">\(\Gamma\)</span> on <span class="math inline">\(A\)</span> with the
+cyclotomic action. The geometric presentation is
+<a href="#bib-sgaone">Grothendieck and Raynaud (1971, Exposé XIII, Corollaire 2.12)</a>.
+The constant tangent <span class="math inline">\(b_0\)</span> likewise gives
+<span class="math display">\[\pi_1(U_\Q)=\Delta\rtimes\Gamma,
+       \qquad I\subset\Delta,\]</span>
+with the cyclotomic action on <span class="math inline">\(I\)</span> and cusp normalizer
+<span class="math inline">\(I\rtimes\Gamma\)</span>.</p>
+<p>The geometric Künneth theorem
+(<a href="#bib-sgaone">Grothendieck and Raynaud, 1971</a>, Exposé XIII, Proposition 4.6) gives a product
+for the two smooth curves over <span class="math inline">\(\overline\Q\)</span>. Here characteristic
+zero allows all primes, and the dimension-one resolution hypothesis
+of that statement holds. The arithmetic fundamental exact sequences
+then identify
+<span class="math display">\[\Pi=\pi_1(S\times U_\Q)
+      =\pi_1(S)\times_\Gamma\pi_1(U_\Q)
+      =(A\times\Delta)\rtimes\Gamma.\]</span>
+Since <span class="math inline">\(A\)</span> centralizes <span class="math inline">\(\Delta\)</span> and <span class="math inline">\(N_\Delta(I)=I\)</span>,
+<span class="anchor" id="eq-15"></span><span class="math display">\[N=N_\Pi(I)=(A\times I)\rtimes\Gamma=I\rtimes G.\tag{15}\]</span>
+The <span class="math inline">\(G\)</span>-action on <span class="math inline">\(I\)</span> factors through the cyclotomic action of
+<span class="math inline">\(\Gamma\)</span>. The reference section <span class="math inline">\(s_0:G\to N\)</span> has zero
+<span class="math inline">\(I\)</span>-coordinate.</p>
+<p>Choose a profinite unit <span class="math inline">\(\lambda\in\Zhat^\times\)</span> with
+<span class="math display">\[\lambda_2=3\in\Z_2^\times,\qquad
+ \lambda_\ell=1\quad(\ell\ne2).\]</span>
+Multiplication by <span class="math inline">\(\lambda\)</span> on <span class="math inline">\(A\)</span> commutes with the cyclotomic
+action. Hence
+<span class="math display">\[\begin{split}
+ \Phi_G(a,g)&amp;=(\lambda a,g),\\
+ \Phi_\Pi(a,\delta,g)&amp;=(\lambda a,\delta,g)
+ \end{split}\]</span>
+are continuous automorphisms, with inverses using <span class="math inline">\(\lambda^{-1}\)</span>.
+They commute with the projections and fix both <span class="math inline">\(I\)</span> and <span class="math inline">\(\Gamma\)</span>
+pointwise. They preserve the normalizer, either directly from
+<a class="ref" href="#eq-15">(15)</a> or because they fix <span class="math inline">\(I\)</span>.
+They preserve the section from <span class="math inline">\(t=1\)</span> and satisfy
+<span class="math inline">\(\Phi_Ns_0=s_0\Phi_G\)</span>, so the reference tangent section is
+preserved as a map of the diagram.</p>
+<p>Identify <span class="math inline">\(A\)</span> and <span class="math inline">\(I\)</span> by their Kummer normalizations. Relative to
+<span class="math inline">\(s_0\)</span>, the vector <span class="math inline">\(t b_0\)</span> has cocycle
+<span class="math display">\[c_t(a,g)=a.\]</span>
+At level <span class="math inline">\(n\)</span> this follows from the covers <span class="math inline">\(v^n=t\)</span>: base inertia
+acts through its tautological quotient <span class="math inline">\(\mu_n\)</span>, and the chosen
+section <span class="math inline">\(t=1\)</span> fixes <span class="math inline">\(v=1\)</span>. The same formula also satisfies the
+cocycle identity directly, since the two Tate modules have the
+same action. Transport by the diagram automorphism sends a section
+<span class="math inline">\(s\)</span> to <span class="math inline">\(\Phi_Ns\Phi_G^{-1}\)</span> and therefore sends <span class="math inline">\(c_t\)</span> to
+<span class="anchor" id="eq-16"></span><span class="math display">\[c'_t(a,g)=\lambda^{-1}a.\tag{16}\]</span></p>
+<p>Every global nowhere-zero normal vector is <span class="math inline">\(f b_0\)</span> for
+<span class="math display">\[f\in\Q[t,t^{-1}]^\times=\Q^\times t^{\Z}.\]</span>
+Indeed the difference between the highest and lowest powers of a
+nonzero Laurent polynomial is additive under multiplication.
+A unit and its inverse must both have difference zero.
+Thus <span class="math inline">\(f=c t^m\)</span>, with <span class="math inline">\(c\in\Q^\times\)</span> and <span class="math inline">\(m\in\Z\)</span>.
+Its Kummer cocycle restricts to <span class="math inline">\(A\)</span> as multiplication by <span class="math inline">\(m\)</span>;
+the constant factor restricts to zero there.</p>
+<p>Restriction to <span class="math inline">\(A\)</span> is unchanged by <span class="math inline">\(I\)</span>-conjugacy of sections,
+because <span class="math inline">\(A\)</span> acts trivially on the abelian group <span class="math inline">\(I\)</span>, so every
+coboundary restricts to zero. If
+<a class="ref" href="#eq-16">(16)</a> came from such an <span class="math inline">\(f\)</span>, we
+would have <span class="math inline">\(m=\lambda^{-1}\)</span> in <span class="math inline">\(\Zhat\)</span>. Its <span class="math inline">\(2\)</span>-adic component
+would imply <span class="math inline">\(3m=1\)</span> in <span class="math inline">\(\Z_2\)</span> and hence in <span class="math inline">\(\Z\)</span>, which is
+impossible. The transported section is therefore not geometric.
+This proves all the assertions of
+Theorem <a class="ref" href="#WB-0068.003">C</a>.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0068.018"><p class="sh"><a class="num" href="#WB-0068.018">Corollary 7.2</a> <span class="ttl">(No functorial recovery of the missing marking)</span>. <a class="tag" href="../../t/WB-0068.018/index.html" title="permanent address of this statement">WB-0068.018</a></p><div class="st it">
+<p>On the class of diagrams in Theorem <a class="ref" href="#WB-0068.003">C</a>,
+one cannot functorially recover a generic marking as in
+Proposition <a class="ref" href="#WB-0068.017">7.1</a> in a way that recovers the
+geometric realization and lifts every isomorphism of the smaller
+diagram. In particular those smaller data admit no
+isomorphism-invariant rule selecting exactly the geometric tangents.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.017">Proposition 7.1</a>, <a href="#WB-0068.003">Theorem C</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Corollary 7.2 [E:K17:cor:archive-no-unmarking]] Outcome: Recorded activity: targeted whole-proof check. K17 complete tangential block read. No fault found with homotopy-injectivity, normal-line sign, generic marking and movable-base scope retained as specified in audit. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 7.2 [E:K17:prop:archive-unmarked-curve]] Outcome: Recorded activity: same-model independent reproof from supplied statement. Same-model statement-only reproof of base-unit slope automorphism; no source proof inspected. Actual cusp normalizer preserved because inertia is fixed. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_tangent_reproof.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Corollary 7.2 [E:K17:cor:archive-no-unmarking]] Outcome: Whole printed statement and proof checked in cor-tangents-no-unmarking; no substantive fault found at the explicit hypotheses. Immediate formal consequence of marked preservation and actual unmarked-diagram automorphism; no broader reconstruction impossibility. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Corollary 7.2 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Such a recovery would lift <span class="math inline">\(\Phi\)</span> to an isomorphism of marked
+generic diagrams. Proposition <a class="ref" href="#WB-0068.017">7.1</a> would
+then make its induced action preserve the geometric tangent subset,
+contrary to Theorem <a class="ref" href="#WB-0068.003">C</a>.</p>
+<p class="qed">□</p></div>
+<p>The counterexample allows <span class="math inline">\(G\)</span> to move. It makes no assertion with
+<span class="math inline">\(G\)</span> fixed pointwise, with its scheme realization fixed, or with
+the generic arithmetic marking present. These are different inputs
+to a recognition problem.</p>
+<h2 id="s-8"><span class="n">8</span> Local arithmetic tests and their exact defects</h2>
+<p>This section computes two alternatives to the correspondence test:
+local geometricity of a global Kummer class and gluing a family of
+local classes. Their answers differ, and each needs its own support
+condition.</p>
+<h3 id="s-8.1"><span class="n">8.1</span> Everywhere locally geometric global classes</h3>
+<article class="stmt proposition" id="WB-0068.019"><p class="sh"><a class="num" href="#WB-0068.019">Proposition 8.1</a> <span class="ttl">(The completed unit defect)</span>. <a class="tag" href="../../t/WB-0068.019/index.html" title="permanent address of this statement">WB-0068.019</a></p><div class="st it">
+<p>Let <span class="math inline">\(K\)</span> be a number field, and put <span class="math inline">\(E=\mathcal O_K^\times\)</span>.
+Let <span class="math inline">\(\mathcal L_K\subset\wh{K^\times}\)</span> consist of the classes
+whose image in <span class="math inline">\(\wh{K_v^\times}\)</span> is in the ordinary group
+<span class="math inline">\(K_v^\times\)</span> at each finite place and is in <span class="math inline">\(\mathcal O_v^\times\)</span>
+at all but finitely many finite places. Then
+<span class="anchor" id="eq-17"></span><span class="math display">\[\mathcal L_K=K^\times\wh E,
+       \qquad\mathcal L_K/K^\times\simeq\wh E/E.\tag{17}\]</span>
+In particular <span class="math inline">\(\mathcal L_\Q=\Q^\times\)</span>.
+If <span class="math inline">\(\varepsilon\in E\)</span> has infinite order and
+<span class="math inline">\(\alpha\in\Zhat\setminus\Z\)</span>, then
+<span class="math inline">\(\varepsilon^\alpha\in\mathcal L_K\setminus K^\times\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0068.021">Proposition 8.3</a>, <a href="#WB-0068.022">Proposition 8.4</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 8.1 [E:LM6_POINTS_AS_SECTIONS:st:F.19]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Proposition 8.1 [E:LM6_POINTS_AS_SECTIONS:st:F.19]] Outcome: Whole printed statement and proof checked in prop-tangents-unitdefect; no substantive fault found at the explicit hypotheses. Exact local unit defect; class-group finiteness and Dirichlet from Milne4.4/5.1. Ordinary local valuations require integral and almost-all-zero values. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Proposition 8.1 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+At a finite place choose a uniformizer. Then
+<span class="math display">\[K_v^\times\simeq\Z\times\mathcal O_v^\times,
+       \qquad
+ \wh{K_v^\times}\simeq\Zhat\times\mathcal O_v^\times.\]</span>
+The unit group is complete for its power quotients. Indeed a compact
+abelian group maps onto the inverse limit of its power quotients by
+compactness of compatible closed cosets. If it is profinite the
+map is injective, because finite quotients separate points and each
+finite quotient has finite exponent. Thus a completed local class
+is ordinary exactly when its valuation is an ordinary integer;
+the almost-all-unit condition says that those integers have finite
+support.</p>
+<p>Let <span class="math inline">\(D_K=\bigoplus_{v\text{ finite}}\Z[v]\)</span>, and let
+<span class="math inline">\(P_K\subset D_K\)</span> be its subgroup of principal divisors. The exact
+sequence
+<span class="math display">\[1\longrightarrow E\longrightarrow K^\times
+       \longrightarrow P_K\longrightarrow0\]</span>
+splits as an abelian-group sequence because <span class="math inline">\(P_K\)</span> is free. It
+therefore gives <span class="math inline">\(\wh{K^\times}\simeq\wh E\times\wh{P_K}\)</span>
+after a choice of splitting. The class group <span class="math inline">\(D_K/P_K\)</span> is finite
+(<a href="#bib-milneant">Milne, 2020</a>, Theorem 4.4). If <span class="math inline">\(h\)</span> is its exponent, then
+<span class="math display">\[(hn)D_K\cap P_K\subset nP_K.\]</span>
+It follows that the inclusion induces an injection
+<span class="math inline">\(\wh{P_K}\to\wh{D_K}\)</span>: an element trivial at every level of
+<span class="math inline">\(D_K\)</span> is already trivial at level <span class="math inline">\(n\)</span> of <span class="math inline">\(P_K\)</span> by examining
+level <span class="math inline">\(hn\)</span>.</p>
+<p>For <span class="math inline">\(x\in\mathcal L_K\)</span>, its completed valuations form an
+ordinary finite divisor <span class="math inline">\(d\in D_K\)</span>. The image of <span class="math inline">\(d\)</span> in the finite
+class group is zero, since the class-group map factors through
+<span class="math inline">\(D_K/hD_K\)</span> and is zero on the completed principal divisors.
+Hence <span class="math inline">\(d\)</span> is the divisor of some <span class="math inline">\(a\in K^\times\)</span>.
+The quotient <span class="math inline">\(x/a\)</span> has zero image in <span class="math inline">\(\wh{D_K}\)</span> and hence,
+by the preceding injection and splitting, belongs to <span class="math inline">\(\wh E\)</span>.
+This proves one inclusion in <a class="ref" href="#eq-17">(17)</a>.
+Conversely the map from <span class="math inline">\(E\)</span> to each profinite unit group extends
+to <span class="math inline">\(\wh E\)</span>, because <span class="math inline">\(E\)</span> is finitely generated and its finite
+quotients factor through power quotients. Thus every element of
+<span class="math inline">\(K^\times\wh E\)</span> has the stated local properties. The intersection
+<span class="math inline">\(K^\times\cap\wh E\)</span> is exactly <span class="math inline">\(E\)</span>, by valuations, proving the
+quotient formula.</p>
+<p>Dirichlet’s theorem gives <span class="math inline">\(E\simeq\mu(K)\times\Z^r\)</span>.
+The infinite-order unit <span class="math inline">\(\varepsilon\)</span> has a nonzero integral
+coordinate vector <span class="math inline">\(m\)</span>. If <span class="math inline">\(\alpha m\)</span> were an ordinary integral
+vector, one nonzero coordinate would express <span class="math inline">\(\alpha\)</span> as a
+rational number in <span class="math inline">\(\Zhat\)</span>. But <span class="math inline">\(\Q\cap\Zhat=\Z\)</span>: a
+rational number with a denominator divisible by a prime is not
+integral in that prime-adic component. Hence
+<span class="math inline">\(\alpha\notin\Z\)</span> makes <span class="math inline">\(\varepsilon^\alpha\)</span> nonglobal, while
+<a class="ref" href="#eq-17">(17)</a> proves its local properties.
+For <span class="math inline">\(\Q\)</span> the unit group is the finite group <span class="math inline">\(\{1,-1\}\)</span> and
+is already complete, giving <span class="math inline">\(\mathcal L_\Q=\Q^\times\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0068.020"><p class="sh"><a class="num" href="#WB-0068.020">Example 8.2</a> <span class="ttl">(More than one unit direction)</span>. <a class="tag" href="../../t/WB-0068.020/index.html" title="permanent address of this statement">WB-0068.020</a></p><div class="st">
+<p>Let <span class="math inline">\(K=\Q(\sqrt2,\sqrt3)\)</span>, put
+<span class="math inline">\(\varepsilon=1+\sqrt2\)</span> and <span class="math inline">\(\eta=2+\sqrt3\)</span>, and let
+<span class="math inline">\(e_2\in\Zhat\)</span> have <span class="math inline">\(2\)</span>-adic component one and all other
+components zero. Proposition <a class="ref" href="#WB-0068.019">8.1</a> makes
+<span class="math inline">\(\eta^{e_2}\)</span> everywhere locally geometric with the stated support
+condition, but nonglobal. It cannot equal
+<span class="math inline">\(\varepsilon^\alpha\)</span> for any <span class="math inline">\(\alpha\in\Zhat\)</span>.
+Indeed the norm to <span class="math inline">\(\Q(\sqrt3)\)</span> sends <span class="math inline">\(\varepsilon\)</span> to <span class="math inline">\(-1\)</span>
+and <span class="math inline">\(\eta\)</span> to <span class="math inline">\(\eta^2\)</span>. Such an equality would make
+<span class="math inline">\(\eta^{2e_2}\)</span> torsion in the completed unit group. Its nonzero
+<span class="math inline">\(2\)</span>-adic coordinate in the free unit lattice gives it infinite
+order, a contradiction. Thus powers of one fixed unit do not
+exhaust the defect. Formula <a class="ref" href="#eq-17">(17)</a>
+includes every unit direction and the ordinary <span class="math inline">\(K^\times\)</span> factor.</p>
+</div><details class="checks" data-pagefind-ignore><summary>4 checks: 1 computation or formal certificate, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Example 8.2 [E:LM6_POINTS_AS_SECTIONS:st:F.20]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Example 8.2 [E:LM6_POINTS_AS_SECTIONS:st:F.20]] Outcome: Whole printed statement and proof checked in ex-tangents-unitdirections; no substantive fault found at the explicit hypotheses. Counterexample to exhaustion by powers of one fixed unit; biquadratic norm computation; corrected complete formula is preceding proposition. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Example 8.2 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Example 8.2] Own program: the norms of 1+sqrt2 and 2+sqrt3.</li></ul></details></article>
+<article class="stmt proposition" id="WB-0068.021"><p class="sh"><a class="num" href="#WB-0068.021">Proposition 8.3</a> <span class="ttl">(The associated idele component)</span>. <a class="tag" href="../../t/WB-0068.021/index.html" title="permanent address of this statement">WB-0068.021</a></p><div class="st it">
+<p>Let <span class="math inline">\(x\in\mathcal L_K\)</span>. Use its ordinary local representatives
+at finite places, and choose archimedean representatives with its
+Kummer signs at the real places. The resulting idele class belongs
+to the connected identity component of the idele class group.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.019">Proposition 8.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 8.3 [E:LM6_POINTS_AS_SECTIONS:st:F.20]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Proposition 8.3 [E:LM6_POINTS_AS_SECTIONS:st:F.20]] Outcome: Whole printed statement and proof checked in prop-tangents-connectedcomponent; no substantive fault found at the explicit hypotheses. Correct idele identity-component assertion with prescribed real signs; net of ordinary units and connected archimedean subgroup. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Proposition 8.3 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By Proposition <a class="ref" href="#WB-0068.019">8.1</a>, multiply by a
+principal idele to reduce to <span class="math inline">\(x\in\wh E\)</span>. Ordinary units are
+dense in <span class="math inline">\(\wh E\)</span>, and their images converge to those of <span class="math inline">\(x\)</span>
+in the product of all finite-place unit groups and the finite
+real-sign group. Take a net of such units <span class="math inline">\(\varepsilon_i\)</span>; it
+eventually has the chosen signs at every real place. Form ideles
+whose finite components are <span class="math inline">\(\varepsilon_i\)</span> and whose
+archimedean components are the fixed chosen representatives for
+<span class="math inline">\(x\)</span>. They converge to the desired idele, since all finite
+components lie in the compact product of the unit groups.
+After division by the principal idele of <span class="math inline">\(\varepsilon_i\)</span>, their
+classes are represented by positive real components and nonzero
+complex components alone. This archimedean group is connected,
+so these classes lie in the connected identity component. That
+component is closed, and the limiting class lies there also.
+Changing positive archimedean magnitudes or multiplying by an
+ordinary principal idele does not affect the conclusion.</p>
+<p class="qed">□</p></div>
+<p>No canonical positive archimedean magnitudes are assigned to a
+completed Kummer class in this proposition. Only its finite local
+representatives and real signs have been prescribed.</p>
+<h3 id="s-8.2"><span class="n">8.2</span> Gluing local classes over the rationals</h3>
+<p>Let <span class="math inline">\(\mathbb I_\Q=\A_\Q^\times\)</span> denote the idele group.
+Its power completion is an inverse limit of abelian groups; the
+following statement does not identify different possible topologies
+on an infinite power quotient.</p>
+<article class="stmt proposition" id="WB-0068.022"><p class="sh"><a class="num" href="#WB-0068.022">Proposition 8.4</a> <span class="ttl">(The rational idelic obstruction)</span>. <a class="tag" href="../../t/WB-0068.022/index.html" title="permanent address of this statement">WB-0068.022</a></p><div class="st it">
+<p>There is a canonical isomorphism of abelian groups, using the real sign,
+<span class="anchor" id="eq-18"></span><span class="math display">\[\varprojlim_n\mathbb I_\Q/(\mathbb I_\Q)^n
+       \simeq\wh{\Q^\times}\times\Zhat^\times.\tag{18}\]</span>
+A family of local completed Kummer classes <span class="math inline">\((b_v)_v\)</span> is in its
+image in <span class="math inline">\(\prod_v\wh{\Q_v^\times}\)</span> if and only if, for every
+<span class="math inline">\(n\)</span>, only finitely many finite primes have nonzero valuation modulo
+<span class="math inline">\(n\)</span>. For such a family, let <span class="math inline">\(a\in\wh{\Q^\times}\)</span> have its
+real sign and completed valuations. Its second coordinate is
+<span class="anchor" id="eq-19"></span><span class="math display">\[u=(u_p)_p\in\prod_p\Z_p^\times=\Zhat^\times,
+       \qquad u_p=b_p\operatorname{res}_p(a)^{-1}.\tag{19}\]</span>
+For local cusp-section classes at one fixed rational cusp, with one
+common rational tangent as origin, these classes are restrictions
+of a global cusp-section class if and only if <span class="math inline">\(u=1\)</span>.
+That global class is unique.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.019">Proposition 8.1</a>, <a href="#WB-0068.004">Proposition 2.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 8.4 [E:LM6_POINTS_AS_SECTIONS:st:F.21]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Proposition 8.4 [E:LM6_POINTS_AS_SECTIONS:st:F.21]] Outcome: Whole printed statement and proof checked in prop-tangents-ideles; no substantive fault found at the explicit hypotheses. Rational completed-idele decomposition and exact gluing obstruction; isomorphism of abelian groups, sign fixed, finite support modulo every n. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Proposition 8.4 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For an idele <span class="math inline">\(b\)</span>, set
+<span class="math display">\[q=\sgn(b_\infty)\prod_p p^{v_p(b_p)}\in\Q^\times.\]</span>
+The product is finite. There is then a unique expression
+<span class="math display">\[b=q\,u\,r,\qquad
+ u\in\prod_p\Z_p^\times,\quad r\in\R_{&gt;0},\]</span>
+where <span class="math inline">\(u\)</span> has archimedean component one and <span class="math inline">\(r\)</span> has all finite
+components one. Namely <span class="math inline">\(u_p=b_p/q\)</span> and <span class="math inline">\(r=b_\infty/q&gt;0\)</span>.
+This is a product decomposition of abelian groups, and also of the
+usual topological groups when <span class="math inline">\(\Q^\times\)</span> has the discrete
+topology. The positive real factor is divisible. The compact
+profinite unit factor equals its power completion by the closed-coset
+argument used in Proposition <a class="ref" href="#WB-0068.019">8.1</a>.
+Taking power quotients and their inverse limit gives
+<a class="ref" href="#eq-18">(18)</a> as an isomorphism of abelian groups.</p>
+<p>At level <span class="math inline">\(n\)</span> an idele has finitely supported valuations modulo <span class="math inline">\(n\)</span>.
+Conversely any family of local classes with that property has an
+idele representative: at the other primes choose unit representatives,
+and choose the required real sign when <span class="math inline">\(n\)</span> is even. If an idele
+is an <span class="math inline">\(n\)</span>th power at every place, choose a local root at each
+place. At almost every finite prime the idele is a unit, so every
+chosen root is a unit. These roots form an idele. Thus the local
+map on <span class="math inline">\(n\)</span>th-power quotients is injective, and its image is
+exactly the stated set. Taking inverse limits proves the criterion;
+compatibility of the local classes gives compatibility of the unique
+global idele classes at each level.</p>
+<p>The first coordinate <span class="math inline">\(a\)</span> is determined by its sign and its prime
+valuations. Explicitly
+<span class="math inline">\(\Q^\times=\{\pm1\}\times\bigoplus_p\Z\)</span>, so completed
+exponents form families in <span class="math inline">\(\Zhat\)</span> which are finitely supported
+modulo each <span class="math inline">\(n\)</span>. These are exactly the valuation families just
+described. Dividing <span class="math inline">\(b_p\)</span> by <span class="math inline">\(\operatorname{res}_p(a)\)</span> leaves
+valuation zero, hence an element of <span class="math inline">\(\Z_p^\times\)</span>, giving
+<a class="ref" href="#eq-19">(19)</a>. This proves uniqueness of both
+coordinates.</p>
+<p>Under a common rational tangent origin, cusp-packet restriction is
+the Kummer restriction map. A global class has idele coordinate
+<span class="math inline">\((a,1)\)</span>, and every such coordinate supplies the required global
+class. Proposition <a class="ref" href="#WB-0068.004">2.1</a> makes the same
+criterion valid after passing to full arithmetic section classes.
+Changing the common tangent origin by <span class="math inline">\(q\in\Q^\times\)</span> changes
+<span class="math inline">\(a\)</span> by <span class="math inline">\(q\)</span> and leaves <span class="math inline">\(u\)</span> unchanged. This proves the gluing
+criterion and its uniqueness.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0068.023"><p class="sh"><a class="num" href="#WB-0068.023">Example 8.5</a> <span class="ttl">(The support condition and the real sign)</span>. <a class="tag" href="../../t/WB-0068.023/index.html" title="permanent address of this statement">WB-0068.023</a></p><div class="st">
+<p>At each finite prime <span class="math inline">\(p\)</span>, take the ordinary local class <span class="math inline">\(b_p=p\)</span>
+and take real sign <span class="math inline">\(+1\)</span>. These give compatible Kummer classes for
+all moduli. Their valuations are one at every prime, so already
+modulo two the support is infinite. They do not belong to the
+completed idele group in Proposition <a class="ref" href="#WB-0068.022">8.4</a>.
+Thus compatibility at each place does not imply the required global
+support condition. If one instead omits the real place, the pairs
+<span class="math inline">\((a,u)\)</span> and <span class="math inline">\((-a,-u)\)</span> give the same finite local products. The
+real sign is what distinguishes them and makes the two factors
+unique.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Example 8.5 [E:LM6_POINTS_AS_SECTIONS:st:F.22]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read; no fault found subject to the exact hypotheses and conventions recorded in the audit. External Hom/uniformization inputs carried. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Example 8.5 [E:LM6_POINTS_AS_SECTIONS:st:F.22]] Outcome: Whole printed statement and proof checked in ex-tangents-idelicfailures; no substantive fault found at the explicit hypotheses. Infinite-support local family and omitted-real-sign ambiguity; refutes stronger unconditional gluing, retains precise corrected statement. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Example 8.5 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<h3 id="s-8.3"><span class="n">8.3</span> Specialization of a point towards a cusp</h3>
+<article class="stmt proposition" id="WB-0068.024"><p class="sh"><a class="num" href="#WB-0068.024">Proposition 8.6</a> <span class="ttl">(The leading coefficient of specialization)</span>. <a class="tag" href="../../t/WB-0068.024/index.html" title="permanent address of this statement">WB-0068.024</a></p><div class="st it">
+<p>Let <span class="math inline">\(K\)</span> be finitely generated over <span class="math inline">\(\Q\)</span>, and let a smooth proper
+marked curve over <span class="math inline">\(K[[\pi]]\)</span> have a boundary section. Suppose a
+point over <span class="math inline">\(K((\pi))\)</span> extends to the boundary with local expression
+<span class="math display">\[z=a\pi^d(1+h),\qquad
+       a\in K^\times,\quad d&gt;0,\quad h\in\pi K[[\pi]].\]</span>
+Specialization using the splitting of <span class="math inline">\(G_{K((\pi))}\to G_K\)</span>
+which fixes compatible roots of <span class="math inline">\(\pi\)</span> gives the cusp class
+<span class="math inline">\(\kappa_K(a)\)</span>. Replacing <span class="math inline">\(\pi\)</span> by
+<span class="math inline">\(b\pi(1+h')\)</span>, where <span class="math inline">\(b\in K^\times\)</span> and
+<span class="math inline">\(h'\in\pi K[[\pi]]\)</span>, replaces it by
+<span class="math inline">\(\kappa_K(ab^{-d})\)</span>. Every ordinary tangent class occurs in
+this manner in a constant smooth marked family.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0068.006">Lemma 2.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper2 manuscript worker of this run: [Proposition 8.6 [E:LM6_POINTS_AS_SECTIONS:st:F.23]] Outcome: Whole printed statement and proof checked in prop-tangents-specialization; no substantive fault found at the explicit hypotheses. Leading-coefficient specialization for a smooth proper marked trait and its change under uniformizer rescaling; Deligne15.26 and SGA1 XIII4–5. The full proof is printed. This is a source-exposed manuscript check, not a new statement-first reconstruction. Record: the run&#x27;s papers/02_tangents/VOL_I_B_SECTIONS_02_tangents_VERIFICATION.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Proposition 8.6 [E:LM6_POINTS_AS_SECTIONS:st:F.45]] Outcome: Whole 24-environment manuscript expert reading with dependencies; no substantive gap found. Includes the three main theorems and all auxiliary arguments. This is source-guided, not independent. Final hashes and scope repairs in the record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_tangent_readings.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The uniformizer splitting acts on coefficients through <span class="math inline">\(G_K\)</span> and
+fixes compatible roots of <span class="math inline">\(\pi\)</span>. The factor <span class="math inline">\(1+h\)</span> has a unique
+<span class="math inline">\(n\)</span>th root with residue one for every <span class="math inline">\(n\)</span>, by the coefficient
+recursion in Lemma <a class="ref" href="#WB-0068.006">2.3</a>. In the root tower
+of <span class="math inline">\(z\)</span>, only the roots of <span class="math inline">\(a\)</span> therefore contribute a Kummer
+cocycle. The tangential specialization functor and tame
+specialization of the marked smooth pair identify this with the
+cusp packet of the special fibre
+((<a href="#bib-deligne">Deligne, 1989</a>, §15.26);
+(<a href="#bib-sgaone">Grothendieck and Raynaud, 1971</a>, Exposé XIII, §§4–5)).
+For the new uniformizer the leading coefficient is <span class="math inline">\(ab^{-d}\)</span>;
+the remaining formal units still have their normalized roots.
+Finally, in a constant family choose a formal parameter at the
+cusp and the point <span class="math inline">\(z=a\pi\)</span>. This formal local map gives a
+<span class="math inline">\(K[[\pi]]\)</span>-point on a sufficiently small affine neighbourhood;
+its generic point is off the boundary. It realizes the tangent
+parameter <span class="math inline">\(a\)</span> and proves the last assertion.</p>
+<p class="qed">□</p></div>
+<h2 id="s-9"><span class="n">9</span> Scope and remaining questions</h2>
+<p>The correspondence criterion answers Grothendieck’s geometric
+splitting question for the arithmetic tripod over a number field,
+using the full group and two open homomorphisms. It does not give
+a formula involving only automorphisms of the tripod, or only the
+two entries of a Grothendieck–Teichmüller pair. The precise
+finite étale replacement in
+Theorem <a class="ref" href="#WB-0068.002">B</a> is too restrictive, but a
+different automorphism-only characterization is not excluded by
+that theorem. Over a general number field, the proof establishes
+the necessary set <span class="math inline">\(16\mu(K)\)</span>; the subset realized by finite
+étale correspondences over that field is a further question.</p>
+<p>For relative curves the positive result uses an injective geometric
+homotopy sequence and, for functorial recognition, a generic
+arithmetic marking over an identified number field. Theorem <a class="ref" href="#WB-0068.003">C</a>
+shows that this marking cannot be recovered functorially from the
+specified smaller diagram with arbitrary base-group automorphisms.
+It leaves open recognition problems with other additional base data.
+Neither relative result asserts the corresponding statement for an
+arbitrary fibration or for wild boundary covers in positive
+characteristic.</p>
+<p>All results proved in the body use established cited inputs at their
+stated scope. There is no local or global section-surjectivity
+conjecture among those inputs. The ordinary tangent subset is only
+part of the cusp packet and, in turn, cusp packets are only part of
+the full section set.</p>
+<h3 id="s-method-and-records">Method and records</h3>
+<p>The mathematics and text are AI-produced by GPT-6 Astra
+(OpenAI, ChatGPT Pro mode; 30 November 2026).
+The printed proofs were checked with their stated dependencies,
+and the exact primary-source statements and versions used were
+matched. Separate instances of the same model reconstructed
+Theorems <a class="ref" href="#WB-0068.001">A</a>, <a class="ref" href="#WB-0068.002">B</a>,
+and <a class="ref" href="#WB-0068.003">C</a> from their formal statements before
+reading the corresponding proofs. The reconstruction of
+Theorem <a class="ref" href="#WB-0068.002">B</a> was permitted to use
+Theorem <a class="ref" href="#WB-0068.001">A</a> as a stated input. These are
+same-model checks, not independent model families or formal
+proof-assistant verification. The deep Hom and cusp-packet theorems
+are established literature inputs and were not re-proved. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort
+max read every proof and every page, compared the question with the
+transcription of the manuscript page, opened the marked Belyi theorem,
+and recomputed the rational functions and the expansion of lambda. No human
+has checked this paper.</p>
+<p>The original text, arguments and programs are dedicated to the public
+domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.
+The program <em>Tangent correspondence checks</em> gives exact symbolic
+checks of the displayed rational functions, their boundary fibres,
+ramification and local coefficients. It and the detailed proof and
+source records are available through the
+<a href="https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench">workbench</a>. All mathematical proofs used here
+are in the paper; the computations only check its explicit examples.
+The index of the records is at <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-cdt"><span class="lab">[Calegari et al., 2025]</span>Calegari, F., Dimitrov, V., &amp; Tang, Y. (2025).
+The unbounded denominators conjecture.
+<em>Journal of the American Mathematical Society, 38</em>(3), 627–702.
+<a href="https://doi.org/10.1090/jams/1053" class="uri">https://doi.org/10.1090/jams/1053</a>.
+Source version: <a href="https://arxiv.org/abs/2109.09040v4" class="uri">https://arxiv.org/abs/2109.09040v4</a>.</li><li id="bib-deligne"><span class="lab">[Deligne, 1989]</span>Deligne, P. (1989).
+Le groupe fondamental de la droite projective moins trois points.
+In <em>Galois groups over <span class="math inline">\(\Q\)</span></em>, Mathematical Sciences Research
+Institute Publications, 16, 79–297. Springer.
+<a href="https://publications.ias.edu/sites/default/files/61_LeGroupeFondamentalDroite.pdf" class="uri">https://publications.ias.edu/sites/default/files/61_LeGroupeFondamentalDroite.pdf</a>.</li><li id="bib-filom"><span class="lab">[Filom, 2018]</span>Filom, K. (2018). The Belyi characterization of a class of modular curves.
+<em>Journal de Théorie des Nombres de Bordeaux, 30</em>(2), 409–429.
+<a href="https://doi.org/10.5802/jtnb.1031" class="uri">https://doi.org/10.5802/jtnb.1031</a>.</li><li id="bib-grothendieck"><span class="lab">[Grothendieck, n.d.]</span>Grothendieck, A. (n.d.). <em>La Longue Marche à travers la théorie
+de Galois</em>. Manuscript, Archives Grothendieck, Université de Montpellier,
+cote 149, scans 79–95, especially scan 85, manuscript p. 42.
+<a href="https://grothendieck.umontpellier.fr/149.pdf" class="uri">https://grothendieck.umontpellier.fr/149.pdf</a>.</li><li id="bib-sgaone"><span class="lab">[Grothendieck and Raynaud, 1971]</span>Grothendieck, A., &amp; Raynaud, M. (1971).
+<em>Revêtements étales et groupe fondamental (SGA 1)</em>.
+Lecture Notes in Mathematics, 224. Springer.
+Recomposed edition, <a href="https://arxiv.org/abs/math/0206203v2" class="uri">https://arxiv.org/abs/math/0206203v2</a>.
+Exposé XIII, Corollaire 2.12, Propositions 4.1, 4.6, 5.2 and 5.5,
+Corollaires 5.3 and 5.6.</li><li id="bib-gjrw"><span class="lab">[Guralnick et al., 1996]</span>Guralnick, R. M., Jaffe, D. B., Raskind, W., &amp; Wiegand, R. (1996).
+On the Picard group: Torsion and the kernel induced by a faithfully flat map.
+<em>Journal of Algebra, 183</em>, 420–455.
+Proposition 6.1; preprint p. 24.
+<a href="https://arxiv.org/abs/alg-geom/9410031v1" class="uri">https://arxiv.org/abs/alg-geom/9410031v1</a>.</li><li id="bib-hmn"><span class="lab">[Hoshi et al., 2026]</span>Hoshi, Y., Matsumoto, M., &amp; Nakayama, C. (2026, June).
+<em>Tangential morphisms via log arithmetic geometry</em>.
+RIMS Preprint 1995.
+<a href="https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1995.pdf" class="uri">https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1995.pdf</a>.</li><li id="bib-jannsen"><span class="lab">[Jannsen, 1988]</span>Jannsen, U. (1988). Continuous étale cohomology.
+<em>Mathematische Annalen, 280</em>, 207–245.
+<a href="https://doi.org/10.1007/BF01456052" class="uri">https://doi.org/10.1007/BF01456052</a>.
+Author-hosted copy:
+<a href="https://epub.uni-regensburg.de/26684/1/jannsen12.pdf" class="uri">https://epub.uni-regensburg.de/26684/1/jannsen12.pdf</a>.</li><li id="bib-milneant"><span class="lab">[Milne, 2020]</span>Milne, J. S. (2020, July 19). <em>Algebraic number theory</em>
+(Version 3.08). Theorems 4.4 and 5.1.
+<a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf" class="uri">https://www.jmilne.org/math/CourseNotes/ANT.pdf</a>.</li><li id="bib-mochizuki"><span class="lab">[Mochizuki, 1999]</span>Mochizuki, S. (1999). The local pro-<span class="math inline">\(p\)</span> anabelian geometry of curves.
+<em>Inventiones Mathematicae, 138</em>, 319–423.
+<a href="https://doi.org/10.1007/s002220050381" class="uri">https://doi.org/10.1007/s002220050381</a>.
+Author version, Theorems A and B, pp. 3–4;
+Theorems 16.5 and 17.1, pp. 86–87:
+<a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Local%20Pro-p%20Anabelian%20Geometry%20of%20Curves.pdf" class="uri">https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Local%20Pro-p%20Anabelian%20Geometry%20of%20Curves.pdf</a>.</li><li id="bib-scherrzieve"><span class="lab">[Scherr and Zieve, 2014]</span>Scherr, Z., &amp; Zieve, M. E. (2014). Separated Belyi maps.
+<em>Mathematical Research Letters, 21</em>(6), 1389–1406.
+<a href="https://doi.org/10.4310/MRL.2014.v21.n6.a10" class="uri">https://doi.org/10.4310/MRL.2014.v21.n6.a10</a>.
+Source: <a href="https://arxiv.org/abs/1310.2555" class="uri">https://arxiv.org/abs/1310.2555</a>.</li><li id="bib-stix"><span class="lab">[Stix, 2012]</span>Stix, J. (2012). <em>On cuspidal sections of algebraic fundamental
+groups</em>. Author version dated 24 February 2012.
+Proposition and theorem numbers in this paper refer to that version.
+<a href="https://www.math.uni-frankfurt.de/~stix/research/preprints/STIXcuspsec20120802homepage.pdf" class="uri">https://www.math.uni-frankfurt.de/~stix/research/preprints/STIXcuspsec20120802homepage.pdf</a>.</li><li id="bib-stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors. (2026). <em>The Stacks Project</em>.
+Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?031T">031T</a>, 03PL and 0C1D.
+<a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>.</li><li id="bib-wickelgren"><span class="lab">[Wickelgren, 2012]</span>Wickelgren, K. (2012).
+<em><span class="math inline">\(n\)</span>-Nilpotent obstructions to <span class="math inline">\(\pi_1\)</span> sections of
+<span class="math inline">\(\PP^1-\{0,1,\infty\}\)</span> and Massey products</em>.
+Author version revised 3 February 2012, §§3.3–3.5,
+Corollary 3.12 and Lemma 3.16.
+<a href="https://sites.math.duke.edu/~kgw/papers/Kyoto.pdf" class="uri">https://sites.math.duke.edu/~kgw/papers/Kyoto.pdf</a>.
+Source: <a href="https://arxiv.org/abs/1107.1790v1" class="uri">https://arxiv.org/abs/1107.1790v1</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

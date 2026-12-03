@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lidskii&#x27;s trace formula in Grothendieck&#x27;s archive and the Fuglede–Kadison determinant | Mathematics workbenches</title><meta name="description" content="Grothendieck announced the Hilbert-space genus-zero determinant theorem in 1951, and his undated Montpellier notes contain a route to the trace formula now associated with Lidskii. We identify the exact analytic repairs needed by those notes and distinguish printed announcements, sufficient determin"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Tr": "\\operatorname{Tr}", "M": "\\mathcal M", "J": "\\mathcal J", "D": "\\mathcal D"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0038</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Lidskii’s trace formula in Grothendieck’s archive
+and the Fuglede–Kadison determinant</h1><p class="sub">Cohomology and motives IV: schemes, XIV</p><p class="meta">WB-0038 · <a href="https://hexagonmath.org/2611.01497">hexagon:2611.01497</a>, version 2 · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0038/v2">source, checks and records</a> · 30 November 2026; version~2, 2 December 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p><p class="meta">Cited by: <a href="../WB-0039/index.html">Riemann&#x27;s xi function and Grothendieck&#x27;s trace formula</a>; <a href="../WB-0041/index.html">Alpöge&#x27;s period identities and Grothendieck&#x27;s trace formula</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Grothendieck announced the Hilbert-space genus-zero determinant theorem
+in 1951, and his undated Montpellier notes contain a route to the trace
+formula now associated with Lidskii. We identify the exact analytic
+repairs needed by those notes and distinguish printed announcements,
+sufficient determinant foundations, complete proofs and evidence about
+the dates of individual leaves. A conditional reconstruction shows how
+the mixed coefficient estimates and zero theorem of the 1956 Fredholm
+paper imply the full trace formula. For a faithful normal semifinite
+trace, we also prove multiplicativity of the spectral-logarithm
+determinant on every bounded trace-class perturbation of the identity,
+including noninvertible elements, from the invertible theorem of
+Hochs, Kaad and Schemaitat; the statement is known from the work of
+L. G. Brown and is written out in a thesis of Azamov. Explicit examples separate that determinant
+from infinite decreasing rearrangements and rule out several proposed
+extension and continuity arguments. The classical trace theorem is
+cited with its complete published proof; no priority claim is made for
+the reconstruction or determinant extension.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The trace formula and the determinant question</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> The analytic content of the manuscript</a></li><li><a href="#s-4"><span class="n">4</span> The semifinite determinant, including its zeros</a></li><li><a href="#s-5"><span class="n">5</span> Definitions and limiting arguments that fail</a></li><li><a href="#s-6"><span class="n">6</span> A complete deduction from the 1956 foundations</a></li><li><a href="#s-7"><span class="n">7</span> What the dated printed sources establish</a></li><li><a href="#s-8"><span class="n">8</span> What remains open</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0038.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 6 checks: 1 targeted proof check, 4 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-H-rearrangement; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete source mathematical statement/current canonical object and full final paper read; historical checks preserved as historical. No fresh primary-source opening is inferred from another worker’s audit. Full source scope: Rank-one P on infinite-dimensional Hilbert space; A=1-P/2, B=1+P; infinite rearrangement values 1,2,1 versus spectral-log values 1/2,2,1. Outcome: The operators, trace, domain, generalized-singular-value calculation, nonmultiplicativity, and distinct spectral values all agree. Historical code execution is not part of the mathematical equality and is not promoted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-H-determinant; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete source mathematical statement/current canonical object and full final paper read; historical checks preserved as historical. No fresh primary-source opening is inferred from another worker’s audit. Full source scope: Faithful normal semifinite trace, bounded trace-class ideal J, all A,B in1+J including noninvertibles; positive-log integrability, multiplication, adjoints, congruence and finite-trace specialization. Outcome: All hypotheses and all five conclusions agree exactly. The old invertible-path proof is replaced by the exact final published HKS theorem; the noninvertible deduction remains complete. Final journal numbering is7.5–7.6, not the preprint numbering. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-H-regularization; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete source mathematical statement/current canonical object and full final paper read; historical checks preserved as historical. No fresh primary-source opening is inferred from another worker’s audit. Full source scope: Positive bounded C,D with C-1,D-1 trace class; upper semicontinuity of extended trace logarithm, and normalized convex regularization when ell(D)&gt;-infinity, including D=1. Outcome: The domain, extended values, topology, one-sided limit and finite-log condition are identical. The final proof clarifies normalized concavity without subtracting an infinite scalar trace. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-H-all-scalars; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete source mathematical statement/current canonical object and full final paper read; historical checks preserved as historical. No fresh primary-source opening is inferred from another worker’s audit. Full source scope: Positive scalar pairs on l2 force incompatible values for infinity times zero; 2I-2P has both logarithmic integrals infinite. Outcome: The three scalar pairs, their products, the impossibility of a total multiplicative convention, and the undefined example all agree. This is distinct from the valid1+J theorem. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (2,000 works): nothing on Lidskii&#x27;s formula, the semifinite determinant at noninvertible elements or Grothendieck&#x27;s trace notes (the nearest hits use Fuglede-Kadison determinants for other questions).</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting version 2: [the paper as a whole: the statements] Citation check against the source. The statements and proofs of version 2 compared with those of version 1 by program: the same, word for word, except that the heading of Theorem B has the word &#x27;known&#x27;.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The trace formula and the determinant question</h2>
+<p>This fourteenth paper of <em>Cohomology and motives IV: schemes</em>
+treats the operator-theoretic strand of Grothendieck’s research folders.
+Its subject is the trace and determinant material in Montpellier <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/1/">cote 1</a>,
+especially scans 027–031, 036, 071, 079–080 and 111–112
+(<a href="#bib-ArchiveTrace">Grothendieck, n.d.</a>). The trace identity concerns arbitrary complex
+trace-class operators, including nonnormal ones. The determinant question
+asks which definition remains multiplicative when a von Neumann algebra
+has infinite trace. These two questions require different distinctions:
+eigenvalues versus singular values in the first, and a spectral integral
+versus a decreasing rearrangement in the second.</p>
+<p>For a complex Hilbert space <span class="math inline">\(H\)</span>, let <span class="math inline">\(\mathcal S_1(H)\)</span> denote the
+trace-class ideal, with trace norm <span class="math inline">\(\|T\|_1=\Tr|T|\)</span> and
+<span class="math inline">\(|T|=(T^*T)^{1/2}\)</span>. The nonzero eigenvalues <span class="math inline">\(\lambda_j(T)\)</span> are always
+listed with <em>algebraic</em> multiplicity. Set
+<span class="math display">\[a_0(T)=1,\qquad a_n(T)=\Tr(\bigwedge^nT),\qquad
+ F_T(z)=\sum_{n\geq0}a_n(T)z^n.\]</span>
+The determinant below is the ordinary Fredholm determinant, with the
+plus sign <span class="math inline">\(\det(1+zT)=F_T(z)\)</span>.</p>
+<article class="stmt maintheorem" id="WB-0038.001"><p class="sh"><a class="num" href="#WB-0038.001">Theorem A</a> <span class="ttl">(Lidskii’s trace formula)</span>. <a class="tag" href="../../t/WB-0038.001/index.html" title="permanent address of this statement">WB-0038.001</a></p><div class="st it">
+<p>For every <span class="math inline">\(T\in\mathcal S_1(H)\)</span> on an arbitrary complex Hilbert space,
+<span class="math display">\[\sum_j|\lambda_j(T)|\leq\|T\|_1,\qquad
+ F_T(z)=\prod_j(1+z\lambda_j(T)),\qquad
+ \Tr T=\sum_j\lambda_j(T).\]</span>
+The product converges locally uniformly and the sum converges absolutely.
+No normality or separability assumption is required.</p>
+</div><details class="checks" data-pagefind-ignore><summary>14 checks: 1 independent re-proof, 1 computation or formal certificate, 3 targeted proof check, 6 used and rechecked in this run, 3 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Original event P14-SOURCE-001; original type source_reading; original recorded time 2026-11-29 23:38:50 UTC. All 964 lines of geometry_H and four requested companions. Limitations: Does not inherit earlier primary inspections. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: theorem-hilbert-trace-product ; theorem-semifinite-determinant ; theorem-fredholm-foundations-trace ; proposition-hilbert-coefficient-bounds ; lemma-genus-zero-domination ; lemma-three-sector-repair ; lemma-normalized-trace-log ; example-infinite-rearrangement ; example-total-scalar-determinant ; example-log-determinant-discontinuity ; example-compact-determinant-finiteness ; remark-polar-congruence ; proposition-trace-publication-evidence. Outcome: Complete source reading. Evidence as recorded: Five SHA256 values in source audit. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-SOURCE-001.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Original event P14-HISTORY-004; original type primary_reading; original recorded time 2026-11-29T23:47:40.465161+00:00. Lidskii1959 original485–487 all images. Limitations: English1965 translation not opened; endnote date not inferred. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: theorem-hilbert-trace-product ; proposition-trace-publication-evidence. Outcome: Trace theorem and endnote pointers confirmed; receipt/presentation distinguished. Evidence as recorded: research_cache/paper14/Lidskii1959_issue.pdf. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-HISTORY-004.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Original event P14-SOURCE-002; original type canonical_and_transcription_reading; original recorded time 2026-11-29T23:47:40.465161+00:00. 11 full canonical objects and16 current <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/1/">cote1</a> leaves810 lines. Limitations: No fresh original-sheet image check by this auditor. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: theorem-hilbert-trace-product ; theorem-fredholm-foundations-trace ; proposition-hilbert-coefficient-bounds ; lemma-genus-zero-domination ; lemma-three-sector-repair ; example-infinite-rearrangement ; example-log-determinant-discontinuity ; example-compact-determinant-finiteness ; example-corner-determinant-budget. Outcome: Current qualifications preserved; distinct definitions and adjacent claim separated. Evidence as recorded: List and table in source audit. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-SOURCE-002.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Original event P14-CREDIT-006; original type exact_known_result_reading; original recorded time 2026-11-29T23:57:32.207395+00:00. Simon1977 complete cited units Lemma3.1 and Theorems3.4,4.1,4.2,Corollary4.3, with proofs. Limitations: Own extracted-text reading; parent owns page-image/central erratum record. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: theorem-hilbert-trace-product ; proposition-hilbert-coefficient-bounds ; lemma-genus-zero-domination ; remark-exterior-coefficient-correction. Outcome: Known Hilbert trace/product/genus-zero results; printed proof defect does not refute bound. Evidence as recorded: research_cache/paper14_root/Simon1977.pdf; source audit. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-CREDIT-006.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Original event P14-REVIEW-001; original type complete_expert_source_reading; recorded time 2026-11-30T00:01:02.718527+00:00; exact version 7c3c34b1116a93065721825717b361eab274df6cd48f36553e2974b757969d2e. All854 TeX lines, all statements/proofs/history/method. Limits: Source-aware; bibliography pending at this source pass; no blind exposure Associated printed scopes: theorem-hilbert-trace-product ; theorem-semifinite-determinant ; theorem-fredholm-foundations-trace ; proposition-hilbert-coefficient-bounds ; lemma-genus-zero-domination ; lemma-three-sector-repair ; remark-exterior-coefficient-correction ; lemma-normalized-trace-log ; example-infinite-rearrangement ; example-total-scalar-determinant ; example-log-determinant-discontinuity ; example-compact-determinant-finiteness ; example-corner-determinant-budget ; remark-polar-congruence ; proposition-trace-publication-evidence. Outcome: No proof blocker; four concrete precision corrections sent. Earlier requests remain earlier findings; final acceptance is the separate publication gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_REVIEW.tsv: event P14-REVIEW-001.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Original event P14-REVIEW-004; original type complete_newcomer_pdf_text_reading; recorded time 2026-11-30T00:02:55.677565+00:00; exact version 6ebbb3329a20c085f734b2a2b93508fd2514c17827f2f0408ea5849c284fbcd2. All14 PDF pages including proofs and16 references. Limits: No page-image check; no blind-proof exposure; final patches pending Associated printed scopes: theorem-hilbert-trace-product ; theorem-semifinite-determinant ; theorem-fredholm-foundations-trace ; proposition-hilbert-coefficient-bounds ; lemma-genus-zero-domination ; lemma-three-sector-repair ; remark-exterior-coefficient-correction ; lemma-normalized-trace-log ; example-infinite-rearrangement ; example-total-scalar-determinant ; example-log-determinant-discontinuity ; example-compact-determinant-finiteness ; example-corner-determinant-budget ; remark-polar-congruence ; proposition-trace-publication-evidence. Outcome: PASS mathematically; five notation/bibliography/layout suggestions. Earlier requests remain earlier findings; final acceptance is the separate publication gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_REVIEW.tsv: event P14-REVIEW-004.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Original event P14-REVIEW-007; original type final_targeted_confirmation; recorded time 2026-11-30T00:11:11.547408+00:00; exact version 82fc848e3ffab5a624a40a24c82a6e13ff053c9c0daccec3b1809abdf45f6bc8; bib935e17afd7d3601688abf3361fb1bc3c16f3c85b68e2a1d7d1c4053ed90bca17. Definitions; compact rearrangement; F_T notation; trace norm; P; bibliography typography and n.d.. Limits: Final PDF images remain parent-owned; no blind record opened Associated printed scopes: theorem-hilbert-trace-product ; theorem-semifinite-determinant ; proposition-hilbert-coefficient-bounds ; lemma-normalized-trace-log ; example-infinite-rearrangement ; example-compact-determinant-finiteness ; proposition-trace-publication-evidence. Outcome: PASS. Earlier requests remain earlier findings; final acceptance is the separate publication gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_REVIEW.tsv: event P14-REVIEW-007.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Original type source-comparison. Complete printed known theorem and exact opened source statements/proofs; nonseparable reduction checked; no new general proof claimed Associated printed scopes: theorem-hilbert-trace-product. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 1 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Parent-owned inspection of all fourteen final page rasters. Root viewed preceding pages1–8, then final corrected page7 and final pages9–14. Final pages1–6 and8 are byte-identical to their actually viewed preceding rasters. No lost or truncated image output counted. Integrator has not claimed a new image inspection. Associated printed scopes: theorem-hilbert-trace-product ; theorem-semifinite-determinant ; theorem-fredholm-foundations-trace ; proposition-hilbert-coefficient-bounds ; lemma-genus-zero-domination ; lemma-three-sector-repair ; remark-exterior-coefficient-correction ; lemma-normalized-trace-log ; remark-spectral-floor-determinant ; example-infinite-rearrangement ; example-total-scalar-determinant ; example-log-determinant-discontinuity ; example-compact-determinant-finiteness ; example-corner-determinant-budget ; remark-polar-congruence ; proposition-trace-publication-evidence. Outcome: Publication layout gate PASS. Maximum overfull box 0.99664pt; zero above 2pt; no unresolved references/citations. Exact source and PDF hashes retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_page_review.json ; checks/records/VOL_III_D_SCHEMES_14_page_review.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/trace_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: One original statement-only reconstruction, sealed 2026-11-30T00:02:26.234755Z, SHA 92284e06b96a01eded4c9a431ac02279ed94c27fcff90487c4f3eda62c7757f2. Covers arbitrary Hilbert trace/product, normalized and spectral-floor determinant arguments including noninvertibles, the conditional Fredholm derivation, genus-zero/complex coefficient domination and the three boundary examples. The coefficient bounds are also reconstructed as proof inputs. No target paper or other worker proof was opened before preservation. Earlier unrelated P13 standard-fact exposure and the statement-only origin-zero addendum remain disclosed in the seal. Associated printed scopes: theorem-hilbert-trace-product ; theorem-semifinite-determinant ; theorem-fredholm-foundations-trace ; lemma-genus-zero-domination ; lemma-normalized-trace-log ; remark-spectral-floor-determinant ; example-infinite-rearrangement ; example-total-scalar-determinant ; example-log-determinant-discontinuity. Outcome: Complete original preserved read-only; parent read the full original. Later self-audit reports no substantive correction. Integrator reviewed seals, exposure, complete self-audit and results, not the original proof itself. Record: the run&#x27;s checks/records/trace_blind/VOL_III_D_SCHEMES_14_original_reconstruction.md ; checks/records/trace_blind/VOL_III_D_SCHEMES_14_original_seal.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/trace_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Later complete self-audit of the sealed reconstruction. Standard supporting facts checked after the seal: Fack-Kosaki excerpts and Garrett Jensen note; twenty search snippets and three opened documents between 00:03:06 and 00:04:18 UTC are fully disclosed. No target-paper or other-worker proof exposure. This is source-assisted self-audit, not a second blind reconstruction. Associated printed scopes: theorem-hilbert-trace-product ; theorem-semifinite-determinant ; theorem-fredholm-foundations-trace ; lemma-genus-zero-domination ; lemma-normalized-trace-log ; remark-spectral-floor-determinant ; example-infinite-rearrangement ; example-total-scalar-determinant ; example-log-determinant-discontinuity. Outcome: No substantive mathematical correction required. Extended-log convention and all dependency/exposure details clarified separately. Exact extended-log conventions, zero propagation, finite/infinite trace, nonseparable reduction, multiplicities, factorials and dependency order checked. Original remains unchanged. Record: the run&#x27;s checks/records/trace_blind/VOL_III_D_SCHEMES_14_independent_self_audit.md ; checks/records/trace_blind/VOL_III_D_SCHEMES_14_audit_seal_manifest.json ; checks/records/trace_blind/VOL_III_D_SCHEMES_14_post_seal_source_exposure.json.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/trace_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Actual SymPy 1.14.0 run completed 2026-11-30T00:08:08.367350Z: 41 mathematical checks and 3 integrity checks. Finite resolvent signs/traces, mixed coefficients and Gram bounds, rank vanishing, factorial majorants, Jordan/nilpotent cases, scalar normalized-log formulas, diffuse discontinuity formulas, Fourier factors and origin-zero coefficients. No rerun by integrator; no infinite-dimensional or historical conclusion from these computations. Associated printed scopes: theorem-hilbert-trace-product ; theorem-semifinite-determinant ; theorem-fredholm-foundations-trace ; proposition-hilbert-coefficient-bounds ; lemma-genus-zero-domination ; lemma-normalized-trace-log ; example-log-determinant-discontinuity. Outcome: All 44 recorded checks PASS. Mathematical families and limits are listed in self-audit section 10; immutable exact inputs and outputs are preserved. Record: the run&#x27;s checks/records/trace_blind/VOL_III_D_SCHEMES_14_exact_checks.py ; checks/records/trace_blind/VOL_III_D_SCHEMES_14_exact_checks_results.json ; checks/records/trace_blind/VOL_III_D_SCHEMES_14_independent_self_audit.md: section 10.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-hilbert-trace-product]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Every trace-class operator on any complex Hilbert space, algebraic nonzero eigenvalue multiplicity: l1 norm bound, locally uniform plus-sign Fredholm product, absolutely convergent trace formula; no normality/separability restriction. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Known Lidskii trace/product theorem with the sharp eigenvalue bound: Lidskii (1959), Theorem 1, pp. 485–487, and Simon (1977), Theorems 2.3, 3.4, 4.1–4.2 and Corollary 4.3. The printed short reducing-subspace deduction handles arbitrary Hilbert spaces; no new general trace theorem is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Citation check against the source. A known theorem, cited: the theorem numbers 2.3, 3.4, 4.1 and 4.2 checked in Simon&#x27;s paper (Adv. Math. 24 (1977), the copy on the author&#x27;s site); the reduction of an arbitrary Hilbert space to the separable reducing space followed.</li></ul></details></article>
+<p>This is a known theorem. Lidskii’s original Theorem 1 is in
+<a href="#bib-Lidskii1959">Lidskii (1959, pp. 485–487)</a>; a complete determinant proof, with
+the analytic lemma isolated, is
+<a href="#bib-Simon1977">Simon (1977, Theorems 2.3, 3.4, 4.1–4.2 and Corollary 4.3,
+pp. 251, 254, 257–258)</a>.
+For a nonseparable <span class="math inline">\(H\)</span>, the space
+<span class="math inline">\(\overline{\operatorname{ran}T+\operatorname{ran}T^*}\)</span> is separable
+and reducing; <span class="math inline">\(T\)</span> is zero on its orthogonal complement. Thus the cited
+separable formulation has exactly the stated arbitrary-space consequence.
+The theorem identifies the nuclear trace, defined using orthonormal
+diagonals, with the spectral sum even when no eigenbasis exists.</p>
+<p>Now let <span class="math inline">\(\M\)</span> be a unital complex von Neumann algebra with a faithful
+normal semifinite trace <span class="math inline">\(\tau\)</span>. Define
+<span class="math display">\[\J=\{K\in\M:\tau(|K|)&lt;\infty\},\qquad \D=1+\J.\]</span>
+For <span class="math inline">\(K\in\J\)</span>, write <span class="math inline">\(\|K\|_1=\tau(|K|)\)</span>.
+The logarithm of a positive operator is interpreted by Borel functional
+calculus. Its trace is the difference of the positive and negative
+integrals whenever the positive integral is finite; an infinite negative
+integral is allowed. Write <span class="math inline">\(\exp(-\infty)=0\)</span>.</p>
+<article class="stmt maintheorem" id="WB-0038.002"><p class="sh"><a class="num" href="#WB-0038.002">Theorem B</a> <span class="ttl">(The spectral-logarithm determinant; known)</span>. <a class="tag" href="../../t/WB-0038.002/index.html" title="permanent address of this statement">WB-0038.002</a></p><div class="st it">
+<p>For <span class="math inline">\(A\in\D\)</span> the positive part of <span class="math inline">\(\log|A|\)</span> is trace integrable, and
+<span class="math display">\[\Delta_\tau(A)=\exp\tau(\log|A|)\in[0,\infty)\]</span>
+is well defined. For all <span class="math inline">\(A,B\in\D\)</span>, including noninvertible elements,
+<span class="math display">\[\Delta_\tau(AB)=\Delta_\tau(A)\Delta_\tau(B),\qquad
+ \Delta_\tau(A^*)=\Delta_\tau(A).\]</span>
+In particular, if <span class="math inline">\(H_0=A^*A\)</span>, then
+<span class="math display">\[\Delta_\tau(B^*H_0B)
+   =\Delta_\tau(A^*A)\Delta_\tau(B^*B).\]</span>
+If <span class="math inline">\(\tau(1)&lt;\infty\)</span>, then <span class="math inline">\(\D=\M\)</span>, so these conclusions hold for
+every pair of bounded operators in <span class="math inline">\(\M\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0038.008">Lemma 4.1</a></p><details class="checks" data-pagefind-ignore><summary>9 checks: 3 targeted proof check, 4 used and rechecked in this run, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-semifinite-determinant]] Scope: Original event P14-PROOF-001; original type source_aware_proof_attack; original recorded time 2026-11-29 23:38:50 UTC. All-elements determinant extension on 1+(M intersect L1), including normalized regularization and zero propagation. Limitations: Not independent blind; prior literature comparison incomplete. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: theorem-semifinite-determinant ; lemma-normalized-trace-log. Outcome: No gap found under standing hypotheses. Evidence as recorded: Detailed six-stage check in source audit. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-PROOF-001.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-semifinite-determinant]] Scope: Original event P14-CREDIT-002; original type final_publication_comparison; original recorded time 2026-11-29 23:38:50 UTC. HKS2018 p205 Propositions7.5–7.6 and full short proofs. Limitations: Read p205 only, not entire publication. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: theorem-semifinite-determinant ; remark-spectral-floor-determinant. Outcome: Known invertible theorem; erroneous fourth preprint clause absent in final. Evidence as recorded: Final PDF SHA04fc2fc6b9748547505a98f4007dbeaaedbfe749d3d199cf3db84779ccc9743c. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-CREDIT-002.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-semifinite-determinant]] Scope: Original event P14-CREDIT-003; original type primary_reading; original recorded time 2026-11-29T23:47:40.465161+00:00. HKS final Sections6–7 pp203–205 complete. Limitations: Earlier K-theory sections not read. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: theorem-semifinite-determinant ; remark-spectral-floor-determinant. Outcome: Definition7.4 and Propositions7.5–7.6 confirmed. Evidence as recorded: research_cache/paper14/HKS_published_2018.pdf. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-CREDIT-003.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-semifinite-determinant]] Scope: Original event P14-CREDIT-005; original type primary_source_reading; original recorded time 2026-11-29T23:47:40.465161+00:00. de la Harpe1107.1059v2 TeX644–760 and relevant bibliography. Limitations: Not an exact all-elements semifinite comparison. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: theorem-semifinite-determinant. Outcome: Finite analytic extension exact pointers; semifinite discussion only general. Evidence as recorded: research_cache/paper14/de_la_Harpe1107.1059v2.tex. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-CREDIT-005.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Theorem B [E:VOL_III_D_SCHEMES:theorem-semifinite-determinant]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: theorem-semifinite-determinant. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 2 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-semifinite-determinant]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Unital complex von Neumann algebra with faithful normal semifinite trace; J consists of bounded trace-class elements, D=1+J. Positive-log integrability; multiplicativity for every pair including noninvertibles; adjoint invariance; congruence with H0=A*A; all bounded operators in finite trace. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Known invertible input: Hochs–Kaad–Schemaitat (2018), final Definition 7.4 and Propositions 7.5–7.6, p. 205. Complete all-elements deduction on 1+J is printed, including zero determinants; finite-trace specialization belongs to Fuglede–Kadison theory. Brown original access remains unresolved and no priority claim is made. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B] Followed: integrability of log^+|A|; adjoint invariance through the spectral measures away from zero and the equality of the kernel traces forced by tau(A*A-1) = tau(AA*-1); one invertible factor by the normalized regularization; propagation of a zero determinant by compressing log(C + eta) with a finite-trace spectral projection of D; both factors arbitrary. The invertible input checked against the arXiv source of Hochs-Kaad-Schemaitat (1608.07395v1, Section 7: det_tau([g]) = exp tau(log|g|) on GL_1 of the trace ideal, a homomorphism).</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting version 2: [Theorem B] Citation check against the source. Opened on 1 December 2026: N. Azamov, Spectral shift function in von Neumann algebras (thesis, Flinders University, 2008), Section 1.7 (pp. 53-65): Definition 1.7.9, Lemma 1.7.11, Propositions 1.7.14, 1.7.18 and 1.7.19 are the theorem for a semifinite algebra with a faithful normal semifinite trace, in an exposition after L. G. Brown. Brown&#x27;s paper was not opened.</li><li><b>2026-12-01</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, run VOL_III_D_SCHEMES_papers, checkpoint 01: [Theorem B] Citation check against the source. Named Azamov&#x27;s thesis, Definition 1.7.9, Lemma 1.7.11 and Propositions 1.7.18 and 1.7.19, as the known theorem.</li></ul></details></article>
+<p>The theorem is known. The determinant on <span class="math inline">\(1+\J\)</span> was developed in
+semifinite factors by <a href="#bib-Brown1986">Brown (1986)</a>, and for semifinite von Neumann
+algebras, following him, by <a href="#bib-Azamov2008">Azamov (2008, Section 1.7)</a>:
+multiplicativity on all of <span class="math inline">\(\D\)</span> is Proposition 1.7.19 there
+(pp. 63–64), from the upper semicontinuity of <span class="math inline">\(\log\Delta_\tau\)</span> for the
+trace norm (Proposition 1.7.18, pp. 62–63), and adjoint invariance is
+Lemma 1.7.11 (p. 58). Version 1 of this paper did not name these works;
+the proof below was found without them. Azamov passes to the limit along
+the truncations <span class="math inline">\(\max(1/n,|S|)\)</span>, as Remark <a class="ref" href="#WB-0038.009">4.2</a>
+does in another form; the proof in §<a class="ref" href="#s-4">4</a> uses the normalized
+trace logarithm of Lemma <a class="ref" href="#WB-0038.008">4.1</a> instead.
+The input used here is the invertible semifinite determinant of
+<a href="#bib-HKS2018">Hochs et al. (2018, Definition 7.4 and Propositions 7.5–7.6, p. 205)</a>.
+The numbers here are those of the final journal publication. The proof
+in §<a class="ref" href="#s-4">4</a> gives the passage to every element of <span class="math inline">\(1+\J\)</span>,
+with a separate argument for zero determinants. It claims no novelty
+relative to the earlier determinant literature. In particular, the
+finite-trace conclusion belongs to the Fuglede–Kadison theory discussed
+in <a href="#bib-deLaHarpe2013">de la Harpe (2013, §3)</a>.</p>
+<article class="stmt maintheorem" id="WB-0038.003"><p class="sh"><a class="num" href="#WB-0038.003">Theorem C</a> <span class="ttl">(A deduction from Grothendieck’s determinant foundations)</span>. <a class="tag" href="../../t/WB-0038.003/index.html" title="permanent address of this statement">WB-0038.003</a></p><div class="st it">
+<p>Suppose the determinant coefficients on <span class="math inline">\(\mathcal S_1(H)\)</span> are given by
+continuous symmetric <span class="math inline">\(n\)</span>-linear forms <span class="math inline">\(a_n(T_1,\ldots,T_n)\)</span> with
+<span class="math inline">\(a_1(T)=\Tr T\)</span> and
+<span class="math display">\[|a_n(T_1,\ldots,T_n)|\leq\frac1{n!}\prod_{i=1}^n\|T_i\|_1.\]</span>
+Suppose the mixed form vanishes whenever more than <span class="math inline">\(\operatorname{rank}R\)</span>
+of its arguments are one finite-rank operator <span class="math inline">\(R\)</span>. Assume also that the
+zeros of <span class="math inline">\(F_T\)</span> are precisely <span class="math inline">\(-1/\lambda_j(T)\)</span>, with algebraic
+multiplicity, and use the usual Riesz decompositions for compact
+operators. These foundations imply <span class="math inline">\(\Tr T=\sum_j\lambda_j(T)\)</span>,
+with absolute convergence, on every complex Hilbert space.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0038.016">Proposition 7.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Theorem C [E:VOL_III_D_SCHEMES:theorem-fredholm-foundations-trace]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: theorem-fredholm-foundations-trace. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 3 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem C [E:VOL_III_D_SCHEMES:theorem-fredholm-foundations-trace]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Continuous symmetric multilinear determinant coefficients on trace-class operators, a1=trace, mixed1/n! bound, repeated finite-rank vanishing, exact eigenvalue zeros/multiplicities and standard compact Riesz decomposition imply the absolutely convergent trace formula. Published1956 inputs verified in the proof; no printed-completion attribution. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Explicit conditional reconstruction from Grothendieck (1956), coefficient normalization, mixed-rank vanishing, Hilbert bound and zero/multiplicity theorems. Exact published inputs are cited and the complete finite-tail/quotient deduction is supplied here. This deduction is not attributed to the printed article. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem C] Followed: the polynomial-times-exponential bound from a finite-rank part and a small tail, the zero-free case by the derivative bound for functions with bounded real part, the triangular basis of the span of the generalized eigenvectors, and the quasinilpotence of the compression to its complement.</li></ul></details></article>
+<p>Grothendieck’s printed coefficient normalization, mixed-rank vanishing
+and Hilbert estimate are, respectively,
+<a href="#bib-Groth1956Fredholm">Grothendieck (1956b, Chapter I, §2, equations (1)–(4), p. 328;
+Chapter I, §1, Proposition 1 and corollary, p. 327;
+Chapter II, §2, Proposition 1 and the Hilbert remark,
+pp. 346–348)</a>. The zero and multiplicity statements
+are Chapter II, §4, Theorem 2 and corollary, pp. 354–355, and
+Theorem 4, pp. 359–361. Theorem <a class="ref" href="#WB-0038.003">C</a>
+isolates a complete implication from these inputs; it does not attribute
+the following deduction to the printed article.</p>
+<h3 id="s-credit-and-neighboring-results">Credit and neighboring results</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Statement</th>
+<th style="text-align: left;">Exact role here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Hilbert trace and product</td>
+<td style="text-align: left;">Known Lidskii theorem; Simon’s complete
+proof is cited, and the archival proof mechanism is compared with it.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Noninvertible semifinite determinant</td>
+<td style="text-align: left;">Known (Brown, Azamov); complete
+deduction from the invertible theorem, with explicit domain and limiting argument.</td>
+</tr>
+<tr>
+<td style="text-align: left;">1956 foundations</td>
+<td style="text-align: left;">Conditional reconstruction with its full proof;
+sufficiency of older inputs is distinguished from a printed completion.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Counterexamples</td>
+<td style="text-align: left;">Elementary proofs identify failures of the literal
+rearrangement, unrestricted scalar domain and continuity shortcuts.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Historical conclusions</td>
+<td style="text-align: left;">Each assertion is bounded by the dated
+publication and exact passages that support it.</td>
+</tr>
+</tbody>
+</table>
+<p>Fack’s determinant <em>function</em> uses a finite cutoff in the decreasing
+singular values. His Remark 1.5 distinguishes its infinite-cutoff limit
+from the spectral logarithm, and Theorem 1.6 proves submultiplicativity
+of the function (<a href="#bib-Fack1983">Fack, 1983</a>, pp. 218–220).
+Neither statement identifies the two definitions in infinite trace.
+Among recent AI-produced work, the affine semicircular determinant
+formula of <a href="#bib-Yin2026">Yin (2026, Theorem 1.1)</a> assumes a finite tracial state
+and a free semicircular pencil. The OpenAI determinant-conjecture
+formalization note treats a group-ring setting and explicitly separates
+the spectral-logarithm integral from its formalized scope
+(<a href="#bib-OpenAI2026Determinant">OpenAI, 2026</a>). These are related finite-trace questions;
+they are not inputs to the extension proved here.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The trace formula has two analytic obstacles. An estimate for the
+coefficients bounds the growth of the determinant but does not by itself
+remove a linear exponential factor. Grothendieck’s three-sector argument
+addresses that factor by multiplying three rotated entire functions.
+The rotations cover the plane, and exponential decay in one direction
+dominates the small growth in the other two. We specify the radial
+majorant, conjugate rotation and sector width that make this work.</p>
+<p>The deduction from the 1956 foundations has a different organization.
+A finite-rank approximation gives a polynomial times an arbitrarily
+small exponential. For a quasinilpotent operator, the zero theorem then
+gives a zero-free determinant whose entire logarithm must be constant.
+For an arbitrary compact operator, generalized eigenvectors account for
+the nonzero spectral part; the quotient by their closed span is
+quasinilpotent. This last quotient is necessary because the generalized
+eigenvectors need not be complete.</p>
+<p>For the semifinite determinant, adding a positive scalar to an operator
+requires normalization back to the identity: otherwise a scalar multiple
+of <span class="math inline">\(\tau(1)\)</span> would enter the calculation. Resolvent estimates give
+upper semicontinuity of the normalized trace logarithm, while operator
+concavity supplies a matching lower bound along the particular paths
+used in the proof. A small-spectrum projection has finite trace. It
+detects an infinite negative logarithmic integral and proves that a zero
+determinant remains zero after multiplication. These facts extend the
+known invertible product law without assuming ordinary trace-norm
+continuity.</p>
+<h2 id="s-3"><span class="n">3</span> The analytic content of the manuscript</h2>
+<p>This section states the known analytic inputs and records the exact
+changes that make the manuscript argument valid.</p>
+<p>An entire function has <em>minimal exponential type</em> when for every
+<span class="math inline">\(\epsilon&gt;0\)</span> its modulus is bounded by <span class="math inline">\(C_\epsilon e^{\epsilon|z|}\)</span>.
+Here a <em>genus-zero product</em> means
+<span class="math inline">\(cz^m\prod_j(1-z/z_j)\)</span> with <span class="math inline">\(\sum_j|z_j|^{-1}&lt;\infty\)</span>,
+without a further exponential factor.</p>
+<article class="stmt proposition" id="WB-0038.004"><p class="sh"><a class="num" href="#WB-0038.004">Proposition 3.1</a> <span class="ttl">(Known coefficient and eigenvalue estimates)</span>. <a class="tag" href="../../t/WB-0038.004/index.html" title="permanent address of this statement">WB-0038.004</a></p><div class="st it">
+<p>For <span class="math inline">\(T\in\mathcal S_1(H)\)</span> with singular values <span class="math inline">\(s_j(T)\)</span>,
+<span class="math display">\[|a_n(T)|\leq\|\bigwedge^nT\|_1
+  =\sum_{j_1&lt;\cdots&lt;j_n}s_{j_1}(T)\cdots s_{j_n}(T)
+  \leq\frac{\|T\|_1^n}{n!}.\]</span>
+For every <span class="math inline">\(\epsilon&gt;0\)</span> there is <span class="math inline">\(C_\epsilon\)</span> such that
+<span class="math inline">\(|F_T(z)|\leq C_\epsilon e^{\epsilon|z|}\)</span>, and
+<span class="math inline">\(\sum_j|\lambda_j(T)|\leq\|T\|_1\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-hilbert-coefficient-bounds]] Scope: Original type source-comparison. Complete printed known theorem and exact opened source statements/proofs; nonseparable reduction checked; no new general proof claimed Associated printed scopes: proposition-hilbert-coefficient-bounds. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 4 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-hilbert-coefficient-bounds]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Trace-class complex Hilbert operator; exact exterior trace norm is the elementary symmetric singular-value sum; coefficient bound, factorial bound, minimal exponential type and sharp eigenvalue l1 bound. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Known coefficient, minimal-type and eigenvalue estimates: Simon (1977), Lemma 3.1, Theorem 3.4 and Theorem 2.3. The valid theorem is distinguished from its short printed counting slip. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 3.1] A known statement, cited (Simon, Lemma 3.1 and Theorems 2.3 and 3.4); consistent with Remark 3.4.</li></ul></details></article>
+<p>These are <a href="#bib-Simon1977">Simon (1977, Lemma 3.1, Theorem 3.4 and Theorem 2.3)</a>.
+The eigenvalue estimate uses finite invariant primary spaces and
+finite-dimensional triangularization; it does not presuppose the
+infinite-dimensional trace identity. Ordinary eigenvectors alone would
+not count a nontrivial Jordan block with its algebraic multiplicity.</p>
+<article class="stmt lemma" id="WB-0038.005"><p class="sh"><a class="num" href="#WB-0038.005">Lemma 3.2</a> <span class="ttl">(Coefficient domination and a zero at the origin)</span>. <a class="tag" href="../../t/WB-0038.005/index.html" title="permanent address of this statement">WB-0038.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(f(z)=\sum_{n\geq0}b_nz^n\)</span> be a nonzero entire function and suppose
+<span class="math display">\[|b_n|\leq[z^n]\left(Kz^q\prod_j(1+u_jz)\right),\qquad
+ K&gt;0,\quad q\in\mathbb Z_{\geq0},\quad u_j\geq0,\quad\sum_ju_j&lt;\infty.\]</span>
+Here <span class="math inline">\([z^n]\)</span> means the coefficient of <span class="math inline">\(z^n\)</span>; the majorant coefficients
+are nonnegative. If the nonzero zeros <span class="math inline">\(z_j\)</span> of <span class="math inline">\(f\)</span>, counted with
+multiplicity, satisfy <span class="math inline">\(\sum_j|z_j|^{-1}&lt;\infty\)</span>, and <span class="math inline">\(m\)</span> is the
+order of <span class="math inline">\(f\)</span> at zero, then
+<span class="math display">\[f(z)=\frac{f^{(m)}(0)}{m!}\,z^m\prod_j(1-z/z_j).\]</span>
+The same conclusion holds when the coefficient bound is by
+<span class="math inline">\(|[z^n]h|\)</span> for <span class="math inline">\(h(z)=cz^q\prod_j(1+v_jz)\)</span> with
+<span class="math inline">\(\sum_j|v_j|&lt;\infty\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-genus-zero-domination]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: lemma-genus-zero-domination. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 5 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-genus-zero-domination]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Nonzero entire f, coefficients dominated by a positive genus-zero product times Kz^q, summable reciprocal nonzero zeros and arbitrary origin multiplicity m; normalized leading-coefficient product. Also arbitrary complex genus-zero majorants with absolutely summable factors. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Short coefficient-majorant and origin-zero deduction from the known normalized genus-zero theorem, Simon (1977), Theorem 4.1, pp. 257–258. Complex coefficient majorants are stated precisely; no priority claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.2] Followed: finite head and summable tail, division by the leading term, the normalized genus-zero theorem.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The first bound gives <span class="math inline">\(|f(z)|\leq K|z|^q\prod_j(1+u_j|z|)\)</span>.
+Given <span class="math inline">\(\epsilon&gt;0\)</span>, choose a finite head so the sum of the remaining
+<span class="math inline">\(u_j\)</span> is less than <span class="math inline">\(\epsilon/2\)</span>. The tail is at most
+<span class="math inline">\(e^{\epsilon|z|/2}\)</span>; the finite head, including <span class="math inline">\(|z|^q\)</span>, is a
+polynomial bounded by a constant times <span class="math inline">\(e^{\epsilon|z|/2}\)</span>.
+Thus <span class="math inline">\(f\)</span> has minimal exponential type. Divide by its leading term
+<span class="math inline">\(cz^m\)</span>, <span class="math inline">\(c=f^{(m)}(0)/m!\)</span>, to obtain an entire function equal to one
+at zero. Division preserves the bound outside the unit disk and
+boundedness on that disk adjusts the constant. Simon’s Theorem 4.1
+(<a href="#bib-Simon1977">Simon, 1977</a>, pp. 257–258) applies and proves the formula.
+For the last assertion, expansion of the absolutely convergent product
+gives <span class="math inline">\(|[z^n]h|\leq[z^n](|c|z^q\prod_j(1+|v_j|z))\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0038.006"><p class="sh"><a class="num" href="#WB-0038.006">Lemma 3.3</a> <span class="ttl">(The three-sector calculation)</span>. <a class="tag" href="../../t/WB-0038.006/index.html" title="permanent address of this statement">WB-0038.006</a></p><div class="st it">
+<p>Suppose an entire function has a representation
+<span class="math inline">\(f(z)=ce^{az}g(z)\)</span>, where <span class="math inline">\(c\ne0\)</span> and
+<span class="math inline">\(g(z)=z^m\prod_j(1-z/z_j)\)</span>, with <span class="math inline">\(m\in\mathbb Z_{\geq0}\)</span> and
+<span class="math inline">\(\sum_j|z_j|^{-1}&lt;\infty\)</span>. If <span class="math inline">\(f\)</span> has minimal exponential type,
+then <span class="math inline">\(a=0\)</span>. In the product of three rotated factors the correct identity is
+<span class="math display">\[g(z)g(\omega z)g(\omega^2z)
+   =z^{3m}\prod_j(1-z^3/z_j^3),\qquad \omega=e^{2\pi i/3}.\]</span></p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Lemma 3.3 [E:VOL_III_D_SCHEMES:lemma-three-sector-repair]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: lemma-three-sector-repair. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 6 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.3 [E:VOL_III_D_SCHEMES:lemma-three-sector-repair]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Given f=c exp(az)g with nonzero c, canonical genus-zero product g including z^m and summable reciprocal zeros; minimal exponential type implies a=0 and the triple rotation product has z^(3m) and cubic factors. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Elementary correction of the three-sector calculation on <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/1/">cote 1</a> scans 111–112. The given factorization is a hypothesis; correct rotation and cubic product are proved. Mathematical necessity does not resolve uncertain ink readings. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.3] Followed: the rotation, the decay in the closed sector of half-width pi/3, the product of three rotated factors, Liouville; the identity (1-w)(1-omega w)(1-omega^2 w) = 1 - w^3.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The finite-head and summable-tail argument just used proves that <span class="math inline">\(g\)</span>
+has minimal exponential type. If <span class="math inline">\(a\ne0\)</span>, replace the variable by
+<span class="math inline">\((\overline a/|a|)z\)</span> and absorb the harmless nonzero constant into <span class="math inline">\(c\)</span>.
+We may assume <span class="math inline">\(a&gt;0\)</span>. In <span class="math inline">\(|\arg z|\leq\pi/3\)</span>,
+<span class="math display">\[|g(z)|=|c|^{-1}e^{-a\Re z}|f(z)|\leq C e^{-a|z|/4}.\]</span>
+Set <span class="math inline">\(d=a/4\)</span> and use the global estimate <span class="math inline">\(|g(z)|\leq C'e^{d|z|/3}\)</span>.
+For every nonzero <span class="math inline">\(z\)</span>, one of <span class="math inline">\(z,\omega z,\omega^2z\)</span> belongs to that
+closed sector. The three-factor product is consequently at most
+<span class="math inline">\(C(C')^2e^{-d|z|/3}\)</span> in modulus. It is an entire bounded function,
+so Liouville’s theorem and its decay make it identically zero. A product
+of three nonzero entire functions cannot be identically zero, a
+contradiction. Thus <span class="math inline">\(a=0\)</span>. Finally
+<span class="math inline">\((1-w)(1-\omega w)(1-\omega^2w)=1-w^3\)</span> and
+<span class="math inline">\(\omega^{3m}=1\)</span> prove the displayed identity by locally uniform
+convergence.</p>
+<p class="qed">□</p></div>
+<p>The preceding lemma isolates the calculation on scans 111–112; the
+general normalized analytic theorem is already Simon’s Theorem 4.1.
+Its use requires a product majorant, not the literal sum on scan 111.
+Coefficient domination gives the estimate at <span class="math inline">\(|z|\)</span>, not an estimate
+by the modulus of the majorant at <span class="math inline">\(z\)</span>. The constant function one is
+coefficientwise dominated by <span class="math inline">\(1+z\)</span>, but <span class="math inline">\(|1+z|\)</span> vanishes at <span class="math inline">\(z=-1\)</span>.
+The rotation making <span class="math inline">\(a\)</span> positive uses <span class="math inline">\(\overline a/|a|\)</span>.
+Three sectors of half-width <span class="math inline">\(\theta\)</span> cover the circle and have positive
+real part when <span class="math inline">\(\pi/3\leq\theta&lt;\pi/2\)</span>. An interval reaching <span class="math inline">\(\pi\)</span>
+does not have that property. Scan 112 leaves two exponents uncertain
+in the transcription; the calculation requires <span class="math inline">\(\omega^2\)</span> and <span class="math inline">\(z^{3m}\)</span>.
+This mathematical requirement does not settle those two ink readings.</p>
+<p>On scan 071 the reduction to positive Hermitian operators is announced,
+not completed. Scans 079–080 are cancelled parallel working sheets.
+Cancellation is not evidence against a mathematical assertion.
+Proposition <a class="ref" href="#WB-0038.004">3.1</a>, the Fredholm
+zero theorem and Lemma <a class="ref" href="#WB-0038.005">3.2</a> give a valid
+route from the positive singular-value majorant to the nonnormal trace
+formula. No equality of an operator with its positive modulus is used.</p>
+<article class="stmt remark" id="WB-0038.007"><p class="sh"><a class="num" href="#WB-0038.007">Remark 3.4</a> <span class="ttl">(The combinatorial coefficient bound)</span>. <a class="tag" href="../../t/WB-0038.007/index.html" title="permanent address of this statement">WB-0038.007</a></p><div class="st">
+<p>The printed proof of Simon’s Lemma 3.1, equation (3.2), p. 253,
+repeats an increasing-index sum after inserting <span class="math inline">\(1/n!\)</span> and ends with
+an equality to <span class="math inline">\(\|T\|_1^n/n!\)</span>. The intended counting identity and bound are
+<span class="math display">\[\sum_{i_1&lt;\cdots&lt;i_n}\prod_{k=1}^n s_{i_k}
+ =\frac1{n!}\sum_{\substack{(i_1,\ldots,i_n)\\\text{all distinct}}}
+       \prod_{k=1}^n s_{i_k}
+ \leq\frac1{n!}\left(\sum_i s_i\right)^n.\]</span>
+Every unordered distinct set has exactly <span class="math inline">\(n!\)</span> orderings, and adding
+tuples with repeated indices can only increase a nonnegative sum.
+For a nonzero rank-one operator and <span class="math inline">\(n=2\)</span>, the left side is zero and
+the last quantity is positive. The statement of Lemma 3.1 is the
+correct inequality; this correction concerns its printed calculation.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 1 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Remark 3.4 [E:VOL_III_D_SCHEMES:remark-exterior-coefficient-correction]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: remark-exterior-coefficient-correction. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 7 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Remark 3.4 [E:VOL_III_D_SCHEMES:remark-exterior-coefficient-correction]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Nonnegative singular-value sequence: unordered distinct products equal1/n! times ordered-distinct products, bounded by the all-tuples sum. Corrects Simon equation3.2 proof only; rank-one,n=2 witnesses strictness. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Elementary counting correction to Simon (1977), Lemma 3.1 proof, equation (3.2), p. 253. The lemma&#x27;s inequality remains valid; rank-one n=2 gives the strictness witness. Not a correction to the currently qualified scan 064 normalization. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Remark 3.4] Citation check against the source. Compared with the page image of Simon 1977, p. 253: after the factor 1/k! the printed sum (3.2) repeats the index set i_1 &lt; ... &lt; i_k, and the last line has an equality sign where the inequality is meant; the lemma&#x27;s statement (3.1) is right.</li></ul></details></article>
+<h2 id="s-4"><span class="n">4</span> The semifinite determinant, including its zeros</h2>
+<p>We prove Theorem <a class="ref" href="#WB-0038.002">B</a> by normalized
+regularization and the published invertible product law.</p>
+<article class="stmt lemma" id="WB-0038.008"><p class="sh"><a class="num" href="#WB-0038.008">Lemma 4.1</a> <span class="ttl">(Normalized trace-log regularization)</span>. <a class="tag" href="../../t/WB-0038.008/index.html" title="permanent address of this statement">WB-0038.008</a></p><div class="st it">
+<p>For positive bounded <span class="math inline">\(C\)</span> with <span class="math inline">\(C-1\in\mathcal J\)</span>, write
+<span class="math inline">\(\ell(C)=\tau(\log C)\in[-\infty,\infty)\)</span>. This functional is upper
+semicontinuous for trace-norm convergence within this positive set. If
+<span class="math inline">\(D\geq0\)</span>, <span class="math inline">\(D-1\in\mathcal J\)</span>, and <span class="math inline">\(\ell(D)&gt;-\infty\)</span>, then
+<span class="math display">\[\lim_{\epsilon\downarrow0}
+ \ell\left(\frac{C+\epsilon D}{1+\epsilon}\right)=\ell(C).\]</span>
+In particular this holds for <span class="math inline">\(D=1\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0038.002">Theorem B</a>, <a href="#WB-0038.009">Remark 4.2</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-normalized-trace-log]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: lemma-normalized-trace-log. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 8 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-normalized-trace-log]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Positive bounded C with C-1 inJ; ell(C) takes values real or minus infinity and is upper semicontinuous in trace norm. For positive D with D-1 inJ and finite ell(D), normalized C+epsilon D limit recovers ell(C), including minus infinity. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Exact supplied normalized trace-log lemma, with upper semicontinuity, finite-log regularizer and extended value minus infinity. Full proof avoids subtracting an infinite scalar trace. No novelty claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 4.1] Followed: the resolvent estimate (constant 1/delta), the two scalar inequalities, upper semicontinuity, and the lower bound by operator concavity with the normalization kept.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The inequality <span class="math inline">\(\log^+s\leq|s-1|\)</span> makes <span class="math inline">\(\ell(C)\)</span> well defined.
+For <span class="math inline">\(\delta&gt;0\)</span> let <span class="math inline">\(f_\delta(s)=\log((s+\delta)/(1+\delta))\)</span>.
+Then <span class="math inline">\(f_\delta(1)=0\)</span>, <span class="math inline">\(f_\delta(C)\in L^1(\tau)\)</span>, and the resolvent identity
+and the integral formula for the logarithm give
+<span class="math display">\[|\tau(f_\delta(C')-f_\delta(C))|
+ \leq\delta^{-1}\|C'-C\|_1.\]</span>
+Indeed the trace norm of the difference of the two resolvents is at most
+<span class="math inline">\(\|C'-C\|_1(\delta+t)^{-2}\)</span>, whose integral for <span class="math inline">\(t\geq0\)</span> is
+<span class="math inline">\(\delta^{-1}\|C'-C\|_1\)</span>. On <span class="math inline">\(0\leq s\leq1\)</span>, <span class="math inline">\(\log s\leq f_\delta(s)\)</span>;
+on <span class="math inline">\(s\geq1\)</span>,
+<span class="math inline">\(\log s-f_\delta(s)\leq\delta(s-1)\)</span>. Therefore
+<span class="math display">\[\ell(C')\leq\tau(f_\delta(C'))+
+                       \delta\|C'-1\|_1.\]</span>
+For <span class="math inline">\(C_n\to C\)</span> in trace norm, take the upper limit and then let
+<span class="math inline">\(\delta\downarrow0\)</span>. On <span class="math inline">\(s&lt;1\)</span> monotone convergence applies to the negative
+parts of <span class="math inline">\(f_\delta(s)\)</span>; on <span class="math inline">\(s\geq1\)</span> they are dominated by <span class="math inline">\(s-1\)</span>.
+Thus <span class="math inline">\(\tau(f_\delta(C))\to\ell(C)\)</span> and upper semicontinuity follows.</p>
+<p>The operators <span class="math inline">\((C+\epsilon D)/(1+\epsilon)\)</span> converge to <span class="math inline">\(C\)</span> in trace norm,
+giving the upper bound for the asserted limit. If <span class="math inline">\(\ell(C)=-\infty\)</span>, this
+already proves it. Otherwise <span class="math inline">\(\log C\)</span> and <span class="math inline">\(\log D\)</span> are trace integrable.
+Operator concavity of the logarithm, followed by the trace, gives
+<span class="math display">\[\ell\left(\frac{C+\epsilon D}{1+\epsilon}\right)
+ \geq\frac{\ell(C)+\epsilon\ell(D)}{1+\epsilon}.\]</span>
+The same inequality when either operator is not bounded below follows by
+first using <span class="math inline">\((C+\delta1)/(1+\delta)\)</span> and
+<span class="math inline">\((D+\delta1)/(1+\delta)\)</span>; their convex combination is normalized in the
+same way. Each logarithm is then trace integrable, even when <span class="math inline">\(\tau(1)\)</span> is
+infinite, and the spectral limit already proved for <span class="math inline">\(f_\delta\)</span> gives the
+inequality as <span class="math inline">\(\delta\downarrow0\)</span>. No scalar multiple of <span class="math inline">\(\tau(1)\)</span> is
+subtracted. Operator concavity itself follows by integrating operator convexity
+of <span class="math inline">\(X\mapsto(X+t)^{-1}\)</span> in the resolvent formula for <span class="math inline">\(\log X\)</span>; thus it
+applies inside any von Neumann algebra. This supplies the lower bound.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0038.002">B</a>.</em>
+First <span class="math inline">\(A^*A-1\in\mathcal J\)</span> and
+<span class="math inline">\(|A|-1=(A^*A-1)(|A|+1)^{-1}\in\mathcal J\)</span>.
+The scalar inequality <span class="math inline">\(\log^+s\leq|s-1|\)</span> proves the asserted integrability.
+Products remain in <span class="math inline">\(\mathcal D\)</span>.</p>
+<p><em>Adjoints.</em> The polar decomposition identifies the spectral measures
+of <span class="math inline">\(A^*A\)</span> and <span class="math inline">\(AA^*\)</span> away from zero by a partial isometry, which preserves
+<span class="math inline">\(\tau\)</span>. Their kernel projections have finite trace because each is dominated
+by <span class="math inline">\(|A^*A-1|\)</span> or <span class="math inline">\(|AA^*-1|\)</span>, respectively. Writing <span class="math inline">\(A=1+K\)</span> gives
+<span class="math display">\[\tau(A^*A-1)=\tau(K+K^*+K^*K)
+ =\tau(K+K^*+KK^*)=\tau(AA^*-1).\]</span>
+The integrals of <span class="math inline">\(s-1\)</span> over the nonzero spectral parts agree and are
+absolutely convergent. The displayed equality therefore forces the kernel
+traces to agree as well. Integrating <span class="math inline">\(\log s\)</span>, with its allowed infinite
+negative part, proves <span class="math inline">\(\ell(A^*A)=\ell(AA^*)\)</span>. Hence
+<span class="math inline">\(\Delta_\tau(A)=\Delta_\tau(A^*)\)</span>.</p>
+<p><em>Invertible input.</em> On the invertible group of <span class="math inline">\(1+\mathcal J\)</span>,
+the spectral-logarithm formula and multiplicativity are
+<a href="#bib-HKS2018">Hochs et al. (2018, Propositions 7.5–7.6, p. 205)</a>. Their norm on the
+trace ideal is <span class="math inline">\(\|K\|+\|K\|_1\)</span>, so the stated Banach-ideal hypotheses
+apply to the present <span class="math inline">\(\mathcal J\)</span>. We use this known theorem only on
+invertible elements.</p>
+<p><em>One invertible factor.</em> For arbitrary <span class="math inline">\(A\in\mathcal D\)</span> put
+<span class="math inline">\(A_\epsilon=((A^*A+\epsilon1)/(1+\epsilon))^{1/2}\)</span>, a positive invertible
+member of <span class="math inline">\(\mathcal D\)</span>. If <span class="math inline">\(B\)</span> is invertible, then
+<span class="math display">\[|A_\epsilon B|^2
+ =\frac{B^*A^*AB+\epsilon B^*B}{1+\epsilon}.\]</span>
+Apply Lemma <a class="ref" href="#WB-0038.008">4.1</a> with <span class="math inline">\(C=B^*A^*AB\)</span> and <span class="math inline">\(D=B^*B\)</span>;
+its <span class="math inline">\(D\)</span> has finite trace logarithm because it is invertible. The lemma with
+<span class="math inline">\(D=1\)</span> also gives <span class="math inline">\(\Delta_\tau(A_\epsilon)\to\Delta_\tau(A)\)</span>.
+Invertible multiplicativity and these limits prove
+<span class="math inline">\(\Delta_\tau(AB)=\Delta_\tau(A)\Delta_\tau(B)\)</span> for arbitrary <span class="math inline">\(A\)</span> and
+invertible <span class="math inline">\(B\)</span>. Taking adjoints proves the case with the left factor
+invertible.</p>
+<p><em>Zero determinants propagate.</em> If <span class="math inline">\(\ell(B^*B)=-\infty\)</span> and <span class="math inline">\(A\)</span> is
+bounded, put <span class="math inline">\(C=B^*A^*AB\)</span>, <span class="math inline">\(D=B^*B\)</span>, and <span class="math inline">\(c=\max(1,\|A\|^2)\)</span>.
+Then <span class="math inline">\(C\leq cD\)</span>. Let <span class="math inline">\(P=1_{[0,1/(2c)]}(D)\)</span>. Its trace is finite since
+<span class="math inline">\(D-1\in L^1(\tau)\)</span>. The part of <span class="math inline">\(-\log D\)</span> outside <span class="math inline">\(P\)</span> is trace integrable,
+so <span class="math inline">\(\tau(P\log(cD+\eta1)P)\to-\infty\)</span> as <span class="math inline">\(\eta\downarrow0\)</span>.
+Operator monotonicity of the logarithm gives
+<span class="math display">\[\tau(P\log(C+\eta1)P)
+ \leq\tau(P\log(cD+\eta1)P).\]</span>
+If <span class="math inline">\(\log^-C\)</span> had finite trace, the left side would have a finite limit
+by spectral convergence for the finite normal functional
+<span class="math inline">\(X\mapsto\tau(PXP)\)</span>; its positive part is bounded there. This uses
+the compression of <span class="math inline">\(\log(C+\eta1)\)</span>, not the logarithm of a compression.
+The contradiction proves <span class="math inline">\(\ell(C)=-\infty\)</span>.
+Thus <span class="math inline">\(\Delta_\tau(B)=0\)</span> implies <span class="math inline">\(\Delta_\tau(AB)=0\)</span>.</p>
+<p><em>Both factors arbitrary.</em> If <span class="math inline">\(\Delta_\tau(B)=0\)</span>, the preceding
+paragraph proves the desired equality. Otherwise <span class="math inline">\(\ell(B^*B)\)</span> is finite.
+Use the same <span class="math inline">\(A_\epsilon\)</span> and the same identity for <span class="math inline">\(|A_\epsilon B|^2\)</span>.
+The one-invertible-factor case applies to <span class="math inline">\(A_\epsilon B\)</span>, and
+Lemma <a class="ref" href="#WB-0038.008">4.1</a> applies with <span class="math inline">\(D=B^*B\)</span> even though <span class="math inline">\(B\)</span>
+need not be invertible. Taking limits proves multiplicativity. Finally
+<span class="math inline">\(B^*H_0B=(AB)^*(AB)\)</span>, and two applications of multiplicativity, together
+with adjoint symmetry, prove the stated answer to the manuscript’s question.</p>
+<p class="qed">□</p></div>
+<article class="stmt remark" id="WB-0038.009"><p class="sh"><a class="num" href="#WB-0038.009">Remark 4.2</a> <span class="ttl">(A second limiting argument by spectral truncation)</span>. <a class="tag" href="../../t/WB-0038.009/index.html" title="permanent address of this statement">WB-0038.009</a></p><div class="st">
+<p>The noninvertible product law also follows from upper semicontinuity
+and order, using truncation on a finite-trace spectral region. This gives
+another proof of the limiting step, including zero determinants.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0038.008">Lemma 4.1</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 4 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Remark 4.2 [E:VOL_III_D_SCHEMES:remark-spectral-floor-determinant]] Scope: Original event P14-REVIEW-005; original type added_unit_full_expert_review; recorded time 2026-11-30T00:11:11.547408+00:00; exact version f41c63ae6b88b5039772a351ea55a8b74edeb0a753e0cca50e74ef7fac6d3bda. Entire spectral-floor remark and proof; L1/order/USC/negative-infinity cases. Limits: Targeted added unit only; no blind exposure Associated printed scopes: remark-spectral-floor-determinant. Outcome: Proof PASS; regularized-trace pronoun clarification requested. Earlier requests remain earlier findings; final acceptance is the separate publication gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_REVIEW.tsv: event P14-REVIEW-005.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Remark 4.2 [E:VOL_III_D_SCHEMES:remark-spectral-floor-determinant]] Scope: Original event P14-REVIEW-006; original type added_unit_full_newcomer_review; recorded time 2026-11-30T00:11:11.547408+00:00; exact version 82fc848e3ffab5a624a40a24c82a6e13ff053c9c0daccec3b1809abdf45f6bc8. Entire corrected spectral-floor remark and proof reread separately. Limits: Targeted added unit only; not a new whole-paper reading Associated printed scopes: remark-spectral-floor-determinant. Outcome: PASS; corrected finiteness wording and explanatory order confirmed. Earlier requests remain earlier findings; final acceptance is the separate publication gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_REVIEW.tsv: event P14-REVIEW-006.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Remark 4.2 [E:VOL_III_D_SCHEMES:remark-spectral-floor-determinant]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: remark-spectral-floor-determinant. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 9 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Remark 4.2 [E:VOL_III_D_SCHEMES:remark-spectral-floor-determinant]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Alternative proof of the full noninvertible product limit on1+J using normalized-log order, finite-trace low-spectrum projection and spectral floor; includes zero determinants. Uses known invertible law and adjoint invariance, not the separate zero-propagation step. Adjoint-invariance clause of B only; no circular use of the full product law. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Alternative complete spectral-floor proof on 1+J, reconstructed independently from statements alone and then checked source-aware. Uses the known invertible law and only adjoint invariance from Theorem B. No circular reuse of its noninvertible product law or new priority claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Remark 4.2] Followed: order continuity from above, the spectral floor H v eta with its finite-trace projection, the three cases.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For positive <span class="math inline">\(C,D\in1+\J\)</span> with <span class="math inline">\(C\leq D\)</span>, operator monotonicity
+gives <span class="math inline">\(f_\delta(C)\leq f_\delta(D)\)</span>. The traces
+<span class="math inline">\(\tau(f_\delta(C))\)</span> and <span class="math inline">\(\tau(f_\delta(D))\)</span> are finite.
+Passing to the normalized limits proves <span class="math inline">\(\ell(C)\leq\ell(D)\)</span>.
+Consequently, if <span class="math inline">\(C_n\geq C\)</span> and <span class="math inline">\(C_n\to C\)</span> in trace norm, order
+and Lemma <a class="ref" href="#WB-0038.008">4.1</a> give
+<span class="math inline">\(\ell(C_n)\to\ell(C)\)</span>, also when the limit is <span class="math inline">\(-\infty\)</span>.</p>
+<p>Fix positive <span class="math inline">\(H_0\in1+\J\)</span>. For <span class="math inline">\(0&lt;\eta\leq\eta_0&lt;1\)</span> put
+<span class="math inline">\(H_\eta=H_0\vee\eta1\)</span> by spectral calculus and
+<span class="math inline">\(E=1_{[0,\eta_0]}(H_0)\)</span>. Then
+<span class="math display">\[\tau(E)\leq\frac{\|H_0-1\|_1}{1-\eta_0}&lt;\infty,
+ \qquad 0\leq H_\eta-H_0\leq\eta E.\]</span>
+Thus <span class="math inline">\(H_\eta\)</span> is an invertible member of <span class="math inline">\(1+\J\)</span> and converges
+to <span class="math inline">\(H_0\)</span> in trace norm. For every <span class="math inline">\(B\in1+\J\)</span>,
+<span class="math display">\[B^*H_\eta B\geq B^*H_0B,\qquad
+ \|B^*(H_\eta-H_0)B\|_1\leq\|B\|^2\eta\tau(E).\]</span>
+The order-limit observation therefore proves
+<span class="math display">\[\ell(H_\eta)\longrightarrow\ell(H_0),\qquad
+ \ell(B^*H_\eta B)\longrightarrow\ell(B^*H_0B).\]</span>
+If <span class="math inline">\(B\)</span> is invertible, the known invertible product law applied to
+<span class="math inline">\(H_\eta^{1/2}B\)</span> yields
+<span class="math inline">\(\ell(B^*H_\eta B)=\ell(H_\eta)+\ell(B^*B)\)</span>.
+The second term is finite, so the limits prove the product law with
+one arbitrary factor and one invertible factor. Adjoint invariance
+gives the reverse order as well.</p>
+<p>Now <span class="math inline">\(B\)</span> may be arbitrary. The one-invertible-factor result, with
+left factor <span class="math inline">\(H_\eta^{1/2}\)</span>, gives the same logarithmic equality.
+If <span class="math inline">\(\ell(B^*B)=-\infty\)</span>, its right side is <span class="math inline">\(-\infty\)</span> for every
+<span class="math inline">\(\eta\)</span>, and order forces <span class="math inline">\(\ell(B^*H_0B)=-\infty\)</span>. Otherwise the
+finite second term permits passage to the limit. In both cases
+<span class="math display">\[\ell(B^*H_0B)=\ell(H_0)+\ell(B^*B).\]</span>
+All terms belong to <span class="math inline">\(\mathbb R\cup\{-\infty\}\)</span>, where this
+addition is defined. Taking <span class="math inline">\(H_0=A^*A\)</span> and exponentiating half the
+identity proves the full product law. This argument uses the known
+invertible theorem, adjoint invariance, order and upper semicontinuity;
+it does not use the separate zero-propagation paragraph above.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Definitions and limiting arguments that fail</h2>
+<p>These examples explain why the domain and the particular regularization
+in the preceding theorem are necessary.</p>
+<article class="stmt example" id="WB-0038.010"><p class="sh"><a class="num" href="#WB-0038.010">Example 5.1</a> <span class="ttl">(Infinite rearrangement is not multiplicative)</span>. <a class="tag" href="../../t/WB-0038.010/index.html" title="permanent address of this statement">WB-0038.010</a></p><div class="st">
+<p>Let <span class="math inline">\(\M=B(\ell^2(\mathbb N))\)</span> with its ordinary trace, and let <span class="math inline">\(P\)</span> be
+a rank-one projection. Set <span class="math inline">\(A=1-P/2\)</span> and <span class="math inline">\(B=1+P\)</span>. Then <span class="math inline">\(AB=1\)</span>.
+The decreasing generalized singular-value function, defined by
+<span class="math display">\[\mu_t(X)=\inf\{\|X(1-E)\|:E=E^*=E^2,\ \tau(E)\leq t\},\]</span>
+satisfies <span class="math inline">\(\mu_t(A)=1\)</span> for every finite <span class="math inline">\(t\)</span>: the identity on an
+infinite-dimensional complement forces the norm to be at least one.
+For <span class="math inline">\(B\)</span>, it equals two for <span class="math inline">\(0\leq t&lt;1\)</span> and one for <span class="math inline">\(t\geq1\)</span>.
+Thus the literal infinite rearrangement expression gives
+<span class="math display">\[\exp\!\int_0^\infty\log\mu_t(A)\,dt=1,\quad
+ \exp\!\int_0^\infty\log\mu_t(B)\,dt=2,\quad
+ \exp\!\int_0^\infty\log\mu_t(AB)\,dt=1.\]</span>
+Its product law fails even for invertible finite-rank perturbations of
+the identity. The spectral-logarithm values are instead <span class="math inline">\(1/2\)</span>, <span class="math inline">\(2\)</span>
+and <span class="math inline">\(1\)</span>, as is seen on the one-dimensional nonidentity block.
+This refutes the unqualified infinite-trace reading of scans 027–030;
+Theorem <a class="ref" href="#WB-0038.002">B</a> gives the corrected
+scalar determinant on <span class="math inline">\(1+\J\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>4 checks: 2 targeted proof check, 2 used and rechecked in this run</summary><ul><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Example 5.1 [E:VOL_III_D_SCHEMES:example-infinite-rearrangement]] Scope: Original event P14-CREDIT-004; original type primary_reading; original recorded time 2026-11-29T23:47:40.465161+00:00. Fack1983 complete original-paper OCR pp215–228. Limitations: OCR only; no original PDF image inspection. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: example-infinite-rearrangement. Outcome: Function-valued comparison confirmed; positive-cone continuity is narrower. Evidence as recorded: research_cache/paper14/Fack1983_academia.html. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-CREDIT-004.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Example 5.1 [E:VOL_III_D_SCHEMES:example-infinite-rearrangement]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: example-infinite-rearrangement. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 10 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 5.1 [E:VOL_III_D_SCHEMES:example-infinite-rearrangement]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Usual trace on B(l2), rank-one P, A=1-P/2, B=1+P. Generalized singular-value determinant gives1,2,1 and fails multiplication; spectral-log determinant gives1/2,2,1. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Exact supplied rank-one infinite-rearrangement counterexample. Generalized singular-value and spectral-logarithm definitions have different values. Historical computations are not promoted into current checks. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 5.1] Recomputed: AB = 1, the singular-value functions of A and B, the spectral values 1/2, 2 and 1.</li></ul></details></article>
+<article class="stmt example" id="WB-0038.011"><p class="sh"><a class="num" href="#WB-0038.011">Example 5.2</a> <span class="ttl">(A total scalar-plus-compact extension)</span>. <a class="tag" href="../../t/WB-0038.011/index.html" title="permanent address of this statement">WB-0038.011</a></p><div class="st">
+<p>On <span class="math inline">\(\ell^2\)</span>, the spectral-logarithm values of <span class="math inline">\(2\,1\)</span> and
+<span class="math inline">\(\tfrac12\,1\)</span> are <span class="math inline">\(+\infty\)</span> and <span class="math inline">\(0\)</span>, but their product has value one.
+The pair <span class="math inline">\(2\,1,\tfrac14\,1\)</span> has the same two determinant values and
+product value zero. The pair <span class="math inline">\(2\,1,\tfrac34\,1\)</span> has product value
+<span class="math inline">\(+\infty\)</span>. Hence no single-valued rule for <span class="math inline">\(0\cdot\infty\)</span> makes a
+total extended-nonnegative-valued determinant multiplicative while
+agreeing with the spectral logarithm on all positive scalars.
+Moreover, for a rank-one projection <span class="math inline">\(P\)</span>, the operator <span class="math inline">\(2\,1-2P\)</span>
+has both an infinite positive and an infinite
+negative logarithmic integral. Its unregularized trace logarithm is
+undefined. This is an obstruction to the unrestricted scalar domain,
+not to the determinant on <span class="math inline">\(1+\J\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Example 5.2 [E:VOL_III_D_SCHEMES:example-total-scalar-determinant]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: example-total-scalar-determinant. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 11 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 5.2 [E:VOL_III_D_SCHEMES:example-total-scalar-determinant]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Positive scalar multiples of identity on l2 give identical input extended determinant values but product values0,1,infinity; no total multiplicative convention. The rank-one-kernel scalar example has undefined infinity-minus-infinity logarithmic trace. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Exact supplied scalar contradiction to any total extended-valued multiplicative convention preserving spectral-log values; the undefined infinity-minus-infinity example remains explicit. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 5.2] Recomputed: the three products 1, 1/2 and 3/2 against the values +infinity and 0; the two-sided divergence for 2 - 2P.</li></ul></details></article>
+<article class="stmt example" id="WB-0038.012"><p class="sh"><a class="num" href="#WB-0038.012">Example 5.3</a> <span class="ttl">(Trace-norm continuity fails)</span>. <a class="tag" href="../../t/WB-0038.012/index.html" title="permanent address of this statement">WB-0038.012</a></p><div class="st">
+<p>In <span class="math inline">\(L^\infty([0,1])\)</span> with integral trace, let <span class="math inline">\(a_n=e^{-n}\)</span> on
+<span class="math inline">\([0,1/n]\)</span> and <span class="math inline">\(a_n=1\)</span> elsewhere. Every <span class="math inline">\(a_n\)</span> is invertible,
+<span class="math display">\[\|a_n-1\|_1=(1-e^{-n})/n\longrightarrow0,
+ \qquad \Delta(a_n)=e^{-1}\ne1=\Delta(1).\]</span>
+Thus ordinary trace-norm continuity cannot justify the extension in
+scans 028–030. The upper semicontinuity and the specified normalized
+paths of Lemma <a class="ref" href="#WB-0038.008">4.1</a> are the valid substitute.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Example 5.3 [E:VOL_III_D_SCHEMES:example-log-determinant-discontinuity]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: example-log-determinant-discontinuity. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 12 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 5.3 [E:VOL_III_D_SCHEMES:example-log-determinant-discontinuity]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Diffuse finite algebra L-infinity[0,1], a_n=e^-n on[0,1/n] and1 elsewhere: invertible a_n converge to1 in trace norm while determinant is e^-1, refuting continuity. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Explicit diffuse trace-norm discontinuity example. It refutes ordinary trace-norm continuity, not normalized one-sided regularization or every unspecified archival topology. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 5.3] Recomputed: the trace norm (1 - e^-n)/n and the determinant e^-1.</li></ul></details></article>
+<article class="stmt example" id="WB-0038.013"><p class="sh"><a class="num" href="#WB-0038.013">Example 5.4</a> <span class="ttl">(Finite value does not characterize the trace ideal)</span>. <a class="tag" href="../../t/WB-0038.013/index.html" title="permanent address of this statement">WB-0038.013</a></p><div class="st">
+<p>Let <span class="math inline">\(K=-\operatorname{diag}(1/(2n))\)</span> on <span class="math inline">\(\ell^2\)</span>. It is compact,
+<span class="math inline">\(\sum_n1/(2n)=\infty\)</span>, and <span class="math inline">\(1+K\)</span> is positive and invertible. Since
+<span class="math inline">\(\log(1-x)\leq-x\)</span> for <span class="math inline">\(0&lt;x&lt;1\)</span>, its spectral-logarithm determinant
+is zero, a finite value. Its decreasing singular-value function is
+identically one: infinitely many diagonal entries exceed <span class="math inline">\(1-\epsilon\)</span>
+for every <span class="math inline">\(\epsilon&gt;0\)</span>, and no finite-rank projection removes them.
+Thus the infinite rearrangement determinant is one.
+Both readings contradict a claim that a finite determinant alone
+characterizes trace-class compact perturbations; they give distinct
+counterexamples because they evaluate different definitions.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Example 5.4 [E:VOL_III_D_SCHEMES:example-compact-determinant-finiteness]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: example-compact-determinant-finiteness. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 13 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 5.4 [E:VOL_III_D_SCHEMES:example-compact-determinant-finiteness]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. K=-diag(1/(2n)) compact not trace class, I+K positive invertible: spectral-log determinant0 and infinite rearrangement determinant1; both finite values refute their corresponding finiteness converse. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Explicit compact non-trace-class diagonal counterexample; both the zero spectral determinant and the distinct rearrangement value are computed. The particular diagonal sequence differs from the canonical earlier witness, so no whole-statement equality is imposed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 5.4] Recomputed: the divergence of the sum of log(1 - 1/(2n)) and the constant singular-value function.</li></ul></details></article>
+<article class="stmt example" id="WB-0038.014"><p class="sh"><a class="num" href="#WB-0038.014">Example 5.5</a> <span class="ttl">(A corner supremum with an at-most trace constraint)</span>. <a class="tag" href="../../t/WB-0038.014/index.html" title="permanent address of this statement">WB-0038.014</a></p><div class="st">
+<p>Let <span class="math inline">\(\M=L^\infty([0,1])\)</span>, <span class="math inline">\(\tau(1)=1\)</span>, and <span class="math inline">\(A=a1\)</span> for <span class="math inline">\(a&gt;0\)</span>.
+For a projection <span class="math inline">\(E\)</span> of trace <span class="math inline">\(s\)</span>, the determinant in its corner,
+with the restricted unnormalized trace, is <span class="math inline">\(a^s\)</span>; the zero corner
+has determinant one. Consequently, for <span class="math inline">\(0\leq t\leq1\)</span>,
+<span class="math display">\[\sup_{\tau(E)\leq t}\Delta_E(EAE)=\max(1,a^t),
+ \qquad
+ \exp\!\int_0^t\log\mu_s(A)\,ds=a^t.\]</span>
+The first formula follows by maximizing <span class="math inline">\(a^s\)</span> over <span class="math inline">\(0\leq s\leq t\)</span>;
+all such traces occur as interval projections. With <span class="math inline">\(a=1/2\)</span> and
+<span class="math inline">\(t=1\)</span> the two sides are <span class="math inline">\(1\)</span> and <span class="math inline">\(1/2\)</span>. Thus the at-most-trace
+corner formula on scan 031 is false, even for a positive scalar.
+For scan 036’s strict inequality, the supremum is still one when
+<span class="math inline">\(a&lt;1\)</span> and <span class="math inline">\(t&gt;0\)</span>, since projections can have arbitrarily small trace.
+Its continuous-trace qualification therefore does not repair the
+formula. With the exact-trace constraint, the scalar answer is <span class="math inline">\(a^t\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Example 5.5 [E:VOL_III_D_SCHEMES:example-corner-determinant-budget]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: example-corner-determinant-budget. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 14 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 5.5 [E:VOL_III_D_SCHEMES:example-corner-determinant-budget]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Diffuse integral trace on[0,1], scalar a&gt;0 and0&lt;=t&lt;=1: at-most-trace corner supremum max(1,a^t), unlike cutoff determinant a^t. Strict constraint still fails for a&lt;1,t&gt;0; exact-trace scalar answer only. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Explicit diffuse scalar corner-budget counterexample. At-most-trace, strict-trace and exact-trace formulations are distinguished; no broader exact-corner theorem is inferred. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 5.5] Recomputed: max(1, a^t) against a^t, and the strict-inequality variant.</li></ul></details></article>
+<article class="stmt remark" id="WB-0038.015"><p class="sh"><a class="num" href="#WB-0038.015">Remark 5.6</a> <span class="ttl">(Polar decomposition retains a conjugation)</span>. <a class="tag" href="../../t/WB-0038.015/index.html" title="permanent address of this statement">WB-0038.015</a></p><div class="st">
+<p>If <span class="math inline">\(B=UL\)</span> is a polar decomposition, then <span class="math inline">\(B^*H_0B=LU^*H_0UL\)</span>.
+One cannot replace this by <span class="math inline">\(LH_0L\)</span>. For example, take
+<span class="math inline">\(L=1\)</span>, <span class="math inline">\(H_0=\operatorname{diag}(1,2)\)</span> and
+<span class="math inline">\(U=\left(\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}\right)\)</span>.
+The two matrices are <span class="math inline">\(\operatorname{diag}(2,1)\)</span> and
+<span class="math inline">\(\operatorname{diag}(1,2)\)</span>. Their determinants agree, but that
+agreement needs the determinant’s invariance; it does not follow
+from equality of the matrices.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Remark 5.6 [E:VOL_III_D_SCHEMES:remark-polar-congruence]] Scope: Original type proof-review. Complete final printed statement and full proof, all stated hypotheses, boundary cases and exact known inputs Associated printed scopes: remark-polar-congruence. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 15 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Remark 5.6 [E:VOL_III_D_SCHEMES:remark-polar-congruence]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Polar B=UL gives B*H0B=L U*H0 U L; explicit2x2 swap shows replacing by L H0 L is invalid even though determinants agree. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Elementary polar-congruence identity with a two-by-two witness to the omitted conjugation. Determinant equality does not justify equality of the underlying operators. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Remark 5.6] Recomputed with the two permutation matrices.</li></ul></details></article>
+<h2 id="s-6"><span class="n">6</span> A complete deduction from the 1956 foundations</h2>
+<p>We now prove Theorem <a class="ref" href="#WB-0038.003">C</a>, keeping
+its finite-rank estimate, zero-free case and quotient argument explicit.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Use the symmetric multilinear forms <span class="math inline">\(a_n(T_1,\ldots,T_n)\)</span> normalized by
+<span class="math display">\[F_T(z)=\det(1+zT)=\sum_{n\geq0}z^n a_n(T,\ldots,T),
+ \qquad a_1(T)=\operatorname{Tr}T.\]</span>
+The exact printed normalization is <a href="#bib-Groth1956Fredholm">Grothendieck (1956b, Chapter I, §2, p. 328,
+equations (1)–(4))</a>: on rank-one arguments the
+coefficient is <span class="math inline">\(1/n!\)</span> times the determinant of the pairings.
+Chapter I, §1, Proposition 1 and its corollary, p. 327, explicitly say
+that the mixed exterior product vanishes if <span class="math inline">\(k\)</span> arguments equal an
+operator of rank less than <span class="math inline">\(k\)</span>. Chapter II, §2, Proposition 1,
+pp. 346–348, extends the forms continuously to nuclear operators, with
+<span class="math display">\[|a_n(T_1,\ldots,T_n)|\leq\frac1{n!}
+       \prod_{i=1}^n\|T_i\|_1\]</span>
+in the Hilbert case: the constant <span class="math inline">\(k_n\)</span> equals <span class="math inline">\(1\)</span> on p. 348. The
+trace-class and nuclear norms agree by the singular-value expansion.
+Continuity extends the mixed-rank vanishing rule when the other arguments
+are arbitrary trace-class operators.</p>
+<p><em>Minimal exponential type.</em>
+Given <span class="math inline">\(\epsilon&gt;0\)</span>, choose a finite-rank operator <span class="math inline">\(A\)</span> with rank <span class="math inline">\(m\)</span> and
+write <span class="math inline">\(T=A+R\)</span>, where <span class="math inline">\(\|R\|_1&lt;\epsilon/2\)</span>. By multilinearity, all terms
+with more than <span class="math inline">\(m\)</span> copies of <span class="math inline">\(A\)</span> vanish. For <span class="math inline">\(r=|z|\)</span>,
+<span class="math display">\[\begin{aligned}
+ |F_T(z)|
+ &amp;\leq\sum_{n\geq0}\sum_{j=0}^{\min(m,n)}
+   \binom nj\frac{r^n}{n!}\|A\|_1^j\|R\|_1^{n-j} \\
+ &amp;=e^{r\|R\|_1}\sum_{j=0}^{m}\frac{(r\|A\|_1)^j}{j!}
+ \leq C_\epsilon e^{\epsilon r}.
+\end{aligned}\]</span>
+The last step absorbs a fixed polynomial into <span class="math inline">\(e^{\epsilon r/2}\)</span>.
+This obtains minimal exponential type using the printed mixed bound,
+without assuming a spectral trace formula or spectral continuity.</p>
+<p><em>The quasinilpotent case.</em>
+If <span class="math inline">\(\sigma(T)\subseteq\{0\}\)</span>, the determinant zero theorem
+<a href="#bib-Groth1956Fredholm">Grothendieck (1956b, Chapter II, §4, Theorem 2 and corollary, pp. 354–355)</a>
+implies that <span class="math inline">\(F_T\)</span> is zero-free. It has an entire logarithm <span class="math inline">\(h\)</span>, with
+<span class="math inline">\(h(0)=0\)</span> and
+<span class="math display">\[\Re h(z)\leq\epsilon|z|+\log C_\epsilon.\]</span>
+Fix <span class="math inline">\(w\)</span> and a disk of radius <span class="math inline">\(L\)</span> around <span class="math inline">\(w\)</span>. Put
+<span class="math inline">\(B=\epsilon(L+|w|)+\log C_\epsilon\)</span>.
+The elementary derivative bound for an analytic function with real part
+at most <span class="math inline">\(B\)</span> on this disk gives
+<span class="math display">\[|h'(w)|\leq\frac{2}{L}\bigl(B-\Re h(w)\bigr).\]</span>
+For completeness, when <span class="math inline">\(B-\Re h(w)&gt;0\)</span> apply Schwarz’s lemma to
+<span class="math display">\[\frac{(B-h(z))-(B-h(w))}
+      {(B-h(z))+\overline{B-h(w)}};\]</span>
+it maps the disk to the unit disk and vanishes at <span class="math inline">\(w\)</span>. When the real-part
+difference is zero, the maximum principle makes <span class="math inline">\(h\)</span> constant. Let
+<span class="math inline">\(L\to\infty\)</span> and then <span class="math inline">\(\epsilon\downarrow0\)</span>. Thus <span class="math inline">\(h'=0\)</span>, so <span class="math inline">\(F_T=1\)</span>,
+and its linear coefficient gives <span class="math inline">\(\operatorname{Tr}T=0\)</span>.</p>
+<p><em>The general case.</em>
+First reduce to the separable reducing space
+<span class="math inline">\(\overline{\operatorname{ran}T+\operatorname{ran}T^*}\)</span>, on whose
+orthogonal complement <span class="math inline">\(T\)</span> is zero. Let <span class="math inline">\(M\)</span> be the closed span of the
+finite-dimensional primary spaces for all nonzero eigenvalues of <span class="math inline">\(T\)</span>.
+Choose Jordan flags in these spaces, list them successively, and apply
+Gram–Schmidt along the increasing invariant finite-dimensional sums.
+This gives an orthonormal basis of <span class="math inline">\(M\)</span> in which <span class="math inline">\(T|_M\)</span> is triangular,
+with diagonal the nonzero eigenvalues counted algebraically. Since the
+restriction is trace class, its diagonal is absolutely summable, and
+<span class="math display">\[\operatorname{Tr}(T|_M)=\sum_j\lambda_j(T).\]</span>
+No completeness of the generalized eigenvectors in the whole Hilbert
+space has been assumed.</p>
+<p>The quotient operator on <span class="math inline">\(H/M\)</span>, or equivalently the compression <span class="math inline">\(Q\)</span> to
+<span class="math inline">\(M^\perp\)</span>, is compact and has no nonzero spectral value. To verify this,
+if <span class="math inline">\(\lambda\ne0\)</span> lies outside <span class="math inline">\(\sigma(T)\)</span>, the bounded inverse of
+<span class="math inline">\(T-\lambda\)</span> preserves each primary space and hence <span class="math inline">\(M\)</span>, and induces
+an inverse on the quotient. If <span class="math inline">\(\lambda\in\sigma(T)\setminus\{0\}\)</span>,
+the spectral projection of
+<a href="#bib-Groth1956Fredholm">Grothendieck (1956b, Chapter II, §4, Theorem 4, pp. 359–361)</a>
+splits off its finite primary space <span class="math inline">\(E_\lambda\subseteq M\)</span>. On the
+complementary invariant space <span class="math inline">\(N\)</span> the operator <span class="math inline">\(T-\lambda\)</span> is invertible.
+Moreover <span class="math inline">\(M=E_\lambda\oplus(M\cap N)\)</span>, and that inverse preserves the
+closed span <span class="math inline">\(M\cap N\)</span> of the remaining primary spaces. It therefore
+induces an inverse on <span class="math inline">\(N/(M\cap N)\simeq H/M\)</span>. This proves
+<span class="math inline">\(\sigma(Q)\subseteq\{0\}\)</span>.</p>
+<p>The compression <span class="math inline">\(Q\)</span> is trace class, so the preceding case gives
+<span class="math inline">\(\operatorname{Tr}Q=0\)</span>. Taking an orthonormal basis of <span class="math inline">\(M\)</span> followed by
+one of <span class="math inline">\(M^\perp\)</span>, absolute convergence of trace-class diagonals gives
+<span class="math display">\[\operatorname{Tr}T=\operatorname{Tr}(T|_M)+\operatorname{Tr}Q
+                  =\sum_j\lambda_j(T).\]</span>
+This completes the deduction from the printed determinant foundations.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> What the dated printed sources establish</h2>
+<p>The following comparison concerns published occurrences and exact
+proof dependencies. It does not date an undated archival leaf.</p>
+<article class="stmt proposition" id="WB-0038.016"><p class="sh"><a class="num" href="#WB-0038.016">Proposition 7.1</a> <span class="ttl">(Published assertions and sufficient inputs)</span>. <a class="tag" href="../../t/WB-0038.016/index.html" title="permanent address of this statement">WB-0038.016</a></p><div class="st it">
+<p>The 1951 <em>Comptes rendus</em> note announces Hilbert-space genus zero.
+The inspected fourth printing of the memoir copyrighted 1955 states
+both that conclusion and continuity of the unordered eigenvalue list
+in the actual <span class="math inline">\(\ell^1\)</span> metric. Each is sufficient for the trace
+formula. The final text of Bourbaki exposé 91, dated June 1957,
+explicitly states the Hilbert determinant product and extends its
+coefficient identities to trace-class operators. Lidskii’s 1959
+endnote independently points to the memoir. The 1961 trace article
+uses the Hilbert trace formula as an input.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0038.003">Theorem C</a></p><details class="checks" data-pagefind-ignore><summary>19 checks: 2 computation or formal certificate, 2 targeted proof check, 7 used and rechecked in this run, 8 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-CREDIT-001; original type primary_content_comparison; original recorded time 2026-11-29 23:38:50 UTC. Fack1983 pp215–221, especially Remark1.5 and Theorem1.6. Limitations: OCR only; direct publisher403; remainder not read. This imported activity is not a new integrator inspection or rerun. Documentary/context record only; no complete printed theorem is certified by this event. Outcome: Different determinant function; no exact scalar-product overlap established. Evidence as recorded: Public original-paper OCR on Academia; DOI in literature log. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-CREDIT-001.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-METADATA-001; original type metadata_verification; original recorded time 2026-11-29 23:38:50 UTC. Brown1986 chapter exact publication entry. Limitations: Original Section1 not opened. This imported activity is not a new integrator inspection or rerun. Documentary/context record only; no complete printed theorem is certified by this event. Outcome: Metadata confirmed, original mathematical scope unresolved. Evidence as recorded: Purdue official author publication list. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-METADATA-001.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-HISTORY-001; original type primary_reading; original recorded time 2026-11-29T23:47:40.465161+00:00. Groth1951CR full three pages1556–1558 text and images. Limitations: Issue-level collation not performed. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: proposition-trace-publication-evidence. Outcome: Genus-zero announcement; no proof on those pages; presentation/header dates distinguished. Evidence as recorded: research_cache/paper14/Groth1951CR.pdf. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-HISTORY-001.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-HISTORY-002; original type primary_reading; original recorded time 2026-11-29T23:47:40.465161+00:00. Groth1956Erratum117–120 full text and119 image. Limitations: No inference that Weyl proves more than its own text. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: proposition-trace-publication-evidence. Outcome: Removed material and inadequate reference explanation confirmed. Evidence as recorded: research_cache/paper14/Groth1956Erratum.pdf. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-HISTORY-002.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-HISTORY-003; original type primary_reading; original recorded time 2026-11-29T23:47:40.465161+00:00. Bourbaki91 full377–384 text plus377,380,383,384 images. Limitations: March1954 lecture not used to date every sentence. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: proposition-trace-publication-evidence. Outcome: Product24 and finalJune1957 date confirmed. Evidence as recorded: research_cache/paper14/GrothBourbaki91.pdf. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-HISTORY-003.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-COMPUTE-001; original type source_program_rerun; original recorded time 2026-11-29T23:47:40.465161+00:00. geometry_determinant_checks.py entire code and actual run. Limitations: Finite arithmetic only. This imported activity is not a new integrator inspection or rerun. Documentary/context record only; no complete printed theorem is certified by this event. Outcome: PASS. Evidence as recorded: research_cache/paper14/source_determinant_checks_actual.txt. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-COMPUTE-001.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-COMPUTE-002; original type independent_finite_certificate; original recorded time 2026-11-29T23:47:40.465161+00:00. PAPER14_finite_checks.py exact examples. Limitations: No infinite-dimensional or historical inference. This imported activity is not a new integrator inspection or rerun. Documentary/context record only; no complete printed theorem is certified by this event. Outcome: PASS. Evidence as recorded: VOL_III_D_SCHEMES_PAPER14_finite_checks.json. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-COMPUTE-002.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-SOURCE-003; original type canonical_problem_reading; original recorded time 2026-11-29T23:57:32.207395+00:00. MP-SA23-004,-005,-006 and MP-D11-015 complete objects. Limitations: Four of13 filtered problems read; earlier truncated dump not counted. This imported activity is not a new integrator inspection or rerun. Documentary/context record only; no complete printed theorem is certified by this event. Outcome: Exact authorial question loci distinguished; spectral matching remains separate. Evidence as recorded: research_cache/paper14/cote1_canonical_problems.json. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-SOURCE-003.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-HISTORY-005; original type current_catalogue_and_method_reading; original recorded time 2026-11-29T23:57:32.207395+00:00. Montpellier2019 PDFp9 inventoryp34 image; current introduction and complete classification/digitization method. Limitations: No whole-presentation or full-cote image reading. This imported activity is not a new integrator inspection or rerun. Associated printed scopes: proposition-trace-publication-evidence. Outcome: Undated notes distinct from1953 letter; HB numbering archival. Evidence as recorded: Montpellier2019.pdf SHA bf51ff259e99ce6b26dbe1cb408949ba1af8fe865ac4566c46f21dfa0b173508; method SHA02fac2465489bc13a8f8e5cd168ead5acb0addf5ddf8ae1cbbb997e31fee2537. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-HISTORY-005.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-SEARCH-001; original type bounded_literature_search; original recorded time 2026-11-29T23:57:32.207395+00:00. Exact titles, authors, journals, arXiv, ECCC, Hexagon, OpenAI searches recorded in literature log. Limitations: Not exhaustive; no absence or novelty conclusion. This imported activity is not a new integrator inspection or rerun. Documentary/context record only; no complete printed theorem is certified by this event. Outcome: Fack distinction established; Brown remains original-access gate. Evidence as recorded: VOL_III_D_SCHEMES_PAPER14_LITERATURE_LOG.md. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-SEARCH-001.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-CONTEXT-001; original type primary_source_scope_reading; original recorded time 2026-11-29T23:57:32.207395+00:00. Hexagon2610.00180v1 complete main.tex and introduction including main theorem. Limitations: Proof unopened; no theorem dependency. This imported activity is not a new integrator inspection or rerun. Documentary/context record only; no complete printed theorem is certified by this event. Outcome: Finite tracial-state semicircular variational formula; distinct scope. Evidence as recorded: research_cache/paper14/Hexagon2610.00180v1; source SHA01b6a97eaa0dc1c0ac463d1f8a046d7a73a457eb47f2a2694283d8c33c3af6ff. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-CONTEXT-001.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-CONTEXT-002; original type primary_documentation_reading; original recorded time 2026-11-29T23:57:32.207395+00:00. OpenAI official mathematics lean/docs/197.md all36 rendered lines. Limitations: No Lean proof inspection or rerun; contextual only. This imported activity is not a new integrator inspection or rerun. Documentary/context record only; no complete printed theorem is certified by this event. Outcome: Formalization scope and omitted spectral bridge recorded. Evidence as recorded: https://github.com/openai/math/blob/main/lean/docs/197.md. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-CONTEXT-002.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-ACCESS-001; original type retrieval_boundary; original recorded time 2026-11-29T23:57:32.207395+00:00. Weyl1949 original pp408–411. Limitations: No original statement/proof inspection; no challenge bypass. This imported activity is not a new integrator inspection or rerun. Documentary/context record only; no complete printed theorem is certified by this event. Outcome: Metadata verified; original inaccessible via tested PMC EuropePMC PNAS routes. Evidence as recorded: DOI10.1073/pnas.35.7.408; research_cache/paper14/WeylPMC.html. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_SOURCE_CREDIT.tsv: event P14-ACCESS-001.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-REVIEW-002; original type complete_bibliography_reading; recorded time 2026-11-30T00:01:02.718527+00:00; exact version e0014cb84067fe6e1b07d6820ecae1806ed165790fc4122d2abea5817071c97d. All16 bibliographic entries. Limits: Parent source inspections not claimed as own; final PDF still unread Documentary/context record only; no complete printed theorem is certified by this event. Outcome: Credit and source scopes checked. Earlier requests remain earlier findings; final acceptance is the separate publication gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_REVIEW.tsv: event P14-REVIEW-002.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original event P14-REVIEW-003; original type targeted_expert_confirmation; recorded time 2026-11-30T00:02:55.677565+00:00; exact version d405484584a64d72b71875faa3b420c5767a6bf0953369ff150e03c0401b6bcc. Four correction sites plus Simon locator and catalogue citation. Limits: Whole initial pass preserved separately Documentary/context record only; no complete printed theorem is certified by this event. Outcome: PASS; no mathematical scope change. Earlier requests remain earlier findings; final acceptance is the separate publication gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_CHECKS_PAPER14_REVIEW.tsv: event P14-REVIEW-003.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Original type source-comparison. Complete printed historical proposition and deduction, at the exact original passages/readings in root and source-auditor records; no whole-book or first-printing claim Associated printed scopes: proposition-trace-publication-evidence. Outcome: PASS at precisely the stated scope; source-aware root reading, not blind reconstruction. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_14_root_checks.tsv: row 16 ; checks/records/VOL_III_D_SCHEMES_14_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Full final printed statement and proof/citation passage read for exact scope, source identity and dependency mapping. Exact1951 announcement, inspected1966 fourth-printing sufficient genus-zero/l1 assertions, June1957 final Bourbaki text,1959 Lidskii pointer and1961 input. Restricted passage comparisons; no individual-leaf date, first-printing collation, whole-book absence or original Weyl verification. Outcome: Exact statement/proof locators and source SHA confirmed; source-aware mapping review, not a new primary-source opening, blind proof or page inspection. Exact-passage historical comparison: 1951 announcement, inspected 1966 fourth printing of the memoir copyrighted 1955, June 1957 final Bourbaki text, Lidskii 1959 endnote and 1961 input. No whole-book absence, original Weyl proof verification, leaf date or first-printing claim. Undated trace leaves in the Grothendieck archive; individual-leaf dating and first-printing collation remain unresolved. No working-hand or priority attribution is inferred from a folder date or a mathematical reconstruction. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_identity_review.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-trace-publication-evidence]] Scope: Read ITEM_FORMAT sections 3–4 and 6 and checked all thirty-three source identities against the complete supplied placement table. Operator theory, entire functions and historical comparisons are outside the AG native-unit requirement. Outcome: Zero placement matches. Sixteen printed entries and crosswalk rows; no native Stacks units, no Stacks-home rows and no fabricated relation=none. Blank crosswalk fields are deliberate. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper14_format_scope.json ; source/format/ITEM_FORMAT.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 7.1] The implications followed; its readings of the printed sources are the run&#x27;s (the sources were not reopened for this check).</li></ul></details></article>
+<div class="proof">
+<p><em>Source comparison and the precise implications.</em>
+The last paragraph of §1 on p. 1557 of
+<a href="#bib-Groth1951CR">Grothendieck (1951)</a> asserts genus at most one in general and genus
+zero on a Hilbert space, with a detailed exposition promised elsewhere.
+No normality condition is imposed. The three-page note does not give
+the Hilbert genus-zero proof. Its first-page presentation footnote
+records 3 December 1951.</p>
+<p>In <a href="#bib-GrothPTT1955">Grothendieck (1955, Chapter II, §1, no. 4, p. 13)</a>, the expansion
+<span class="math inline">\(\det(1-zu)=1-z\Tr u+\cdots\)</span>, the zero-eigenvalue correspondence
+with multiplicities, and Hilbert genus zero for Schatten exponent
+<span class="math inline">\(p\leq1\)</span> are all explicit. Their combination gives the product and
+trace identities by comparing the coefficient of <span class="math inline">\(z\)</span>. The inspected
+copy identifies itself as the fourth printing, 1966, with copyright
+1955; it is not a collation of the first printing.</p>
+<p>Remark 4, pp. 20–22, distinguishes <span class="math inline">\(\Sigma_{(p)}\)</span>, unordered
+<span class="math inline">\(p\)</span>-summable sequences, from <span class="math inline">\(\Sigma_{[p]}\)</span>, the intersection of
+<span class="math inline">\(\Sigma_{(q)}\)</span> for <span class="math inline">\(q&gt;p\)</span>. Its Hilbert continuity assertion has target
+<span class="math inline">\(\Sigma_{(p)}\)</span> and includes <span class="math inline">\(p=1\)</span>. Write
+<span class="math display">\[d_1(\alpha,\beta)=\inf\sum_j|\alpha_j-\beta_j|,\]</span>
+where the infimum runs over enumerations padded with zeros. For any
+two absolutely summable lists,
+<span class="math inline">\(|\sum\alpha_j-\sum\beta_j|\leq d_1(\alpha,\beta)\)</span>.
+If <span class="math inline">\(T_n\)</span> are finite-rank and converge to <span class="math inline">\(T\)</span> in trace norm, the
+asserted spectral continuity gives
+<span class="math display">\[\sum_j\lambda_j(T_n)\longrightarrow\sum_j\lambda_j(T).\]</span>
+The finite-rank trace formula and continuity of the trace give the
+claimed identity. This is an explicit deduction from the memoir’s
+assertion. Remark 4 reduces a Banach-space result to that Hilbert
+assertion and does not prove the latter in that paragraph.</p>
+<p>The dependencies in the cited no. 4 are clear: the corollary on p. 14
+invokes the Hilbert assertion recalled on p. 13; Proposition 1,
+pp. 14–16, reduces compositions to it; Theorem 4, pp. 16–19,
+obtains the general <span class="math inline">\(2/3\)</span>-summability theorem. The canonical product
+on p. 18 still has a linear exponential involving the nuclear trace.
+It does not remove that factor for every trace-class Hilbert operator.
+The question on p. 20 concerns the general Banach-space situation.
+These observations concern these exact passages, not an assertion that
+every page of every printing has been collated.</p>
+<p>Bourbaki exposé 91 defines Fredholm operators by the completed
+projective tensor product in §2, p. 380, hence by the trace ideal
+in the Hilbert case. In §4(c), formula (24), p. 383, it explicitly
+states the genus-zero product and then extends coefficient identities
+(10), p. 378, to this case (<a href="#bib-GrothBourbaki91">Grothendieck, 1954</a>). The first such
+identity is the trace formula. Its opening page dates the lecture to
+March 1954, whereas the final page bears June 1957. The inspected
+text therefore supports the dated final assertion; it does not date
+every sentence to the earlier lecture.</p>
+<p>The 1956 erratum explains that Hilbert eigenvalue results intended
+for the Fredholm paper were removed after Grothendieck considered
+them essentially contained in Weyl’s paper, leaving references in
+the memoir inadequate (<a href="#bib-Groth1956Erratum">Grothendieck, 1956a</a>, p. 119). The
+coefficient and zero-theorem passages used in
+Theorem <a class="ref" href="#WB-0038.003">C</a> supply its
+hypotheses. The finite-rank-tail, zero-free-logarithm and global
+quotient deduction given here are not printed in those passages.</p>
+<p>Lidskii’s original final paragraph and footnote refer to Weyl’s
+1949 result and to Grothendieck’s memoir, listed as references 11
+and 12 (<a href="#bib-Lidskii1959">Lidskii, 1959</a>, p. 487). Lidskii says that he learned
+these facts after preparing the paper for press. The receipt line,
+23 November 1958, does not therefore date the later endnote. This
+is a contemporary pointer to the memoir, not evidence that a
+particular proof or a particular Montpellier leaf had been printed.</p>
+<p>Finally <a href="#bib-GrothTrace1961">Grothendieck (1961, Proposition (2), remark (a), p. 142)</a>
+uses both the absolute summability and trace identity for a nuclear
+Hilbert-space operator. Factorization through Hilbert space then
+answers Sikorski’s cyclic triple-trace question. The article records
+receipt on 20 June 1960. Its reference to Cartier’s February 1961
+Bourbaki lecture is expressly an addition during proof correction.
+Neither date identifies the older trace leaves.</p>
+<p class="qed">□</p></div>
+<p>The metric <em>Résumé</em> gives a different set of Hilbert-space
+statements. Its §3, no. 6, p. 53 defines <span class="math inline">\(\rho_i(u)\)</span> using
+<span class="math inline">\((u^*u)^{1/2}\)</span>. Theorem 5, p. 54 characterizes nuclear
+<em>Hermitian</em> operators by summable eigenvalues and treats a
+general <span class="math inline">\(u\)</span> through its positive modulus. The following
+Hilbert–Schmidt identities and final note 8 bis, p. 77 concern
+singular values and duality (<a href="#bib-GrothMetricResume">Grothendieck, 1996</a>).
+These particular passages do not prove the trace-eigenvalue formula
+for an arbitrary nonnormal operator.</p>
+<h2 id="s-8"><span class="n">8</span> What remains open</h2>
+<p>The mathematical product laws above have the stated domains. An
+unrestricted determinant on every scalar-plus-compact operator,
+agreeing with the spectral-logarithm values, is refuted by
+Example <a class="ref" href="#WB-0038.011">5.2</a>. Ordinary trace-norm
+continuity is refuted by
+Example <a class="ref" href="#WB-0038.012">5.3</a>. These are
+settled obstructions, not limiting steps left implicit in the proof.</p>
+<p>The remaining archival question is the date and circulation of the
+particular <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/1/">cote 1</a> trace leaves. The inventory describes undated
+mathematical notes and a letter dated 1953
+(<a href="#bib-MontpellierCatalogue2019">Université de Montpellier, 2019</a>, presentation p. 9, inventory p. 34).
+The folder’s date does not date each note. The mathematical arguments,
+the 1951 announcement, the later
+memoir printing and Lidskii’s contemporary pointer do not supply the
+missing identification. A dated original witness identifying these
+leaves, or an independently dated copy of their argument, is needed.
+Likewise, exact claims about first-printing wording require collation
+of that printing. No priority conclusion follows from the evidence
+proved here.</p>
+<h3 id="s-method">Method</h3>
+<p>The mathematics and text are AI-produced by GPT-6 Astra (OpenAI),
+ChatGPT Pro mode, on 29–30 November 2026. The main mathematical statements were
+separately reconstructed from statements alone by the same model,
+and the source comparisons and complete proofs received further
+same-model review. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page, and
+compared the statement of the invertible determinant theorem with its arXiv source and the calculation in Simon’s
+Lemma 3.1 with the printed page. Version 2 (2 December 2026) adds the references to Brown and to Azamov
+and the sentences about them; Section 1.7 of Azamov’s thesis was opened, Brown’s paper was not. No statement or
+proof is changed. No human or formal verification is claimed.
+The original text is dedicated to the public domain under CC0 1.0.
+The <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">Schemes and Moduli Workbench</a> holds the
+finite determinant checks, source-verification records and proof-check
+events. The <a href="https://github.com/KokunoYumeto/mathematics-workbenches">permanent records directory</a> identifies
+their publication records. External source texts are cited and are
+not redistributed with this paper.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-Azamov2008"><span class="lab">[Azamov, 2008]</span>Nurulla Azamov.
+<em>Spectral shift function in von Neumann algebras</em>.
+PhD thesis, Flinders University, 2008.
+<a href="https://theses.flinders.edu.au/view/0227a48c-074d-4a1c-90fd-d0af44fa0c98/1" class="uri">https://theses.flinders.edu.au/view/0227a48c-074d-4a1c-90fd-d0af44fa0c98/1</a>.</li><li id="bib-Brown1986"><span class="lab">[Brown, 1986]</span>L. G. Brown.
+Lidskii’s theorem in the type II case.
+In <em>Geometric methods in operator algebras (Kyoto, 1983)</em>, Pitman Research
+Notes in Mathematics 123, pages 1–35. Longman, 1986.</li><li id="bib-deLaHarpe2013"><span class="lab">[de la Harpe, 2013]</span>Pierre de la Harpe.
+The Fuglede–Kadison determinant, theme and variations.
+<em>Proceedings of the National Academy of Sciences of the United
+States of America</em>, 110 (40): 15864–15877, 2013.
+<a href="https://doi.org/10.1073/pnas.1202059110">doi:10.1073/pnas.1202059110</a>.
+URL <a href="https://arxiv.org/abs/1107.1059" class="uri">https://arxiv.org/abs/1107.1059</a>.</li><li id="bib-Fack1983"><span class="lab">[Fack, 1983]</span>Thierry Fack.
+Proof of the conjecture of A. Grothendieck on the
+Fuglede–Kadison determinant.
+<em>Journal of Functional Analysis</em>, 50 (2):
+215–228, 1983.
+<a href="https://doi.org/10.1016/0022-1236(83)90068-X">doi:10.1016/0022-1236(83)90068-X</a>.
+URL
+<a href="https://www.academia.edu/23652640/Proof_of_the_conjecture_of_A_Grothendieck_on_the_Fuglede_Kadison_determinant" class="uri">https://www.academia.edu/23652640/Proof_of_the_conjecture_of_A_Grothendieck_on_the_Fuglede_Kadison_determinant</a>.
+Read in the text of the paper hosted at the linked page.</li><li id="bib-Groth1951CR"><span class="lab">[Grothendieck, 1951]</span>Alexander Grothendieck.
+Sur une notion de produit tensoriel topologique d’espaces vectoriels
+topologiques, et une classe remarquable d’espaces vectoriels liée à
+cette notion.
+<em>Comptes rendus de l’Académie des sciences de Paris</em>,
+233: 1556–1558, 1951.
+URL
+<a href="https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/AG/AG-5.pdf" class="uri">https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/AG/AG-5.pdf</a>.</li><li id="bib-GrothBourbaki91"><span class="lab">[Grothendieck, 1954]</span>Alexander Grothendieck.
+La théorie de Fredholm.
+In <em>Séminaire Bourbaki, années
+1951/52–1952/53–1953/54, exposés 50–100</em>, number 2 in Séminaire
+Bourbaki, pages 377–384. Société mathématique de France, 1954.
+URL <a href="https://www.numdam.org/article/SB_1951-1954__2__377_0.pdf" class="uri">https://www.numdam.org/article/SB_1951-1954__2__377_0.pdf</a>.
+Lecture of March 1954; the printed text is dated June 1957.</li><li id="bib-GrothPTT1955"><span class="lab">[Grothendieck, 1955]</span>Alexander Grothendieck.
+<em>Produits tensoriels topologiques et espaces nucléaires</em>.
+Number 16 in Memoirs of the American Mathematical Society. American
+Mathematical Society, 1955.
+URL
+<a href="https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/PTT.pdf" class="uri">https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/PTT.pdf</a>.
+Cited from the fourth printing, 1966.</li><li id="bib-Groth1956Erratum"><span class="lab">[Grothendieck, 1956a]</span>Alexander Grothendieck.
+Erratum au mémoire: Produits tensoriels topologiques et espaces
+nucléaires.
+<em>Annales de l’Institut Fourier</em>, 6: 117–120,
+1956a.
+URL <a href="https://www.numdam.org/article/AIF_1956__6__117_0.pdf" class="uri">https://www.numdam.org/article/AIF_1956__6__117_0.pdf</a>.</li><li id="bib-Groth1956Fredholm"><span class="lab">[Grothendieck, 1956b]</span>Alexander Grothendieck.
+La théorie de Fredholm.
+<em>Bulletin de la Société Mathématique de France</em>,
+84: 319–384, 1956b.
+<a href="https://doi.org/10.24033/bsmf.1476">doi:10.24033/bsmf.1476</a>.
+URL <a href="https://www.numdam.org/article/BSMF_1956__84__319_0.pdf" class="uri">https://www.numdam.org/article/BSMF_1956__84__319_0.pdf</a>.</li><li id="bib-GrothTrace1961"><span class="lab">[Grothendieck, 1961]</span>Alexander Grothendieck.
+The trace of certain operators.
+<em>Studia Mathematica</em>, 20 (2): 141–143, 1961.
+<a href="https://doi.org/10.4064/sm-20-2-141-143">doi:10.4064/sm-20-2-141-143</a>.
+URL
+<a href="https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/AG/AG-Trace-ope.pdf" class="uri">https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/AG/AG-Trace-ope.pdf</a>.</li><li id="bib-GrothMetricResume"><span class="lab">[Grothendieck, 1996]</span>Alexander Grothendieck.
+Résumé de la théorie métrique des produits tensoriels
+topologiques.
+<em>Resenhas do Instituto de Matemática e Estatística da
+Universidade de São Paulo</em>, 2 (4): 401–481, 1996.
+<a href="https://doi.org/10.11606/resimeusp.v2i4.74836">doi:10.11606/resimeusp.v2i4.74836</a>.
+URL
+<a href="https://revistas.usp.br/resenhasimeusp/article/download/74836/78406" class="uri">https://revistas.usp.br/resenhasimeusp/article/download/74836/78406</a>.
+Facsimile with the original pagination; cited by its pages.</li><li id="bib-ArchiveTrace"><span class="lab">[Grothendieck, n.d.]</span>Alexander Grothendieck.
+Montpellier archive, cote 1: trace and determinant notes.
+Université de Montpellier, undated manuscript, n.d.
+URL <a href="https://grothendieck.umontpellier.fr/1.pdf" class="uri">https://grothendieck.umontpellier.fr/1.pdf</a>.</li><li id="bib-HKS2018"><span class="lab">[Hochs et al., 2018]</span>Peter Hochs, Jens Kaad, and André Schemaitat.
+Algebraic K-theory and a semifinite Fuglede–Kadison determinant.
+<em>Annals of K-Theory</em>, 3 (2): 193–206, 2018.
+<a href="https://doi.org/10.2140/akt.2018.3.193">doi:10.2140/akt.2018.3.193</a>.
+URL <a href="https://doi.org/10.2140/akt.2018.3.193" class="uri">https://doi.org/10.2140/akt.2018.3.193</a>.</li><li id="bib-Lidskii1959"><span class="lab">[Lidskii, 1959]</span>Viktor Borisovich Lidskii.
+Nesamosopryazhennye operatory, imeyushchie sled [non-selfadjoint
+operators having a trace].
+<em>Doklady Akademii Nauk SSSR</em>, 125 (3):
+485–487, 1959.
+URL
+<a href="https://archive.org/download/rossiiskaya-akademiya-nauk-doklady_1959-03-21_125_3/rossiiskaya-akademiya-nauk-doklady_1959-03-21_125_3.pdf" class="uri">https://archive.org/download/rossiiskaya-akademiya-nauk-doklady_1959-03-21_125_3/rossiiskaya-akademiya-nauk-doklady_1959-03-21_125_3.pdf</a>.</li><li id="bib-OpenAI2026Determinant"><span class="lab">[OpenAI, 2026]</span>OpenAI.
+Determinant-conjecture formalization: problem 197.
+OpenAI mathematics repository, explanatory note, 2026.
+URL <a href="https://github.com/openai/math/blob/main/lean/docs/197.md" class="uri">https://github.com/openai/math/blob/main/lean/docs/197.md</a>.</li><li id="bib-Simon1977"><span class="lab">[Simon, 1977]</span>Barry Simon.
+Notes on infinite determinants of Hilbert space operators.
+<em>Advances in Mathematics</em>, 24: 244–273, 1977.
+<a href="https://doi.org/10.1016/0001-8708(77)90057-3">doi:10.1016/0001-8708(77)90057-3</a>.
+URL <a href="https://math.caltech.edu/SimonPapers/74.pdf" class="uri">https://math.caltech.edu/SimonPapers/74.pdf</a>.</li><li id="bib-MontpellierCatalogue2019"><span class="lab">[Université de Montpellier, 2019]</span>Université de Montpellier.
+Retour d’expérience sur le traitement du fonds d’archives
+d’Alexander Grothendieck, November 2019.
+URL
+<a href="https://www.cirm-math.fr/RepOrga/2095/Slides/DIAPORAMA_V2_RNBM_Groth_nov19.pptx.pdf" class="uri">https://www.cirm-math.fr/RepOrga/2095/Slides/DIAPORAMA_V2_RNBM_Groth_nov19.pptx.pdf</a>.</li><li id="bib-Yin2026"><span class="lab">[Yin, 2026]</span>Sheng Yin.
+A variational formula for affine semicircular determinants.
+Hexagon 2610.00180v1, October 2026.
+URL <a href="https://hexagonmath.org/2610.00180v1" class="uri">https://hexagonmath.org/2610.00180v1</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

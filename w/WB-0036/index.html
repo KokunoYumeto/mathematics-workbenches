@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cohen lifting for Noetherian adic algebras, after Grothendieck | Mathematics workbenches</title><meta name="description" content="Grothendieck’s Montpellier draft asks whether a complete formally smooth Noetherian algebra can be lifted across a square-zero extension of its base. His published EGA theorem treats complete local rings. We prove the general Noetherian adic assertion, with no locality or finite-type assumption: a f"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "Ext": "\\operatorname{Ext}", "Tor": "\\operatorname{Tor}", "Der": "\\operatorname{Der}", "QQ": "\\mathbf Q", "ZZ": "\\mathbf Z"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0036</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Cohen lifting for Noetherian adic algebras,
+after Grothendieck</h1><p class="sub">Cohomology and motives IV: schemes, VII</p><p class="meta">WB-0036 · <a href="https://hexagonmath.org/2611.01485">hexagon:2611.01485</a> · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0036/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Grothendieck’s Montpellier draft asks whether a complete formally smooth
+Noetherian algebra can be lifted across a square-zero extension of its
+base. His published EGA theorem treats complete local rings. We prove
+the general Noetherian adic assertion, with no locality or finite-type
+assumption: a flat complete lift exists, its isomorphism class is unique,
+and its automorphisms are derivations into the infinitesimal kernel.
+Both topological formal projectivity and the stronger projective-quotient
+condition are preserved. The essential calculation places the cotangent
+complex in projective degree zero on every adic quotient; finite complete
+coefficient modules then have no positive obstruction groups.
+We also separate the two module conditions relevant to the draft, correct a source–target
+error in its comparison theorem, and identify its established local
+specializations.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Grothendieck’s Cohen-lifting question</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> The cotangent complex on adic quotients</a></li><li><a href="#s-4"><span class="n">4</span> Vanishing of the finite complete obstruction groups</a></li><li><a href="#s-5"><span class="n">5</span> Preserving the topological module conditions</a></li><li><a href="#s-6"><span class="n">6</span> Existence, uniqueness and automorphisms</a></li><li><a href="#s-7"><span class="n">7</span> The comparison statements in the archive</a></li><li><a href="#s-method-and-records">Method and records</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0036.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 15 checks: 5 targeted proof check, 8 used and rechecked in this run, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-14; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Entire root_A3.tex A14 statement and proof; corresponding Paper VII lemma [Original event type: proof-review; source exposure and actor retained.]. Outcome: After-exposure review passes. Projectivity allows arbitrary rank; localization/completion comparison is Tor independent; Neeman applies to the unbounded cone over a Noetherian quotient. Completeness of B is not inserted. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER07_ADIC_COHEN_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-14; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Blickle-Fink arXiv2501.09437v1 Theorem2.10 and conventions; Neeman1992 Lemmas2.9-2.12 and printedp527; Stacks07PM/07ED/08QQ/08QX/08SF [Original event type: source-comparison; source exposure and actor retained.]. Outcome: Exact primary units opened. BF2.10 is general Noetherian, not F-finite-only; its attribution to Andre is retained. Neeman permits arbitrary complexes. Original Andre book not opened by this reviewer. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER07_ADIC_COHEN_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-15; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: root_A3.tex97-126; Paper VII complete finite coefficient lemma [Original event type: proof-review; source exposure and actor retained.]. Outcome: Full proof passes: finite modules are complete, derived Hom preserves derived limits as right adjoint, and the countable Hom tower is surjective by projectivity at the next adic level. No compactness assertion. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER07_ADIC_COHEN_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-15; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Stacks00MA/00MB and091D, including Rlim module-system setup [Original event type: source-comparison; source exposure and actor retained.]. Outcome: Complete cited units opened. Exact completion is finite-module and Noetherian; countable Mittag-Leffler is sufficient. Removing completeness is not justified. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER07_ADIC_COHEN_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-16; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: root_A3.tex260-380; full Paper VII Theorem A and proof [Original event type: proof-review; source exposure and actor retained.]. Outcome: After-exposure full proof passes for nonlocal Noetherian square-zero bases: finite obstruction kernel, specified base-kernel map, flatness, Noetherianness, completeness, adic smoothness, specified reduction, isomorphism classes and derivation automorphisms. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER07_ADIC_COHEN_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-16; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Stacks08SP full preceding setup and theorem proof;051C full proof;07NP and07NQ full proofs [Original event type: source-comparison; source exposure and actor retained.]. Outcome: The map I to I tensor B0 is exactly part of the deformation setup. Tor1 vanishing gives flatness. Local adic smoothness implies flatness without a residue-separability assumption. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER07_ADIC_COHEN_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-16; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete 908-line Paper VII source0c8af266e683e4c8f4afde96a86f93964fbe3e9ac9a308417184f089214ba3ec through bibliography; later additions targeted [Original event type: expert-reading; source exposure and actor retained.]. Outcome: No mathematical gap found. Scope includes both main theorems, all lemmas/examples/corollaries, credit and boundary discussion. Fresh bibliography later read after new entries compiled. After-exposure reading, not blind reproof. Final candidate e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6: all subsequent notation/disclosure changes targeted and confirmed; gate passes. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER07_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-16; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Separate complete rereading of Paper VII; started0c8af266 then ending ranges9b4f8c8 with targeted changed passages and later8ef4ad additions [Original event type: newcomer-reading; source exposure and actor retained.]. Outcome: Argument order and definitions pass. Requested exact pseudo-finite-type terminology, explicit quotient completeness/Jacobson radical/right-adjoint explanation, and accurate historical module wording; applied and checked. Version changes transparently recorded. Final candidate e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6: all subsequent notation/disclosure changes targeted and confirmed; gate passes. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER07_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-14; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statements, inherited contexts, every substantive clause and the precise current-paper scope compared. This is a source-exposed comparison, not a historical stamp promoted to a new proof. Outcome: Both statements assume Noetherian R and B, discrete R, arbitrary J-adic topology on B, and topological formal smoothness. Neither assumes completeness or finite generation of the projective differential quotient. The full original proof and current proof were read; the derived-fibre argument uses Noetherian unbounded residue detection, not a finite-generation Nakayama argument. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-15; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statements, inherited contexts, every substantive clause and the precise current-paper scope compared. This is a source-exposed comparison, not a historical stamp promoted to a new proof. Outcome: The added hypotheses are completeness and separation of B for J, and finiteness of N as a B-module. Every positive Ext vanishes. The original and new arguments both identify the derived inverse limit and check surjectivity of its Hom transition maps. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-16; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statements, inherited contexts, every substantive clause and the precise current-paper scope compared. This is a source-exposed comparison, not a historical stamp promoted to a new proof. Outcome: Full comparison retains square-zero kernel, Noetherian rings, specified reduction, completeness for the inverse-image ideal, flatness, topological formal smoothness, both separate module conditions, uniqueness of isomorphism class, and the additive derivation automorphism group. It asserts neither a unique isomorphism nor lifting over an arbitrary infinite adic base tower. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:POLISH_ALGEBRAIC_GEOMETRY:thm:adic@workbench_papers_paper_04_main; earlier records of a run of ours, unpublished: an earlier draft&#x27;s adic lifting statement]] Scope: Full available source statements, inherited contexts, every substantive clause and the precise current-paper scope compared. This is a source-exposed comparison, not a historical stamp promoted to a new proof. Outcome: The complete paper04 ledger statement has exactly the same quantifiers, specified reduction, derivation automorphisms and both module-preservation clauses. Its full statement was read at S08:15931-15954. The original physical Polish proof is not available in this source cache and is not claimed freshly read. The unrelated thm:adic@main and its erroneous SA17 crosswalk are excluded. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:SA23-127; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier that this paper settles]] Scope: Full available source statements, inherited contexts, every substantive clause and the precise current-paper scope compared. This is a source-exposed comparison, not a historical stamp promoted to a new proof. Outcome: Both specify A=B=Q[epsilon]/epsilon^2, I=(epsilon), C=Q, the quotient map, identity reduction, and nonzero kernel. The new proof explicitly verifies completeness, closed ideals, source flatness/formal smoothness, and both candidate module conditions. The source/target replacement remains a separate mathematical repair and not a claim about missing ink. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (1,980 works): nothing on Cohen lifting, square-zero lifts of adic algebras or formal projectivity besides papers I and VIII of this series, which treat other questions.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [the paper as a whole: its EGA citations] Citation check against the source. Checked against our French edition of EGA IV, part 1, with pages: 19.8.1 (pp. 109-110), Cohen algebras (B complete, flat over A, B tensor_A k a field separable over k); 19.2.1 and 19.2.3 (p. 78); 19.7.2 (pp. 108-109): A Noetherian local, J in the maximal ideal, B_0 complete Noetherian local and formally smooth over A/J, then a complete Noetherian local flat lift exists, unique up to A-isomorphism, with no residue-separability hypothesis; 19.7.3 (p. 109) leaves existence open without completeness (&#x27;Nous ignorons&#x27;); 19.2.5 (p. 79) as cited. Right as cited; no change.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Grothendieck’s Cohen-lifting question</h2>
+<p>This seventh paper develops the commutative-algebra part of the volume,
+passing from formal smoothness to infinitesimal lifting of complete
+adic algebras.
+In <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c22">cote 22, scan 014</a>, Grothendieck reduces the existence of a Cohen
+algebra with prescribed reduction to a square-zero extension of a
+Noetherian base, and says that he does not know whether a solution
+always exists (<a href="#bib-Grothendieck22">Grothendieck, nd</a>). Definition 4.7 on scan 013
+uses complete Noetherian adic algebras, a topological module condition
+called <span class="math inline">\(P\)</span>, and formal smoothness. It imposes neither locality nor
+finite type. The later EGA definition of a Cohen algebra is narrower:
+it concerns flat complete local algebras whose closed fibre is a
+separable field extension of the residue field of the base
+(<a href="#bib-EGAIVone">Grothendieck and Dieudonné, 1964</a>, <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.8.1).
+The present theorem answers the square-zero question in the draft’s
+Noetherian complete adic setting, with both relevant module conditions
+stated explicitly.</p>
+<p>All rings are commutative and unital. A ring <span class="math inline">\(B\)</span> with the <span class="math inline">\(J\)</span>-adic
+topology is <em>complete and separated</em> when
+<span class="math inline">\(B\to\varprojlim_n B/J^n\)</span> is an isomorphism.
+For a discrete ring <span class="math inline">\(R\)</span>, <em>formal smoothness of <span class="math inline">\(B/R\)</span> for the
+<span class="math inline">\(J\)</span>-adic topology</em> means the following: every continuous <span class="math inline">\(R\)</span>-algebra
+map <span class="math inline">\(B\to C/K\)</span>, where <span class="math inline">\(C\)</span> is discrete and <span class="math inline">\(K^2=0\)</span>, has a continuous
+<span class="math inline">\(R\)</span>-algebra lift <span class="math inline">\(B\to C\)</span>. The test algebra and its kernel are
+arbitrary. An algebraic lift of a map killing <span class="math inline">\(J^s\)</span> automatically
+kills <span class="math inline">\(J^{2s}\)</span>.</p>
+<p>A topological module over a discrete ring is <em>formally
+projective</em> if continuous linear maps to discrete modules lift
+through every surjection of discrete modules. It is <em>strictly
+formally projective</em> if it has a basis of open submodules whose
+quotients are projective. These are the exact discrete-base forms of
+EGA 19.2.1 and 19.2.3. The latter condition implies the former.
+The draft’s surviving opening does not define its symbol <span class="math inline">\(P\)</span>;
+we do not identify these two conditions without proof.</p>
+<article class="stmt maintheorem" id="WB-0036.001"><p class="sh"><a class="num" href="#WB-0036.001">Theorem A</a> <span class="ttl">(Noetherian adic Cohen lifting)</span>. <a class="tag" href="../../t/WB-0036.001/index.html" title="permanent address of this statement">WB-0036.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(A\twoheadrightarrow A_0=A/I\)</span> be a surjection of Noetherian
+rings with <span class="math inline">\(I^2=0\)</span>. Let <span class="math inline">\(B_0\)</span> be a Noetherian <span class="math inline">\(A_0\)</span>-algebra,
+complete and separated for the <span class="math inline">\(J\)</span>-adic topology and formally
+smooth over discrete <span class="math inline">\(A_0\)</span>. Then there is a Noetherian flat
+<span class="math inline">\(A\)</span>-algebra <span class="math inline">\(B\)</span> with a specified identification <span class="math inline">\(B/IB\simeq B_0\)</span>.
+For the inverse image <span class="math inline">\(Q\)</span> of <span class="math inline">\(J\)</span>, the algebra <span class="math inline">\(B\)</span> is complete,
+separated, and formally smooth over discrete <span class="math inline">\(A\)</span>.</p>
+<p>Any two such lifts are <span class="math inline">\(A\)</span>-isomorphic by an isomorphism inducing
+the identity on <span class="math inline">\(B_0\)</span>. For a fixed lift, the group of its
+<span class="math inline">\(A\)</span>-automorphisms inducing that identity is the additive group
+<span class="math display">\[\Der_{A_0}\bigl(B_0,I\otimes_{A_0}B_0\bigr).\]</span>
+If <span class="math inline">\(B_0\)</span> is formally projective, respectively strictly formally
+projective, as a topological <span class="math inline">\(A_0\)</span>-module, then <span class="math inline">\(B\)</span> has the
+corresponding property over <span class="math inline">\(A\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 3 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-noetherian-adic-cohen-lifting]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. The prescribed obstruction-kernel map is part of the extension problem. The finite kernel gives a Noetherian extension, the nilpotent criterion gives flatness, exact completion preserves it, and the I-filtration gives adic smoothness. Isomorphism classes and derivation automorphisms are distinct. Both module-preservation clauses remain conditional on the corresponding reduced property. Outcome: Passed in the stated scope. Unit SHA256 321fe209b88a784841d08eee137a054242fb52cbcbbb41f0f536cc2b1d9f3442. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/more-algebra/theorem-noetherian-adic-cohen-lifting.tex.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem A [E:VOL_III_D_SCHEMES:theorem-noetherian-adic-cohen-lifting]] Scope: Complete final-paper visual inspection and build, as recorded by the parent. This imported event is not a page review performed by the integrator. Outcome: Final publication gate passed at the source and PDF hashes specified in records/VOL_III_D_SCHEMES_07_page_review.md. All fourteen final printed units are in scope. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_07_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-noetherian-adic-cohen-lifting]] Scope: Complete main proof and complete separate statement-only reconstruction; final manuscript e7ca1920… [Imported original proof-review event; after target-proof exposure.]. Outcome: No gap found. This root review is after exposure; the separate reconstruction retains its own exact independence and literature-exposure record. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_07_page_review.md ; checks/records/VOL_III_D_SCHEMES_07_root_checks.tsv.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, worker /root/power_series_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-noetherian-adic-cohen-lifting]] Scope: Initial same-model statement-only attempt: existence remained unresolved; only conditional uniqueness, automorphisms and module consequences were complete. Not a successful complete reconstruction of A. The original exposure log includes a public Stacks section opening after the preliminary reconstruction. Original event type: same-model independent attempt; no human review; not formal verification. Original statement identity: PROVISIONAL:VOL_III_D_SCHEMES:adic-cohen-lifting. Outcome: partial: uniqueness, automorphisms, and module consequences proved; existence unresolved at first preservation. VOL_III_D_SCHEMES_ADIC_COHEN_INDEPENDENT_ATTEMPT.md Sections 1-2 and 7-10; source exposure precisely logged; no target proof opened. Imported once with original exposure boundaries; no reproof by the integrating worker is claimed. Record: the run&#x27;s checks/records/adic_cohen_blind/VOL_III_D_SCHEMES_ADIC_COHEN_INDEPENDENT_ATTEMPT.md ; checks/records/adic_cohen_blind/VOL_III_D_SCHEMES_ADIC_COHEN_CHECK_EVENTS.tsv.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, worker /root/power_series_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-noetherian-adic-cohen-lifting]] Scope: Post-preservation same-model reconstruction of all of A with independently consulted published inputs, including Popescu and the cotangent obstruction theorem. The worker reports no exposure to the central target proof; this is source-assisted, not source-free. The earlier incomplete attempt remains separately recorded. Original event type: same-model source-assisted independent reconstruction after preserved partial attempt; no human review; not formal verification. Original statement identity: PROVISIONAL:VOL_III_D_SCHEMES:adic-cohen-lifting. Outcome: proved as stated, relative to explicitly cited general published inputs; first partial event retained. VOL_III_D_SCHEMES_ADIC_COHEN_POST_PRESERVATION_COMPLETION.md Sections 1-9 and 11-13; full cotangent fiber, projective-reduction and inverse-limit argument; arbitrary targets and nonlocal scope checked; no central target proof opened. Imported once with original exposure boundaries; no reproof by the integrating worker is claimed. Record: the run&#x27;s checks/records/adic_cohen_blind/VOL_III_D_SCHEMES_ADIC_COHEN_POST_PRESERVATION_COMPLETION.md ; checks/records/adic_cohen_blind/VOL_III_D_SCHEMES_ADIC_COHEN_CHECK_EVENTS.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Followed: B_0 flat (Lemma 3.1); the obstruction in Ext^2(L_{B_0/A_0}, I tensor B_0) vanishes (Lemma 4.1, finite coefficients), so an extension exists; IB = N and Tor_1^A(A_0, B) = 0 give flatness by the nilpotent criterion; B Noetherian; completion exact on the extension sequence gives B complete; Ext^1(L_{B/A}, M) = 0 for M killed by a power of Q (flat base change, Lemma 3.2, devissage) gives formal smoothness; Ext^1 = 0 gives uniqueness and Ext^0 = Der the automorphisms.</li></ul></details></article>
+<p>Uniqueness concerns the isomorphism class with specified reduction.
+The displayed derivations measure the possible nonuniqueness of
+an isomorphism. No separability condition on residue fields and no
+finite generation of the differential module are assumed.</p>
+<p>The module-preservation part has an independent form which does
+not assume formal smoothness.</p>
+<article class="stmt maintheorem" id="WB-0036.002"><p class="sh"><a class="num" href="#WB-0036.002">Theorem B</a> <span class="ttl">(Preservation of topological projectivity)</span>. <a class="tag" href="../../t/WB-0036.002/index.html" title="permanent address of this statement">WB-0036.002</a></p><div class="st it">
+<p>Let <span class="math inline">\(A\)</span> be Noetherian, let <span class="math inline">\(I^2=0\)</span>, and put <span class="math inline">\(A_0=A/I\)</span>.
+Let <span class="math inline">\(B\)</span> be a Noetherian flat <span class="math inline">\(A\)</span>-algebra with the <span class="math inline">\(Q\)</span>-adic
+topology, and give <span class="math inline">\(B_0=B/IB\)</span> its quotient topology.</p>
+<ol class="l-romanp">
+<li><p>If <span class="math inline">\(B_0\)</span> is formally projective as a topological
+<span class="math inline">\(A_0\)</span>-module, then <span class="math inline">\(B\)</span> is formally projective as a topological
+<span class="math inline">\(A\)</span>-module.</p></li>
+<li><p>If in addition <span class="math inline">\(B\)</span> is complete and separated, and <span class="math inline">\(B_0\)</span>
+is strictly formally projective over <span class="math inline">\(A_0\)</span>, then <span class="math inline">\(B\)</span> is strictly
+formally projective over <span class="math inline">\(A\)</span>.</p></li>
+</ol>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 4 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-topological-projectivity-preservation]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. Theorem B(i) uses the correct low-degree change-of-rings sequence and the Artin-Rees pro-zero Tor system for arbitrary coefficient modules. B(ii) uses complete quotients, arbitrary-rank projective lifts, a continuous product isomorphism, and both displayed inverse-continuity arguments. Roman clause markers were preserved on extraction. Outcome: Passed in the stated scope. Unit SHA256 e53af3137472d2edea5826016d3ced685d2a9d5c4a14a6796dd774f438958dc1. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/more-algebra/theorem-topological-projectivity-preservation.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Theorem B [E:VOL_III_D_SCHEMES:theorem-topological-projectivity-preservation]] Scope: Complete main proof and complete separate statement-only reconstruction; final manuscript e7ca1920… [Imported original proof-review event; after target-proof exposure.]. Outcome: No gap found. This root review is after exposure; the separate reconstruction retains its own exact independence and literature-exposure record. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_07_page_review.md ; checks/records/VOL_III_D_SCHEMES_07_root_checks.tsv.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, worker /root/power_series_blind: [Theorem B [E:VOL_III_D_SCHEMES:theorem-topological-projectivity-preservation]] Scope: Same-model statement-only reconstruction of the whole standalone B, preserved before target proof exposure; the module argument was reconstructed before any mathematical source reading. No locality or formal-smoothness assumption was added. Original event type: same-model independent reproof; no human review; not formal verification. Original statement identity: PROVISIONAL:VOL_III_D_SCHEMES:square-zero-topological-module-projectivity. Outcome: reproved as stated. VOL_III_D_SCHEMES_ADIC_COHEN_INDEPENDENT_ATTEMPT.md Sections 3-6 and 10; Artin-Rees pro-Tor argument; projective-factor product construction; explicit continuity of inverse. Imported once with original exposure boundaries; no reproof by the integrating worker is claimed. Record: the run&#x27;s checks/records/adic_cohen_blind/VOL_III_D_SCHEMES_ADIC_COHEN_INDEPENDENT_ATTEMPT.md ; checks/records/adic_cohen_blind/VOL_III_D_SCHEMES_ADIC_COHEN_CHECK_EVENTS.tsv.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, worker /root/power_series_blind: [Theorem B [E:VOL_III_D_SCHEMES:theorem-topological-projectivity-preservation]] Scope: Recheck by the same worker of its already preserved B proof, mechanically reproduced unchanged. This is not a second independent reviewer or a second independent reconstruction. Original event type: same-model recheck of own previously preserved independent reproof; no additional independent reviewer; no human review; not formal verification. Original statement identity: PROVISIONAL:VOL_III_D_SCHEMES:square-zero-topological-module-projectivity. Outcome: rechecked as stated; original independent proof mechanically reproduced unchanged. VOL_III_D_SCHEMES_ADIC_COHEN_POST_PRESERVATION_COMPLETION.md Section 10 and Section 12.2; original record hash c0fe07132a372c48b9b1ebb532ccf213d8ed3c659abb2f30a224f0e549ebed89; standalone proof uses no formal smoothness. Imported once with original exposure boundaries; no reproof by the integrating worker is claimed. Record: the run&#x27;s checks/records/adic_cohen_blind/VOL_III_D_SCHEMES_ADIC_COHEN_POST_PRESERVATION_COMPLETION.md ; checks/records/adic_cohen_blind/VOL_III_D_SCHEMES_ADIC_COHEN_CHECK_EVENTS.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B] Followed (i): the continuous Ext criterion; the change-of-rings sequence; Tor_1^A(B/Q^n, A_0) = (IB meet Q^n)/IQ^n by flatness, made pro-zero by Artin-Rees; devissage on 0 -&gt; IM -&gt; M -&gt; M/IM -&gt; 0. Followed (ii): the product decomposition of B_0 by split projective quotients, lifts of the projective factors, the map h from the product an algebraic isomorphism by flatness and nilpotence, and the continuity of its inverse by Artin-Rees.</li></ul></details></article>
+<h3 id="s-1.1"><span class="n">1.1</span> Credit and known results</h3>
+<p>Grothendieck’s complete-local lifting theorem is <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.7.2">EGA
+<span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.7.2</a>, pp. 108–109. It allows an arbitrary
+ideal in the maximal ideal of the local base and has no extra
+residue-separability hypothesis. Thus it is stronger in the size
+of the base ideal and narrower in its locality and completeness
+conditions. Remark 19.7.3 distinguishes a noncomplete local lifting
+question; Theorem A does not claim to settle it.</p>
+<p><a href="#bib-Perez2008">Pérez Rodríguez (2008, §1.3 and Corollary 4.3)</a> proves existence of
+smooth liftings of affine Noetherian formal schemes. Her definition
+of smoothness includes pseudo finite type. That result therefore
+covers the corresponding pseudo-finite-type portion of the
+present problem, but does not by itself give its arbitrary
+Noetherian coefficient-algebra form.</p>
+<p>The cotangent argument uses established theorems of André and
+Neeman, together with the usual cotangent obstruction theorem.
+André’s criterion for regular maps is used in the exact formulation
+of <a href="#bib-BlickleFink2025">Blickle and Fink (2025, Theorem 2.10)</a>; despite that paper’s title,
+this particular theorem applies to arbitrary Noetherian rings.
+Neeman’s residue-field detection lemma applies to unbounded complexes,
+without a finite-generation hypothesis
+(<a href="#bib-Neeman1992">Neeman, 1992</a>, Lemma 2.12, p. 527).
+These known results are cited, not re-proved.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Question or input</th>
+<th style="text-align: left;">Established source</th>
+<th style="text-align: left;">Contribution used here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Cohen lifting</td>
+<td style="text-align: left;">Grothendieck, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c22">cote 22</a>/014; EGA 19.7.2</td>
+<td style="text-align: left;">The complete adic square-zero statement without locality</td>
+</tr>
+<tr>
+<td style="text-align: left;">Affine smooth formal lift</td>
+<td style="text-align: left;">Pérez Rodríguez, Corollary 4.3</td>
+<td style="text-align: left;">Exact comparison with the pseudo-finite-type case</td>
+</tr>
+<tr>
+<td style="text-align: left;">Regular-map cotangent complex</td>
+<td style="text-align: left;">André; Blickle–Fink, Theorem 2.10</td>
+<td style="text-align: left;">Application after completing local rings</td>
+</tr>
+<tr>
+<td style="text-align: left;">Detection by residue fields</td>
+<td style="text-align: left;">Neeman, Lemma 2.12</td>
+<td style="text-align: left;">Descent from the fibres of every adic quotient</td>
+</tr>
+<tr>
+<td style="text-align: left;">Square-zero deformations</td>
+<td style="text-align: left;">Cotangent obstruction theorem, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?08SP">08SP</a></td>
+<td style="text-align: left;">Vanishing for finite complete coefficients supplies the lift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Topological module condition</td>
+<td style="text-align: left;">EGA 19.2.1 and 19.2.3</td>
+<td style="text-align: left;">Separate preservation proofs for both conditions</td>
+</tr>
+</tbody>
+</table>
+<p>The scope is a ring-theoretic lifting theorem. It does not identify
+an undefined archival symbol, assert effectivity for arbitrary
+preadmissible non-Noetherian bases, or replace formal smoothness
+by flatness. The elementary example in §<a class="ref" href="#s-7">7</a>
+shows why the module hypothesis cannot be omitted from the
+module conclusion.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The existence problem has an obstruction in degree two of the
+cotangent complex. We first show that reduction of that complex
+modulo any power of the ideal of definition is a projective module
+in degree zero. The lifting property gives projectivity of ordinary
+differentials at that level. Completion of local rings, André’s
+criterion and Neeman’s lemma remove all negative cotangent homology.</p>
+<p>For a finite module over the complete algebra, its adic quotients
+form a surjective tower. The Hom groups arising from the projective
+cotangent quotients also form a surjective tower. The derived inverse
+limit therefore has no positive cohomology. This kills both the
+existence obstruction and the ambiguity of the isomorphism class.
+The resulting extension is Noetherian, flat and complete; the same
+cotangent calculation proves its adic formal smoothness.</p>
+<p>The module assertion uses a different argument. Continuous Hom is
+a filtered colimit over the open quotients. Artin–Rees makes the
+change-of-rings Tor error vanish in this colimit, which proves
+formal projectivity. For the stronger condition, split the quotient
+tower into a product of projective modules, lift those modules,
+and prove that the resulting map onto <span class="math inline">\(B\)</span> has a continuous inverse.
+An algebraic isomorphism alone would not finish that step.</p>
+<h2 id="s-3"><span class="n">3</span> The cotangent complex on adic quotients</h2>
+<p>The purpose of this section is to remove higher cotangent homology
+after every adic reduction and identify the remaining module.
+Write <span class="math inline">\(L_{B/R}\)</span> for the ordinary cotangent complex in cohomological
+degrees at most zero, and
+<span class="math inline">\(\Ext^i_B(L,N)=\Hom_{D(B)}(L,N[i])\)</span>.
+The module <span class="math inline">\(\Omega_{B/R}=H^0(L_{B/R})\)</span> is the ordinary module of
+Kähler differentials. Derived tensor products and inverse limits
+are denoted <span class="math inline">\(\otimes^{\mathbf L}\)</span> and <span class="math inline">\(\mathbf R\varprojlim\)</span>.</p>
+<p>We use localization and transitivity of the cotangent complex,
+Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?08SF">08SF</a> and 08QX, and its Tor-independent base change,
+Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?08QQ">08QQ</a> (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>). Completion of a Noetherian ring is flat
+and completion is exact on its finite modules, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MA">00MA</a>–00MB.
+For complete Noetherian local rings, maximal-adic formal smoothness
+implies regularity, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07PM">07PM</a>; formal smoothness passes to
+completions by Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07ED">07ED</a>.</p>
+<article class="stmt lemma" id="WB-0036.003"><p class="sh"><a class="num" href="#WB-0036.003">Lemma 3.1</a> <span class="ttl">(Flatness of a complete adic algebra)</span>. <a class="tag" href="../../t/WB-0036.003/index.html" title="permanent address of this statement">WB-0036.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\to B\)</span> be a map of Noetherian rings. If <span class="math inline">\(B\)</span> is complete
+and separated for the <span class="math inline">\(J\)</span>-adic topology and is formally smooth
+over discrete <span class="math inline">\(R\)</span>, then <span class="math inline">\(B\)</span> is flat over <span class="math inline">\(R\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0036.007">Corollary 5.2</a>, <a href="#WB-0036.013">Corollary 7.6</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-complete-adic-smooth-flat]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. Geometric-series inversion places J in the Jacobson radical; local square-zero tests restrict and extend continuously, so the known local flatness theorem applies at every maximal ideal. Outcome: Passed in the stated scope. Unit SHA256 028da044d2f5e32cabe14ac2a902b986fd0aae1fa6f02ad5f394e761e81b1083. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/more-algebra/lemma-complete-adic-smooth-flat.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.1] Followed: J lies in the Jacobson radical; at a maximal ideal the local map is formally smooth for the maximal-adic topology (lifts on B extend to the localization, and the lift kills the square of an ideal killed by the test map), hence flat.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Completeness gives <span class="math inline">\(J\subset\operatorname{rad}(B)\)</span>, the Jacobson
+radical: for <span class="math inline">\(j\in J\)</span>
+and <span class="math inline">\(b\in B\)</span>, the series <span class="math inline">\(\sum_{r\geq0}(jb)^r\)</span> inverts <span class="math inline">\(1-jb\)</span>.
+Let <span class="math inline">\(\mathfrak q\)</span> be a maximal ideal of <span class="math inline">\(B\)</span> and
+<span class="math inline">\(\mathfrak p=\mathfrak q\cap R\)</span>. A maximal-adically continuous
+square-zero test on <span class="math inline">\(B_{\mathfrak q}\)</span> restricts to a <span class="math inline">\(J\)</span>-adically
+continuous test on <span class="math inline">\(B\)</span>, since <span class="math inline">\(J\subset\mathfrak q\)</span>.
+Lift that test on <span class="math inline">\(B\)</span>. Elements outside <span class="math inline">\(\mathfrak q\)</span> lift to
+units, so the lift extends to <span class="math inline">\(B_{\mathfrak q}\)</span>. Its continuity
+follows by squaring a power of <span class="math inline">\(\mathfrak q\)</span> killed by the test
+map. Thus <span class="math inline">\(R_{\mathfrak p}\to B_{\mathfrak q}\)</span> is formally
+smooth for the maximal-adic topology and is flat by
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 07NP)</a>. Flatness is local on the two rings,
+so <span class="math inline">\(B\)</span> is <span class="math inline">\(R\)</span>-flat.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0036.004"><p class="sh"><a class="num" href="#WB-0036.004">Lemma 3.2</a> <span class="ttl">(The cotangent complex on each adic quotient)</span>. <a class="tag" href="../../t/WB-0036.004/index.html" title="permanent address of this statement">WB-0036.004</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\to B\)</span> be a map of noetherian rings, give <span class="math inline">\(R\)</span> the discrete
+topology and <span class="math inline">\(B\)</span> the <span class="math inline">\(J\)</span>-adic topology, and suppose it is formally
+smooth for these topologies. For every <span class="math inline">\(n\geq1\)</span>, put <span class="math inline">\(B_n=B/J^n\)</span>.
+Then
+<span class="math display">\[L_{B/R}\otimes_B^{\mathbf L}B_n
+ \simeq(\Omega_{B/R}\otimes_B B_n)[0],
+ \qquad \Omega_{B/R}\otimes_B B_n\text{ is projective over }B_n.\]</span>
+No finite generation of this projective module is asserted.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0036.005">Lemma 4.1</a>, <a href="#WB-0036.007">Corollary 5.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-cotangent">92 The Cotangent Complex</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-adic-cotangent-quotient]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. Arbitrary-rank differential projectivity follows from continuous split square-zero tests; completion and Tor-independent transitivity identify every residue fibre. Noetherian unbounded residue detection applies to the cone without finite-generation or boundedness assumptions. Outcome: Passed in the stated scope. Unit SHA256 e64cf35286d5af0b0d70934f970057eb603ea9c9e877679eaf078b5098e577b4. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/cotangent/lemma-adic-cotangent-quotient.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.2] Followed: a derivation into a module killed by J^n kills J^(n+1), so formal smoothness lifts derivations and P_n is projective; at primes containing J the fibre of L is computed after completion, where the map is regular, so concentrated in degree zero (Andre); the cone of P_n[0] -&gt; E_n has vanishing residue-field fibres and is zero by Neeman&#x27;s lemma.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Set <span class="math inline">\(P_n=\Omega_{B/R}\otimes_B B_n\)</span>. Given a surjection <span class="math inline">\(M\to N\)</span>
+of <span class="math inline">\(B_n\)</span>-modules, an <span class="math inline">\(R\)</span>-derivation <span class="math inline">\(d:B\to N\)</span> kills <span class="math inline">\(J^{n+1}\)</span>:
+Leibniz’s formula expresses its value on a product of <span class="math inline">\(n+1\)</span> elements
+of <span class="math inline">\(J\)</span> as a sum in <span class="math inline">\(J^nN=0\)</span>. The map
+<span class="math display">\[B\longrightarrow B_n\ltimes N,\qquad b\longmapsto(\bar b,d(b))\]</span>
+is therefore continuous when the square-zero extension on the right
+is discrete. Lift it through <span class="math inline">\(B_n\ltimes M\to B_n\ltimes N\)</span> by formal
+smoothness. Its first coordinate is necessarily <span class="math inline">\(b\mapsto\bar b\)</span>,
+so its second coordinate is a lifted <span class="math inline">\(R\)</span>-derivation. The representing
+property of <span class="math inline">\(P_n\)</span> proves projectivity.</p>
+<p>We calculate the derived fibre at every prime <span class="math inline">\(\mathfrak q\supset J\)</span>
+of <span class="math inline">\(B\)</span>, with <span class="math inline">\(\mathfrak p=\mathfrak q\cap R\)</span> and
+<span class="math inline">\(\ell=\kappa(\mathfrak q)\)</span>. The local map
+<span class="math inline">\(R_{\mathfrak p}\to B_{\mathfrak q}\)</span> is formally smooth for the
+maximal-ideal topology of the target. Indeed a continuous map from
+<span class="math inline">\(B_{\mathfrak q}\)</span> to a discrete square-zero quotient restricts to a
+<span class="math inline">\(J\)</span>-adically continuous map from <span class="math inline">\(B\)</span>. A lift on <span class="math inline">\(B\)</span> sends every
+element outside <span class="math inline">\(\mathfrak q\)</span> to a unit, because its reduction is a
+unit and the kernel is nilpotent. It extends to <span class="math inline">\(B_{\mathfrak q}\)</span>.
+Continuity follows by squaring an ideal killed by the original map.</p>
+<p>Let <span class="math inline">\(\widehat R_{\mathfrak p}\)</span> and <span class="math inline">\(\widehat B_{\mathfrak q}\)</span> be the
+maximal-adic completions. Completion preserves this formal
+smoothness by (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07ED">07ED</a>), and
+the resulting map of complete local rings is regular by
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07PM">07PM</a>).
+For a noetherian local ring <span class="math inline">\((T,\mathfrak m)\)</span>, flat base change gives
+<span class="math display">\[L_{\widehat T/T}\otimes_{\widehat T}^{\mathbf L}T/\mathfrak m
+ \simeq L_{(T/\mathfrak m)/(T/\mathfrak m)}=0,\]</span>
+because <span class="math inline">\(\widehat T\otimes_T T/\mathfrak m=T/\mathfrak m\)</span> and
+<span class="math inline">\(T\to\widehat T\)</span> is flat
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MB">00MB</a>, 08QQ).
+Apply this to <span class="math inline">\(R_{\mathfrak p}\)</span> and
+<span class="math inline">\(B_{\mathfrak q}\)</span> and then use transitivity and localization:
+<span class="math display">\[L_{B/R}\otimes_B^{\mathbf L}\ell
+ \simeq
+ L_{\widehat B_{\mathfrak q}/\widehat R_{\mathfrak p}}
+       \otimes_{\widehat B_{\mathfrak q}}^{\mathbf L}\ell .\]</span>
+The cotangent complex of a regular map of noetherian rings is a flat
+module in degree zero, by André’s theorem as stated in
+<a href="#bib-BlickleFink2025">Blickle and Fink (2025, Theorem 2.10)</a>. Hence this fibre is
+concentrated in degree zero.</p>
+<p>Put <span class="math inline">\(E_n=L_{B/R}\otimes_B^{\mathbf L}B_n\)</span>. Its zeroth cohomology
+is <span class="math inline">\(P_n\)</span>. Projectivity supplies a map <span class="math inline">\(P_n[0]\to E_n\)</span> inducing the
+identity on <span class="math inline">\(H^0\)</span>: represent <span class="math inline">\(E_n\)</span> by a nonpositive complex and lift
+<span class="math inline">\(P_n\)</span> through its degree-zero cycles onto its zeroth cohomology.
+Let <span class="math inline">\(C_n\)</span> be its cone. At every prime of <span class="math inline">\(B_n\)</span> this map becomes an
+isomorphism by the preceding fibre calculation, so all derived
+residue-field fibres of <span class="math inline">\(C_n\)</span> vanish. Neeman’s Lemma 2.12
+(<a href="#bib-Neeman1992">Neeman, 1992</a>, p. 527) implies <span class="math inline">\(C_n=0\)</span>. Thus <span class="math inline">\(E_n\simeq P_n[0]\)</span>. No finite-generation assumption on the
+projective module or boundedness assumption on its cone is needed.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Vanishing of the finite complete obstruction groups</h2>
+<p>We now pass from the individual adic quotients to a finite module
+over the complete algebra.</p>
+<article class="stmt lemma" id="WB-0036.005"><p class="sh"><a class="num" href="#WB-0036.005">Lemma 4.1</a> <span class="ttl">(Vanishing with complete finite coefficients)</span>. <a class="tag" href="../../t/WB-0036.005/index.html" title="permanent address of this statement">WB-0036.005</a></p><div class="st it">
+<p>Under Lemma <a class="ref" href="#WB-0036.004">3.2</a>, assume <span class="math inline">\(B\)</span> is separated and complete
+for its <span class="math inline">\(J\)</span>-adic topology. For every finite <span class="math inline">\(B\)</span>-module <span class="math inline">\(N\)</span>,
+<span class="math display">\[\operatorname{Ext}^i_B(L_{B/R},N)=0\qquad(i&gt;0).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0036.004">Lemma 3.2</a>. <b>Used by:</b> <a href="#WB-0036.007">Corollary 5.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-cotangent">92 The Cotangent Complex</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-complete-coefficients-ext-vanishing]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. All inherited hypotheses and B_n/P_n are explicit. Finite coefficient completeness, derived restriction-extension adjunction, surjectivity of the Hom tower, and countable Mittag-Leffler vanishing prove every positive Ext group is zero. Outcome: Passed in the stated scope. Unit SHA256 9a583c94dd5ffda41e1caea2b7627e50f3c4a9ffa03a04064bd45cfeac952653. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/cotangent/lemma-complete-coefficients-ext-vanishing.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 4.1] Followed: N is the limit of the surjective tower N/J^nN; RHom(L, N/J^nN) = Hom(P_n, N/J^nN)[0]; the Hom tower has surjective transitions (derivations lift through the projective P_(n+1)), so the derived limit lies in degree zero.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 00MA)</a>, a finite module over a Noetherian
+complete adic ring is complete:
+<span class="math inline">\(N=\varprojlim_nN/J^nN\)</span>. The transition maps are surjective, so this
+limit also computes the derived limit. Derived Hom in its second
+variable preserves derived limits because it is a right adjoint.
+Lemma <a class="ref" href="#WB-0036.004">3.2</a> and
+derived restriction–extension adjunction give
+<span class="math display">\[\begin{split}
+ \mathbf R\operatorname{Hom}_B(L_{B/R},N)
+ &amp;\simeq \mathbf R\varprojlim_n
+       \mathbf R\operatorname{Hom}_B(L_{B/R},N/J^nN)\\
+ &amp;\simeq \mathbf R\varprojlim_n
+       \operatorname{Hom}_{B_n}(P_n,N/J^nN)[0].
+\end{split}\]</span>
+The Hom transition maps are surjective. An element at level <span class="math inline">\(n\)</span>
+is a derivation <span class="math inline">\(B\to N/J^nN\)</span>; view this target as a
+<span class="math inline">\(B_{n+1}\)</span>-module and lift the corresponding map from the projective
+module <span class="math inline">\(P_{n+1}\)</span> through <span class="math inline">\(N/J^{n+1}N\to N/J^nN\)</span>.
+This countable tower has surjective transition maps and hence is
+Mittag–Leffler. By <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 091D)</a>, its derived limit is
+concentrated in degree zero, proving the assertion.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Preserving the topological module conditions</h2>
+<p>We begin with the product statements used in Grothendieck’s
+scan 011. They explain both the role of countability and the
+absence of a finite-rank hypothesis.</p>
+<article class="stmt proposition" id="WB-0036.006"><p class="sh"><a class="num" href="#WB-0036.006">Proposition 5.1</a> <span class="ttl">(Known tensor and product criteria)</span>. <a class="tag" href="../../t/WB-0036.006/index.html" title="permanent address of this statement">WB-0036.006</a></p><div class="st it">
+<p>For any ring <span class="math inline">\(R\)</span> and finitely presented <span class="math inline">\(R\)</span>-module <span class="math inline">\(M\)</span>, the
+canonical map
+<span class="math display">\[M\otimes_R\prod_{\alpha}P_\alpha
+    \longrightarrow\prod_{\alpha}(M\otimes_RP_\alpha)\]</span>
+is an isomorphism for every family of <span class="math inline">\(R\)</span>-modules.
+If <span class="math inline">\(R\)</span> is coherent, every product of flat <span class="math inline">\(R\)</span>-modules is flat;
+in particular this holds when <span class="math inline">\(R\)</span> is Noetherian.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0036.007">Corollary 5.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 5.1 [E:VOL_III_D_SCHEMES:proposition-known-tensor-product-criteria]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. The two distinct known clauses are cited separately: finite-presentation tensor/product commutation over an arbitrary ring and product-flatness over a coherent ring. Neither is misattributed as a new theorem. Outcome: Passed in the stated scope. Unit SHA256 9a06e9854813007ea1750fadf325af044ed83512b1334286ee37b8a3b75c8174. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/algebra/proposition-known-tensor-product-criteria.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 5.1] Checked as cited: tensor with a finitely presented module commutes with products; Chase&#x27;s criterion over coherent rings.</li></ul></details></article>
+<p>The first assertion is <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 059K)</a>. The second is
+Chase’s product criterion, in <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 05CZ)</a>.
+These established statements include the two assertions on
+Grothendieck’s scan 011; they need no new proof.</p>
+<article class="stmt corollary" id="WB-0036.007"><p class="sh"><a class="num" href="#WB-0036.007">Corollary 5.2</a> <span class="ttl">(Countable projective towers)</span>. <a class="tag" href="../../t/WB-0036.007/index.html" title="permanent address of this statement">WB-0036.007</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\)</span> be coherent and let <span class="math inline">\((P_n)_{n\geq0}\)</span> be an inverse system
+of projective <span class="math inline">\(R\)</span>-modules with surjective transition maps. Then
+its inverse limit is flat. More precisely, choices of splittings
+give a topological isomorphism
+<span class="math display">\[\varprojlim_nP_n\simeq P_0\times
+       \prod_{n\geq0}\ker(P_{n+1}\to P_n),\]</span>
+where the quotients <span class="math inline">\(P_n\)</span> and the product factors are discrete.
+The same conclusion holds for a directed inverse system with a
+countable cofinal subsystem and surjective transition maps.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0036.006">Proposition 5.1</a>, <a href="#WB-0036.003">Lemma 3.1</a>, <a href="#WB-0036.005">Lemma 4.1</a>, <a href="#WB-0036.004">Lemma 3.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 5.2 [E:VOL_III_D_SCHEMES:corollary-countable-projective-tower-flat]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. A countable cofinal subsystem can be made sequential. Each transition splits because its target is projective; the chosen product of projective kernels is flat over the coherent ring. No uncountable or canonical-splitting assertion is introduced. Outcome: Passed in the stated scope. Unit SHA256 fe098c2338ade7e052f41725ced2aca279101d58d482141ca6330ceb26282497. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; stacks_units/algebra/corollary-countable-projective-tower-flat.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 5.2] Followed: successive splittings identify the limit with a product of projective modules, flat by Proposition 5.1.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Each surjection splits because its target is projective. Its
+kernel is a projective direct summand of its source. Choose the
+splittings successively. They identify every finite initial tower
+with the corresponding finite product, compatibly with the
+transition maps. Passing to the inverse limit gives the displayed
+product and its product topology. Proposition <a class="ref" href="#WB-0036.006">5.1</a>
+gives flatness. A countable cofinal directed subsystem can be
+replaced by an increasing cofinal sequence, which gives the last
+assertion. This is the countable splitting argument on scan 011.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem B(i).</em>
+For a linearly topologized <span class="math inline">\(R\)</span>-module <span class="math inline">\(V\)</span> with a decreasing basis
+<span class="math inline">\((V_n)\)</span> of open submodules, put
+<span class="math display">\[T^i_V(M)=\varinjlim_n\operatorname{Ext}^i_R(V/V_n,M).\]</span>
+In particular <span class="math inline">\(T^0_V(M)=\operatorname{Hom}_{R,\mathrm{cont}}(V,M)\)</span>
+for <span class="math inline">\(M\)</span> discrete. The module <span class="math inline">\(V\)</span> is formally projective if and
+only if <span class="math inline">\(T^1_V(M)=0\)</span> for every <span class="math inline">\(M\)</span>. In one direction the long
+exact sequence of Ext, followed by the exact filtered colimit,
+gives the continuous lifting property. Conversely embed <span class="math inline">\(M\)</span> in
+an injective <span class="math inline">\(R\)</span>-module <span class="math inline">\(E\)</span>. Surjectivity of
+<span class="math inline">\(T^0_V(E)\to T^0_V(E/M)\)</span> and
+<span class="math inline">\(\operatorname{Ext}^1_R(V/V_n,E)=0\)</span> imply <span class="math inline">\(T^1_V(M)=0\)</span>.</p>
+<p>For an <span class="math inline">\(A_0\)</span>-module <span class="math inline">\(M\)</span>, the low-degree change-of-rings exact
+sequence, natural in <span class="math inline">\(B/Q^n\)</span>, contains
+<span class="math display">\[\begin{split}
+0\longrightarrow
+ \operatorname{Ext}^1_{A_0}(B/(IB+Q^n),M)
+ &amp;\longrightarrow\operatorname{Ext}^1_A(B/Q^n,M)\\
+ &amp;\longrightarrow
+ \operatorname{Hom}_{A_0}
+ (\operatorname{Tor}_1^A(B/Q^n,A_0),M).
+\end{split}\]</span>
+One obtains this sequence by applying derived Hom to the
+degree-zero truncation of
+<span class="math inline">\((B/Q^n)\otimes_A^{\mathbf L}A_0\)</span>; its degree-minus-one
+cohomology is the displayed Tor module. Flatness of <span class="math inline">\(B\)</span> gives
+<span class="math display">\[\operatorname{Tor}_1^A(B/Q^n,A_0)
+   =(IB\cap Q^n)/(IQ^n).\]</span>
+Artin–Rees (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00IN">00IN</a>) for the
+finite <span class="math inline">\(B\)</span>-submodule <span class="math inline">\(IB\subset B\)</span> gives a
+constant <span class="math inline">\(c\)</span> such that <span class="math inline">\(IB\cap Q^{n+c}\subset Q^nIB=IQ^n\)</span>.
+Consequently the transition from index <span class="math inline">\(n+c\)</span> to <span class="math inline">\(n\)</span> in this Tor
+system is zero. The filtered colimit of the Hom terms is therefore
+zero. The colimit of the left-hand Ext terms is zero by the
+formal projectivity of <span class="math inline">\(B_0\)</span>. Exactness proves
+<span class="math inline">\(T^1_B(M)=0\)</span> whenever <span class="math inline">\(IM=0\)</span>.</p>
+<p>For an arbitrary <span class="math inline">\(A\)</span>-module <span class="math inline">\(M\)</span>, both <span class="math inline">\(IM\)</span> and <span class="math inline">\(M/IM\)</span> are
+<span class="math inline">\(A_0\)</span>-modules. The long exact sequences of Ext for
+<span class="math inline">\(0\to IM\to M\to M/IM\to0\)</span>, followed by filtered colimit,
+give <span class="math inline">\(T^1_B(M)=0\)</span>. The criterion just proved gives the desired
+formal projectivity. No finite generation over <span class="math inline">\(A\)</span> has been used.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem B(ii).</em>
+Write <span class="math inline">\(J=QB_0\)</span>. The quotient <span class="math inline">\(B_0\)</span> is complete because <span class="math inline">\(B\)</span>
+is complete and Noetherian, by <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 00MA)</a>.
+Put <span class="math inline">\(V_0=B_0\)</span> and choose successively open submodules
+<span class="math inline">\(V_1\supset V_2\supset\cdots\)</span> of <span class="math inline">\(B_0\)</span>, with
+<span class="math inline">\(V_n\subset J^nB_0\)</span> and each <span class="math inline">\(B_0/V_n\)</span> projective over <span class="math inline">\(A_0\)</span>.
+The surjections <span class="math inline">\(B_0/V_{n+1}\to B_0/V_n\)</span> split. Put
+<span class="math inline">\(D_{0,n}=\ker(B_0/V_{n+1}\to B_0/V_n)\)</span> for <span class="math inline">\(n\geq0\)</span>.
+These modules are projective, so completeness identifies <span class="math inline">\(B_0\)</span>, topologically
+and <span class="math inline">\(A_0\)</span>-linearly, with a product
+<span class="math inline">\(\prod_{n\geq0}D_{0,n}\)</span> of projective discrete modules, whose
+tail starting at index <span class="math inline">\(n\)</span> maps exactly onto <span class="math inline">\(V_n\subset J^nB_0\)</span>.
+This follows by
+choosing a splitting at each step and writing the inverse limit
+of the resulting finite products as the full product.</p>
+<p>Every projective <span class="math inline">\(A_0\)</span>-module lifts to a projective <span class="math inline">\(A\)</span>-module
+by <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 07LV)</a>, with no restriction on its rank.
+We use this known nilpotent-lifting theorem here.</p>
+<p>Lift each <span class="math inline">\(D_{0,n}\)</span> to <span class="math inline">\(D_n\)</span>. Projectivity lifts its specified
+map into <span class="math inline">\(J^nB_0\)</span> through the surjection <span class="math inline">\(Q^nB\to J^nB_0\)</span>,
+giving <span class="math inline">\(f_n:D_n\to Q^nB\)</span>. Completeness permits the continuous
+<span class="math inline">\(A\)</span>-linear sum
+<span class="math display">\[h:P=\prod_{n\geq0}D_n\longrightarrow B,
+ \qquad h((x_n))=\sum_{n\geq0}f_n(x_n).\]</span>
+Because <span class="math inline">\(I\)</span> is finitely generated,
+<span class="math inline">\(IP=\prod_n ID_n\)</span>; hence <span class="math inline">\(P/IP=\prod_nD_{0,n}\)</span> and the
+reduction of <span class="math inline">\(h\)</span> is the chosen isomorphism to <span class="math inline">\(B_0\)</span>. The cokernel
+of <span class="math inline">\(h\)</span> equals its product with <span class="math inline">\(I\)</span>, and therefore is zero since
+<span class="math inline">\(I^2=0\)</span>. Let <span class="math inline">\(T=\ker h\)</span>. Flatness of <span class="math inline">\(B\)</span> makes
+<span class="math inline">\(T/IT\to P/IP\)</span> injective. The reduction of <span class="math inline">\(h\)</span> is an
+isomorphism, so <span class="math inline">\(T/IT=0\)</span>, and again nilpotence gives <span class="math inline">\(T=0\)</span>.
+Thus <span class="math inline">\(h\)</span> is an algebraic isomorphism.</p>
+<p>We verify continuity of the inverse rather than assume an open
+mapping theorem. Let <span class="math inline">\(P_{\geq n}\)</span> be a tail of the product. Choose
+<span class="math inline">\(u\)</span> such that <span class="math inline">\(J^uB_0\)</span> lies in the reduction of
+<span class="math inline">\(h(P_{\geq n})\)</span>. Artin–Rees gives <span class="math inline">\(r\)</span> such that
+<span class="math inline">\(IB\cap Q^r\subset IQ^u\)</span>. Choose <span class="math inline">\(m\geq\max(n,r)\)</span>, so that
+<span class="math inline">\(h(P_{\geq m})\subset Q^r\)</span>, and then choose <span class="math inline">\(s\geq r\)</span> such
+that <span class="math inline">\(J^sB_0\)</span> lies in the reduction of <span class="math inline">\(h(P_{\geq m})\)</span>.
+For <span class="math inline">\(b\in Q^s\)</span> choose <span class="math inline">\(x\in P_{\geq m}\)</span> with
+<span class="math inline">\(b-h(x)\in IB\)</span>. This difference also lies in <span class="math inline">\(Q^r\)</span>, and hence
+in <span class="math inline">\(IQ^u\)</span>. Every <span class="math inline">\(z\in Q^u\)</span> has the same reduction as
+<span class="math inline">\(h(y)\)</span> for some <span class="math inline">\(y\in P_{\geq n}\)</span>; since <span class="math inline">\(I^2=0\)</span>, this implies
+<span class="math inline">\(Iz\subset h(IP_{\geq n})\)</span>. Consequently
+<span class="math inline">\(b\in h(P_{\geq n})\)</span>. We have proved
+<span class="math inline">\(Q^s\subset h(P_{\geq n})\)</span>, which proves the inverse is
+continuous.</p>
+<p>There is also a verification of inverse continuity using part (i).
+Each continuous coordinate map <span class="math inline">\(B\to B_0\to D_{0,n}\)</span> lifts
+through <span class="math inline">\(D_n\twoheadrightarrow D_{0,n}\)</span> to a continuous
+<span class="math inline">\(A\)</span>-linear map <span class="math inline">\(B\to D_n\)</span>. Their product is a continuous map
+<span class="math inline">\(U:B\to P\)</span> with <span class="math inline">\(Uh=1+\Delta\)</span>, where <span class="math inline">\(\Delta(P)\subset IP\)</span>.
+By <span class="math inline">\(A\)</span>-linearity and <span class="math inline">\(I^2=0\)</span>, one has <span class="math inline">\(\Delta^2=0\)</span>.
+Consequently <span class="math inline">\(h^{-1}=(1-\Delta)U\)</span> is continuous.
+The images of the tails form the required open
+submodules, and their quotients are the finite products of the
+projective modules <span class="math inline">\(D_n\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Existence, uniqueness and automorphisms</h2>
+<p>The obstruction calculation constructs a square-zero lift; flatness
+and completeness then put that lift in the category of Theorem A.</p>
+<div class="proof">
+<p><em>Proof of Theorem A.</em>
+Lemma <a class="ref" href="#WB-0036.003">3.1</a> gives the <span class="math inline">\(A_0\)</span>-flatness
+of <span class="math inline">\(B_0\)</span>.</p>
+<p>Put <span class="math inline">\(N=I\otimes_{A_0}B_0\)</span>, a finite <span class="math inline">\(B_0\)</span>-module, and specify
+<span class="math inline">\(c:I\to N\)</span> by <span class="math inline">\(i\mapsto i\otimes1\)</span>. The square-zero extension
+theorem for the cotangent complex
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?08SP">08SP</a>) places the obstruction
+to an <span class="math inline">\(A\)</span>-algebra extension
+<span class="math display">\[0\longrightarrow N\longrightarrow B\longrightarrow B_0
+       \longrightarrow0\]</span>
+inducing <span class="math inline">\(c\)</span> in <span class="math inline">\(\operatorname{Ext}^2_{B_0}(L_{B_0/A_0},N)\)</span>.
+This group vanishes by Lemma <a class="ref" href="#WB-0036.005">4.1</a>, so an extension
+exists. Its image <span class="math inline">\(IB\)</span> is exactly <span class="math inline">\(N\)</span>, since multiplication by
+elements of <span class="math inline">\(B\)</span> supplies all <span class="math inline">\(B_0\)</span>-multiples of <span class="math inline">\(i\otimes1\)</span>.
+The map
+<span class="math display">\[I\otimes_A B=I\otimes_{A_0}B_0=N\longrightarrow B\]</span>
+is injective. Thus <span class="math inline">\(\operatorname{Tor}_1^A(A_0,B)=0\)</span>.
+Together with flatness of <span class="math inline">\(B_0\)</span> over <span class="math inline">\(A_0\)</span>, the known nilpotent
+flatness criterion, <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 051C)</a>, proves <span class="math inline">\(A\)</span>-flatness
+of <span class="math inline">\(B\)</span>.</p>
+<p>The ring <span class="math inline">\(B\)</span> is noetherian: the image of an ideal in <span class="math inline">\(B_0\)</span> is
+finitely generated, and its intersection with <span class="math inline">\(N\)</span> is a submodule
+of a finite module over the noetherian ring <span class="math inline">\(B_0\)</span>. Lifts of
+generators of the image, together with generators of that
+intersection, generate the original ideal.</p>
+<p>On <span class="math inline">\(N\)</span>, the <span class="math inline">\(Q\)</span>-adic module topology is the <span class="math inline">\(J\)</span>-adic
+one, since <span class="math inline">\(N^2=0\)</span>, and is complete. Exactness of completion on
+finite modules over the noetherian ring <span class="math inline">\(B\)</span> (Artin–Rees)
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MA">00MA</a>), applied
+to the extension sequence, gives
+<span class="math inline">\(0\to N\to\widehat B\to B_0\to0\)</span>. The comparison from the
+original sequence has identity end maps, so
+<span class="math inline">\(B\to\widehat B\)</span> is an isomorphism. This proves separation
+and completeness.</p>
+<p>We verify formal smoothness. Let <span class="math inline">\(M\)</span> be any <span class="math inline">\(B\)</span>-module killed by
+a power of <span class="math inline">\(Q\)</span>. Both <span class="math inline">\(IM\)</span> and <span class="math inline">\(M/IM\)</span> are
+<span class="math inline">\(B_0\)</span>-modules killed by a power of <span class="math inline">\(J\)</span>. Flat base change, using
+<span class="math inline">\(A\)</span>-flatness of <span class="math inline">\(B\)</span>, identifies
+<span class="math display">\[L_{B/A}\otimes_B^{\mathbf L}B_0\simeq L_{B_0/A_0}.\]</span>
+Lemma <a class="ref" href="#WB-0036.004">3.2</a> and adjunction imply
+<span class="math inline">\(\operatorname{Ext}^1_B(L_{B/A},IM)=0\)</span> and
+<span class="math inline">\(\operatorname{Ext}^1_B(L_{B/A},M/IM)=0\)</span>.
+The long exact sequence gives
+<span class="math inline">\(\operatorname{Ext}^1_B(L_{B/A},M)=0\)</span>.</p>
+<p>This is the required lifting test. For a continuous <span class="math inline">\(A\)</span>-map
+<span class="math inline">\(u:B\to C/K\)</span> with <span class="math inline">\(C\)</span> discrete and <span class="math inline">\(K^2=0\)</span>, pull back
+<span class="math inline">\(C\to C/K\)</span> along <span class="math inline">\(u\)</span>. The resulting square-zero <span class="math inline">\(A\)</span>-algebra
+extension of <span class="math inline">\(B\)</span> has kernel <span class="math inline">\(K\)</span>, killed as a <span class="math inline">\(B\)</span>-module by a power
+of <span class="math inline">\(Q\)</span>. Its class in
+<span class="math inline">\(\operatorname{Ext}^1_B(L_{B/A},K)\)</span> vanishes, so it splits as an
+<span class="math inline">\(A\)</span>-algebra and yields a lift to <span class="math inline">\(C\)</span>. If <span class="math inline">\(u\)</span> kills
+<span class="math inline">\(Q^s\)</span>, the lift kills <span class="math inline">\(Q^{2s}\)</span> and is
+continuous. Hence <span class="math inline">\(B\)</span> is formally smooth for the required topology.</p>
+<p>The additional assertion about topological formal projectivity
+follows from Theorem B(i). The stronger projective-quotient
+formulation follows from Theorem B(ii).
+Finally the extension theorem classifies isomorphism classes by
+<span class="math inline">\(\operatorname{Ext}^1_{B_0}(L_{B_0/A_0},N)\)</span>, which vanishes,
+and automorphisms by
+<span class="math inline">\(\operatorname{Ext}^0_{B_0}(L_{B_0/A_0},N)
+=\operatorname{Der}_{A_0}(B_0,N)\)</span>.
+Any <span class="math inline">\(A\)</span>-automorphism inducing the identity on <span class="math inline">\(B_0\)</span> fixes <span class="math inline">\(N=IB\)</span>
+pointwise: on <span class="math inline">\(i b\)</span> it acts as <span class="math inline">\(i(b+n)=ib\)</span> because <span class="math inline">\(I N=0\)</span>.
+Thus the cited extension automorphisms are exactly the automorphisms
+asserted in Theorem A. The isomorphisms preserve inverse images of <span class="math inline">\(J\)</span>, hence are
+continuous. These derivations are continuous for the <span class="math inline">\(J\)</span>-adic
+topology on <span class="math inline">\(N\)</span> because <span class="math inline">\(d(J^{r+1})\subset J^rN\)</span>.
+This also specifies the topological ambiguity.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> The comparison statements in the archive</h2>
+<p>The preceding theorem addresses the infinitesimal existence problem.
+We now isolate the comparison assertions beside it in scans 010–016.
+This also makes the source–target correction mathematically explicit.</p>
+<article class="stmt lemma" id="WB-0036.008"><p class="sh"><a class="num" href="#WB-0036.008">Lemma 7.1</a> <span class="ttl">(A nilpotent flat-target comparison)</span>. <a class="tag" href="../../t/WB-0036.008/index.html" title="permanent address of this statement">WB-0036.008</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\)</span> be a ring, let <span class="math inline">\(I\subset R\)</span> be nilpotent, and let
+<span class="math inline">\(u:M\to N\)</span> be a map of <span class="math inline">\(R\)</span>-modules. If <span class="math inline">\(N\)</span> is flat over <span class="math inline">\(R\)</span>
+and <span class="math inline">\(u\)</span> induces an isomorphism <span class="math inline">\(M/IM\to N/IN\)</span>, then <span class="math inline">\(u\)</span> is
+an isomorphism. No finite-generation assumption is needed.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0036.009">Proposition 7.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 7.1 [E:VOL_III_D_SCHEMES:lemma-nilpotent-flat-target-isomorphism]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. The cokernel and then the kernel vanish by nilpotence; target flatness supplies the injection after reduction. No finite-generation Nakayama hypothesis is used. Outcome: Passed in the stated scope. Unit SHA256 8094bc219dd6c067ec12f7360d4fb9cac46cb56eb6d60dd55015636db56e52b2. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/algebra/lemma-nilpotent-flat-target-isomorphism.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 7.1] Followed: the cokernel equals I times itself; the kernel&#x27;s reduction injects by flatness of the target and vanishes.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The cokernel <span class="math inline">\(C\)</span> satisfies <span class="math inline">\(C=IC\)</span> and hence is zero by nilpotence.
+With <span class="math inline">\(T=\ker u\)</span>, the exact sequence
+<span class="math inline">\(0\to T\to M\to N\to0\)</span> and flatness of <span class="math inline">\(N\)</span> give an injection
+<span class="math inline">\(T/IT\to M/IM\)</span>. Its image is the kernel of the assumed isomorphism,
+so <span class="math inline">\(T/IT=0\)</span>. Nilpotence again gives <span class="math inline">\(T=0\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0036.009"><p class="sh"><a class="num" href="#WB-0036.009">Proposition 7.2</a> <span class="ttl">(Complete adic comparison)</span>. <a class="tag" href="../../t/WB-0036.009/index.html" title="permanent address of this statement">WB-0036.009</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\)</span> be a linearly topologized ring with a basis
+<span class="math inline">\((I_\lambda)\)</span> of open ideals contained in an open topologically
+nilpotent ideal <span class="math inline">\(I\)</span>, meaning that every open ideal contains a
+power of <span class="math inline">\(I\)</span>. Let <span class="math inline">\(B,C\)</span> be complete separated adic
+<span class="math inline">\(R\)</span>-algebras, with continuous structure maps, and suppose all
+<span class="math inline">\(I_\lambda B\)</span> and <span class="math inline">\(I_\lambda C\)</span> are closed. Let
+<span class="math inline">\(u:B\to C\)</span> be a continuous <span class="math inline">\(R\)</span>-algebra map.
+Write <span class="math inline">\(B_\lambda=B/I_\lambda B\)</span>, <span class="math inline">\(C_\lambda=C/I_\lambda C\)</span>,
+and <span class="math inline">\(u_0:B/IB\to C/IC\)</span>. Then <span class="math inline">\(u\)</span> is a topological isomorphism
+if and only if every <span class="math inline">\(u_\lambda\)</span> is bijective and <span class="math inline">\(u_0\)</span> is a
+homeomorphism for the quotient topologies. Equivalently, every
+associated-graded map
+<span class="math inline">\(\operatorname{gr}_{I/I_\lambda}(u_\lambda)\)</span> is bijective and
+<span class="math inline">\(u_0\)</span> is a homeomorphism. These conditions are also equivalent
+to bijectivity of <span class="math inline">\(u\)</span> together with <span class="math inline">\(u_0\)</span> being a homeomorphism.
+If each <span class="math inline">\(C_\lambda\)</span>
+is flat over <span class="math inline">\(R/I_\lambda\)</span>, then <span class="math inline">\(u\)</span> is a topological isomorphism
+if and only if <span class="math inline">\(u_0\)</span> is a homeomorphism.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0036.008">Lemma 7.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 7.2 [E:VOL_III_D_SCHEMES:proposition-complete-adic-flat-target-comparison]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. Closed extended ideals recover every component of a possibly noncountable base system from an auxiliary Cauchy sequence. Algebraic bijectivity plus the reduced homeomorphism gives inverse continuity. Finite associated-graded filtrations and the flat TARGET criterion yield the other equivalent formulations. Outcome: Passed in the stated scope. Unit SHA256 9fc38f4c2e7742cfb478a6024c9678a10b5d13564769850cb96cde32eb82ed4d. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/more-algebra/proposition-complete-adic-flat-target-comparison.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 7.2] Followed: B is the limit of the B_lambda (continuity and closedness of the I_lambda B); the inverse is continuous because (Q^m + IB)^a lies in Q^m + I^aB = Q^m; the flat-target case by Lemma 7.1.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+First, <span class="math inline">\(B\to\varprojlim_\lambda B_\lambda\)</span> is an algebraic
+isomorphism. Injectivity follows from continuity of <span class="math inline">\(R\to B\)</span>:
+for every power <span class="math inline">\(Q^n\)</span> of an ideal of definition of <span class="math inline">\(B\)</span>, some
+<span class="math inline">\(I_\lambda B\)</span> is contained in <span class="math inline">\(Q^n\)</span>. For surjectivity, choose a
+decreasing sequence <span class="math inline">\(I_{\lambda_n}\)</span> with
+<span class="math inline">\(I_{\lambda_n}B\subset Q^n\)</span> and representatives <span class="math inline">\(b_n\)</span> of the
+corresponding components of a compatible family. They form a
+<span class="math inline">\(Q\)</span>-adic Cauchy sequence, with a limit <span class="math inline">\(b\in B\)</span>.
+For a fixed <span class="math inline">\(\lambda\)</span>, compare <span class="math inline">\(b_n\)</span> with a representative at an
+index refining both <span class="math inline">\(\lambda_n\)</span> and <span class="math inline">\(\lambda\)</span>. The comparison
+shows that <span class="math inline">\(b\)</span> is in the closure of the required coset modulo
+<span class="math inline">\(I_\lambda B\)</span>; closedness gives that coset itself. Thus <span class="math inline">\(b\)</span>
+represents the entire family. The same argument applies to <span class="math inline">\(C\)</span>.
+Consequently bijectivity of all <span class="math inline">\(u_\lambda\)</span> implies algebraic
+bijectivity of <span class="math inline">\(u\)</span>.</p>
+<p>It remains to check its inverse topology. Let <span class="math inline">\(Q^m\)</span> be an open
+ideal of <span class="math inline">\(B\)</span>. Since <span class="math inline">\(u_0\)</span> is a homeomorphism, there is an open
+ideal <span class="math inline">\(V\)</span> of <span class="math inline">\(C\)</span> such that
+<span class="math inline">\(u^{-1}(V)\subset Q^m+IB\)</span>. Topological nilpotence and continuity
+give <span class="math inline">\(I^aB\subset Q^m\)</span> for some <span class="math inline">\(a\)</span>. Hence
+<span class="math display">\[u^{-1}(V^a)=\bigl(u^{-1}(V)\bigr)^a
+       \subset (Q^m+IB)^a\subset Q^m+I^aB=Q^m.\]</span>
+The ideal <span class="math inline">\(V^a\)</span> is open because <span class="math inline">\(C\)</span> is adic. Thus <span class="math inline">\(u^{-1}\)</span> is
+continuous. The converse is immediate by passing to quotients.</p>
+<p>Since <span class="math inline">\(I/I_\lambda\)</span> is nilpotent, its filtrations on
+<span class="math inline">\(B_\lambda\)</span> and <span class="math inline">\(C_\lambda\)</span> are finite. An isomorphism of their
+associated graded modules gives an isomorphism at every filtration
+step, by induction on the short exact sequences of consecutive
+steps. This proves the additional equivalence.</p>
+<p>Finally <span class="math inline">\(I/I_\lambda\)</span> is nilpotent in <span class="math inline">\(R/I_\lambda\)</span>.
+Apply Lemma <a class="ref" href="#WB-0036.008">7.1</a> to
+<span class="math inline">\(u_\lambda\)</span> over that ring: its reduction is <span class="math inline">\(u_0\)</span> and its
+target is flat. This proves the last assertion.</p>
+<p class="qed">□</p></div>
+<p>This is a precise version of the assertion on scan 010. It keeps
+the closedness, completeness and quotient-topology hypotheses
+which that leaf invokes. Its source begins in the middle of a
+statement, so no missing preceding words are asserted to have
+been recovered.</p>
+<article class="stmt example" id="WB-0036.010"><p class="sh"><a class="num" href="#WB-0036.010">Example 7.3</a> <span class="ttl">(The source–target error in Theorem 4.6)</span>. <a class="tag" href="../../t/WB-0036.010/index.html" title="permanent address of this statement">WB-0036.010</a></p><div class="st">
+<p>In the literal version of Theorem 4.6(ii) on scan 012, the
+conditions of formal smoothness, property <span class="math inline">\(P\)</span>, and flatness of
+the reductions are imposed again on the source <span class="math inline">\(B\)</span>, while they
+are claimed equivalent to a comparison <span class="math inline">\(u:B\to C\)</span> being an
+isomorphism. This implication is false even for Artinian rings.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 7.3 [E:VOL_III_D_SCHEMES:example-archive-cohen-comparison-source-target]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. The dual-number quotient has identity reduction and nonzero kernel; discrete completeness, closed ideals, source flatness/formal smoothness and both explicit source-module conditions all hold. It refutes the literal implication without identifying the missing historical symbol P. Outcome: Passed in the stated scope. Unit SHA256 70991cf89b8f1d19ddaccc926ddef730cd34bfcf47a6d61771a06dc815d60326. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/more-algebra/example-archive-cohen-comparison-source-target.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 7.3] Checked: R = B = Q[e]/(e^2), C = Q: B satisfies every condition imposed on the source, u_0 is the identity of Q, and u has kernel (e).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Take <span class="math inline">\(R=B=\QQ[\epsilon]/(\epsilon^2)\)</span>, <span class="math inline">\(I=(\epsilon)\)</span>,
+<span class="math inline">\(C=\QQ\)</span>, and let <span class="math inline">\(u\)</span> be the quotient. Give all rings their
+discrete topology. The identity <span class="math inline">\(R\to B\)</span> is formally smooth;
+<span class="math inline">\(B\)</span> is a free <span class="math inline">\(R\)</span>-module, satisfying both explicit projectivity
+conditions; and all its reductions over the corresponding base
+reductions are flat. The reduced comparison <span class="math inline">\(u_0\)</span> is the identity
+of <span class="math inline">\(\QQ\)</span>, but <span class="math inline">\(u\)</span> has nonzero kernel <span class="math inline">\((\epsilon)\)</span>.
+The nilpotent topologies are complete, and all relevant ideals
+are closed, so no missing completeness condition repairs this
+literal implication.</p>
+<p class="qed">□</p></div>
+<p>The precise flat-target repair is
+Proposition <a class="ref" href="#WB-0036.009">7.2</a>.
+It matches the occurrence of <span class="math inline">\(C\)</span> in the draft’s proof and its
+added isomorphism condition. The historical symbol <span class="math inline">\(P\)</span> still
+needs its missing definition before a complete literal equivalence
+involving that symbol can be assigned a meaning.</p>
+<article class="stmt example" id="WB-0036.011"><p class="sh"><a class="num" href="#WB-0036.011">Example 7.4</a> <span class="ttl">(Flatness is not topological projectivity)</span>. <a class="tag" href="../../t/WB-0036.011/index.html" title="permanent address of this statement">WB-0036.011</a></p><div class="st">
+<p>With discrete topologies, <span class="math inline">\(\QQ\)</span> is a Noetherian flat formally
+smooth <span class="math inline">\(\ZZ\)</span>-algebra, but is not formally projective as a
+<span class="math inline">\(\ZZ\)</span>-module.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 7.4 [E:VOL_III_D_SCHEMES:example-flat-smooth-not-topologically-projective]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. Localization is flat and formally etale. Every map Q to Z is zero, so Q cannot embed in a free Z-module; arbitrary-rank projectivity is handled by the known direct-summand criterion. Outcome: Passed in the stated scope. Unit SHA256 9e048d73ad94fe6c305b423427190b51e372e31f309d2fe458fdab79df25cd20. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/algebra/example-flat-smooth-not-topologically-projective.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 7.4] Checked: Hom(Q, Z) = 0, so Q is not projective, although it is flat and formally etale over Z.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Flatness is the usual flatness of localization, and formal
+smoothness follows from formal ètaleness of localization
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?04EG">04EG</a>). Every homomorphism <span class="math inline">\(\QQ\to\ZZ\)</span> is
+zero: the image of any rational is divisible by every positive
+integer. Therefore <span class="math inline">\(\QQ\)</span> cannot inject into a free <span class="math inline">\(\ZZ\)</span>-module,
+since every coordinate homomorphism would vanish. A projective
+module is a direct summand of a free module, so <span class="math inline">\(\QQ\)</span> is not
+projective. For discrete modules the continuous lifting property
+is precisely ordinary projectivity.</p>
+<p class="qed">□</p></div>
+<h3 id="s-7.1"><span class="n">7.1</span> Completed base change and the Noetherian hypothesis</h3>
+<p>Scan 014 says that Cohen algebras are stable under completed tensor
+base change. The Noetherian requirement in its definition needs
+an extra hypothesis in this assertion. Non-Noetherian tensor products
+of fields are classical: <a href="#bib-MagarianMott1972">Magarian and Mott (1972, §1, p. 235)</a>
+give an explicit positive-characteristic example. The following
+characteristic-zero example puts the failure within the formally
+smooth class used here.</p>
+<article class="stmt example" id="WB-0036.012"><p class="sh"><a class="num" href="#WB-0036.012">Example 7.5</a> <span class="ttl">(A non-Noetherian completed tensor product)</span>. <a class="tag" href="../../t/WB-0036.012/index.html" title="permanent address of this statement">WB-0036.012</a></p><div class="st">
+<p>Let <span class="math inline">\(k=\QQ\)</span> and <span class="math inline">\(K=k(t_1,t_2,\ldots)\)</span>, a rational function field
+in countably many algebraically independent variables. With discrete
+topologies, <span class="math inline">\(B=K\)</span> is a Noetherian complete formally smooth
+<span class="math inline">\(k\)</span>-algebra satisfying both topological module conditions. The
+same holds for the base extension <span class="math inline">\(A'=K\)</span>. Nevertheless,
+<span class="math display">\[B\widehat\otimes_k A'=K\otimes_k K\]</span>
+is not Noetherian. Thus unrestricted completed base change need
+not stay within the draft’s category of Cohen algebras.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 7.5 [E:VOL_III_D_SCHEMES:example-cohen-base-change-nonnoetherian]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. The rational-function field is formally smooth and free over Q. The tensor-product topology is discrete. Each dual-number derivative map is balanced and multiplicative, kills the first n diagonal differences, and detects the next, yielding a strict ascending ideal chain. Outcome: Passed in the stated scope. Unit SHA256 5ca1b1bcff6df4d6264b77118376cd5849118556a54457534cb0d8be772e68bb. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; checks/stacks_units/more-algebra/example-cohen-base-change-nonnoetherian.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 7.5] Checked: a tensor b -&gt; ab + e a d_(n+1)(b) is a ring map that kills delta_1, ..., delta_n and sends delta_(n+1) to -e, so the ideals H_n strictly increase.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The field extension is formally smooth by
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 0321)</a>; the module conditions hold because a
+vector space is free. The tensor-product topology is discrete,
+so completion leaves the tensor product unchanged. Put
+<span class="math inline">\(\delta_i=t_i\otimes1-1\otimes t_i\)</span> and
+<span class="math inline">\(H_n=(\delta_1,\ldots,\delta_n)\)</span>. For each <span class="math inline">\(n\)</span>, the derivation
+<span class="math inline">\(\partial_{t_{n+1}}:K\to K\)</span> gives a ring map
+<span class="math display">\[\phi_n:K\otimes_kK\longrightarrow K[\epsilon]/(\epsilon^2),
+ \qquad
+ a\otimes b\longmapsto ab+\epsilon a\partial_{t_{n+1}}b.\]</span>
+The quotient rule defines the derivation on every rational function,
+and Leibniz’s rule proves multiplicativity. The map kills <span class="math inline">\(H_n\)</span>
+but sends <span class="math inline">\(\delta_{n+1}\)</span> to <span class="math inline">\(-\epsilon\ne0\)</span>.
+Hence <span class="math inline">\(H_n\subsetneq H_{n+1}\)</span> for every <span class="math inline">\(n\)</span>, disproving
+Noetherianness.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0036.013"><p class="sh"><a class="num" href="#WB-0036.013">Corollary 7.6</a> <span class="ttl">(The Noetherian condition for completed base change)</span>. <a class="tag" href="../../t/WB-0036.013/index.html" title="permanent address of this statement">WB-0036.013</a></p><div class="st it">
+<p>Let <span class="math inline">\(A\to A'\)</span> be a map of Noetherian rings, given discrete
+topologies. Let <span class="math inline">\(B\)</span> be a Noetherian <span class="math inline">\(A\)</span>-algebra, complete and
+separated for its <span class="math inline">\(J\)</span>-adic topology and formally smooth over <span class="math inline">\(A\)</span>.
+Assume that <span class="math inline">\((B/J)\otimes_A A'\)</span> is Noetherian. Then
+<span class="math display">\[B'=\varprojlim_n \bigl((B/J^n)\otimes_A A'\bigr)\]</span>
+is a Noetherian complete adic algebra, flat and formally smooth
+over <span class="math inline">\(A'\)</span>. If <span class="math inline">\(B\)</span> is formally projective, respectively strictly
+formally projective, as a topological <span class="math inline">\(A\)</span>-module, then <span class="math inline">\(B'\)</span> has
+the corresponding property over <span class="math inline">\(A'\)</span>. The Noetherian tensor
+hypothesis holds, in particular, when <span class="math inline">\(A'\)</span> is of finite type over <span class="math inline">\(A\)</span>.
+It is also necessary for the displayed completed tensor product
+to be Noetherian.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0036.003">Lemma 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 7.6 [E:VOL_III_D_SCHEMES:corollary-cohen-base-change-noetherian-fibre]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. The raw tensor need not be Noetherian. Its finitely generated adic ideal and Noetherian quotient give Noetherian completion; the completion quotient proves necessity. Base change and completion preserve adic smoothness and both explicit module properties, and the flatness lemma then applies. Outcome: Passed in the stated scope. Unit SHA256 814c7e26f29a99b095156e9241883cf333a3c935c123d0cc09a97477fe80498b. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; stacks_units/more-algebra/corollary-cohen-base-change-noetherian-fibre.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 7.6] Followed: the completion of B tensor A&#x27; along the finitely generated JD is Noetherian when D/JD is (and conversely); formal smoothness passes to the base change and the completion; flatness by Lemma 3.1; the module properties as cited.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(D=B\otimes_A A'\)</span> and <span class="math inline">\(H=JD\)</span>. The ideal <span class="math inline">\(H\)</span> is finitely
+generated because <span class="math inline">\(J\)</span> is, and <span class="math inline">\(D/H=(B/J)\otimes_A A'\)</span> is
+Noetherian by hypothesis. Thus its completion <span class="math inline">\(B'\)</span> is Noetherian
+and complete for <span class="math inline">\(HB'\)</span>, by <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 05GH)</a>.
+Conversely, <span class="math inline">\(B'/HB'=D/H\)</span> by Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?05GG">05GG</a>, so Noetherianness of
+<span class="math inline">\(B'\)</span> implies that of the stipulated tensor product.
+Adic formal smoothness passes first to <span class="math inline">\(D\)</span> by Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07EG">07EG</a> and then
+to its completion by Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07ED">07ED</a>. Lemma <a class="ref" href="#WB-0036.003">3.1</a>
+gives flatness over <span class="math inline">\(A'\)</span>. Both module properties pass to the
+tensor-product topology and to completion by <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.2.5">EGA
+<span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.2.5</a>(ii) and (i), respectively
+(<a href="#bib-EGAIVone">Grothendieck and Dieudonné, 1964</a>). In the present discrete-base setting that
+tensor-product topology is exactly the <span class="math inline">\(H\)</span>-adic topology.
+Finally, if <span class="math inline">\(A'\)</span> is of finite type over <span class="math inline">\(A\)</span>, then
+<span class="math inline">\((B/J)\otimes_A A'\)</span> is of finite type over the Noetherian ring
+<span class="math inline">\(B/J\)</span>, hence is Noetherian.</p>
+<p class="qed">□</p></div>
+<p>For Noetherian local algebras over a field, the analogous criterion
+in terms of the tensor product of their residue fields is
+<a href="#bib-Tabaa2020">Tabaâ (2020, Lemma 3.3)</a>. The corollary above combines the
+general completion criterion with the established formal-smoothness
+and topological-module base-change theorems.</p>
+<h3 id="s-7.2"><span class="n">7.2</span> Local specialization and exact limits</h3>
+<p>The regular-sequence argument on scan 015 has the following
+precise form, using the established flatness criteria cited below.</p>
+<article class="stmt corollary" id="WB-0036.014"><p class="sh"><a class="num" href="#WB-0036.014">Corollary 7.7</a> <span class="ttl">(Projective quotients over an Artinian local base)</span>. <a class="tag" href="../../t/WB-0036.014/index.html" title="permanent address of this statement">WB-0036.014</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,\mathfrak m)\to(B,\mathfrak n)\)</span> be a flat local map
+of Noetherian local rings, with <span class="math inline">\(A\)</span> Artinian. Suppose that
+<span class="math inline">\(x_1,\ldots,x_r\in B\)</span> reduce to a regular sequence whose ideal
+in <span class="math inline">\(B/\mathfrak mB\)</span> is primary for its maximal ideal.
+Then, for every <span class="math inline">\(s\geq1\)</span>,
+<span class="math display">\[B/(x_1^s,\ldots,x_r^s)\]</span>
+is a free <span class="math inline">\(A\)</span>-module, of possibly infinite rank. The ideals
+<span class="math inline">\((x_1^s,\ldots,x_r^s)\)</span> form a basis of open submodules for
+the maximal-adic topology of <span class="math inline">\(B\)</span>. In particular <span class="math inline">\(B\)</span> is strictly
+formally projective over discrete <span class="math inline">\(A\)</span>. Completeness of <span class="math inline">\(B\)</span> is
+not needed for this assertion.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 7.7 [E:VOL_III_D_SCHEMES:corollary-artinian-base-regular-sequence-projective-quotients]] Scope: Complete generated standalone statement and proof read after source exposure; extraction-context fixes then checked. Powers of the fibre regular sequence remain regular; flat fibre-regular quotients are free over the Artinian local base, at arbitrary rank. The nilpotent maximal-base extension and explicit cofinality inclusions identify the maximal-adic topology. The empty sequence is valid. Outcome: Passed in the stated scope. Unit SHA256 cd19c69bf5cd22794ebd8d811bc1a87f904f0faadbb64398f95edc615d17d968. Source SHA256 e7ca19202806ea5e9b494f91ec768a8576ccee43b11d440c9be0a00583dab6d6. The shared standalone build passed. No blind reconstruction, formal verification, or numerical computation is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper07_units_and_identity_review.md ; stacks_units/algebra/corollary-artinian-base-regular-sequence-projective-quotients.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 7.7] Checked: powers of a regular sequence are regular; the fibre criterion gives flatness, hence freeness over the Artinian A; H^(r(s-1)+1) lies in (x_1^s, ..., x_r^s), which lies in H^s.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Positive powers of a regular sequence are regular,
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 07DV)</a>. The fibre regular-sequence flatness
+criterion, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MG">00MG</a>, therefore makes every displayed quotient
+<span class="math inline">\(A\)</span>-flat. Flat modules over an Artinian local ring are free,
+without a rank restriction, by Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?051G">051G</a>.
+Put <span class="math inline">\(H=(x_1,\ldots,x_r)\)</span>. Since <span class="math inline">\(\mathfrak mB\)</span> is nilpotent,
+it is contained in <span class="math inline">\(\sqrt H\)</span>. The parameter hypothesis therefore
+gives <span class="math inline">\(\sqrt H=\mathfrak n\)</span>, so the <span class="math inline">\(H\)</span>-adic and maximal-adic
+topologies coincide. Finally
+<span class="math display">\[H^{r(s-1)+1}\subset (x_1^s,\ldots,x_r^s)\subset H^s.\]</span>
+The first inclusion follows because each monomial of total
+degree <span class="math inline">\(r(s-1)+1\)</span> has an exponent at least <span class="math inline">\(s\)</span>.
+These inclusions prove cofinality and hence the assertion about
+the topology. This completes exactly the projective-quotient
+step in the draft’s Artinian reduction.</p>
+<p class="qed">□</p></div>
+<p>Theorem A includes the square-zero complete-local case of EGA
+19.7.2. The local fibre criterion alongside it is also known:
+for a local map of Noetherian local rings <span class="math inline">\(R\to S\)</span>, maximal-adic
+formal smoothness is equivalent to flatness together with
+maximal-adic formal smoothness of
+<span class="math inline">\(S\otimes_R\kappa(\mathfrak m_R)\)</span> over the residue field
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07NQ">07NQ</a>). This identifies the local mathematical
+core of scans 015–016 without the temporary
+residue-separability restriction.</p>
+<p>Finite nilpotent extensions can be handled by applying Theorem A
+successively to their square-zero layers: if <span class="math inline">\(I^d=0\)</span>, the maps
+<span class="math inline">\(A/I^{r+1}\to A/I^r\)</span> have square-zero kernels for <span class="math inline">\(r\geq1\)</span>.
+At every step the lifted algebra remains Noetherian, complete,
+flat and formally smooth, so the next application is justified.
+This observation makes
+no assertion about effectivity of an infinite tower over an
+arbitrary preadmissible base. The noncomplete local question in
+EGA 19.7.3 is likewise outside the complete adic hypothesis:
+without completeness, a finite coefficient module need not equal
+its inverse limit of adic quotients, and the obstruction-vanishing
+argument in §4 no longer applies.
+The undefined module symbol in the draft is a documentary limit;
+it is not a missing step in either explicit module theorem above.</p>
+<h2 id="s-method-and-records">Method and records</h2>
+<p>This paper is AI-produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode,
+on 29 November 2026.
+A separate instance of the same model independently reconstructed
+both main theorems from their statements, using independently consulted
+published inputs and without access to the proofs in this paper.
+Another instance read the complete manuscript as an expert and as
+a newcomer, with targeted confirmation of the final corrections.
+These are same-model mathematical checks, not formal verification.
+Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page; the citations of EGA were checked against the French edition of the EGA, FGA and SGA site
+<a href="https://kokunoyumeto.github.io/ega-fga-sga/" class="uri">https://kokunoyumeto.github.io/ega-fga-sga/</a>.
+No human has checked it. The supporting records are available
+through <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench" class="uri">https://github.com/KokunoYumeto/schemes-and-moduli-workbench</a>; the permanent record address is
+<a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. Our text is dedicated to the public domain
+under CC0 1.0. The cited authors retain their own rights.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-BlickleFink2025"><span class="lab">[Blickle and Fink, 2025]</span>Blickle, M. and Fink, D. (2025).
+<span><span class="math inline">\(L\)</span></span>-smooth factorization for Noetherian <span><span class="math inline">\(F\)</span></span>-finite rings.
+arXiv:2501.09437v1.
+Theorem 2.10, attributed there to André.</li><li id="bib-Grothendieck22"><span class="lab">[Grothendieck, nd]</span>Grothendieck, A. (n.d.).
+Montpellier manuscripts, cote 22.
+Scans 010–016; printed pages 9–15.</li><li id="bib-EGAIVone"><span class="lab">[Grothendieck and Dieudonné, 1964]</span>Grothendieck, A. and Dieudonné, J. (1964).
+Éléments de géométrie algébrique. IV: Étude
+locale des schémas et des morphismes de schémas, première partie.
+<em>Publications Mathématiques de l’IHÉS</em>, 20:5–259.</li><li id="bib-MagarianMott1972"><span class="lab">[Magarian and Mott, 1972]</span>Magarian, E. A. and Mott, J. L. (1972).
+Noetherian tensor products.
+<em>Canadian Mathematical Bulletin</em>, 15(2):235–238.</li><li id="bib-Neeman1992"><span class="lab">[Neeman, 1992]</span>Neeman, A. (1992).
+The chromatic tower for <span><span class="math inline">\(D(R)\)</span></span>.
+<em>Topology</em>, 31(3):519–532.</li><li id="bib-Perez2008"><span class="lab">[Pérez Rodríguez, 2008]</span>Pérez Rodríguez, M. (2008).
+Basic deformation theory of smooth formal schemes.
+arXiv:0801.2846v1.
+Published in Journal of Pure and Applied Algebra, 212(11),
+2381–2388.</li><li id="bib-Tabaa2020"><span class="lab">[Tabaâ, 2020]</span>Tabaâ, M. (2020).
+On the completed tensor product of two algebras on a field.
+arXiv:2002.02727v1.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors (2026).
+The Stacks Project.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riemann&#x27;s xi function and Grothendieck&#x27;s trace formula | Mathematics workbenches</title><meta name="description" content="Grothendieck’s determinant theory and the classical product for Riemann’s xi function provide trace-class realizations whose positivity is exactly the Riemann hypothesis. We give the complete normalization, compare the resulting trace polynomials with Voros’s formulas for Li’s coefficients, and reco"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Tr": "\\operatorname{Tr}", "ord": "\\operatorname{ord}", "RH": "\\mathrm{RH}", "Sone": "\\mathcal S_1"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0039</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Riemann’s xi function and Grothendieck’s trace formula</h1><p class="sub">Cohomology and motives IV: schemes, XV</p><p class="meta">WB-0039 · <a href="https://hexagonmath.org/2611.01498">hexagon:2611.01498</a> · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0039/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p><p class="meta">Cites, among these works: <a href="../WB-0038/index.html">Lidskii&#x27;s trace formula in Grothendieck&#x27;s archive and the Fuglede–Kadison determinant</a></p><p class="meta">Cited by: <a href="../WB-0041/index.html">Alpöge&#x27;s period identities and Grothendieck&#x27;s trace formula</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Grothendieck’s determinant theory and the classical product for Riemann’s
+xi function provide trace-class realizations whose positivity is exactly
+the Riemann hypothesis. We give the complete normalization, compare the
+resulting trace polynomials with Voros’s formulas for Li’s coefficients,
+and reconstruct the same spectra from an arithmetic cosine kernel.
+The kernel’s cyclic representation has one dimension at each distinct
+frequency; its atomic masses recover the integer zero multiplicities
+needed by the ordinary Fredholm determinant. For finite rationally
+weighted completed families, we prove the precise divisor integrality
+criterion, including the halving of a central multiplicity under the
+quadratic change of variable. A positive prime-weighted family with the
+correct logarithmic-derivative trace nevertheless has the wrong zero
+count for the xi determinant. These are operator realizations and
+criteria, using classical analytic inputs; the recent externally
+certified theorem of Alpöge is identified separately and is not
+reproved here.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The determinant and its arithmetic meaning</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> The xi operators and Li’s coefficients</a></li><li><a href="#s-4"><span class="n">4</span> The arithmetic cosine kernel</a></li><li><a href="#s-5"><span class="n">5</span> Finite weighted completed families</a></li><li><a href="#s-6"><span class="n">6</span> Positive approximations and two obstructions</a></li><li><a href="#s-7"><span class="n">7</span> Three clarifications of Grothendieck’s analytic notes</a></li><li><a href="#s-8"><span class="n">8</span> What remains open</a></li><li><a href="#s-method-and-records">Method and records</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0039.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 3 checks: 1 targeted proof check, 2 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:TRACE_DET:lemma-152afcef; earlier records of a run of ours, unpublished]] Scope: Complete selected ledger statement, including all text/proofs inside its block, read; original historical check metadata is not a current proof event. Full source scope: For 0&lt;theta&lt;1, either eventual one-sided O(X^theta) bound on the exact G_zeta excludes every zeta zero with real part greater than theta. Outcome: Hypotheses, both signs, eventual quantifier, finite nonnegative constant and complete zero-free conclusion agree. The printed proof cites the precise known nonnegative Laplace-transform theorem and verifies its hypotheses. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:TRACE_DET:eq:litrace; earlier records of a run of ours, unpublished]] Scope: Complete selected ledger statement, including all text/proofs inside its block, read; original historical check metadata is not a current proof event. Full source scope: For C=B(I+B/4)^-1 and P_n(x)=2-2T_n(1-x/2), Li coefficients equal Tr P_n(C); under RH P_n(C)&gt;=0 and lambda_n&gt;0 for every n&gt;=1. Outcome: Exact operator polynomial, all n, unconditional trace identity and conditional strict positivity agree. The target explicitly defines Li coefficients and explains the single trace-class polynomial. Credit is Voros operator reformulation, not new coefficient formulas. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (2,000 works): nothing on trace-class realizations of the xi function, Li&#x27;s coefficients as traces or Fredholm determinants of zeta zeros; the neighbours treat Alpoge&#x27;s theorem, other L-functions or explicit prime estimates.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The determinant and its arithmetic meaning</h2>
+<p>This fifteenth paper of <em>Cohomology and motives IV: schemes</em>
+continues the trace-formula strand of Grothendieck’s Montpellier <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/1/">cote 1</a>.
+Paper XIV (<a href="#bib-VolumeXIV">Cohomology and motives IV: schemes, 2026</a>), Theorem A, gives the ordinary Fredholm determinant and
+Lidskii’s trace formula, with the exact historical and analytic
+qualifications. Here we ask what those tools say about Riemann’s xi
+function and about finite weighted families of completed <span class="math inline">\(L\)</span>-functions.
+The distinction between a determinant, a positive operator and a cyclic
+representation is essential: none determines the other two without
+additional information.</p>
+<p>We work over complex Hilbert spaces, with inner products conjugate-linear
+in the first variable. A positive operator is bounded, self-adjoint and
+nonnegative. The trace-class ideal is <span class="math inline">\(\Sone\)</span>, with norm
+<span class="math inline">\(\|T\|_1=\Tr|T|\)</span>. All determinants are ordinary Fredholm determinants,
+with sign convention <span class="math inline">\(\det(I-wT)\)</span>. Eigenvalues are counted with
+algebraic multiplicity. Put
+<span class="math display">\[\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\quad
+ \Xi(t)=\xi(\tfrac12+it),\quad
+ G(w)=\frac{\Xi(\sqrt w)}{\Xi(0)}.\]</span>
+The function <span class="math inline">\(\Xi\)</span> is even, so <span class="math inline">\(G\)</span> is single-valued and entire.
+The Riemann hypothesis means that every zero <span class="math inline">\(\rho\)</span> of <span class="math inline">\(\xi\)</span> has
+<span class="math inline">\(\Re\rho=1/2\)</span>. We use the classical facts that <span class="math inline">\(\xi\)</span> has order one,
+<span class="math inline">\(\xi(s)=\xi(1-s)\)</span>, <span class="math inline">\(\xi(0)=\xi(1)=1/2\)</span>, its zeros lie in
+<span class="math inline">\(0&lt;\Re s&lt;1\)</span>, it has no real zero, and
+<span class="anchor" id="eq-1"></span><span class="math display">\[N(T):=\sum_{\substack{\xi(\rho)=0\\0&lt;\Im\rho\leq T}}\ord_\rho\xi
+ =\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T).\tag{1}\]</span>
+The entire-function and product inputs are in
+<a href="#bib-Titchmarsh1986">Titchmarsh (1986, §§2.11–2.12, pp. 28–31)</a>; the count is
+Theorem 9.4, equations (9.4.2)–(9.4.4), pp. 214–215.
+The boundary nonvanishing needed for the open strip also follows from
+<a href="#bib-KedlayaANT">Kedlaya (n.d., Theorems 3.8, 3.10 and 3.11)</a>.
+None of these inputs assumes the Riemann hypothesis or simple zeros.</p>
+<article class="stmt maintheorem" id="WB-0039.001"><p class="sh"><a class="num" href="#WB-0039.001">Theorem A</a> <span class="ttl">(The two xi determinants)</span>. <a class="tag" href="../../t/WB-0039.001/index.html" title="permanent address of this statement">WB-0039.001</a></p><div class="st it">
+<p>Choose one member <span class="math inline">\(\gamma_j\)</span> of each pair <span class="math inline">\(\{\gamma,-\gamma\}\)</span> of
+zeros of <span class="math inline">\(\Xi\)</span>, repeating it according to its multiplicity. On
+<span class="math inline">\(\ell^2(J)\)</span> define <span class="math inline">\(Be_j=\gamma_j^{-2}e_j\)</span> and
+<span class="math inline">\(C=B(I+B/4)^{-1}\)</span>. Both operators are normal and trace class, and
+<span class="anchor" id="eq-2"></span><span class="math display">\[\det(I-wB)=G(w),\qquad
+ \det(I-s(1-s)C)=2\xi(s).\tag{2}\]</span>
+The inverse in the definition of <span class="math inline">\(C\)</span> exists. The following conditions
+are equivalent: the Riemann hypothesis; <span class="math inline">\(B\geq0\)</span>; and <span class="math inline">\(0\leq C\leq4I\)</span>.
+Under these conditions <span class="math inline">\(B\)</span> is injective, but <span class="math inline">\(0\)</span> belongs to its
+spectrum and no positive constant <span class="math inline">\(\varepsilon\)</span> satisfies
+<span class="math inline">\(B\geq\varepsilon I\)</span>.
+Away from the zeros of <span class="math inline">\(\xi\)</span>,
+<span class="anchor" id="eq-3"></span><span class="math display">\[\frac{\xi'(s)}{\xi(s)}
+ =(2s-1)\Tr\bigl(C(I-s(1-s)C)^{-1}\bigr).\tag{3}\]</span>
+Every trace-class operator with determinant <span class="math inline">\(G\)</span> has the same power
+traces as <span class="math inline">\(B\)</span>, but it need not be positive, even when the Riemann
+hypothesis holds. There is also a realization of <span class="math inline">\(B\)</span> on <span class="math inline">\(L^2(0,1)\)</span>
+with continuous integral kernel
+<span class="math inline">\(2\sum_{j\geq1}\gamma_j^{-2}\sin(\pi jx)\sin(\pi jy)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0039.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>13 checks: 1 independent re-proof, 1 computation or formal certificate, 4 targeted proof check, 2 used and rechecked in this run, 5 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/xi_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Original complementary A–E statement-only reconstruction, SHA 1ac13c17e9c14f8f5f8d0fd9ebb2e386ad8ec9941232809a75a5a2ef33266c86, sealed before receiving the F–G addendum and before external XV source/proof lookup. Paired xi determinant/kernel, completion and Li polynomial, arbitrary-realization boundary, ordinary affine-variable obstruction, trace-norm criterion and generic prime-weighted obstruction. Prior Paper XIV mathematics is disclosed, not denied. Associated printed scopes: theorem-xi-determinants ; theorem-determinant-obstructions ; proposition-li-traces ; proposition-positive-approximation. These associations are limited to the preceding event scope. Outcome: Original remains read-only and unchanged. The later self-audit records a sine inner-product order correction and a stronger genus-zero reference requirement; these are preserved as later findings. Parent read the original; importer read the complete later audit and seals, not the original proof text. Record: the run&#x27;s checks/records/xi_blind/VOL_III_D_SCHEMES_15_original_reconstruction.md ; checks/records/xi_blind/VOL_III_D_SCHEMES_15_original_seal.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/xi_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Complete later audit of both sealed originals, SHA ccb806fcd91fddce59ff01bb0bfd5aafd2932c6fc1740b6c46ff0acf7e41404b. It checks analytic factorization, multiplicities, signs, normalizations, positivity boundaries, central ramification and dependency order. Post-seal exposure comprises seven web calls, nine returned search results, two successfully opened Simon documents, one failed publisher fetch and no delivered screenshot image; substantive theorem/proof text was exposed after both seals. Parent convention/reference messages are disclosed. Associated printed scopes: theorem-xi-determinants ; theorem-determinant-obstructions ; proposition-li-traces ; proposition-positive-approximation ; theorem-arithmetic-kernel ; theorem-weighted-family ; proposition-explicit-kernel ; proposition-one-sided-ramp ; proposition-weil-indicators ; corollary-inverse-family. These associations are limited to the preceding event scope. Outcome: Intended mathematical conclusions survive with the two precise A–E notation/reference corrections. F–G real-amplitude and integer-multiplier restrictions were pre-seal. No target manuscript, TRACE source body or other worker proof was read by this audit. This is source-assisted self-audit, not another blind reconstruction. Record: the run&#x27;s checks/records/xi_blind/VOL_III_D_SCHEMES_15_independent_self_audit.md ; checks/records/xi_blind/VOL_III_D_SCHEMES_15_audit_seal_manifest.json ; checks/records/xi_blind/VOL_III_D_SCHEMES_15_post_seal_source_exposure.json.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/xi_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: One actual Python3.12.14/SymPy1.14.0 successful run:60 exact finite mathematical checks and6 preservation checks. Covers coordinate/completion/resolvent signs, finite Li polynomials, nilpotent determinants, repeated frequencies and cyclic multiplicity, Weil conjugation/real versus complex amplitude, Mellin Jacobian, central/noncentral divisor factors, rational denominator and inverse-family algebra, and operator-scaling obstruction. An initial syntax-only failed attempt is retained in the audit. Associated printed scopes: theorem-xi-determinants ; theorem-arithmetic-kernel ; theorem-weighted-family ; proposition-li-traces ; proposition-explicit-kernel ; proposition-one-sided-ramp ; proposition-cyclic-traces ; proposition-weil-indicators ; corollary-inverse-family. These associations are limited to the preceding event scope. Outcome: All66 recorded checks PASS. Importer read the complete code/output and audit; no rerun. These finite identities do not prove convergence, Landau, trace-class summability, RH or a formal theorem. No checks of later archive units or primitive-character analytic proofs are inferred. Record: the run&#x27;s checks/records/xi_blind/VOL_III_D_SCHEMES_15_exact_checks.py ; checks/records/xi_blind/VOL_III_D_SCHEMES_15_exact_checks_results.json ; checks/records/xi_blind/VOL_III_D_SCHEMES_15_independent_self_audit.md: section11.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Original event CHECK:VOL_III_D_SCHEMES:PAPER15:EXPERT_FULL; original type complete_expert_reading; completed by 2026-11-30 01:19:47 UTC; exact recorded version 3c558e801db51a30a9e26a9de8997743f4ff8b99cbdf8fd17c45275596429e6b; 7d890a0fcb5986d89f20670c7778bce1602663c143b850462d2042274fcd1480. TeX1-1394 and bibliography1-150; all16 numbered units and proofs. Limits: Source-aware same-model reading; not blind or formal verification; timestamps are actual completion bounds, not invented per-file start times Associated printed scopes: theorem-xi-determinants ; theorem-arithmetic-kernel ; theorem-weighted-family ; theorem-determinant-obstructions ; proposition-li-traces ; example-positive-power-traces ; proposition-explicit-kernel ; proposition-one-sided-ramp ; proposition-cyclic-traces ; proposition-weil-indicators ; corollary-inverse-family ; proposition-character-transform ; proposition-positive-approximation ; proposition-order-correction ; proposition-exterior-norms ; proposition-convex-domain. These associations are limited to the preceding event scope. Outcome: PASS with precision issues subsequently corrected. Earlier requested fixes remain earlier findings; final publication is a separate gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_CHECKS.tsv: row 1 ; checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Original event CHECK:VOL_III_D_SCHEMES:PAPER15:SOURCE_COMPARE; original type bounded_primary_source_comparison; completed by 2026-11-30 01:25:50 UTC; exact recorded version 3c558e801db51a30a9e26a9de8997743f4ff8b99cbdf8fd17c45275596429e6b. Exact cited known inputs; original Lean names; archive078/081/110/114; cross-paper locators. Limits: Not a complete rereading of all source books or imported formal proofs; timestamps are actual completion bounds, not invented per-file start times Associated printed scopes: theorem-xi-determinants ; theorem-arithmetic-kernel ; theorem-weighted-family ; theorem-determinant-obstructions ; proposition-li-traces ; proposition-explicit-kernel ; proposition-one-sided-ramp ; proposition-weil-indicators ; corollary-inverse-family ; proposition-character-transform ; proposition-positive-approximation ; proposition-order-correction ; proposition-exterior-norms ; proposition-convex-domain. These associations are limited to the preceding event scope. Outcome: No material scope or normalization mismatch; exact limits recorded. Earlier requested fixes remain earlier findings; final publication is a separate gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_CHECKS.tsv: row 2 ; checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_SOURCE_COMPARISONS.tsv.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Original event CHECK:VOL_III_D_SCHEMES:PAPER15:NEWCOMER_FULL; original type complete_newcomer_reading; completed by 2026-11-30 01:25:50 UTC; exact recorded version 853819237cb9f1279de8c92702dd5c2464688d0b5d770951bfab31cc4aeecc53. All19 PDF-text pages in groups1-4,5-8,9-12,13-16,17-19, including bibliography. Limits: Separate exposition pass by same source-aware model; no page-image inspection claimed; timestamps are actual completion bounds, not invented per-file start times Associated printed scopes: theorem-xi-determinants ; theorem-arithmetic-kernel ; theorem-weighted-family ; theorem-determinant-obstructions ; proposition-li-traces ; example-positive-power-traces ; proposition-explicit-kernel ; proposition-one-sided-ramp ; proposition-cyclic-traces ; proposition-weil-indicators ; corollary-inverse-family ; proposition-character-transform ; proposition-positive-approximation ; proposition-order-correction ; proposition-exterior-norms ; proposition-convex-domain. These associations are limited to the preceding event scope. Outcome: PASS after quantified-scope and title-case fixes. Earlier requested fixes remain earlier findings; final publication is a separate gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_CHECKS.tsv: row 3 ; checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_NEWCOMER_REVIEW.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Original event CHECK:VOL_III_D_SCHEMES:PAPER15:BIB_FINAL; original type bibliography_source_and_rendered_text_confirmation; completed by 2026-11-30 01:28:46 UTC; exact recorded version 88fc34eae07b3c69165be4d2ac1d54a02df6ae6933fde7e53315cfbf74059847; 6171febe407b2fa757d43e576c21baec09f9390a5e1120c6fcad8b16faf32eb1. Every changed bibliography field and final PDF-text title/note targets on18-19. Limits: Only pages18-19 differ textually from preceding PDF; no image inspection claimed; timestamps are actual completion bounds, not invented per-file start times Documentary or integrity scope only; no printed mathematical unit is proved by this event. Outcome: PASS; proper names preserved and Simon correction points to PaperXIV. Earlier requested fixes remain earlier findings; final publication is a separate gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_CHECKS.tsv: row 6 ; checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_NEWCOMER_REVIEW.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Original event CHECK:VOL_III_D_SCHEMES:PAPER15:FINAL_HASH; original type version_integrity_confirmation; completed by 2026-11-30 01:32:20 UTC; exact recorded version bd145bbe828fdf9faccca90e5213b43711088e4c4d96e8a5926c89638bd2aaa8; 88fc34eae07b3c69165be4d2ac1d54a02df6ae6933fde7e53315cfbf74059847; 6171febe407b2fa757d43e576c21baec09f9390a5e1120c6fcad8b16faf32eb1. Final currentTeX/bib/PDF hashes recomputed after all reviews. Limits: File integrity only; not an additional mathematical proof check; timestamps are actual completion bounds, not invented per-file start times Documentary or integrity scope only; no printed mathematical unit is proved by this event. Outcome: PASS; versions match the confirmed records. Earlier requested fixes remain earlier findings; final publication is a separate gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_CHECKS.tsv: row 7 ; checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_REVIEW_SEAL.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Reciprocal-square summability with multiplicities; entire descent and exact known genus-zero input; sine-kernel conjugation; normalized completion and resolvent sign; positivity equivalence, injectivity and zero spectral limit; nilpotent direct sum. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 1 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Parent-owned direct inspection of every final page1–19, in the exact recorded five groups. Every final page was directly displayed and inspected by root; no inherited raster equivalence or truncated image output is needed for final coverage. The importer read the complete inspection record and claims no new image viewing. Outcome: PASS: no clipping, collision, missing mathematical glyph or unreadable page found. Final build reports zero overfull boxes and no unresolved references/citations. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_page_review.json ; checks/records/VOL_III_D_SCHEMES_15_page_review.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. With xi(s)=s(s-1)pi^(-s/2)Gamma(s/2)zeta(s)/2, Xi(t)=xi(1/2+it), G(w)=Xi(sqrt(w))/Xi(0), choose one ordinate gamma from every signed pair, repeating its zero multiplicity. On that counting Hilbert space B=diag(gamma^-2), C=B(I+B/4)^-1 are normal trace class with det(I-wB)=G and det(I-s(1-s)C)=2xi. RH iff B&gt;=0 iff 0&lt;=C&lt;=4I. Under RH B is injective, zero is in its spectrum and no positive uniform lower bound exists. The exact xi resolvent holds. Any trace-class realization of G has the same power traces but need not be positive. A continuous sine-kernel realization is given. The existing Paper XIV Hilbert Fredholm product/trace theorem is used. The normalized genus-zero theorem is the stronger Simon Theorem 4.1 cited directly, not the narrower Paper XIV coefficient-majorant lemma. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Classical xi product and zero count: Titchmarsh (1986), sections 2.11–2.12 and Theorem 9.4. The normalized s(1-s) product is in Voros (2006), equations (2)–(4). Normalized genus-zero input: Simon (1977), Theorem 4.1. Current text supplies explicit operator realizations and positivity/trace limitations; no priority claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-xi-determinants]] Scope: Read ITEM_FORMAT sections3–4/6 and checked all34 compared identities and the full TRACE prefix against the complete supplied placement table. Parent accepted the non-AG scope decision. Outcome: Zero placement matches. Sixteen printed entries and crosswalks; no native Stacks unit/home, no invented relation=none, no erratum. Blank crosswalk fields are deliberate. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_format_scope.json ; source/format/ITEM_FORMAT.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Followed: the eigenvalues gamma^-2 and 1/(gamma^2 + 1/4); det(I - s(1-s)C) = det(I + (s-1/2)^2 B)/det(I + B/4) = xi(s)/xi(0); the equivalences with the Riemann hypothesis through Im(rho(1-rho)) = tau(1 - 2 beta); the resolvent trace; the non-selfadjoint example B + N with the same determinant. Simon&#x27;s Theorem 4.1 checked in the paper.</li></ul></details></article>
+<p>The product for the second determinant is classical:
+<a href="#bib-Voros2006">Voros (2006, equations (2)–(4))</a> writes exactly the normalized
+product in the variable <span class="math inline">\(s(1-s)\)</span>. Theorem <a class="ref" href="#WB-0039.001">A</a>
+spells out its operator realization and the scope of its positivity
+assertion. In particular, introducing a diagonal operator from the
+zeros does not give an independent arithmetic proof that its spectrum
+is positive.</p>
+<p>Let <span class="math inline">\(\Lambda\)</span> be the von Mangoldt function and <span class="math inline">\(\gamma_E\)</span> Euler’s
+constant. For <span class="math inline">\(X\geq1\)</span> define
+<span class="anchor" id="eq-4"></span><span class="anchor" id="eq-5"></span><span class="anchor" id="eq-6"></span><span class="math display">\[\begin{align*}
+ G_\zeta(X)&amp;=\sum_{n\leq X}\Lambda(n)(X/n-1)
+             -X\log X+(1+\gamma_E)X, \tag{4}\\
+ b(X)&amp;=\log(2\pi)-\sum_{n\geq1}\frac{X^{-2n}}{2n(2n+1)}, \tag{5}\\
+ k(t)&amp;=e^{-|t|/2}\{G_\zeta(e^{|t|})-b(e^{|t|})\}. \tag{6}\end{align*}\]</span>
+Positive definiteness means that
+<span class="math inline">\(\sum_{i,j}\overline{c_i}c_j k(t_j-t_i)\geq0\)</span> for every finite
+choice of complex <span class="math inline">\(c_i\)</span> and real <span class="math inline">\(t_i\)</span>.</p>
+<article class="stmt maintheorem" id="WB-0039.002"><p class="sh"><a class="num" href="#WB-0039.002">Theorem B</a> <span class="ttl">(The arithmetic kernel and full multiplicities)</span>. <a class="tag" href="../../t/WB-0039.002/index.html" title="permanent address of this statement">WB-0039.002</a></p><div class="st it">
+<p>The function <span class="math inline">\(k\)</span> is continuous, real and even. The Riemann hypothesis,
+boundedness of <span class="math inline">\(k\)</span> on <span class="math inline">\(\mathbb R\)</span>, and positive definiteness of <span class="math inline">\(k\)</span>
+are equivalent. Under these conditions its unique finite positive
+Fourier measure is
+<span class="math display">\[\mu_K=\sum_{\gamma&gt;0}\frac{m_\gamma}{\gamma^2+1/4}
+                 (\delta_\gamma+\delta_{-\gamma}),\]</span>
+where <span class="math inline">\(\gamma\)</span> runs through distinct positive ordinates and
+<span class="math inline">\(m_\gamma\)</span> is the multiplicity of <span class="math inline">\(1/2+i\gamma\)</span>. For every real
+<span class="math inline">\(\lambda\)</span> the limit
+<span class="math display">\[a_K(\lambda)=\lim_{T\to\infty}\frac1{2T}
+                 \int_{-T}^T k(t)e^{-i\lambda t}\,dt\]</span>
+exists and equals <span class="math inline">\(\mu_K(\{\lambda\})\)</span>. Thus
+<span class="math inline">\(\Gamma_K=\{\lambda&gt;0:a_K(\lambda)&gt;0\}\)</span> and
+<span class="math inline">\(m_K(\lambda)=(\lambda^2+1/4)a_K(\lambda)\)</span> recover the ordinates
+and their positive integer multiplicities from the arithmetic function.</p>
+<p>On <span class="math inline">\(H_K=\bigoplus_{\lambda\in\Gamma_K}\mathbb C^{m_K(\lambda)}\)</span>
+let <span class="math inline">\(A_K\)</span> be maximal multiplication by <span class="math inline">\(\lambda\)</span>, and set
+<span class="math inline">\(B_K=A_K^{-2}\)</span> and <span class="math inline">\(C_K=(A_K^2+1/4)^{-1}\)</span>. Then
+<span class="math display">\[\Tr C_K=\tfrac12k(0)=1+\tfrac12\gamma_E-\tfrac12\log(4\pi),\quad
+ k(t)=2\Tr(C_K\cos(tA_K)),\]</span>
+and <span class="math inline">\(B_K,C_K\)</span> have the determinants in <a class="ref" href="#eq-2">(2)</a>.
+In contrast, the cyclic representation of <span class="math inline">\(k\)</span> has one dimension per
+distinct signed atom. The determinant of the inverse square of its
+positive-frequency generator equals <span class="math inline">\(G\)</span> if and only if all zeros are
+simple. Finally, <span class="math inline">\(k\)</span> does not tend to zero at infinity, whether or not
+the Riemann hypothesis is assumed.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0039.008">Proposition 4.2</a>, <a href="#WB-0039.001">Theorem A</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 3 targeted proof check, 1 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/xi_blind: [Theorem B [E:VOL_III_D_SCHEMES:theorem-arithmetic-kernel]] Scope: Separate complementary F–G original, SHA 510916abd70aa24090d2666a65a8d27c1ab9b2e4cb95aa3488a95c2508476727, after A–E preservation and before external XV source/proof lookup. Arithmetic kernel equivalences, spectral recovery/full multiplicity versus cyclic dimension, nondecay, exact finite-span Weil form, one-sided Landau argument, abstract rational weighted family, central half-order and integer divisor criterion. These are different statement groups, not two independent proofs of every printed unit. Associated printed scopes: theorem-arithmetic-kernel ; theorem-weighted-family ; proposition-explicit-kernel ; proposition-one-sided-ramp ; proposition-weil-indicators ; corollary-inverse-family. These associations are limited to the preceding event scope. Outcome: Original remains read-only and unchanged. Real eta and least positive integer multiplier were already explicit before its seal. Parent read all766 lines; importer read the complete later self-audit, exposure and seals, not this original proof text. Later character and archive auxiliary units are outside this event. Record: the run&#x27;s checks/records/xi_blind/VOL_III_D_SCHEMES_15_FG_original_reconstruction.md ; checks/records/xi_blind/VOL_III_D_SCHEMES_15_FG_original_seal.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-arithmetic-kernel]] Scope: Original event CHECK:VOL_III_D_SCHEMES:PAPER15:TARGETED_EXPERT; original type targeted_expert_confirmation; completed by 2026-11-30 01:27:53 UTC; exact recorded version bd145bbe828fdf9faccca90e5213b43711088e4c4d96e8a5926c89638bd2aaa8. Every changed source hunk: toy log, b bounds, adjoint domain, RH bound, Weil inequalities/endpoints, all quantifier fixes. Limits: Targeted confirmation after earlier full pass; not another full expert reading; timestamps are actual completion bounds, not invented per-file start times Associated printed scopes: theorem-arithmetic-kernel ; theorem-weighted-family ; example-positive-power-traces ; proposition-explicit-kernel ; proposition-weil-indicators ; proposition-character-transform. These associations are limited to the preceding event scope. Outcome: PASS; added proofs valid at stated scope. Earlier requested fixes remain earlier findings; final publication is a separate gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_CHECKS.tsv: row 4 ; checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-arithmetic-kernel]] Scope: Original event CHECK:VOL_III_D_SCHEMES:PAPER15:TARGETED_NEWCOMER; original type targeted_newcomer_confirmation; completed by 2026-11-30 01:28:46 UTC; exact recorded version a7f7ad33b7875c15b550eb979ea654db9b05e6c18a42247a8b7069b9b813d483. Revised complete PDF-text pages3,6,7,10,11 and changed paragraphs with context on9,12. Limits: Targeted passage reading; no second whole-PDF reading or visual inspection claimed; timestamps are actual completion bounds, not invented per-file start times Associated printed scopes: theorem-arithmetic-kernel ; theorem-weighted-family ; example-positive-power-traces ; proposition-explicit-kernel ; proposition-weil-indicators ; proposition-character-transform. These associations are limited to the preceding event scope. Outcome: PASS; new paragraphs preserve conventions and explain endpoints. Earlier requested fixes remain earlier findings; final publication is a separate gate. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_CHECKS.tsv: row 5 ; checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER15_NEWCOMER_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Theorem B [E:VOL_III_D_SCHEMES:theorem-arithmetic-kernel]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Exact corrected arithmetic normalization; Landau converse; atomic Fourier recovery and uniqueness; cyclic density and one dimension per atom; integer full multiplicities, domains, bounded inverse, and unconditional nondecay. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 2 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-arithmetic-kernel]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. For the exact arithmetic ramp G_zeta and correction b defined before the theorem, k(t)=exp(-|t|/2)(G_zeta(exp|t|)-b(exp|t|)) is continuous, real, even. RH iff k bounded iff k positive definite. Under them the unique positive Fourier measure has signed atom masses m_gamma/(gamma^2+1/4); symmetric Fourier means recover all atoms and integer multiplicities. Full-multiplicity positive-frequency A_K gives B_K,C_K with both xi determinants and exact trace/cosine normalization. A cyclic space counts distinct atoms, and its positive-frequency inverse-square determinant equals G exactly under simple zeros. Without assuming RH, k does not tend to zero at infinity. Uses the exact explicit kernel and the one-sided criterion for boundedness=&gt;RH, then A for determinant normalization. Cyclic simplicity is separate from full integer-multiplicity reconstruction. The proof does not assume the later cyclic proposition. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Known positivity/kernel strategy compared precisely with Suzuki (2023), Theorems 1.2, 1.6, 1.7, and the cited Weil-space Theorem 1.1. Corrected smoothed formula: Ramare corrigendum, Lemma 2.1. Current construction distinguishes atom mass, cyclic dimension and recovered integer multiplicity; no general-strategy priority claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B] Followed: the cosine measure, the two-sided boundedness argument through Proposition 4.2, the Fourier means, uniqueness of the measure by total mass, the cyclic space with one dimension per signed atom, nondecay.</li></ul></details></article>
+<p>The explicit formula carrying this theorem is Ramaré’s corrected
+Lemma 2.1, pp. 1–2 of the corrigendum to the paper whose original
+Lemma 2.2 it corrects (<a href="#bib-Ramare2013">Ramaré, 2013</a>; <a href="#bib-RamareCorr">Ramaré, n.d.</a>).
+Positivity criteria for arithmetic kernels have substantial prior
+literature. Suzuki’s screw function uses the increment kernel of an
+integrated function with weights <span class="math inline">\(\gamma^{-2}\)</span>; his Theorems 1.2,
+1.6 and 1.7 give positivity, boundedness and sign criteria
+(<a href="#bib-Suzuki2023">Suzuki, 2023</a>). The kernel here is stationary and has weights
+<span class="math inline">\((\gamma^2+1/4)^{-1}\)</span>. Suzuki’s Weil-form Hilbert space and its
+model-space realization provide a further precise comparison
+(<a href="#bib-SuzukiWeil">Suzuki, 2025</a>, Theorem 1.1). We claim no priority for the general
+strategy of expressing the Riemann hypothesis as positivity. The
+point requiring care here is the passage from atomic mass to the
+integer multiplicity in an ordinary determinant.</p>
+<p>The next theorem applies without assuming that each individual
+completed function is invariant under <span class="math inline">\(s\mapsto1-s\)</span>.
+Let <span class="math inline">\(I\)</span> be finite and let <span class="math inline">\(F_i,F_i^\vee\)</span> be nonzero entire functions
+of order at most one, nonvanishing at <span class="math inline">\(0,1\)</span>, with all zeros in the
+open critical strip. Suppose
+<span class="math display">\[F_i(s)=\epsilon_iF_i^\vee(1-s),\qquad
+ F_i^\vee(s)=\epsilon_i^\vee F_i(1-s),\qquad
+ \epsilon_i\epsilon_i^\vee=1.\]</span>
+Set <span class="math inline">\(F_0=2\xi\)</span>, choose <span class="math inline">\(\alpha_i\in\mathbb Q_{&gt;0}\)</span>, and define
+<span class="anchor" id="eq-7"></span><span class="anchor" id="eq-8"></span><span class="math display">\[\begin{align*}
+ L(s)&amp;=\frac{F_0'}{F_0}(s)+\sum_{i\in I}\frac{\alpha_i}{2}
+       \left(\frac{F_i'}{F_i}(s)+\frac{(F_i^\vee)'}{F_i^\vee}(s)\right), \tag{7}\\
+ S_\rho&amp;=\ord_\rho F_0+\sum_{i\in I}\frac{\alpha_i}{2}
+       (\ord_\rho F_i+\ord_\rho F_i^\vee). \tag{8}\end{align*}\]</span></p>
+<article class="stmt maintheorem" id="WB-0039.003"><p class="sh"><a class="num" href="#WB-0039.003">Theorem C</a> <span class="ttl">(Weighted families and the central multiplicity)</span>. <a class="tag" href="../../t/WB-0039.003/index.html" title="permanent address of this statement">WB-0039.003</a></p><div class="st it">
+<p>For any positive integer <span class="math inline">\(M\)</span> such that <span class="math inline">\(b_i=M\alpha_i/2\)</span> is integral,
+put
+<span class="math display">\[P_M(s)=F_0(s)^M\prod_{i\in I}
+       \left(\frac{F_i(s)F_i^\vee(s)}{F_i(0)F_i^\vee(0)}\right)^{b_i}.\]</span>
+There is a diagonal normal trace-class operator <span class="math inline">\(C_M\)</span> such that
+<span class="anchor" id="eq-9"></span><span class="anchor" id="eq-10"></span><span class="math display">\[\begin{align*}
+ \det(I-s(1-s)C_M)&amp;=P_M(s), \tag{9}\\
+ L(s)&amp;=\frac{2s-1}{M}
+       \Tr\bigl(C_M(I-s(1-s)C_M)^{-1}\bigr). \tag{10}\end{align*}\]</span>
+For each unordered pair <span class="math inline">\(\{\rho,1-\rho\}\)</span> with <span class="math inline">\(\rho\ne1/2\)</span>, the
+eigenvalue <span class="math inline">\([\rho(1-\rho)]^{-1}\)</span> occurs <span class="math inline">\(MS_\rho\)</span> times. The
+eigenvalue <span class="math inline">\(4\)</span> occurs <span class="math inline">\(MS_{1/2}/2\)</span> times. The latter number is an
+integer. The condition <span class="math inline">\(0\leq C_M\leq4I\)</span> is equivalent to every
+zero of <span class="math inline">\(F_0\)</span> and of all <span class="math inline">\(F_i,F_i^\vee\)</span>, <span class="math inline">\(i\in I\)</span>, lying
+on the critical line.</p>
+<p>An ordinary trace-class determinant <span class="math inline">\(D(v)=\det(I-vT)\)</span> satisfying
+<span class="math inline">\(L(s)=\frac{d}{ds}\log D(s(1-s))\)</span> exists exactly when
+<span class="math display">\[S_\rho\in\mathbb Z_{\geq0}\quad(\rho\ne1/2),\qquad
+ S_{1/2}/2\in\mathbb Z_{\geq0}.\]</span>
+The least positive integer multiplier of <span class="math inline">\(L\)</span> for which this holds
+is the least common multiple of the denominators of these numbers
+in lowest terms. If, for an integer <span class="math inline">\(d\geq1\)</span>, every <span class="math inline">\(\alpha_i\)</span>
+is <span class="math inline">\(1\)</span> or <span class="math inline">\(1/d\)</span>, then <span class="math inline">\(M=2d\)</span> suffices. When <span class="math inline">\(M&gt;1\)</span> and
+<span class="math inline">\(C_M\)</span> is positive and nonzero, the scalar
+<span class="math inline">\(1/M\)</span> in <a class="ref" href="#eq-10">(10)</a> cannot be absorbed by replacing
+<span class="math inline">\(C_M\)</span> by <span class="math inline">\(C_M/M\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0039.012">Proposition 5.2</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Theorem C [E:VOL_III_D_SCHEMES:theorem-weighted-family]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Reflection descent with Jensen summability; central ramification and explicit odd-residue example; necessity and sufficiency of integral divisor; least integer multiplier; all-family positivity bound and resolvent-scaling obstruction. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 3 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem C [E:VOL_III_D_SCHEMES:theorem-weighted-family]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. Finite paired entire functions F_i,F_i^vee have order &lt;=1, no zeros at 0 or 1, zeros in the open critical strip, reciprocal functional equations under s-&gt;1-s; F_0=2xi and alpha_i are positive rational. The symmetrized logarithmic derivative L and weighted divisor S are as defined. Clearing all alpha_i/2 denominators gives a normalized entire symmetric product and a normal trace-class C_M, with noncentral multiplicity MS_rho and central eigenvalue-4 multiplicity MS_1/2/2. The determinant and scaled resolvent hold; 0&lt;=C_M&lt;=4I iff every family zero is on the line. An ordinary unscaled determinant derivative exists iff noncentral S and half the central S are integers. The least positive integer multiplier is the denominator lcm. If d&gt;=1 is an integer and every weight is 1 or 1/d, M=2d suffices. For M&gt;1 and positive nonzero C_M, the 1/M trace scaling cannot be absorbed by replacing the operator with C_M/M. The direct Simon normalized genus-zero theorem and Jensen are outside known inputs. The Paper XIV product theorem identifies the constructed diagonal determinant. Central pullback doubles zero order; positivity alone does not exclude real off-center zeros. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Explicit rational-weighted reflection-pair and divisor construction from the known normalized genus-zero theorem. The ordinary determinant criterion retains the central half-order, positive rational weights and least positive integer multiplier. Character scope is separately verified; no unsearched novelty claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem C] Followed: reflection invariance of P_M, descent through v = s(1-s) to order at most 1/2, reciprocal summability by Jensen, the orders off the centre and half the order at the centre, necessity by residues, the least multiplier, the example with F_1 = s - 1/2 and central value 1/2.</li></ul></details></article>
+<p>This is a divisor integrality theorem. The central half-multiplicity
+comes from ramification of <span class="math inline">\(s\mapsto s(1-s)\)</span> at <span class="math inline">\(1/2\)</span>. Positivity
+alone does not exclude a real zero off the critical line: such a
+zero would give an eigenvalue greater than <span class="math inline">\(4\)</span>. This explains the
+upper bound in the theorem.</p>
+<article class="stmt maintheorem" id="WB-0039.004"><p class="sh"><a class="num" href="#WB-0039.004">Theorem D</a> <span class="ttl">(Two obstructions to determinant identification)</span>. <a class="tag" href="../../t/WB-0039.004/index.html" title="permanent address of this statement">WB-0039.004</a></p><div class="st it">
+<p>There are no <span class="math inline">\(T\in\Sone\)</span>, <span class="math inline">\(a\in\mathbb C\)</span> and <span class="math inline">\(c\ne0\)</span> such that
+<span class="math inline">\(\Xi(t)=c\det(I+(t-a)T)\)</span> for all <span class="math inline">\(t\)</span>.</p>
+<p>On any Hilbert space with mutually orthogonal rank-one projections
+<span class="math inline">\(P_n\)</span>, <span class="math inline">\(n\geq2\)</span>, set
+<span class="math display">\[A(s)=\sum_{n\geq2}\Lambda(n)n^{-s}P_n\qquad(\Re s&gt;1).\]</span>
+This is a normal trace-class family with
+<span class="math inline">\(\Tr A(s)=-\zeta'(s)/\zeta(s)\)</span> and determinant
+<span class="math inline">\(D_s(w)=\prod_{n\geq2}(1-w\Lambda(n)n^{-s})\)</span>.
+For real <span class="math inline">\(s&gt;1\)</span> it is positive and its finite sums converge in trace
+norm. Nevertheless <span class="math inline">\(D_2(aw)\)</span>, for any <span class="math inline">\(a\ne0\)</span>, cannot equal <span class="math inline">\(G(w)\)</span>
+times a zero-free entire function.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Theorem D [E:VOL_III_D_SCHEMES:theorem-determinant-obstructions]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Shifted reciprocal-zero divergence with algebraic multiplicity; orthogonal prime diagonal trace and determinant; exact tails; incompatible zero counts under fixed scaling and zero-free multiplication. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 4 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem D [E:VOL_III_D_SCHEMES:theorem-determinant-obstructions]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. No trace-class T, any complex shift a and nonzero constant c can give Xi(t)=c det(I+(t-a)T). Separately, for arbitrary mutually orthogonal rank-one projections P_n (n&gt;=2) on a Hilbert space, the family A(s)=sum Lambda(n)n^-s P_n for Re(s)&gt;1 is normal trace class, has trace -zeta_prime/zeta, the exact Fredholm product, and is positive at real s with trace-norm finite-sum convergence. For every nonzero scaling a, D_2(aw) cannot equal G times a zero-free entire function. Actual Bessel convolution projections are not asserted here. Only the exact ordinary trace-class Fredholm zero/product and eigenvalue summability input from Paper XIV is used. The zero-count estimates are classical external inputs; no Bessel realization, PNT or RH is assumed. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Elementary applications of the known trace-class eigenvalue summability/Fredholm product and the classical xi zero count. The generic prime-weighted construction does not identify the actual Bessel convolution system reserved for XVI. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem D] Followed: divergence of the reciprocal zeros in the linear variable; the count O(sqrt(R log R)) of the zeros of the prime-weighted determinant against sqrt(R) log R/(4 pi).</li></ul></details></article>
+<p>The first obstruction is the divergent reciprocal mass of the zeros
+in the linear variable. The second is more specific: positive prime
+weights and the correct first trace do not determine the required
+spectral multiplicities or the determinant. Both obstructions follow
+from <a class="ref" href="#eq-1">(1)</a>, without the prime number theorem.</p>
+<h3 id="s-known-results-and-the-contribution-here">Known results and the contribution here</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Input and attribution</th>
+<th style="text-align: left;">Relation to this paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Riemann’s product; Titchmarsh, §2.12; Voros, (3)</td>
+<td style="text-align: left;">The xi product is known. We specify its trace-class realizations,
+variables and multiplicities.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Grothendieck; Lidskii; Simon, Theorems 2.3, 3.4 and 4.1–4.2</td>
+<td style="text-align: left;">Determinant convergence, eigenvalue summability and the normalized
+genus-zero theorem are known analytic inputs.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Voros, (1), (7)–(9)</td>
+<td style="text-align: left;">Li’s coefficients and their power-sum formulas are known; the
+Chebyshev trace expression below is their operator reformulation.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ramaré, corrected Lemma 2.1; Landau’s theorem</td>
+<td style="text-align: left;">The explicit formula and positive Laplace-transform principle are
+known. We check their exact normalization for <span class="math inline">\(G_\zeta\)</span> and <span class="math inline">\(k\)</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Suzuki, Theorems 1.2 and 1.1 in the two cited works</td>
+<td style="text-align: left;">Earlier positivity and Hilbert-space realizations are compared;
+the ordinary determinant requires separate integer multiplicities.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paired finite families</td>
+<td style="text-align: left;">The proof here states the divisor criterion and its central
+ramification explicitly, without treating a weighted trace as an
+ordinary determinant.</td>
+</tr>
+</tbody>
+</table>
+<p>Alpöge’s theorem has a publicly reported formal verification.
+The joint Lean FRO and Mathlib Initiative report identifies the
+Riemann-hypothesis statement and checks the exported proof with
+independent kernels (<a href="#bib-LeanCertification2026">Lean FRO and Mathlib Initiative, 2026</a>). The original
+formal endpoint for primitive characters is discussed in
+Section <a class="ref" href="#s-5.1">5.1</a>, with its finite-family
+definitions. This paper does not rerun that formal verification.
+Its equivalences and constructions are proved from the classical
+inputs above, so the source and role of the recent theorem stay
+separate from the determinant arguments.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>Squaring the xi variable halves the order of the entire function.
+The zero count makes the reciprocal squared zeros summable, and
+the normalized genus-zero theorem then gives the determinant.
+Changing from <span class="math inline">\(t^2\)</span> to <span class="math inline">\(s(1-s)\)</span> fixes the normalization at <span class="math inline">\(s=0\)</span>
+and replaces each reciprocal square by <span class="math inline">\(1/(\gamma^2+1/4)\)</span>.
+The derivative of this quadratic variable accounts for the factor
+<span class="math inline">\(2s-1\)</span> in the resolvent trace.</p>
+<p>The arithmetic part starts with the corrected explicit formula.
+On the critical line it is the Fourier transform of a finite
+positive atomic measure. Conversely, boundedness of the kernel
+gives a square-root bound for the prime ramp. Landau’s theorem
+turns a one-sided bound into a zero-free half-plane because the
+continued Mellin transform has no real singularity beyond the
+claimed exponent. The Laurent terms at <span class="math inline">\(s=1\)</span> must cancel exactly.
+Fourier averaging then reads each atom’s mass directly from the
+arithmetic kernel. The mass, multiplied by <span class="math inline">\(\gamma^2+1/4\)</span>, is a
+zero multiplicity; using merely the dimension of the cyclic
+frequency space would lose that information.</p>
+<p>For a finite weighted family, a common denominator first produces
+an entire reflection-invariant product. Such a product descends
+through <span class="math inline">\(s(1-s)\)</span>, again to order at most one half. Away from the
+central point the quotient identifies two zeros without changing
+their order. At the central point the quadratic local parameter
+halves the order. These local divisor calculations prove both
+necessity and sufficiency of the integrality criterion.</p>
+<p>The final obstructions use different growth scales. The ordinary
+determinant in a linear variable would require summability of
+reciprocal zeros, which fails. The prime-weighted determinant does
+have summable eigenvalues, but its zeros grow too sparsely to be
+those of <span class="math inline">\(G\)</span>. Positivity and the first trace therefore leave a
+concrete missing identification step.</p>
+<h2 id="s-3"><span class="n">3</span> The xi operators and Li’s coefficients</h2>
+<p>We first establish all operator normalizations in
+Theorem <a class="ref" href="#WB-0039.001">A</a>.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0039.001">A</a>.</em>
+Write a zero of <span class="math inline">\(\xi\)</span> as <span class="math inline">\(\rho=\beta+i\tau\)</span>, and put
+<span class="math inline">\(\gamma=(\rho-1/2)/i=\tau+i(1/2-\beta)\)</span>. Thus
+<span class="math inline">\(|\Im\gamma|&lt;1/2\)</span>, and the reflection <span class="math inline">\(\rho\mapsto1-\rho\)</span>
+corresponds to <span class="math inline">\(\gamma\mapsto-\gamma\)</span>. There is no zero at
+<span class="math inline">\(\gamma=0\)</span>. On dyadic height ranges, <a class="ref" href="#eq-1">(1)</a> gives
+<span class="math inline">\(O(2^k(k+1))\)</span> zeros and <span class="math inline">\(|\gamma|\gg2^k\)</span>. Hence
+<span class="math inline">\(\sum_j|\gamma_j|^{-2}&lt;\infty\)</span>. The diagonal <span class="math inline">\(B\)</span> is therefore
+normal and trace class.</p>
+<p>Evenness gives an entire <span class="math inline">\(G\)</span> of order at most <span class="math inline">\(1/2\)</span>, with <span class="math inline">\(G(0)=1\)</span>.
+Its zeros are <span class="math inline">\(\gamma_j^2\)</span>, with exactly the listed multiplicities;
+the map is locally unramified at each nonzero <span class="math inline">\(\gamma_j\)</span>.
+Consequently <span class="math inline">\(G\)</span> has minimal exponential type and summable
+reciprocal zeros. The normalized genus-zero theorem
+(<a href="#bib-Simon1977">Simon, 1977</a>, Theorem 4.1, pp. 257–258) gives
+<span class="math inline">\(G(w)=\prod_j(1-w/\gamma_j^2)\)</span>.
+The Fredholm product theorem, Paper XIV, Theorem A, identifies this
+with <span class="math inline">\(\det(I-wB)\)</span>.</p>
+<p>An enumeration by <span class="math inline">\(j\geq1\)</span> gives the real orthonormal sine basis
+<span class="math inline">\(\phi_j(x)=\sqrt2\sin(\pi jx)\)</span> of <span class="math inline">\(L^2(0,1)\)</span>. The series
+<span class="math inline">\(K(x,y)=\sum_j\gamma_j^{-2}\phi_j(x)\phi_j(y)\)</span> converges
+absolutely and uniformly on <span class="math inline">\([0,1]^2\)</span>, because <span class="math inline">\(|\phi_j|\leq\sqrt2\)</span>.
+For <span class="math inline">\(f\in L^2(0,1)\subset L^1(0,1)\)</span>, uniform convergence permits
+termwise integration. Thus
+<span class="math display">\[\int_0^1K(x,y)f(y)\,dy
+  =\sum_j\gamma_j^{-2}\phi_j(x)\langle\phi_j,f\rangle.\]</span>
+This is precisely the unitary image of <span class="math inline">\(B\)</span>.</p>
+<p>The diagonal <span class="math inline">\(I+B/4\)</span> has no zero entry: a zero entry would give
+<span class="math inline">\(\gamma=\pm i/2\)</span>, hence a zero of <span class="math inline">\(\xi\)</span> at <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. Its entries
+tend to <span class="math inline">\(1\)</span>, so its inverse is bounded. Therefore
+<span class="math display">\[Ce_j=\frac1{\gamma_j^2+1/4}e_j
+     =\frac1{\rho_j(1-\rho_j)}e_j\]</span>
+is normal and trace class. With <span class="math inline">\(v=s(1-s)\)</span>, multiplicativity of
+Fredholm determinants gives
+<span class="math display">\[\det(I-vC)
+ =\frac{\det(I+(s-1/2)^2B)}{\det(I+B/4)}
+ =\frac{\xi(s)}{\xi(0)}=2\xi(s).\]</span>
+The logarithmic derivative of the locally normally convergent
+product proves <a class="ref" href="#eq-3">(3)</a>, as a meromorphic identity.</p>
+<p>If <span class="math inline">\(B\geq0\)</span>, every <span class="math inline">\(\gamma_j^{-2}\)</span> is positive real, so every
+<span class="math inline">\(\gamma_j\)</span> is real; the converse is immediate. If <span class="math inline">\(0\leq C\leq4I\)</span>,
+each nonzero eigenvalue <span class="math inline">\(c\)</span> satisfies <span class="math inline">\(c^{-1}\geq1/4\)</span>. For
+<span class="math inline">\(\rho=\beta+i\tau\)</span>, the imaginary part of <span class="math inline">\(\rho(1-\rho)\)</span> is
+<span class="math inline">\(\tau(1-2\beta)\)</span>. Nonreal zeros have <span class="math inline">\(\tau\ne0\)</span>, so its reality
+forces <span class="math inline">\(\beta=1/2\)</span>. Conversely the critical line gives
+<span class="math inline">\(c=(\tau^2+1/4)^{-1}\in(0,4)\)</span>. This proves the equivalences.
+Every diagonal value of <span class="math inline">\(B\)</span> is nonzero, so <span class="math inline">\(B\)</span> is injective.
+Infinitely many of its values tend to zero by
+<a class="ref" href="#eq-1">(1)</a>. The unit eigenvectors then rule out
+<span class="math inline">\(B\geq\varepsilon I\)</span> and exhibit <span class="math inline">\(0\)</span> as a spectral limit point.</p>
+<p>For sufficiently small <span class="math inline">\(w\)</span>, every <span class="math inline">\(T\in\Sone\)</span> satisfies
+<span class="math display">\[\log\det(I-wT)=-\sum_{n\geq1}\frac{w^n}{n}\Tr(T^n).\]</span>
+Equality of determinants therefore gives equality of all power
+traces. Under the Riemann hypothesis these are
+<span class="math inline">\(\sum_j\gamma_j^{-2n}&gt;0\)</span>. To see why this is not positivity of
+<span class="math inline">\(T\)</span>, let <span class="math inline">\(N\)</span> on <span class="math inline">\(\mathbb C^2\)</span> have matrix
+<span class="math inline">\(\left(\begin{smallmatrix}0&amp;1\\0&amp;0\end{smallmatrix}\right)\)</span>.
+Then <span class="math inline">\(T=B\oplus N\)</span> is trace class, has the same determinant and
+power traces, and is not self-adjoint. This construction is
+unaffected by any repetitions among the zeros.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0039.005"><p class="sh"><a class="num" href="#WB-0039.005">Proposition 3.1</a> <span class="ttl">(Li coefficients as trace polynomials)</span>. <a class="tag" href="../../t/WB-0039.005/index.html" title="permanent address of this statement">WB-0039.005</a></p><div class="st it">
+<p>For <span class="math inline">\(n\geq1\)</span> define
+<span class="math display">\[\lambda_n=\left.\frac1{(n-1)!}\frac{d^n}{ds^n}
+                   (s^{n-1}\log\xi(s))\right|_{s=1},\qquad
+ P_n(x)=2-2T_n(1-x/2),\]</span>
+where <span class="math inline">\(T_n\)</span> is the Chebyshev polynomial of the first kind. Then
+<span class="math display">\[\lambda_n=\Tr P_n(C)=\Tr\bigl(2I-2T_n(I-C/2)\bigr).\]</span>
+The expression inside the last trace is one trace-class polynomial;
+the two terms are not traced separately. Under the Riemann
+hypothesis <span class="math inline">\(P_n(C)\geq0\)</span> and <span class="math inline">\(\lambda_n&gt;0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0039.007">Proposition 4.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-li-traces]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Known Voros paired-zero identity at opened equations, Chebyshev conversion, vanishing constant term, and strict positive trace from infinitely many small positive eigenvalues. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 5 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-li-traces]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. For every integer n&gt;=1 and the normalized Li coefficient at s=1, P_n(x)=2-2T_n(1-x/2) has zero constant term and lambda_n=Tr(P_n(C)) unconditionally. Under RH the operator polynomial is positive and lambda_n is strictly positive. The expression is one trace-class polynomial, not two separate infinite traces. Uses the C normalization from A and the known paired Li formula from Voros. Every trace is of one polynomial with zero constant term. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Known Li paired-zero formulas: Voros (2006), equations (1), (7)–(9), expressed as one trace-class Chebyshev polynomial. No new Li-coefficient formula is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 3.1] Recomputed: q + 1/q = 2 - c, the Chebyshev identity, P_1 = x, P_2 = 4x - x^2, P_n&#x27;(0) = n^2.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+We use the known paired-zero formula for <span class="math inline">\(\lambda_n\)</span> in
+<a href="#bib-Voros2006">Voros (2006, equations (1), (7)–(9))</a>. For a pair
+<span class="math inline">\(\rho,1-\rho\)</span>, set <span class="math inline">\(q=1-1/\rho\)</span> and <span class="math inline">\(c=[\rho(1-\rho)]^{-1}\)</span>.
+The second zero contributes <span class="math inline">\(q^{-1}\)</span>, and
+<span class="math inline">\(q+q^{-1}=2-c\)</span>. The polynomial identity
+<span class="math inline">\(q^n+q^{-n}=2T_n((q+q^{-1})/2)\)</span> shows that this pair contributes
+<span class="math inline">\(P_n(c)\)</span>. Since <span class="math inline">\(P_n(0)=0\)</span>, <span class="math inline">\(P_n(C)\)</span> is trace class and the sum
+converges absolutely. This proves the stated reformulation of
+Voros’s identity, without assuming simplicity.</p>
+<p>Under the Riemann hypothesis, <span class="math inline">\(0&lt;c&lt;4\)</span> and
+<span class="math inline">\(1-c/2\in[-1,1]\)</span>, where <span class="math inline">\(|T_n|\leq1\)</span>. Every diagonal value
+<span class="math inline">\(P_n(c)\)</span> is nonnegative. Furthermore <span class="math inline">\(P_n'(0)=n^2&gt;0\)</span>, so
+<span class="math inline">\(P_n(c)&gt;0\)</span> for all sufficiently small positive <span class="math inline">\(c\)</span>. There are
+infinitely many zeros by <a class="ref" href="#eq-1">(1)</a>; their <span class="math inline">\(c\)</span> values
+tend to zero. Thus the trace is strictly positive.</p>
+<p class="qed">□</p></div>
+<p>For example <span class="math inline">\(P_1(x)=x\)</span> and <span class="math inline">\(P_2(x)=4x-x^2\)</span>, so
+<span class="math inline">\(\lambda_1=\Tr C\)</span> and <span class="math inline">\(\lambda_2=4\Tr C-\Tr C^2\)</span>.
+These equalities illustrate why the polynomial’s vanishing
+constant term matters on an infinite-dimensional Hilbert space.</p>
+<article class="stmt example" id="WB-0039.006"><p class="sh"><a class="num" href="#WB-0039.006">Example 3.2</a> <span class="ttl">(Positive power traces without positivity)</span>. <a class="tag" href="../../t/WB-0039.006/index.html" title="permanent address of this statement">WB-0039.006</a></p><div class="st">
+<p>On <span class="math inline">\(\mathbb C^2\)</span>, the self-adjoint operator
+<span class="math inline">\(T=\operatorname{diag}(1,-1/2)\)</span> is not positive, but
+<span class="math inline">\(\Tr(T^n)=1+(-1/2)^n&gt;0\)</span> for every integer <span class="math inline">\(n\geq1\)</span>.
+Indeed its second coordinate has negative quadratic form,
+whereas the displayed trace is at least <span class="math inline">\(1-2^{-n}&gt;0\)</span>.
+Its determinant is <span class="math inline">\((1-w)(1+w/2)\)</span>, so it has the
+negative zero <span class="math inline">\(w=-2\)</span> as well as the positive zero <span class="math inline">\(w=1\)</span>.
+For <span class="math inline">\(|w|&lt;1\)</span> its negative logarithm has the convergent
+series <span class="math inline">\(\sum_{n\geq1}(1+(-1/2)^n)w^n/n\)</span>, all of whose
+coefficients are positive. A positive-real first
+singularity therefore does not locate every spectral
+zero. A cohomological no-cancellation argument would
+need its degree, weight and factorization hypotheses
+separately; none is furnished by these coefficient signs.
+Thus even reality of the spectrum and positivity of every
+power trace do not imply positivity of the operator.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Example 3.2 [E:VOL_III_D_SCHEMES:example-positive-power-traces]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Complete two-dimensional example, all positive power traces, two determinant zeros, positive logarithmic coefficients on the exact disk and the limited cohomological conclusion. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 6 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 3.2 [E:VOL_III_D_SCHEMES:example-positive-power-traces]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. The exact self-adjoint two-dimensional diagonal operator diag(1,-1/2) is not positive although every positive integral power has strictly positive trace. Its determinant (1-w)(1+w/2) has a negative zero -2. For |w|&lt;1 its negative logarithm has strictly positive coefficients, so a positive-real first singularity does not locate all spectral zeros. A cohomological no-cancellation argument requires separate degree, weight and factorization hypotheses; the example does not supply them. Self-contained finite diagonal calculation, including the negative-log series. No conditional cohomological criterion is asserted without its hypotheses. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. The exact supplied TOY-02 finite diagonal counterexample, with its determinant and convergent negative-logarithm series made explicit. It does not identify a named historical source declaration or supply cohomological hypotheses. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 3.2] Recomputed: the power traces 1 + (-1/2)^n and the determinant (1 - w)(1 + w/2).</li></ul></details></article>
+<h2 id="s-4"><span class="n">4</span> The arithmetic cosine kernel</h2>
+<p>This section derives the kernel from the prime ramp and proves
+Theorem <a class="ref" href="#WB-0039.002">B</a>, including the multiplicity
+statement.</p>
+<article class="stmt proposition" id="WB-0039.007"><p class="sh"><a class="num" href="#WB-0039.007">Proposition 4.1</a> <span class="ttl">(The normalized explicit formula)</span>. <a class="tag" href="../../t/WB-0039.007/index.html" title="permanent address of this statement">WB-0039.007</a></p><div class="st it">
+<p>With distinct zeros <span class="math inline">\(\rho\)</span> and multiplicities <span class="math inline">\(N_\rho=\ord_\rho\xi\)</span>,
+<span class="anchor" id="eq-11"></span><span class="anchor" id="eq-12"></span><span class="math display">\[\begin{align*}
+ G_\zeta(X)&amp;=b(X)+\sum_\rho
+                 \frac{N_\rho X^\rho}{\rho(1-\rho)},\quad X\geq1, \tag{11}\\
+ k(t)&amp;=\sum_\rho\frac{N_\rho e^{(\rho-1/2)t}}{\rho(1-\rho)},
+                 \quad t\in\mathbb R. \tag{12}\end{align*}\]</span>
+Both sums converge absolutely and locally uniformly. In particular
+<span class="math inline">\(k\)</span> is continuous, real and even, and
+<span class="anchor" id="eq-13"></span><span class="math display">\[k(0)=2+\gamma_E-\log(4\pi)=2\Tr C=2\lambda_1.\tag{13}\]</span>
+If <span class="math inline">\(A\)</span> is maximal diagonal multiplication by the possibly complex
+<span class="math inline">\(\gamma_j\)</span> used in Theorem <a class="ref" href="#WB-0039.001">A</a>, then
+<span class="math inline">\(\cos(tA)\)</span> is bounded for real <span class="math inline">\(t\)</span> and
+<span class="math inline">\(k(t)=2\Tr(C\cos(tA))\)</span>, without assuming the Riemann hypothesis.
+Its domain is <span class="math inline">\(\{v:\sum_j|\gamma_j|^2|v_j|^2&lt;\infty\}\)</span>; it
+is normal. Equivalently,
+<span class="math inline">\(G_\zeta(X)=b(X)+2\sqrt X\Tr(C\cos(A\log X))\)</span> for <span class="math inline">\(X\geq1\)</span>.
+Moreover <span class="math inline">\(\log(4\pi)-1\leq b(X)&lt;\log(2\pi)\)</span> for finite
+<span class="math inline">\(X\geq1\)</span>. Under the Riemann hypothesis,
+<span class="math inline">\(|G_\zeta(X)-b(X)|\leq2\lambda_1\sqrt X\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0039.005">Proposition 3.1</a>. <b>Used by:</b> <a href="#WB-0039.010">Proposition 4.4</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 4.1 [E:VOL_III_D_SCHEMES:proposition-explicit-kernel]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Ramaré corrected formula through every sign and constant; continuity at arithmetic endpoints; evenness, realness and zero value; maximal diagonal adjoint/domain; unconditional bounded cosine and both b bounds. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 7 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 4.1 [E:VOL_III_D_SCHEMES:proposition-explicit-kernel]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. For all X&gt;=1 and all real t, the exact arithmetic ramp and kernel equal the absolutely locally uniformly convergent zero sums, with multiplicities and denominator rho(1-rho). The kernel is real, even and continuous, with k(0)=2+gamma_E-log(4pi)=2Tr(C)=2lambda_1. Maximal diagonal A=diag(gamma_j) on the domain sum |gamma_j|^2|v_j|^2&lt;infinity is normal, with conjugate-diagonal adjoint on the same domain. Its real-time cosine is bounded even without RH, and k(t)=2Tr(C cos(tA)); equivalently the complete ramp is b+2sqrt(X)Tr(C cos(A log X)). For finite X&gt;=1, log(4pi)-1&lt;=b(X)&lt;log(2pi); under RH, |G_zeta(X)-b(X)|&lt;=2lambda_1 sqrt(X). Uses A for the paired operators and LI for the Li normalization. The corrected Ramare formula is a separately credited known input. The maximal diagonal domain and cosine estimate are verified directly. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Ramare corrected Lemma 2.1, pp. 1–2 of the corrigendum, supplies the explicit formula; the manuscript checks its exact ramp normalization, endpoint, generator domain, cosine form and elementary bounds. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 4.1] The corrected Lemma 2.1 read in Ramare&#x27;s corrigendum; b(X) from the two logarithms; b(1) = log(4 pi) - 1 and k(0) = 2 + gamma - log(4 pi); checked independently against the residues of the Mellin transform (zeros, s = 0, trivial zeros).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(\psi(X)=\sum_{n\leq X}\Lambda(n)\)</span> and
+<span class="math inline">\(\widetilde\psi(X)=\sum_{n\leq X}\Lambda(n)/n\)</span> as in
+<a href="#bib-Ramare2013">Ramaré (2013, p. 113)</a>. The corrected Lemma 2.1 states, for
+<span class="math inline">\(X&gt;1\)</span>,
+<span class="math display">\[\widetilde\psi(X)=\log X-\gamma_E+\frac{\psi(X)-X}{X}
+ -\sum_\rho\frac{N_\rho X^{\rho-1}}{\rho(\rho-1)}
+ +\frac{B(X)}X,\]</span>
+where
+<span class="math display">\[B(X)=\log(2\pi)+\tfrac12\log(1-X^{-2})
+       +\tfrac12\left(X\log\frac{X+1}{X-1}-2\right).\]</span>
+Expanding the two logarithms in powers of <span class="math inline">\(X^{-1}\)</span> gives
+<span class="math inline">\(B(X)=b(X)\)</span> for <span class="math inline">\(X&gt;1\)</span>. Multiplication by <span class="math inline">\(X\)</span> and subtraction of
+<span class="math inline">\(\psi(X)\)</span> give <a class="ref" href="#eq-11">(11)</a> with exactly the signs
+in <a class="ref" href="#eq-4">(4)</a>. The zero count implies
+<span class="math inline">\(\sum_\rho N_\rho/|\rho(1-\rho)|&lt;\infty\)</span>. Since
+<span class="math inline">\(0&lt;\Re\rho&lt;1\)</span>, this proves absolute local uniform convergence
+on <span class="math inline">\(X\geq1\)</span>. Each summand of the finite prime ramp is continuous
+at <span class="math inline">\(X=n\)</span>, because its new term is zero there. Thus the identity
+extends to <span class="math inline">\(X=1\)</span>.</p>
+<p>For <span class="math inline">\(t\geq0\)</span>, <a class="ref" href="#eq-12">(12)</a> follows directly; reflection
+of the zero multiset proves the same expression for <span class="math inline">\(t&lt;0\)</span> and
+its evenness. Conjugation symmetry makes it real.
+Finally
+<span class="math display">\[\sum_{n\geq1}\frac1{2n(2n+1)}=1-\log2,
+ \qquad b(1)=\log(4\pi)-1,\]</span>
+where the first equality is the convergent alternating harmonic
+sum after pairing terms. As <span class="math inline">\(G_\zeta(1)=1+\gamma_E\)</span>, this gives
+the first equality in <a class="ref" href="#eq-13">(13)</a>. At <span class="math inline">\(t=0\)</span>, pairing the zeros
+in <a class="ref" href="#eq-12">(12)</a> gives <span class="math inline">\(2\Tr C\)</span>. Proposition
+<a class="ref" href="#WB-0039.005">3.1</a> with <span class="math inline">\(n=1\)</span> proves the last equality.
+More generally the same pairing gives <span class="math inline">\(2\Tr(C\cos(tA))\)</span>.
+The bound <span class="math inline">\(|\Im\gamma_j|&lt;1/2\)</span> implies
+<span class="math inline">\(|\cos(t\gamma_j)|\leq e^{|t|/2}\)</span>, so this diagonal cosine is
+bounded and its product with <span class="math inline">\(C\)</span> is trace class. This also
+justifies the trace formula without a self-adjointness hypothesis.
+Testing the adjoint on the coordinate vectors shows that
+<span class="math inline">\(A^*\)</span> has diagonal <span class="math inline">\(\overline\gamma_j\)</span> on the same weighted
+domain. This gives closedness and normality of <span class="math inline">\(A\)</span>.
+The nonnegative terms subtracted in <a class="ref" href="#eq-5">(5)</a> decrease
+as <span class="math inline">\(X\)</span> increases, and their sum is strictly positive for
+finite <span class="math inline">\(X\)</span>, proving both bounds for <span class="math inline">\(b\)</span>. Under the
+Riemann hypothesis, <span class="math inline">\(C\geq0\)</span> and the self-adjoint <span class="math inline">\(A\)</span>
+has <span class="math inline">\(\|\cos(tA)\|\leq1\)</span>; its diagonal trace is bounded
+in modulus by <span class="math inline">\(\Tr C=\lambda_1\)</span>. The cosine formula
+then gives the square-root bound.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0039.008"><p class="sh"><a class="num" href="#WB-0039.008">Proposition 4.2</a> <span class="ttl">(A one-sided prime-ramp criterion)</span>. <a class="tag" href="../../t/WB-0039.008/index.html" title="permanent address of this statement">WB-0039.008</a></p><div class="st it">
+<p>Let <span class="math inline">\(0&lt;\theta&lt;1\)</span>. Either eventual inequality
+<span class="math display">\[G_\zeta(X)\geq-KX^\theta
+ \quad\text{or}\quad
+ G_\zeta(X)\leq KX^\theta\]</span>
+for a finite <span class="math inline">\(K\geq0\)</span> excludes every zero <span class="math inline">\(\rho\)</span> with
+<span class="math inline">\(\Re\rho&gt;\theta\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0039.002">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-one-sided-ramp]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Termwise Mellin transform, exact pole cancellation at one, real zero-free line, nonremovable nonreal residues, compact correction and the exact nonnegative Laplace finite-abscissa contradiction for either sign. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 8 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-one-sided-ramp]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. For 0&lt;theta&lt;1, either eventual lower bound G_zeta(X)&gt;=-K X^theta or eventual upper bound G_zeta(X)&lt;=K X^theta, for a fixed finite nonnegative K, excludes every zeta zero with real part greater than theta. The exact arithmetic ramp normalization is required; this global eventual bound is not the narrower original source power-window declaration. The exact Mellin calculation is contained in this proof. It uses the precisely cited nonnegative Laplace-transform theorem (Pituk Lemma 2.5); it does not depend on the later arithmetic-kernel theorem. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Complete one-sided consequence of the classical Landau principle in the precise nonnegative Laplace formulation cited as Pituk Lemma 2.5. All cancellation and continuation hypotheses are checked for the specified ramp. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 4.2] Recomputed: the Mellin transform of the ramp, the cancellation at s = 1; Landau&#x27;s theorem applied with all hypotheses. Lemma 2.5 of Pituk&#x27;s manuscript read.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Termwise integration in the absolutely convergent half-plane
+<span class="math inline">\(\Re s&gt;1\)</span> gives
+<span class="anchor" id="eq-14"></span><span class="math display">\[H(s):=\int_1^\infty G_\zeta(X)X^{-s-1}\,dX
+ =-\frac{\zeta'(s)/\zeta(s)}{s(s-1)}
+   -\frac1{(s-1)^2}+\frac{1+\gamma_E}{s-1}.\tag{14}\]</span>
+Indeed the integral of the <span class="math inline">\(n\)</span>th ramp is
+<span class="math inline">\(n^{-s}/[s(s-1)]\)</span>. The elementary bound
+<span class="math inline">\(\Lambda(n)\leq\log n\)</span> suffices for the exchanges and gives
+<span class="math inline">\(G_\zeta(X)=O(X\log^2(2X))\)</span>.</p>
+<p>The right side extends meromorphically to <span class="math inline">\(\Re s&gt;0\)</span>. At <span class="math inline">\(s=1\)</span>,
+<span class="math inline">\(-\zeta'/\zeta=(s-1)^{-1}-\gamma_E+O(s-1)\)</span>, so the double
+and simple poles cancel. There are no other real poles for <span class="math inline">\(s&gt;0\)</span>:
+<span class="math inline">\(\zeta\)</span> has no zero on <span class="math inline">\((0,1)\)</span> and none on <span class="math inline">\((1,\infty)\)</span>.
+At a nonreal zero <span class="math inline">\(\rho\)</span> the residue of <span class="math inline">\(H\)</span> is
+<span class="math inline">\(N_\rho/[\rho(1-\rho)]\ne0\)</span>.</p>
+<p>Choose the sign so that <span class="math inline">\(KX^\theta\pm G_\zeta(X)\)</span> is eventually
+nonnegative. Adding a bounded function of compact support makes
+it nonnegative everywhere on <span class="math inline">\([1,\infty)\)</span>. With <span class="math inline">\(X=e^u\)</span>, its
+Mellin transform is the Laplace transform of a nonnegative,
+locally bounded function. Its continuation has the form
+<span class="math display">\[\frac{K}{s-\theta}\pm H(s)+E(s),\]</span>
+where <span class="math inline">\(E\)</span> is entire. Its abscissa of convergence <span class="math inline">\(\sigma_c\)</span> is
+at most <span class="math inline">\(1\)</span>. If there were a zero with real part <span class="math inline">\(\beta&gt;\theta\)</span>,
+its nonremovable pole would imply <span class="math inline">\(\sigma_c\geq\beta\)</span>; otherwise
+the integral would be holomorphic at that pole, contrary to
+uniqueness of meromorphic continuation from <span class="math inline">\(\Re s&gt;1\)</span>.
+In particular <span class="math inline">\(\sigma_c\)</span> would be finite and greater than
+<span class="math inline">\(\theta\)</span>. But the displayed continuation is holomorphic in a
+neighborhood of the real point <span class="math inline">\(\sigma_c\)</span>. This contradicts the
+Pringsheim–Landau theorem for a nonnegative Laplace transform
+(<a href="#bib-PitukLandau">Pituk, 2012</a>, Lemma 2.5, p. 5). That known theorem states
+that a finite real abscissa of convergence is a singularity; its
+hypotheses have all been checked here. The same principle in the
+unsmoothed prime-counting setting is explained in
+<a href="#bib-Rubinstein2026">Rubinstein (2026b, §1, Lemma 1.1)</a>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0039.002">B</a>.</em>
+Under the Riemann hypothesis, pair the signed ordinates in
+<a class="ref" href="#eq-12">(12)</a>. The result is
+<span class="anchor" id="eq-15"></span><span class="math display">\[k(t)=2\sum_{\gamma&gt;0}\frac{m_\gamma\cos(\gamma t)}{\gamma^2+1/4}
+     =\int_{\mathbb R}e^{ixt}\,d\mu_K(x).\tag{15}\]</span>
+The measure is finite and positive by reciprocal-square
+summability. Its Fourier transform is bounded and positive
+definite: every Gram sum is the integral of
+<span class="math inline">\(|\sum_jc_je^{ixt_j}|^2\)</span>.
+Conversely, positive definiteness of the <span class="math inline">\(2\times2\)</span> Gram matrix
+implies <span class="math inline">\(|k(t)|\leq k(0)\)</span>, so it implies boundedness.
+If <span class="math inline">\(k\)</span> is bounded, <a class="ref" href="#eq-6">(6)</a> and boundedness of <span class="math inline">\(b\)</span> give
+<span class="math inline">\(G_\zeta(X)=O(X^{1/2})\)</span>. Proposition
+<a class="ref" href="#WB-0039.008">4.2</a> with <span class="math inline">\(\theta=1/2\)</span> excludes zeros
+to the right of the critical line. Reflection excludes zeros to
+the left. This proves the three equivalences.</p>
+<p>For the coefficient formula, average <a class="ref" href="#eq-15">(15)</a>:
+<span class="math display">\[\frac1{2T}\int_{-T}^T k(t)e^{-i\lambda t}\,dt
+ =\int_{\mathbb R}\frac{\sin(T(x-\lambda))}{T(x-\lambda)}
+                       \,d\mu_K(x),\]</span>
+with the quotient interpreted as <span class="math inline">\(1\)</span> at <span class="math inline">\(x=\lambda\)</span>.
+The integrand is bounded by <span class="math inline">\(1\)</span> and tends to
+<span class="math inline">\(\mathbf1_{\{\lambda\}}(x)\)</span>. Dominated convergence proves
+<span class="math inline">\(a_K(\lambda)=\mu_K(\{\lambda\})\)</span>.
+This also proves uniqueness among finite positive Fourier
+measures without any continuous-spectrum assumption: another
+such measure has the same mass at every atom just computed, and
+these masses already sum to its total mass <span class="math inline">\(k(0)\)</span>. No residual
+mass remains. Realness and evenness, followed by <span class="math inline">\(X=e^t\)</span>, give
+the equivalent formula
+<span class="anchor" id="eq-16"></span><span class="math display">\[a_K(\lambda)=\lim_{Y\to\infty}\frac1{\log Y}
+ \int_1^Y(G_\zeta(X)-b(X))X^{-3/2}\cos(\lambda\log X)\,dX.\tag{16}\]</span>
+For <span class="math inline">\(\lambda\in\Gamma_K\)</span> it follows from the explicit measure,
+and not from abstract positive definiteness, that
+<span class="math inline">\((\lambda^2+1/4)a_K(\lambda)=m_\lambda\in\mathbb Z_{&gt;0}\)</span>.</p>
+<p>To describe the cyclic space precisely, start with formal vectors
+<span class="math inline">\(e_t\)</span>, identify zero-norm vectors for the Gram form
+<span class="math inline">\(\langle e_u,e_v\rangle=k(v-u)\)</span>, and complete. The map
+<span class="math inline">\(e_t\mapsto(x\mapsto e^{ixt})\)</span> is isometric into <span class="math inline">\(L^2(\mu_K)\)</span>.
+Its range is dense. Indeed, if <span class="math inline">\(f\)</span> is orthogonal to every such
+exponential, the finite complex atomic measure
+<span class="math inline">\(\overline f\,d\mu_K\)</span> has zero Fourier transform; it is finite
+by Cauchy–Schwarz. The same averaging calculation recovers each
+of its atom masses as zero, so <span class="math inline">\(f=0\)</span> almost everywhere.
+Translations become multiplication by <span class="math inline">\(e^{ixt}\)</span>. Their
+self-adjoint generator is maximal multiplication by <span class="math inline">\(x\)</span>, on
+<span class="math inline">\(\{f:xf\in L^2(\mu_K)\}\)</span>. This domain follows directly from
+the difference quotient: dominated convergence proves the
+derivative on that domain, and Fatou’s lemma proves necessity
+when an <span class="math inline">\(L^2\)</span> derivative exists.</p>
+<p>There is exactly one dimension at each distinct signed atom,
+regardless of its mass. The positive-frequency generator thus
+has one eigenvector of eigenvalue <span class="math inline">\(\lambda\)</span> for each
+<span class="math inline">\(\lambda\in\Gamma_K\)</span>. Its inverse square is trace class and
+has determinant
+<span class="math display">\[G_{\mathrm{red}}(w)=\prod_{\lambda\in\Gamma_K}(1-w/\lambda^2).\]</span>
+It equals <span class="math inline">\(G\)</span> exactly when every <span class="math inline">\(m_\lambda=1\)</span>, by comparison
+of the orders of the nonzero zeros. On the full signed space
+the corresponding determinant is <span class="math inline">\(G_{\mathrm{red}}(w)^2\)</span>.</p>
+<p>On <span class="math inline">\(H_K\)</span> the maximal domain of <span class="math inline">\(A_K\)</span> is
+<span class="math display">\[\left\{(v_\lambda):\sum_\lambda\lambda^2\|v_\lambda\|^2
+                                       &lt;\infty\right\}.\]</span>
+The block dimensions <span class="math inline">\(m_K(\lambda)\)</span> now give the full zero
+multiplicities. The operators <span class="math inline">\(B_K,C_K\)</span> are positive trace
+class by the same convergent sums as before, and
+<span class="math display">\[B_K=C_K(I-C_K/4)^{-1}.\]</span>
+The inverse is bounded: there is a positive lower bound on
+<span class="math inline">\(\Gamma_K\)</span>, since zeros are discrete and <span class="math inline">\(\xi(1/2)\ne0\)</span>;
+hence the eigenvalues of <span class="math inline">\(C_K\)</span> are uniformly less than <span class="math inline">\(4\)</span>.
+The trace formulas follow from <a class="ref" href="#eq-15">(15)</a> and
+<a class="ref" href="#eq-13">(13)</a>; the determinants follow by comparing the
+diagonals with those in Theorem <a class="ref" href="#WB-0039.001">A</a>.
+The full-multiplicity diagonal construction is unique up to
+unitary identification of the fibers, which have the prescribed
+eigenvalues and dimensions. It is a separate construction from
+the cyclic space.</p>
+<p>Finally, suppose <span class="math inline">\(k(t)\to0\)</span> as <span class="math inline">\(|t|\to\infty\)</span>. Continuity then
+makes it bounded, and the already proved equivalence gives the
+Riemann hypothesis. But a bounded function tending to zero has
+zero Fourier–Cesàro coefficient at every frequency, whereas
+<span class="math inline">\(a_K(\gamma)=m_\gamma/(\gamma^2+1/4)&gt;0\)</span> for any zero. There
+are zeros by <a class="ref" href="#eq-1">(1)</a>. This contradiction proves
+the unconditional nondecay assertion.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0039.009"><p class="sh"><a class="num" href="#WB-0039.009">Proposition 4.3</a> <span class="ttl">(Cyclic traces and the signed realization)</span>. <a class="tag" href="../../t/WB-0039.009/index.html" title="permanent address of this statement">WB-0039.009</a></p><div class="st it">
+<p>Under the equivalent conditions of Theorem
+<a class="ref" href="#WB-0039.002">B</a>, let <span class="math inline">\(A_{\rm cyc}\)</span> and <span class="math inline">\(U_t\)</span> be
+the generator and translations on <span class="math inline">\(L^2(\mu_K)\)</span>. Multiplication
+by <span class="math inline">\(a_K(\lambda)\)</span> defines a positive trace-class operator <span class="math inline">\(D_K\)</span>,
+and
+<span class="math display">\[k(t)=\langle1,U_t1\rangle=\Tr(D_KU_t).\]</span>
+For a trace-class <span class="math inline">\(f(A_{\rm cyc})\)</span> its ordinary trace is the sum
+of <span class="math inline">\(f(\lambda)\)</span> over distinct signed atoms, each counted once.
+Reflection-even restriction of <span class="math inline">\(A_{\rm cyc}^{-2}\)</span> has determinant
+<span class="math inline">\(G_{\rm red}\)</span>.</p>
+<p>Alternatively put <span class="math inline">\(\mathbb C^{m_K(|\lambda|)}\)</span> at every signed
+atom and let <span class="math inline">\(\widetilde A\)</span> multiply that fiber by <span class="math inline">\(\lambda\)</span>.
+The vector with every coordinate equal to
+<span class="math inline">\((\lambda^2+1/4)^{-1/2}\)</span> has matrix coefficient <span class="math inline">\(k(t)\)</span> for
+<span class="math inline">\(e^{it\widetilde A}\)</span>. Its cyclic space has one constant-vector
+line in each fiber. The determinant of <span class="math inline">\(\widetilde A^{-2}\)</span> is
+<span class="math inline">\(G^2\)</span>; restriction to one sign or to the reflection-even
+subspace gives a unitary copy of <span class="math inline">\(B_K\)</span> and determinant <span class="math inline">\(G\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 4.3 [E:VOL_III_D_SCHEMES:proposition-cyclic-traces]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Normalized atom basis; weight trace versus ordinary multiplicity; full signed constant-vector realization; reduced, squared and full determinant counts; inverse-square even restriction. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 9 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 4.3 [E:VOL_III_D_SCHEMES:proposition-cyclic-traces]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. Under the RH-equivalent conditions of B, cyclic L2(mu_K) has normalized signed atom indicators. D_K multiplies by atom mass and is positive trace class; k=&lt;1,U_t1&gt;=Tr(D_K U_t). Ordinary trace of trace-class f(A_cyc) counts each distinct signed atom once. Reflection-even inverse square has determinant G_red. Enlarging each signed atom to its recovered integer multiplicity gives the specified vector and matrix coefficient; its cyclic space remains one line per atom, the full signed inverse square has determinant G^2, and one-sign or even inverse-square restrictions have determinant G. The signed generator itself exchanges even and odd subspaces. Uses only the specified spectral measure and integer multiplicities already established in B. Ordinary cyclic trace counts distinct atoms; it is not the mass-weighted trace. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Elementary diagonal spectral-measure comparison: mass-weighted cyclic trace, ordinary cyclic multiplicity, signed enlargement and reflection-even inverse square are kept distinct. No Bessel embedding is claimed here. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 4.3] Followed.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The normalized atom indicators form an orthonormal basis of
+<span class="math inline">\(L^2(\mu_K)\)</span>. On it, <span class="math inline">\(D_K\)</span> has eigenvalues <span class="math inline">\(a_K(\lambda)&gt;0\)</span>
+with sum <span class="math inline">\(k(0)\)</span>, and <span class="math inline">\(U_t\)</span> has eigenvalues <span class="math inline">\(e^{i\lambda t}\)</span>.
+This proves the weighted trace formula and the unweighted
+ordinary trace assertion. Reflection pairs the two one-dimensional
+atoms at <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(-\lambda\)</span>; their even line contributes
+one eigenvalue <span class="math inline">\(\lambda^{-2}\)</span> to the inverse square.</p>
+<p>In the enlarged signed space the proposed vector has squared
+norm <span class="math inline">\(\sum_{\lambda}m_K(|\lambda|)/(\lambda^2+1/4)=k(0)\)</span>.
+Its matrix coefficient is the absolutely convergent zero sum.
+Fourier averaging isolates its constant-vector direction at
+each atom, and no translate has any component orthogonal to
+that direction. Thus these directions give exactly its cyclic
+space. The inverse square has each eigenvalue <span class="math inline">\(\lambda^{-2}\)</span>
+with multiplicity <span class="math inline">\(2m_K(\lambda)\)</span>, whereas either one-sign or
+even restriction has multiplicity <span class="math inline">\(m_K(\lambda)\)</span>. These
+diagonal counts prove the determinant statements. The signed
+generator itself exchanges the even and odd subspaces; it is
+the inverse square, not the generator, that restricts to the
+even subspace.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0039.010"><p class="sh"><a class="num" href="#WB-0039.010">Proposition 4.4</a> <span class="ttl">(The two-indicator Weil form)</span>. <a class="tag" href="../../t/WB-0039.010/index.html" title="permanent address of this statement">WB-0039.010</a></p><div class="st it">
+<p>For <span class="math inline">\(t\in\mathbb R\)</span>, let
+<span class="math inline">\(q_t(x)=e^{-t/2}\mathbf1_{(0,e^t]}(x)\)</span>, <span class="math inline">\(x&gt;0\)</span>.
+On their finite complex linear span define the Mellin transform
+<span class="math inline">\(\mathcal Mf(s)=\int_0^\infty f(x)x^s\,dx/x\)</span> for <span class="math inline">\(\Re s&gt;0\)</span>
+and the sesquilinear form
+<span class="math display">\[W(f,h)=\sum_\rho N_\rho\,
+       \overline{\mathcal Mf(1-\overline\rho)}\,
+       \mathcal Mh(\rho).\]</span>
+The sum is absolutely convergent and <span class="math inline">\(W(q_u,q_v)=k(v-u)\)</span>.
+For real <span class="math inline">\(\eta\)</span>, <span class="math inline">\(X=e^t\geq1\)</span> and <span class="math inline">\(a=X^{\eta-1/2}\)</span>,
+<span class="math display">\[\begin{align*}
+ W(q_0\pm aq_{-t},q_0\pm aq_{-t})
+ &amp;=2\lambda_1(1+X^{2\eta-1})\\
+ &amp;\quad{}\pm2X^{\eta-1}(G_\zeta(X)-b(X)).\end{align*}\]</span>
+In particular,
+<span class="math display">\[\begin{align*}
+ W(q_0+aq_{-t},q_0+aq_{-t})\geq0
+ &amp;\iff G_\zeta(X)\geq b(X)-\lambda_1(X^{1-\eta}+X^\eta),\\
+ W(q_0-aq_{-t},q_0-aq_{-t})\geq0
+ &amp;\iff G_\zeta(X)\leq b(X)+\lambda_1(X^{1-\eta}+X^\eta).\end{align*}\]</span>
+At <span class="math inline">\(X=1\)</span> the two quadratic values are <span class="math inline">\(8\lambda_1\)</span> and <span class="math inline">\(0\)</span>.
+Thus positivity of this specified Weil form is equivalent to
+positive definiteness of <span class="math inline">\(k\)</span> on the finite span.
+Under the Riemann hypothesis, <span class="math inline">\(A\)</span> is self-adjoint and, for
+<span class="math inline">\(F_\pm=I\pm ae^{itA}\)</span>, the same value is
+<span class="math inline">\(2\Tr(CF_\pm^*F_\pm)=2\|F_\pm C^{1/2}\|_2^2\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0039.007">Proposition 4.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 4.4 [E:VOL_III_D_SCHEMES:proposition-weil-indicators]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Mellin transform with conjugate-linear first argument; absolute zero summability; both amplitudes and signs; equivalent bounds and X=1 values; complex-amplitude qualification and Hilbert–Schmidt identity. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 10 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 4.4 [E:VOL_III_D_SCHEMES:proposition-weil-indicators]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. On finite complex linear combinations of q_t(x)=exp(-t/2)1_(0,exp(t)](x), use the stated Mellin transform and zero sum with conjugation in the first slot. The absolutely convergent form satisfies W(q_u,q_v)=k(v-u). For real eta, X=exp(t)&gt;=1 and a=X^(eta-1/2), both signs have the exact quadratic formula in lambda_1 and G_zeta-b. Nonnegativity of the plus/minus form is equivalent respectively to G_zeta&gt;=b-lambda_1(X^(1-eta)+X^eta) or G_zeta&lt;=b+lambda_1(X^(1-eta)+X^eta), and the X=1 values are 8lambda_1 and zero. Positivity of the full specified form is equivalent to positive definiteness of k. Under RH, A is self-adjoint and F_±=I±a exp(itA) gives 2Tr(C F_±*F_±)=2||F_± C^(1/2)||_2^2. An unspecified historical W is not thereby identified. Uses A for its paired operators/conditional positivity and EX for the exact kernel and k(0). Real amplitude is essential for the displayed plus/minus inequalities and Hilbert-Schmidt expression. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Explicit finite-span Mellin computation of one specified Weil form. Its sign/amplitude/endpoint and conditional Hilbert-Schmidt identities are proved; an unidentified historical symbol W remains a documentary gap. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 4.4] Recomputed: the Mellin transform of q_t, W(q_u, q_v) = k(v - u), the two-indicator values and the endpoint X = 1.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Direct integration gives
+<span class="math inline">\(\mathcal Mq_t(s)=e^{(s-1/2)t}/s\)</span>. Consequently the summand in
+<span class="math inline">\(W(q_u,q_v)\)</span> is
+<span class="math inline">\(N_\rho e^{(\rho-1/2)(v-u)}/[\rho(1-\rho)]\)</span>.
+Absolute convergence follows from the proof of Proposition
+<a class="ref" href="#WB-0039.007">4.1</a>; finite linear combinations
+preserve it. This proves the Gram identity with the stated
+inner-product convention. Expanding the two-indicator form
+gives <span class="math inline">\(k(0)(1+a^2)\pm2ak(t)\)</span>, and
+<a class="ref" href="#eq-6">(6)</a>–<a class="ref" href="#eq-13">(13)</a> give the displayed formula,
+also at <span class="math inline">\(X=1\)</span>. If <span class="math inline">\(a\)</span> is complex, the correct expression is
+<span class="math inline">\(k(0)(1+|a|^2)\pm2\Re(a)k(t)\)</span> instead. The Gram identity proves
+the final equivalence.
+The two inequalities follow by dividing the real-amplitude
+formula by <span class="math inline">\(2X^{\eta-1}&gt;0\)</span>. At <span class="math inline">\(X=1\)</span>, the two vectors are
+<span class="math inline">\(2q_0\)</span> and zero, proving the endpoint values directly.
+Under the Riemann hypothesis, <span class="math inline">\(1-\overline\rho=\rho\)</span>, so
+<span class="math inline">\(W(f,f)=\sum_\rho N_\rho|\mathcal Mf(\rho)|^2\)</span>.
+Also <span class="math inline">\(F_\pm^*F_\pm=(1+a^2)I\pm2a\cos(tA)\)</span> for the real
+<span class="math inline">\(a\)</span> in the statement. The trace formula just proved and
+the trace-class cyclic identity give the stated
+Hilbert–Schmidt norm, since <span class="math inline">\(C^{1/2}\)</span> is Hilbert–Schmidt.</p>
+<p class="qed">□</p></div>
+<p>The form just defined is completely specified by its Mellin
+normalization. It does not identify an unspecified historical
+symbol <span class="math inline">\(W\)</span> merely because that symbol also occurs beside a
+positivity assertion.</p>
+<h2 id="s-5"><span class="n">5</span> Finite weighted completed families</h2>
+<p>We now prove the divisor assertion of
+Theorem <a class="ref" href="#WB-0039.003">C</a> and explain its application
+to primitive Dirichlet characters.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0039.003">C</a>.</em>
+The product <span class="math inline">\(F_i(s)F_i^\vee(s)\)</span> is invariant under reflection,
+by the two functional equations and
+<span class="math inline">\(\epsilon_i\epsilon_i^\vee=1\)</span>. Hence <span class="math inline">\(P_M(1-s)=P_M(s)\)</span> and
+<span class="math inline">\(P_M(0)=1\)</span>. It is entire of order at most one. In the local
+variable <span class="math inline">\(u=s-1/2\)</span> it is even, so there is an entire function
+<span class="math inline">\(f_M\)</span> satisfying
+<span class="math display">\[f_M(v)=P_M(s),\qquad v=s(1-s)=1/4-u^2.\]</span>
+Even Taylor series give entireness at the branch value <span class="math inline">\(1/4\)</span>;
+away from it the two inverse branches agree by reflection.
+For each <span class="math inline">\(v\)</span> choose a root with
+<span class="math inline">\(|s|\leq1/2+\sqrt{|v|+1/4}\)</span>. The growth of <span class="math inline">\(P_M\)</span> implies that
+<span class="math inline">\(f_M\)</span> has order at most <span class="math inline">\(1/2\)</span>, and <span class="math inline">\(f_M(0)=1\)</span>.</p>
+<p>For clarity, reciprocal summability here does not assume a
+Riemann–von Mangoldt asymptotic for the other functions.
+Choose <span class="math inline">\(p\)</span> with <span class="math inline">\(1/2&lt;p&lt;1\)</span>. The growth bound for <span class="math inline">\(f_M\)</span> and
+Jensen’s formula give <span class="math inline">\(n(r)=O(r^p)\)</span> for its zero count; the
+bound follows by comparing the Jensen integral at <span class="math inline">\(2r\)</span> with
+<span class="math inline">\(n(r)\log2\)</span>. Summing on dyadic annuli gives
+<span class="math inline">\(\sum_v\ord_v(f_M)/|v|&lt;\infty\)</span>.
+The normalized genus-zero theorem
+(<a href="#bib-Simon1977">Simon, 1977</a>, Theorem 4.1) therefore gives
+<span class="math display">\[f_M(v)=\prod_j(1-v/v_j),\]</span>
+with zeros repeated according to multiplicity. Define <span class="math inline">\(C_M\)</span>
+diagonally by the entries <span class="math inline">\(v_j^{-1}\)</span>. It is normal and trace
+class and has determinant <span class="math inline">\(f_M\)</span>.</p>
+<p>At a noncentral zero <span class="math inline">\(\rho\)</span>, the derivative of <span class="math inline">\(s(1-s)\)</span> is
+<span class="math inline">\(1-2\rho\ne0\)</span>. Thus the corresponding order of <span class="math inline">\(f_M\)</span> is
+<span class="math inline">\(MS_\rho\)</span>, the order of <span class="math inline">\(P_M\)</span> at either member of the
+reflection pair. At the central point, evenness makes that
+order even; since <span class="math inline">\(v-1/4=-u^2\)</span>, the order of <span class="math inline">\(f_M\)</span> is
+<span class="math inline">\(MS_{1/2}/2\)</span>. This proves all multiplicities and their
+integrality. Differentiating the product gives
+<a class="ref" href="#eq-10">(10)</a>. At the central point one must
+keep the factor <span class="math inline">\(2s-1\)</span>: a block of dimension <span class="math inline">\(r\)</span> with
+eigenvalue <span class="math inline">\(4\)</span> contributes
+<span class="math display">\[\frac{2s-1}{M}\frac{4r}{1-4s(1-s)}
+       =\frac{2r/M}{s-1/2},\]</span>
+whose residue is <span class="math inline">\(S_{1/2}\)</span> as required.</p>
+<p>Positive weights ensure that a zero of any member of the
+family is a zero of the product, with no cancellation. If all
+zeros lie on the critical line, then
+<span class="math inline">\([\rho(1-\rho)]^{-1}=(1/4+(\Im\rho)^2)^{-1}\in(0,4]\)</span>.
+Conversely, for <span class="math inline">\(\rho=\beta+i\tau\)</span>, the imaginary part of
+<span class="math inline">\(\rho(1-\rho)\)</span> is <span class="math inline">\(\tau(1-2\beta)\)</span>. A positive reciprocal
+forces either <span class="math inline">\(\beta=1/2\)</span> or <span class="math inline">\(\tau=0\)</span>. In the latter case an
+off-center <span class="math inline">\(\beta\in(0,1)\)</span> has
+<span class="math inline">\(\beta(1-\beta)&lt;1/4\)</span>, whose reciprocal exceeds <span class="math inline">\(4\)</span>. The
+upper bound therefore excludes it.</p>
+<p>Suppose an ordinary determinant <span class="math inline">\(D\)</span> has the logarithmic
+derivative in the theorem. The residue of a logarithmic
+derivative at a zero is its nonnegative integral order.
+Composition with <span class="math inline">\(s(1-s)\)</span> preserves that order off the
+central point and doubles it at the central point. Its
+residues must equal <span class="math inline">\(S_\rho\)</span>, proving necessity of the
+integrality conditions. It also follows that <span class="math inline">\(D\)</span> cannot
+have additional zeros: each complex <span class="math inline">\(v\)</span> has a preimage
+under the quadratic map, and an extra zero would give an
+extra pole with positive integral residue.</p>
+<p>The central obstruction is visible with a single additional
+pair <span class="math inline">\(F_1(s)=s-1/2\)</span>, <span class="math inline">\(F_1^\vee(s)=1/2-s\)</span> and weight
+<span class="math inline">\(\alpha_1=1\)</span>. Its normalized pair product is
+<span class="math inline">\(1-4s(1-s)\)</span>, but <span class="math inline">\(S_{1/2}=1\)</span> because <span class="math inline">\(F_0(1/2)\ne0\)</span>.
+Thus no ordinary determinant represents <span class="math inline">\(L\)</span> with multiplier
+one, although this central residue is an integer. The
+multiplier <span class="math inline">\(M=2\)</span> gives one central eigenvalue <span class="math inline">\(4\)</span>; its
+quadratic pullback has zero order two, as required.</p>
+<p>Conversely, suppose those conditions hold. For every
+noncentral reflection pair use <span class="math inline">\([\rho(1-\rho)]^{-1}\)</span> with
+multiplicity <span class="math inline">\(S_\rho\)</span>, and use <span class="math inline">\(4\)</span> with multiplicity
+<span class="math inline">\(S_{1/2}/2\)</span>. This defines a trace-class diagonal operator
+<span class="math inline">\(T\)</span>, since its reciprocal-zero mass is <span class="math inline">\(1/M\)</span> times that
+of <span class="math inline">\(C_M\)</span>. Its normalized product satisfies
+<span class="math inline">\(\det(I-vT)^M=f_M(v)\)</span>, by the products just proved.
+Logarithmic differentiation after composition proves the
+desired identity for <span class="math inline">\(L\)</span>.</p>
+<p>All <span class="math inline">\(S_\rho\)</span> have denominators dividing one common finite
+integer, because only finitely many rational weights occur.
+The same is true after central halving. An integer multiplier
+is admissible exactly when it clears every such denominator;
+its least possible value is their least common multiple.
+Only finitely many different denominators can occur, so this
+least common multiple is finite even when the zero set is
+infinite. For weights <span class="math inline">\(1\)</span> and <span class="math inline">\(1/d\)</span>, <span class="math inline">\(M=2d\)</span> gives integral
+<span class="math inline">\(b_i\)</span> and hence an admissible product.</p>
+<p>Finally expand near <span class="math inline">\(v=0\)</span>:
+<span class="math display">\[\frac1M\Tr(C_M(I-vC_M)^{-1})
+   =\frac{\Tr C_M}{M}+v\frac{\Tr C_M^2}{M}+\cdots,\]</span>
+whereas replacing <span class="math inline">\(C_M\)</span> by <span class="math inline">\(C_M/M\)</span> gives coefficient
+<span class="math inline">\(\Tr C_M^2/M^2\)</span> at <span class="math inline">\(v\)</span>. A nonzero positive trace-class
+operator has <span class="math inline">\(\Tr C_M^2&gt;0\)</span>. The two series differ when
+<span class="math inline">\(M&gt;1\)</span>, proving the last assertion.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0039.011"><p class="sh"><a class="num" href="#WB-0039.011">Corollary 5.1</a> <span class="ttl">(Inverse-closed families)</span>. <a class="tag" href="../../t/WB-0039.011/index.html" title="permanent address of this statement">WB-0039.011</a></p><div class="st it">
+<p>Suppose <span class="math inline">\(I\)</span> has an involution <span class="math inline">\(i\mapsto i^\vee\)</span>,
+<span class="math inline">\(F_i^\vee\)</span> is a nonzero scalar multiple of <span class="math inline">\(F_{i^\vee}\)</span>,
+and <span class="math inline">\(\alpha_{i^\vee}=\alpha_i\)</span>. Then
+<span class="math display">\[S_\rho=\ord_\rho F_0+\sum_{i\in I}\alpha_i\ord_\rho F_i,
+ \qquad
+ L=F_0'/F_0+\sum_{i\in I}\alpha_iF_i'/F_i.\]</span></p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Corollary 5.1 [E:VOL_III_D_SCHEMES:corollary-inverse-family]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Exact invariant-weight reindexing; nonzero scalar factors disappear from logarithmic derivatives and divisor orders. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 11 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 5.1 [E:VOL_III_D_SCHEMES:corollary-inverse-family]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. Within C, an involution on the finite family preserves weights and each dual function differs from the function at the involuted index by a nonzero constant. Then the symmetrized logarithmic derivative and divisor simplify to the unsymmetrized weighted sums. The actual primitive-character KSet is an application; the source general CharFamily is not assumed inverse-closed without its extra hypothesis. Same standing finite paired-family definitions as C. The involution must identify the analytic dual up to a nonzero scalar and preserve weights. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Elementary reindexing consequence of the exact analytic involution and weight symmetry, with the primitive inverse-closed level as a separately checked source specialization. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 5.1] Followed.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Reindex each term involving <span class="math inline">\(i^\vee\)</span> by the involution.
+The constant scalar factors disappear from orders and
+logarithmic derivatives, and the invariant weights make
+the two half-sums equal.</p>
+<p class="qed">□</p></div>
+<h3 id="s-5.1"><span class="n">5.1</span> Primitive Dirichlet families and the scalar endpoint</h3>
+<p>For a primitive nonprincipal Dirichlet character <span class="math inline">\(\chi\)</span> of
+conductor <span class="math inline">\(q\)</span>, choose <span class="math inline">\(\kappa\in\{0,1\}\)</span> with
+<span class="math inline">\(\chi(-1)=(-1)^\kappa\)</span> and use the
+completion
+<span class="math display">\[F_\chi(s)=(q/\pi)^{(s+\kappa)/2}
+            \Gamma((s+\kappa)/2)L(s,\chi).\]</span>
+The dual is <span class="math inline">\(F_{\overline\chi}\)</span>. The classical functional
+equation gives reciprocal root numbers for the pair
+(<a href="#bib-DLMF">National Institute of Standards and Technology, n.d.</a>, §25.15(i), equations (25.15.5)–(25.15.6)).
+These are entire functions with nonvanishing values at <span class="math inline">\(0,1\)</span>;
+all their zeros lie in the open critical strip. Nonvanishing
+at <span class="math inline">\(1\)</span> and on its boundary is as in
+<a href="#bib-KedlayaANT">Kedlaya (n.d., Theorems 3.8, 3.10 and 3.11)</a>, and reflection
+gives the other boundary. The theta-integral argument in
+<a href="#bib-KedlayaANT">Kedlaya (n.d., §§6.1–6.2)</a> also supplies their order
+bound. Explicitly, if
+<span class="math display">\[\vartheta_\chi(t)=\sum_{n\in\mathbb Z}
+              n^\kappa\chi(n)e^{-\pi n^2t/q},\]</span>
+the usual split integral is
+<span class="math display">\[\begin{align*}
+ F_\chi(s)&amp;=\tfrac12\int_1^\infty
+       \vartheta_\chi(t)t^{(s+\kappa)/2}\,\frac{dt}{t}\\
+ &amp;\quad+\tfrac{\epsilon_\chi}{2}\int_1^\infty
+       \vartheta_{\overline\chi}(t)t^{(1-s+\kappa)/2}\,
+                                                 \frac{dt}{t}.\end{align*}\]</span>
+Both theta series are <span class="math inline">\(O(e^{-ct})\)</span> on <span class="math inline">\(t\geq1\)</span> for some
+<span class="math inline">\(c&gt;0\)</span>. On <span class="math inline">\(|s|\leq r\)</span> the integrals are bounded by gamma
+integrals of index <span class="math inline">\(O(r)\)</span>, hence by <span class="math inline">\(\exp(O(r\log(r+2)))\)</span>.
+This verifies the order-at-most-one hypothesis used here.</p>
+<p>For a finite family <span class="math inline">\(I\)</span> of such characters with positive
+rational weights <span class="math inline">\(\alpha_\chi\)</span>, define the complex prime ramp
+and its real weighted sum by
+<span class="anchor" id="eq-17"></span><span class="anchor" id="eq-18"></span><span class="math display">\[\begin{align*}
+ G_\chi(X)&amp;=\sum_{n\leq X}\Lambda(n)\chi(n)(X/n-1)
+       +\frac{L'}L(1,\chi)X, \tag{17}\\
+ G_I(X)&amp;=G_\zeta(X)+\sum_{\chi\in I}\alpha_\chi\Re G_\chi(X). \tag{18}\end{align*}\]</span>
+Let <span class="math inline">\(L_I(s)\)</span> be <a class="ref" href="#eq-7">(7)</a> for these completions, and put
+<span class="math display">\[\begin{align*}
+ A_\zeta(s)&amp;=\frac1s+\frac1{s-1}-\tfrac12\log\pi
+                               +\tfrac12\psi_\Gamma(s/2),\\
+ A_\chi(s)&amp;=\tfrac12\log(q/\pi)
+                    +\tfrac12\psi_\Gamma((s+\kappa)/2),\\
+ A_I(s)&amp;=A_\zeta(s)+\sum_{\chi\in I}\frac{\alpha_\chi}{2}
+                         (A_\chi(s)+A_{\overline\chi}(s)),\\
+ b_I&amp;=1+\gamma_E+\sum_{\chi\in I}\frac{\alpha_\chi}{2}
+           \left(\frac{L'}L(1,\chi)+\frac{L'}L(1,\overline\chi)\right),\end{align*}\]</span>
+where <span class="math inline">\(\psi_\Gamma=\Gamma'/\Gamma\)</span>.</p>
+<article class="stmt proposition" id="WB-0039.012"><p class="sh"><a class="num" href="#WB-0039.012">Proposition 5.2</a> <span class="ttl">(The weighted scalar transform)</span>. <a class="tag" href="../../t/WB-0039.012/index.html" title="permanent address of this statement">WB-0039.012</a></p><div class="st it">
+<p>For <span class="math inline">\(\Re s&gt;1\)</span>,
+<span class="anchor" id="eq-19"></span><span class="math display">\[\begin{align*}
+ \Phi_I(s)&amp;:=\int_1^\infty G_I(X)X^{-s-1}\,dX\\
+ &amp;=\frac{A_I(s)-L_I(s)}{s(s-1)}
+              -\frac1{(s-1)^2}+\frac{b_I}{s-1}\\
+ &amp;=\frac{A_I(s)-\frac{2s-1}{M}
+            \Tr(C_M(I-s(1-s)C_M)^{-1})}{s(s-1)}
+              -\frac1{(s-1)^2}+\frac{b_I}{s-1}. \tag{19}\end{align*}\]</span>
+At a zero <span class="math inline">\(\rho\)</span> in the open strip its continued meromorphic
+transform has residue <span class="math inline">\(S_\rho/[\rho(1-\rho)]\ne0\)</span>.
+The residue is positive real when <span class="math inline">\(\rho\)</span> is real; no such
+real-order assertion is made for a nonreal pole.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0039.003">Theorem C</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 3 targeted proof check, 3 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, effort unavailable, worker /root/ega_audit: [Proposition 5.2 [E:VOL_III_D_SCHEMES:proposition-character-transform]] Scope: Original event CHECK:VOL_III_D_SCHEMES:TRACE_PRIMARY:DET09; original type source_statement_comparison; completed by 2026-11-30 00:44:44 UTC. DET-09 and original scalar window/PoleData endpoints. Limits: Not a complete traversal of 17-million-line proof; event times record completion bounds, not invented per-file start times. The importer did not repeat this primary opening or external verification. Associated printed scopes: proposition-character-transform. These associations are limited to the preceding event scope. Outcome: Exact local scalar interfaces agree; no operator or positivity-of-Gm conclusion. Original evidence: VOL_III_D_SCHEMES_TRACE_DET_PRIMARY_SOURCE_AUDIT.md; section DET-09. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_TRACE_DET_CHECKS.tsv: row 5.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, effort unavailable, worker /root/ega_audit: [Proposition 5.2 [E:VOL_III_D_SCHEMES:proposition-character-transform]] Scope: Original event CHECK:VOL_III_D_SCHEMES:TRACE_PRIMARY:RESIDUE; original type source_aware_local_proof_check; completed by 2026-11-30 00:44:44 UTC. Finite positive numerator and residue denominator at pole rho. Limits: Analytic continuation construction not re-proved; event times record completion bounds, not invented per-file start times. The importer did not repeat this primary opening or external verification. Associated printed scopes: proposition-character-transform. These associations are limited to the preceding event scope. Outcome: Nonzero residue; positive real residue only for real rho in(0,1). Original evidence: VOL_III_D_SCHEMES_TRACE_DET_PRIMARY_SOURCE_AUDIT.md; section DET-09 displayed residue formula. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_TRACE_DET_CHECKS.tsv: row 6.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, effort unavailable, worker /root/ega_audit: [Proposition 5.2 [E:VOL_III_D_SCHEMES:proposition-character-transform]] Scope: Original event CHECK:VOL_III_D_SCHEMES:TRACE_PRIMARY:DET18; original type source_statement_comparison_and_local_check; completed by 2026-11-30 00:44:44 UTC. PrimePairSizeCondition, LevelFamily, GchiConj and both Mellin files. Limits: Imported analytic lemmas not recursively audited; event times record completion bounds, not invented per-file start times. The importer did not repeat this primary opening or external verification. Associated printed scopes: theorem-weighted-family ; corollary-inverse-family ; proposition-character-transform. These associations are limited to the preceding event scope. Outcome: All five files read; inverse-symmetric retained weights and exact CharFamily conversion; no normalization mismatch found. Original evidence: VOL_III_D_SCHEMES_TRACE_DET_PRIMARY_SOURCE_AUDIT.md; section DET-18; full file hashes in source table. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_TRACE_DET_CHECKS.tsv: row 7.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 5.2 [E:VOL_III_D_SCHEMES:proposition-character-transform]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Primitive completion and parity, theta order bound, original character weights, scalar Mellin identity, gamma correction, scaled determinant trace, nonzero residues and real-only positivity assertion. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 12 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 5.2 [E:VOL_III_D_SCHEMES:proposition-character-transform]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. For the explicitly defined finite primitive-character completed family and positive rational weights, with the source-normalized complex ramps, conductors, parities and gamma correction A_I, the Mellin transform Phi_I on Re(s)&gt;1 equals (A_I-L_I)/(s(s-1))-1/(s-1)^2+b_I/(s-1), and equals the exact C_M scaled-resolvent expression. At each family zero its residue is S_rho/[rho(1-rho)], which is nonzero; positivity as a real number is only asserted at real zeros. The empty family M=1 recovers the precise zeta transform. Uses the zeta Mellin formula proved inside OS and the weighted resolvent from C. Primitive character completion and Dirichlet series inputs are cited separately. Source-window declarations are not equated with the global one-sided criterion. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Exact primitive-character completion, prime-ramp and Mellin normalization, compared with the opened original scalar source declarations. External formal certification is credited to its authors; no local Lean replay or general Hecke/automorphic conclusion is claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 5.2] Recomputed: the logarithmic derivatives of the completions, the transform and its residues. The definitions KSet, Level.Nt, Level.wt, Level.Gm and the declarations allChi and critAll compared with the pinned source (homeowmorphism/riemann-hypothesis-original, commit 40e56bab); the files PrimitiveCosets/LevelFamily and LandauTheorems/mellinGchiOfNeOne and mellinGchiModOne found there.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Absolute convergence of the Dirichlet logarithmic-derivative
+series and of the ramp integrals gives
+<span class="math display">\[\int_1^\infty G_\chi(X)X^{-s-1}\,dX
+ =-\frac{L'/L(s,\chi)}{s(s-1)}
+                  +\frac{L'/L(1,\chi)}{s-1}.\]</span>
+For real <span class="math inline">\(X\)</span>, conjugation of the character conjugates
+<span class="math inline">\(G_\chi(X)\)</span>, including its constant term. Thus its real part
+is half the sum of the two dual ramps. Add these formulas
+to <a class="ref" href="#eq-14">(14)</a>, and use
+<span class="math inline">\(F_\chi'/F_\chi=A_\chi+L'/L(\cdot,\chi)\)</span> and
+<span class="math inline">\(F_0'/F_0=A_\zeta+\zeta'/\zeta\)</span>. This proves the first two
+lines, while Theorem <a class="ref" href="#WB-0039.003">C</a> proves
+the last. In the open strip the gamma logarithmic derivatives
+have no poles, and <span class="math inline">\(s(s-1)\ne0\)</span>. The residue of <span class="math inline">\(L_I\)</span> is
+<span class="math inline">\(S_\rho&gt;0\)</span>, because all weights are positive and at least one
+multiplicity is positive. The stated residue and its
+qualifications follow.</p>
+<p class="qed">□</p></div>
+<p>The exact finite family appearing in Alpöge’s original
+development is a useful specialization, not an extra
+operator hypothesis. Its structure <code>KSet</code> has a finite
+set of primitive characters containing the unit and closed
+under inverse. An optional distinguished character is odd
+and real. For a level integer <span class="math inline">\(o\geq0\)</span>, its nonunit weights
+are <span class="math inline">\(1\)</span> on that distinguished character, when present, and
+<span class="math inline">\(1/(3o+1)\)</span> on the others. The unit has weight <span class="math inline">\(1\)</span>.
+These are the definitions <code>Level.Nt</code>, <code>Level.wt</code>
+and <code>Level.Gm</code>, and the construction
+<code>level_family</code> in the pinned original source
+(<a href="#bib-Alpoge2026OriginalLean">Alpöge, 2026b</a>). The precise source locators are
+<code>PrimePairSizeCondition</code>, definitions <code>PChar</code>
+and <code>KSet</code>; <code>ExplicitFormulaErrorOfHostConditions</code>,
+definitions <code>Level.wt</code> and <code>Level.Gm</code>; and
+<code>PrimitiveCosets/LevelFamily</code>, theorem
+<code>level_family</code>.</p>
+<p>A real character is self-inverse. Consequently the optional
+distinguished weight cannot occur on just one member of a
+nontrivial inverse pair, and all weights are inverse-invariant.
+Corollary <a class="ref" href="#WB-0039.011">5.1</a> applies, and
+<span class="math inline">\(M=2(3o+1)\)</span> is sufficient. General <code>CharFamily</code> has
+positivity and admissibility hypotheses but does not itself
+require primitive characters or inverse closure; those
+properties belong to this specialization.
+The original declarations <code>mellin_Gchi_of_ne_one</code>
+and <code>mellin_Gchi_modOne</code>, in the respective
+<code>LandauTheorems</code> files, state exactly the Mellin
+normalizations above on <span class="math inline">\(\Re s&gt;1\)</span>. The source’s zero-free
+endpoint uses a scalar one-sided window bound and a scalar
+meromorphic transform. Positive character weights establish
+noncancellation of the pole numerator. They do not identify
+that scalar function with a positive operator. Equation
+<a class="ref" href="#eq-19">(19)</a> is the separate determinant
+translation proved here.</p>
+<p>The closed declarations <code>allChi</code> and <code>critAll</code> in
+<code>Supplements/Kernels/MainTheorems</code> provide the
+Dirichlet zero theorem, with external verification reported
+by <a href="#bib-Sutherland2026OriginalRH">Sutherland (2026)</a> and
+<a href="#bib-Rubinstein2026OriginalGRH">Rubinstein (2026a)</a>. Applied as that known input,
+they imply <span class="math inline">\(0\leq C_M\leq4I\)</span> for the primitive Dirichlet
+families just described. The analytic construction itself
+does not establish a theorem for arbitrary Hecke or
+automorphic <span class="math inline">\(L\)</span>-functions.</p>
+<h2 id="s-6"><span class="n">6</span> Positive approximations and two obstructions</h2>
+<p>This section identifies the additional work required when a
+positive approximation is proposed as an xi determinant.</p>
+<article class="stmt proposition" id="WB-0039.013"><p class="sh"><a class="num" href="#WB-0039.013">Proposition 6.1</a> <span class="ttl">(Positive trace-norm approximation)</span>. <a class="tag" href="../../t/WB-0039.013/index.html" title="permanent address of this statement">WB-0039.013</a></p><div class="st it">
+<p>Suppose positive finite-rank operators <span class="math inline">\(A_N\)</span> on one Hilbert
+space converge in trace norm to <span class="math inline">\(T\)</span>. Then <span class="math inline">\(T\geq0\)</span>, and for
+<span class="math inline">\(|w|\leq R\)</span>,
+<span class="math display">\[|\det(I-wA_N)-\det(I-wT)|
+ \leq R\|A_N-T\|_1
+         \exp\!\bigl(R\max(\|A_N\|_1,\|T\|_1)\bigr).\]</span>
+The determinants therefore converge locally uniformly. If
+their limit is separately shown to be <span class="math inline">\(G\)</span>, the Riemann
+hypothesis follows. Trace-norm convergence alone does not
+make that identification.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 6.1 [E:VOL_III_D_SCHEMES:proposition-positive-approximation]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Positive-cone closure in operator norm; exact known mixed coefficient bound and integrated exponential estimate; determinant identification remains a separate hypothesis. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 13 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 6.1 [E:VOL_III_D_SCHEMES:proposition-positive-approximation]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. Positive finite-rank operators A_N on one common Hilbert space converge in trace norm to T. Then T is positive and the determinant error on |w|&lt;=R is bounded by R||A_N-T||_1 exp(R max(||A_N||_1,||T||_1)). This yields local uniform determinant convergence. If its limit is independently identified with G, RH follows; convergence itself does not supply that identity. The mixed coefficient estimate is cited directly to Grothendieck 1956 and was recorded as a known verified input in the proof of Paper XIV C. It is not deduced from the conditional hypothesis of that theorem. The final implication uses the zero coordinates of A. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Known mixed Hilbert coefficient estimate: Grothendieck (1956), Chapter I section2 equations (1)–(4), p.328, and Chapter II section2 Proposition1, pp.346–348. The printed deduction gives the explicit determinant-error bound and keeps limit identification separate. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 6.1] Followed: positivity passes to the limit; the coefficient bound summed to the displayed estimate.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Trace-norm convergence implies operator-norm convergence, so
+<span class="math display">\[\langle f,Tf\rangle=\lim_N\langle f,A_Nf\rangle\geq0;\]</span>
+self-adjointness passes to the same limit.
+For the determinant bound, interpolate between <span class="math inline">\(A_N\)</span> and
+<span class="math inline">\(T\)</span>. The mixed Hilbert-space coefficient estimate of
+<a href="#bib-Groth1956Fredholm">Grothendieck (1956, Chapter I, §2, equations (1)–(4), p. 328;
+Chapter II, §2, Proposition 1, pp. 346–348)</a>,
+recorded in the proof of Paper XIV, Theorem C,
+bounds the derivative of its degree-<span class="math inline">\(n\)</span>
+coefficient by
+<span class="math inline">\(\|A_N-T\|_1 K^{n-1}/(n-1)!\)</span>, where
+<span class="math inline">\(K=\max(\|A_N\|_1,\|T\|_1)\)</span>; the trace norm of every
+interpolated operator is at most <span class="math inline">\(K\)</span> by convexity. Integrate
+on the unit interval, multiply by <span class="math inline">\(|w|^n\)</span>, and sum the
+exponential series. This gives the displayed bound.
+If <span class="math inline">\(\det(I-wT)=G(w)\)</span>, every zero of <span class="math inline">\(G\)</span> is the reciprocal
+of a positive eigenvalue. Thus each <span class="math inline">\(\gamma_j^2\)</span> is
+positive real, which makes each <span class="math inline">\(\gamma_j\)</span> real and proves
+the Riemann hypothesis.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0039.004">D</a>.</em>
+Suppose first that <span class="math inline">\(\Xi(t)=c\det(I+(t-a)T)\)</span>.
+A zero <span class="math inline">\(\gamma\)</span> must be different from <span class="math inline">\(a\)</span>, since the
+determinant is <span class="math inline">\(1\)</span> there. It contributes the nonzero
+eigenvalue <span class="math inline">\(1/(a-\gamma)\)</span> of <span class="math inline">\(T\)</span> with the same algebraic
+multiplicity. Every trace-class operator has absolutely
+summable eigenvalues, by Paper XIV, Theorem A. But the
+zero count <a class="ref" href="#eq-1">(1)</a> gives, for all sufficiently
+large integers <span class="math inline">\(k\)</span>, at least <span class="math inline">\(c_1 2^k k\)</span> zeros with
+<span class="math inline">\(2^k&lt;\Re\gamma\leq2^{k+1}\)</span>, counted with multiplicity,
+where <span class="math inline">\(c_1&gt;0\)</span>. Since <span class="math inline">\(|\Im\gamma|&lt;1/2\)</span>, each of these
+contributes at least <span class="math inline">\(1/(|a|+2^{k+1}+1)\)</span> to the reciprocal
+sum. The contribution of that shell is at least <span class="math inline">\(c_2k\)</span>.
+The sum diverges, a contradiction. Finite shifts and
+repeated zeros have both been included in the argument.</p>
+<p>For the second assertion, the mutually orthogonal ranges
+of the <span class="math inline">\(P_n\)</span> give a diagonal orthogonal sum, with zero
+action on their common orthogonal complement. Since
+<span class="math inline">\(\Lambda(n)\leq\log n\)</span>,
+<span class="math inline">\(\sum_{n\geq2}\Lambda(n)n^{-\sigma}&lt;\infty\)</span> for <span class="math inline">\(\sigma&gt;1\)</span>.
+Consequently <span class="math inline">\(A(s)\)</span> is normal and trace class, and
+<span class="math display">\[\|A(s)-A_N(s)\|_1
+      =\sum_{n&gt;N}\Lambda(n)n^{-\Re s},\qquad
+ A_N(s)=\sum_{2\leq n\leq N}\Lambda(n)n^{-s}P_n.\]</span>
+Its trace is the classical absolutely convergent series
+<span class="math inline">\(-\zeta'(s)/\zeta(s)\)</span>, and its determinant is the displayed
+product, by the diagonal Fredholm theorem. Real <span class="math inline">\(s&gt;1\)</span>
+makes every coefficient nonnegative.</p>
+<p>Let <span class="math inline">\(Z_D(R)\)</span> count zeros of <span class="math inline">\(D_2\)</span> in <span class="math inline">\(|w|\leq R\)</span>, with
+multiplicity. They are <span class="math inline">\(n^2/\Lambda(n)\)</span> for
+<span class="math inline">\(\Lambda(n)&gt;0\)</span>. The condition <span class="math inline">\(n^2/\Lambda(n)\leq R\)</span>
+implies <span class="math inline">\(n^2\leq R\log n\)</span>. For large <span class="math inline">\(R\)</span>, the increasing
+function <span class="math inline">\(x^2/\log x\)</span> on <span class="math inline">\(x\geq2\)</span> shows that <span class="math inline">\(n&lt;R\)</span>;
+then <span class="math inline">\(n\leq\sqrt{R\log R}\)</span>. Thus
+<span class="math display">\[Z_D(R)=O(\sqrt{R\log R}).\]</span>
+The zeros of <span class="math inline">\(G\)</span> are <span class="math inline">\(\gamma_j^2\)</span>, with one representative
+having <span class="math inline">\(\Re\gamma_j&gt;0\)</span> from each reflection pair. Because
+<span class="math inline">\(|\Im\gamma_j|&lt;1/2\)</span>, the count in <span class="math inline">\(|\gamma_j^2|\leq R\)</span>
+is bracketed by <span class="math inline">\(N(\sqrt{R-1/4})\)</span> and <span class="math inline">\(N(\sqrt R)\)</span>.
+Equation <a class="ref" href="#eq-1">(1)</a> therefore gives
+<span class="math display">\[Z_G(R)=\frac{\sqrt R}{4\pi}\log R+O(\sqrt R).\]</span>
+Multiplying the variable of <span class="math inline">\(D_2\)</span> by a fixed nonzero scalar
+preserves its smaller order of zero count. Multiplication
+by a zero-free entire function changes no zeros or their
+multiplicities. The two counts are incompatible, proving
+the second obstruction.</p>
+<p class="qed">□</p></div>
+<p>The counterexample uses only orthogonal rank-one
+projections. A particular convolution or Bessel realization
+requires its own hypotheses; those are independent of the
+zero-count argument. The arithmetic kernel supplies
+the needed multiplicities once its positivity is known,
+whereas the prime weights <span class="math inline">\(\Lambda(n)n^{-2}\)</span> do not.</p>
+<h2 id="s-7"><span class="n">7</span> Three clarifications of Grothendieck’s analytic notes</h2>
+<p>We record the remaining order, norm and domain qualifications
+in the trace-formula leaves. The locators below are the
+Montpellier <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/1/">cote 1</a> scan numbers of the transcription, with
+the public archive as the bibliographic source
+(<a href="#bib-ArchiveTrace">Grothendieck, n.d.</a>).</p>
+<article class="stmt proposition" id="WB-0039.014"><p class="sh"><a class="num" href="#WB-0039.014">Proposition 7.1</a> <span class="ttl">(The order on scans 110 and 114)</span>. <a class="tag" href="../../t/WB-0039.014/index.html" title="permanent address of this statement">WB-0039.014</a></p><div class="st it">
+<p>For <span class="math inline">\(\alpha&gt;1\)</span>, the entire function
+<span class="math inline">\(P_\alpha(z)=\prod_{n\geq1}(1-z/n^\alpha)\)</span> has genus zero
+and order <span class="math inline">\(1/\alpha\)</span>. The expression <span class="math inline">\(e^{z^\omega}\)</span>, for
+real <span class="math inline">\(\omega\)</span>, gives an entire function of the stated
+order and genus <span class="math inline">\(\omega\)</span> when <span class="math inline">\(\omega\)</span> is a nonnegative
+integer; the nonintegral and negative integral cases do
+not give an entire function on the plane.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-order-correction]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Matching product-growth bounds, genus and integer exponential cases; noninteger monodromy and negative-power essential singularity; complete scans110/114 comparison with reciprocal order already credited. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 14 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-order-correction]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. For every real alpha&gt;1, the canonical genus-zero product with zeros n^alpha has order 1/alpha, with explicit matching growth estimates. Separately e^(z^omega) for real omega has the asserted entire power form and order/genus only at nonnegative integer omega, including the constant omega=0 boundary. The reciprocal product order was already asserted and bounded on scan114; no chronology of undated leaves is inferred. Complete elementary head/tail estimates and exponential examples are printed. The reciprocal order is already present on scan114; no dates or first-priority inference are made. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/1/">Cote1</a> scan114 already gives the reciprocal order and its upper-bound argument; scan110 has tentative wording. The current lower estimate and exponential boundary discussion are explicit short arguments. No revision chronology or new-priority claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 7.1] Recomputed: both bounds for log M(r); the monodromy argument for nonintegral exponents.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The product is genus zero because <span class="math inline">\(\sum n^{-\alpha}&lt;\infty\)</span>.
+Put <span class="math inline">\(N=\lfloor r^{1/\alpha}\rfloor\)</span>. At <span class="math inline">\(z=-r\)</span> the first
+<span class="math inline">\(N\)</span> factors are at least <span class="math inline">\(2\)</span>, so
+<span class="math inline">\(\log M_{P_\alpha}(r)\geq N\log2\)</span>. For the reverse bound,
+<span class="math display">\[\log M_{P_\alpha}(r)
+ \leq\sum_{n\leq N}\log(1+r/n^\alpha)
+                   +r\sum_{n&gt;N}n^{-\alpha}.\]</span>
+The first sum is at most
+<span class="math inline">\(N\log(2r)-\alpha\log(N!)=O_\alpha(N)\)</span>, using
+<span class="math inline">\(\log(N!)\geq N\log N-N\)</span> and <span class="math inline">\(r&lt;(N+1)^\alpha\)</span>.
+The tail integral bounds the second sum by
+<span class="math inline">\(rN^{1-\alpha}/(\alpha-1)=O_\alpha(N)\)</span>.
+Thus <span class="math inline">\(\log M_{P_\alpha}(r)\)</span> is bounded above and below
+by positive multiples of <span class="math inline">\(r^{1/\alpha}\)</span>, proving its order.</p>
+<p>For an integer <span class="math inline">\(m&gt;0\)</span>, <span class="math inline">\(M_{e^{z^m}}(r)=e^{r^m}\)</span>;
+its order and the degree of its exponential polynomial
+are <span class="math inline">\(m\)</span>, so its genus is <span class="math inline">\(m\)</span>. For <span class="math inline">\(m=0\)</span> it is constant,
+of order and genus zero. A nonintegral real power changes
+by <span class="math inline">\(e^{2\pi i\omega}\)</span> on continuation around zero.
+If exponentiation canceled this change identically,
+<span class="math inline">\((e^{2\pi i\omega}-1)z^\omega\)</span> would take values in the
+discrete set <span class="math inline">\(2\pi i\mathbb Z\)</span> on an open set, which is
+impossible for this nonconstant function. A negative
+integer power gives an essential singularity after
+exponentiation at zero.</p>
+<p class="qed">□</p></div>
+<p>Scan 110, lines 2–3, tentatively gives order <span class="math inline">\(1\)</span> for the
+product, adding “sauf erreur.” Grothendieck already
+asserts the correct reciprocal order and gives a
+head-and-tail upper bound on scan 114, lines 2–22,
+using <span class="math inline">\(\beta\)</span> for the exponent. The proof above makes
+both bounds explicit in the present notation. The
+undated leaves do not establish a revision chronology.
+The first line’s exponential example needs the integer
+qualification. These mathematical conclusions do not
+replace uncertain ink readings by certainty.</p>
+<article class="stmt proposition" id="WB-0039.015"><p class="sh"><a class="num" href="#WB-0039.015">Proposition 7.2</a> <span class="ttl">(Exterior-power norm conventions)</span>. <a class="tag" href="../../t/WB-0039.015/index.html" title="permanent address of this statement">WB-0039.015</a></p><div class="st it">
+<p>If <span class="math inline">\(u\)</span> is a trace-class Hilbert-space operator, then
+<span class="math display">\[\|\bigwedge^n u\|_1
+  =\sum_{i_1&lt;\cdots&lt;i_n}s_{i_1}(u)\cdots s_{i_n}(u)
+  =\Tr\bigwedge^n|u|.\]</span>
+If <span class="math inline">\(u\)</span> is Hilbert–Schmidt, then
+<span class="math inline">\(\|\bigwedge^n u\|_2^2=\Tr\bigwedge^n(u^*u)\)</span>.
+In scan 078, formula (16) therefore uses
+<span class="math inline">\(|u|=(u^*u)^{1/2}\)</span>, and formula (17) uses the
+Hilbert–Schmidt norm. The mixed estimate (15) uses
+trace norms, not operator norms.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 7.2 [E:VOL_III_D_SCHEMES:proposition-exterior-norms]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Known exterior trace coefficient and explicit singular-value Hilbert–Schmidt form; finite-dimensional norm counterexamples; no invented manuscript subscript. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 15 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 7.2 [E:VOL_III_D_SCHEMES:proposition-exterior-norms]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. For trace-class u on a Hilbert space, the nuclear norm of its nth exterior power equals the nth elementary symmetric sum of its singular values and Tr(exterior^n |u|). For Hilbert-Schmidt u the squared Hilbert-Schmidt norm of exterior^n u equals Tr(exterior^n(u* u)). Scan078 formula16 requires |u| and formula17 uses the Hilbert-Schmidt norm; its mixed estimate15 uses the nuclear norm, not the operator norm. Finite-dimensional identity examples witness the distinctions. Uses the standard singular-value decomposition and exterior singular values. Formula16 needs the modulus, formula17 the Hilbert-Schmidt norm, and the mixed bound the nuclear norm; no uncertain missing ink is asserted. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Classical Hilbert singular-value/exterior identities applied to <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/1/">cote1</a> scan078 norm conventions, with finite identity-matrix witnesses. This is a mathematical convention comparison, not adjudication of an uncertain handwritten subscript. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 7.2] Followed, with the two test matrices.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The first identity is the known exterior coefficient
+identity of <a href="#bib-Simon1977">Simon (1977, Lemma 3.1)</a>, also Paper XIV,
+Proposition 3.1. For the second, the singular-value
+decomposition gives singular values
+<span class="math inline">\(s_{i_1}\cdots s_{i_n}\)</span> on the exterior basis, first for
+finite-rank truncations and then for the compact operator.
+Their squared sum is the elementary symmetric sum in
+<span class="math inline">\(s_i^2\)</span>, which is finite because <span class="math inline">\(\sum s_i^2&lt;\infty\)</span>.
+It is precisely <span class="math inline">\(\Tr\bigwedge^n(u^*u)\)</span>.
+At <span class="math inline">\(n=1\)</span> and <span class="math inline">\(u=I_2\)</span>, the square root of the latter trace
+is <span class="math inline">\(\sqrt2\)</span>, whereas the trace norm is <span class="math inline">\(2\)</span>; reading a
+trace-norm subscript there would be false. Similarly,
+at <span class="math inline">\(n=1\)</span> and <span class="math inline">\(u=I_N\)</span>, an operator-norm reading of the
+mixed trace estimate would assert <span class="math inline">\(N\leq1\)</span>.
+These tests establish the necessary conventions, not
+the presence of an unprinted subscript in the manuscript.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0039.016"><p class="sh"><a class="num" href="#WB-0039.016">Proposition 7.3</a> <span class="ttl">(The domain on scan 081)</span>. <a class="tag" href="../../t/WB-0039.016/index.html" title="permanent address of this statement">WB-0039.016</a></p><div class="st it">
+<p>Let <span class="math inline">\(f\)</span> be a finite convex function on an open convex
+set <span class="math inline">\(U\subset\mathbb R^d\)</span>. Suppose for each <span class="math inline">\(a\in U\)</span>
+an affine supporting function <span class="math inline">\(L_a\)</span> satisfies
+<span class="math inline">\(L_a\leq f\)</span> on <span class="math inline">\(U\)</span> and <span class="math inline">\(L_a(a)=f(a)\)</span>. Then
+<span class="math inline">\(f(x)=\sup_{a\in U}L_a(x)\)</span> for <span class="math inline">\(x\in U\)</span>, and the
+supremum is attained there. Without an extension,
+<span class="math inline">\(f(x)\)</span> is undefined outside <span class="math inline">\(U\)</span>; even the natural
+extension <span class="math inline">\(\sup_aL_a\)</span> need not attain its supremum
+at such a point.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29–30 November 2026: [Proposition 7.3 [E:VOL_III_D_SCHEMES:proposition-convex-domain]] Scope: Original root type proof-review. Complete final printed statement and argument, including exact known inputs. Supporting affine functions on the stated open convex domain; attained equality at a=x; reciprocal-function tangent example outside the domain; no claim about the later majorization theorem. This is the parent actor&#x27;s actual source-aware reading, not an importer reread or a blind proof. Outcome: PASS at the printed scope; source-aware root review, not a blind re-proof or formal check. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_15_root_checks.tsv: row 16 ; checks/records/VOL_III_D_SCHEMES_15_root_source_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 7.3 [E:VOL_III_D_SCHEMES:proposition-convex-domain]] Scope: Complete printed statement/proof read for exact source scope and dependencies, including bounded final additions. Let f be finite convex on an open convex subset U of R^d and assume a supporting affine function L_a at every a in U. Then f(x)=sup_a L_a(x) on U, attained at a=x. Outside U, f is not thereby defined and even the extended affine supremum need not be attained or finite; U=(0,infinity), f=1/x and its tangents witness divergence at zero. This corrects only the domain of the scan081 sentence, not existence of support or the later majorization theorem. Existence of a supporting affine function is a hypothesis. Only equality/attainment on its actual domain and the outside-domain counterexample are proved. Outcome: Locked source and statement/proof locators confirmed. This is the mapper source-aware reading, not a new blind reconstruction, primary opening, computation or page inspection. Elementary clarification of the domain of the affine-support supremum in <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/1/">cote1</a> scan081 item3. The valid supporting-hyperplane argument and broader majorization claims are retained. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_unit_outline.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper15_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 7.3] Followed, with f = 1/x.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For <span class="math inline">\(x\in U\)</span>, the inequalities give
+<span class="math inline">\(\sup_aL_a(x)\leq f(x)\)</span>, while the choice <span class="math inline">\(a=x\)</span>
+gives equality and attainment. For the failure outside,
+take <span class="math inline">\(U=(0,\infty)\)</span> and <span class="math inline">\(f(x)=1/x\)</span>. Its tangent at
+<span class="math inline">\(a&gt;0\)</span> is <span class="math inline">\(L_a(x)=2/a-x/a^2\)</span>, which supports <span class="math inline">\(f\)</span>.
+At <span class="math inline">\(x=0\)</span>, <span class="math inline">\(\sup_{a&gt;0}L_a(0)=+\infty\)</span>, and no one
+of the finite values <span class="math inline">\(2/a\)</span> attains it.</p>
+<p class="qed">□</p></div>
+<p>Thus item 3 of scan 081 requires <span class="math inline">\(x\in U\)</span> for the
+stated function and attainment assertion. This corrects
+the domain of that sentence; it does not dispute the
+supporting-hyperplane argument on the open convex set.</p>
+<h2 id="s-8"><span class="n">8</span> What remains open</h2>
+<p>The constructions here identify the xi determinants
+exactly. A proposed independent family of finite
+positive matrices must still be proved to converge
+in trace norm and to have the specific determinant
+<span class="math inline">\(G\)</span>. Proposition <a class="ref" href="#WB-0039.013">6.1</a>
+separates these two tasks, and Theorem
+<a class="ref" href="#WB-0039.004">D</a> shows concretely
+that the first task and the correct first trace do not
+settle the second. This is a gate for such a proposed
+construction, not a claim that the Riemann hypothesis
+remains unproved in the presence of the separately
+cited formal theorem.</p>
+<h3 id="s-results-not-yet-established-historical-source-correspondence">Results not yet established: historical source correspondence</h3>
+<p>An exact identification of every informal determinant
+or Weil-form label with a particular finite matrix
+or declaration is not established. Alpöge’s explanatory
+announcement qualifies parts of its chronology as
+provisional paraphrase (<a href="#bib-Alpoge2026Announcement">Alpöge, 2026a</a>, p. 3, footnote 4).
+The scalar endpoint and its character weights have the
+precise correspondence stated in Section
+<a class="ref" href="#s-5.1">5.1</a>. The two-indicator computation
+in Proposition <a class="ref" href="#WB-0039.010">4.4</a> further
+fixes a concrete Mellin normalization, sign, amplitude
+and quadratic convention. A historical identification
+with a differently named form still requires those
+normalizations and the exact character or window to
+match. Finite interpolation, Wronskian and period
+determinants alone do not specify that match.
+No conclusion about the validity of an independently
+verified formal theorem follows from this narrower
+source-correspondence gap.</p>
+<h2 id="s-method-and-records">Method and records</h2>
+<p>The mathematics and text are AI-produced by GPT-6 Astra
+(OpenAI), ChatGPT Pro mode, on 29–30 November 2026.
+The main statements were reconstructed and attacked
+from statement-only packets in a separate use of the
+same model before exposure to their source proofs.
+The original reconstructions and subsequent source-aware
+audits are distinguished in the records. Complete
+expert and newcomer readings, primary-source comparisons,
+and the typesetting inspection are also recorded.
+Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page, confirmed that the cited 2026 announcement and verification reports are online at their addresses, and compared the definitions and declarations named in Section <a class="ref" href="#s-5.1">5.1</a> with the pinned source.
+No human has checked this paper. The external Lean
+verification reports are attributed to their authors;
+no Lean kernel replay is claimed here.
+Our text is dedicated to the public domain under
+CC0 1.0. The accompanying original programs and records
+are prepared for the <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">schemes and
+moduli workbench</a>; the permanent records address is
+<a href="https://github.com/KokunoYumeto/mathematics-workbenches">mathematics workbenches</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-Alpoge2026Announcement"><span class="lab">[Alpöge, 2026a]</span>Levent Alpöge.
+[Announcement of a Lean proof of the Riemann Hypothesis and
+Dirichlet GRH].
+Four-page author announcement, November 2026a.
+URL <a href="https://alpo.ge/remark.pdf" class="uri">https://alpo.ge/remark.pdf</a>.
+Descriptive title for the untitled author announcement accompanying
+the original release.</li><li id="bib-Alpoge2026OriginalLean"><span class="lab">[Alpöge, 2026b]</span>Levent Alpöge.
+[Original Lean development for the Riemann Hypothesis and GRH for
+Dirichlet L-functions].
+Source code, original release of 20 November 2026, November
+2026b.
+URL
+<a href="https://github.com/homeowmorphism/riemann-hypothesis-original/tree/40e56bab026552e089d7afcfeff08d2defb9c005/src" class="uri">https://github.com/homeowmorphism/riemann-hypothesis-original/tree/40e56bab026552e089d7afcfeff08d2defb9c005/src</a>.
+Original-source mirror, as-published commit
+40e56bab026552e089d7afcfeff08d2defb9c005. The title is descriptive.</li><li id="bib-VolumeXIV"><span class="lab">[Cohomology and motives IV: schemes, 2026]</span>Cohomology and motives IV: schemes.
+Lidskii’s trace formula in Grothendieck’s archive and the
+Fuglede–Kadison determinant, 2026.
+Paper XIV of this series, hexagon:2611.01497.
+URL <a href="https://hexagonmath.org/2611.01497" class="uri">https://hexagonmath.org/2611.01497</a>.</li><li id="bib-Groth1956Fredholm"><span class="lab">[Grothendieck, 1956]</span>Alexander Grothendieck.
+La théorie de Fredholm.
+<em>Bulletin de la Société Mathématique de France</em>,
+84: 319–384, 1956.
+<a href="https://doi.org/10.24033/bsmf.1476">doi:10.24033/bsmf.1476</a>.
+URL <a href="https://www.numdam.org/article/BSMF_1956__84__319_0.pdf" class="uri">https://www.numdam.org/article/BSMF_1956__84__319_0.pdf</a>.</li><li id="bib-ArchiveTrace"><span class="lab">[Grothendieck, n.d.]</span>Alexander Grothendieck.
+Montpellier archive, cote 1: trace and determinant notes.
+Undated manuscript, Université de Montpellier, n.d.
+URL <a href="https://grothendieck.umontpellier.fr/1.pdf" class="uri">https://grothendieck.umontpellier.fr/1.pdf</a>.</li><li id="bib-KedlayaANT"><span class="lab">[Kedlaya, n.d.]</span>Kiran S. Kedlaya.
+Notes on analytic number theory, n.d.
+URL <a href="https://kskedlaya.org/ant/" class="uri">https://kskedlaya.org/ant/</a>.</li><li id="bib-LeanCertification2026"><span class="lab">[Lean FRO and Mathlib Initiative, 2026]</span>Lean FRO and Mathlib Initiative.
+Lean verification of the Riemann hypothesis, November 2026.
+URL
+<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" class="uri">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a>.</li><li id="bib-DLMF"><span class="lab">[National Institute of Standards and Technology, n.d.]</span>National Institute of Standards and Technology.
+NIST digital library of mathematical functions, n.d.
+URL <a href="https://dlmf.nist.gov/25.15" class="uri">https://dlmf.nist.gov/25.15</a>.</li><li id="bib-PitukLandau"><span class="lab">[Pituk, 2012]</span>Mihály Pituk.
+A limit boundary value problem for a nonlinear difference equation.
+Author manuscript, 2012.
+URL <a href="https://real.mtak.hu/43879/1/limit_bvp.pdf" class="uri">https://real.mtak.hu/43879/1/limit_bvp.pdf</a>.</li><li id="bib-Ramare2013"><span class="lab">[Ramaré, 2013]</span>Olivier Ramaré.
+Explicit estimates for the summatory function of <span><span class="math inline">\(\Lambda(n)/n\)</span></span>
+from the one of <span><span class="math inline">\(\Lambda(n)\)</span></span>.
+<em>Acta Arithmetica</em>, 159 (2): 113–122, 2013.
+<a href="https://doi.org/10.4064/aa159-2-2">doi:10.4064/aa159-2-2</a>.
+URL
+<a href="https://www.impan.pl/shop/en/publication/transaction/download/product/82334" class="uri">https://www.impan.pl/shop/en/publication/transaction/download/product/82334</a>.</li><li id="bib-RamareCorr"><span class="lab">[Ramaré, n.d.]</span>Olivier Ramaré.
+Corrigendum to: Explicit estimates for the summatory function of
+<span><span class="math inline">\(\Lambda(n)/n\)</span></span> from the one of <span><span class="math inline">\(\Lambda(n)\)</span></span>, n.d.
+URL
+<a href="https://ramare-olivier.github.io/Maths/Corrigendum-PsiTildeSimple-Acta-02.pdf" class="uri">https://ramare-olivier.github.io/Maths/Corrigendum-PsiTildeSimple-Acta-02.pdf</a>.</li><li id="bib-Rubinstein2026OriginalGRH"><span class="lab">[Rubinstein, 2026a]</span>Michael Rubinstein.
+An independent check of the Lean proof of RH and GRH.
+Primary verification report, November 2026a.
+URL <a href="https://mrubinst.github.io/grh-lean-verification/" class="uri">https://mrubinst.github.io/grh-lean-verification/</a>.</li><li id="bib-Rubinstein2026"><span class="lab">[Rubinstein, 2026b]</span>Michael O. Rubinstein.
+An outline of the shortened proof of the Riemann hypothesis.
+Author exposition, 2026b.
+URL
+<a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.tex" class="uri">https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.tex</a>.</li><li id="bib-Simon1977"><span class="lab">[Simon, 1977]</span>Barry Simon.
+Notes on infinite determinants of Hilbert space operators.
+<em>Advances in Mathematics</em>, 24: 244–273, 1977.
+<a href="https://doi.org/10.1016/0001-8708(77)90057-3">doi:10.1016/0001-8708(77)90057-3</a>.
+URL <a href="https://math.caltech.edu/SimonPapers/74.pdf" class="uri">https://math.caltech.edu/SimonPapers/74.pdf</a>.</li><li id="bib-Sutherland2026OriginalRH"><span class="lab">[Sutherland, 2026]</span>Andrew V. Sutherland.
+Verification files for the Lean proof of the Riemann Hypothesis.
+MIT primary verification report, updated 27 November 2026, November
+2026.
+URL <a href="https://math.mit.edu/~drew/grh/" class="uri">https://math.mit.edu/~drew/grh/</a>.</li><li id="bib-Suzuki2023"><span class="lab">[Suzuki, 2023]</span>Masatoshi Suzuki.
+Aspects of the screw function corresponding to the Riemann
+zeta-function.
+<em>Journal of the London Mathematical Society</em>, 108
+(4): 1448–1487, 2023.
+<a href="https://doi.org/10.1112/jlms.12785">doi:10.1112/jlms.12785</a>.
+URL <a href="https://arxiv.org/abs/2206.03682" class="uri">https://arxiv.org/abs/2206.03682</a>.</li><li id="bib-SuzukiWeil"><span class="lab">[Suzuki, 2025]</span>Masatoshi Suzuki.
+On the Hilbert space derived from the Weil distribution.
+<em>Canadian Journal of Mathematics</em>, 2025.
+<a href="https://doi.org/10.4153/S0008414X25101739">doi:10.4153/S0008414X25101739</a>.
+URL <a href="https://arxiv.org/abs/2301.00421" class="uri">https://arxiv.org/abs/2301.00421</a>.</li><li id="bib-Titchmarsh1986"><span class="lab">[Titchmarsh, 1986]</span>Edward Charles Titchmarsh.
+<em>The Theory of the Riemann Zeta-Function</em>.
+Clarendon Press, Oxford, 2 edition, 1986.</li><li id="bib-Voros2006"><span class="lab">[Voros, 2006]</span>André Voros.
+Sharpenings of Li’s criterion for the Riemann hypothesis.
+<em>Mathematical Physics, Analysis and Geometry</em>, 9:
+53–63, 2006.
+<a href="https://doi.org/10.1007/s11040-005-9002-8">doi:10.1007/s11040-005-9002-8</a>.
+URL <a href="https://arxiv.org/abs/math/0506326" class="uri">https://arxiv.org/abs/math/0506326</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

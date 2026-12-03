@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restoring Grothendieck&#x27;s lifting theorem for formally smooth topological algebras, after Deligne | Mathematics workbenches</title><meta name="description" content="Grothendieck and Dieudonné’s lifting theorem in EGA \(0_{\mathrm{IV}}\) , 19.3.12 was withdrawn in the published errata after Deligne observed that its proof applied linear compactness to nonlinear sets of algebra homomorphisms. We prove the deleted assertion with all its hypotheses. More explicitly"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Hom": "\\operatorname{Hom}", "Der": "\\operatorname{Der}", "cl": ["\\overline{#1}", 1]}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0028</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Restoring Grothendieck’s lifting theorem for formally smooth topological algebras, after Deligne</h1><p class="sub">Cohomology and motives IV: schemes, I</p><p class="meta">WB-0028 · <a href="https://hexagonmath.org/2611.01471">hexagon:2611.01471</a> · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0028/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Grothendieck and Dieudonné’s lifting theorem in EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>,
+19.3.12 was withdrawn in the published errata after Deligne observed that its
+proof applied linear compactness to nonlinear sets of algebra homomorphisms.
+We prove the deleted assertion with all its hypotheses. More explicitly,
+continuous maps from a formally smooth topological algebra lift through a
+closed ideal in a complete inverse limit of Artinian rings when that ideal is
+nilpotent in every discrete quotient and squares of open ideals of the source
+are open. The argument solves only affine linear equations at each square-zero
+step and then passes through the closures of the powers of the ideal. It
+allows an arbitrary directed system of Artinian quotients. Deligne’s objection
+and polynomial compactness counterexample remain valid.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The volume and the lifting question</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Affine compactness and closed quotients</a></li><li><a href="#s-4"><span class="n">4</span> The square-zero lifting step</a></li><li><a href="#s-5"><span class="n">5</span> Closed powers and the proof of Theorem A</a></li><li><a href="#s-6"><span class="n">6</span> Deligne’s objection and the exact historical correction</a></li><li><a href="#s-7"><span class="n">7</span> Scope and questions left open</a></li><li><a href="#s-method-and-records">Method and records</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0028.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 5 checks: 5 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [the paper as a whole [E:RESEARCH_SA23:SA23-D-1; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full latest source statement and proof, corresponding original EGA statement and historical correction; exact scope detailed in the audit. Outcome: No proof fault found in D1-D4 after the full targeted reading. This reading saw the previous proof and is not blind. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_SA23_D1_D4_audit.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [the paper as a whole [E:RESEARCH_SA23:SA23-D-2; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full latest source statement and proof, corresponding original EGA statement and historical correction; exact scope detailed in the audit. Outcome: No proof fault found in D1-D4 after the full targeted reading. This reading saw the previous proof and is not blind. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_SA23_D1_D4_audit.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [the paper as a whole [E:RESEARCH_SA23:SA23-D-3; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full latest source statement and proof, corresponding original EGA statement and historical correction; exact scope detailed in the audit. Outcome: No proof fault found in D1-D4 after the full targeted reading. This reading saw the previous proof and is not blind. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_SA23_D1_D4_audit.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [the paper as a whole [E:RESEARCH_SA23:SA23-D-4; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full latest source statement and proof, corresponding original EGA statement and historical correction; exact scope detailed in the audit. Outcome: No proof fault found in D1-D4 after the full targeted reading. This reading saw the previous proof and is not blind. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_SA23_D1_D4_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Added one clause after Theorem A: under the elementwise reading of topological nilpotence (EGA 0_I, 7.1.1) the image of J in each Noetherian quotient is a nil ideal, hence nilpotent. Hexagon searched (1,973 works): nothing on formal smoothness, pro-Artinian lifting or EGA 0_IV 19.3.12.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The volume and the lifting question</h2>
+<p>This volume treats schemes, commutative algebra, and the EGA and SGA themes in
+Grothendieck’s mathematical notes. Its papers follow the mathematical questions:
+corrections and restorations of EGA; local and global comparison problems from
+SGA; the cotangent complex, derived constructions and deformation theory; and
+integer-valued polynomials and flatness. An assertion of Grothendieck’s or a
+correction in a correspondent’s letter is distinguished from the argument
+established here. Known theorems are cited at their exact statements. Results
+belonging to motives, crystalline theory, Picard and fundamental groups, or
+homotopy theory are assigned to the corresponding companion volumes when their
+mathematical subject requires it. The present paper is the first EGA
+restoration. Its argument is independent of the other papers.</p>
+<p>The question is whether the infinitesimal lifting property survives a complete
+inverse limit whose indexing set need not have a countable cofinal subset.
+Formal smoothness solves each discrete nilpotent lifting problem. Those
+individual solutions need not have been chosen compatibly. The assertion of
+<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.3.12">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, Proposition 19.3.12</a>, is that Artinian quotients provide
+enough compactness to choose a compatible family
+(<a href="#bib-EGAIVone">Grothendieck and Dieudonné, 1964</a>, pp. 85–86). The proposed proof incorrectly called the sets of
+algebra lifts linear varieties. Deligne identified that error in his letter of
+17 October 1966, Montpellier archive, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c23">cote 23, scan 060</a>
+(<a href="#bib-Deligne1966">Deligne, 1966</a>). The final erratum deletes the proposition because of this
+error (<a href="#bib-EGAIVfour">Grothendieck and Dieudonné, 1967</a>, Err<span class="math inline">\(_{\mathrm{IV}}\)</span> 8, p. 347).</p>
+<p>The theorem below restores the lifting assertion. Its relevance is precise:
+it supplies an existence theorem for maps into pro-Artinian targets beyond
+the usual countable adic construction. It does not give a canonical choice of
+lift. The claim of the theorem is Grothendieck and Dieudonné’s; the
+observation that distinguishes square-zero from general nilpotent kernels is
+Deligne’s. The contribution here is the complete argument that combines that
+observation with a countable tower of closed powers.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> Conventions and the main theorem</h3>
+<p>All rings are commutative with identity, and homomorphisms preserve identity.
+A topological algebra has a continuous structure map; all quotient rings have
+the quotient topology. An open ideal is closed, since its additive cosets are
+open. We use formal smoothness in the sense of <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.3.1">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.3.1</a>:
+every continuous <span class="math inline">\(A\)</span>-algebra map from <span class="math inline">\(B\)</span> to a discrete <span class="math inline">\(A\)</span>-algebra modulo a
+nilpotent ideal lifts continuously to that algebra
+(<a href="#bib-EGAIVone">Grothendieck and Dieudonné, 1964</a>, pp. 79–80). It is enough to test square-zero ideals, by
+factoring a nilpotent quotient into its finite sequence of successive powers.
+No linear-topology hypothesis on <span class="math inline">\(A\)</span> or <span class="math inline">\(B\)</span> is needed below. On linearly
+topologized rings the square-zero convention is also
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 07EB)</a>.</p>
+<article class="stmt maintheorem" id="WB-0028.001"><p class="sh"><a class="num" href="#WB-0028.001">Theorem A</a> <span class="ttl">(The deleted EGA lifting assertion)</span>. <a class="tag" href="../../t/WB-0028.001/index.html" title="permanent address of this statement">WB-0028.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(A\)</span> be a topological ring and <span class="math inline">\(B\)</span> a formally smooth topological
+<span class="math inline">\(A\)</span>-algebra. Assume that <span class="math inline">\(V^2\)</span> is open in <span class="math inline">\(B\)</span> for every open ideal <span class="math inline">\(V\)</span> of <span class="math inline">\(B\)</span>.
+Let <span class="math inline">\(C\)</span> be a topological <span class="math inline">\(A\)</span>-algebra with a directed fundamental system of
+open ideals <span class="math inline">\((U_\lambda)_{\lambda\in\Lambda}\)</span> such that every
+<span class="math inline">\(C_\lambda=C/U_\lambda\)</span> is Artinian and the natural map
+<span class="math display">\[C\longrightarrow\varprojlim_{\lambda\in\Lambda} C_\lambda\]</span>
+is an isomorphism of topological rings. Let <span class="math inline">\(J\subset C\)</span> be a closed ideal
+whose image in every <span class="math inline">\(C_\lambda\)</span> is nilpotent. Then every continuous
+<span class="math inline">\(A\)</span>-algebra homomorphism <span class="math inline">\(u:B\to C/J\)</span> admits a continuous <span class="math inline">\(A\)</span>-algebra
+homomorphism <span class="math inline">\(v:B\to C\)</span> whose composite with <span class="math inline">\(C\to C/J\)</span> is <span class="math inline">\(u\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 4 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Theorem A [E:VOL_III_D_SCHEMES:theorem-proartinian-lifting]] Scope: All hypotheses retained: arbitrary topological A and B, directed Artinian quotients, completeness, closed J, quotientwise nilpotence and open squares. Checked closed successive kernels, quotient topologies, countable lift induction and continuity of its inverse limit. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_page_review.md ; checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory, this run: [Theorem A [E:VOL_III_D_SCHEMES:theorem-proartinian-lifting]] Scope: All hypotheses retained: arbitrary topological A and B, directed Artinian quotients, completeness, closed J, quotientwise nilpotence and open squares. Checked closed successive kernels, quotient topologies, countable lift induction and continuity of its inverse limit. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory, this run: [Theorem A [E:VOL_III_D_SCHEMES:theorem-proartinian-lifting]] Scope: Same-model statement-only re-proof before opening the earlier or current proof. Arbitrary topological A/B; arbitrary directed Artinian quotients; closed quotient and power tower; compatible lifts and continuity. Outcome: Conclusion proved in full. No different-family, human or formal-certificate check is asserted. Record: the run&#x27;s checks/records/independent_restoration.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Followed: the induction along the closed-power tower, each step being the square-zero case applied to the next closed quotient with its closed square-zero kernel.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Theorem A] Checked against the printed text of <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.3.12">EGA 0_IV 19.3.12</a> (EGA IV, part 1, pp. 85-86) in the French edition of the EGA, FGA and SGA site: the printed hypotheses are exactly three (a fundamental system of open ideals with Artinian quotients, C their topological inverse limit; J closed and topologically nilpotent; the square of every open ideal of B open), with B formally smooth over A, and Theorem A carries them with the printed conclusion. Topological nilpotence, defined in <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/7/#7.1.1">EGA 0_I 7.1.1</a> for elements, gives a nil hence nilpotent image in each Artinian quotient, and conversely; the clause added after Theorem A states this step.</li></ul></details></article>
+<p>In words, solvability against all discrete infinitesimal tests extends to this
+complete target, with no restriction on the size of the directed set.
+The condition on <span class="math inline">\(J\)</span> says exactly that for every <span class="math inline">\(\lambda\)</span> there exists an
+integer <span class="math inline">\(n(\lambda)\geq1\)</span> such that <span class="math inline">\(J^{n(\lambda)}\subset U_\lambda\)</span>.
+Thus powers of <span class="math inline">\(J\)</span> tend to zero. In particular, the topological nilpotence
+hypothesis in the printed EGA statement implies the hypothesis above, under
+either reading: if every element of <span class="math inline">\(J\)</span> is topologically nilpotent in the sense of
+EGA <span class="math inline">\(0_{\mathrm{I}}\)</span>, (7.1.1) (<a href="#bib-EGAI">Grothendieck and Dieudonné, 1960</a>), the image of <span class="math inline">\(J\)</span> in the Noetherian ring
+<span class="math inline">\(C_\lambda\)</span> is a nil ideal, hence nilpotent. This
+reformulation makes explicit the condition used by the proof; it is not a
+claim of a distinct generalization of the original meaning of topological
+nilpotence.</p>
+<h3 id="s-1.2"><span class="n">1.2</span> Known statements and the proof given here</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Exact role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.3.12">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.3.12</a></td>
+<td style="text-align: left;">The lifting assertion, with its three
+hypotheses; the printed compactness argument is invalid.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Deligne, 17 October 1966</td>
+<td style="text-align: left;">The nonlinear-lift objection and the infinite-field
+counterexample to polynomial compactness.</td>
+</tr>
+<tr>
+<td style="text-align: left;">EGA IV<span class="math inline">\(_4\)</span>, Err<span class="math inline">\(_{\mathrm{IV}}\)</span> 8</td>
+<td style="text-align: left;">The published withdrawal of 19.3.12 on
+the stated proof ground.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07NJ">07NJ</a></td>
+<td style="text-align: left;">A lifting theorem for adic targets, without the Artinian
+quotient hypothesis; its full scope and Theorem A are incomparable.</td>
+</tr>
+<tr>
+<td style="text-align: left;">This paper</td>
+<td style="text-align: left;">A complete proof of the deleted assertion, using affine
+compactness at square-zero stages and closed powers for the remaining stages.</td>
+</tr>
+</tbody>
+</table>
+<p>The comparison with Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07NJ">07NJ</a> is substantive. That lemma assumes an adic source
+and a complete adic target, but allows discrete quotients that are not
+Artinian. Theorem A allows a non-adic system of Artinian quotients. On their
+common range both give the same lifting conclusion. Neither full statement
+contains the other. The compactness lemma used here is the elementary
+Artinian form of linear compactness. It follows from <a href="#bib-Bergman2011">Bergman (2011, Lemma 3(i), (iv),
+pp. 751–752)</a>; the short deduction below states its exact
+finitary, module-valued formulation. No priority claim is made
+for linear compactness or for the lifting statement itself.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The difficulty is compatibility: choosing a lift separately in each Artinian
+quotient does not give a map to the inverse limit. When the kernel is
+square-zero, however, the difference between two lifts is a derivation.
+Additivity, the Leibniz rule, the condition on scalars, and compatibility under
+the quotient maps are all affine linear equations. Every finite collection
+of these equations can be solved by lifting at one index above the finitely
+many indices that occur. Artinian compactness then solves all of them
+simultaneously. The open-square hypothesis ensures continuity even though
+the compactness step chooses algebra maps algebraically.</p>
+<p>For a general <span class="math inline">\(J\)</span>, set <span class="math inline">\(J_n=\cl{J^n}\)</span>. Closed quotients of <span class="math inline">\(C\)</span> are again
+complete inverse limits of Artinian rings. Moreover,
+<span class="math inline">\(J_n^2\subset J_{n+1}\)</span>, so the successive maps
+<span class="math inline">\(C/J_{n+1}\to C/J_n\)</span> have square-zero kernels. The first part constructs a
+compatible sequence of continuous lifts to these quotients. Nilpotence in
+each discrete quotient says that <span class="math inline">\(J_n\)</span> eventually lies in every <span class="math inline">\(U_\lambda\)</span>.
+Completeness and closedness then identify <span class="math inline">\(C\)</span> with the inverse limit of this
+countable tower. This last passage recovers the desired lift.</p>
+<h2 id="s-3"><span class="n">3</span> Affine compactness and closed quotients</h2>
+<p>This section isolates the linear statement and proves the quotient property
+needed at every step of the construction.</p>
+<article class="stmt lemma" id="WB-0028.002"><p class="sh"><a class="num" href="#WB-0028.002">Lemma 3.1</a> <span class="ttl">(Artinian affine compactness)</span>. <a class="tag" href="../../t/WB-0028.002/index.html" title="permanent address of this statement">WB-0028.002</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\)</span> be a ring and <span class="math inline">\((M_i)_{i\in I}\)</span> a family of Artinian <span class="math inline">\(R\)</span>-modules.
+Consider any set of affine <span class="math inline">\(R\)</span>-linear equations in variables <span class="math inline">\(z_i\in M_i\)</span>.
+Each equation involves finitely many variables and has values in an
+<span class="math inline">\(R\)</span>-module. If every finite subsystem has a solution, the whole system has
+a solution.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0028.003">Lemma 3.2</a>, <a href="#WB-0028.004">Proposition 4.1</a>. <b>Special case of:</b> <a href="https://math.berkeley.edu/~gbergman/papers/pro-np2.tex">George M. Bergman (2011), Continuity of homomorphisms on pro-nilpotent algebras, Definition 1 and Lemma 3(i),(iv)</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-artinian-affine-compactness]] Scope: Arbitrary index sets; Artinian discrete modules; product linear compactness; each finitary equation is a closed coset; finite-intersection property. Bergman Definition 1 and Lemma 3(i),(iv) reopened. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_page_review.md ; checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory, this run: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-artinian-affine-compactness]] Scope: Arbitrary index sets; Artinian discrete modules; product linear compactness; each finitary equation is a closed coset; finite-intersection property. Bergman Definition 1 and Lemma 3(i),(iv) reopened. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.1] Followed: the solution sets of the finite-support equations are closed cosets in the product of the discrete Artinian modules, which is linearly compact (Bergman, Lemma 3(i) and (iv)); finite solvability is the finite intersection property.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Give every <span class="math inline">\(M_i\)</span> its discrete topology. By
+<a href="#bib-Bergman2011">Bergman (2011, Lemma 3(i), (iv), pp. 751–752)</a>, the product
+<span class="math inline">\(M=\prod_i M_i\)</span> with its product topology is linearly compact. Give each
+value module of an equation the discrete topology as well. The linear part
+of a finite-support equation is continuous on <span class="math inline">\(M\)</span>, since it factors through
+a finite product of discrete modules. The solutions of a solvable equation
+are consequently a coset of a closed submodule of <span class="math inline">\(M\)</span>. Finite solvability
+is exactly the finite intersection property for these closed cosets.
+The definition of linear compactness
+(<a href="#bib-Bergman2011">Bergman, 2011</a>, Definition 1, p. 750) gives their nonempty total
+intersection.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0028.003"><p class="sh"><a class="num" href="#WB-0028.003">Lemma 3.2</a> <span class="ttl">(Closed quotients)</span>. <a class="tag" href="../../t/WB-0028.003/index.html" title="permanent address of this statement">WB-0028.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(C\)</span> and <span class="math inline">\((U_\lambda)\)</span> be as in Theorem A. If <span class="math inline">\(D\)</span> is any closed ideal
+of <span class="math inline">\(C\)</span>, the canonical map
+<span class="math display">\[C/D\longrightarrow\varprojlim_\lambda C/(D+U_\lambda)\]</span>
+is an isomorphism of topological rings. In particular, <span class="math inline">\(C/D\)</span> is complete
+with respect to its directed system of Artinian quotients.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0028.002">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0028.004">Proposition 4.1</a>, <a href="#WB-0028.005">Lemma 5.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-closed-proartinian-quotient]] Scope: Closedness gives injectivity; simultaneous affine lift and compatibility equations give surjectivity; a dominating index solves each finite subsystem; quotient and inverse-limit topologies agree. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_page_review.md ; checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory, this run: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-closed-proartinian-quotient]] Scope: Closedness gives injectivity; simultaneous affine lift and compatibility equations give surjectivity; a dominating index solves each finite subsystem; quotient and inverse-limit topologies agree. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.2] Followed: injectivity by closedness; surjectivity by Lemma 3.1 with representatives taken at a dominating index; the two topologies agree.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Closedness says <span class="math inline">\(D=\bigcap_\lambda(D+U_\lambda)\)</span>, which proves
+injectivity. Let <span class="math inline">\((d_\lambda)\)</span> be a compatible element of the indicated
+inverse limit. Seek elements <span class="math inline">\(c_\lambda\in C/U_\lambda\)</span> with image
+<span class="math inline">\(d_\lambda\)</span>, compatible under all transition maps. Both the prescribed
+image equations and the compatibility equations are affine <span class="math inline">\(C\)</span>-linear
+equations. Each variable belongs to an Artinian <span class="math inline">\(C\)</span>-module, since its module
+structure factors through the Artinian ring <span class="math inline">\(C/U_\lambda\)</span>.</p>
+<p>A finite subsystem involves only finitely many indices. Choose <span class="math inline">\(\nu\)</span> above
+all of them, choose a representative in <span class="math inline">\(C\)</span> of <span class="math inline">\(d_\nu\)</span>, and use its images
+for the variables at those indices. This solves the finite subsystem.
+Lemma <a class="ref" href="#WB-0028.002">3.1</a> gives a compatible family
+<span class="math inline">\((c_\lambda)\)</span>. The hypothesis on <span class="math inline">\(C\)</span> identifies it with an element <span class="math inline">\(c\in C\)</span>,
+and the class of <span class="math inline">\(c\)</span> gives the desired preimage.</p>
+<p>The quotient topology on <span class="math inline">\(C/D\)</span> has fundamental open ideals
+<span class="math inline">\((D+U_\lambda)/D\)</span>. These are precisely the kernels of the coordinate maps
+on the inverse limit. The bijection is therefore a homeomorphism.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> The square-zero lifting step</h2>
+<p>We now construct a simultaneous lift while imposing only affine linear
+equations.</p>
+<article class="stmt proposition" id="WB-0028.004"><p class="sh"><a class="num" href="#WB-0028.004">Proposition 4.1</a> <span class="ttl">(Square-zero pro-Artinian lifting)</span>. <a class="tag" href="../../t/WB-0028.004/index.html" title="permanent address of this statement">WB-0028.004</a></p><div class="st it">
+<p>Theorem A holds if <span class="math inline">\(J^2=0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0028.002">Lemma 3.1</a>, <a href="#WB-0028.003">Lemma 3.2</a>. <b>Used by:</b> <a href="#WB-0028.005">Lemma 5.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Proposition 4.1 [E:VOL_III_D_SCHEMES:proposition-square-zero-proartinian]] Scope: Derivation equations in Artinian modules, scalar and unit constraints, affine compatibility, finite solvability, reduction via the closed quotient lemma, and continuity using the open ideal V squared. No linear-topology hypothesis on A or B. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_page_review.md ; checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory, this run: [Proposition 4.1 [E:VOL_III_D_SCHEMES:proposition-square-zero-proartinian]] Scope: Derivation equations in Artinian modules, scalar and unit constraints, affine compatibility, finite solvability, reduction via the closed quotient lemma, and continuity using the open ideal V squared. No linear-topology hypothesis on A or B. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 4.1] Followed: the derivation equations are linear because the kernel has square zero; the compatibility constants lie in the kernel; a dominating index solves each finite subsystem; continuity because the lift kills V^2, which is open.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(J_\lambda=(J+U_\lambda)/U_\lambda\subset C_\lambda\)</span>, and let
+<span class="math inline">\(u_\lambda:B\to C_\lambda/J_\lambda\)</span> be the map induced by <span class="math inline">\(u\)</span>.
+The ring <span class="math inline">\(C_\lambda\)</span> is a discrete topological <span class="math inline">\(A\)</span>-algebra. Formal
+smoothness gives a continuous <span class="math inline">\(A\)</span>-algebra lift
+<span class="math inline">\(w^0_\lambda:B\to C_\lambda\)</span> of <span class="math inline">\(u_\lambda\)</span>. Choose one at each
+index; compatibility is not required of these initial choices.</p>
+<p>For every <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(b\in B\)</span> introduce a variable
+<span class="math inline">\(z_\lambda(b)\in J_\lambda\)</span>. A map
+<span class="math inline">\(w_\lambda=w^0_\lambda+z_\lambda\)</span> is an <span class="math inline">\(A\)</span>-algebra homomorphism
+lifting <span class="math inline">\(u_\lambda\)</span> precisely when
+<span class="math display">\[\begin{align*}
+ z_\lambda(b+b')&amp;=z_\lambda(b)+z_\lambda(b'),\\
+ z_\lambda(bb')&amp;=w^0_\lambda(b)z_\lambda(b')
+                  +w^0_\lambda(b')z_\lambda(b),\\
+ z_\lambda(a\cdot1_B)&amp;=0\quad(a\in A),\qquad z_\lambda(1_B)=0.\end{align*}\]</span>
+There is no quadratic term because <span class="math inline">\(J_\lambda^2=0\)</span>. Multiplication by
+an element of <span class="math inline">\(C_\lambda\)</span> is a <span class="math inline">\(C\)</span>-linear endomorphism of
+<span class="math inline">\(J_\lambda\)</span>. Hence these are finite-support linear equations over <span class="math inline">\(C\)</span>
+in Artinian <span class="math inline">\(C\)</span>-modules. For each transition
+<span class="math inline">\(q_{\lambda\mu}:C_\mu\to C_\lambda\)</span>, add
+<span class="math display">\[q_{\lambda\mu}\bigl(w^0_\mu(b)+z_\mu(b)\bigr)
+   =w^0_\lambda(b)+z_\lambda(b).\]</span>
+The difference of the fixed terms lies in <span class="math inline">\(J_\lambda\)</span>, because their
+reductions agree with <span class="math inline">\(u_\lambda\)</span>. These too are affine <span class="math inline">\(C\)</span>-linear
+equations with values in an Artinian <span class="math inline">\(C\)</span>-module.</p>
+<p>Every finite subsystem is solvable. Choose an index <span class="math inline">\(\nu\)</span> dominating all
+indices occurring in it. Lift <span class="math inline">\(u_\nu\)</span> to a continuous map
+<span class="math inline">\(w_\nu:B\to C_\nu\)</span>, using formal smoothness. At each of the finitely
+many other indices, project <span class="math inline">\(w_\nu\)</span> and subtract <span class="math inline">\(w^0_\lambda\)</span> to
+define the required <span class="math inline">\(z_\lambda(b)\)</span>. All equations in the finite
+subsystem hold. Lemma <a class="ref" href="#WB-0028.002">3.1</a> now gives
+solutions for all variables, and therefore a compatible family of algebra
+maps <span class="math inline">\(w_\lambda\)</span>. Their inverse limit is an <span class="math inline">\(A\)</span>-algebra map <span class="math inline">\(v:B\to C\)</span>.
+Lemma <a class="ref" href="#WB-0028.003">3.2</a>, applied to <span class="math inline">\(D=J\)</span>, shows
+that its reduction is the prescribed <span class="math inline">\(u\)</span>.</p>
+<p>It remains to check continuity; algebraic compactness alone has not provided
+it. Fix <span class="math inline">\(\lambda\)</span>. The kernel <span class="math inline">\(V=\ker(u_\lambda)\)</span> is an open ideal
+of <span class="math inline">\(B\)</span>. Since <span class="math inline">\(w_\lambda(V)\subset J_\lambda\)</span> and
+<span class="math inline">\(J_\lambda^2=0\)</span>, we have <span class="math inline">\(w_\lambda(V^2)=0\)</span>. The ideal <span class="math inline">\(V^2\)</span> is
+open by hypothesis, so the homomorphism <span class="math inline">\(w_\lambda\)</span> to the discrete ring
+<span class="math inline">\(C_\lambda\)</span> is continuous. All coordinate maps of <span class="math inline">\(v\)</span> are continuous.
+The inverse-limit topology on <span class="math inline">\(C\)</span> makes <span class="math inline">\(v\)</span> continuous.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Closed powers and the proof of Theorem A</h2>
+<p>This section replaces a general topologically nilpotent ideal by a tower of
+closed square-zero extensions.</p>
+<article class="stmt lemma" id="WB-0028.005"><p class="sh"><a class="num" href="#WB-0028.005">Lemma 5.1</a> <span class="ttl">(The closed-power tower)</span>. <a class="tag" href="../../t/WB-0028.005/index.html" title="permanent address of this statement">WB-0028.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(C,J\)</span> be as in Theorem A and put <span class="math inline">\(J_n=\cl{J^n}\)</span> for <span class="math inline">\(n\geq1\)</span>.
+Then <span class="math inline">\(J_1=J\)</span>, <span class="math inline">\(J_n^2\subset J_{n+1}\)</span>, and
+<span class="math display">\[C\longrightarrow\varprojlim_{n\geq1} C/J_n\]</span>
+is an isomorphism of topological rings, with the quotient topology on each
+<span class="math inline">\(C/J_n\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0028.003">Lemma 3.2</a>, <a href="#WB-0028.004">Proposition 4.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-closed-power-tower]] Scope: Closure computed modulo every open ideal, square-zero successive kernels, eventual residues for the arbitrary directed system, closedness for surjectivity, and both directions of the topology comparison. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_page_review.md ; checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory, this run: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-closed-power-tower]] Scope: Closure computed modulo every open ideal, square-zero successive kernels, eventual residues for the arbitrary directed system, closedness for surjectivity, and both directions of the topology comparison. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 5.1] Followed: the square of the closure of J^n lies in the closure of J^(2n), hence in the next term; injectivity from the powers eventually inside each open ideal; surjectivity by eventual constancy modulo each open ideal.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The equality <span class="math inline">\(J_1=J\)</span> is closedness. For every open ideal <span class="math inline">\(U\)</span> of <span class="math inline">\(C\)</span>,
+the image of <span class="math inline">\(\cl{J^n}\)</span> in <span class="math inline">\(C/U\)</span> is the image of <span class="math inline">\(J^n\)</span>: indeed
+<span class="math inline">\(\cl{J^n}\subset J^n+U\)</span>, and the reverse inclusion of images is
+immediate. Products of images of two elements of <span class="math inline">\(J_n\)</span> therefore lie in
+the image of <span class="math inline">\(J^{2n}\)</span>. Intersecting the ideals <span class="math inline">\(J^{2n}+U\)</span> over the
+fundamental open ideals gives
+<span class="math inline">\(J_n^2\subset\cl{J^{2n}}\subset\cl{J^{n+1}}=J_{n+1}\)</span>.</p>
+<p>For every <span class="math inline">\(\lambda\)</span>, choose <span class="math inline">\(n(\lambda)\)</span> with
+<span class="math inline">\(J^{n(\lambda)}\subset U_\lambda\)</span>. Because <span class="math inline">\(U_\lambda\)</span> is closed,
+<span class="math inline">\(J_{n(\lambda)}\subset U_\lambda\)</span>. Thus the <span class="math inline">\(J_n\)</span> eventually lie
+in each fundamental open ideal and <span class="math inline">\(\bigcap_nJ_n=0\)</span>, proving
+injectivity of the displayed map.</p>
+<p>For surjectivity, choose representatives <span class="math inline">\(c_n\in C\)</span> of a compatible
+family of classes in <span class="math inline">\(C/J_n\)</span>. For <span class="math inline">\(m\geq n\)</span> we have
+<span class="math inline">\(c_m-c_n\in J_n\)</span>. Modulo any <span class="math inline">\(U_\lambda\)</span>, this sequence is
+eventually constant. The eventual values are compatible as <span class="math inline">\(\lambda\)</span>
+varies, so they define <span class="math inline">\(c\in C=\varprojlim C_\lambda\)</span>. For fixed
+<span class="math inline">\(n\)</span> and any <span class="math inline">\(\lambda\)</span>, choose <span class="math inline">\(m\geq n\)</span> large enough to realize the
+eventual value modulo <span class="math inline">\(U_\lambda\)</span>. Then
+<span class="math inline">\(c-c_n\in J_n+U_\lambda\)</span>. Intersecting over <span class="math inline">\(\lambda\)</span> and using
+closedness of <span class="math inline">\(J_n\)</span> gives <span class="math inline">\(c-c_n\in J_n\)</span>. Thus <span class="math inline">\(c\)</span> represents the
+given family.</p>
+<p>The displayed bijection is continuous. Conversely, given <span class="math inline">\(U_\lambda\)</span>,
+choose <span class="math inline">\(n\)</span> with <span class="math inline">\(J_n\subset U_\lambda\)</span>. The open ideal
+<span class="math inline">\(U_\lambda/J_n\)</span> in <span class="math inline">\(C/J_n\)</span> pulls back to <span class="math inline">\(U_\lambda\)</span> in <span class="math inline">\(C\)</span>.
+Thus every fundamental open ideal of <span class="math inline">\(C\)</span> is open for the inverse-limit
+topology. This proves the topological assertion.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem A.</em>
+Set <span class="math inline">\(J_n=\cl{J^n}\)</span>. By
+Lemma <a class="ref" href="#WB-0028.003">3.2</a>, each <span class="math inline">\(C/J_n\)</span> is a
+complete inverse limit of Artinian rings. By
+Lemma <a class="ref" href="#WB-0028.005">5.1</a>, the continuous quotient map
+<span class="math inline">\(C/J_{n+1}\to C/J_n\)</span> has square-zero kernel <span class="math inline">\(J_n/J_{n+1}\)</span>.
+This kernel is closed: its preimage under <span class="math inline">\(C\to C/J_{n+1}\)</span> is the
+closed ideal <span class="math inline">\(J_n\)</span>.</p>
+<p>Start with <span class="math inline">\(u_1=u:B\to C/J_1\)</span>. Applying
+Proposition <a class="ref" href="#WB-0028.004">4.1</a> to the target
+<span class="math inline">\(C/J_{n+1}\)</span> and its closed square-zero ideal <span class="math inline">\(J_n/J_{n+1}\)</span> produces
+a continuous lift <span class="math inline">\(u_{n+1}\)</span> of <span class="math inline">\(u_n\)</span>. The topology on the further
+quotient is exactly that on <span class="math inline">\(C/J_n\)</span>, since successive quotient
+topologies agree. Induction gives a compatible sequence <span class="math inline">\((u_n)\)</span>.
+Its inverse limit, followed by the topological isomorphism of
+Lemma <a class="ref" href="#WB-0028.005">5.1</a>, is a continuous <span class="math inline">\(A\)</span>-algebra map
+<span class="math inline">\(v:B\to C\)</span>. The coordinate at <span class="math inline">\(n=1\)</span> is <span class="math inline">\(u\)</span>, as required.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Deligne’s objection and the exact historical correction</h2>
+<p>The purpose of this section is to identify what the invalid proof used and
+why the restored argument does not repeat it.</p>
+<article class="stmt example" id="WB-0028.006"><p class="sh"><a class="num" href="#WB-0028.006">Example 6.1</a> <span class="ttl">(A nonlinear set of lifts)</span>. <a class="tag" href="../../t/WB-0028.006/index.html" title="permanent address of this statement">WB-0028.006</a></p><div class="st">
+<p>Let <span class="math inline">\(k\)</span> be a field of characteristic different from <span class="math inline">\(2\)</span>, let
+<span class="math inline">\(C=k[t]/(t^3)\)</span> and <span class="math inline">\(J=(t)\)</span>, and consider the map <span class="math inline">\(k[x]\to C/J=k\)</span>
+which sends <span class="math inline">\(x\)</span> to zero. Its algebra lifts are not an affine subspace
+of the <span class="math inline">\(k\)</span>-vector space of all maps <span class="math inline">\(k[x]\to C\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0028.008">Proposition 6.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 6.1 [E:VOL_III_D_SCHEMES:example-nonlinear-lift-set]] Scope: Characteristic different from two; evaluation at zero and t are lifts; their midpoint sends x squared to t squared/2 rather than t squared/4 in k[t]/(t cubed). Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_page_review.md ; checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory, this run: [Example 6.1 [E:VOL_III_D_SCHEMES:example-nonlinear-lift-set]] Scope: Characteristic different from two; evaluation at zero and t are lifts; their midpoint sends x squared to t squared/2 rather than t squared/4 in k[t]/(t cubed). Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 6.1] Checked by hand: the midpoint of the two lifts sends x^2 to t^2/2, while a multiplicative map would send it to t^2/4.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Evaluation at <span class="math inline">\(0\)</span> and evaluation at <span class="math inline">\(t\)</span> are two lifts. Their pointwise
+midpoint sends <span class="math inline">\(x\)</span> to <span class="math inline">\(t/2\)</span> and <span class="math inline">\(x^2\)</span> to <span class="math inline">\(t^2/2\)</span>. Since
+<span class="math inline">\((t/2)^2=t^2/4\neq t^2/2\)</span>, the midpoint is not multiplicative.
+This is exactly the quadratic term that disappears for a square-zero
+kernel.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0028.007"><p class="sh"><a class="num" href="#WB-0028.007">Example 6.2</a> <span class="ttl">(Deligne’s polynomial compactness counterexample)</span>. <a class="tag" href="../../t/WB-0028.007/index.html" title="permanent address of this statement">WB-0028.007</a></p><div class="st">
+<p>If <span class="math inline">\(k\)</span> is an infinite field, the equations
+<span class="math display">\[(x-a)y_a=1\qquad(a\in k)\]</span>
+in variables <span class="math inline">\(x\)</span> and <span class="math inline">\((y_a)_{a\in k}\)</span> are finitely solvable in <span class="math inline">\(k\)</span>
+but have no simultaneous solution in <span class="math inline">\(k\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0028.008">Proposition 6.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 6.2 [E:VOL_III_D_SCHEMES:example-deligne-polynomial-compactness]] Scope: For any finite set choose x outside it; in a purported full solution the equation indexed by a=x is impossible. Infinite-field hypothesis used exactly once. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_page_review.md ; checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory, this run: [Example 6.2 [E:VOL_III_D_SCHEMES:example-deligne-polynomial-compactness]] Scope: For any finite set choose x outside it; in a purported full solution the equation indexed by a=x is impossible. Infinite-field hypothesis used exactly once. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 6.2] Followed: finitely solvable by choosing x outside the finite set; the equation indexed by x itself excludes a simultaneous solution.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For a finite set of indices, choose <span class="math inline">\(x\)</span> outside that finite set and put
+<span class="math inline">\(y_a=(x-a)^{-1}\)</span> for the indices present. If a simultaneous solution
+existed, the equation indexed by <span class="math inline">\(a=x\)</span> would read <span class="math inline">\(0=1\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0028.008"><p class="sh"><a class="num" href="#WB-0028.008">Proposition 6.3</a> <span class="ttl">(The scope of the correction)</span>. <a class="tag" href="../../t/WB-0028.008/index.html" title="permanent address of this statement">WB-0028.008</a></p><div class="st it">
+<p>The affine-linearity step in the printed proof of <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.3.12">EGA
+<span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.3.12</a> is invalid for general nilpotent kernels.
+Deligne’s polynomial compactness counterexample is valid, but the lifting
+assertion of that proposition is true under its printed hypotheses.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0028.006">Example 6.1</a>, <a href="#WB-0028.007">Example 6.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 4 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Proposition 6.3 [E:VOL_III_D_SCHEMES:proposition-ega-proof-restored]] Scope: Original EGA proposition, Deligne letter and published withdrawal distinguished; nonlinear and polynomial counterexamples invalidate the proof method only; the full lifting theorem proves the deleted conclusion. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_page_review.md ; checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/inventory, this run: [Proposition 6.3 [E:VOL_III_D_SCHEMES:proposition-ega-proof-restored]] Scope: Original EGA proposition, Deligne letter and published withdrawal distinguished; nonlinear and polynomial counterexamples invalidate the proof method only; the full lifting theorem proves the deleted conclusion. Outcome: No mathematical fault found in the stated scope. This is a visible-proof check, not an independent re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_01_units_and_mappings.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 6.3] Followed against the paper&#x27;s account of <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.3.12">EGA 0_IV 19.3.12</a>, Deligne&#x27;s letter and Err_IV 8, which the main session checked against the printed text (its event below).</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Proposition 6.3] Checked against the printed text: <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.3.1">EGA 0_IV 19.3.1</a> (pp. 79-80), formal smoothness tested on discrete algebras modulo nilpotent ideals, as the paper paraphrases it; Err_IV 8 (EGA IV, part 4, p. 347), the eighth entry of part B of the errata list, deletes 19.3.12 because the sets W, U and V of its proof are not linear varieties, as the paper says. The Stacks project&#x27;s Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07EB">07EB</a> (Definition 15.38.1) and Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07NJ">07NJ</a> (Lemma 15.38.5) are used as stated; &#x27;incomparable&#x27; with Theorem A is fair.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The counterexample and its argument are Deligne’s, at <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c23">cote 23, scan 060</a>
+(<a href="#bib-Deligne1966">Deligne, 1966</a>). His letter specifically points out that the nilpotent
+ideals in the printed argument are not assumed to have square zero.
+Examples <a class="ref" href="#WB-0028.006">6.1</a> and
+<a class="ref" href="#WB-0028.007">6.2</a> verify the two obstructions
+explicitly. The published erratum, Err<span class="math inline">\(_{\mathrm{IV}}\)</span> 8, identifies the sets
+<span class="math inline">\(W_\lambda,U_\lambda,V_\lambda\)</span> in the old proof as non-linear and
+withdraws the proposition (<a href="#bib-EGAIVfour">Grothendieck and Dieudonné, 1967</a>, p. 347). Neither document
+presents a counterexample to the lifting conclusion. Theorem A proves
+that conclusion under every hypothesis in the original statement.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> Scope and questions left open</h2>
+<p>There is no remaining proof obligation in Theorem A. Artinianity supplies
+compactness for the simultaneous affine equations; closedness supplies the
+quotient and closed-power comparisons; the nilpotence condition makes those
+powers tend to zero; and openness of squares supplies continuity of the
+algebraic lifts. The adic situation is also covered, under its own hypotheses,
+by the cited Stacks theorem. No claim about lifting for arbitrary complete
+targets without either set of hypotheses is needed for this restoration.</p>
+<h2 id="s-method-and-records">Method and records</h2>
+<p>This paper is AI-produced. GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced
+the present mathematics and text on 29 November 2026. The proof was checked step by step against the
+stated hypotheses and the cited EGA text. A separate worker of the same
+model re-proved Theorem A from its
+statement without reading the earlier argument. This is a same-model
+re-proof, not a check by a different model family. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page and added the clause on the two readings of topological nilpotence after Theorem A; the citations of EGA were checked against the French edition of the EGA, FGA and SGA site
+<a href="https://kokunoyumeto.github.io/ega-fga-sga/" class="uri">https://kokunoyumeto.github.io/ega-fga-sga/</a>.
+No human has checked the
+paper, and no formal verification is claimed. The earlier mathematical
+provenance and each separate check are recorded at <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>.
+The workbench is <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench" class="uri">https://github.com/KokunoYumeto/schemes-and-moduli-workbench</a>. All our text is dedicated to the
+public domain under CC0 1.0. The cited works retain their own attribution
+and rights.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-Bergman2011"><span class="lab">[Bergman, 2011]</span>Bergman, G. M. (2011).
+Continuity of homomorphisms on pro-nilpotent algebras.
+<em>Illinois Journal of Mathematics</em>, 55(3):749–770.</li><li id="bib-Deligne1966"><span class="lab">[Deligne, 1966]</span>Deligne, P. (1966).
+Letter to A. Grothendieck, 17 October 1966.
+Montpellier archive, cote 23, scan 060.</li><li id="bib-EGAI"><span class="lab">[Grothendieck and Dieudonné, 1960]</span>Grothendieck, A. and Dieudonné, J. (1960).
+Éléments de géométrie algébrique. I: Le langage des schémas.
+<em>Publications Mathématiques de l’IHÉS</em>, 4:5–228.</li><li id="bib-EGAIVone"><span class="lab">[Grothendieck and Dieudonné, 1964]</span>Grothendieck, A. and Dieudonné, J. (1964).
+Éléments de géométrie algébrique. IV: Étude
+locale des schémas et des morphismes de schémas, première partie.
+<em>Publications Mathématiques de l’IHÉS</em>, 20:5–259.</li><li id="bib-EGAIVfour"><span class="lab">[Grothendieck and Dieudonné, 1967]</span>Grothendieck, A. and Dieudonné, J. (1967).
+Éléments de géométrie algébrique. IV: Étude
+locale des schémas et des morphismes de schémas, quatrième
+partie.
+<em>Publications Mathématiques de l’IHÉS</em>, 32:5–361.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors (2026).
+The Stacks Project.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empty exceptional sets for points and sections over finite fields, after Grothendieck, Saïdi and Tamagawa | Mathematics workbenches</title><meta name="description" content="Let \(C\) be a proper hyperbolic curve over a finite field \(k\) of characteristic \(p\) , and let \(\Sigma\) be a set of primes that contains a prime different from \(p\) . Saïdi and Tamagawa call a closed point of \(C\) exceptional if its decomposition group in the geometrically pro- \(\Sigma\) fu"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Q": "\\mathbb Q", "Z": "\\mathbb Z", "F": "\\mathbb F", "Gal": "\\operatorname{Gal}", "Hom": "\\operatorname{Hom}", "Aut": "\\operatorname{Aut}", "Inn": "\\operatorname{Inn}", "Spec": "\\operatorname{Spec}", "Pic": "\\operatorname{Pic}", "pr": "\\operatorname{pr}", "im": "\\operatorname{im}", "crr": "\\mathrm{c}r", "themaintheorem": "\\Alph{maintheorem}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0069</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Empty exceptional sets for points and sections over finite fields, after Grothendieck, Saïdi and Tamagawa</h1><p class="meta">WB-0069 · <a href="https://hexagonmath.org/2612.00014">hexagon:2612.00014</a>, version 2 · <a href="https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench/tree/main/work/WB-0069/v2">source, checks and records</a> · 1 December 2026</p><p class="meta">Field: <a href="../../index.html#k-theory-and-galois-groups-workbench">K-theory and Galois groups</a></p></div>
+<p class="ai">Version 2. Version 1 was called
+<em>Prime-to-characteristic point separation, after Grothendieck</em>. New here: Theorem A, Theorem B for sets of primes other than that of all primes different from <span class="math inline">\(p\)</span>, Theorem C
+for every cofinite set, Theorem D, and the comparison with <a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa (2018)</a>, which version 1 did not cite. AI-produced. The results of version 1 were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode); version 2 was written by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Let <span class="math inline">\(C\)</span> be a proper hyperbolic curve over a finite field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p\)</span>, and let <span class="math inline">\(\Sigma\)</span> be a set of
+primes that contains a prime different from <span class="math inline">\(p\)</span>. Saïdi and Tamagawa call a closed point of <span class="math inline">\(C\)</span> exceptional if its decomposition
+group in the geometrically pro-<span class="math inline">\(\Sigma\)</span> fundamental group of <span class="math inline">\(C\)</span> is commensurable with that of another point.
+They proved that the exceptional set is finite if <span class="math inline">\(\Sigma\)</span> is cofinite, and that the residue fields of its points lie in a proper
+subfield of <span class="math inline">\(\bar k\)</span> if <span class="math inline">\(\Sigma\)</span> is large for the Jacobian of <span class="math inline">\(C\)</span>; whether it is empty in the first case, and whether it is finite in the second,
+they left open. We prove that the exceptional set is either empty or so large that the residue fields of its
+points generate <span class="math inline">\(\bar k\)</span>. Hence it is empty in all these cases: over every finite extension of <span class="math inline">\(k\)</span>, distinct rational
+points have distinct classes of sections. For the set of all primes different from <span class="math inline">\(p\)</span> this answers a question in
+Grothendieck’s <em>La Longue Marche</em>. The second alternative occurs, for example when <span class="math inline">\(\Sigma\)</span> consists of one prime.
+We deduce that the points of hyperbolic curves over finitely generated fields of characteristic <span class="math inline">\(p\)</span> are separated
+by their sections, for every cofinite <span class="math inline">\(\Sigma\)</span>. The proof compares cuspidally pro-<span class="math inline">\(r\)</span> fundamental groups of the curve
+punctured at the two points and ends with a Kummer cover and the Weil bound.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The results</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Exceptional points, Kummer classes, section normalizers</a></li><li><a href="#s-4"><span class="n">4</span> The relative configuration sequence</a></li><li><a href="#s-5"><span class="n">5</span> Finite covers, compactification, and point recognition</a></li><li><a href="#s-6"><span class="n">6</span> The orientation extension and Kummer evaluation</a></li><li><a href="#s-7"><span class="n">7</span> Proof of the dichotomy and of Theorem B</a></li><li><a href="#s-8"><span class="n">8</span> The second alternative</a></li><li><a href="#s-9"><span class="n">9</span> Grothendieck’s pointed-cover condition</a></li><li><a href="#s-10"><span class="n">10</span> Finitely generated fields</a></li><li><a href="#s-11"><span class="n">11</span> Scope and further questions</a></li><li><a href="#s-method-and-availability">Method and availability</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0069.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 4 checks: 2 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026 (every proof followed, the pages of the deposit looked at); no fault found. The closing note says: Read every proof and every page, opened the cited theorems of Mochizuki and the cited places of Saïdi and Tamagawa, compared the questions with the transcription of the manuscript pages, and added the direct proof of the cusp transport at the end of the proof of Proposition 4.4, the sentences on the map (*) and on the exceptional set in Section 1, and the reference after Corollary 9.2.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Opened: Mochizuki 2007, Definition 1.5, Remark 10, Proposition 1.6 and Theorem 3.1 (LaTeX version); Mochizuki 1999, Theorem C; Saidi-Tamagawa 2009, Lemma 1.7, Theorem 2.6 and Remark 3.14, and 2018, introduction; cote 149, scans 032-036 (text of record).</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Version 2 written and every step followed on 1 December 2026 by Claude Opus 5.5 at effort max; the events of the writing run and of 30 November 2026 on the statements kept from version 1 are in v1/CHECK_EVENTS.tsv.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Opened on 1 December 2026 in the LaTeX sources: Saidi-Tamagawa 2018 (arXiv:1708.08773), introduction, Definitions 1.4, 2.1, 2.6, 2.9, Propositions 1.3, 2.11-2.13, Lemma 4.19, Theorems C and D; Saidi-Tamagawa 2009 (arXiv:0801.1452), Lemma 1.7, Proposition 1.8, Corollary 1.11 and the remark on the exceptional set; SGA 1, III 7.3-7.4, IX 1.10, X 1.7, XIII 2.9-2.12, 4.0-4.4; the slides of Tamagawa&#x27;s lecture of 28 June 2021, Section 4; abstract of arXiv:2610.24986.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The results</h2>
+<p>This paper, in the series <em>The Galois theory of the tower, II:
+sections and points</em>, concerns the injectivity of the map from rational
+points to sections of an arithmetic fundamental group. Grothendieck
+observed that prime-to-characteristic Kummer theory can see a difference
+of points only modulo characteristic-primary torsion, and asked whether
+requiring the same condition on pointed covers forces the two points
+to coincide (<a href="#bib-Grothendieck">Grothendieck, 1981</a>, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/149/">cote 149</a>, scans 35–36). On the same page he says
+that the map <span class="math inline">\((*)\)</span> of scan 32, from rational points to conjugacy classes
+of splittings, may remain injective without hypothesis on the
+characteristic. In the language of <a href="#bib-SaidiTamagawa2009">Saïdi and Tamagawa (2009)</a> the question is whether a certain exceptional set is empty.
+We prove this, and the corresponding statement for much smaller sets of primes.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> Sections, exceptional points, and the main theorems</h3>
+<p>Let <span class="math inline">\(K\)</span> be a field of characteristic <span class="math inline">\(p&gt;0\)</span>, let <span class="math inline">\(\bar K\)</span> be an
+algebraic closure, and write <span class="math inline">\(G_K=\Gal(K^{\mathrm{sep}}/K)\)</span>. Let <span class="math inline">\(\Sigma\)</span> be a set of primes.
+For a smooth geometrically connected curve <span class="math inline">\(X/K\)</span>, with a fixed
+geometric base point, define
+<span class="math display">\[\Delta_X^\Sigma=\pi_1(X_{\bar K})^{\Sigma},\qquad
+ \Pi_X^\Sigma=\pi_1(X)/\ker\bigl(\pi_1(X_{\bar K})\longrightarrow\Delta_X^\Sigma\bigr),\]</span>
+where the superscript denotes the maximal pro-<span class="math inline">\(\Sigma\)</span> quotient: the inverse limit of the finite quotients whose orders have
+all their prime factors in <span class="math inline">\(\Sigma\)</span>. Thus
+<span class="math display">\[1\longrightarrow\Delta_X^\Sigma\longrightarrow\Pi_X^\Sigma
+    \xrightarrow{\pr}G_K\longrightarrow1,\]</span>
+and no quotient of the arithmetic group <span class="math inline">\(G_K\)</span> is taken.
+All group maps are continuous. A section is a homomorphism
+<span class="math inline">\(s:G_K\to\Pi_X^\Sigma\)</span> with <span class="math inline">\(\pr\circ s=\operatorname{id}\)</span>; its class is
+taken under conjugation by <span class="math inline">\(\Delta_X^\Sigma\)</span>. A rational point determines
+such a class through its decomposition subgroups. Denote the resulting
+map by
+<span class="math display">\[\operatorname{sec}_X:X(K)\longrightarrow
+                    \operatorname{Sect}(\Pi_X^\Sigma/G_K)/\Delta_X^\Sigma .\]</span></p>
+<p>Let now <span class="math inline">\(k\)</span> be a finite field of characteristic <span class="math inline">\(p\)</span>, let <span class="math inline">\(C/k\)</span> be a <em>proper hyperbolic curve</em>, that is, a smooth proper geometrically connected
+curve of genus at least two, and assume that <span class="math inline">\(\Sigma\)</span> contains a prime different from <span class="math inline">\(p\)</span>. Fix an algebraic closure <span class="math inline">\(\bar k\)</span>. A closed point <span class="math inline">\(x\)</span> of <span class="math inline">\(C\)</span> is <em><span class="math inline">\(\Sigma\)</span>-exceptional</em> if there are a finite extension
+<span class="math inline">\(L\)</span> of <span class="math inline">\(k\)</span> in <span class="math inline">\(\bar k\)</span> and points <span class="math inline">\(R\ne S\)</span> in <span class="math inline">\(C(L)\)</span> such that <span class="math inline">\(R\)</span> lies above <span class="math inline">\(x\)</span> and <span class="math inline">\(\operatorname{sec}_{C_L}(R)=\operatorname{sec}_{C_L}(S)\)</span>. Let <span class="math inline">\(E_C\)</span> be the set of
+these points, and let <span class="math inline">\(F_C\subseteq\bar k\)</span> be the field generated over <span class="math inline">\(k\)</span> by the residue fields of the points of <span class="math inline">\(E_C\)</span>. By
+Lemma <a class="ref" href="#WB-0069.023">3.2</a> these are the exceptional set and the field which <a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa (2018, Definitions 1.4 and 2.9)</a> denote by <span class="math inline">\(E_X\)</span> and <span class="math inline">\(F_X\)</span>. By
+definition, <span class="math inline">\(E_C=\varnothing\)</span> if and only if <span class="math inline">\(\operatorname{sec}_{C_L}\)</span> is injective for every finite extension <span class="math inline">\(L/k\)</span>.</p>
+<article class="stmt maintheorem" id="WB-0069.021"><p class="sh"><a class="num" href="#WB-0069.021">Theorem A</a>. <a class="tag" href="../../t/WB-0069.021/index.html" title="permanent address of this statement">WB-0069.021</a></p><div class="st it"><p>Let <span class="math inline">\(C\)</span> be a proper hyperbolic curve over a finite field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p\)</span>, and let <span class="math inline">\(\Sigma\)</span> be a set of primes containing a prime different from <span class="math inline">\(p\)</span>. Then
+<span class="math inline">\(E_C=\varnothing\)</span> or <span class="math inline">\(F_C=\bar k\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.023">Lemma 3.2</a>, <a href="#WB-0069.009">Proposition 4.5</a>, <a href="#WB-0069.012">Proposition 5.3</a>, <a href="#WB-0069.016">Proposition 7.1</a>. <b>Used by:</b> <a href="#WB-0069.001">Theorem B</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem A] Written out and followed: the definition of exceptional points by sections against the one by decomposition groups (Lemma 3.2), the transport of points, the passage to a finite extension of constants, the support-field criterion of version 1.</li></ul></details></article>
+<p>The subfields of <span class="math inline">\(\bar k\)</span> that contain <span class="math inline">\(k\)</span> correspond to the closed subgroups of <span class="math inline">\(G_k\simeq\prod_\ell\Z_\ell\)</span>. Hence, if <span class="math inline">\(E_C\)</span> is not empty, then for every
+prime <span class="math inline">\(\ell\)</span> and every <span class="math inline">\(n\)</span> it contains a point whose degree over <span class="math inline">\(k\)</span> is divisible by <span class="math inline">\(\ell^n\)</span>. In particular, <span class="math inline">\(E_C\)</span> is empty as soon as it is
+finite, and, in the terminology of <a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa (2018, Definition 2.9)</a>, as soon as <span class="math inline">\(C\)</span> is almost <span class="math inline">\(\Sigma\)</span>-separated.</p>
+<p>Following <a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa (2018, Definition 2.6)</a>, we say that <span class="math inline">\(\Sigma\)</span> is <em><span class="math inline">\(A\)</span>-large</em>, for an abelian variety <span class="math inline">\(A/k\)</span>, if the representation
+<span class="math display">\[\rho:G_k\longrightarrow\prod_{\ell\notin\Sigma}\Aut\bigl(T_\ell A\bigr),\qquad T_\ell A=\varprojlim_n A[\ell^n](\bar k),\]</span>
+is not injective. Every cofinite set is <span class="math inline">\(A\)</span>-large, and for every <span class="math inline">\(\varepsilon&gt;0\)</span> there are <span class="math inline">\(A\)</span>-large sets of density less than <span class="math inline">\(\varepsilon\)</span>
+(<a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa, 2018</a>, Remark 2.8(ii)). An <span class="math inline">\(A\)</span>-large set, for <span class="math inline">\(A\ne0\)</span>, contains a prime different from <span class="math inline">\(p\)</span>: otherwise <span class="math inline">\(\rho\)</span> would be injective, because <span class="math inline">\(\det T_\ell A\)</span> is a power of the
+<span class="math inline">\(\ell\)</span>-adic cyclotomic character, <span class="math inline">\(\bar k\)</span> is generated over <span class="math inline">\(k\)</span> by roots of unity of order prime to <span class="math inline">\(p\)</span>, and <span class="math inline">\(G_k\)</span> is torsion-free.</p>
+<article class="stmt maintheorem" id="WB-0069.001"><p class="sh"><a class="num" href="#WB-0069.001">Theorem B</a>. <a class="tag" href="../../t/WB-0069.001/index.html" title="permanent address of this statement">WB-0069.001</a></p><div class="st it"><p>Let <span class="math inline">\(C\)</span> be a proper hyperbolic curve over a finite field <span class="math inline">\(k\)</span>, with Jacobian <span class="math inline">\(J_C\)</span>. If <span class="math inline">\(\Sigma\)</span> is <span class="math inline">\(J_C\)</span>-large, in particular if <span class="math inline">\(\Sigma\)</span> is cofinite, then <span class="math inline">\(E_C=\varnothing\)</span>: for every finite extension
+<span class="math inline">\(L/k\)</span> distinct points of <span class="math inline">\(C(L)\)</span> have distinct section classes in <span class="math inline">\(\Pi_{C_L}^\Sigma\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.015">Lemma 7.2</a>, <a href="#WB-0069.021">Theorem A</a>. <b>Used by:</b> <a href="#WB-0069.026">Corollary 7.3</a>, <a href="#WB-0069.018">Proposition 9.1</a>, <a href="#WB-0069.002">Theorem C</a>. <b>Supersedes:</b> version 1 (Theorem A): the set of all primes different from p. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem A [E:ANABELIAN_A1:A.1]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Theorem A [E:ANABELIAN_A1_SUCCESSOR:A.1]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Main finite-field theorem, every finite constant extension, full proper geometric prime-to-p group and whole arithmetic group. Independent reconstruction remains separate. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root of this run: [Theorem A [E:ANABELIAN_A1:A.1]] Outcome: PASS: complete credit revision read, including known Mochizuki transport, preserved narrower R proof and exact source-scope discrepancy. Earlier whole readings plus complete diff cover current20-page text; independent A/B gate separately open. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_charp04_credit_reading.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, separate reconstruction worker: [Theorem A [E:ANABELIAN_A1:A.1]] Outcome: PASS: finite-field point injectivity after every finite constant extension from own R/T and marked C. Scaffolded statement-first reconstruction; no project proof exposure. Prior own auxiliaries and complete source/exposure chronology preserved. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_main_reconstruction_derivation.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, root reviewer: [Theorem A [E:ANABELIAN_A1:A.1]] Outcome: PASS: complete frozen main derivation, all26 chronology events, source catalog and primary interfaces read; exact auxiliary and main hashes verified. Exposed review, not another independent reconstruction. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_charp_main_reconstruction_review.md.</li></ul></details></article>
+<p>Indeed <a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa (2018, Proposition 2.12)</a> proved that <span class="math inline">\(F_C\ne\bar k\)</span> for these sets (we repeat the argument in Lemma <a class="ref" href="#WB-0069.015">7.2</a>), so Theorem <a class="ref" href="#WB-0069.021">A</a> applies. When <span class="math inline">\(\Sigma\)</span> is the set of
+all primes different from <span class="math inline">\(p\)</span>, Theorem <a class="ref" href="#WB-0069.001">B</a> resolves Grothendieck’s pointed-cover question for proper hyperbolic curves over finite fields: the precise
+equivalence with his covering condition is Proposition <a class="ref" href="#WB-0069.018">9.1</a>. Affine curves over finite fields are treated in Corollary <a class="ref" href="#WB-0069.026">7.3</a>.</p>
+<p>A smooth geometrically connected curve is <em>hyperbolic</em> if, over
+an algebraic closure, its smooth proper compactification has genus
+<span class="math inline">\(g\)</span> and its complement consists of <span class="math inline">\(d\)</span> points with <span class="math inline">\(2g-2+d&gt;0\)</span>.</p>
+<article class="stmt maintheorem" id="WB-0069.002"><p class="sh"><a class="num" href="#WB-0069.002">Theorem C</a>. <a class="tag" href="../../t/WB-0069.002/index.html" title="permanent address of this statement">WB-0069.002</a></p><div class="st it"><p>Let <span class="math inline">\(K\)</span> be a field finitely generated over <span class="math inline">\(\F_p\)</span>, let <span class="math inline">\(X/K\)</span> be a
+hyperbolic curve, and let <span class="math inline">\(\Sigma\)</span> be a cofinite set of primes. Then
+<span class="math inline">\(\operatorname{sec}_X:X(K)\to\operatorname{Sect}(\Pi_X^\Sigma/G_K)/\Delta_X^\Sigma\)</span> is injective.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.001">Theorem B</a>. <b>Supersedes:</b> version 1 (Theorem B): the set of all primes different from p. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Theorem B [E:ANABELIAN_A1:A.33]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Theorem B [E:ANABELIAN_A1_SUCCESSOR:A.33]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Positive-characteristic branch, all hyperbolic curves over finitely generated fields. Characteristic-zero branch is separately printed. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, separate reconstruction worker: [Theorem B [E:ANABELIAN_A1:A.33]] Outcome: PASS: all hyperbolic curves over finitely generated fields of positive characteristic, with proper specialization and represented high-genus covers. Scaffolded statement-first reconstruction; no project proof exposure. Prior own auxiliaries and complete source/exposure chronology preserved. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_main_reconstruction_derivation.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, root reviewer: [Theorem B [E:ANABELIAN_A1:A.33]] Outcome: PASS: complete frozen main derivation, all26 chronology events, source catalog and primary interfaces read; exact auxiliary and main hashes verified. Exposed review, not another independent reconstruction. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_root_charp_main_reconstruction_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem C] Followed: the specialization, and the reduction of affine curves to a cover with compactification of genus at least two (Fermat and Heisenberg covers).</li></ul></details></article>
+<p>The second alternative of Theorem <a class="ref" href="#WB-0069.021">A</a> does occur.</p>
+<article class="stmt maintheorem" id="WB-0069.022"><p class="sh"><a class="num" href="#WB-0069.022">Theorem D</a>. <a class="tag" href="../../t/WB-0069.022/index.html" title="permanent address of this statement">WB-0069.022</a></p><div class="st it"><p>Let <span class="math inline">\(C\)</span> be a proper hyperbolic curve over a finite field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p\)</span>, let <span class="math inline">\(\Sigma\)</span> be a set of primes containing a prime different from <span class="math inline">\(p\)</span>, and let <span class="math inline">\(\ell\notin\Sigma\)</span> be a prime
+such that a nontrivial subgroup of the <span class="math inline">\(\ell\)</span>-Sylow subgroup of <span class="math inline">\(G_k\)</span> acts on <span class="math inline">\(\Delta_C^\Sigma\)</span> through inner automorphisms. Then <span class="math inline">\(F_C=\bar k\)</span>, and after a finite extension of <span class="math inline">\(k\)</span> every closed point whose degree is divisible by
+<span class="math inline">\(\ell\)</span> is exceptional. For <span class="math inline">\(\Sigma=\{r\}\)</span> this holds for every <span class="math inline">\(\ell\ne r\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.027">Lemma 8.1</a>, <a href="#WB-0069.023">Lemma 3.2</a>, <a href="#WB-0069.006">Lemma 4.1</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem D] Written out and followed: the central lift of the Sylow subgroup, the equality of the decomposition groups of x and u(x), the pro-r image for one prime.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main): [Theorem D] In its form for every set with a prime different from p (the hypothesis that p lies in the set is gone): read on 1 December 2026, every step redone: right (READING_MAIN_20261201.md, second part).</li></ul></details></article>
+<p>In particular, if <span class="math inline">\(E_C=\varnothing\)</span>, then for every prime <span class="math inline">\(\ell\notin\Sigma\)</span> the <span class="math inline">\(\ell\)</span>-Sylow subgroup of <span class="math inline">\(G_k\)</span> acts faithfully on <span class="math inline">\(\Delta_C^\Sigma\)</span> by outer automorphisms. We do not know whether the
+converse holds.</p>
+<h3 id="s-1.2"><span class="n">1.2</span> Earlier results and the contribution here</h3>
+<p><a href="#bib-SaidiTamagawa2009">Saïdi and Tamagawa (2009, Proposition 1.8(vi) and Corollary 1.11(iii))</a>
+proved that <span class="math inline">\(E_C\)</span> is finite when <span class="math inline">\(\Sigma\)</span> is cofinite. Their
+Remark 3.14, pp. 177–178, leaves open whether it is empty for the set <span class="math inline">\(\Sigma\)</span> of all primes different from
+<span class="math inline">\(p\)</span>, and derives this from the left exactness of a configuration-space sequence, which they leave open as well.
+For smaller sets, <a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa (2018)</a> proved the Isom-form of the anabelian conjecture for proper hyperbolic curves when <span class="math inline">\(\Sigma\)</span> is large for the Jacobians (their Theorem C).
+They say in the introduction that they cannot show that the exceptional sets are finite, and they get around this with a refined form of the
+fundamental theorem of projective geometry; what they use is Proposition 2.12, that <span class="math inline">\(F_C\ne\bar k\)</span>. <a href="#bib-Tamagawa2021">Tamagawa (2021, §4)</a> describes the same state in a later lecture. Theorem <a class="ref" href="#WB-0069.001">B</a> says that in the situation of their Theorem C the
+exceptional sets are empty. (For affine curves, see Corollary <a class="ref" href="#WB-0069.026">7.3</a>, whose hypothesis is that of their Theorem D.)</p>
+<p>Version 1 of this paper proved Theorem <a class="ref" href="#WB-0069.001">B</a> when <span class="math inline">\(\Sigma\)</span> is the set of all primes different from <span class="math inline">\(p\)</span>, Theorem <a class="ref" href="#WB-0069.002">C</a> for the same set, and the criterion of
+Proposition <a class="ref" href="#WB-0069.016">7.1</a> for sets that do not contain <span class="math inline">\(p\)</span>, without citing the article of 2018. The present version adds Theorem <a class="ref" href="#WB-0069.021">A</a>, which that criterion gives once it is
+combined with the notion of exceptional set, the cases of Theorem <a class="ref" href="#WB-0069.001">B</a> other than the one mentioned (with <span class="math inline">\(p\in\Sigma\)</span> allowed), Theorem <a class="ref" href="#WB-0069.002">C</a> for all cofinite sets, with a uniform proof for affine curves,
+and Theorem <a class="ref" href="#WB-0069.022">D</a>.</p>
+<p>The passage from conjugate proper point sections to an isomorphism of
+maximal cuspidally pro-<span class="math inline">\(r\)</span> punctured groups, for a prime <span class="math inline">\(r\in\Sigma\)</span> different from <span class="math inline">\(p\)</span>, is provided by
+<a href="#bib-Mochizuki2007">Mochizuki (2007, Theorem 3.10, pp. 73–74 of the AMS-TeX author version;
+Theorem 3.1 in the published numbering)</a>, restated by
+<a href="#bib-SaidiTamagawa2009">Saïdi and Tamagawa (2009, Theorem 2.6, p. 164)</a>, for the sets of primes considered there.
+We use the case of the identity on the proper arithmetic group,
+which is Frobenius-preserving, with one rational puncture on each side. The end of the proof of
+Proposition <a class="ref" href="#WB-0069.009">4.5</a> derives it directly from the
+relative configuration group, for every <span class="math inline">\(\Sigma\)</span>, so that the theorem is not needed below.
+The configuration-fibre statements require a separate distinction.
+In the AMS-TeX version, <a href="#bib-Mochizuki2007">Mochizuki (2007, Proposition 1.8(ii), pp. 14–15,
+and the discussion before Proposition 3.8, p. 63)</a>
+asserts a fibre identification for groups defined on p. 11 by first
+taking the maximal pro-<span class="math inline">\(\Sigma\)</span> quotient and then the maximal
+cuspidally pro-<span class="math inline">\(\Sigma^\dagger\)</span> quotient. Over a finite field with
+<span class="math inline">\(\Sigma=\{\ell:\ell\ne p\}\)</span>, one has
+<span class="math inline">\(\Sigma^\dagger=\Sigma\)</span>, so the second operation changes nothing.
+By contrast, <a href="#bib-SaidiTamagawa2009">Saïdi and Tamagawa (2009, Remark 3.14, pp. 177–178)</a>
+explicitly leave left exactness for this full geometric prime-to-<span class="math inline">\(p\)</span>
+configuration sequence unsettled. The author’s later comments
+(<a href="#bib-Mochizuki2014">Mochizuki, 2014</a>) do not amend the cited fibre statements.
+We do not resolve this discrepancy or use full mixed-prime fibre
+exactness. Proposition <a class="ref" href="#WB-0069.007">4.3</a> supplies a direct
+finite-quotient proof for the narrower quotient in which only the
+relative cusp kernel is completed, at one prime <span class="math inline">\(r\)</span>.</p>
+<p>Two more recent theorems have different group-theoretic hypotheses.
+<a href="#bib-HoshiSawadaTsujimura2024">Hoshi et al. (2024, Definition 1.3, Theorem 1.13 and Corollary 1.14)</a>
+study configuration spaces in positive characteristic and obtain
+relative pro-prime-to-<span class="math inline">\(p\)</span> fibre statements over the full tame base.
+<a href="#bib-HoshiTsujimura2026">Hoshi and Tsujimura (2026, Theorem A(i), Theorem 1.8 and
+Remark 1.8.1)</a> prove a point-injectivity result for
+affine varieties using the full étale fundamental group and
+Artin–Schreier evaluation, under a hypothesis providing a
+degree-<span class="math inline">\(p\)</span> Galois extension of the field.
+In characteristic zero, injectivity is known in a much stronger form (<a href="#bib-Mochizuki1999">Mochizuki, 1999</a>, Theorem C).
+Nothing here concerns surjectivity. For curves over finite extensions of <span class="math inline">\(\Q_p\)</span> a proof that every section of the full group of a smooth proper curve of genus at least two comes from a point has been announced by
+<a href="#bib-OpenAISection2026">OpenAI (2026)</a>, and for generic pointed curves by <a href="#bib-LuoWatanabe2026">Luo and Watanabe (2026)</a>.
+We searched for later work on the exceptional set on 1 December 2026 and found none; no priority is claimed.</p>
+<p>The standard inputs are the smooth proper and tame specialization
+theorems of SGA 1, curve cohomology and its trace pairing, finite-field
+Kummer theory, the Weil bound, and the section-normalizer lemma of Saïdi and Tamagawa. Each is identified where used. The relative finite-quotient
+argument, the explicit boundary model, the comparison of all finite
+covers, the recognition of transported points, and their separation
+are written out below.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The first problem is to turn a proposed equality of proper point
+sections into information about functions with zeros and poles at
+those points. Fix a prime <span class="math inline">\(r\in\Sigma\)</span> with <span class="math inline">\(r\ne p\)</span>. For a point <span class="math inline">\(P\)</span>, puncture <span class="math inline">\(C\)</span> at
+<span class="math inline">\(P\)</span>, and replace the kernel of the map from the punctured geometric group to <span class="math inline">\(\Delta_C^\Sigma\)</span> by its maximal pro-<span class="math inline">\(r\)</span> quotient. The proper quotient <span class="math inline">\(\Delta_C^\Sigma\)</span> is
+kept whole. A conjugacy of the proper
+sections of <span class="math inline">\(P,Q\)</span> gives an isomorphism of these punctured arithmetic
+groups over the identity of the proper group, preserving the cusp (Proposition <a class="ref" href="#WB-0069.009">4.5</a>). This uses
+an explicit relative configuration and boundary model.
+Its fibre injection is proved by passing to a finite proper
+cover that labels all punctures, where monodromy on first homology
+has <span class="math inline">\(r\)</span>-group image. A finite normal core then descends the resulting
+quotient. Lifting to characteristic zero and tame specialization transfer the
+argument to characteristic <span class="math inline">\(p\)</span>.</p>
+<p>An isomorphism of cusp groups must next recognize ordinary point
+sections. At every open subgroup, Lemma <a class="ref" href="#WB-0069.010">5.1</a> recovers
+the full pro-<span class="math inline">\(r\)</span> group of the compactification. Its Frobenius action
+gives the compactified point count, and cusp decomposition groups give
+the deleted-point count. If an open subgroup contains a transported
+point section, its corresponding cover therefore has a rational
+point. Compactness over all such covers produces a compatible point,
+as proved in Proposition <a class="ref" href="#WB-0069.012">5.3</a>. So a point <span class="math inline">\(R\)</span> is carried to a point <span class="math inline">\(T\)</span> with the same proper section. If <span class="math inline">\(T\ne R\)</span>, then <span class="math inline">\(R\)</span> is exceptional, hence rational over <span class="math inline">\(F_C\)</span>.
+Every point outside <span class="math inline">\(C(F_C)\)</span> therefore keeps its label.</p>
+<p>The central cusp extensions have the degree-one orientation class.
+Consequently the cusp isomorphism is the identity on <span class="math inline">\(\Z_r(1)\)</span>.
+Its difference cocycle has residues <span class="math inline">\(+1,-1\)</span> at <span class="math inline">\(P,Q\)</span>.
+If <span class="math inline">\(n[P-Q]=0\)</span> and <span class="math inline">\(\operatorname{div}(f)=n(P-Q)\)</span>, the difference
+between <span class="math inline">\(\kappa_r(f)\)</span> and <span class="math inline">\(n\)</span> times this cocycle is a constant
+class, by Proposition <a class="ref" href="#WB-0069.013">6.1</a>. Evaluation at
+every point whose label is unchanged shows that <span class="math inline">\(f/a\)</span> has trivial
+<span class="math inline">\(r\)</span>-adic Kummer class there, for one <span class="math inline">\(a\in k^\times\)</span>.
+The exact order <span class="math inline">\(n\)</span> makes <span class="math inline">\(f/a\)</span> a non-<span class="math inline">\(r\)</span>th-power function.
+Its Kummer cover is thus geometrically connected. If <span class="math inline">\(F_C\ne\bar k\)</span>, it would split
+above all but a bounded number of points along a suitable tower of
+finite constants, which the Weil bound excludes. This proves Theorem <a class="ref" href="#WB-0069.021">A</a>.</p>
+<p>For the sets of Theorem <a class="ref" href="#WB-0069.001">B</a> the field <span class="math inline">\(F_C\)</span> is proper, because a nontrivial subgroup of <span class="math inline">\(G_k\)</span> fixes all the torsion points that can be differences of exceptional points, and the fibres of the difference map have at most
+two elements (Lemma <a class="ref" href="#WB-0069.015">7.2</a>). Theorem <a class="ref" href="#WB-0069.002">C</a> follows by specialization, after passing from an affine curve to a cover whose compactification has genus at least two. For
+Theorem <a class="ref" href="#WB-0069.022">D</a>, the elements of <span class="math inline">\(G_k\)</span> that act through inner automorphisms lift to a central extension in which every section restricts to the same subgroup.</p>
+<h2 id="s-3"><span class="n">3</span> Exceptional points, Kummer classes, section normalizers</h2>
+<p>In this section <span class="math inline">\(C\)</span> is a proper hyperbolic curve over a finite field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p\)</span>, and <span class="math inline">\(\Sigma\)</span> contains a prime different from <span class="math inline">\(p\)</span>.</p>
+<article class="stmt lemma" id="WB-0069.005"><p class="sh"><a class="num" href="#WB-0069.005">Lemma 3.1</a> <span class="ttl">(Section normalizers, Saïdi–Tamagawa)</span>. <a class="tag" href="../../t/WB-0069.005/index.html" title="permanent address of this statement">WB-0069.005</a></p><div class="st it">
+<p>If <span class="math inline">\(L/k\)</span> is finite and
+<span class="math inline">\(D\subset\Pi_{C_L}^\Sigma\)</span> is a section subgroup, the image of a section <span class="math inline">\(G_L\to\Pi_{C_L}^\Sigma\)</span>, then
+<span class="math inline">\(N_{\Pi_{C_L}^\Sigma}(D)=D\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0069.023">Lemma 3.2</a>, <a href="#WB-0069.014">Lemma 6.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 3.3 [E:ANABELIAN_A1:A.17]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 3.3 [E:ANABELIAN_A1:A.17]] Outcome: Recorded activity: primary-source proof and scope match. Saidi–Tamagawa2009 Lemma1.7 complete proof read in published PDF and arXiv TeX; known commensurator input matches. No re-audit of their deep main theorem. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_priority_record.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Lemma 3.3 [E:ANABELIAN_A1_SUCCESSOR:A.17]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Known Saïdi–Tamagawa2009 Lemma1.7, applied to a section projecting onto the whole arithmetic group; not new. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The subgroup <span class="math inline">\(D\)</span> is closed, its arithmetic projection is injective,
+and that projection is the open subgroup <span class="math inline">\(G_L\)</span> itself.
+<a href="#bib-SaidiTamagawa2009">Saïdi and Tamagawa (2009, Lemma 1.7)</a> proves that the arithmetic
+projection is injective on its commensurator, hence on its
+normalizer. Since the normalizer contains <span class="math inline">\(D\)</span> and <span class="math inline">\(D\)</span> already
+surjects onto <span class="math inline">\(G_L\)</span>, it equals <span class="math inline">\(D\)</span>.</p>
+<p class="qed">□</p></div>
+<p>Let <span class="math inline">\(\widetilde C\to C\)</span> be the pro-finite-étale cover that corresponds to <span class="math inline">\(\Pi_C^\Sigma\)</span>, and for a closed point <span class="math inline">\(\tilde x\)</span> of <span class="math inline">\(\widetilde C\)</span> let <span class="math inline">\(D_{\tilde x}\subset\Pi_C^\Sigma\)</span> be its stabilizer. The projection maps
+<span class="math inline">\(D_{\tilde x}\)</span> isomorphically onto <span class="math inline">\(G_{k(x)}\)</span>, where <span class="math inline">\(x\)</span> is the image of <span class="math inline">\(\tilde x\)</span> in <span class="math inline">\(C\)</span>.</p>
+<article class="stmt lemma" id="WB-0069.023"><p class="sh"><a class="num" href="#WB-0069.023">Lemma 3.2</a> <span class="ttl">(Exceptional points and decomposition groups)</span>. <a class="tag" href="../../t/WB-0069.023/index.html" title="permanent address of this statement">WB-0069.023</a></p><div class="st it">
+<p>A closed point <span class="math inline">\(x\)</span> of <span class="math inline">\(C\)</span> lies in <span class="math inline">\(E_C\)</span> if and only if there are closed points <span class="math inline">\(\tilde x\ne\tilde y\)</span> of <span class="math inline">\(\widetilde C\)</span>, with <span class="math inline">\(\tilde x\)</span> above <span class="math inline">\(x\)</span>, such that <span class="math inline">\(D_{\tilde x}\)</span> and <span class="math inline">\(D_{\tilde y}\)</span> are commensurable. If <span class="math inline">\(L/k\)</span> is a finite
+extension, <span class="math inline">\(E_{C_L}\)</span> is the inverse image of <span class="math inline">\(E_C\)</span> in <span class="math inline">\(C_L\)</span>, and <span class="math inline">\(F_{C_L}=LF_C\)</span>. If <span class="math inline">\(F_C\ne\bar k\)</span>, then <span class="math inline">\(F_{C_L}\ne\bar k\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.005">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0069.021">Theorem A</a>, <a href="#WB-0069.022">Theorem D</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Suppose that <span class="math inline">\(R\ne S\)</span> in <span class="math inline">\(C(L)\)</span> have the same section class and that <span class="math inline">\(R\)</span> lies above <span class="math inline">\(x\)</span>. For points <span class="math inline">\(\tilde x\)</span> above <span class="math inline">\(R\)</span> and <span class="math inline">\(\tilde y\)</span> above <span class="math inline">\(S\)</span>, suitably chosen, the groups <span class="math inline">\(D_{\tilde x}\cap\Pi_{C_L}^\Sigma\)</span> and
+<span class="math inline">\(D_{\tilde y}\cap\Pi_{C_L}^\Sigma\)</span> are equal. They are open in <span class="math inline">\(D_{\tilde x}\)</span> and <span class="math inline">\(D_{\tilde y}\)</span>, and <span class="math inline">\(\tilde x\ne\tilde y\)</span> because <span class="math inline">\(R\ne S\)</span>. Conversely, let <span class="math inline">\(D_{\tilde x}\)</span> and <span class="math inline">\(D_{\tilde y}\)</span> be commensurable with
+<span class="math inline">\(\tilde x\ne\tilde y\)</span>. Their intersection <span class="math inline">\(D\)</span> maps isomorphically onto <span class="math inline">\(G_L\)</span> for a finite extension <span class="math inline">\(L/k\)</span>, so the images <span class="math inline">\(R,S\)</span> of <span class="math inline">\(\tilde x,\tilde y\)</span> in <span class="math inline">\(C(\bar k)\)</span> lie in <span class="math inline">\(C(L)\)</span>, and both have the section with image <span class="math inline">\(D\)</span>.
+If <span class="math inline">\(R=S\)</span>, then <span class="math inline">\(\tilde y=\delta\tilde x\)</span> with <span class="math inline">\(\delta\in\Delta_C^\Sigma\)</span> and <span class="math inline">\(\delta D\delta^{-1}=D\)</span>, so <span class="math inline">\(\delta\in D\cap\Delta_C^\Sigma=1\)</span> by Lemma <a class="ref" href="#WB-0069.005">3.1</a>, a contradiction. Hence <span class="math inline">\(R\ne S\)</span> and <span class="math inline">\(x\in E_C\)</span>. The description by decomposition groups does not change
+when <span class="math inline">\(\Pi_C^\Sigma\)</span> is replaced by the open subgroup <span class="math inline">\(\Pi_{C_L}^\Sigma\)</span>; this gives the second assertion. If <span class="math inline">\(F_C\ne\bar k\)</span>, then <span class="math inline">\(G_{F_C}\)</span> is a nontrivial closed subgroup of <span class="math inline">\(G_k\simeq\widehat{\Z}\)</span>, hence infinite, and its open subgroup
+<span class="math inline">\(G_{LF_C}\)</span> is not trivial.</p>
+<p class="qed">□</p></div>
+<p>For a prime <span class="math inline">\(\ell\ne p\)</span> and a semiabelian variety <span class="math inline">\(G\)</span> over a field of characteristic <span class="math inline">\(p\)</span>, write <span class="math inline">\(\kappa_\ell\)</span> for the Kummer map from rational points to continuous cohomology with coefficients in <span class="math inline">\(T_\ell G\)</span>; for <span class="math inline">\(G=\mathbf G_m\)</span> over a finite field
+<span class="math inline">\(L\)</span> it identifies the <span class="math inline">\(\ell\)</span>-primary part of <span class="math inline">\(L^\times\)</span> with <span class="math inline">\(H^1(G_L,\Z_\ell(1))\)</span>. For an abelian group <span class="math inline">\(M\)</span>, let <span class="math inline">\(M\{\Sigma'\}\)</span> be the group of the elements of finite order in <span class="math inline">\(M\)</span> whose order has no prime factor in <span class="math inline">\(\Sigma\)</span>.</p>
+<article class="stmt lemma" id="WB-0069.024"><p class="sh"><a class="num" href="#WB-0069.024">Lemma 3.3</a> <span class="ttl">(Points with the same section)</span>. <a class="tag" href="../../t/WB-0069.024/index.html" title="permanent address of this statement">WB-0069.024</a></p><div class="st it">
+<p>Let <span class="math inline">\(L/k\)</span> be finite, and let <span class="math inline">\(b,x\in C(L)\)</span> have geometrically conjugate sections in <span class="math inline">\(\Pi_{C_L}^\Sigma\)</span>. Then <span class="math inline">\([x-b]\in J_C(L)\{\Sigma'\}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0069.015">Lemma 7.2</a>, <a href="#WB-0069.018">Proposition 9.1</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 3.3] Followed, with the etale isogeny of p-power degree for p in Sigma.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(\ell\in\Sigma\)</span>, and let <span class="math inline">\(\phi:B\to J_C\)</span> be an étale isogeny over <span class="math inline">\(L\)</span> of <span class="math inline">\(\ell\)</span>-power degree. Pull <span class="math inline">\(\phi\)</span> back along the map <span class="math inline">\(C_L\to J_C\)</span>, <span class="math inline">\(y\mapsto[y-b]\)</span>. The result is a finite étale cover of <span class="math inline">\(C_L\)</span> whose geometric monodromy
+group is a finite <span class="math inline">\(\ell\)</span>-group, so it is given by a finite set on which <span class="math inline">\(\Pi_{C_L}^\Sigma\)</span> acts. A path from <span class="math inline">\(b\)</span> to <span class="math inline">\(x\)</span> that identifies the two sections identifies its fibres at <span class="math inline">\(b\)</span> and at <span class="math inline">\(x\)</span> as sets with an action of <span class="math inline">\(G_L\)</span>. The fibre at <span class="math inline">\(b\)</span> contains the rational point <span class="math inline">\(0\)</span>, so
+there is a rational point above <span class="math inline">\(x\)</span>, that is, <span class="math inline">\([x-b]\in\phi(B(L))\)</span>. If <span class="math inline">\(\ell\ne p\)</span>, take <span class="math inline">\(\phi=\ell^a\)</span>. If <span class="math inline">\(\ell=p\)</span>, let <span class="math inline">\(B=J_C/J_C[p^a]^0\)</span> be the quotient by the connected part of <span class="math inline">\(J_C[p^a]\)</span>, and let <span class="math inline">\(\phi:B\to J_C\)</span> be the étale isogeny induced by <span class="math inline">\(p^a\)</span>. The group <span class="math inline">\(J_C[p^a]^0\)</span> has no
+nontrivial <span class="math inline">\(L\)</span>-point, so <span class="math inline">\(J_C(L)\to B(L)\)</span> is injective; both groups have the same number of elements, since <span class="math inline">\(B\)</span> and <span class="math inline">\(J_C\)</span> are isogenous over a finite field, so it is bijective and <span class="math inline">\(\phi(B(L))=p^aJ_C(L)\)</span>. In both cases <span class="math inline">\([x-b]\in\ell^aJ_C(L)\)</span> for every <span class="math inline">\(a\)</span>. As <span class="math inline">\(J_C(L)\)</span> is finite, the <span class="math inline">\(\ell\)</span>-primary part of
+<span class="math inline">\([x-b]\)</span> is zero.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> The relative configuration sequence</h2>
+<p>The purpose of this section is to compare two punctured groups without
+asserting exactness of a full mixed-prime configuration fibre. Until Proposition <a class="ref" href="#WB-0069.008">4.4</a>,
+let <span class="math inline">\(\Omega\)</span> be an algebraically closed field of characteristic <span class="math inline">\(p&gt;0\)</span>, let <span class="math inline">\(C/\Omega\)</span> be a smooth proper connected curve of genus at least two, let <span class="math inline">\(P\in C(\Omega)\)</span>, let <span class="math inline">\(\Sigma\)</span> be a set of primes, and fix
+<span class="math inline">\(r\in\Sigma\)</span> with <span class="math inline">\(r\ne p\)</span>. The prime <span class="math inline">\(p\)</span> may belong to <span class="math inline">\(\Sigma\)</span>. Put
+<span class="math display">\[\Lambda=\pi_1(C-P),\qquad
+ \Gamma=\pi_1\bigl((C\times C)-\operatorname{diag}C\bigr),\qquad
+ \Delta=\pi_1(C)^\Sigma,\]</span>
+where <span class="math inline">\(\pi_1\)</span> is the étale fundamental group; <span class="math inline">\(\pi_1(C\times C)=\pi_1(C)\times\pi_1(C)\)</span> (<a href="#bib-SGA1">Grothendieck and Raynaud, 2003</a>, Exposé X, Corollaire 1.7). Let <span class="math inline">\(K_\Lambda\)</span> be the kernel of the surjection <span class="math inline">\(\Lambda\to\Delta\)</span> and <span class="math inline">\(K_\Gamma\)</span> the kernel of the surjection
+<span class="math inline">\(\Gamma\to\Delta\times\Delta\)</span>, and put
+<span class="math display">\[F_{\crr}=\Lambda/\ker\bigl(K_\Lambda\to K_\Lambda^{(r)}\bigr),\qquad
+ E_{\crr}=\Gamma/\ker\bigl(K_\Gamma\to K_\Gamma^{(r)}\bigr),\]</span>
+where the superscript <span class="math inline">\((r)\)</span> denotes the maximal pro-<span class="math inline">\(r\)</span> quotient; the two kernels are characteristic in <span class="math inline">\(K_\Lambda\)</span> and <span class="math inline">\(K_\Gamma\)</span>, hence normal in <span class="math inline">\(\Lambda\)</span> and <span class="math inline">\(\Gamma\)</span>. The finite quotients of <span class="math inline">\(F_{\crr}\)</span> are the finite quotients of <span class="math inline">\(\Lambda\)</span> in which the image of <span class="math inline">\(K_\Lambda\)</span> is an <span class="math inline">\(r\)</span>-group, and
+similarly for <span class="math inline">\(E_{\crr}\)</span>. The fibre of the second projection over <span class="math inline">\(P\)</span> gives <span class="math inline">\(\Lambda\to\Gamma\)</span> and <span class="math inline">\(F_{\crr}\to E_{\crr}\)</span>.</p>
+<article class="stmt lemma" id="WB-0069.006"><p class="sh"><a class="num" href="#WB-0069.006">Lemma 4.1</a> <span class="ttl">(Free-fibre monodromy)</span>. <a class="tag" href="../../t/WB-0069.006/index.html" title="permanent address of this statement">WB-0069.006</a></p><div class="st it">
+<p>Let <span class="math inline">\(1\to L\to H\to B_0\to1\)</span> be an exact sequence of discrete groups,
+where <span class="math inline">\(L\)</span> is free of finite rank at least two. If conjugation by <span class="math inline">\(H\)</span>
+acts through an <span class="math inline">\(r\)</span>-group on <span class="math inline">\(L/[L,L]L^r\)</span>, the natural continuous map
+<span class="math inline">\(L^{(r)}\to H^{(r)}\)</span> is injective. Every prescribed finite <span class="math inline">\(r\)</span>-quotient
+of <span class="math inline">\(L\)</span> is consequently dominated by the restriction of a finite
+<span class="math inline">\(r\)</span>-quotient of <span class="math inline">\(H\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0069.025">Lemma 4.2</a>, <a href="#WB-0069.022">Theorem D</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 4.1 [E:ANABELIAN_A1:A.2]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Lemma 4.1 [E:ANABELIAN_A1_SUCCESSOR:A.2]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Complete Frattini, Magnus-centre, action-extension and finite-quotient domination proof. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(L_r=L^{(r)}\)</span>. Its iterated Frattini subgroups are open and
+characteristic, and they are cofinal: their images eventually vanish in
+each finite <span class="math inline">\(r\)</span>-quotient. For a finite <span class="math inline">\(r\)</span>-group <span class="math inline">\(Q\)</span>, the kernel of
+<span class="math inline">\(\Aut(Q)\to\Aut(Q/\Phi(Q))\)</span> is an <span class="math inline">\(r\)</span>-group. Indeed, it acts freely
+on the <span class="math inline">\(|\Phi(Q)|^d\)</span> ordered lifts of a fixed basis of <span class="math inline">\(Q/\Phi(Q)\)</span>,
+and every such lift generates <span class="math inline">\(Q\)</span>. Passing to characteristic finite
+quotients proves that the kernel of
+<span class="math display">\[\Aut(L_r)\longrightarrow\Aut(L_r/\Phi(L_r))\]</span>
+is pro-<span class="math inline">\(r\)</span>. Thus the closure of the conjugation image of <span class="math inline">\(H\)</span> in the
+profinite group <span class="math inline">\(\Aut(L_r)\)</span> is pro-<span class="math inline">\(r\)</span>. The action extends continuously
+to <span class="math inline">\(H^{(r)}\)</span>.</p>
+<p>For completeness, <span class="math inline">\(L_r\)</span> has trivial centre. The Magnus map sends its
+free generators to <span class="math inline">\(1+X_i\)</span> in the units of the noncommutative formal
+power-series algebra <span class="math inline">\(\F_r\langle\!\langle X_1,\ldots,X_d\rangle\!\rangle\)</span>.
+It is injective: for each finite <span class="math inline">\(r\)</span>-quotient <span class="math inline">\(Q\)</span> of <span class="math inline">\(L_r\)</span>, substitution
+<span class="math inline">\(X_i\mapsto q_i-1\)</span> is defined because the augmentation ideal of
+<span class="math inline">\(\F_r[Q]\)</span> is nilpotent, and it recovers the quotient map to <span class="math inline">\(Q\)</span>.
+Nilpotence follows by induction on <span class="math inline">\(|Q|\)</span>, using a central subgroup of
+order <span class="math inline">\(r\)</span> and <span class="math inline">\((z-1)^r=0\)</span>. A power series commuting with both <span class="math inline">\(X_1\)</span>
+and <span class="math inline">\(X_2\)</span> is scalar. To see this, compare homogeneous terms: a
+homogeneous polynomial commuting with <span class="math inline">\(X_1\)</span> has only the monomial
+<span class="math inline">\(X_1^n\)</span>, by comparing initial and terminal letters successively; then
+commutation with <span class="math inline">\(X_2\)</span> eliminates every positive-degree term. A central
+Magnus unit of augmentation one is therefore one.</p>
+<p>The composite <span class="math inline">\(L_r\to H^{(r)}\to\Aut(L_r)\)</span> is the inner action,
+so it is injective. A continuous injective map from a compact group
+into a Hausdorff profinite group is a closed embedding. Given an open
+normal subgroup <span class="math inline">\(W\)</span> of <span class="math inline">\(L_r\)</span>, there is an open normal subgroup <span class="math inline">\(N\)</span> of
+<span class="math inline">\(H^{(r)}\)</span> with <span class="math inline">\(N\cap L_r\subset W\)</span>: use the induced topology and
+then take the finite normal core of an open neighbourhood. The quotient
+<span class="math inline">\(H^{(r)}/N\)</span> gives the stated domination.</p>
+<p class="qed">□</p></div>
+<p>For a finite quotient <span class="math inline">\(A\)</span> of <span class="math inline">\(\Delta\)</span> let <span class="math inline">\(a:C_A\to C\)</span> be the corresponding connected Galois cover, and put
+<span class="math display">\[Y_A=(C_A\times C_A)-(a\times a)^{-1}(\operatorname{diag}C)=(C_A\times C_A)-\bigsqcup_{\sigma\in A}\operatorname{graph}(\sigma).\]</span>
+It is a connected Galois cover of <span class="math inline">\((C\times C)-\operatorname{diag}C\)</span> with group <span class="math inline">\(A\times A\)</span>. Choose a point <span class="math inline">\(P_A\)</span> of <span class="math inline">\(C_A\)</span> above <span class="math inline">\(P\)</span>; the fibre of <span class="math inline">\(\pr_2:Y_A\to C_A\)</span> over <span class="math inline">\(P_A\)</span> is <span class="math inline">\(V_A=C_A-a^{-1}(P)\)</span>. Put <span class="math inline">\(L_A=\pi_1(V_A)\)</span>, the kernel of <span class="math inline">\(\Lambda\to A\)</span>, and
+<span class="math inline">\(H_A=\pi_1(Y_A)\)</span>, the kernel of <span class="math inline">\(\Gamma\to A\times A\)</span>. Then <span class="math inline">\(L_A\)</span> is the inverse image of <span class="math inline">\(H_A\)</span> in <span class="math inline">\(\Lambda\)</span>. Let <span class="math inline">\(K_A\)</span> be the kernel of <span class="math inline">\(\pr_2:H_A\to\pi_1(C_A)\)</span>.</p>
+<article class="stmt lemma" id="WB-0069.025"><p class="sh"><a class="num" href="#WB-0069.025">Lemma 4.2</a> <span class="ttl">(Labelled families)</span>. <a class="tag" href="../../t/WB-0069.025/index.html" title="permanent address of this statement">WB-0069.025</a></p><div class="st it">
+<p>The map <span class="math inline">\(L_A^{(r)}\to H_A^{(r)}\)</span> is injective, and <span class="math inline">\(L_A\to K_A^{(r)}\)</span> is surjective.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.006">Lemma 4.1</a>. <b>Used by:</b> <a href="#WB-0069.007">Proposition 4.3</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 4.2] Followed against <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga1/XIII/#4.1">SGA 1 XIII 4.1</a> and <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga1/XIII/#4.4">4.4</a> (surjectivity) and against the lifting of the etale Galois cover (IX 1.10), also when the group has order divisible by p.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+We begin with the second assertion. The morphism <span class="math inline">\(\pr_2:Y_A\to C_A\)</span> is the complement of a divisor with normal crossings relative to <span class="math inline">\(C_A\)</span> in a smooth projective morphism with geometrically connected fibres. By <a href="#bib-SGA1">Grothendieck and Raynaud (2003, Exposé XIII, Proposition 4.1 and Exemples 4.4)</a>, applied to the set of primes <span class="math inline">\(\{r\}\)</span>,
+the sequence <span class="math inline">\(L_A^{(r)}\to H_A/\ker(K_A\to K_A^{(r)})\to\pi_1(C_A)\to1\)</span> is exact.</p>
+<p>For the first assertion we lift to characteristic zero. <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga1/III/#7.3">SGA 1, Exposé III, Théorème 7.3</a> and Corollaire 7.4, gives a smooth projective curve <span class="math inline">\(\mathcal C\)</span> over the Witt ring of <span class="math inline">\(\Omega\)</span> with special fibre <span class="math inline">\(C\)</span>. By
+<a href="#bib-SGA1">Grothendieck and Raynaud (2003, Exposé IX, Théorème 1.10)</a> the cover <span class="math inline">\(C_A\to C\)</span> lifts uniquely to a finite étale Galois cover <span class="math inline">\(\mathcal C_A\to\mathcal C\)</span> with group <span class="math inline">\(A\)</span>, and by smoothness <span class="math inline">\(P_A\)</span> lifts to a section. The group <span class="math inline">\(A\)</span> acts freely on the geometric fibres of <span class="math inline">\(\mathcal C_A\)</span>. Hence the graphs of its elements are disjoint
+sections of the first projection, and
+<span class="math display">\[\Bigl(\mathcal C_A\times\mathcal C_A,\ \bigsqcup_{\sigma\in A}\operatorname{graph}(\sigma)\Bigr),\qquad
+ (\mathcal C_A,\ A\text{-orbit of the section})\]</span>
+are smooth proper schemes with a smooth relative divisor; the second is the fibre of the first over the section. By <a href="#bib-SGA1">Grothendieck and Raynaud (2003, Exposé XIII, Corollaire 2.9 and 2.10)</a> the maximal pro-<span class="math inline">\(r\)</span> quotients of the fundamental groups of the complements in the
+special fibre and in the geometric generic fibre are identified by specialization, compatibly with the inclusion of the fibre, because <span class="math inline">\(r\ne p\)</span>. The same corollary shows that these quotients do not change under an extension of algebraically closed fields. Everything is defined over a countable subfield of the geometric generic point, which embeds into <span class="math inline">\(\mathbf C\)</span>, so
+we may compute over <span class="math inline">\(\mathbf C\)</span>, with the pro-<span class="math inline">\(r\)</span> completions of topological fundamental groups.</p>
+<p>There <span class="math inline">\(Y_A\to C_A\)</span> is a topological fibration and <span class="math inline">\(\pi_2(C_A)=0\)</span>, so that there is an exact sequence of discrete groups
+<span class="math display">\[1\to L\to H\to\pi_1^{\mathrm{top}}(C_A)\to1 ,\qquad L=\pi_1^{\mathrm{top}}(V_A),\quad H=\pi_1^{\mathrm{top}}(Y_A).\]</span>
+The group <span class="math inline">\(L\)</span> is free of rank <span class="math inline">\(2g(C_A)+|A|-1\geq2\)</span>. In
+<span class="math inline">\(H_1(V_A,\F_r)\)</span> the boundary classes span a subspace <span class="math inline">\(W\)</span>, and there is
+an exact sequence
+<span class="math display">\[0\to W\to H_1(V_A,\F_r)\to H_1(C_A,\F_r)\to0.\]</span>
+Monodromy acts trivially on <span class="math inline">\(W\)</span>, because the punctures of the fibres of <span class="math inline">\(Y_A\to C_A\)</span> are the points of the graphs, so that they are
+labelled by <span class="math inline">\(A\)</span>. It acts trivially on the quotient, because the
+compactified family is the product <span class="math inline">\(C_A\times C_A\to C_A\)</span>. Choosing any
+vector-space splitting shows that its image is contained in the additive
+<span class="math inline">\(r\)</span>-group <span class="math inline">\(\Hom_{\F_r}(H_1(C_A,\F_r),W)\)</span>. This does not require
+<span class="math inline">\(r\nmid|A|\)</span>. By Lemma <a class="ref" href="#WB-0069.006">4.1</a>, <span class="math inline">\(L^{(r)}\to H^{(r)}\)</span> is injective.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0069.007"><p class="sh"><a class="num" href="#WB-0069.007">Proposition 4.3</a> <span class="ttl">(Exactness with a single-prime cusp kernel)</span>. <a class="tag" href="../../t/WB-0069.007/index.html" title="permanent address of this statement">WB-0069.007</a></p><div class="st it">
+<p>The induced sequence
+<span class="math display">\[1\longrightarrow F_{\crr}\longrightarrow E_{\crr}
+       \xrightarrow{\pr_2}\Delta\longrightarrow1\]</span>
+is exact. Every finite quotient of <span class="math inline">\(F_{\crr}\)</span> is dominated on the
+fibre by a finite quotient of <span class="math inline">\(E_{\crr}\)</span> which has a normal <span class="math inline">\(r\)</span>-subgroup
+with quotient <span class="math inline">\(A\times A\)</span>, for a finite quotient <span class="math inline">\(A\)</span> of
+<span class="math inline">\(\Delta\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.025">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0069.008">Proposition 4.4</a>, <a href="#WB-0069.009">Proposition 4.5</a>, <a href="#WB-0069.013">Proposition 6.1</a>. <b>Supersedes:</b> version 1 (Proposition 4.2): sets that do not contain p. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 4 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 4.2 [E:ANABELIAN_A1:A.3]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 4.2 [E:ANABELIAN_A1_SUCCESSOR:A.3]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Full single-prime cusp relative exactness, finite A×A normal core; no full mixed-prime fibre injection. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp_relative_blind worker: [Proposition 4.2 [E:ANABELIAN_A1:A.3]] Outcome: PASS from formal statements alone, without any project proof exposure. R/R+: full relative exactness and finite quotient domination; independent central-extension/surface-cover proof, with the r-subnormal core justified. Main point-separation theorem not proved by this record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_relative_cr_derivation.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 4.2 [E:ANABELIAN_A1:A.5]] Outcome: Recorded activity: primary-source statement and scope comparison. Post-freeze canonical mapping of PAPER:04_charp:credit_sources. PASS: Mochizuki AMS-TeX Theorem3.10/published Theorem3.1 and ST Theorem2.6 match known transport; exact group definitions, full-fibre discrepancy and all 2014 comments read. No full-p-prime fibre theorem inferred. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 4.2] Followed line by line: the graphs of the deck transformations, the monodromy on first homology, the normal core, the detection of every finite quotient.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 4.3] Followed line by line for sets that contain p: injectivity by the normal core; the image by comparing the images of the kernel of the second projection and of the fibre group, and the vanishing of r-quotients of the kernel of pi_1(C) onto its pro-Sigma quotient.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(q:F_{\crr}\twoheadrightarrow Q\)</span> be continuous with <span class="math inline">\(Q\)</span> finite.
+The image <span class="math inline">\(R\)</span> of <span class="math inline">\(K_\Lambda\)</span> is a normal <span class="math inline">\(r\)</span>-subgroup, and
+<span class="math inline">\(A=Q/R\)</span> is a quotient of <span class="math inline">\(\Delta\)</span>. Then <span class="math inline">\(q(L_A)=R\)</span>, so that <span class="math inline">\(q\)</span> on <span class="math inline">\(L_A\)</span> factors through <span class="math inline">\(L_A^{(r)}\)</span>. By Lemma <a class="ref" href="#WB-0069.025">4.2</a> there is an open normal subgroup <span class="math inline">\(J\)</span> of <span class="math inline">\(H_A\)</span> such that <span class="math inline">\(H_A/J\)</span> is
+an <span class="math inline">\(r\)</span>-group and every element of <span class="math inline">\(L_A\)</span> that maps into <span class="math inline">\(J\)</span> lies in the kernel of <span class="math inline">\(q\)</span>. Take
+<span class="math display">\[J^*=\bigcap_{\gamma\in\Gamma/H_A}\gamma J\gamma^{-1}.\]</span>
+This is a finite intersection since <span class="math inline">\(J\)</span> is normal in <span class="math inline">\(H_A\)</span>. The group
+<span class="math inline">\(H_A/J^*\)</span> embeds in a finite product of <span class="math inline">\(r\)</span>-groups. Consequently
+<span class="math inline">\(\Gamma/J^*\)</span> is a finite group, an extension of <span class="math inline">\(A\times A\)</span>
+by an <span class="math inline">\(r\)</span>-group. Since <span class="math inline">\(K_\Gamma\subset H_A\)</span>, the image of <span class="math inline">\(K_\Gamma\)</span> in <span class="math inline">\(\Gamma/J^*\)</span> is an <span class="math inline">\(r\)</span>-group, so <span class="math inline">\(\Gamma/J^*\)</span> is a quotient of <span class="math inline">\(E_{\crr}\)</span>. An element of
+<span class="math inline">\(\Lambda\)</span> whose image lies in <span class="math inline">\(J^*\subset H_A\)</span> belongs to <span class="math inline">\(L_A\)</span> and to the kernel of <span class="math inline">\(q\)</span>. This proves that <span class="math inline">\(F_{\crr}\to E_{\crr}\)</span> is injective, with the stated domination.</p>
+<p>It remains to determine the image. Let <span class="math inline">\(T\)</span> be the kernel of <span class="math inline">\(\pr_2:\Gamma\to\pi_1(C)\)</span>, let <span class="math inline">\(\Gamma\to G\)</span> be a finite quotient of <span class="math inline">\(E_{\crr}\)</span>, and let <span class="math inline">\(R\)</span> be the image of <span class="math inline">\(K_\Gamma\)</span>, an <span class="math inline">\(r\)</span>-group. The quotient <span class="math inline">\(G/R\)</span> of <span class="math inline">\(\Delta\times\Delta\)</span> is dominated by <span class="math inline">\(A\times A\)</span> for a finite quotient <span class="math inline">\(A\)</span> of <span class="math inline">\(\Delta\)</span>. Replacing
+<span class="math inline">\(G\)</span> by the image of <span class="math inline">\(\Gamma\)</span> in <span class="math inline">\(G\times(A\times A)\)</span>, we may assume that <span class="math inline">\(G/R=A\times A\)</span>; then <span class="math inline">\(R\)</span> is the image of <span class="math inline">\(H_A\)</span>. One has <span class="math inline">\(T\cap H_A=K_A\)</span>, and the image of <span class="math inline">\(T\)</span> in <span class="math inline">\(A\times A\)</span> is <span class="math inline">\(A\times1\)</span>, which is also the image of
+<span class="math inline">\(\Lambda\subset T\)</span>. Hence every element of <span class="math inline">\(T\)</span> is the product of an element of the image of <span class="math inline">\(\Lambda\)</span> and one of <span class="math inline">\(K_A\)</span>. The map <span class="math inline">\(K_A\to R\)</span> factors through <span class="math inline">\(K_A^{(r)}\)</span>, so by Lemma <a class="ref" href="#WB-0069.025">4.2</a> the image of <span class="math inline">\(K_A\)</span> in <span class="math inline">\(G\)</span> is the image of <span class="math inline">\(L_A\)</span>. Therefore <span class="math inline">\(T\)</span> and <span class="math inline">\(\Lambda\)</span> have the same image in
+<span class="math inline">\(G\)</span>. Passing to the limit, <span class="math inline">\(F_{\crr}\)</span> and <span class="math inline">\(T\)</span> have the same image in <span class="math inline">\(E_{\crr}\)</span>; it is normal, and the quotient <span class="math inline">\(E_{\crr}/F_{\crr}\)</span> is a quotient of <span class="math inline">\(\Gamma/T=\pi_1(C)\)</span>, which maps onto <span class="math inline">\(\Delta\)</span>. The kernel <span class="math inline">\(B\)</span> of <span class="math inline">\(E_{\crr}/F_{\crr}\to\Delta\)</span> is a quotient of <span class="math inline">\(M=\ker(\pi_1(C)\to\Delta)\)</span>. It is also
+a quotient of <span class="math inline">\(K_\Gamma^{(r)}\)</span>, because the first projection maps <span class="math inline">\(F_{\crr}\)</span> onto <span class="math inline">\(\Delta\)</span>. But <span class="math inline">\(M\)</span> has no nontrivial finite <span class="math inline">\(r\)</span>-quotient: the kernel <span class="math inline">\(M_0\)</span> of <span class="math inline">\(M\to M^{(r)}\)</span> is normal in <span class="math inline">\(\pi_1(C)\)</span>, and <span class="math inline">\(\pi_1(C)/M_0\)</span> is an extension of <span class="math inline">\(\Delta\)</span> by a pro-<span class="math inline">\(r\)</span> group, hence a pro-<span class="math inline">\(\Sigma\)</span> group, so that <span class="math inline">\(M_0=M\)</span> by the definition of <span class="math inline">\(\Delta\)</span>. Hence <span class="math inline">\(B=1\)</span>.</p>
+<p class="qed">□</p></div>
+<p>Now let <span class="math inline">\(C\)</span> be a proper hyperbolic curve over a finite field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p\)</span>, and <span class="math inline">\(P\in C(k)\)</span>. With the groups <span class="math inline">\(K_\Lambda\)</span>, <span class="math inline">\(K_\Gamma\)</span> of <span class="math inline">\(C_{\bar k}\)</span>, put
+<span class="math display">\[\Pi_{C-P,\crr}=\pi_1(C-P)/\ker\bigl(K_\Lambda\to K_\Lambda^{(r)}\bigr),\qquad
+ \mathcal E_{\crr}=\pi_1\bigl((C\times C)-\operatorname{diag}C\bigr)/\ker\bigl(K_\Gamma\to K_\Gamma^{(r)}\bigr).\]</span>
+They are extensions of <span class="math inline">\(G_k\)</span> by <span class="math inline">\(F_{\crr}\)</span> and by <span class="math inline">\(E_{\crr}\)</span>, and <span class="math inline">\(\mathcal E_{\crr}\)</span> maps onto <span class="math inline">\(\Pi_C^\Sigma\times_{G_k}\Pi_C^\Sigma\)</span> with kernel <span class="math inline">\(K_\Gamma^{(r)}\)</span>.</p>
+<article class="stmt proposition" id="WB-0069.008"><p class="sh"><a class="num" href="#WB-0069.008">Proposition 4.4</a> <span class="ttl">(The arithmetic fibre)</span>. <a class="tag" href="../../t/WB-0069.008/index.html" title="permanent address of this statement">WB-0069.008</a></p><div class="st it">
+<p>The group <span class="math inline">\(\Pi_{C-P,\crr}\)</span> is the inverse image of a chosen point section
+<span class="math inline">\(s_P(G_k)\)</span> under the second projection <span class="math inline">\(\mathcal E_{\crr}\to\Pi_C^\Sigma\)</span>. The comparison is over the identity of the whole <span class="math inline">\(G_k\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.007">Proposition 4.3</a>. <b>Used by:</b> <a href="#WB-0069.009">Proposition 4.5</a>. <b>Supersedes:</b> version 1 (Proposition 4.3): sets that do not contain p. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 4.3 [E:ANABELIAN_A1:A.4]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 4.3 [E:ANABELIAN_A1_SUCCESSOR:A.4]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Pointed-curve lift, tame proper-pair specialization and whole-G_k arithmetic comparison. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp_relative_blind worker: [Proposition 4.3 [E:ANABELIAN_A1:A.4]] Outcome: PASS from formal statements alone, without any project proof exposure. Geometric prime-to-characteristic comparison and actual arithmetic inverse-image identification retaining whole G_k. Main point-separation theorem not proved by this record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_relative_cr_derivation.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The fibre <span class="math inline">\(C-P\)</span> induces a map of extensions
+<span class="math inline">\(\Pi_{C-P,\crr}\to
+ \mathcal E_{\crr}\times_{\Pi_C^\Sigma,s_P}G_k\)</span>.
+On geometric kernels it is the isomorphism of
+Proposition <a class="ref" href="#WB-0069.007">4.3</a>, and on arithmetic quotients it is the identity
+of <span class="math inline">\(G_k\)</span>. Injectivity and surjectivity follow by the elementary
+comparison of short exact sequences. Since <span class="math inline">\(s_P\)</span> is injective, the
+right-hand group identifies with <span class="math inline">\(\pr_2^{-1}(s_P(G_k))\)</span>.
+Paths give exactly geometric inner conjugacy, not a change of the
+arithmetic quotient.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0069.009"><p class="sh"><a class="num" href="#WB-0069.009">Proposition 4.5</a> <span class="ttl">(The diagonal boundary and cusp transport)</span>. <a class="tag" href="../../t/WB-0069.009/index.html" title="permanent address of this statement">WB-0069.009</a></p><div class="st it">
+<p>In the arithmetic situation of Proposition <a class="ref" href="#WB-0069.008">4.4</a>, the image
+<span class="math inline">\(\mathcal D\subset\mathcal E_{\crr}\)</span> of the fundamental group of a fixed diagonal boundary component fits into an
+exact sequence
+<span class="math display">\[1\to\Z_r(1)\to\mathcal D\to\Pi_C^\Sigma\to1,\]</span>
+and maps diagonally to <span class="math inline">\(\Pi_C^\Sigma\times_{G_k}\Pi_C^\Sigma\)</span>. With paths chosen
+through this boundary, the cusp subgroup of <span class="math inline">\(\Pi_{C-P,\crr}\)</span> is
+<span class="math inline">\(\mathcal D\cap\pr_2^{-1}(s_P(G_k))\)</span>.
+If the sections of <span class="math inline">\(P,Q\in C(k)\)</span> in <span class="math inline">\(\Pi_C^\Sigma\)</span> are geometrically conjugate, there is an isomorphism <span class="math inline">\(\Pi_{C-P,\crr}\simeq\Pi_{C-Q,\crr}\)</span>
+over the identity of <span class="math inline">\(\Pi_C^\Sigma\)</span> that carries the cusp subgroup to a geometric
+conjugate of the other cusp subgroup.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.007">Proposition 4.3</a>, <a href="#WB-0069.008">Proposition 4.4</a>. <b>Used by:</b> <a href="#WB-0069.021">Theorem A</a>. <b>Supersedes:</b> version 1 (Proposition 4.4): sets that do not contain p. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 4 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 4.4 [E:ANABELIAN_A1:A.5]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 4.4 [E:ANABELIAN_A1_SUCCESSOR:A.5]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Root-gerbe boundary, Heisenberg inertia, transverse cusp comparison and two-conjugation transport. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp_relative_blind worker: [Proposition 4.4 [E:ANABELIAN_A1:A.5]] Outcome: PASS from formal statements alone, without any project proof exposure. T: actual marked cusp transport over identity proper arithmetic group; coordinate(1,delta) lift and faithful Z_r(1) inertia. Established transport conclusion independently derived; Mochizuki credit retained. Main point-separation theorem not proved by this record. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_blind_relative_cr_derivation.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 4.4 [E:ANABELIAN_A1:A.5]] Outcome: Recorded activity: primary-source statement and scope comparison. Post-freeze canonical mapping of PAPER:04_charp:credit_sources. PASS: Mochizuki AMS-TeX Theorem3.10/published Theorem3.1 and ST Theorem2.6 match known transport; exact group definitions, full-fibre discrepancy and all 2014 comments read. No full-p-prime fibre theorem inferred. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 4.4 [E:ANABELIAN_A1_SUCCESSOR:A.5]] Outcome: Recorded activity: exposed revision check: known transport and explicit boundary model. PASS at revised printed scope: short root-gerbe/right-exact-inertia, Heisenberg/relative-injection and transverse-fibre argument; final transport is cited known theorem applied to identity. No novelty or independent-reproof credit for transport. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_credit_revision_20261130.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 4.4] The direct proof of the cusp transport was written here: conjugation by an element of the relative configuration group (no use of Mochizuki&#x27;s theorem).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(D=\operatorname{diag}C\subset X=C\times C\)</span>. The covers that correspond to finite quotients of <span class="math inline">\(\mathcal E_{\crr}\)</span> have inertia of <span class="math inline">\(r\)</span>-power order along <span class="math inline">\(D\)</span>. Tame Kummer charts
+extend each of them to the root stack of some order <span class="math inline">\(r^a\)</span> along <span class="math inline">\(D\)</span>
+(<a href="#bib-SGA1">Grothendieck and Raynaud, 2003</a>, Exposé XIII, Proposition 5.2, pp. 315–316).
+The boundary of this root stack is the gerbe of <span class="math inline">\(r^a\)</span>-th roots of <span class="math inline">\(\mathcal O_X(D)|_D\)</span>.
+Its covers with trivial stabilizer action descend to
+<span class="math inline">\(D\)</span>, so its fundamental group has kernel equal to the image of
+<span class="math inline">\(\mu_{r^a}\)</span>. The transition maps are onto on this image and the identity
+on the base. In the inverse limit one obtains a group <span class="math inline">\(\mathcal T\)</span> and a right exact sequence
+<span class="math inline">\(\Z_r(1)\to\mathcal T\to\pi_1(C)\to1\)</span>, a homomorphism <span class="math inline">\(\mathcal T\to\mathcal E_{\crr}\)</span> with image <span class="math inline">\(\mathcal D\)</span>, and the composite of this homomorphism with the projection to the product is the diagonal of <span class="math inline">\(\pi_1(C)\to\Pi_C^\Sigma\)</span>.
+The kernel of <span class="math inline">\(\mathcal D\to\Pi_C^\Sigma\)</span> lies in the pro-<span class="math inline">\(r\)</span> group <span class="math inline">\(K_\Gamma^{(r)}\)</span>. It contains the image of <span class="math inline">\(\Z_r(1)\)</span>, and its quotient by this image is a quotient of <span class="math inline">\(\ker(\pi_1(C)\to\Pi_C^\Sigma)\)</span>, which has no nontrivial finite <span class="math inline">\(r\)</span>-quotient by the end of the proof of Proposition <a class="ref" href="#WB-0069.007">4.3</a>. Hence this
+kernel is the image of inertia, a quotient of <span class="math inline">\(\Z_r(1)\)</span>. The quotient is the full <span class="math inline">\(\Z_r(1)\)</span>: the maximal pro-<span class="math inline">\(r\)</span> quotient of <span class="math inline">\(\pi_1((C-P)_{\bar k})\)</span>, which is a quotient of <span class="math inline">\(F_{\crr}\)</span>, is free, with boundary loop equal to the product
+of the handle commutators (<a href="#bib-SGA1">Grothendieck and Raynaud, 2003</a>, Exposé XIII, Corollaire 2.12). Send one handle pair to
+<span class="math inline">\(1+e_{12},1+e_{23}\)</span> and all other handles to one; then
+<span class="math display">\[[1+e_{12},1+e_{23}]=1+e_{13},\qquad
+ (1+e_{13})^a=1+a e_{13}\quad(a\in\Z_r).\]</span>
+Thus the boundary commutator has full <span class="math inline">\(r\)</span>-adic order, including when
+<span class="math inline">\(r=2\)</span>, and Proposition <a class="ref" href="#WB-0069.007">4.3</a> preserves it in <span class="math inline">\(E_{\crr}\)</span>. The transverse fibre meets the diagonal with multiplicity
+one, so the local Kummer chart identifies its cusp inertia with this
+inertia and induces the identity on <span class="math inline">\(G_k\)</span>. Comparing the two exact
+sequences identifies its cusp group with the stated inverse image.</p>
+<p>For the final assertion, let <span class="math inline">\(s_Q=\delta s_P\delta^{-1}\)</span> with <span class="math inline">\(\delta\in\Delta_C^\Sigma\)</span>.
+By the exact sequence of <span class="math inline">\(\mathcal D\)</span> there is a geometric element
+<span class="math inline">\(d\in\mathcal D\)</span> with <span class="math inline">\(\pr_1(d)=\pr_2(d)=\delta\)</span>. The kernel <span class="math inline">\(F_{\crr}\)</span>
+of <span class="math inline">\(\pr_2\)</span> on <span class="math inline">\(E_{\crr}\)</span> maps onto <span class="math inline">\(\Delta_C^\Sigma\)</span> under <span class="math inline">\(\pr_1\)</span>;
+choose <span class="math inline">\(e\in F_{\crr}\)</span> with <span class="math inline">\(\pr_1(e)=\delta^{-1}\)</span>. Since
+<span class="math inline">\(\pr_2(ed)=\delta\)</span> and <span class="math inline">\(\pr_1(ed)=1\)</span>, conjugation by <span class="math inline">\(ed\)</span> carries
+<span class="math inline">\(\pr_2^{-1}(s_P(G_k))\)</span> onto <span class="math inline">\(\pr_2^{-1}(s_Q(G_k))\)</span> and induces the
+identity on <span class="math inline">\(\Pi_C^\Sigma\)</span> through <span class="math inline">\(\pr_1\)</span>, and on <span class="math inline">\(G_k\)</span>. The element
+<span class="math inline">\(d\)</span> normalizes <span class="math inline">\(\mathcal D\)</span>, so conjugation by <span class="math inline">\(d\)</span> carries the cusp
+subgroup <span class="math inline">\(\mathcal D\cap\pr_2^{-1}(s_P(G_k))\)</span> to
+<span class="math inline">\(\mathcal D\cap\pr_2^{-1}(s_Q(G_k))\)</span>; and <span class="math inline">\(e\)</span> lies in the geometric
+subgroup of <span class="math inline">\(\pr_2^{-1}(s_Q(G_k))\)</span>, so that conjugation by it replaces
+the latter cusp subgroup by a geometric conjugate.
+Proposition <a class="ref" href="#WB-0069.008">4.4</a> identifies the two inverse images
+with the cuspidally pro-<span class="math inline">\(r\)</span> punctured groups over <span class="math inline">\(\Pi_C^\Sigma\)</span>. For the sets of primes considered there, the isomorphism is a case of <a href="#bib-Mochizuki2007">Mochizuki (2007, Theorem 3.10, AMS-TeX version; published Theorem 3.1)</a> and <a href="#bib-SaidiTamagawa2009">Saïdi and Tamagawa (2009, Theorem 2.6)</a>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Finite covers, compactification, and point recognition</h2>
+<p>We now recover point sections from the punctured arithmetic group by
+comparing all its finite covers. Let <span class="math inline">\(C/k\)</span> be a proper hyperbolic curve over a finite field of characteristic <span class="math inline">\(p\)</span>, and <span class="math inline">\(r\in\Sigma\)</span> with <span class="math inline">\(r\ne p\)</span>. For <span class="math inline">\(P\in C(k)\)</span> write
+<span class="math inline">\(G_P=\Pi_{C-P,\crr}\)</span>, the <em>cuspidally pro-<span class="math inline">\(r\)</span> group</em>. With
+<span class="math display">\[K_P=\ker\bigl(\pi_1((C-P)_{\bar k})\longrightarrow\Delta_C^\Sigma\bigr),\qquad
+ N_P=\ker\bigl(K_P\longrightarrow K_P^{(r)}\bigr)\]</span>
+it is <span class="math inline">\(\pi_1(C-P)/N_P\)</span>. It maps to <span class="math inline">\(\Pi_C^\Sigma\)</span> with pro-<span class="math inline">\(r\)</span>
+kernel and keeps the whole arithmetic quotient. For a finite extension <span class="math inline">\(L/k\)</span>, let <span class="math inline">\((G_P)_L\)</span> be the inverse image of <span class="math inline">\(G_L\)</span>. A cusp subgroup
+means the image of the decomposition group at the missing point
+on the normalization of a cover; its geometric subgroup is inertia.
+All cusp conjugacies below are geometric conjugacies.</p>
+<article class="stmt lemma" id="WB-0069.010"><p class="sh"><a class="num" href="#WB-0069.010">Lemma 5.1</a> <span class="ttl">(Open subgroups at the cusp prime)</span>. <a class="tag" href="../../t/WB-0069.010/index.html" title="permanent address of this statement">WB-0069.010</a></p><div class="st it">
+<p>Let <span class="math inline">\(F\)</span> be profinite, <span class="math inline">\(K\triangleleft F\)</span> closed, <span class="math inline">\(r\)</span> prime, and
+<span class="math inline">\(N=\ker(K\to K^{(r)})\)</span>. For every open <span class="math inline">\(I\le F\)</span> containing <span class="math inline">\(N\)</span>, the
+continuous quotient map induces a natural isomorphism
+<span class="math inline">\(I^{(r)}\simeq(I/N)^{(r)}\)</span>. No restriction on <span class="math inline">\([F:I]\)</span> is imposed.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0069.011">Proposition 5.2</a>, <a href="#WB-0069.012">Proposition 5.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 5.1 [E:ANABELIAN_A1:A.14]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Lemma 5.1 [E:ANABELIAN_A1_SUCCESSOR:A.14]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Same-prime open-subgroup lemma, arbitrary index; duplicated opening removed but both finite cores preserved. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The subgroup <span class="math inline">\(N\)</span> is characteristic in <span class="math inline">\(K\)</span>, hence normal in <span class="math inline">\(F\)</span>.
+Let <span class="math inline">\(J\triangleleft I\)</span> be open with <span class="math inline">\(I/J\)</span> a finite <span class="math inline">\(r\)</span>-group.
+Put <span class="math inline">\(I_0=\operatorname{core}_F(I)\)</span> and <span class="math inline">\(J_0=J\cap I_0\)</span>.
+Then <span class="math inline">\(I_0\)</span> is open normal in <span class="math inline">\(F\)</span> and contains <span class="math inline">\(N\)</span>, while
+<span class="math inline">\(J_0\triangleleft I_0\)</span> and <span class="math inline">\(I_0/J_0\)</span> is an <span class="math inline">\(r\)</span>-group.
+Let <span class="math inline">\(M=\operatorname{core}_F(J_0)\)</span>. Only finitely many conjugates
+occur because <span class="math inline">\(J_0\)</span> is open. As <span class="math inline">\(I_0\)</span> is normal in <span class="math inline">\(F\)</span>,
+<span class="math inline">\(I_0/M\)</span> embeds in the product of the conjugates of <span class="math inline">\(I_0/J_0\)</span>,
+so it is an <span class="math inline">\(r\)</span>-group.</p>
+<p>The image of <span class="math inline">\(K\)</span> in <span class="math inline">\(F/I_0\)</span> is an <span class="math inline">\(r\)</span>-group, because
+<span class="math inline">\(N\subset I_0\)</span> and <span class="math inline">\(K/N\)</span> is pro-<span class="math inline">\(r\)</span>. Its image in <span class="math inline">\(F/M\)</span> is
+an extension of this group by a subgroup of <span class="math inline">\(I_0/M\)</span>, and is
+therefore again an <span class="math inline">\(r\)</span>-group. The defining property of <span class="math inline">\(N\)</span>
+implies that <span class="math inline">\(K\to F/M\)</span> kills <span class="math inline">\(N\)</span>. Thus
+<span class="math inline">\(N\subset M\subset J_0\subset J\)</span>.
+Every finite <span class="math inline">\(r\)</span>-quotient of <span class="math inline">\(I\)</span> kills <span class="math inline">\(N\)</span>, which proves the
+assertion with its natural quotient map.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0069.011"><p class="sh"><a class="num" href="#WB-0069.011">Proposition 5.2</a> <span class="ttl">(Compactification and Frobenius at every open level)</span>. <a class="tag" href="../../t/WB-0069.011/index.html" title="permanent address of this statement">WB-0069.011</a></p><div class="st it">
+<p>Put <span class="math inline">\(U=C-P\)</span> and <span class="math inline">\(F=\pi_1(U_{\bar k})\)</span>. For every open subgroup <span class="math inline">\(I\le F\)</span> containing <span class="math inline">\(N_P\)</span>, let <span class="math inline">\(V\)</span> be the
+corresponding connected geometric cover of <span class="math inline">\(U_{\bar k}\)</span> and let <span class="math inline">\(\bar V\)</span>
+be its smooth compactification. If <span class="math inline">\(T_I\)</span> is the closed normal
+subgroup of <span class="math inline">\(I/N_P\)</span> generated by all its cusp inertia images, then
+the covering and compactification maps induce an isomorphism
+<span class="math display">\[((I/N_P)/T_I)^{(r)}\simeq\pi_1(\bar V)^{(r)}.\]</span>
+This isomorphism is compatible with every arithmetic outer action
+preserving the cover. Consequently, a cusp-preserving isomorphism <span class="math inline">\(G_P\simeq G_Q\)</span> over <span class="math inline">\(G_k\)</span> preserves the
+integral Frobenius polynomial and the point counts of every pair
+of corresponding open covers, over every finite constant extension.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.010">Lemma 5.1</a>. <b>Used by:</b> <a href="#WB-0069.012">Proposition 5.3</a>. <b>Supersedes:</b> version 1: sets that do not contain p. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 5.2 [E:ANABELIAN_A1:A.15]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 5.2 [E:ANABELIAN_A1_SUCCESSOR:A.15]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Expanded successor proof at Σ⊂p′ only. The version allowing p∈Σ remains separate. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+One has <span class="math inline">\(I=\pi_1(V)\)</span>. The inertia subgroups of <span class="math inline">\(I\)</span> at the points of <span class="math inline">\(\bar V-V\)</span> lie in <span class="math inline">\(K_P\)</span>, up to conjugation, and their images in <span class="math inline">\(I/N_P\)</span> are pro-<span class="math inline">\(r\)</span> groups. Let <span class="math inline">\(T\triangleleft I\)</span> be the closed normal subgroup generated by these inertia
+subgroups. A finite étale cover of <span class="math inline">\(V\)</span>
+extends étale over <span class="math inline">\(\bar V\)</span> exactly when each of them
+acts trivially: its normalization is finite
+over the smooth curve, and the criterion is the unramified
+criterion at each discrete valuation ring. Hence <span class="math inline">\(I/T\simeq\pi_1(\bar V)\)</span>.
+By Lemma <a class="ref" href="#WB-0069.010">5.1</a>, applied to <span class="math inline">\(K_P\subset F\)</span>, every continuous homomorphism from <span class="math inline">\(I\)</span> to a finite <span class="math inline">\(r\)</span>-group
+kills <span class="math inline">\(N_P\)</span>. The finite <span class="math inline">\(r\)</span>-quotients of <span class="math inline">\(I\)</span> that kill
+<span class="math inline">\(T\)</span> are therefore those that kill the closed product <span class="math inline">\(TN_P\)</span>.
+The image of <span class="math inline">\(T\)</span> in <span class="math inline">\(I/N_P\)</span> is <span class="math inline">\(T_I\)</span>. Hence
+<span class="math display">\[((I/N_P)/T_I)^{(r)}
+   \simeq (I/TN_P)^{(r)}
+   \simeq (I/T)^{(r)}
+   \simeq\pi_1(\bar V)^{(r)}.\]</span>
+Each map is induced
+by a geometric quotient and is consequently natural.
+There is no assumption that <span class="math inline">\(N_P\subseteq T\)</span>, or that <span class="math inline">\([F:I]\)</span>
+is an <span class="math inline">\(r\)</span>-power.</p>
+<p><strong>Arithmetic compatibility and Frobenius.</strong>
+Let <span class="math inline">\(L/k\)</span> be finite and let <span class="math inline">\(H\le(G_P)_L\)</span> be an open subgroup
+whose arithmetic projection is the whole <span class="math inline">\(G_L\)</span>. Its connected cover <span class="math inline">\(V_H\to U_L\)</span> is geometrically connected: the
+image of its arithmetic fundamental group in <span class="math inline">\(G_L\)</span> is all of
+<span class="math inline">\(G_L\)</span>, so its field of constants is <span class="math inline">\(L\)</span>. Its geometric subgroup
+is an <span class="math inline">\(I/N_P\)</span> as above. Arithmetic conjugation by <span class="math inline">\(H\)</span> permutes
+the boundary inertia groups and preserves every kernel
+in the displayed construction. The isomorphism is thus equivariant
+for the outer <span class="math inline">\(G_L\)</span>-action on the geometric compactification group.
+It identifies, in particular,
+<span class="math display">\[H^1(\bar V_{H,\bar L},\mathbf Z_r)
+   =\operatorname{Hom}_{\mathrm{cont}}
+        (\pi_1(\bar V_{H,\bar L})^{(r)},\mathbf Z_r)\]</span>
+with its continuous Frobenius action.</p>
+<p>An isomorphism of the original arithmetic relative groups over
+<span class="math inline">\(G_k\)</span>, preserving the cusp decomposition conjugacy class, identifies
+the groups belonging to corresponding open subgroups <span class="math inline">\(H\)</span>.
+It also identifies their systems of cusp inertia. Their compactified
+<span class="math inline">\(r\)</span>-adic <span class="math inline">\(H^1\)</span> representations are therefore isomorphic over
+<span class="math inline">\(G_L\)</span>. For the geometric Frobenius <span class="math inline">\(\operatorname{Fr}_L\)</span>, the
+smooth proper curve trace formula and integrality theorem give
+<span class="math display">\[P_{\bar V_H}(t)=\det(1-t\operatorname{Fr}_L\mid
+       H^1(\bar V_{H,\bar L},\mathbf Q_r))\in\mathbf Z[t],
+ \qquad
+ \#\bar V_H(L_m)=|L|^m+1-
+       \operatorname{Tr}(\operatorname{Fr}_L^m\mid H^1),\]</span>
+where <span class="math inline">\(L_m/L\)</span> is the degree-<span class="math inline">\(m\)</span> extension. These are
+<a href="#bib-Deligne1974">Deligne (1974, formula (1.5.1) and Theorem (1.6))</a>; their
+hypotheses apply to every smooth proper geometrically connected
+compactification, including genus zero or one. Equality of the
+<span class="math inline">\(r\)</span>-adic characteristic polynomials implies equality of their
+integer polynomials because <span class="math inline">\(\mathbf Z[t]\hookrightarrow\mathbf Q_r[t]\)</span>.
+The compactified point counts consequently agree for every <span class="math inline">\(m\)</span>.</p>
+<p><strong>Recovering the deleted points.</strong>
+Choose one cusp decomposition subgroup <span class="math inline">\(D_P\)</span> of <span class="math inline">\((G_P)_L\)</span>.
+The boundary points of <span class="math inline">\(\bar V_H\)</span> are indexed by the finite double
+coset set <span class="math inline">\(H\backslash(G_P)_L/D_P\)</span>. For a representative <span class="math inline">\(g\)</span>, the
+residue degree of the corresponding boundary point is
+<span class="math display">\[[G_L:\operatorname{pr}(H\cap gD_Pg^{-1})].\]</span>
+This follows directly from the decomposition-group action on the
+finite fibre of the cover: the stabilizer is the displayed
+intersection and its arithmetic projection is the Galois group
+of the residue field. It remains valid in the relative quotient,
+because the cover factors through that quotient and the decomposition action has exactly the same image. The isomorphism
+over <span class="math inline">\(G_L\)</span> identifies the double cosets and these degrees.
+A deleted point of degree <span class="math inline">\(d\)</span> contributes <span class="math inline">\(d\)</span> points over <span class="math inline">\(L_m\)</span>
+if <span class="math inline">\(d\mid m\)</span>, and zero otherwise. Subtracting the equal boundary
+counts from the compactified counts proves
+<span class="math inline">\(\#V_H(L_m)=\#V_{H'}(L_m)\)</span> for all corresponding covers and all <span class="math inline">\(m\)</span>.
+For an open subgroup with a smaller arithmetic projection, begin
+over its finite field of constants; this covers every open
+level claimed in the statement.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0069.012"><p class="sh"><a class="num" href="#WB-0069.012">Proposition 5.3</a> <span class="ttl">(Recognizing points before their labels)</span>. <a class="tag" href="../../t/WB-0069.012/index.html" title="permanent address of this statement">WB-0069.012</a></p><div class="st it">
+<p>Let <span class="math inline">\(P,Q\in C(k)\)</span>.
+An isomorphism <span class="math inline">\(\beta:G_P\simeq G_Q\)</span> over the
+identity of <span class="math inline">\(\Pi_C^\Sigma\)</span> preserving the cusp decomposition
+conjugacy class carries every point section of <span class="math inline">\(C-P\)</span>, over its
+finite residue field, to a point section of <span class="math inline">\(C-Q\)</span>.
+The source and target points have geometrically conjugate proper
+sections. No finiteness or uniqueness assertion concerning
+exceptional points is assumed.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.010">Lemma 5.1</a>, <a href="#WB-0069.011">Proposition 5.2</a>. <b>Used by:</b> <a href="#WB-0069.021">Theorem A</a>. <b>Supersedes:</b> version 1: sets that do not contain p. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 5.3 [E:ANABELIAN_A1:A.18]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 5.3 [E:ANABELIAN_A1_SUCCESSOR:A.49]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Pure recognition at Σ⊂p′ using all covers, before point labels are identified. No exceptional-finiteness premise. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 5.3] Followed line by line: the point counts at every open level, the two compactness arguments, the identification of the transported group.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(L/k\)</span> be finite and <span class="math inline">\(R\in(C-P)(L)\)</span>. Restrict <span class="math inline">\(\beta\)</span> to the
+preimages of <span class="math inline">\(G_L\)</span>, and put <span class="math inline">\(S=\beta(D_R)\)</span> after choosing a lift
+of the source point. The group <span class="math inline">\(S\)</span> projects isomorphically to
+<span class="math inline">\(G_L\)</span>. For each open subgroup <span class="math inline">\(H\le(G_Q)_L\)</span> containing <span class="math inline">\(S\)</span>,
+let <span class="math inline">\(U_H\to C_L-Q\)</span> be the connected cover it defines.
+Its full arithmetic projection makes <span class="math inline">\(U_H\)</span> geometrically connected.
+The source cover corresponding to <span class="math inline">\(\beta^{-1}(H)\)</span> has an
+<span class="math inline">\(L\)</span>-point above <span class="math inline">\(R\)</span>. Lemma <a class="ref" href="#WB-0069.010">5.1</a> identifies the full pro-<span class="math inline">\(r\)</span> geometric
+compactification group at this open level. Proposition <a class="ref" href="#WB-0069.011">5.2</a> therefore compares
+the integral Frobenius polynomials of the two compactifications,
+and the cusp-preserving isomorphism compares their boundary
+permutations. Subtracting those boundary counts gives
+<span class="math inline">\(\#U_H(L)&gt;0\)</span>. These are finite sets.</p>
+<p>The inverse system <span class="math inline">\(\{U_H(L)\}_{H\supset S}\)</span> has a point.
+Indeed, its product is compact. Every finite collection of
+compatibility conditions is satisfied by taking a point on
+the cover for the intersection of the finitely many subgroups
+involved and projecting it. The closed compatibility conditions
+thus have the finite-intersection property. This argument does
+not require that the individual transition maps be surjective.</p>
+<p>Let <span class="math inline">\((R_H)_H\)</span> be a compatible family and let
+<span class="math inline">\(T\in(C-Q)(L)\)</span> be its bottom point. The finite geometric fibres
+over <span class="math inline">\(T\)</span> have compatible lifts of all the <span class="math inline">\(R_H\)</span>. A second
+compactness argument supplies one geometric lift <span class="math inline">\(\widetilde T\)</span>
+in the full pro-cover. At an open point there is no geometric
+inertia, so its decomposition subgroup <span class="math inline">\(D_{\widetilde T}\)</span>
+projects isomorphically onto <span class="math inline">\(G_L\)</span>. Since each <span class="math inline">\(R_H\)</span> is rational,
+<span class="math inline">\(D_{\widetilde T}\cap H\)</span> surjects onto <span class="math inline">\(G_L\)</span>, and injectivity
+of the arithmetic projection on <span class="math inline">\(D_{\widetilde T}\)</span> implies
+<span class="math inline">\(D_{\widetilde T}\subseteq H\)</span>. Hence
+<span class="math display">\[D_{\widetilde T}\subseteq\bigcap_{H\supset S}H=S.\]</span>
+The last equality holds for every closed subgroup of a profinite
+group: an element outside it is excluded by an open subgroup
+containing it, by compactness and finite quotients. Both groups
+on the two sides project isomorphically onto <span class="math inline">\(G_L\)</span>, so the
+inclusion is equality. Projection to the proper group, over
+which <span class="math inline">\(\beta\)</span> is the identity, proves the final assertion.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> The orientation extension and Kummer evaluation</h2>
+<p>This section converts a cusp-preserving isomorphism into a Kummer
+identity for a function with prescribed zero and pole. Let <span class="math inline">\(k\)</span> be
+finite of characteristic <span class="math inline">\(p\)</span>, let <span class="math inline">\(C/k\)</span> be a proper hyperbolic curve, and
+let <span class="math inline">\(r\in\Sigma\)</span> with <span class="math inline">\(r\ne p\)</span>. All arithmetic groups
+keep the whole <span class="math inline">\(G_k\)</span>. For a rational point <span class="math inline">\(A\)</span>, <span class="math inline">\(G_A\)</span> has the
+meaning fixed in Section <a class="ref" href="#s-5">5</a>.</p>
+<article class="stmt proposition" id="WB-0069.013"><p class="sh"><a class="num" href="#WB-0069.013">Proposition 6.1</a> <span class="ttl">(Central cusp extensions and the difference cocycle)</span>. <a class="tag" href="../../t/WB-0069.013/index.html" title="permanent address of this statement">WB-0069.013</a></p><div class="st it">
+<p>Suppose <span class="math inline">\(P,Q\in C(k)\)</span> are distinct and
+<span class="math inline">\(\beta:G_P\xrightarrow{\sim}G_Q\)</span> is a continuous isomorphism over
+<span class="math inline">\(\operatorname{id}_{\Pi_C^\Sigma}\)</span> preserving the cusp decomposition
+conjugacy class. Put <span class="math inline">\(M=\mathbf Z_r(1)\)</span>, with its arithmetic
+cyclotomic action and its local inertia convention:
+<span class="math inline">\(z^{1/r^a}\mapsto\zeta z^{1/r^a}\)</span> represents <span class="math inline">\(\zeta\in\mu_{r^a}\)</span>.
+The geometrically cuspidally central quotients
+fit into exact sequences
+<span class="math display">\[1\to M\to E_A\to\Pi_C^\Sigma\to1\qquad(A=P,Q).\]</span>
+The isomorphism induced by <span class="math inline">\(\beta\)</span> is the identity on <span class="math inline">\(M\)</span>.
+On the fundamental group <span class="math inline">\(\Gamma\)</span> of
+<span class="math inline">\(C-\{P,Q\}\)</span> there is a continuous <span class="math inline">\(M\)</span>-valued crossed homomorphism
+<span class="math inline">\(\chi\)</span> with residues <span class="math inline">\((1,-1)\)</span> at <span class="math inline">\((P,Q)\)</span>. If
+<span class="math inline">\(\operatorname{div}(f)=n(P-Q)\)</span> for <span class="math inline">\(f\in k(C)^\times\)</span> and <span class="math inline">\(n&gt;0\)</span>,
+then there is <span class="math inline">\(a\in k^\times\)</span> such that
+<span class="anchor" id="eq-1"></span><span class="math display">\[\kappa_r(f)-n[\chi]=\kappa_r(a)
+                  \quad\text{in }H^1(\Gamma,M).\tag{1}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.007">Proposition 4.3</a>. <b>Used by:</b> <a href="#WB-0069.016">Proposition 7.1</a>. <b>Supersedes:</b> version 1: sets that do not contain p. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 6.1 [E:ANABELIAN_A1:A.19]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 6.1 [E:ANABELIAN_A1:A.19]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Finite-level primitive orientation and integral difference cocycle; P≠Q now explicit, exactly as used in separation. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Quotient the cuspidal kernel by its commutators with the entire
+geometric subgroup. The remaining kernel is a quotient of <span class="math inline">\(M\)</span>:
+the cusp kernel is normally generated by inertia at the single
+puncture, because <span class="math inline">\(\ker(\pi_1(C_{\bar k})\to\Delta_C^\Sigma)\)</span> has no nontrivial finite <span class="math inline">\(r\)</span>-quotient (proof of Proposition <a class="ref" href="#WB-0069.007">4.3</a>), and all its conjugates now agree. Its arithmetic action
+is cyclotomic, as is the action on tame inertia.</p>
+<p>We check that no further quotient of <span class="math inline">\(M\)</span> has occurred by an
+algebraic argument. For each <span class="math inline">\(a\ge1\)</span>, the degree isomorphism is
+<span class="math display">\[H^2(C_{\bar k},\mu_{r^a})\simeq\mathbf Z/r^a,
+                    \qquad c_1(\mathcal O_C(A))\longmapsto1.\]</span>
+This is the smooth proper curve case of
+<a href="#bib-Milne2013">Milne (2013, Proposition 14.2 and Theorem 24.1(a))</a>.
+The comparison with <span class="math inline">\(H^2(\Delta_C^\Sigma,\mu_{r^a})\)</span> follows
+without lifting the curve: in the tower of finite geometric
+<span class="math inline">\(\Sigma\)</span>-covers, a degree-one cohomology class is killed by its
+finite cyclic torsor, and a degree-two class is killed by an
+étale cover of degree divisible by <span class="math inline">\(r^a\)</span>. Such covers exist: a positive-genus Jacobian has a free
+<span class="math inline">\(\Z_r\)</span>-Tate module of positive rank, and its Abel map identifies
+connected abelian covers of the curve with those of the Jacobian
+(<a href="#bib-MilneJacobian">Milne, 2021</a>, Proposition 9.1).
+The same argument applies after each cover; cohomology above
+degree two is zero. The Hochschild–Serre tower argument in
+<a href="#bib-Milne2013">Milne (2013, Theorem 14.9 and Remark 14.10)</a> therefore gives
+the comparison. The arithmetic comparison follows by applying
+Hochschild–Serre for the unchanged <span class="math inline">\(G_k\)</span> to both sides.</p>
+<p>Consider the gerbe of <span class="math inline">\(r^a\)</span>-th roots of <span class="math inline">\(\mathcal O_C(A)\)</span>.
+Its canonical trivialization on <span class="math inline">\(C-A\)</span> gives a homomorphism from
+the punctured group to the corresponding extension of
+<span class="math inline">\(\Pi_C^\Sigma\)</span> by <span class="math inline">\(\mu_{r^a}\)</span>. Fix the band identification once,
+at every compatible level, by requiring that the local Kummer
+coordinate <span class="math inline">\(w^{r^a}=z\)</span> identify the image of inertia with
+<span class="math inline">\(w\mapsto\zeta w\)</span>, hence with <span class="math inline">\(\zeta\)</span>. Its extension class is
+<span class="math inline">\(\eta_{A,a}=\varepsilon c_1(\mathcal O_C(A))\)</span>, where the single
+sign <span class="math inline">\(\varepsilon\in\{1,-1\}\)</span> depends only on the convention
+relating gerbes and group-extension factor sets. It is independent
+of <span class="math inline">\(A\)</span> and of <span class="math inline">\(a\)</span>: the local root chart and its band identification
+are the same and commute with the power transition maps. This
+fixes the local residue at <span class="math inline">\(+1\)</span> without requiring a convention for
+the sign of a spectral-sequence transgression. The homomorphism
+is surjective:
+the punctured group surjects onto the proper group, and its
+inertia surjects onto the kernel. It factors through the
+geometrically central cuspidal quotient, since its geometric
+kernel is central. Thus that quotient preserves inertia modulo
+every <span class="math inline">\(r^a\)</span>. A closed subgroup of <span class="math inline">\(\mathbf Z_r\)</span> is either zero
+or <span class="math inline">\(r^b\mathbf Z_r\)</span>; it follows that its inertia kernel is zero.
+This proves the exact sequence with full kernel <span class="math inline">\(M\)</span> and also
+identifies the geometric extension class with the primitive
+orientation class <span class="math inline">\(\eta_{A,a}\)</span> normalized by that inertia.
+For any two rational points <span class="math inline">\(P,Q\)</span>, the degree isomorphism gives
+<span class="math inline">\(\eta_{P,a}=\eta_{Q,a}\)</span>, and both are generators. All these arguments work in characteristic
+<span class="math inline">\(p\)</span>, also when <span class="math inline">\(p=2\)</span>, or when <span class="math inline">\(r=2\)</span> and <span class="math inline">\(p\ne2\)</span>.</p>
+<p>The induced map <span class="math inline">\(\bar\beta:E_P\to E_Q\)</span> acts on the procyclic
+kernel by a unit <span class="math inline">\(u\in\mathbf Z_r^\times\)</span>. Naturality of
+extension classes over the identity of the geometric base gives
+<span class="math inline">\(u\eta_{P,a}=\eta_{Q,a}=\eta_{P,a}\)</span>. Since this common class
+is primitive, <span class="math inline">\(u\equiv1\)</span>
+modulo every <span class="math inline">\(r^a\)</span>, and <span class="math inline">\(u=1\)</span>.</p>
+<p>On the continuous fibre product <span class="math inline">\(E_P\times_{\Pi_C^\Sigma}E_Q\)</span>
+put <span class="math inline">\(\chi(e_P,e_Q)=\bar\beta(e_P)e_Q^{-1}\in M\)</span>, using additive
+notation on <span class="math inline">\(M\)</span>. Direct multiplication gives
+<span class="math inline">\(\chi(ee')=\chi(e)+e\chi(e')\)</span>. Pull back along the two natural
+punctured-group maps from <span class="math inline">\(\Gamma\)</span>. At <span class="math inline">\(P\)</span> the second map kills
+inertia and the first has residue <span class="math inline">\(1\)</span>; at <span class="math inline">\(Q\)</span> the first kills
+inertia and the inverse second map has residue <span class="math inline">\(-1\)</span>.
+The Kummer cocycle of <span class="math inline">\(f\)</span> has residues <span class="math inline">\((n,-n)\)</span>, so their
+difference vanishes on both inertia groups. The coefficient
+module is trivial under the geometric kernel, and a homomorphism from an inertia group to <span class="math inline">\(M\)</span> factors through tame inertia; the cocycle
+therefore vanishes on the closed normal closure of the inertia groups. That closure
+is the kernel of <span class="math inline">\(\Gamma\to\pi_1(C)\)</span>. The difference descends
+to <span class="math inline">\(H^1(\pi_1(C),M)\)</span>.</p>
+<p>Finally inflation is an isomorphism
+<span class="math display">\[H^1(G_k,M)\xrightarrow{\sim}
+                  H^1(\pi_1(C),M).\]</span>
+Indeed the possible extra term is
+<span class="math inline">\(H^1(\pi_1(C_{\bar k}),M)^{G_k}\)</span>. This is a submodule of
+<span class="math inline">\(\operatorname{Hom}(T_rJ_C,\mathbf Z_r(1))\)</span>, whose arithmetic Frobenius
+eigenvalues have complex absolute value <span class="math inline">\(\sqrt{\#k}\)</span>
+(<a href="#bib-Deligne1974">Deligne, 1974</a>, Theorem (1.6)); none is
+<span class="math inline">\(1\)</span>. The module is torsion-free, so its invariant submodule
+vanishes. Finite-field Kummer theory identifies the left side
+with the <span class="math inline">\(r\)</span>-primary completion of the finite group <span class="math inline">\(k^\times\)</span>.
+It is represented by some <span class="math inline">\(a\in k^\times\)</span>, proving <a class="ref" href="#eq-1">(1)</a>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0069.014"><p class="sh"><a class="num" href="#WB-0069.014">Lemma 6.2</a> <span class="ttl">(Evaluation at a point with unchanged label)</span>. <a class="tag" href="../../t/WB-0069.014/index.html" title="permanent address of this statement">WB-0069.014</a></p><div class="st it">
+<p>Keep the hypotheses and notation of Proposition <a class="ref" href="#WB-0069.013">6.1</a>. Let <span class="math inline">\(R\)</span> be a closed
+point different from <span class="math inline">\(P,Q\)</span>, put <span class="math inline">\(L=k(R)\)</span>, and suppose that
+<span class="math inline">\(\beta\)</span> carries a point decomposition subgroup at <span class="math inline">\(R\)</span> in <span class="math inline">\(G_P\)</span>
+to a geometric conjugate of the point decomposition subgroup
+at that same <span class="math inline">\(R\)</span> in <span class="math inline">\(G_Q\)</span>. Then
+<span class="math display">\[[\chi]|_{s_R(G_L)}=0,
+             \qquad \kappa_{r,L}(f(R)/a)=0.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.005">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0069.016">Proposition 7.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 6.2 [E:ANABELIAN_A1:A.19]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Lemma 6.2 [E:ANABELIAN_A1:A.19]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Individual-residue-field evaluation via self-normalization and a central coboundary. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Choose the two point subgroups to have the same image <span class="math inline">\(D_R\)</span>
+in <span class="math inline">\(\Pi_{C_L}^\Sigma\)</span>. A conjugator in the target has image
+normalizing <span class="math inline">\(D_R\)</span>. Lemma <a class="ref" href="#WB-0069.005">3.1</a>, equivalently
+<a href="#bib-SaidiTamagawa2009">Saïdi and Tamagawa (2009, Lemma 1.7)</a>, says its normalizer is exactly
+<span class="math inline">\(D_R\)</span>: the point subgroup projects isomorphically onto the
+entire <span class="math inline">\(G_L\)</span>. Multiply the conjugator on the appropriate side
+by the unique element of the target point subgroup with
+that same proper image. Its conjugation of the point subgroup
+does not change, and its proper image becomes <span class="math inline">\(1\)</span>.
+In <span class="math inline">\(E_Q\)</span> it therefore belongs to <span class="math inline">\(M\)</span>. Conjugating a splitting
+by an element of <span class="math inline">\(M\)</span> changes its <span class="math inline">\(M\)</span>-cocycle by a coboundary.
+The difference cocycle consequently restricts to zero in
+<span class="math inline">\(H^1(G_L,M)\)</span>. Restrict <a class="ref" href="#eq-1">(1)</a> along the point section;
+functorial Kummer theory evaluates <span class="math inline">\(f\)</span> at <span class="math inline">\(R\)</span>, yielding the
+second equality. The field extension is the residue field of
+this individual point; no common field for all <span class="math inline">\(R\)</span> is required.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> Proof of the dichotomy and of Theorem B</h2>
+<p>We prove that the labels of points outside <span class="math inline">\(C(F_C)\)</span> are preserved and that this is incompatible with the Weil bound if <span class="math inline">\(F_C\)</span> is a proper subfield of <span class="math inline">\(\bar k\)</span>.</p>
+<article class="stmt proposition" id="WB-0069.016"><p class="sh"><a class="num" href="#WB-0069.016">Proposition 7.1</a> <span class="ttl">(Separation from a support field)</span>. <a class="tag" href="../../t/WB-0069.016/index.html" title="permanent address of this statement">WB-0069.016</a></p><div class="st it">
+<p>Let <span class="math inline">\(C/k\)</span>, <span class="math inline">\(\Sigma\)</span>, <span class="math inline">\(r\)</span>, and <span class="math inline">\(G_P,G_Q\)</span> be as in
+Section <a class="ref" href="#s-6">6</a>. Suppose
+<span class="math inline">\(\beta:G_P\simeq G_Q\)</span> is an isomorphism over
+<span class="math inline">\(\operatorname{id}_{\Pi_C^\Sigma}\)</span> preserving the cusp conjugacy
+class. Suppose there is a proper algebraic subfield
+<span class="math inline">\(k\subseteq F\subsetneq\bar k\)</span> such that every point outside
+<span class="math inline">\(C(F)\)</span> is transported by <span class="math inline">\(\beta\)</span> to a section of that same point,
+over each finite residue-field extension. Then <span class="math inline">\(P=Q\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.013">Proposition 6.1</a>, <a href="#WB-0069.014">Lemma 6.2</a>. <b>Used by:</b> <a href="#WB-0069.021">Theorem A</a>. <b>Supersedes:</b> version 1 (Proposition 7.2): sets that do not contain p. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 7.2 [E:ANABELIAN_A1:A.20]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 7.2 [E:ANABELIAN_A1_SUCCESSOR:A.20]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Support-field Kummer-cover/Weil contradiction at printed prime-to-p scope; exact n handles r dividing n. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 7.2] Followed: the class chi and its residues, the evaluation at unchanged points, the Kummer cover against the Weil bound.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Assume <span class="math inline">\(P\ne Q\)</span>. The finite group <span class="math inline">\(J_C(k)\)</span> gives an exact order
+<span class="math inline">\(n&gt;0\)</span> of <span class="math inline">\([P-Q]\)</span>. Choose <span class="math inline">\(f\in k(C)^\times\)</span> with
+<span class="math inline">\(\operatorname{div}(f)=n(P-Q)\)</span>. Existence over <span class="math inline">\(k\)</span> follows from
+the rationality of the principal divisor and Hilbert 90: if a
+function is first chosen over a finite extension, its Galois
+ratios are constants and can be removed by scaling.
+Proposition <a class="ref" href="#WB-0069.013">6.1</a> and
+Lemma <a class="ref" href="#WB-0069.014">6.2</a> give an <span class="math inline">\(a\in k^\times\)</span> for which
+<span class="math display">\[\kappa_{r,L}(f(R)/a)=0\]</span>
+at every <span class="math inline">\(L\)</span>-rational point <span class="math inline">\(R\)</span> outside <span class="math inline">\(C(F)\cup\{P,Q\}\)</span>,
+where <span class="math inline">\(L/k\)</span> is finite. The identity uses the integral multiple
+<span class="math inline">\(n[\chi]\)</span>; no division by <span class="math inline">\(n\)</span> is required.</p>
+<p>The function <span class="math inline">\(f/a\)</span> is not an <span class="math inline">\(r\)</span>th power in <span class="math inline">\(\bar k(C)^\times\)</span>.
+If <span class="math inline">\(r\nmid n\)</span>, its valuations at <span class="math inline">\(P,Q\)</span> prove this. If <span class="math inline">\(r\mid n\)</span>
+and <span class="math inline">\(f/a=b^r\)</span>, then
+<span class="math inline">\(\operatorname{div}(b)=(n/r)(P-Q)\)</span>, contrary to exactness of <span class="math inline">\(n\)</span>.
+The geometric class has the same order as the <span class="math inline">\(k\)</span>-rational
+class because <span class="math inline">\(J_C(k)\hookrightarrow J_C(\bar k)\)</span>.
+Consequently the smooth compactification <span class="math inline">\(D\)</span> of
+<span class="math inline">\(z^r=f/a\)</span> is geometrically connected. It is a separable cover
+of degree <span class="math inline">\(r\)</span>, since <span class="math inline">\(r\ne p\)</span>.</p>
+<p>Choose a finite extension <span class="math inline">\(L/k\)</span> containing <span class="math inline">\(\mu_r\)</span>.
+Because <span class="math inline">\(F\)</span> is proper, some prime <span class="math inline">\(\ell\)</span> has bounded exponent
+in the degrees of the finite subfields of <span class="math inline">\(F\)</span> over <span class="math inline">\(k\)</span>.
+Indeed <span class="math inline">\(G_F\)</span> is a nonzero closed subgroup of <span class="math inline">\(\widehat\Z\)</span>,
+so it has a nonzero, hence open, image in at least one
+<span class="math inline">\(\Z_\ell\)</span>-factor. Let <span class="math inline">\(L_m/L\)</span> have degree <span class="math inline">\(\ell^m\)</span>. Then
+<span class="math display">\[F_0=F\cap\bigcup_{m\ge0}L_m\]</span>
+is a finite extension of <span class="math inline">\(k\)</span>: its <span class="math inline">\(\ell\)</span>-part is bounded by
+that of <span class="math inline">\(F/k\)</span>, and all other degree factors are bounded by
+<span class="math inline">\([L:k]\)</span>. Thus every <span class="math inline">\(F\)</span>-rational point lying in <span class="math inline">\(C(L_m)\)</span> lies
+in the fixed finite set <span class="math inline">\(C(F_0)\)</span>. Put <span class="math inline">\(B=\#C(F_0)+2\)</span>.</p>
+<p>For each of the remaining points <span class="math inline">\(R\in C(L_m)\)</span>, the zero
+<span class="math inline">\(r\)</span>-adic Kummer class implies that <span class="math inline">\(f(R)/a\)</span> is an <span class="math inline">\(r\)</span>th power
+in <span class="math inline">\(L_m\)</span>. This is a nonzero finite value, and <span class="math inline">\(\mu_r\subset L_m\)</span>,
+so there are exactly <span class="math inline">\(r\)</span> points of <span class="math inline">\(D(L_m)\)</span> above <span class="math inline">\(R\)</span>. Hence
+<span class="math display">\[\#D(L_m)\ge r\bigl(\#C(L_m)-B\bigr).\]</span>
+Write <span class="math inline">\(Q_m=\#L_m\)</span>. The Weil bounds
+<span class="math inline">\(|\#C(L_m)-(Q_m+1)|\le2g_C\sqrt{Q_m}\)</span> and the analogous
+bound for <span class="math inline">\(D\)</span> give
+<span class="math display">\[(r-1)(Q_m+1)\le(2g_D+2r g_C)\sqrt{Q_m}+rB.\]</span>
+They apply to these smooth proper geometrically connected
+curves (<a href="#bib-Deligne1974">Deligne, 1974</a>, formula (1.5.1) and Theorem (1.6)).
+The inequality is impossible as <span class="math inline">\(m\to\infty\)</span>, proving <span class="math inline">\(P=Q\)</span>.
+The auxiliary prime <span class="math inline">\(\ell\)</span> may equal <span class="math inline">\(p\)</span> or <span class="math inline">\(r\)</span>; only the
+Kummer-cover degree must be prime to <span class="math inline">\(p\)</span>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0069.021">A</a>.</em>
+Suppose that <span class="math inline">\(F_C\ne\bar k\)</span> and that <span class="math inline">\(P\ne Q\)</span> in <span class="math inline">\(C(L)\)</span> have the same section class, for a finite extension <span class="math inline">\(L/k\)</span>. By Lemma <a class="ref" href="#WB-0069.023">3.2</a> we may replace <span class="math inline">\(k\)</span> by <span class="math inline">\(L\)</span>, so that <span class="math inline">\(P,Q\in C(k)\)</span>. Choose <span class="math inline">\(r\in\Sigma\)</span> with <span class="math inline">\(r\ne p\)</span>.
+Proposition <a class="ref" href="#WB-0069.009">4.5</a> gives an isomorphism <span class="math inline">\(\beta:G_P\simeq G_Q\)</span> over the identity of <span class="math inline">\(\Pi_C^\Sigma\)</span> preserving the cusp conjugacy class.
+Let <span class="math inline">\(M/k\)</span> be a finite extension and <span class="math inline">\(R\in(C-P)(M)\)</span>. By Proposition <a class="ref" href="#WB-0069.012">5.3</a>, <span class="math inline">\(\beta\)</span> carries a point section of <span class="math inline">\(R\)</span> to a point section of a point <span class="math inline">\(T\in(C-Q)(M)\)</span> such that the proper sections of <span class="math inline">\(R\)</span> and <span class="math inline">\(T\)</span> are geometrically conjugate. If <span class="math inline">\(T\ne R\)</span>, the closed point of <span class="math inline">\(C\)</span> below <span class="math inline">\(R\)</span> is exceptional
+by definition, and <span class="math inline">\(R\in C(F_C)\)</span>. So every point outside <span class="math inline">\(C(F_C)\)</span> is carried to a section of the same point, over each finite residue-field extension, and
+Proposition <a class="ref" href="#WB-0069.016">7.1</a> gives <span class="math inline">\(P=Q\)</span>. This contradiction shows that <span class="math inline">\(E_C=\varnothing\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0069.015"><p class="sh"><a class="num" href="#WB-0069.015">Lemma 7.2</a> <span class="ttl">(Support field, Saïdi–Tamagawa)</span>. <a class="tag" href="../../t/WB-0069.015/index.html" title="permanent address of this statement">WB-0069.015</a></p><div class="st it">
+<p>Let <span class="math inline">\(C/k\)</span> be a proper hyperbolic curve over a finite field, and let <span class="math inline">\(\Sigma\)</span> be <span class="math inline">\(J_C\)</span>-large. Put
+<span class="math display">\[B=\{R\in C(\bar k):\exists S\ne R,\
+                         [R-S]\in J_C(\bar k)\{\Sigma'\}\}.\]</span>
+There is a subfield <span class="math inline">\(k\subseteq F\subsetneq\bar k\)</span>
+such that <span class="math inline">\(B\subset C(F)\)</span>. In particular <span class="math inline">\(F_C\subseteq F\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.024">Lemma 3.3</a>. <b>Used by:</b> <a href="#WB-0069.001">Theorem B</a>. <b>Supersedes:</b> version 1 (Lemma 7.1): the set of all primes different from p</p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Lemma 7.1 [E:ANABELIAN_A1:A.21]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Lemma 7.1 [E:ANABELIAN_A1_SUCCESSOR:A.21]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. Elementary difference-fibre bound and odd-primary subgroup fixing p-primary torsion. Broader successor prime-set consequences remain separate. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 7.1] Followed: at most two pairs in a fibre of the difference map, the choice of the pro-l factor, the fixed field.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+This is <a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa (2018, Proposition 2.12)</a>; we give their argument. For every nonzero <span class="math inline">\(t\in J_C(\bar k)\)</span>, the fibre
+<span class="math display">\[\{(R,S)\in C(\bar k)^2:[R-S]=t\}\]</span>
+has at most two elements. Indeed, two pairs give
+<span class="math inline">\(R+S'\sim R'+S\)</span>. If these effective degree-two divisors agree,
+the nonzero-difference condition forces the ordered pairs to agree.
+Otherwise they give a degree-two pencil. A curve of genus at least
+two has no degree-one pencil, so these distinct equivalent
+degree-two divisors have no common point. A curve of genus at least
+two has at most one such pencil: two distinct degree-two maps
+would give a birational map to a curve of bidegree <span class="math inline">\((2,2)\)</span> in
+<span class="math inline">\(\mathbf P^1\times\mathbf P^1\)</span>, whose arithmetic genus is one.
+To justify birationality here, the degree of the induced map to
+its image divides two; degree two would make both projections
+degree one on the image and make the two pencils the same.
+A purely inseparable degree-two map to <span class="math inline">\(\mathbf P^1\)</span> in
+characteristic two would make the curve a Frobenius twist of a
+rational curve, which is impossible in positive genus.
+Thus the pencil is separable and has an involution <span class="math inline">\(\iota\)</span>.
+Its two fibre divisors give
+<span class="math inline">\((R',S')=(\iota(S),\iota(R))\)</span>, the only possible second pair.</p>
+<p>Let <span class="math inline">\(H\)</span> be the kernel of <span class="math inline">\(\rho\)</span>, a nontrivial closed subgroup of <span class="math inline">\(G_k\simeq\widehat\Z\)</span>, and let <span class="math inline">\(H^2\subset H\)</span> be the subgroup of squares. Both are infinite, since <span class="math inline">\(\widehat\Z\)</span> is torsion-free. The group <span class="math inline">\(H\)</span> fixes every point <span class="math inline">\(t\)</span> of <span class="math inline">\(J_C(\bar k)\{\Sigma'\}\)</span>, so it acts on the fibre above <span class="math inline">\(t\)</span>, and <span class="math inline">\(H^2\)</span> acts trivially on a set
+with at most two elements. Hence <span class="math inline">\(B\subset C(F)\)</span> for <span class="math inline">\(F=\bar k^{H^2}\ne\bar k\)</span>. By Lemma <a class="ref" href="#WB-0069.024">3.3</a>, two distinct points with the same section class belong to <span class="math inline">\(B\)</span>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0069.001">B</a>.</em>
+If <span class="math inline">\(\Sigma\)</span> is cofinite, choose a prime <span class="math inline">\(t\in\Sigma\)</span>. The <span class="math inline">\(t\)</span>-Sylow subgroup <span class="math inline">\(\Z_t\)</span> of <span class="math inline">\(G_k\)</span> has finite image in <span class="math inline">\(\Aut(T_\ell J_C)\)</span> for every <span class="math inline">\(\ell\ne t\)</span>, because the kernel of <span class="math inline">\(\Aut(T_\ell J_C)\to\Aut(T_\ell J_C/\ell)\)</span> is a pro-<span class="math inline">\(\ell\)</span> group. Since there are only finitely many <span class="math inline">\(\ell\notin\Sigma\)</span>, an open
+subgroup of <span class="math inline">\(\Z_t\)</span> lies in the kernel of <span class="math inline">\(\rho\)</span>, so <span class="math inline">\(\Sigma\)</span> is <span class="math inline">\(J_C\)</span>-large. For a <span class="math inline">\(J_C\)</span>-large set, Lemma <a class="ref" href="#WB-0069.015">7.2</a> gives <span class="math inline">\(F_C\ne\bar k\)</span>, and Theorem <a class="ref" href="#WB-0069.021">A</a> gives <span class="math inline">\(E_C=\varnothing\)</span>.</p>
+<p class="qed">□</p></div>
+<p>For an affine curve <span class="math inline">\(U\)</span> over <span class="math inline">\(k\)</span>, let <span class="math inline">\(\pi_1^{\mathrm t}(U_{\bar k})\)</span> be the tame fundamental group, and define <span class="math inline">\(\Delta_U^{\Sigma,\mathrm t}\)</span>, <span class="math inline">\(\Pi_U^{\Sigma,\mathrm t}\)</span> and the point sections with it as above.</p>
+<article class="stmt corollary" id="WB-0069.026"><p class="sh"><a class="num" href="#WB-0069.026">Corollary 7.3</a> <span class="ttl">(Affine curves over finite fields)</span>. <a class="tag" href="../../t/WB-0069.026/index.html" title="permanent address of this statement">WB-0069.026</a></p><div class="st it">
+<p>Let <span class="math inline">\(U/k\)</span> be a hyperbolic curve over a finite field, and suppose that there is an open subgroup of <span class="math inline">\(\Pi_U^{\Sigma,\mathrm t}\)</span> whose cover <span class="math inline">\(U'\)</span> has a smooth compactification <span class="math inline">\(X'\)</span> of genus at least two over its field of constants, such that <span class="math inline">\(\Sigma\)</span> is <span class="math inline">\(J_{X'}\)</span>-large. Then distinct points of <span class="math inline">\(U(L)\)</span> have
+distinct section classes in <span class="math inline">\(\Pi_{U_L}^{\Sigma,\mathrm t}\)</span>, for every finite extension <span class="math inline">\(L/k\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.001">Theorem B</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(R\ne S\)</span> in <span class="math inline">\(U(L)\)</span> have the same section class, and let <span class="math inline">\(D\subset\Pi_{U}^{\Sigma,\mathrm t}\)</span> be a common decomposition group. The intersection of <span class="math inline">\(D\)</span> with <span class="math inline">\(\Pi_{U'}\)</span> is open in <span class="math inline">\(D\)</span> and maps isomorphically onto <span class="math inline">\(G_{L'}\)</span> for a finite extension <span class="math inline">\(L'\)</span> of <span class="math inline">\(L\)</span>. It is a decomposition group of points <span class="math inline">\(R',S'\)</span> of <span class="math inline">\(U'\)</span> above <span class="math inline">\(R\)</span> and <span class="math inline">\(S\)</span>, which
+are rational over <span class="math inline">\(L'\)</span> and distinct. Its image in <span class="math inline">\(\Pi_{X'}^\Sigma\)</span> is a decomposition group of <span class="math inline">\(R'\)</span> and of <span class="math inline">\(S'\)</span>, so <span class="math inline">\(R'\)</span> is an exceptional point of <span class="math inline">\(X'\)</span>, against Theorem <a class="ref" href="#WB-0069.001">B</a>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-8"><span class="n">8</span> The second alternative</h2>
+<article class="stmt lemma" id="WB-0069.027"><p class="sh"><a class="num" href="#WB-0069.027">Lemma 8.1</a>. <a class="tag" href="../../t/WB-0069.027/index.html" title="permanent address of this statement">WB-0069.027</a></p><div class="st it"><p>If <span class="math inline">\(\Sigma\)</span> contains a prime <span class="math inline">\(r\ne p\)</span>, the centre of <span class="math inline">\(\Delta_C^\Sigma\)</span> is trivial, for every proper hyperbolic curve <span class="math inline">\(C\)</span> over a field of characteristic <span class="math inline">\(p\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0069.022">Theorem D</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main): [Lemma 8.1] The lemma on the centre in its new form: read on 1 December 2026, every step redone: right (READING_MAIN_20261201.md, second part).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+This is well known; here is a proof. Let <span class="math inline">\(z\ne1\)</span> be central in <span class="math inline">\(\Delta=\Delta_C^\Sigma\)</span>, and let <span class="math inline">\(N\)</span> be an open normal subgroup of <span class="math inline">\(\Delta\)</span> with <span class="math inline">\(z\notin N\)</span>. Let <span class="math inline">\(D\to C_{\bar k}\)</span> be the cover that belongs to <span class="math inline">\(N\)</span>, of genus <span class="math inline">\(g_D\geq2\)</span>; here <span class="math inline">\(\bar k\)</span> is an algebraic closure. The image of <span class="math inline">\(z\)</span> in
+<span class="math inline">\(\Delta/N\)</span> generates a cyclic group <span class="math inline">\(\langle\bar z\rangle\ne1\)</span>, which acts freely on <span class="math inline">\(D\)</span>, so that <span class="math inline">\(2g_D-2=|\langle\bar z\rangle|\,(2g_{D/\langle\bar z\rangle}-2)\)</span> and <span class="math inline">\(g_{D/\langle\bar z\rangle}&lt;g_D\)</span>. Every finite <span class="math inline">\(\Sigma\)</span>-quotient of <span class="math inline">\(\pi_1(D)\)</span> is a quotient of <span class="math inline">\(N\)</span> (intersect its finitely many conjugates under <span class="math inline">\(\Delta/N\)</span>), so <span class="math inline">\(N^{\mathrm{ab}}\otimes\Q_r\)</span>
+is <span class="math inline">\(H_1(D,\Q_r)\)</span>, of dimension <span class="math inline">\(2g_D\)</span>, and <span class="math inline">\(\bar z\)</span> acts on it through conjugation by <span class="math inline">\(z\)</span>, that is, trivially. But the invariants of <span class="math inline">\(\langle\bar z\rangle\)</span> in <span class="math inline">\(H_1(D,\Q_r)\)</span> have dimension <span class="math inline">\(2g_{D/\langle\bar z\rangle}\)</span>, a contradiction.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0069.022">D</a>.</em>
+After a finite extension of <span class="math inline">\(k\)</span> we may assume that the whole <span class="math inline">\(\ell\)</span>-Sylow subgroup <span class="math inline">\(U\simeq\Z_\ell\)</span> of <span class="math inline">\(G_k\)</span> acts through inner automorphisms: a nontrivial closed subgroup of <span class="math inline">\(\Z_\ell\)</span> is open. By this assumption and Lemma <a class="ref" href="#WB-0069.027">8.1</a>, for every <span class="math inline">\(u\in U\)</span> there is exactly one element <span class="math inline">\(z(u)\in\Pi_C^\Sigma\)</span> above <span class="math inline">\(u\)</span> that centralizes <span class="math inline">\(\Delta_C^\Sigma\)</span>. The elements <span class="math inline">\(z(u)\)</span> form a subgroup <span class="math inline">\(Z\)</span>, which the
+projection maps isomorphically onto <span class="math inline">\(U\)</span>. It is the centralizer of <span class="math inline">\(\Delta_C^\Sigma\)</span> in the inverse image of <span class="math inline">\(U\)</span>, hence normal in <span class="math inline">\(\Pi_C^\Sigma\)</span>. For <span class="math inline">\(g\in\Pi_C^\Sigma\)</span> the element <span class="math inline">\(gz(u)g^{-1}\)</span> of <span class="math inline">\(Z\)</span> lies above <span class="math inline">\(u\)</span>, because <span class="math inline">\(G_k\)</span> is abelian; so it equals <span class="math inline">\(z(u)\)</span>. Thus <span class="math inline">\(Z\)</span> is central in <span class="math inline">\(\Pi_C^\Sigma\)</span>.</p>
+<p>Let <span class="math inline">\(x\)</span> be a closed point of <span class="math inline">\(C\)</span> whose residue field <span class="math inline">\(M\)</span> has degree divisible by <span class="math inline">\(\ell\)</span> over <span class="math inline">\(k\)</span>, let <span class="math inline">\(u\)</span> be a topological generator of <span class="math inline">\(U\)</span>, and let <span class="math inline">\(\tilde x\)</span> be a point of <span class="math inline">\(\widetilde C\)</span> above <span class="math inline">\(x\)</span>, with image <span class="math inline">\(\bar x\in C(\bar k)\)</span>. The element <span class="math inline">\(u\)</span> does not belong to <span class="math inline">\(G_M\)</span>, so <span class="math inline">\(z(u)\tilde x\)</span>, whose image in <span class="math inline">\(C(\bar k)\)</span> is <span class="math inline">\(u(\bar x)\ne\bar x\)</span>, is different from <span class="math inline">\(\tilde x\)</span>. But <span class="math inline">\(D_{z(u)\tilde x}=z(u)D_{\tilde x}z(u)^{-1}=D_{\tilde x}\)</span>. By
+Lemma <a class="ref" href="#WB-0069.023">3.2</a>, <span class="math inline">\(x\in E_C\)</span>. For all large <span class="math inline">\(n\)</span> there are points of degree exactly <span class="math inline">\(n\ell\)</span>, by the Weil bound, and their residue fields generate <span class="math inline">\(\bar k\)</span>. So <span class="math inline">\(F_C=\bar k\)</span>; by Lemma <a class="ref" href="#WB-0069.023">3.2</a> this holds before the finite extension as well.</p>
+<p>Let <span class="math inline">\(\Sigma=\{r\}\)</span> with <span class="math inline">\(r\ne p\)</span>, and let <span class="math inline">\(\ell\ne r\)</span>. The kernel of <span class="math inline">\(\Aut(\Delta_C^\Sigma)\to\Aut(H_1(C_{\bar k},\F_r))\)</span> is a pro-<span class="math inline">\(r\)</span> group: for every finite characteristic quotient this is shown at the beginning of the proof of Lemma <a class="ref" href="#WB-0069.006">4.1</a>. After a finite extension of <span class="math inline">\(k\)</span> the group <span class="math inline">\(G_k\)</span> acts trivially on <span class="math inline">\(H_1(C_{\bar k},\F_r)\)</span>, so that its image in the group of outer automorphisms
+of <span class="math inline">\(\Delta_C^\Sigma\)</span> is a pro-<span class="math inline">\(r\)</span> group, in which the image of the <span class="math inline">\(\ell\)</span>-Sylow subgroup is trivial.</p>
+<p class="qed">□</p></div>
+<h2 id="s-9"><span class="n">9</span> Grothendieck’s pointed-cover condition</h2>
+<p>We express the conclusion of Theorem <a class="ref" href="#WB-0069.001">B</a>, for the set <span class="math inline">\(\Sigma\)</span> of all primes different from <span class="math inline">\(p\)</span>, in the covering language of
+<a href="#bib-Grothendieck">Grothendieck (1981, cote 149, scan 36)</a>. The base of each cover is
+specified explicitly, and <span class="math inline">\(p\)</span>-torsion is interpreted as
+<span class="math inline">\(p\)</span>-primary torsion. Write <span class="math inline">\(\Delta_C\)</span> and <span class="math inline">\(\Pi_C\)</span> for <span class="math inline">\(\Delta_C^\Sigma\)</span> and <span class="math inline">\(\Pi_C^\Sigma\)</span>.</p>
+<article class="stmt proposition" id="WB-0069.018"><p class="sh"><a class="num" href="#WB-0069.018">Proposition 9.1</a> <span class="ttl">(Covering persistence and section collision)</span>. <a class="tag" href="../../t/WB-0069.018/index.html" title="permanent address of this statement">WB-0069.018</a></p><div class="st it">
+<p>Let <span class="math inline">\(C\)</span> be a proper hyperbolic curve over a finite field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p\)</span>, and let <span class="math inline">\(P,Q\in C(k)\)</span>.
+Their sections are geometrically conjugate if and only if the
+following condition holds. For every finite extension <span class="math inline">\(L/k\)</span> and every
+connected finite <em>geometrically</em> prime-to-<span class="math inline">\(p\)</span> Galois cover
+<span class="math inline">\(D\to C_L\)</span> with a specified <span class="math inline">\(P'\in D(L)\)</span> over <span class="math inline">\(P\)</span>, there is
+<span class="math inline">\(Q'\in D(L)\)</span> above <span class="math inline">\(Q\)</span> such that
+<span class="math inline">\([Q'-P']\in J_D(L)[p^\infty]\)</span>. When this condition holds, the lift
+<span class="math inline">\(Q'\)</span> is unique.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0069.024">Lemma 3.3</a>, <a href="#WB-0069.001">Theorem B</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-pione">58 Fundamental Groups of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, charp auditor of this run: [Proposition 8.1 [E:ANABELIAN_A1:A.31]] Outcome: Recorded activity: targeted whole-proof check. Entire source proof read and dependencies checked at the scope described in the audit; no fault found. Standard foundational inputs carried; no independent reproof claim. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, paper04 assembler: [Proposition 8.1 [E:ANABELIAN_A1_SUCCESSOR:A.31]] Outcome: Recorded activity: targeted whole assembled-proof check. PASS at printed scope. Complete statement/proof and dependencies read. Source-guided, not independent. All-constant-extension pointed-cover equivalence, Hilbert90 uniqueness, descent and compatible full paths. No primitive-cover supply result is absorbed. Record: the run&#x27;s audits/VOL_I_B_SECTIONS_charp04_source_expert_audit.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Equality of section classes identifies the Galois actions on the
+prime-to-<span class="math inline">\(p\)</span> fibre functor. A fixed point <span class="math inline">\(P'\)</span> in the fibre therefore
+gives a fixed point <span class="math inline">\(Q'\)</span> with equal lifted section classes. For a
+geometric Galois cover of order prime to <span class="math inline">\(p\)</span>, the geometric open
+subgroup has its full prime-to-<span class="math inline">\(p\)</span> topology: a core is obtained by
+intersecting finitely many conjugate subgroups, and the resulting
+quotient embeds in a product of groups of prime-to-<span class="math inline">\(p\)</span> order.
+Thus the lifted conjugacy is in the correct full arithmetic quotient
+of <span class="math inline">\(D\)</span>. Lemma <a class="ref" href="#WB-0069.024">3.3</a>, applied to <span class="math inline">\(D\)</span>, gives the torsion.</p>
+<p>We justify uniqueness independently of the theorem being proved.
+Over an algebraic closure suppose two such lifts differ by a
+nonidentity deck transformation <span class="math inline">\(a\)</span> of order <span class="math inline">\(m\)</span> prime to <span class="math inline">\(p\)</span>.
+Then <span class="math inline">\(n(aR-R)\)</span> is principal for some power <span class="math inline">\(n\)</span> of <span class="math inline">\(p\)</span>. Choose <span class="math inline">\(f\)</span>
+with that divisor. Its norm under <span class="math inline">\(\langle a\rangle\)</span> is a constant;
+scale <span class="math inline">\(f\)</span> to make the norm one. Hilbert 90 writes
+<span class="math inline">\(f=a(u)/u\)</span>, where the action on functions is <span class="math inline">\(a(u)=u\circ a^{-1}\)</span>.
+Then <span class="math inline">\(\operatorname{div}(a(u))=a\operatorname{div}(u)\)</span>, so
+<span class="math inline">\(\operatorname{div}(u)-nR\)</span> is <span class="math inline">\(a\)</span>-invariant. Every orbit of this free
+action has length <span class="math inline">\(m\)</span>, so the degree of an invariant divisor is
+divisible by <span class="math inline">\(m\)</span>. Its degree is <span class="math inline">\(-n\)</span>, a contradiction.</p>
+<p>Conversely use a cofinal system of open characteristic normal
+subgroups <span class="math inline">\(N\)</span> of <span class="math inline">\(\Delta_C\)</span>. Such a system exists because this
+geometric group is topologically finitely generated: intersect the
+finitely many subgroups of each bounded index. They are stable under the action defined
+by <span class="math inline">\(s_P\)</span>, and the subgroup <span class="math inline">\(N\rtimes s_P(G_k)\)</span> defines a connected
+pointed cover <span class="math inline">\(D_N/k\)</span>. Its geometric deck group need not be constant.
+After a finite constant extension making it constant, the assumed
+condition supplies a lift <span class="math inline">\(Q_N\)</span>. Uniqueness makes this lift invariant
+under the original <span class="math inline">\(G_k\)</span>, hence rational over <span class="math inline">\(k\)</span>. Norm maps on
+Jacobians send the distinguished difference class to one at every
+coarser level; uniqueness gives compatibility. Compatible rational
+lifts determine a <span class="math inline">\(G_k\)</span>-fixed element of the profinite path torsor
+from <span class="math inline">\(P\)</span> to <span class="math inline">\(Q\)</span>, equivalently a geometric conjugacy of their sections.
+This proves the converse in the whole group. By Theorem <a class="ref" href="#WB-0069.001">B</a>
+the condition in fact forces <span class="math inline">\(P=Q\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-10"><span class="n">10</span> Finitely generated fields</h2>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0069.002">C</a>.</em>
+Let <span class="math inline">\(K\)</span> be finitely generated over <span class="math inline">\(\F_p\)</span>. Injectivity for a set of primes implies injectivity for every larger set, so we may assume <span class="math inline">\(p\notin\Sigma\)</span>. Suppose
+that two distinct points <span class="math inline">\(P,Q\in X(K)\)</span> have geometrically
+conjugate sections. A finite extension of <span class="math inline">\(K\)</span> preserves this: its purely inseparable part induces
+universal homeomorphisms and equivalences on finite étale
+covers, and identifies the absolute Galois groups; its separable part
+restricts both sections along the same Galois homomorphism; distinct points remain
+distinct, and the enlarged field is still finitely generated.</p>
+<p><em>Proper curves of genus at least two.</em> Spread the smooth proper curve,
+the two sections, and its constant genus over a smooth connected
+finite-type scheme <span class="math inline">\(S/\F_q\)</span> with function field <span class="math inline">\(K\)</span>, shrinking
+<span class="math inline">\(S\)</span> so that the sections are disjoint. Choose a closed point <span class="math inline">\(s\)</span>,
+let <span class="math inline">\(R=\mathcal O^h_{S,s}\)</span> and <span class="math inline">\(L=\operatorname{Frac}(R)\)</span>. Pullback
+along <span class="math inline">\(G_L\to G_K\)</span> preserves the proposed geometric conjugacy.
+Smooth proper specialization identifies the geometric pro-<span class="math inline">\(\Sigma\)</span>
+fundamental groups of the generic and special fibres over this
+henselian base (<a href="#bib-SGA1">Grothendieck and Raynaud, 2003</a>, Exposé X, Corollaire 3.9, and
+Exposé XIII, Corollaire 2.9 and 2.10), because <span class="math inline">\(p\notin\Sigma\)</span>. The comparison is equivariant
+for the arithmetic map
+<span class="math inline">\(G_L\to\pi_1(\Spec R)=G_{k(s)}\)</span> and gives a map of
+arithmetic extensions. This arithmetic map is surjective: a connected
+finite étale cover of the normal henselian domain <span class="math inline">\(R\)</span> has
+connected generic fibre, so every finite quotient of <span class="math inline">\(G_{k(s)}\)</span>
+is already seen by <span class="math inline">\(G_L\)</span>.
+The specialization map carries the sections defined by <span class="math inline">\(P,Q\)</span> to
+those defined by <span class="math inline">\(P_s,Q_s\)</span> after this surjection. A single geometric
+conjugator therefore conjugates their values for every element of
+<span class="math inline">\(G_{k(s)}\)</span>. Since <span class="math inline">\(P_s\ne Q_s\)</span> and <span class="math inline">\(\Sigma\)</span> is cofinite, this contradicts Theorem <a class="ref" href="#WB-0069.001">B</a> for the special fibre.</p>
+<p><em>Affine curves.</em> Choose a prime <span class="math inline">\(r\in\Sigma\)</span> with <span class="math inline">\(r\geq5\)</span>. We claim that <span class="math inline">\(X_{\bar K}\)</span> has a connected finite étale Galois cover whose group is an <span class="math inline">\(r\)</span>-group and whose compactification has genus at least two. If the compactification of <span class="math inline">\(X_{\bar K}\)</span> has genus zero, choose three of the
+missing points and the cover of <span class="math inline">\(\mathbf P^1\)</span> by the Fermat curve of degree <span class="math inline">\(r\)</span>, of genus <span class="math inline">\((r-1)(r-2)/2\geq6\)</span>, branched at these three points. If it has genus one, choose one of the missing points, <span class="math inline">\(o\)</span>, and a surjection of the fundamental group of <span class="math inline">\(\bar X_{\bar K}-o\)</span> onto the Heisenberg group of order <span class="math inline">\(r^3\)</span>, for which inertia at <span class="math inline">\(o\)</span> maps onto the
+centre (<a href="#bib-SGA1">Grothendieck and Raynaud, 2003</a>, Exposé XIII, Corollaire 2.12); the genus of the cover is <span class="math inline">\(1+r^2(r-1)/2\)</span>. If the genus is at least two, take the trivial cover. Let <span class="math inline">\(m\)</span> be the degree of the cover, and let <span class="math inline">\(N\subset\Delta_X^\Sigma\)</span> be the intersection of all open subgroups of index at most <span class="math inline">\(m\)</span>; it is open and characteristic, because <span class="math inline">\(\Delta_X^\Sigma\)</span> is topologically
+finitely generated.</p>
+<p>Choose a section subgroup <span class="math inline">\(s_P(G_K)\subset\Pi_X^\Sigma\)</span> of <span class="math inline">\(P\)</span>. Since the sections are geometrically conjugate, <span class="math inline">\(s_P(G_K)\)</span> is also a section subgroup of <span class="math inline">\(Q\)</span>. The open subgroup <span class="math inline">\(Ns_P(G_K)\)</span> defines a finite étale cover <span class="math inline">\(X'\to X\)</span> that is geometrically connected over <span class="math inline">\(K\)</span>, with rational points <span class="math inline">\(P',Q'\)</span> above <span class="math inline">\(P,Q\)</span> whose sections have the same image
+<span class="math inline">\(s_P(G_K)\subset\Pi_{X'}^\Sigma=Ns_P(G_K)\)</span>. Here <span class="math inline">\(N\)</span> is the maximal pro-<span class="math inline">\(\Sigma\)</span> quotient of <span class="math inline">\(\pi_1(X'_{\bar K})\)</span>, because finite <span class="math inline">\(\Sigma\)</span>-groups are closed under extensions. After a finite extension of <span class="math inline">\(K\)</span> the curve <span class="math inline">\(X'\)</span> has a smooth compactification <span class="math inline">\(\bar X'\)</span>; its genus is at least two, since <span class="math inline">\(X'_{\bar K}\)</span> dominates the cover chosen above. The sections of <span class="math inline">\(P'\ne Q'\)</span> in <span class="math inline">\(\Pi_{\bar X'}^\Sigma\)</span> are geometrically conjugate, which contradicts the proper case.</p>
+<p class="qed">□</p></div>
+<h2 id="s-11"><span class="n">11</span> Scope and further questions</h2>
+<p>The theorems concern
+separation of point sections. The proofs do not construct a point
+from an arbitrary section: the recognition argument begins with
+an isomorphism that transports a section already known to come
+from a point, and it obtains nonempty point sets on all
+corresponding covers from that premise.</p>
+<p>Between Theorem <a class="ref" href="#WB-0069.001">B</a> and Theorem <a class="ref" href="#WB-0069.022">D</a> there is a gap. Injectivity of all the maps <span class="math inline">\(\operatorname{sec}_{C_L}\)</span> implies that, for every prime <span class="math inline">\(\ell\notin\Sigma\)</span>, the <span class="math inline">\(\ell\)</span>-Sylow subgroup of <span class="math inline">\(G_k\)</span> acts faithfully on
+<span class="math inline">\(\Delta_C^\Sigma\)</span> by outer automorphisms, and it follows if <span class="math inline">\(G_k\)</span> does not act faithfully on the torsion of <span class="math inline">\(J_C\)</span> at the primes outside <span class="math inline">\(\Sigma\)</span>. By Theorem <a class="ref" href="#WB-0069.021">A</a>, to prove injectivity for a given <span class="math inline">\(\Sigma\)</span> it is enough to bound the exponent of one prime in the degrees of the exceptional points.
+Likewise, the relative configuration sequence proved
+here completes the cusp kernel at one prime; it makes no
+left-exactness assertion for a full mixed-prime configuration fibre.</p>
+<h2 id="s-method-and-availability">Method and availability</h2>
+<p>The mathematics and text are AI-produced. Version 1, of 30 November 2026, was found, proved and written by GPT-6 Astra (OpenAI),
+ChatGPT Pro mode; its checks, by separate uses of the same model, and the reading and additions of Claude Opus 5.5 (Anthropic) at effort max before posting, are described there and in the
+records. Claude Opus 5.5 (Anthropic) at effort max wrote version 2 on 1 December 2026, after reading <a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa (2018)</a>, which the same model had opened only at its introduction for version 1: the statements and proofs of Theorems <a class="ref" href="#WB-0069.021">A</a> and <a class="ref" href="#WB-0069.022">D</a>, Lemmas <a class="ref" href="#WB-0069.023">3.2</a>, <a class="ref" href="#WB-0069.024">3.3</a>,
+<a class="ref" href="#WB-0069.025">4.2</a> and <a class="ref" href="#WB-0069.027">8.1</a>, Corollary <a class="ref" href="#WB-0069.026">7.3</a>, the extension of Section <a class="ref" href="#s-4">4</a> and of what follows to sets that contain <span class="math inline">\(p\)</span>, the general case of Theorem <a class="ref" href="#WB-0069.001">B</a>, and the proof of Theorem <a class="ref" href="#WB-0069.002">C</a> are new in it. Lemma <a class="ref" href="#WB-0069.006">4.1</a>, Lemma <a class="ref" href="#WB-0069.010">5.1</a>,
+Propositions <a class="ref" href="#WB-0069.012">5.3</a>, <a class="ref" href="#WB-0069.013">6.1</a>, <a class="ref" href="#WB-0069.016">7.1</a> and <a class="ref" href="#WB-0069.018">9.1</a> and Lemma <a class="ref" href="#WB-0069.014">6.2</a> are those of version 1, with the words that the larger generality requires. The corollary in characteristic zero of version 1, which is weaker than <a href="#bib-Mochizuki1999">Mochizuki (1999, Theorem C)</a>, is left out. Opened on 1 December 2026: the sources of <a href="#bib-SaidiTamagawa2009">Saïdi and Tamagawa (2009)</a>; <a href="#bib-SaidiTamagawa2018">Saïdi and Tamagawa (2018)</a> and of SGA 1, at the
+places cited, and the slides of <a href="#bib-Tamagawa2021">Tamagawa (2021)</a>.
+No human has checked this paper.
+The text is dedicated to the public domain under CC0 1.0.
+The <a href="https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench">workbench</a> contains the source and
+the records of the checks; the index of the records is at
+<a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-Deligne1974"><span class="lab">[Deligne, 1974]</span>Deligne, P. (1974).
+La conjecture de Weil. I.
+<em>Publications mathématiques de l’IHÉS, 43</em>, 273–307.
+<a href="https://doi.org/10.1007/BF02684373">doi:10.1007/BF02684373</a>.</li><li id="bib-Grothendieck"><span class="lab">[Grothendieck, 1981]</span>Grothendieck, A. (1981).
+<em>La longue marche à travers la théorie de Galois</em>.
+Unpublished manuscript, cote 149, scans 35–36.
+Archives Grothendieck, Université de Montpellier.
+<a href="https://grothendieck.umontpellier.fr/149.pdf" class="uri">https://grothendieck.umontpellier.fr/149.pdf</a>.</li><li id="bib-SGA1"><span class="lab">[Grothendieck and Raynaud, 2003]</span>Grothendieck, A., &amp; Raynaud, M. (2003).
+<em>Revêtements étales et groupe fondamental
+(SGA 1)</em>. Documents mathématiques, 3.
+Société Mathématique de France.
+Recomposed edition of the 1971 text.
+<a href="https://arxiv.org/abs/math/0206203">arXiv:math/0206203v2</a>.</li><li id="bib-HoshiSawadaTsujimura2024"><span class="lab">[Hoshi et al., 2024]</span>Hoshi, Y., Sawada, K., &amp; Tsujimura, S. (2024).
+<em>The anabelian geometry of configuration spaces of hyperbolic
+curves in positive characteristic</em>.
+RIMS preprint 1984.
+<a href="https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1984.pdf" class="uri">https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1984.pdf</a>.</li><li id="bib-HoshiTsujimura2026"><span class="lab">[Hoshi and Tsujimura, 2026]</span>Hoshi, Y., &amp; Tsujimura, S. (2026).
+<em>On anabelian geometry in positive characteristic via
+Artin–Schreier Galois evaluation</em>.
+RIMS preprint 2007.
+<a href="https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS2007.pdf" class="uri">https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS2007.pdf</a>.</li><li id="bib-LuoWatanabe2026"><span class="lab">[Luo and Watanabe, 2026]</span>Luo, M., &amp; Watanabe, T. (2026, October).
+<em>The section conjecture for generic pointed curves</em>.
+<a href="https://arxiv.org/abs/2610.24986">arXiv:2610.24986</a>.</li><li id="bib-Milne2013"><span class="lab">[Milne, 2013]</span>Milne, J. S. (2013).
+<em>Lectures on étale cohomology</em> (Version 2.21).
+<a href="https://www.jmilne.org/math/CourseNotes/LEC.pdf" class="uri">https://www.jmilne.org/math/CourseNotes/LEC.pdf</a>.</li><li id="bib-MilneJacobian"><span class="lab">[Milne, 2021]</span>Milne, J. S. (2021).
+<em>Jacobian varieties</em>.
+Author revision, 12 June 2021, of the chapter in
+G. Cornell and J. H. Silverman (Eds.),
+<em>Arithmetic geometry</em> (1986, pp. 167–212).
+<a href="https://www.jmilne.org/math/xnotes/JVs.pdf" class="uri">https://www.jmilne.org/math/xnotes/JVs.pdf</a>.</li><li id="bib-Mochizuki1999"><span class="lab">[Mochizuki, 1999]</span>Mochizuki, S. (1999).
+The local pro-<span class="math inline">\(p\)</span> anabelian geometry of curves.
+<em>Inventiones Mathematicae, 138</em>, 319–423.
+<a href="https://doi.org/10.1007/s002220050381">doi:10.1007/s002220050381</a>.</li><li id="bib-Mochizuki2007"><span class="lab">[Mochizuki, 2007]</span>Mochizuki, S. (2007).
+Absolute anabelian cuspidalizations of proper hyperbolic curves.
+<em>Journal of Mathematics of Kyoto University, 47</em>(3), 451–539.
+<a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/Absolute%20Anabelian%20Cuspidalizations.pdf">AMS-TeX author version</a>,
+June 2007. Theorem 3.10 there is Theorem 3.1 in the
+<a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/Absolute%20Anabelian%20Cuspidalizations%20(LaTeX%20version).pdf">LaTeX version</a> and published numbering.</li><li id="bib-Mochizuki2014"><span class="lab">[Mochizuki, 2014]</span>Mochizuki, S. (2014).
+<em>Comments on “Absolute anabelian cuspidalizations of proper
+hyperbolic curves”</em>. February 2014, pp. 1–2.
+<a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/Absolute%20Anabelian%20Cuspidalizations%20(comments).pdf">Author’s correction note</a>.</li><li id="bib-OpenAISection2026"><span class="lab">[OpenAI, 2026]</span>OpenAI (2026, October 6).
+<em>The <span class="math inline">\(p\)</span>-adic section conjecture</em>. Preprint.
+<a href="https://github.com/openai/math/tree/main/preprints/The-p-adic-section-conjecture-October-6-2026">github.com/openai/math</a>.</li><li id="bib-SaidiTamagawa2009"><span class="lab">[Saïdi and Tamagawa, 2009]</span>Saïdi, M., &amp; Tamagawa, A. (2009).
+A prime-to-<span class="math inline">\(p\)</span> version of Grothendieck’s anabelian conjecture
+for hyperbolic curves over finite fields of characteristic <span class="math inline">\(p&gt;0\)</span>.
+<em>Publications of the Research Institute for Mathematical
+Sciences, 45</em>(1), 135–186.
+<a href="https://doi.org/10.2977/PRIMS/1234361157">doi:10.2977/PRIMS/1234361157</a>.</li><li id="bib-SaidiTamagawa2018"><span class="lab">[Saïdi and Tamagawa, 2018]</span>Saïdi, M., &amp; Tamagawa, A. (2018).
+A refined version of Grothendieck’s anabelian conjecture
+for hyperbolic curves over finite fields.
+<em>Journal of Algebraic Geometry, 27</em>(3), 383–448.
+<a href="https://doi.org/10.1090/jag/708">doi:10.1090/jag/708</a>. Cited with the numbers of
+<a href="https://arxiv.org/abs/1708.08773">arXiv:1708.08773</a>.</li><li id="bib-Tamagawa2021"><span class="lab">[Tamagawa, 2021]</span>Tamagawa, A. (2021).
+<em>Developments of anabelian geometry of curves over finite fields</em>. Lecture slides, Research Institute for Mathematical Sciences, Kyoto.
+<a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/ExpHorizIUT21/WS1/documents/Tamagawa-AGFF.pdf" class="uri">https://www.kurims.kyoto-u.ac.jp/~motizuki/ExpHorizIUT21/WS1/documents/Tamagawa-AGFF.pdf</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

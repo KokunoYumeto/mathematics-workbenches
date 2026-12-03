@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formal smoothness of power-series rings, after Grothendieck | Mathematics workbenches</title><meta name="description" content="Grothendieck asked whether adic formal smoothness of a complete local algebra persists when its topology is made discrete. His notes isolate power-series rings and suggest different answers in the two characteristics. Tanimoto subsequently classified formal smoothness of a power-series ring over its"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Spec": "\\operatorname{Spec}", "Frac": "\\operatorname{Frac}", "ZZ": "\\mathbf Z", "QQ": "\\mathbf Q", "FF": "\\mathbf F", "Hom": "\\operatorname{Hom}", "Der": "\\operatorname{Der}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0031</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Formal smoothness of power-series rings,
+after Grothendieck</h1><p class="sub">Cohomology and motives IV: schemes, VI</p><p class="meta">WB-0031 · <a href="https://hexagonmath.org/2611.01477">hexagon:2611.01477</a> · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0031/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Grothendieck asked whether adic formal smoothness of a complete local
+algebra persists when its topology is made discrete. His notes isolate
+power-series rings and suggest different answers in the two
+characteristics. Tanimoto subsequently classified formal smoothness of
+a power-series ring over its coefficient ring. We deduce the formulation
+for an arbitrary coefficient-field extension and give explicit obstructions
+in the ordinary module of differentials. In characteristic zero this
+module is never projective in positive dimension. In positive
+characteristic, discrete formal smoothness is equivalent to separability
+of the coefficient-field extension and finite absolute <span class="math inline">\(p\)</span>-degree.
+Grothendieck’s finite-support argument also proves that infinitely many
+coefficient differentials prevent a splitting of the coefficient map;
+we state and prove this separately from nonprojectivity.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Grothendieck’s discrete-topology question</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Lifting and separated modules</a></li><li><a href="#s-4"><span class="n">4</span> Infinitely many coefficient differentials</a></li><li><a href="#s-5"><span class="n">5</span> Characteristic zero</a></li><li><a href="#s-6"><span class="n">6</span> Infinite absolute degree in characteristic <span class="math inline">\(p\)</span></a></li><li><a href="#s-7"><span class="n">7</span> The exact positive-characteristic criterion</a></li><li><a href="#s-8"><span class="n">8</span> The boundary cases and the archive formulations</a></li><li><a href="#s-method-and-records">Method and records</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0031.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 20 checks: 9 targeted proof check, 10 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-02; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: root_A12.tex30-40: principal-adic separation of arbitrary projective modules [original event type: proof-review; actor and exposure retained]. Outcome: Full proof valid by a split embedding into a free module and coordinatewise intersection. No finite-generation assumption needed. Not a blind event. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-03; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: root_A12.tex44-65: formal exp(t) transcendence for every characteristic-zero field [original event type: proof-review; actor and exposure retained]. Outcome: Minimal monic polynomial and formal differentiation give a nonzero rational function satisfying a0 prime=d a0, contradicted by degrees. This proof was already read during the D11 audit; no independence claim. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-04; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: root_A12.tex67-111: nonprojective Omega(K[[t1,...,tn]]/k), arbitrary characteristic-zero K/k and n&gt;=1 [original event type: proof-review; actor and exposure retained]. Outcome: Taylor remainder puts eta=dexp(t1)-exp(t1)dt1 in every t1-power. A fraction-field derivation detecting eta exists via algebraic independence and separable extension of derivations. Several variables and arbitrary coefficient differential rank checked. Nonzero eta contradicts projective separation. Not blind. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-04; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Tanimoto1984 Theorem3.2; Datta-Olander arXivv3 Example4.11; Grothendieck cote22 scan023 [original event type: source-comparison; actor and exposure retained]. Outcome: Same-field nonsmoothness is an established special case of Tanimoto. DOv3 Example4.11 treats Q[t]_(t) to Q[[t]], a completion map; not the exact arbitrary-base nonprojectivity statement. Original positive-dimensional conjectural scope credited to Grothendieck. No novelty certification from search absence. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-06; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: root_A12.tex129-162: nonprojectivity when dim_K Omega(K/k) is infinite [original event type: proof-review; actor and exposure retained]. Outcome: Full proof valid. Split embedding stays injective modulo the maximal ideal; infinite coefficient directions give distinct coordinates with unit values outside prior finite supports. Truncation forces infinitely many nonzero coordinates of one differential. No arbitrary-module continuity assumption. Not blind. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-06; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Original cote22 scans024-025 and PaperVI coefficient-map proposition plus relative-lifting corollary [original event type: source-comparison; actor and exposure retained]. Outcome: Archive contains nonsplitting with infinite relative differentials and product/direct-sum argument, not literally the same nonprojectivity statement. Separate nonsplitting proof and square-zero extension C=A direct-sum(A tensor Omega(K/k)) with coefficient map c-&gt;(c,dc) were fully checked. The new coefficient-map statement also includes injection and the finite-dimensional splitting converse. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-07; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: root_A12.tex164-210: explicit Frobenius differential obstruction when [kK^p:K^p] is infinite [original event type: proof-review; actor and exposure retained]. Outcome: Both containments of KF^p=union E0((t^p)) over finite K^p-subextensions checked. Independent base coefficients force f outside the compositum; kernel d=kF^p proves df nonzero, while truncations make it infinitely t-divisible. One-variable retract gives nonsmoothness for n&gt;=1. Not blind. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-07; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Datta-Olander arXiv2512.00648v3 Remark3.32 and Lemma3.31; Stacks07P2 [original event type: source-comparison; actor and exposure retained]. Outcome: Complete actual v3 units read in TeX and PDF. Finite coefficient-field mechanism is already in Remark3.32 for a completion map. Infinite free-module noncompletion is Lemma3.31. Earlier 3.34/3.33 locators belonged to publisher extraction and were corrected. Ordinary, not bounded-nil, obstruction used. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-09; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: root_A12.tex278-300: empty relative p-basis counterexample and perfect-base repair [original event type: proof-review; actor and exposure retained]. Outcome: k=K=Fp(s_i) has empty relative basis but infinite absolute degree, so not discretely formally smooth for n&gt;=1. Over perfect k every K/k is separable and kK^p=K^p, validating the finite-relative-basis criterion in that scope. Not blind. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-09; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Original cote22 scan022, manuscriptp21, compared with its attached revision-aware transcription [original event type: historical-source-review; actor and exposure retained]. Outcome: Heavy cancellations and inserted broader separability clause require preserving separate readings. Perfect-base assertion is valid; arbitrary-imperfect separable-extension reading needs finite absolute degree. Deleted text already mentions finiteness over K^p. Do not convert the revised page into one unconditional settled historical theorem. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-09; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Final PaperVI A09 variable-only relative-p-basis clause at source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f [original event type: proof-review; actor and exposure retained]. Outcome: Targeted complete proof check: the one-variable nonzero differential survives by retraction, while every coordinate partial kills it. Therefore it cannot be spanned by dt_j; EGA21.2.5 rules out the variables as a relative p-basis. Distinct added clause checked; not merely inferred from nonsmoothness. Same-model post-exposure review, not blind. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_POWER_SERIES_SOURCE_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-02; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statements and their hypotheses, original/reconstructed branches and question scope compared. No inherited proof stamp or archive-image reading is represented as a new event. Outcome: The ring is arbitrary, t is arbitrary, the ring is t-adically separated, and projective modules need not be finitely generated. The complete old statement and proof were read. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-03; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statements and their hypotheses, original/reconstructed branches and question scope compared. No inherited proof stamp or archive-image reading is represented as a new event. Outcome: Both statements assert transcendence of the formal exponential over K(t) for every characteristic-zero field K. The minimal-polynomial differentiation proof is retained. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-04; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statements and their hypotheses, original/reconstructed branches and question scope compared. No inherited proof stamp or archive-image reading is represented as a new event. Outcome: The fields k subset K are arbitrary in characteristic zero and n&gt;=1. Ordinary differentials are nonprojective, hence nonfree, and discrete formal smoothness fails. The old explicitly named Q[[t]] and finite-dimensional coefficient cases are proper instances of the same quantified assertion; the new text keeps the Q example and expressly has no finiteness restriction. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-06; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statements and their hypotheses, original/reconstructed branches and question scope compared. No inherited proof stamp or archive-image reading is represented as a new event. Outcome: Any characteristic, arbitrary field extension, infinitely dimensional coefficient differential space, and every positive number of variables. The split-free-embedding proof and reduction modulo the maximal ideal were read. This statement is not substituted for coefficient-map nonsplitting. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-07; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statements and their hypotheses, original/reconstructed branches and question scope compared. No inherited proof stamp or archive-image reading is represented as a new event. Outcome: The exact hypothesis is infinite [kK^p:K^p], not merely infinite [K:K^p]. The conclusion is a nonzero element in every t-power of the ordinary module for one variable. Both compositum containments and nonvanishing detection were checked. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-A-09; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Full available source statements and their hypotheses, original/reconstructed branches and question scope compared. No inherited proof stamp or archive-image reading is represented as a new event. Outcome: The same infinite rational function field over F_p has empty relative p-basis over itself, but no positive-dimensional power-series algebra is discretely formally smooth. The source also says adjoining the variables does not give a relative p-basis. Current proof explicitly detects this with the nonzero differential killed by all coordinate partial derivatives. Over a perfect base all extensions are separable, so removing the redundant old separability qualification changes no scope; the current iff retains the infinite-case negative assertion. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:SA23-141; earlier records of a run of ours, unpublished]] Scope: Full available source statements and their hypotheses, original/reconstructed branches and question scope compared. No inherited proof stamp or archive-image reading is represented as a new event. Outcome: In the power-series context of scan025, the vector (t^n) lies in the t-adic completion of a countable direct sum but not in that direct sum. Both the Cauchy partial-sum argument and finite-support exclusion appear explicitly in the new example. This is not a synonym for A06. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (1,980 works): nothing on formal smoothness of power-series rings, Tanimoto&#x27;s classification or Grothendieck&#x27;s discrete-topology question (the hits were our own papers I and VIII of this series, on other questions, and a note on Vasconcelos&#x27; conjecture on modules of differentials).</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [the paper as a whole: EGA citations of section 1] Checked against the printed text: EGA 0_IV 19.3.4, p. 80 (B = A[[T]] formally smooth over A for the product topology, which is the adic one for finitely many variables over a field) and 21.9.3, p. 177 (the completed module of differentials of k[[T_1..T_r]] over k is free of rank r), as cited.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Grothendieck’s discrete-topology question</h2>
+<p>This sixth paper returns from the SGA questions to the infinitesimal
+algebra underlying the EGA themes of the volume. In his Montpellier
+notes, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c22">cote 22</a>, scans 020 and 022, Grothendieck asks whether a complete
+Noetherian local algebra which is formally smooth for its usual topology
+is still formally smooth for the discrete topology
+(<a href="#bib-Grothendieck22">Grothendieck, nd</a>). Scans 022–023 focus on
+<span class="math inline">\(K[[t_1,\ldots,t_n]]\)</span> over a subfield <span class="math inline">\(k\subset K\)</span>.
+The distinction matters because the discrete lifting property tests
+maps and infinitesimal modules with no continuity restriction.</p>
+<p>All rings below are commutative and unital. Unless a topology is
+explicitly specified, they have the discrete topology. An <span class="math inline">\(R\)</span>-algebra
+<span class="math inline">\(S\)</span> is <em>formally smooth</em> if every <span class="math inline">\(R\)</span>-algebra map <span class="math inline">\(S\to C/J\)</span>,
+where <span class="math inline">\(C\)</span> is any <span class="math inline">\(R\)</span>-algebra and <span class="math inline">\(J^2=0\)</span>, lifts to <span class="math inline">\(S\to C\)</span>.
+The <span class="math inline">\(S\)</span>-module <span class="math inline">\(\Omega_{S/R}\)</span> is the ordinary module of Kähler
+differentials, characterized by
+<span class="math inline">\(\Hom_S(\Omega_{S/R},M)=\Der_R(S,M)\)</span> for every <span class="math inline">\(S\)</span>-module <span class="math inline">\(M\)</span>.
+It is not the separated or completed differential module.
+For an index set <span class="math inline">\(J\)</span>, write <span class="math inline">\(R^{(J)}=\bigoplus_{j\in J}R\)</span> and
+<span class="math inline">\(R^J=\prod_{j\in J}R\)</span>; elements of the former have finite support.</p>
+<p>A field extension is called <em>separable</em> if each of its finitely
+generated subextensions is separably generated. In characteristic <span class="math inline">\(p\)</span>,
+write <span class="math inline">\(K^p=\{a^p:a\in K\}\)</span>. An <em>absolute <span class="math inline">\(p\)</span>-basis</em> of <span class="math inline">\(K\)</span> is a
+family whose monomials with finite support and exponents less than <span class="math inline">\(p\)</span>
+form a <span class="math inline">\(K^p\)</span>-basis of <span class="math inline">\(K\)</span>. A <em>relative <span class="math inline">\(p\)</span>-basis</em> of <span class="math inline">\(K/k\)</span> uses
+<span class="math inline">\(kK^p\)</span> in place of <span class="math inline">\(K^p\)</span>, where <span class="math inline">\(kK^p\)</span> is the compositum inside <span class="math inline">\(K\)</span>.
+Finite absolute <span class="math inline">\(p\)</span>-degree means <span class="math inline">\([K:K^p]&lt;\infty\)</span>.</p>
+<article class="stmt maintheorem" id="WB-0031.001"><p class="sh"><a class="num" href="#WB-0031.001">Theorem A</a> <span class="ttl">(The characteristic-zero obstruction)</span>. <a class="tag" href="../../t/WB-0031.001/index.html" title="permanent address of this statement">WB-0031.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(k\subset K\)</span> be fields of characteristic zero, let <span class="math inline">\(n\geq1\)</span>,
+and put <span class="math inline">\(A=K[[t_1,\ldots,t_n]]\)</span>. Then the ordinary <span class="math inline">\(A\)</span>-module
+<span class="math inline">\(\Omega_{A/k}\)</span> is not projective, and in particular is not free.
+Consequently <span class="math inline">\(A\)</span> is not formally smooth over <span class="math inline">\(k\)</span> for the discrete
+topology. No finiteness assumption on <span class="math inline">\(\Omega_{K/k}\)</span> is required.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 3 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-characteristic-zero-power-series-obstruction]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Taylor remainders give infinite divisibility; transcendence-basis derivation detects nonzero eta for arbitrary coefficient fields and all n&gt;=1. Outcome: Passed in the stated scope. Unit SHA256 507bfe746d04b370d359ce215ccfc05ea806fa8949a8d9485ffdf3d888690fac. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/theorem-characteristic-zero-power-series-obstruction.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-characteristic-zero-power-series-obstruction]] Scope: Complete Paper VI expert reading. Expert draft SHA c66653de; newcomer draft f8a85385; additions and final b9b9219e received the targeted checks recorded in the review. Scope covers all fourteen final labels through the documented full passes and targeted additions; not a third full reading or a blind reproof. Outcome: Passed; version-specific Datta-Olander locators and final relative-p-basis clause checked. Final mathematical and credit confirmation at accepted hash. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-characteristic-zero-power-series-obstruction]] Scope: Complete Paper VI newcomer reading. Expert draft SHA c66653de; newcomer draft f8a85385; additions and final b9b9219e received the targeted checks recorded in the review. Scope covers all fourteen final labels through the documented full passes and targeted additions; not a third full reading or a blind reproof. Outcome: Passed; version-specific Datta-Olander locators and final relative-p-basis clause checked. Final mathematical and credit confirmation at accepted hash. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER06_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem A [E:VOL_III_D_SCHEMES:theorem-characteristic-zero-power-series-obstruction]] Scope: Every one of the ten final pages rendered and visually inspected by the primary writer, after final mathematical and notation changes. Whole-paper presentation scope, all fourteen labels. Outcome: Final build exited zero, no overfull boxes, no unresolved citations/references; PDF SHA256 c28adf153e0f66e2d4000e725be3bdcafbc55e9c831fe6181b601e6470f80825. This is the parent page event, not another review by this integrator. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_06_page_review.md.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, worker /root/power_series_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-characteristic-zero-power-series-obstruction]] Scope: Statement-only same-model reconstruction preserved before any target proof, source reading, or mathematical hint. Original type: same-model independent reproof; not formal verification; no human review. Exact supplied statements and exposure receipt are in the preserved record. Outcome: reproved as stated. VOL_III_D_SCHEMES_POWER_SERIES_INDEPENDENT_REPROOF.md Sections 0-3 and 8-10; nonzero exponential differential in every t_1^N multiple; arbitrary coefficient-field differential dimension; no external sources or prior target proofs consulted before preservation. Preserved record SHA256 a438f38e9f4adf7ee51742c65948d3e1fb622f2607d70c10abcef6b8eef46908. Imported once; this integrator did not perform that reproof. Record: the run&#x27;s checks/records/power_series_blind/VOL_III_D_SCHEMES_POWER_SERIES_INDEPENDENT_REPROOF.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Followed: with f = exp(t), the truncations give d(f) - f dt = t^N (dg_N - g_N&#x27; dt) for every N, the coefficients of the truncations being rational; a derivation of the fraction field taking f to 1 and killing a transcendence basis through t_1, ..., t_n sends the element to 1; Lemma 3.2 and the projectivity of differentials of a formally smooth algebra conclude.</li></ul></details></article>
+<p>This proves the positive-dimensional version of Grothendieck’s
+presumption in scan 023. The obstruction already occurs for
+<span class="math inline">\(\QQ[[t]]/\QQ\)</span>: a nonzero differential is divisible by every power
+of <span class="math inline">\(t\)</span>, whereas a projective module over a <span class="math inline">\(t\)</span>-adically separated
+ring cannot contain such an element.</p>
+<article class="stmt maintheorem" id="WB-0031.002"><p class="sh"><a class="num" href="#WB-0031.002">Theorem B</a> <span class="ttl">(The relative form of Tanimoto’s criterion)</span>. <a class="tag" href="../../t/WB-0031.002/index.html" title="permanent address of this statement">WB-0031.002</a></p><div class="st it">
+<p>Let <span class="math inline">\(k\subset K\)</span> be fields of characteristic <span class="math inline">\(p&gt;0\)</span>, let <span class="math inline">\(n\geq1\)</span>,
+and put <span class="math inline">\(A=K[[t_1,\ldots,t_n]]\)</span>. Then
+<span class="math display">\[A\text{ is formally smooth over }k
+ \quad\Longleftrightarrow\quad
+ K/k\text{ is separable and }[K:K^p]&lt;\infty.\]</span>
+If these conditions hold, an absolute <span class="math inline">\(p\)</span>-basis
+<span class="math inline">\(c_1,\ldots,c_r\)</span> of <span class="math inline">\(k\)</span> extends to an absolute <span class="math inline">\(p\)</span>-basis
+<span class="math inline">\(c_1,\ldots,c_r,b_1,\ldots,b_s\)</span> of <span class="math inline">\(K\)</span>, and
+<span class="math display">\[\Omega_{A/k}
+   =\bigoplus_{j=1}^s A\,db_j\ \oplus\
+       \bigoplus_{i=1}^n A\,dt_i.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-positive-characteristic-power-series-criterion]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Credited Tanimoto deduction uses retract, projectivity, finite coefficient splitting and adjustment; finite Frobenius assembly proves the complete basis conclusion. Outcome: Passed in the stated scope. Unit SHA256 cfa4c971fbb74a6be5b86ec7df539fb2f1b61573f6977838bdbd2b4d37daf530. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/theorem-positive-characteristic-power-series-criterion.tex.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, worker /root/power_series_blind: [Theorem B [E:VOL_III_D_SCHEMES:theorem-positive-characteristic-power-series-criterion]] Scope: Statement-only same-model reconstruction preserved before any target proof, source reading, or mathematical hint. Original type: same-model independent reproof; not formal verification; no human review. Exact supplied statements and exposure receipt are in the preserved record. Outcome: reproved as stated. VOL_III_D_SCHEMES_POWER_SERIES_INDEPENDENT_REPROOF.md Sections 0-2 and 4-10; explicit Frobenius lift; twisted dual-number separability obstruction; two independent infinite-p-rank obstructions; multivariable retract; no external sources or prior target proofs consulted before preservation. Preserved record SHA256 a438f38e9f4adf7ee51742c65948d3e1fb622f2607d70c10abcef6b8eef46908. Imported once; this integrator did not perform that reproof. Record: the run&#x27;s checks/records/power_series_blind/VOL_III_D_SCHEMES_POWER_SERIES_INDEPENDENT_REPROOF.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B] Followed both directions: separability from the retract and Cohen&#x27;s theorem, finite coefficient differentials from Proposition 4.4, the left inverse from Proposition 4.1, formal smoothness over K by Lemma 7.1, then Tanimoto&#x27;s Theorem 3.2 (checked against the printed page 170 of the original: for a Noetherian ring A, A[[X_1,...,X_n]] is smooth over A for all, or some, n &gt;= 1 exactly when ch(A) &gt; 0 and A/pA is finite over (A/pA)^p for every prime p dividing ch(A)); conversely by transitivity; the finite Frobenius expansion and the injectivity of k tensor A^p into A for the basis.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Theorem B] Checked against the printed text of EGA IV, part 1, in the French edition of the EGA, FGA and SGA site: 19.3.5(ii), p. 81 (transitivity, as used); 19.6.1, p. 100 (Cohen: a field extension is formally smooth for the discrete topologies iff separable; pp. 100-101 prove the sufficiency, the necessity is (19.6.5.1), p. 103, so the locator was corrected); 21.2.7, pp. 159-160 (hypothesis (i), the injectivity of (21.2.6.2), forces B reduced over a field and is the paper&#x27;s injectivity of k tensor_{k^p} B^p into B; hypothesis (ii), a p-basis over A in the sense of (21.1.9), p. 156, is the paper&#x27;s basis over kB^p); 21.2.5, p. 158 (the differentials of a p-basis form a basis of Omega). The paper&#x27;s verification meets exactly these hypotheses.</li></ul></details></article>
+<p>The condition is absolute. Finiteness of a relative <span class="math inline">\(p\)</span>-basis alone
+does not suffice over an arbitrary imperfect base. For example,
+<span class="math inline">\(k=K=\FF_p(s_1,s_2,\ldots)\)</span> has empty relative <span class="math inline">\(p\)</span>-basis over itself,
+but <span class="math inline">\(K[[t]]\)</span> is not formally smooth over <span class="math inline">\(k\)</span>. If <span class="math inline">\(k\)</span> is perfect,
+then <span class="math inline">\(k\subset K^p\)</span>, so finite relative and absolute <span class="math inline">\(p\)</span>-degree
+coincide. This separates the perfect-base reading of scan 022 from
+its broader separable-extension reading.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> Credit and exact scope</h3>
+<p>Grothendieck’s scans 024–025 give the finite-support idea for the
+coefficient-map nonsplitting proved in Proposition <a class="ref" href="#WB-0031.005">4.1</a>.
+The nonprojectivity consequence in
+Proposition <a class="ref" href="#WB-0031.008">4.4</a>
+requires a separate argument with a split embedding into a free
+module. A nonsplitting assertion and a nonprojectivity assertion are
+not interchangeable.</p>
+<p>The case of the same coefficient field is already part of a substantially
+more general theorem of <a href="#bib-Tanimoto1984">Tanimoto (1984, Theorem 3.2, pp. 170–171)</a>.
+For a Noetherian ring <span class="math inline">\(R\)</span>, he proves that <span class="math inline">\(R[[t_1,\ldots,t_n]]\)</span>
+is discretely formally smooth over <span class="math inline">\(R\)</span>, for some or every <span class="math inline">\(n\geq1\)</span>,
+if and only if <span class="math inline">\(R\)</span> has positive characteristic and <span class="math inline">\(R/qR\)</span> is finite
+over its subring of <span class="math inline">\(q\)</span>th powers for each prime divisor <span class="math inline">\(q\)</span> of that
+characteristic. His term “smooth” in that paper means discrete
+formal smoothness, without a finite-presentation assumption
+(<a href="#bib-Tanimoto1984">Tanimoto, 1984</a>, p. 164).</p>
+<p>Tanimoto’s Theorem 2.1 also treats local algebras over coefficient
+subfields for which the residue extension is separable and the
+relative differential space is finite-dimensional. Theorems A and B
+are stated without that finiteness restriction. The proofs here make
+the infinite-differential and infinite absolute-<span class="math inline">\(p\)</span>-degree obstructions
+explicit. The relative classification is a short deduction of Tanimoto’s
+theorem. The differential-basis calculation also verifies the
+hypotheses of the published <span class="math inline">\(p\)</span>-basis criterion in EGA.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Statement</th>
+<th style="text-align: left;">Established source</th>
+<th style="text-align: left;">Form used here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Adic power-series smoothness</td>
+<td style="text-align: left;"><a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.3.4">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.3.4</a></td>
+<td style="text-align: left;">The topological comparison underlying the question</td>
+</tr>
+<tr>
+<td style="text-align: left;">Same-ring discrete classification</td>
+<td style="text-align: left;">Tanimoto, Theorem 3.2</td>
+<td style="text-align: left;">Cited in its full Noetherian scope</td>
+</tr>
+<tr>
+<td style="text-align: left;">Infinite coefficient nonsplitting</td>
+<td style="text-align: left;">Grothendieck, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c22">cote 22</a>, scans 024–025</td>
+<td style="text-align: left;">A complete finite-support argument and a separate nonprojectivity result</td>
+</tr>
+<tr>
+<td style="text-align: left;">Positive-characteristic lifting</td>
+<td style="text-align: left;"><a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/21/#21.2.7">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 21.2.7</a></td>
+<td style="text-align: left;">Finite power-series coefficient assembly verifies its hypotheses</td>
+</tr>
+<tr>
+<td style="text-align: left;">Field-extension criterion</td>
+<td style="text-align: left;">Cohen; <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.6.1">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.6.1</a></td>
+<td style="text-align: left;">Separability is required independently of the size of differentials</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#bib-DattaOlander2025">Datta and Olander (2025, Remark 3.32 and Example 4.11)</a> give related
+ordinary-differential obstructions for
+<span class="math inline">\(k[t]_{(t)}\to k[[t]]\)</span> when <span class="math inline">\([k:k^p]=\infty\)</span>, and for
+<span class="math inline">\(\QQ[t]_{(t)}\to\QQ[[t]]\)</span> in characteristic zero. Their source
+is the localized polynomial ring, so these are completion maps,
+distinct from the coefficient-field maps considered here. The finite
+coefficient-field mechanism in Remark 3.32 is the same one made
+explicit in Lemma <a class="ref" href="#WB-0031.010">6.1</a>.</p>
+<p>The ordinary and completed differential modules can behave differently.
+For every field <span class="math inline">\(K\)</span>, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/21/#21.9.3">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 21.9.3</a> identifies
+<span class="math inline">\(\widehat\Omega_{K[[t_1,\ldots,t_n]]/K}\)</span> with a free module of rank
+<span class="math inline">\(n\)</span>, where the completion uses the maximal-ideal topology
+(<a href="#bib-EGAIVone">Grothendieck and Dieudonné, 1964</a>). That statement does not imply projectivity
+of the ordinary module in Theorem A.
+The present results answer the power-series cases of the archive
+question. They do not classify every Noetherian algebra which is
+formally smooth for some topology.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The negative arguments use two ways in which infinite information
+cannot fit in a projective module. First, a projective module is a
+direct summand of a free module. Each of its elements therefore has
+only finitely many nonzero free coordinates. If the coefficient
+field has infinitely many independent differentials, a single power
+series can be chosen so that its derivative would have infinitely
+many nonzero coordinates. This is the mechanism of Grothendieck’s
+nonsplitting argument, with an additional reduction modulo the
+maximal ideal for the nonprojectivity assertion.</p>
+<p>Second, every projective module over a separated ring is itself
+separated for a principal-adic filtration. In characteristic zero,
+formal differentiation of the exponential gives a differential in
+every filtration step. A derivation obtained from a transcendence
+basis detects that it is nonzero. The formal derivative and the
+universal derivation play different roles in this argument.</p>
+<p>In characteristic <span class="math inline">\(p\)</span>, a series with infinitely many independent
+coefficients from the base field gives the analogous infinitely
+divisible differential. Its nonvanishing follows by comparing a
+Laurent-series field with the compositum of its <span class="math inline">\(p\)</span>th-power subfield
+and its coefficient field. Every element of that compositum uses
+only a finite extension of the coefficient <span class="math inline">\(p\)</span>th-power field.</p>
+<p>For the positive result, a finite absolute <span class="math inline">\(p\)</span>-basis permits all
+coefficients of a series to be assembled into finitely many
+Frobenius-monomial components. Separability ensures that the base
+field’s <span class="math inline">\(p\)</span>-basis remains independent. These are exactly the
+independence and generation hypotheses of the known EGA lifting
+criterion. Finiteness is needed at the assembly step; it cannot be
+replaced by finite relative <span class="math inline">\(p\)</span>-degree over an arbitrary base.</p>
+<h2 id="s-3"><span class="n">3</span> Lifting and separated modules</h2>
+<p>This section fixes the elementary consequences of formal smoothness
+used in the obstructions. Formal smoothness implies projectivity of
+<span class="math inline">\(\Omega_{S/R}\)</span> by the split-conormal criterion
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?031J">031J</a>). A field extension is formally smooth
+exactly when it is separable, by Cohen’s theorem
+(<a href="#bib-EGAIVone">Grothendieck and Dieudonné, 1964</a>, <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 19.6.1, p. 100; necessity in 19.6.5.1, p. 103); see also
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tags 0321–0322)</a>. These are known results, used in
+these exact forms.</p>
+<article class="stmt lemma" id="WB-0031.003"><p class="sh"><a class="num" href="#WB-0031.003">Lemma 3.1</a> <span class="ttl">(Algebra retracts)</span>. <a class="tag" href="../../t/WB-0031.003/index.html" title="permanent address of this statement">WB-0031.003</a></p><div class="st it">
+<p>If <span class="math inline">\(T\xrightarrow{i}S\xrightarrow{r}T\)</span> are <span class="math inline">\(R\)</span>-algebra maps
+with <span class="math inline">\(ri=1_T\)</span> and <span class="math inline">\(S\)</span> is formally smooth over <span class="math inline">\(R\)</span>, then <span class="math inline">\(T\)</span> is
+formally smooth over <span class="math inline">\(R\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0031.011">Lemma 7.1</a>, <a href="#WB-0031.013">Example 8.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-formal-smoothness-retract]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. All square-zero tests lift after composition with the retraction and inclusion; exact R-algebra scope. Outcome: Passed in the stated scope. Unit SHA256 317d1af25f8033b72fe4aee6c47684e83f0b44e53996423ca3eff5572a902ec1. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/lemma-formal-smoothness-retract.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.1] Followed: compose with the retraction and lift.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Given a test map <span class="math inline">\(h:T\to C/J\)</span>, compose it with <span class="math inline">\(r\)</span> and lift the
+resulting map on <span class="math inline">\(S\)</span>. Composing that lift with <span class="math inline">\(i\)</span> gives a lift of
+<span class="math inline">\(h\)</span>, because <span class="math inline">\(ri=1_T\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0031.004"><p class="sh"><a class="num" href="#WB-0031.004">Lemma 3.2</a> <span class="ttl">(Separation of projective modules)</span>. <a class="tag" href="../../t/WB-0031.004/index.html" title="permanent address of this statement">WB-0031.004</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\)</span> be a ring and <span class="math inline">\(t\in R\)</span>. If <span class="math inline">\(\bigcap_{N\geq0}t^N R=0\)</span>,
+then every projective <span class="math inline">\(R\)</span>-module <span class="math inline">\(P\)</span> satisfies
+<span class="math inline">\(\bigcap_{N\geq0}t^N P=0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0031.009">Lemma 5.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-projective-module-principal-separation]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Infinite free direct summand and coordinate separation; arbitrary module rank, no finite generation. Outcome: Passed in the stated scope. Unit SHA256 59106641034dbf43f1cd195b81f82033d3c4a58c3ff86b3f451f483c9af3f8e4. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/lemma-projective-module-principal-separation.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.2] Followed: coordinates of a split embedding into a free module.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Choose a split injection <span class="math inline">\(j:P\to R^{(J)}\)</span> into a free module. If
+<span class="math inline">\(x\in t^N P\)</span> for every <span class="math inline">\(N\)</span>, each coordinate of <span class="math inline">\(j(x)\)</span> belongs to
+<span class="math inline">\(t^N R\)</span> for every <span class="math inline">\(N\)</span>, hence is zero. Thus <span class="math inline">\(j(x)=0\)</span>, and injectivity
+gives <span class="math inline">\(x=0\)</span>. No finite-generation condition on <span class="math inline">\(P\)</span> is used.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Infinitely many coefficient differentials</h2>
+<p>This section proves the archive’s nonsplitting assertion and then the
+stronger obstruction to projectivity, without treating one as a
+formal consequence of the other.</p>
+<article class="stmt proposition" id="WB-0031.005"><p class="sh"><a class="num" href="#WB-0031.005">Proposition 4.1</a> <span class="ttl">(Grothendieck’s coefficient-map obstruction)</span>. <a class="tag" href="../../t/WB-0031.005/index.html" title="permanent address of this statement">WB-0031.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(k\subset K\)</span> be fields of any characteristic, let <span class="math inline">\(n\geq1\)</span>,
+and let <span class="math inline">\(A=K[[t_1,\ldots,t_n]]\)</span>. The natural <span class="math inline">\(A\)</span>-linear map
+<span class="math display">\[\phi:A\otimes_K\Omega_{K/k}\longrightarrow\Omega_{A/k}\]</span>
+is injective. It has an <span class="math inline">\(A\)</span>-linear left inverse if and only if
+<span class="math inline">\(\dim_K\Omega_{K/k}\)</span> is finite.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0031.006">Corollary 4.2</a>, <a href="#WB-0031.011">Lemma 7.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 4.1 [E:VOL_III_D_SCHEMES:proposition-coefficient-map-nonsplitting]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Coefficientwise derivations prove injection and finite-dimensional splitting; recursive support avoidance proves the infinite obstruction. Outcome: Passed in the stated scope. Unit SHA256 8872547170d383c7f6be2ad52ac7f185df8f31887f6ee197bb89144fc2f761da. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/proposition-coefficient-map-nonsplitting.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 4.1] Followed: the coefficientwise extensions of the coordinate derivations give injectivity; for an infinite basis, the recursive choice of coefficients a_i and coordinates q_i outside the earlier supports (distinct automatically) makes the coordinate q_i of D(f), f = sum a_i t^i, nonzero at order i, for every i.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Choose a <span class="math inline">\(K\)</span>-basis <span class="math inline">\((\omega_j)_{j\in J}\)</span> of <span class="math inline">\(\Omega_{K/k}\)</span>, and
+write <span class="math inline">\(\delta_j:K\to K\)</span> for the coordinate derivations. Each
+<span class="math inline">\(\delta_j\)</span> extends coefficient by coefficient to a <span class="math inline">\(k\)</span>-derivation
+<span class="math inline">\(\overline\delta_j:A\to A\)</span> which kills all the variables. The
+Leibniz rule holds because the coefficient of each monomial in a
+product of power series is a finite sum. Applying these derivations
+to <span class="math inline">\(\phi\)</span> gives the coordinate inclusion
+<span class="math inline">\(A^{(J)}\hookrightarrow A^J\)</span>. This proves injectivity. If the basis is finite, its coordinate
+derivations assemble into an <span class="math inline">\(A\)</span>-linear map
+<span class="math inline">\(\Omega_{A/k}\to A^{(J)}=A\otimes_K\Omega_{K/k}\)</span> whose composite
+with <span class="math inline">\(\phi\)</span> is the identity. This proves the finite-dimensional
+positive assertion.</p>
+<p>Now suppose the basis is infinite and a left inverse <span class="math inline">\(\rho\)</span> exists and set
+<span class="math inline">\(D=\rho\circ d:A\to A^{(J)}\)</span>. Its restriction to <span class="math inline">\(K\)</span> is the
+universal coefficient derivation. Put <span class="math inline">\(t=t_1\)</span>. The element <span class="math inline">\(D(t)\)</span>
+has finite support. Recursively choose <span class="math inline">\(a_i\in K\)</span> and distinct
+<span class="math inline">\(q_i\in J\)</span> for <span class="math inline">\(i\geq1\)</span> such that <span class="math inline">\(q_i\)</span> is outside the supports
+of <span class="math inline">\(D(t),D(a_1),\ldots,D(a_{i-1})\)</span> and
+<span class="math inline">\(\delta_{q_i}(a_i)\ne0\)</span>. Such choices are possible because the
+vectors <span class="math inline">\(da\)</span>, <span class="math inline">\(a\in K\)</span>, span the infinite-dimensional space
+<span class="math inline">\(\Omega_{K/k}\)</span>.</p>
+<p>Let <span class="math inline">\(D_q\)</span> be the <span class="math inline">\(q\)</span>th coordinate of <span class="math inline">\(D\)</span> and put
+<span class="math inline">\(f=\sum_{i\geq1}a_it^i\)</span>. For a chosen <span class="math inline">\(q_i\)</span>, one has
+<span class="math inline">\(D_{q_i}(t)=0\)</span> and <span class="math inline">\(D_{q_i}(a_l)=0\)</span> for <span class="math inline">\(l&lt;i\)</span>.
+Applying the finite product rule to
+<span class="math inline">\(f=\sum_{l&lt;N}a_lt^l+t^Ng_N\)</span> gives
+<span class="math display">\[D_{q_i}(f)\equiv\sum_{l=i}^{N-1}\delta_{q_i}(a_l)t^l
+                      \pmod{t^N A}\qquad(N&gt;i).\]</span>
+Its coefficient at order <span class="math inline">\(i\)</span> is nonzero. Thus <span class="math inline">\(D(f)\)</span> has a nonzero
+coordinate at every <span class="math inline">\(q_i\)</span>, contradicting <span class="math inline">\(D(f)\in A^{(J)}\)</span>.
+This completes the finite-support argument sketched in
+Grothendieck’s scans 024–025.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0031.006"><p class="sh"><a class="num" href="#WB-0031.006">Corollary 4.2</a> <span class="ttl">(The relative lifting assertion in the notes)</span>. <a class="tag" href="../../t/WB-0031.006/index.html" title="permanent address of this statement">WB-0031.006</a></p><div class="st it">
+<p>If <span class="math inline">\(\dim_K\Omega_{K/k}=\infty\)</span> and <span class="math inline">\(n\geq1\)</span>, then
+<span class="math inline">\(A=K[[t_1,\ldots,t_n]]\)</span> is not formally smooth over <span class="math inline">\(K\)</span> relative
+to <span class="math inline">\(k\)</span>. Explicitly, there is a square-zero extension of <span class="math inline">\(K\)</span>-algebras
+<span class="math inline">\(C\to A\)</span> for which the identity of <span class="math inline">\(A\)</span> has a <span class="math inline">\(k\)</span>-algebra lift but
+has no <span class="math inline">\(K\)</span>-algebra lift.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0031.005">Proposition 4.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 4.2 [E:VOL_III_D_SCHEMES:corollary-relative-formal-smoothness-obstruction]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Twisted coefficient structure on C=A plus A tensor Omega is a ring map; a K-section would give exactly a forbidden coefficient retraction. Outcome: Passed in the stated scope. Unit SHA256 241212ad076e2c6f0cb31f18ef78def7c539a1dfdd372da6202f6cc500da80bf. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; stacks_units/algebra/corollary-relative-formal-smoothness-obstruction.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 4.2] Checked: c -&gt; (c, 1 tensor dc) is a ring map into the square-zero extension, the identity lifts as a k-algebra map, and a K-algebra lift would give a left inverse of the coefficient map.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Set <span class="math inline">\(M=A\otimes_K\Omega_{K/k}\)</span> and give <span class="math inline">\(C=A\oplus M\)</span> the
+square-zero multiplication
+<span class="math inline">\((a,m)(a',m')=(aa',am'+a'm)\)</span>.
+Give it the <span class="math inline">\(K\)</span>-algebra structure
+<span class="math inline">\(c\mapsto(c,1\otimes dc)\)</span> for <span class="math inline">\(c\in K\)</span>.
+Projection <span class="math inline">\(C\to A\)</span> is a <span class="math inline">\(K\)</span>-algebra map with square-zero kernel
+<span class="math inline">\(M\)</span>, and <span class="math inline">\(a\mapsto(a,0)\)</span> is a <span class="math inline">\(k\)</span>-algebra lift of the identity.
+A <span class="math inline">\(K\)</span>-algebra lift would have the form <span class="math inline">\(a\mapsto(a,D(a))\)</span> for a
+<span class="math inline">\(k\)</span>-derivation <span class="math inline">\(D:A\to M\)</span> restricting to <span class="math inline">\(c\mapsto1\otimes dc\)</span>
+on <span class="math inline">\(K\)</span>. Its universal map <span class="math inline">\(\Omega_{A/k}\to M\)</span> would be a left
+inverse of <span class="math inline">\(\phi\)</span>, contrary to
+Proposition <a class="ref" href="#WB-0031.005">4.1</a>.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0031.007"><p class="sh"><a class="num" href="#WB-0031.007">Example 4.3</a> <span class="ttl">(A direct sum and its completion)</span>. <a class="tag" href="../../t/WB-0031.007/index.html" title="permanent address of this statement">WB-0031.007</a></p><div class="st">
+<p>For <span class="math inline">\(A=K[[t_1,\ldots,t_n]]\)</span>, <span class="math inline">\(n\geq1\)</span>, and <span class="math inline">\(t=t_1\)</span>, the sequence
+<span class="math inline">\((t,t^2,t^3,\ldots)\)</span> defines an element of the <span class="math inline">\(t\)</span>-adic completion
+of <span class="math inline">\(A^{(\mathbf N_{&gt;0})}\)</span> which does not belong to that direct sum.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 4.3 [E:VOL_III_D_SCHEMES:example-direct-sum-completion-vector]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Cauchy partial sums define a completion element with infinite support; field and completion definitions explicit in standalone form. Outcome: Passed in the stated scope. Unit SHA256 3382ebaf0a00289e14cc6bae1294b7a054f8d238e6ee5e953fa4e2f1de3c7b05. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/example-direct-sum-completion-vector.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 4.3] Checked: the partial sums are t-adically Cauchy and the limit has infinite support.</li></ul></details></article>
+<p>Its finite partial sums are <span class="math inline">\(t\)</span>-adically Cauchy, whereas each element
+of the direct sum has finite support. The coefficient sequence
+therefore lies in the completion and not in the original module.
+This is the power-series instance of the noncompleteness mechanism
+in <a href="#bib-DattaOlander2025">Datta and Olander (2025, Lemma 3.31)</a>; it also explains the
+direct-sum obstruction in Grothendieck’s scan 025.</p>
+<article class="stmt proposition" id="WB-0031.008"><p class="sh"><a class="num" href="#WB-0031.008">Proposition 4.4</a> <span class="ttl">(Nonprojectivity from coefficient differentials)</span>. <a class="tag" href="../../t/WB-0031.008/index.html" title="permanent address of this statement">WB-0031.008</a></p><div class="st it">
+<p>Under the same hypotheses, if <span class="math inline">\(\dim_K\Omega_{K/k}\)</span> is infinite,
+then <span class="math inline">\(\Omega_{A/k}\)</span> is not projective.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0031.011">Lemma 7.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 4.4 [E:VOL_III_D_SCHEMES:proposition-infinite-coefficient-differentials]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Split embedding survives tensoring with K; coordinate values chosen as units force infinitely many nonzero coordinates without arbitrary-module continuity. Outcome: Passed in the stated scope. Unit SHA256 bfd033aea9a7859a3dfab83f4d4e4035f7ab6d0be8bd3bf69f8824f30ef59953. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/proposition-infinite-coefficient-differentials.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 4.4] Followed: the splitting of the coefficient differentials after base change to K makes the images of the j(da) modulo m span an infinite-dimensional space; the recursive choice with D_{q_i}(a_i) a unit gives D_{q_i}(f) congruent to t^i times a unit modulo t^(i+1), nonzero for every i.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Suppose it is projective, and choose a split injection
+<span class="math inline">\(j:\Omega_{A/k}\to M=A^{(J)}\)</span>. Set
+<span class="math inline">\(\mathfrak m=(t_1,\ldots,t_n)\)</span> and <span class="math inline">\(t=t_1\)</span>.
+The coefficient inclusion <span class="math inline">\(K\to A\)</span> and augmentation <span class="math inline">\(A\to K\)</span>
+show that
+<span class="math display">\[\Omega_{K/k}\longrightarrow\Omega_{A/k}\otimes_A K\]</span>
+is split injective: the map back induced by augmentation sends
+each <span class="math inline">\(da\)</span> to itself. The split injection <span class="math inline">\(j\)</span> stays injective after
+tensoring with <span class="math inline">\(K\)</span>. Consequently the images of <span class="math inline">\(j(da)\)</span> modulo
+<span class="math inline">\(\mathfrak mM\)</span>, for <span class="math inline">\(a\in K\)</span>, span an infinite-dimensional
+subspace of <span class="math inline">\(M/\mathfrak mM\)</span>.</p>
+<p>For <span class="math inline">\(q\in J\)</span>, let <span class="math inline">\(D_q:A\to A\)</span> be the <span class="math inline">\(q\)</span>th coordinate of
+<span class="math inline">\(j\circ d\)</span>. Recursively choose <span class="math inline">\(a_i\in K\)</span> and distinct <span class="math inline">\(q_i\in J\)</span>
+outside the supports of <span class="math inline">\(j(dt),j(da_1),\ldots,j(da_{i-1})\)</span>, with
+<span class="math inline">\(D_{q_i}(a_i)\notin\mathfrak m\)</span>. The infinite-dimensional subspace
+just identified cannot be contained in any finite set of
+coordinates, so each step is possible.</p>
+<p>Each <span class="math inline">\(D_{q_i}\)</span> kills <span class="math inline">\(t\)</span>. For <span class="math inline">\(f=\sum_{i\geq1}a_it^i\)</span>, the finite
+product rule applied to its truncation through order <span class="math inline">\(i\)</span> gives
+<span class="math display">\[D_{q_i}(f)\equiv t^iD_{q_i}(a_i)\pmod{t^{i+1}A}.\]</span>
+The factor <span class="math inline">\(D_{q_i}(a_i)\)</span> is a unit in <span class="math inline">\(A\)</span>, so this coordinate is
+nonzero. There are infinitely many such coordinates, contradicting
+<span class="math inline">\(j(df)\in A^{(J)}\)</span>.
+Only derivations with target <span class="math inline">\(A\)</span> were used in the truncation argument;
+no continuity of derivations into arbitrary modules was assumed.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Characteristic zero</h2>
+<p>This section constructs the nonzero infinitely divisible differential
+which proves Theorem A, even when the coefficient differential space
+is finite-dimensional.</p>
+<article class="stmt lemma" id="WB-0031.009"><p class="sh"><a class="num" href="#WB-0031.009">Lemma 5.1</a> <span class="ttl">(The formal exponential)</span>. <a class="tag" href="../../t/WB-0031.009/index.html" title="permanent address of this statement">WB-0031.009</a></p><div class="st it">
+<p>For a characteristic-zero field <span class="math inline">\(K\)</span>, the series
+<span class="math inline">\(f=\sum_{m\geq0}t^m/m!\)</span> is transcendental over <span class="math inline">\(K(t)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0031.004">Lemma 3.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-fields">9 Fields</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-formal-exponential-transcendence]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Formal differentiation of the minimal polynomial yields a rational-function differential equation ruled out by degree. Outcome: Passed in the stated scope. Unit SHA256 f02e96dda982a36823b561c1809a47ea80ca2ab95272b4e6cf0f07acdbdfc3bc. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/fields/lemma-formal-exponential-transcendence.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 5.1] Checked: differentiating the minimal polynomial gives a_0&#x27; = d a_0, impossible in K(t) by comparing degrees.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Suppose <span class="math inline">\(f\)</span> is algebraic, and let
+<span class="math display">\[P(Y)=Y^d+\sum_{j=0}^{d-1}a_j(t)Y^j\in K(t)[Y]\]</span>
+be its monic minimal polynomial. Then <span class="math inline">\(d&gt;0\)</span> and <span class="math inline">\(a_0\ne0\)</span>.
+The coefficientwise derivation on <span class="math inline">\(K((t))\)</span> gives <span class="math inline">\(f'=f\)</span>.
+Differentiating <span class="math inline">\(P(f)=0\)</span> gives <span class="math inline">\(Q(f)=0\)</span>, where
+<span class="math display">\[Q(Y)=dY^d+\sum_{j=0}^{d-1}\bigl(a'_j+j a_j\bigr)Y^j.\]</span>
+The polynomial <span class="math inline">\(Q-dP\)</span> has degree less than <span class="math inline">\(d\)</span> and vanishes at <span class="math inline">\(f\)</span>,
+so it is zero. Its constant coefficient says <span class="math inline">\(a_0'=d a_0\)</span>.
+Writing <span class="math inline">\(a_0=u/v\)</span> with nonzero <span class="math inline">\(u,v\in K[t]\)</span> gives
+<span class="math inline">\(u'v-uv'=d uv\)</span>. The left side has degree at most
+<span class="math inline">\(\deg u+\deg v-1\)</span>, while the right side has degree
+<span class="math inline">\(\deg u+\deg v\)</span>, since <span class="math inline">\(d\ne0\)</span> in <span class="math inline">\(K\)</span>. This is impossible.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem A.</em>
+Put <span class="math inline">\(t=t_1\)</span>, <span class="math inline">\(f=\exp(t)\)</span>, and
+<span class="math inline">\(\eta=df-f\,dt\in\Omega_{A/k}\)</span>. For <span class="math inline">\(N\geq1\)</span>, write
+<span class="math display">\[f=P_N+t^N g_N,\qquad
+ P_N=\sum_{m=0}^{N-1}\frac{t^m}{m!},\qquad g_N\in K[[t]].\]</span>
+The coefficients of <span class="math inline">\(P_N\)</span> belong to <span class="math inline">\(\QQ\subset k\)</span>.
+Coefficientwise differentiation, which is a specific derivation of
+power series, gives
+<span class="math inline">\(f=P_N'+Nt^{N-1}g_N+t^N g_N'\)</span>.
+The finite product rule for the universal derivation therefore gives
+<span class="math display">\[\eta=t^N\bigl(dg_N-g_N'\,dt\bigr).\]</span>
+Thus <span class="math inline">\(\eta\in\bigcap_N t^N\Omega_{A/k}\)</span>.</p>
+<p>It remains to show that <span class="math inline">\(\eta\ne0\)</span>. The variables <span class="math inline">\(t_2,\ldots,t_n\)</span>
+are algebraically independent over <span class="math inline">\(K((t_1))\)</span>: expand a polynomial
+relation as a series in those variables and compare coefficients.
+Together with Lemma <a class="ref" href="#WB-0031.009">5.1</a>,
+this shows that <span class="math inline">\(t_1,\ldots,t_n,f\)</span> are algebraically independent
+over <span class="math inline">\(K\)</span> in <span class="math inline">\(F=\Frac(A)\)</span>. Extend this family to a transcendence
+basis <span class="math inline">\(\mathcal T\)</span> of <span class="math inline">\(F/K\)</span>. There is a <span class="math inline">\(K\)</span>-derivation on
+<span class="math inline">\(K(\mathcal T)\)</span> taking <span class="math inline">\(f\)</span> to <span class="math inline">\(1\)</span> and every other basis element
+to <span class="math inline">\(0\)</span>. It extends to <span class="math inline">\(F\)</span>, since <span class="math inline">\(F/K(\mathcal T)\)</span> is separable
+algebraic; this is the usual extension of derivations supplied by
+the split differential sequence and formal smoothness of separable
+fields (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?031K">031K</a>, 0321).</p>
+<p>Restrict this derivation to <span class="math inline">\(A\)</span>. The induced <span class="math inline">\(A\)</span>-linear map
+<span class="math inline">\(\Omega_{A/k}\to F\)</span> sends <span class="math inline">\(\eta\)</span> to <span class="math inline">\(1\)</span>, proving nonvanishing.
+The ring <span class="math inline">\(A\)</span> is <span class="math inline">\(t_1\)</span>-adically separated, so
+Lemma <a class="ref" href="#WB-0031.004">3.2</a>
+rules out projectivity. The known projectivity consequence of
+formal smoothness then rules out discrete formal smoothness.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Infinite absolute degree in characteristic <span class="math inline">\(p\)</span></h2>
+<p>This section handles the obstruction which can persist even when the
+relative coefficient differential space is finite-dimensional.</p>
+<p>For a characteristic-<span class="math inline">\(p\)</span> field extension <span class="math inline">\(F/k\)</span>, the <span class="math inline">\(p\)</span>-basis
+theorem (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07P2">07P2</a>) gives
+<span class="anchor" id="eq-1"></span><span class="math display">\[\ker(d:F\to\Omega_{F/k})=kF^p.\tag{1}\]</span>
+Indeed, set <span class="math inline">\(E=kF^p\)</span> and expand in the monomials of a relative
+<span class="math inline">\(p\)</span>-basis. The corresponding partial derivations kill <span class="math inline">\(E\)</span> and
+annihilate an element simultaneously exactly when its expansion
+has only the constant monomial. This is the immediate kernel
+form of the cited theorem.</p>
+<article class="stmt lemma" id="WB-0031.010"><p class="sh"><a class="num" href="#WB-0031.010">Lemma 6.1</a> <span class="ttl">(The coefficient-compositum obstruction)</span>. <a class="tag" href="../../t/WB-0031.010/index.html" title="permanent address of this statement">WB-0031.010</a></p><div class="st it">
+<p>Let <span class="math inline">\(k\subset K\)</span> have characteristic <span class="math inline">\(p&gt;0\)</span> and assume
+<span class="math inline">\([kK^p:K^p]\)</span> is infinite. Then
+<span class="math inline">\(\Omega_{K[[t]]/k}\)</span> contains a nonzero element in
+<span class="math inline">\(\bigcap_{N\geq0}t^N\Omega_{K[[t]]/k}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0031.012">Corollary 8.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 6.1 [E:VOL_III_D_SCHEMES:lemma-frobenius-coefficient-obstruction]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Finite coefficient-compositum equality checked in both directions; exact degree hypothesis and p-basis kernel formula detect nonzero infinitely divisible df. Outcome: Passed in the stated scope. Unit SHA256 b184786981653440d52c0c5acbd4521e0cf16f537ab07a3b96e85bab820851fb. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/lemma-frobenius-coefficient-obstruction.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 6.1] Followed: d(sum a_i t^(pi)) is divisible by every power of t; the compositum K F^p is the union of the fields E_0((t^p)) with E_0 finite over K^p, so the series lies outside k F^p and its differential is nonzero by the kernel description of the universal derivation.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The <span class="math inline">\(K^p\)</span>-linear span of <span class="math inline">\(k\)</span> in <span class="math inline">\(K\)</span> is the field <span class="math inline">\(kK^p\)</span>.
+It is a subring, and if <span class="math inline">\(a\ne0\)</span> belongs to it, then
+<span class="math inline">\(a^{-1}=a^{p-1}/a^p\)</span> belongs to it because <span class="math inline">\(a^p\in K^p\)</span>.
+Choose <span class="math inline">\(a_i\in k\)</span>, <span class="math inline">\(i\geq1\)</span>, linearly independent over <span class="math inline">\(K^p\)</span>,
+and put
+<span class="math display">\[f=\sum_{i\geq1}a_it^{pi},\qquad \eta=df.\]</span>
+Subtracting any finite initial sum leaves a multiple of <span class="math inline">\(t^{pN}\)</span>.
+All its subtracted coefficients have zero differential, as do
+<span class="math inline">\(p\)</span>th powers of <span class="math inline">\(t\)</span>, so <span class="math inline">\(\eta\in t^{pN}\Omega_{K[[t]]/k}\)</span>
+for every <span class="math inline">\(N\)</span>.</p>
+<p>Let <span class="math inline">\(F=K((t))\)</span>. One has <span class="math inline">\(F^p=K^p((t^p))\)</span> and
+<span class="anchor" id="eq-2"></span><span class="math display">\[KF^p=\bigcup_{E_0}E_0((t^p)),\tag{2}\]</span>
+where <span class="math inline">\(E_0\)</span> ranges over the intermediate fields
+<span class="math inline">\(K^p\subset E_0\subset K\)</span> finite over <span class="math inline">\(K^p\)</span>.
+Every element of the compositum uses only finitely many constants
+from <span class="math inline">\(K\)</span>, and these generate a finite extension of <span class="math inline">\(K^p\)</span> because
+each has its <span class="math inline">\(p\)</span>th power in <span class="math inline">\(K^p\)</span>. This proves one containment.
+Conversely, expanding coefficients in a finite <span class="math inline">\(K^p\)</span>-basis of <span class="math inline">\(E_0\)</span>
+expresses each series in <span class="math inline">\(E_0((t^p))\)</span> as a finite linear combination
+of series in <span class="math inline">\(K^p((t^p))\)</span>. This proves the other containment.</p>
+<p>The coefficients <span class="math inline">\(a_i\)</span> cannot all belong to any finite-dimensional
+<span class="math inline">\(E_0\)</span>, so <span class="math inline">\(f\notin KF^p\)</span>, and hence <span class="math inline">\(f\notin kF^p\)</span>.
+Equation <a class="ref" href="#eq-1">(1)</a> shows that
+<span class="math inline">\(df\)</span> has nonzero image in <span class="math inline">\(\Omega_{F/k}\)</span>. It is therefore already
+nonzero in <span class="math inline">\(\Omega_{K[[t]]/k}\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> The exact positive-characteristic criterion</h2>
+<p>This section deduces the relative classification from Tanimoto’s
+published theorem and computes its differential basis using EGA’s
+established <span class="math inline">\(p\)</span>-basis criterion.
+For a reduced <span class="math inline">\(k\)</span>-algebra <span class="math inline">\(B\)</span> of characteristic <span class="math inline">\(p\)</span>, that theorem
+says: if the multiplication map
+<span class="math display">\[k\otimes_{k^p}B^p\longrightarrow B\]</span>
+is injective and <span class="math inline">\(B\)</span> has a <span class="math inline">\(p\)</span>-basis relative to <span class="math inline">\(k\)</span>, then <span class="math inline">\(B/k\)</span> is
+formally smooth (<a href="#bib-EGAIVone">Grothendieck and Dieudonné, 1964</a>, <span class="math inline">\(0_{\mathrm{IV}}\)</span>, 21.2.7, pp. 159–160).
+Here a relative <span class="math inline">\(p\)</span>-basis means that its monomials form a basis over
+<span class="math inline">\(kB^p\)</span>. The displayed map is the relative Frobenius map after the
+Frobenius identification of the reduced algebra with its image.
+Its differential consequence is EGA 21.2.5: the differentials of
+that <span class="math inline">\(p\)</span>-basis freely generate <span class="math inline">\(\Omega_{B/k}\)</span>.</p>
+<article class="stmt lemma" id="WB-0031.011"><p class="sh"><a class="num" href="#WB-0031.011">Lemma 7.1</a> <span class="ttl">(Adjusting the coefficient field of a lift)</span>. <a class="tag" href="../../t/WB-0031.011/index.html" title="permanent address of this statement">WB-0031.011</a></p><div class="st it">
+<p>Let <span class="math inline">\(k\subset K\)</span> be fields and <span class="math inline">\(A\)</span> a <span class="math inline">\(K\)</span>-algebra. Suppose that
+<span class="math inline">\(A/k\)</span> is formally smooth and that
+<span class="math inline">\(A\otimes_K\Omega_{K/k}\to\Omega_{A/k}\)</span> has an <span class="math inline">\(A\)</span>-linear left
+inverse. Then <span class="math inline">\(A/K\)</span> is formally smooth.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0031.003">Lemma 3.1</a>, <a href="#WB-0031.008">Proposition 4.4</a>, <a href="#WB-0031.005">Proposition 4.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 7.1 [E:VOL_III_D_SCHEMES:lemma-coefficient-field-lift-adjustment]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Difference of coefficient maps is a derivation into J; split coefficient map extends it and the plus-sign correction yields a K-linear lift. Outcome: Passed in the stated scope. Unit SHA256 8cf845db1f9f7aead4e2592a816969dea2560fa4133695631ced4ae3e163d907. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/lemma-coefficient-field-lift-adjustment.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 7.1] Followed: the difference of the two coefficient maps is a k-derivation into J, extended through the left inverse to a derivation of A, which corrects the k-algebra lift into a K-algebra lift.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(C\)</span> be a <span class="math inline">\(K\)</span>-algebra, <span class="math inline">\(J^2=0\)</span>, and <span class="math inline">\(h:A\to C/J\)</span> a
+<span class="math inline">\(K\)</span>-algebra map. A <span class="math inline">\(k\)</span>-algebra lift <span class="math inline">\(\widetilde h:A\to C\)</span> exists.
+Write <span class="math inline">\(\sigma:K\to C\)</span> for the given coefficient map.
+The difference <span class="math inline">\(\delta=\sigma-\widetilde h|_K:K\to J\)</span> is a
+<span class="math inline">\(k\)</span>-derivation: the product of any two differences belongs to
+<span class="math inline">\(J^2=0\)</span>. Here <span class="math inline">\(J\)</span> has its <span class="math inline">\(A\)</span>-module structure through <span class="math inline">\(h\)</span>.
+The left inverse extends the corresponding map
+<span class="math inline">\(A\otimes_K\Omega_{K/k}\to J\)</span> to an <span class="math inline">\(A\)</span>-linear map
+<span class="math inline">\(\Omega_{A/k}\to J\)</span>, hence extends <span class="math inline">\(\delta\)</span> to a derivation
+<span class="math inline">\(D:A\to J\)</span>. The map <span class="math inline">\(\widetilde h+D\)</span> is a ring homomorphism,
+because <span class="math inline">\(J^2=0\)</span>, agrees with <span class="math inline">\(\sigma\)</span> on <span class="math inline">\(K\)</span>, and reduces to <span class="math inline">\(h\)</span>.
+It is the required <span class="math inline">\(K\)</span>-algebra lift.</p>
+<p class="qed">□</p></div>
+<p>This is the coefficient-field form of the standard derivation
+adjustment in the relative lifting criterion. It permits an explicit
+comparison with the published same-ring theorem.</p>
+<div class="proof">
+<p><em>Proof of Theorem B.</em>
+Suppose first that <span class="math inline">\(A/k\)</span> is formally smooth. Its coefficient field
+<span class="math inline">\(K\)</span> is a <span class="math inline">\(k\)</span>-algebra retract, so
+Lemma <a class="ref" href="#WB-0031.003">3.1</a> and Cohen’s field theorem
+imply that <span class="math inline">\(K/k\)</span> is separable.
+Projectivity of <span class="math inline">\(\Omega_{A/k}\)</span> and
+Proposition <a class="ref" href="#WB-0031.008">4.4</a>
+force <span class="math inline">\(\dim_K\Omega_{K/k}&lt;\infty\)</span>.
+Proposition <a class="ref" href="#WB-0031.005">4.1</a> supplies
+a left inverse for the coefficient map. By
+Lemma <a class="ref" href="#WB-0031.011">7.1</a>, <span class="math inline">\(A/K\)</span> is
+formally smooth. Tanimoto’s Theorem 3.2, applied to the coefficient
+field <span class="math inline">\(K\)</span>, therefore gives <span class="math inline">\([K:K^p]&lt;\infty\)</span>.</p>
+<p>Conversely, if <span class="math inline">\(K/k\)</span> is separable and <span class="math inline">\([K:K^p]&lt;\infty\)</span>, Cohen’s
+theorem makes <span class="math inline">\(K/k\)</span> formally smooth and Tanimoto’s Theorem 3.2
+makes <span class="math inline">\(A/K\)</span> formally smooth. Their composition is formally smooth
+by EGA 19.3.5(ii). This proves the relative classification as a
+deduction from the published same-ring theorem.</p>
+<p>For the asserted basis, we check explicitly the coefficient assembly
+which also verifies the hypotheses of EGA’s <span class="math inline">\(p\)</span>-basis criterion.
+Separability gives an injection
+<span class="math display">\[K\otimes_k\Omega_{k/\FF_p}\longrightarrow\Omega_{K/\FF_p}
+ \quad\text{\citep[Tag~0322]{Stacks}}.\]</span>
+By Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07P2">07P2</a>, a <span class="math inline">\(p\)</span>-basis of <span class="math inline">\(k\)</span> remains <span class="math inline">\(p\)</span>-independent in <span class="math inline">\(K\)</span>.
+It is finite, since <span class="math inline">\(K\)</span> has finite absolute <span class="math inline">\(p\)</span>-degree, and extends
+to a finite absolute <span class="math inline">\(p\)</span>-basis
+<span class="math inline">\(c_1,\ldots,c_r,b_1,\ldots,b_s\)</span> of <span class="math inline">\(K\)</span>.</p>
+<p>Every <span class="math inline">\(f\in A\)</span> has a unique expression
+<span class="anchor" id="eq-3"></span><span class="math display">\[f=\sum_{\substack{0\leq\alpha_j,\beta_l,\gamma_i&lt;p}}
+        c^\alpha b^\beta t^\gamma
+        g_{\alpha\beta\gamma}(t)^p,
+ \qquad g_{\alpha\beta\gamma}\in A.\tag{3}\]</span>
+To construct it, write the coefficient of each monomial of <span class="math inline">\(f\)</span> in
+the <span class="math inline">\(K^p\)</span>-basis <span class="math inline">\(c^\alpha b^\beta\)</span> and separate the variable
+exponents modulo <span class="math inline">\(p\)</span>. The remaining coefficient has a unique
+<span class="math inline">\(p\)</span>th root in <span class="math inline">\(K\)</span>. Assemble those roots into
+<span class="math inline">\(g_{\alpha\beta\gamma}\)</span>. There are only finitely many triples
+<span class="math inline">\((\alpha,\beta,\gamma)\)</span>, which is why the assembly gives a finite
+sum of power series. Independence follows by reversing the
+coefficient comparison. Thus <span class="math inline">\(c,b,t\)</span> is an absolute <span class="math inline">\(p\)</span>-basis of <span class="math inline">\(A\)</span>.</p>
+<p>The <span class="math inline">\(c\)</span>-monomials form a <span class="math inline">\(k^p\)</span>-basis of <span class="math inline">\(k\)</span> and are independent over
+<span class="math inline">\(A^p\)</span> by this same expansion. Therefore
+<span class="math inline">\(k\otimes_{k^p}A^p\to A\)</span> is injective. Its image is <span class="math inline">\(R=kA^p\)</span>,
+and the <span class="math inline">\(b,t\)</span>-monomials form an <span class="math inline">\(R\)</span>-basis of <span class="math inline">\(A\)</span>.
+EGA 21.2.7 now gives formal smoothness of <span class="math inline">\(A/k\)</span>.
+EGA 21.2.5 gives the asserted free basis of <span class="math inline">\(\Omega_{A/k}\)</span>.
+This applies the known lifting theorem; no additional hypothesis
+on the test algebra or its square-zero ideal has been introduced.</p>
+<p class="qed">□</p></div>
+<h2 id="s-8"><span class="n">8</span> The boundary cases and the archive formulations</h2>
+<p>This section makes the perfect-base, inseparable and zero-dimensional
+boundaries explicit.</p>
+<article class="stmt corollary" id="WB-0031.012"><p class="sh"><a class="num" href="#WB-0031.012">Corollary 8.1</a> <span class="ttl">(The finite-relative-basis boundary)</span>. <a class="tag" href="../../t/WB-0031.012/index.html" title="permanent address of this statement">WB-0031.012</a></p><div class="st it">
+<p>Let <span class="math inline">\(k=K=\FF_p(s_1,s_2,\ldots)\)</span> with the <span class="math inline">\(s_i\)</span> algebraically
+independent. Its relative <span class="math inline">\(p\)</span>-basis over <span class="math inline">\(k\)</span> is empty, but
+<span class="math inline">\(K[[t_1,\ldots,t_n]]\)</span> is not formally smooth over <span class="math inline">\(k\)</span> for any
+<span class="math inline">\(n\geq1\)</span>; the variables alone do not form a relative <span class="math inline">\(p\)</span>-basis of
+this power-series algebra over <span class="math inline">\(k\)</span>.
+If instead <span class="math inline">\(k\)</span> is perfect, then for every field extension
+<span class="math inline">\(K/k\)</span> and every <span class="math inline">\(n\geq1\)</span>, this power-series algebra is formally
+smooth over <span class="math inline">\(k\)</span> exactly when <span class="math inline">\(K/k\)</span> has a finite relative <span class="math inline">\(p\)</span>-basis.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0031.010">Lemma 6.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 8.1 [E:VOL_III_D_SCHEMES:corollary-imperfect-base-relative-basis-counterexample]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Final added variable-only p-basis failure checked using the multivariable retract and all coordinate partials; perfect-base iff retains infinite-case failure. Outcome: Passed in the stated scope. Unit SHA256 ad748af421c71eb66040f465d6c94272ed0f44592ea4cab7cfcd596663fa403a. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; stacks_units/algebra/corollary-imperfect-base-relative-basis-counterexample.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 8.1] Checked: the s_i form an infinite p-basis; the explicit differential is killed by every coordinate derivation and so lies outside the span of the dt_j.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Corollary 8.1] Checked: the use of <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/21/#21.2.5">EGA 0_IV 21.2.5</a> (p. 158) by contraposition (the differentials do not generate, so there is no relative p-basis), and that k in K^p makes relative and absolute p-bases agree, as EGA notes after (21.1.9), pp. 156-157.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For the displayed rational function field, the monomials in finitely
+many <span class="math inline">\(s_i\)</span> with exponents less than <span class="math inline">\(p\)</span> are linearly independent over
+<span class="math inline">\(K^p\)</span>. In particular <span class="math inline">\([K:K^p]=\infty\)</span>, and Theorem B applies.
+The concrete infinitely divisible nonzero differential is
+<span class="math inline">\(\eta=d(\sum_{i\geq1}s_i t_1^{pi})\)</span> from
+Lemma <a class="ref" href="#WB-0031.010">6.1</a>.
+It stays nonzero after adjoining the other variables, since setting
+them to zero is a retraction. Every coordinate derivation
+<span class="math inline">\(\partial/\partial t_j\)</span> annihilates <span class="math inline">\(\eta\)</span>. If <span class="math inline">\(\eta\)</span> were in the
+span of the <span class="math inline">\(dt_j\)</span>, these derivations would make every coefficient
+zero, a contradiction. Thus those differentials do not generate,
+and EGA 21.2.5 rules out the asserted relative <span class="math inline">\(p\)</span>-basis.
+If <span class="math inline">\(k\)</span> is perfect, every extension <span class="math inline">\(K/k\)</span> is separable and
+<span class="math inline">\(k\subset K^p\)</span>. Hence <span class="math inline">\(kK^p=K^p\)</span>, and finite relative <span class="math inline">\(p\)</span>-degree
+is the same as finite absolute <span class="math inline">\(p\)</span>-degree. Apply Theorem B again.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0031.013"><p class="sh"><a class="num" href="#WB-0031.013">Example 8.2</a> <span class="ttl">(Free differentials without formal smoothness)</span>. <a class="tag" href="../../t/WB-0031.013/index.html" title="permanent address of this statement">WB-0031.013</a></p><div class="st">
+<p>Let <span class="math inline">\(k=\FF_p(s)\)</span>, let <span class="math inline">\(K=\FF_p(u)\)</span> with <span class="math inline">\(u^p=s\)</span>, and let
+<span class="math inline">\(A=K[[t]]\)</span>. Then
+<span class="math inline">\(\Omega_{A/k}=A\,du\oplus A\,dt\)</span>, but <span class="math inline">\(A/k\)</span> is not formally smooth.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0031.003">Lemma 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 8.2 [E:VOL_III_D_SCHEMES:example-inseparable-free-differentials]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Absolute p-basis u,t computes ordinary free Omega; inseparable coefficient retract rules out formal smoothness independently. Outcome: Passed in the stated scope. Unit SHA256 14cd39dba2c651607310fc8afbd0c105ab44cea1e41bf967dac728780646b8c3. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/example-inseparable-free-differentials.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 8.2] Checked: u and t form a relative p-basis since k = F_p(u^p) lies in A^p; K/k is purely inseparable and K is a retract of A.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Example 8.2] Checked: <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/21/#21.2.5">EGA 0_IV 21.2.5</a> gives the stated differential module, and the necessity half of Cohen&#x27;s theorem (19.6.5.1, p. 103) gives the failure of formal smoothness; Remarque (19.6.5.2), p. 103, states the adic form of the same conclusion.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The two elements <span class="math inline">\(u,t\)</span> form an absolute <span class="math inline">\(p\)</span>-basis of <span class="math inline">\(A\)</span>, by
+separating coefficient and variable exponents modulo <span class="math inline">\(p\)</span>.
+Every element of <span class="math inline">\(k=\FF_p(u^p)\)</span> belongs to <span class="math inline">\(A^p\)</span>, so this is also
+a relative <span class="math inline">\(p\)</span>-basis over <span class="math inline">\(k\)</span>.
+EGA 21.2.5 gives the stated differential module. The extension
+<span class="math inline">\(K/k\)</span> is inseparable, and <span class="math inline">\(K\)</span> is a <span class="math inline">\(k\)</span>-algebra retract of <span class="math inline">\(A\)</span>.
+Cohen’s field theorem and
+Lemma <a class="ref" href="#WB-0031.003">3.1</a> therefore rule out
+formal smoothness. Projectivity of differentials does not replace
+the separability hypothesis in Theorem B.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0031.014"><p class="sh"><a class="num" href="#WB-0031.014">Proposition 8.3</a> <span class="ttl">(The zero-variable boundary)</span>. <a class="tag" href="../../t/WB-0031.014/index.html" title="permanent address of this statement">WB-0031.014</a></p><div class="st it">
+<p>For <span class="math inline">\(n=0\)</span>, the algebra in Theorems A and B is <span class="math inline">\(K\)</span> itself. It is
+formally smooth over <span class="math inline">\(k\)</span> exactly when <span class="math inline">\(K/k\)</span> is separable, and
+<span class="math inline">\(\Omega_{K/k}\)</span> is always a free <span class="math inline">\(K\)</span>-module. In characteristic zero
+every such extension is formally smooth.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 8.3 [E:VOL_III_D_SCHEMES:proposition-zero-variable-boundary]] Scope: Complete generated standalone statement and proof read after exposure; extraction-context and citation amendments then checked. Known field formal-smoothness iff separability and vector-space freeness give all n=0 clauses; no unjustified absolute-degree condition. Outcome: Passed in the stated scope. Unit SHA256 e3540106a08ae2b6b0210464278a2402fd4744c634a970f2c3222dc43381bcb2. Source SHA256 b9b9219ee40244a01c82cd721e3936f485412301a4e8dbe16713b09aa025c05f. One shared standalone harness build passed; no independent reconstruction or extra numerical run claimed. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper06_units_and_identity_review.md ; checks/stacks_units/algebra/proposition-zero-variable-boundary.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 8.3] Checked as stated: Cohen&#x27;s theorem for n = 0.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Proposition 8.3] Checked against <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/19/#19.6.1">EGA 0_IV 19.6.1</a> (p. 100) with its necessity (19.6.5.1, p. 103).</li></ul></details></article>
+<p>This is Cohen’s field theorem, EGA 19.6.1, and the fact that a vector
+space is free; no additional proof is needed.
+The uncertain inequality in the transcription of scan 023 reads
+<span class="math inline">\(\dim A&gt;0\)</span> or <span class="math inline">\(\dim A\geq0\)</span>. The first formulation is answered
+by Theorem A. The second, if it includes fields, is false by this
+zero-variable boundary. No choice of the doubtful sign changes the
+positive-dimensional conclusion.</p>
+<p>For the perfect-base branch of the heavily revised discussion on
+scan 022, the proposed positive assertion is correct. For its broader
+separable-extension branch over an arbitrary imperfect base, finite
+relative <span class="math inline">\(p\)</span>-degree must be strengthened to finite absolute
+<span class="math inline">\(p\)</span>-degree, as in Theorem B.
+Scans 024–025 concern the coefficient map, whose failure to split
+is proved directly above. These conclusions leave no undecided
+power-series case within the hypotheses of Theorems A and B.
+The broader classification of topologically formally smooth
+Noetherian algebras is a different question.</p>
+<h2 id="s-method-and-records">Method and records</h2>
+<p>This paper is AI-produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode,
+on 29 November 2026.
+The two main statements were separately reconstructed from their
+statements alone by a fresh instance of the same model before the
+earlier target proofs were consulted. These are same-model checks,
+not formal verification. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page and checked the statement of Tanimoto’s Theorem 3.2 against its printed text; the citations of EGA were checked against the French edition of the EGA, FGA and SGA site
+<a href="https://kokunoyumeto.github.io/ega-fga-sga/" class="uri">https://kokunoyumeto.github.io/ega-fga-sga/</a>, and one locator was corrected.
+No human has checked this paper.
+The supporting records are available through <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench" class="uri">https://github.com/KokunoYumeto/schemes-and-moduli-workbench</a>;
+the permanent record address is <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>.
+Our text is dedicated to the public domain under CC0 1.0.
+The cited authors retain their own rights.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-DattaOlander2025"><span class="lab">[Datta and Olander, 2025]</span>Datta, R. and Olander, N. (2025).
+A characteristic <span class="math inline">\(p\)</span> analog of formal lifting properties.
+arXiv:2512.00648v3, 15 December 2025.
+Published version: International Mathematics Research Notices,
+2026(15), rnag167.</li><li id="bib-Grothendieck22"><span class="lab">[Grothendieck, nd]</span>Grothendieck, A. (n.d.).
+Montpellier manuscripts, cote 22.
+Scans 020 and 022–025; printed pages 19 and 21–24.</li><li id="bib-EGAIVone"><span class="lab">[Grothendieck and Dieudonné, 1964]</span>Grothendieck, A. and Dieudonné, J. (1964).
+Éléments de géométrie algébrique. IV: Étude
+locale des schémas et des morphismes de schémas, première partie.
+<em>Publications Mathématiques de l’IHÉS</em>, 20:5–259.</li><li id="bib-Tanimoto1984"><span class="lab">[Tanimoto, 1984]</span>Tanimoto, H. (1984).
+Smoothness of Noetherian rings.
+<em>Nagoya Mathematical Journal</em>, 95:163–179.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors (2026).
+The Stacks Project.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

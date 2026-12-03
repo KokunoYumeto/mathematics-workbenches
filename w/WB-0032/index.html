@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flatness and torsor descent in Grothendieck&#x27;s quotient questions | Mathematics workbenches</title><meta name="description" content="The programme sheet among Grothendieck’s Montpellier papers asks for quotients without flatness and for classifications of principal bundles, including bundles under finite groups. For a finitely presented closed subgroup of a general linear group, we show that its homogeneous fppf quotient is an al"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Spec": "\\operatorname{Spec}", "GL": "\\mathrm{GL}", "Ga": "\\mathbf G_a", "Gm": "\\mathbf G_m", "Aut": "\\operatorname{Aut}", "Isom": "\\operatorname{Isom}", "Hom": "\\operatorname{Hom}", "Bun": "\\operatorname{Bun}", "id": "\\operatorname{id}", "Fp": "\\mathbf F_p"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0032</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Flatness and torsor descent in Grothendieck’s quotient questions</h1><p class="sub">Cohomology and motives IV: schemes, XX</p><p class="meta">WB-0032 · <a href="https://hexagonmath.org/2611.01478">hexagon:2611.01478</a> · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0032/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>The programme sheet among Grothendieck’s Montpellier papers asks for
+quotients without flatness and for classifications of principal bundles,
+including bundles under finite groups. For a finitely presented closed
+subgroup of a general linear group, we show that its homogeneous fppf
+quotient is an algebraic space precisely when the subgroup is flat.
+A finite commutative subgroup over the dual numbers shows why flatness
+cannot be discarded. We also make the rigid-descent criterion precise,
+give the full Hopf-algebra description of finite locally free torsors,
+and describe every object and arrow of the affine <span class="math inline">\(\alpha_p\)</span>-torsor
+groupoid, where <span class="math inline">\(\alpha_p\)</span> is the kernel of Frobenius on the additive
+group in characteristic <span class="math inline">\(p\)</span>. The representability inputs are the standard quotient theorems;
+the bundle-stack conclusions are applications of Hall–Rydh and of
+Behrend’s theorem as stated by Heinloth–Schmitt. These results separate
+local classification from representability and finite group schemes from
+finite étale groups.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The quotient and classification questions</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> The homogeneous quotient</a></li><li><a href="#s-4"><span class="n">4</span> Rigidity and the descent datum</a></li><li><a href="#s-5"><span class="n">5</span> Cocycles and finite locally free torsors</a></li><li><a href="#s-6"><span class="n">6</span> The inseparable finite-group example</a></li><li><a href="#s-7"><span class="n">7</span> What the principal-bundle stack represents</a></li><li><a href="#s-8"><span class="n">8</span> Scope of the programme and the remaining questions</a></li><li><a href="#s-note-on-method">Note on method</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0032.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 2 checks: 1 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-Kd; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete source-envelope and current target-statement comparison, recorded individually in identity_review_v2.md, item 18. Source source/RESULTS_LEDGER_20261128/results/S11_sweep_3_RESEARCH_SA_2.tex:71708-71724. Final target SHA256 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. This is a scoped identity/coverage audit, not an independent proof or a historical-check upgrade. Outcome: same for the numbered statement: The full numbered free-GL_n quotient/torsor statement matches the paper corollary under the explicit all-test-scheme definition. The g² example in the source proof is separately printed. Boundary: The same link is to corollary-free-general-linear only. No no-quotient assertion follows from g². Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_identity_review_v2.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. The cited Open Maths lesson (Group schemes, Lesson 4) checked at its address: Proposition 6.2, Theorem 7.1, Exercise 6 and Theorem C.13 exist as cited. Hexagon searched (1,980 works): nothing on homogeneous quotients by nonflat groups, Hopf-Galois torsors or alpha_p-torsor groupoids.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The quotient and classification questions</h2>
+<p>This twentieth paper of <em>Cohomology and motives IV: schemes</em>
+treats the geometric descent questions on <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c26">cote 26, scan 11</a> of the
+Montpellier papers. The sheet asks about rings of definition for structures
+without automorphisms, passage to a quotient without flatness, free actions
+of <span class="math inline">\(\GL_n\)</span>, and principal bundles under affine or finite groups
+(<a href="#bib-Montpellier26Programme">Montpellier papers of Alexander Grothendieck, n.d.</a>, items (a), (c), (d), (f), (g)).
+They are programme headings, rather than quantified conjectures. The
+sheet’s placement in Grothendieck’s papers determines the historical
+programme; attribution of the working hand is not settled by its
+transcription. The margin alongside the bundle questions names Mumford,
+Seshadri and Narasimhan.</p>
+<p>Two issues make these questions substantive. A quotient that exists as a
+sheaf need not be an algebraic space, and a torsor classification by
+isomorphism classes forgets the automorphisms that govern descent and
+moduli. Flatness controls the first issue for the homogeneous quotients
+considered here. The groupoid, including its arrows, controls the second.
+The finite non-étale case already exhibits both phenomena over very
+small rings.</p>
+<p>All rings below are commutative with identity. A group scheme is not
+assumed commutative. Except in the general-site descent theorem, our
+topology is fppf: coverings are jointly surjective families of flat
+morphisms locally of finite presentation. A <em>right <span class="math inline">\(G\)</span>-torsor</em> is a
+sheaf with a right <span class="math inline">\(G\)</span>-action that is locally isomorphic to <span class="math inline">\(G\)</span> with its
+right regular action. Its morphisms are equivariant maps. For an affine
+group scheme these torsors are represented by schemes affine over their base, by effective
+descent for affine morphisms (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0245">0245</a>, 049C).
+The definition does not itself assert that the represented torsor map
+is flat when <span class="math inline">\(G\)</span> is not flat.</p>
+<p>For a subgroup <span class="math inline">\(G\subset H\)</span>, the notation <span class="math inline">\(H/G\)</span> means the fppf
+sheafification of the presheaf of right cosets. A <em>free</em> action is
+free on the points valued in every test scheme. Equivalently, its action
+relation maps monomorphically to the product of the space with itself
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?022Z">022Z</a>, 07S1, 07S2).
+This includes tests over rings with nilpotents.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> The four precise conclusions</h3>
+<article class="stmt maintheorem" id="WB-0032.001"><p class="sh"><a class="num" href="#WB-0032.001">Theorem A</a> <span class="ttl">(The homogeneous quotient and flatness)</span>. <a class="tag" href="../../t/WB-0032.001/index.html" title="permanent address of this statement">WB-0032.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(S\)</span> be a scheme, <span class="math inline">\(n\geq1\)</span>, and <span class="math inline">\(G\subset H=\GL_{n,S}\)</span> a closed
+subgroup scheme of finite presentation over <span class="math inline">\(S\)</span>. Then the fppf sheaf
+<span class="math inline">\(Q=H/G\)</span> is an algebraic space if and only if <span class="math inline">\(G\to S\)</span> is flat.
+When it is an algebraic space, <span class="math inline">\(H\to Q\)</span> is a <span class="math inline">\(G\)</span>-torsor and is faithfully
+flat and locally of finite presentation.</p>
+<p>In particular, over
+<span class="math display">\[A=\mathbf F_2[\epsilon]/(\epsilon^2),\qquad
+ B=A[x]/(\epsilon x,x^2),\]</span>
+the primitive coproduct on <span class="math inline">\(x\)</span> makes <span class="math inline">\(G=\Spec B\)</span> a finite commutative
+closed subgroup of <span class="math inline">\(\GL_{2,A}\)</span>. It is not flat, and <span class="math inline">\(\GL_{2,A}/G\)</span> is
+not an algebraic space.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0032.006">Example 3.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-criteria">97 Criteria for Representability</a></p><details class="checks" data-pagefind-ignore><summary>16 checks: 1 independent re-proof, 5 targeted proof check, 10 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Whole sealed V1 statement 107–123 and proof/cited deduction 349–365; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked the free-action forward implication, algebraicity of [Q/H], the reduction-of-structure-group equivalence, and the 06PL converse. The explicit finite example supplies nonflatness without invoking this theorem, so the dependency graph is acyclic. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/quotient_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Original statement-only reconstruction of main A: homogeneous quotient iff flat, both structure-group functors and arrows, independent finite nonflat subgroup counterexample. Only the exact statement packet, two statement-only supplements and their explicitly granted standard background were exposed. Same-model worker; no source/target proof, other worker output or external target proof was read. Closure 2026-11-30T09:11:06.078601+00:00; seal verified at 09:11:06.079396 UTC, before first target exposure 09:18:24.243016 UTC. B supplements and supporting edge tests are included, never extra main events. Outcome: Reconstructed under the exact granted background; no main statement refuted. This row materializes the already sealed check; it is not a new check performed during export. Record: the run&#x27;s checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_original_reconstruction.md ; checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_exposure_log.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/quotient_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Later source-aware comparison of main A: homogeneous quotient iff flat, both structure-group functors and arrows, independent finite nonflat subgroup counterexample. After the original seal and root authorization, read complete frozen V1 TeX and all eleven V1 PDF pages, source geometry_K clauses Ka 15-45, Kc 126-166, Kd 170-190, Kf 284-317, Kg 320-387, then the complete V1-to-V2 diff, all final main statements and V2 PDF pages 1-4. Eleven proof environments were byte-identical. First target exposure 09:18:24.243016 UTC; first source exposure 09:18:24.245986 UTC; closure 09:28:51.009291 UTC. No external reference page was read during this comparison. Outcome: Accepted frozen V2; no unresolved main-proof gap. The relative-affineness correction and explicit unital algebra-map wording are present. This is one of exactly four recorded later main comparisons, not an independent reproof or a new export-stage check. Record: the run&#x27;s checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_later_comparison.md ; checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_later_exposure_log.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Complete native adaptation: Both directions checked: free flat GL quotient, algebraic action groupoid, sheaf-torsor classifying equivalence and BG flatness criterion. Finite example is a prior independent input, with no reverse proof edge. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/criteria/theorem-homogeneous-flatness.tex.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, 29–30 November2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Actual upstream_make_build at 2026-11-30T10:06:26.613262+00:00. Initial fresh registered-copy extension target; accepted210 plus stagedXX12; all118 prerequisite targets executed in this attempt. Proof-status effect: none; integration metadata only. Single INDEX anchor only; no per-unit mathematical check association. Outcome: PASS compilation: exit0,188pages,all118 prerequisites; initially only58 of61 prepared bibliography entries typeset because three native reference blocks were hidden. Publication visibility gate remained pending. Record: the run&#x27;s checks/records/native_assembly/proposed222/proposed-222-dbe9635896a3-ef5e8a20/build.json ; checks/records/native_assembly/proposed222_event_handoff/VOL_III_D_SCHEMES_proposed222_integration_events.tsv:2.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, 29–30 November2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Actual byte_and_hash_verification at 2026-11-30T10:06:54.835870+00:00. Initial222 exact embedded byte intervals;438 input guards;260 assembly inputs;154 pinned sources;31 sealed native stage files. Proof-status effect: none; integration metadata only. Single INDEX anchor only; no per-unit mathematical check association. Outcome: PASS byte/structure preservation; no central, accepted/staged unit or attached source mutation. This initial check did not certify citation visibility or whole-PDF layout. Record: the run&#x27;s checks/records/native_assembly/proposed222/proposed-222-dbe9635896a3-ef5e8a20/final_integrity.json ; checks/records/native_assembly/proposed222_event_handoff/VOL_III_D_SCHEMES_proposed222_integration_events.tsv:3.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, 29–30 November2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Actual bounded_pdf_visual_review at 2026-11-30T10:14:15.013824+00:00. Initial PDF pages178,181,184,188 actually displayed/read;184 pages visually unviewed. Proof-status effect: none; integration metadata only. Single INDEX anchor only; no per-unit mathematical check association. Outcome: Selected-page layout readable, but three hidden Reference fields and58-of61 typeset bibliography entries exposed a remaining credit-visibility gate. No full-PDF or proof review claim. Record: the run&#x27;s checks/records/native_assembly/proposed222/proposed-222-dbe9635896a3-ef5e8a20/initial_visual_qualification.json ; checks/records/native_assembly/proposed222_event_handoff/VOL_III_D_SCHEMES_proposed222_integration_events.tsv:4.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, 29–30 November2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Actual upstream_make_build at 2026-11-30T10:24:34.566067+00:00. Separate citation-visible wrapper successor; same222 unit bytes; actual fresh serialMake executed all118 prerequisite targets in this attempt. Proof-status effect: none; integration metadata only. Single INDEX anchor only; no per-unit mathematical check association. Outcome: PASS: exit0,188pages; zero unresolved references/citations, overfull boxes, duplicate labels/destinations; actual61-entry bibliography. Not central acceptance of222. Record: the run&#x27;s checks/records/native_assembly/proposed222_visible_refs/proposed-222-dbe9635896a3-45ab6e99/build.json ; checks/records/native_assembly/proposed222_event_handoff/VOL_III_D_SCHEMES_proposed222_integration_events.tsv:5.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, 29–30 November2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Actual byte_and_hash_verification at 2026-11-30T10:27:32.300834+00:00. All222 exact embedded intervals;438 guards;260 assembly inputs;154 pinned sources;31 sealed native stage files;30 initial-trial artifacts;61 actual bibliography entries and all3 new moduli citation keys. Proof-status effect: none; integration metadata only. Single INDEX anchor only; no per-unit mathematical check association. Outcome: PASS: byte-preserving integration and citation emission; no central/native/source changes. Reference-order constraints are not a mathematical proof DAG. Record: the run&#x27;s checks/records/native_assembly/proposed222_visible_refs/proposed-222-dbe9635896a3-45ab6e99/final_integrity.json ; checks/records/native_assembly/proposed222_event_handoff/VOL_III_D_SCHEMES_proposed222_integration_events.tsv:6.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, 29–30 November2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Actual bounded_pdf_visual_review at 2026-11-30T10:31:23.028502+00:00. Successor pages180,183,184,187,188 actually displayed/read at110dpi;183 pages visually unviewed. Three Reference paragraphs and corresponding bibitems37/41/51 inspected. Proof-status effect: none; integration metadata only. Single INDEX anchor only; no per-unit mathematical check association. Outcome: PASS for named reference and bibliography displays; no clipping/overlap observed. AUX183 versus printed heading184 for proper-bundle-stack remains disclosed; no all-anchor/full-PDF/mathematical review claim. Record: the run&#x27;s checks/records/native_assembly/proposed222_visible_refs/proposed-222-dbe9635896a3-45ab6e99/visual_review.json ; checks/records/native_assembly/proposed222_event_handoff/VOL_III_D_SCHEMES_proposed222_integration_events.tsv:7.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Both implications checked against complete 06PH/06PL and flat-groupoid06FI. The induction/reduction equivalence uses sheaf torsors without flatness. The finite example supplies only its Hopf/embedding/nonflat facts to A, so no proof cycle. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, carried as background without fault found; root, GPT-6 Astra(OpenAI), ChatGPT Pro mode: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: All 11 pages displayed as images in four calls (1–3,4–6,7–9,10–11) and read in full. Also mathematical reading, not a pixel-only inspection. No clipping, overlaps or illegible glyphs observed. Ordinary theorem/page continuations remain readable. PDF SHA256 c4432ebc46eb7ca766b580e231107b00a448bcc15d3a0da85b18e133f70d1a42; completed 2026-11-30T09:19:19.283937+00:00. Single whole-PDF reading, not eleven independent proof checks. Outcome: V1; not a final-PDF review receipt. Affine-over-base wording and algebra-map clarification pending V2. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_v1_visual_read.json.</li><li><b>2026-11-30</b>, carried as background without fault found; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: All eleven V2 PDF pages displayed as images and read in full in four calls: 1–3, 4–6, 7–9, 10–11. Mathematical text and references were read, not only layout sampled. PDF SHA256 51ed35ce1060c34b1e2b397bcf279aba70026c870dd5fe3dac81249979090db5; completed 2026-11-30T09:24:30.646393+00:00. Single whole-PDF reading, not eleven independent proof checks. Outcome: PASS: no clipping, overlap, missing glyph, unreadable formula or broken bibliography observed. Ordinary paragraph/theorem continuations across pages are readable. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_v2_visual_read.json.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, 29–30 November2026, /root/inventory: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Complete V1 eleven-page PDF-text newcomer reading, including all five printed references. Actual image review is confined to pages 1,2,3,11. Exposition/notation/hypothesis presentation only; no independent proof, raw bibliography or external-source verification claimed. Outcome: Five first-use/expository recommendations, no substantive blocker; exact findings preserved in the V1 record. Record: the run&#x27;s checks/records/inventory_work/PAPER20_NEWCOMER/VOL_III_D_SCHEMES_20_NEWCOMER_V1_RECEIPT.json ; checks/records/inventory_work/PAPER20_NEWCOMER/VOL_III_D_SCHEMES_20_NEWCOMER_V1_REVIEW.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, 29–30 November2026, /root/inventory: [Theorem A [E:VOL_III_D_SCHEMES:theorem-homogeneous-flatness]] Scope: Complete V2 eleven-page PDF-text newcomer reading, including all five printed references. Actual image review is confined to pages none. Exposition/notation/hypothesis presentation only; no independent proof, raw bibliography or external-source verification claimed. Outcome: PASS: complete newcomer reading; no unresolved expository request. Record: the run&#x27;s checks/records/inventory_work/PAPER20_NEWCOMER/VOL_III_D_SCHEMES_20_NEWCOMER_V2_RECEIPT.json ; checks/records/inventory_work/PAPER20_NEWCOMER/VOL_III_D_SCHEMES_20_NEWCOMER_V2_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Followed: the free-action quotient theorem for flat G; conversely, an algebraic-space quotient makes [Q/GL_n] algebraic (smooth group), the lemma identifies it with BG, and the classifying-stack criterion forces flatness; the dual-number example then gives the failure.</li></ul></details></article>
+<p>The positive direction is the free-action quotient theorem of the
+Stacks Project, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06PH">06PH</a>. The reverse direction applies its criterion
+for algebraicity of the classifying stack <span class="math inline">\(BG\)</span> of <span class="math inline">\(G\)</span>-torsors, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06PL">06PL</a>,
+through extension and reduction of
+structure group. Thus Theorem A is a precise consequence of known
+representability theorems, with an explicit obstruction to the unrestricted
+flatness-free interpretation of the programme heading. It is not a claim
+that every quotient by a nonflat group fails to exist.</p>
+<article class="stmt maintheorem" id="WB-0032.002"><p class="sh"><a class="num" href="#WB-0032.002">Theorem B</a> <span class="ttl">(Rigid descent)</span>. <a class="tag" href="../../t/WB-0032.002/index.html" title="permanent address of this statement">WB-0032.002</a></p><div class="st it">
+<p>Let <span class="math inline">\(\mathcal C\)</span> be a site with the fibre products below, let
+<span class="math inline">\(\mathcal F\)</span> be a stack in groupoids on <span class="math inline">\(\mathcal C\)</span>, and let <span class="math inline">\(U\to S\)</span>
+be a covering morphism. Suppose <span class="math inline">\(\xi\in\mathcal F(U)\)</span> has trivial
+automorphism sheaf on the slice site over <span class="math inline">\(U\)</span>, and its two pullbacks to
+<span class="math inline">\(U\times_S U\)</span> are locally isomorphic. Then <span class="math inline">\(\xi\)</span> has exactly one descent
+datum. That datum is effective, its groupoid of descents equipped with
+an identification over <span class="math inline">\(U\)</span> is equivalent to the terminal groupoid, and
+the descended object has trivial automorphism sheaf.</p>
+<p>For a finite Galois extension <span class="math inline">\(L/k\)</span> and an fppf stack, a weaker hypothesis
+suffices for descent of an object <span class="math inline">\(\xi\)</span> over <span class="math inline">\(L\)</span>: if
+<span class="math inline">\(\Aut_{\mathcal F(L)}(\xi)=\{1\}\)</span> and <span class="math inline">\(\sigma^*\xi\simeq\xi\)</span> for every
+<span class="math inline">\(\sigma\in\operatorname{Gal}(L/k)\)</span>, then <span class="math inline">\(\xi\)</span> descends to <span class="math inline">\(k\)</span>, uniquely
+up to a unique isomorphism compatible with its identification over <span class="math inline">\(L\)</span>.
+This second assertion gives trivial automorphisms over <span class="math inline">\(k\)</span>, without
+asserting triviality of the whole automorphism sheaf.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-stacks">8 Stacks</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 5 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-rigid-descent]] Scope: Whole sealed V1 statement 133–151 and proof/cited deduction 457–516; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked Isom-sheaf uniqueness, gluing, triple-overlap cocycle, effective marked descent and descended universal automorphism triviality. Separately checked the finite-Galois product-of-fields intersections: trivial Aut over L suffices, and no universal automorphism-sheaf conclusion is inferred in that clause. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/quotient_blind: [Theorem B [E:VOL_III_D_SCHEMES:theorem-rigid-descent]] Scope: Original statement-only reconstruction of main B: arbitrary-site universal-sheaf rigidity and terminal marked descent groupoid, plus the distinct finite-Galois Aut_L=1 supplement. Only the exact statement packet, two statement-only supplements and their explicitly granted standard background were exposed. Same-model worker; no source/target proof, other worker output or external target proof was read. Closure 2026-11-30T09:11:06.078601+00:00; seal verified at 09:11:06.079396 UTC, before first target exposure 09:18:24.243016 UTC. B supplements and supporting edge tests are included, never extra main events. Outcome: Reconstructed under the exact granted background; no main statement refuted. This row materializes the already sealed check; it is not a new check performed during export. Record: the run&#x27;s checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_original_reconstruction.md ; checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_exposure_log.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/quotient_blind: [Theorem B [E:VOL_III_D_SCHEMES:theorem-rigid-descent]] Scope: Later source-aware comparison of main B: arbitrary-site universal-sheaf rigidity and terminal marked descent groupoid, plus the distinct finite-Galois Aut_L=1 supplement. After the original seal and root authorization, read complete frozen V1 TeX and all eleven V1 PDF pages, source geometry_K clauses Ka 15-45, Kc 126-166, Kd 170-190, Kf 284-317, Kg 320-387, then the complete V1-to-V2 diff, all final main statements and V2 PDF pages 1-4. Eleven proof environments were byte-identical. First target exposure 09:18:24.243016 UTC; first source exposure 09:18:24.245986 UTC; closure 09:28:51.009291 UTC. No external reference page was read during this comparison. Outcome: Accepted frozen V2; no unresolved main-proof gap. The relative-affineness correction and explicit unital algebra-map wording are present. This is one of exactly four recorded later main comparisons, not an independent reproof or a new export-stage check. Record: the run&#x27;s checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_later_comparison.md ; checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_later_exposure_log.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Theorem B [E:VOL_III_D_SCHEMES:theorem-rigid-descent]] Scope: Complete native adaptation: Full general-site Isom-sheaf gluing, unique cocycle, effective marked descent and descended universal rigidity. Separate finite-Galois component argument needs only Aut_L=1 and concludes only Aut_k=1; it does not infer universal rigidity from field-valued automorphisms. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/stacks/theorem-rigid-descent.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem B [E:VOL_III_D_SCHEMES:theorem-rigid-descent]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Arbitrary-site Isom-sheaf uniqueness glues the datum and forces its cocycle; stack effectivity and full faithfulness give a terminal marked descent groupoid. Universal rigidity descends. The finite-Galois supplement instead uses products of fields, so ordinary Aut_L=1 suffices; only ordinary Aut_k=1 is concluded. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B] Followed: trivial automorphism sheaf makes local isomorphisms unique, so they glue to a descent datum whose cocycle holds by uniqueness; effectivity and the terminal groupoid of marked descents; over a finite Galois extension, L tensor_k L = product of copies of L and uniqueness on each component.</li></ul></details></article>
+<p>Here the terminal groupoid has one object and its identity arrow. Thus
+rigidity makes the isomorphisms, their compatibility, and the descended
+identification unique. Effective descent is still a hypothesis on the
+category of structures, encoded by its being a stack. The theorem concerns
+a chosen covering of a chosen base; it makes no assertion about a least
+ring or least field among arbitrary possible bases of definition.</p>
+<article class="stmt maintheorem" id="WB-0032.003"><p class="sh"><a class="num" href="#WB-0032.003">Theorem C</a> <span class="ttl">(The finite locally free torsor groupoid)</span>. <a class="tag" href="../../t/WB-0032.003/index.html" title="permanent address of this statement">WB-0032.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\)</span> be a ring and <span class="math inline">\(B\)</span> a commutative Hopf <span class="math inline">\(R\)</span>-algebra finite locally
+free as an <span class="math inline">\(R\)</span>-module. Put <span class="math inline">\(G=\Spec B\)</span>, and write <span class="math inline">\(\Delta\)</span> and
+<span class="math inline">\(\varepsilon_B\)</span> for the coproduct and counit of <span class="math inline">\(B\)</span>; <span class="math inline">\(\Delta\)</span> need not be
+cocommutative. The groupoid of fppf <span class="math inline">\(G\)</span>-torsors over <span class="math inline">\(\Spec R\)</span> is
+equivalent, contravariantly on coordinate algebras, to the following
+groupoid. An object is a commutative <span class="math inline">\(R\)</span>-algebra <span class="math inline">\(C\)</span>, finite locally free
+and faithfully flat over <span class="math inline">\(R\)</span>, with a coaction that is a unital
+<span class="math inline">\(R\)</span>-algebra homomorphism <span class="math inline">\(\rho:C\to C\otimes_R B\)</span> satisfying
+<span class="anchor" id="eq-1"></span><span class="math display">\[(\rho\otimes\id_B)\rho=(\id_C\otimes\Delta)\rho,
+ \qquad (\id_C\otimes\varepsilon_B)\rho=\id_C,\tag{1}\]</span>
+such that the canonical map
+<span class="anchor" id="eq-2"></span><span class="math display">\[\beta:C\otimes_R C\longrightarrow C\otimes_R B,
+ \qquad c\otimes d\longmapsto(c\otimes1)\rho(d)\tag{2}\]</span>
+is an isomorphism of <span class="math inline">\(R\)</span>-algebras. The algebra-side arrows are the coaction-preserving
+<span class="math inline">\(R\)</span>-algebra homomorphisms; they are automatically isomorphisms.</p>
+<p>For every prime of <span class="math inline">\(R\)</span> the ranks of <span class="math inline">\(C\)</span> and <span class="math inline">\(B\)</span> agree, and the structure
+map identifies <span class="math inline">\(R\)</span> with
+<span class="math inline">\(C^G=\{c\in C:\rho(c)=c\otimes1\}\)</span>. The equivalence commutes with
+base change, and these descriptions glue on affine open covers of any
+base scheme.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>7 checks: 1 independent re-proof, 6 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Theorem C [E:VOL_III_D_SCHEMES:theorem-hopf-torsors]] Scope: Whole sealed V1 statement 160–186 and proof/cited deduction 577–635; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked affine descent and finite local freeness; faithful flatness plus finite presentation makes Spec C an fppf cover; the canonical map and diagonal trivialize the action. Checked reversal of all coordinate arrows, their automatic invertibility, ranks m²=mq with m&gt;0, faithfully flat invariants equalizer, arbitrary base change and affine gluing. No cocommutativity assumption is introduced. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Theorem C [E:VOL_III_D_SCHEMES:theorem-hopf-torsors]] Scope: Complete seven-hunk V1→V2 diff only, d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7 to 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd; definitions, relative affineness, algebra-map typing, and known-credit wording. No whole second read or mathematical program run. Canonical index anchor is main C; the one actual delta event retains all three affected labels rather than being copied into three events. Outcome: PASS: affine-over-base defect repaired; all changes preserve the proved statements and proof arguments. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_delta_review_v2.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/quotient_blind: [Theorem C [E:VOL_III_D_SCHEMES:theorem-hopf-torsors]] Scope: Original statement-only reconstruction of main C: finite locally free Hopf torsor groupoid, unital algebra coaction, faithful flatness, all arrows, ranks, invariants, base change and gluing. Only the exact statement packet, two statement-only supplements and their explicitly granted standard background were exposed. Same-model worker; no source/target proof, other worker output or external target proof was read. Closure 2026-11-30T09:11:06.078601+00:00; seal verified at 09:11:06.079396 UTC, before first target exposure 09:18:24.243016 UTC. B supplements and supporting edge tests are included, never extra main events. Outcome: Reconstructed under the exact granted background; no main statement refuted. The unital algebra-map meaning of coaction is made explicit; linear-only weakening is refuted. This row materializes the already sealed check; it is not a new check performed during export. Record: the run&#x27;s checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_original_reconstruction.md ; checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_exposure_log.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/quotient_blind: [Theorem C [E:VOL_III_D_SCHEMES:theorem-hopf-torsors]] Scope: Later source-aware comparison of main C: finite locally free Hopf torsor groupoid, unital algebra coaction, faithful flatness, all arrows, ranks, invariants, base change and gluing. After the original seal and root authorization, read complete frozen V1 TeX and all eleven V1 PDF pages, source geometry_K clauses Ka 15-45, Kc 126-166, Kd 170-190, Kf 284-317, Kg 320-387, then the complete V1-to-V2 diff, all final main statements and V2 PDF pages 1-4. Eleven proof environments were byte-identical. First target exposure 09:18:24.243016 UTC; first source exposure 09:18:24.245986 UTC; closure 09:28:51.009291 UTC. No external reference page was read during this comparison. Outcome: Accepted frozen V2; no unresolved main-proof gap. The relative-affineness correction and explicit unital algebra-map wording are present. This is one of exactly four recorded later main comparisons, not an independent reproof or a new export-stage check. Record: the run&#x27;s checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_later_comparison.md ; checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_later_exposure_log.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Theorem C [E:VOL_III_D_SCHEMES:theorem-hopf-torsors]] Scope: Complete native adaptation: Full affine-descent construction and converse, multiplication-table finite presentation, coordinate arrow reversal, all morphisms, rank cancellation, faithful-flat equalizer, arbitrary base change and affine gluing. Empty-base/zero-algebra qualification checked. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/groupoids/theorem-hopf-torsors.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem C [E:VOL_III_D_SCHEMES:theorem-hopf-torsors]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Checked algebra/scheme arrow reversal, unital multiplicative coaction, beta as pullback of the pair map, cover by the torsor itself, all morphisms, positive-rank cancellation, faithful-flat equalizer, arbitrary base change and affine gluing. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem C] Followed: affine descent and descent of finite local freeness; the canonical map beta as the coordinate form of (p, g) -&gt; (p, pg); conversely faithful flatness makes Spec C an fppf cover on which the diagonal trivializes; ranks m^2 = mq; invariants by the descent equalizer.</li></ul></details></article>
+<p>The coaction records the action on functions, including noncommutative
+group schemes and infinitesimal ones. The isomorphism <a class="ref" href="#eq-2">(2)</a>
+records simple transitivity. Faithful flatness ensures local existence;
+the zero algebra shows that the canonical-map condition alone cannot
+replace it over a nonempty base.</p>
+<article class="stmt maintheorem" id="WB-0032.004"><p class="sh"><a class="num" href="#WB-0032.004">Theorem D</a> <span class="ttl">(All affine <span class="math inline">\(\alpha_p\)</span>-torsors and their arrows)</span>. <a class="tag" href="../../t/WB-0032.004/index.html" title="permanent address of this statement">WB-0032.004</a></p><div class="st it">
+<p>Let <span class="math inline">\(p\)</span> be prime, <span class="math inline">\(R\)</span> an <span class="math inline">\(\Fp\)</span>-algebra, and
+<span class="math inline">\(\alpha_p=\Spec(R[t]/t^p)\)</span> with additive coproduct. Form the groupoid
+whose objects are <span class="math inline">\(a\in R\)</span> and whose arrows <span class="math inline">\(a\to a'\)</span> are <span class="math inline">\(b\in R\)</span>
+with <span class="math inline">\(a'=a+b^p\)</span>. Composition is addition. It is equivalent to the
+groupoid of fppf <span class="math inline">\(\alpha_p\)</span>-torsors by
+<span class="anchor" id="eq-3"></span><span class="math display">\[a\longmapsto T_a=\Spec(R[z]/(z^p-a)),
+ \qquad \rho(z)=z\otimes1+1\otimes t.\tag{3}\]</span>
+The arrow <span class="math inline">\(b:a\to a'\)</span> induces <span class="math inline">\(T_a\to T_{a'}\)</span> with coordinate pullback
+<span class="math inline">\(z'\mapsto z+b\)</span>. Writing <span class="math inline">\(H^1_{\mathrm{fppf}}\)</span> for the abelian group of
+torsor isomorphism classes, we obtain
+<span class="anchor" id="eq-4"></span><span class="math display">\[H^1_{\mathrm{fppf}}(\Spec R,\alpha_p)=R/R^p,
+ \qquad \Aut(T_a)=\{b\in R:b^p=0\},\tag{4}\]</span>
+where <span class="math inline">\(R^p=\{b^p:b\in R\}\)</span> is an additive subgroup. If <span class="math inline">\(R=k[u]\)</span> for
+a perfect field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p\)</span>, the classes of <span class="math inline">\(u^m\)</span>,
+<span class="math inline">\(m\geq1\)</span> and <span class="math inline">\(p\nmid m\)</span>, form a <span class="math inline">\(k\)</span>-basis of <span class="math inline">\(R/R^p\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 5 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Theorem D [E:VOL_III_D_SCHEMES:theorem-alpha-p-groupoid]] Scope: Whole sealed V1 statement 194–214 and proof/cited deduction 653–713; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked the explicit inverse t↦w−z of the torsor map; essential surjectivity through affine additive H¹ vanishing and cocycle potentials; invariants force every equivariant arrow to have z′↦z+b with a′=a+b^p; composition adds b. Checked nonreduced automorphisms and the perfect-field polynomial quotient basis. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/quotient_blind: [Theorem D [E:VOL_III_D_SCHEMES:theorem-alpha-p-groupoid]] Scope: Original statement-only reconstruction of main D: complete affine alpha_p torsor groupoid, essential surjectivity, every translation arrow and its direction, automorphisms and perfect-field polynomial quotient. Only the exact statement packet, two statement-only supplements and their explicitly granted standard background were exposed. Same-model worker; no source/target proof, other worker output or external target proof was read. Closure 2026-11-30T09:11:06.078601+00:00; seal verified at 09:11:06.079396 UTC, before first target exposure 09:18:24.243016 UTC. B supplements and supporting edge tests are included, never extra main events. Outcome: Reconstructed under the exact granted background; no main statement refuted. This row materializes the already sealed check; it is not a new check performed during export. Record: the run&#x27;s checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_original_reconstruction.md ; checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_exposure_log.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/quotient_blind: [Theorem D [E:VOL_III_D_SCHEMES:theorem-alpha-p-groupoid]] Scope: Later source-aware comparison of main D: complete affine alpha_p torsor groupoid, essential surjectivity, every translation arrow and its direction, automorphisms and perfect-field polynomial quotient. After the original seal and root authorization, read complete frozen V1 TeX and all eleven V1 PDF pages, source geometry_K clauses Ka 15-45, Kc 126-166, Kd 170-190, Kf 284-317, Kg 320-387, then the complete V1-to-V2 diff, all final main statements and V2 PDF pages 1-4. Eleven proof environments were byte-identical. First target exposure 09:18:24.243016 UTC; first source exposure 09:18:24.245986 UTC; closure 09:28:51.009291 UTC. No external reference page was read during this comparison. Outcome: Accepted frozen V2; no unresolved main-proof gap. The relative-affineness correction and explicit unital algebra-map wording are present. This is one of exactly four recorded later main comparisons, not an independent reproof or a new export-stage check. Record: the run&#x27;s checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_later_comparison.md ; checks/records/quotient_blind/VOL_III_D_SCHEMES_20_quotient_blind_later_exposure_log.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Theorem D [E:VOL_III_D_SCHEMES:theorem-alpha-p-groupoid]] Scope: Complete native adaptation: Monic free algebra and canonical-map inverse; additive torsor extension gives every object. Invariant difference gives all arrows and the sign a_prime=a+b^p. Contracted product proves addition of parameters. Nonreduced bases and perfect-field monomial basis checked. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/groupoids/theorem-alpha-p-groupoid.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem D [E:VOL_III_D_SCHEMES:theorem-alpha-p-groupoid]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Checked the monic finite-free algebra, inverse t↦w−z to the canonical map, additive cocycle signs c_ij=b_j−b_i and z=b_i+c, invariant differences, arrow condition a_prime=a+b^p and composition, including nonreduced bases and the perfect-field monomial basis. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem D] Checked: (z + t)^p = z^p + t^p and (w - z)^p = 0 give the torsor T_a; every torsor is some T_a since H^1_fppf(Spec R, G_a) = 0 makes the alpha_p-cocycle c_ij = b_j - b_i and the b_i^p glue to a; an arrow is z&#x27; -&gt; z + b with a&#x27; = a + b^p, since v - z is invariant; k[u]^p = k[u^p] for perfect k.</li></ul></details></article>
+<p>The cohomology formula is the standard consequence of the Frobenius
+sequence and affine additive-cohomology vanishing. The theorem writes
+its whole groupoid explicitly, so that neither automorphisms nor the
+direction of a map of coordinate algebras disappears from the classification.
+It also proves that a finite group scheme may have infinitely many
+pairwise nonisomorphic torsors over a fixed affine scheme.</p>
+<h3 id="s-1.2"><span class="n">1.2</span> Known inputs and the contribution here</h3>
+<p>The free-action quotient theorem and the algebraicity criterion for <span class="math inline">\(BG\)</span>
+are used at their exact statements (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06PH">06PH</a>, 06PL).
+Affine descent and finite local freeness are standard descent results
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0245">0245</a>, 05B2). Theorem B is a formal consequence of
+the stack axioms, spelled out at the scope needed by the programme.
+Theorems C and D give the corresponding coordinate and morphism descriptions;
+no claim of priority is made for these classical torsor constructions.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Conclusion</th>
+<th style="text-align: left;">Exact relation to earlier results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Theorem A</td>
+<td style="text-align: left;">Specializes the flat quotient theorem and the criterion for
+algebraicity of a classifying stack; includes the finite nonflat witness.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theorem B</td>
+<td style="text-align: left;">Makes the unique-descent consequence of the stack axioms explicit,
+with separate general-site and finite-Galois hypotheses.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theorem C</td>
+<td style="text-align: left;">Writes affine torsor descent and simple transitivity as a
+Hopf-algebra groupoid, preserving arrows, rank and invariants.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theorem D</td>
+<td style="text-align: left;">Spells out the groupoid underlying the Frobenius cokernel
+description, including every morphism and automorphism.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bundle stacks</td>
+<td style="text-align: left;">Applies Hall–Rydh’s Hom-stack theorem; the smooth curve case
+is Behrend’s theorem as stated by Heinloth–Schmitt.</td>
+</tr>
+</tbody>
+</table>
+<p>For recent exposition, the AI-produced lesson
+<a href="#bib-OpenMathsQuotients2026">Open Maths contributors (2026, Section 6, Appendix C, Theorem C.13, and Exercise 6)</a>
+separates local torsor triviality from flatness and geometric-point
+stabilizers from schematic stabilizers. Its nonflat translation example
+has a represented quotient. Our homogeneous-space criterion concerns the
+additional smooth ambient group <span class="math inline">\(\GL_n\)</span>. The lesson was written by GPT-6.1
+Sol (OpenAI), Codex Ultra setting, in October 2026; the cited passages
+are used with their stated scope.</p>
+<p>The general moduli-stack theorem of
+<a href="#bib-HallRydh2019Hom">Hall and Rydh (2019, Theorem 1.2, p. 1634)</a> permits a proper flat
+finitely presented source without a projective embedding. For smooth
+projective curves and reductive groups, the known smoothness and dimension
+statement is recorded in <a href="#bib-HeinlothSchmitt2010">Heinloth and Schmitt (2010, Proposition 2.1.1, p. 426)</a>,
+which credits Behrend’s work. These results answer different aspects of
+the bundle heading; classification by cocycles alone does not prove either
+representability theorem.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The obstruction in Theorem A is best detected by remembering torsors.
+If the homogeneous coset sheaf were an algebraic space, taking its
+quotient stack by the smooth ambient group would produce an algebraic
+classifying stack for the subgroup. The known classifying-stack criterion
+then forces flatness. The extension and reduction of structure group
+must be carried out for sheaf torsors, so that this argument does not
+assume flatness in order to prove it.</p>
+<p>For Theorem B, local isomorphisms are unique because an automorphism
+sheaf is trivial. The sheaf condition glues them, and the same uniqueness
+forces the cocycle. The stack axiom then gives effectivity. For a finite
+Galois cover its iterated intersections are disjoint unions of the original
+field, so automorphisms over that field suffice for this particular descent.</p>
+<p>Theorem C uses affine descent to pass from a locally trivial torsor to
+its algebra. The canonical map is exactly the pullback of the torsor
+identity. In the converse direction faithful flatness makes the torsor
+itself a covering on which the diagonal section gives a trivialization.
+Equalizers and ranks account for the remaining assertions.</p>
+<p>For Theorem D, affine additive-cohomology vanishing removes the additive
+cocycle underlying an <span class="math inline">\(\alpha_p\)</span>-torsor. Taking <span class="math inline">\(p\)</span>th powers then gives
+one descended parameter. The difference between two equivariant
+coordinates is invariant, which determines every arrow, including those
+invisible over fields with nilpotents removed. The final section checks
+each hypothesis of the quoted moduli theorems separately.</p>
+<h2 id="s-3"><span class="n">3</span> The homogeneous quotient</h2>
+<p>This section gives the extension-of-structure-group argument without
+assuming that the subgroup is flat.</p>
+<article class="stmt lemma" id="WB-0032.005"><p class="sh"><a class="num" href="#WB-0032.005">Lemma 3.1</a> <span class="ttl">(Extension and reduction of structure group)</span>. <a class="tag" href="../../t/WB-0032.005/index.html" title="permanent address of this statement">WB-0032.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(G\hookrightarrow H\)</span> be a monomorphism of sheaves of groups on the
+fppf site over <span class="math inline">\(S\)</span>, and put <span class="math inline">\(Q=H/G\)</span>. Give <span class="math inline">\(Q\)</span> its left <span class="math inline">\(H\)</span>-action.
+There is an equivalence between <span class="math inline">\(G\)</span>-torsors and pairs <span class="math inline">\((E,f)\)</span> consisting
+of a right <span class="math inline">\(H\)</span>-torsor and a map <span class="math inline">\(f:E\to Q\)</span> with
+<span class="math inline">\(f(eh)=h^{-1}f(e)\)</span>. It is natural under base change and on arrows.
+Thus <span class="math inline">\(BG\simeq[Q/H]\)</span> as stacks of sheaf torsors.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-examples-stacks">95 Examples of Stacks</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-homogeneous-classifying]] Scope: Whole sealed V1 statement 304–312 and proof/cited deduction 314–347; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked the contracted-product action, f([p,h])=h⁻¹G, equivariance, local lift of Q=H/G, the fibre reduction P=f⁻¹(G), simple transitivity, both inverse natural maps and compatibility with arrows and base change. No flatness of G is used. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-homogeneous-classifying]] Scope: Complete native adaptation: Contracted product quotient and identity-coset reduction constructed without flatness. Local sections, membership in the subgroup sheaf, both inverse maps, arrows and base change checked. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/examples-stacks/lemma-homogeneous-classifying.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-homogeneous-classifying]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Contracted product and reduction fibre constructed as sheaves; checked action signs and local sections, both natural inverse maps, arrows and base change. No flatness used. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.1] Followed: contracted product and f([p, h]) = h^(-1)G; conversely P = f^(-1)(identity coset) is a G-torsor (local lifts of sections of the quotient sheaf; membership in G descends since G -&gt; H is a monomorphism); the two composites are isomorphisms locally, without flatness.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For a right <span class="math inline">\(G\)</span>-torsor <span class="math inline">\(P\)</span>, form the contracted product
+<span class="math inline">\(E=P\times^G H\)</span>, the sheaf quotient of <span class="math inline">\(P\times H\)</span> by
+<span class="math inline">\((p,h)\cdot g=(pg,g^{-1}h)\)</span>. A local section of <span class="math inline">\(P\)</span> identifies <span class="math inline">\(E\)</span>
+with <span class="math inline">\(H\)</span>, so <span class="math inline">\(E\)</span> is a right <span class="math inline">\(H\)</span>-torsor. The formula
+<span class="math display">\[f([p,h])=h^{-1}G\]</span>
+is well defined, since replacing <span class="math inline">\((p,h)\)</span> by <span class="math inline">\((pg,g^{-1}h)\)</span> changes
+the value to <span class="math inline">\(h^{-1}gG=h^{-1}G\)</span>. It has the asserted equivariance.
+An equivariant map of <span class="math inline">\(G\)</span>-torsors induces a map of these pairs.</p>
+<p>Conversely, given <span class="math inline">\((E,f)\)</span>, let <span class="math inline">\(P=f^{-1}(G)\)</span>, where <span class="math inline">\(G\)</span> denotes the
+identity coset in <span class="math inline">\(Q\)</span>. It is stable under the right <span class="math inline">\(G\)</span>-action.
+Locally choose <span class="math inline">\(e_0\in E(T)\)</span>. The section <span class="math inline">\(f(e_0)\)</span> of the quotient
+sheaf lifts, after an fppf refinement, to <span class="math inline">\(h\in H(T)\)</span>.
+Then <span class="math inline">\(e=e_0h\)</span> belongs to <span class="math inline">\(P(T)\)</span>. If <span class="math inline">\(p,p'\in P(T)\)</span>, the <span class="math inline">\(H\)</span>-torsor
+identity gives a unique <span class="math inline">\(h\in H(T)\)</span> with <span class="math inline">\(p'=ph\)</span>. Equivariance gives
+<span class="math inline">\(h^{-1}G=G\)</span>. By the definition of the quotient this holds locally
+precisely when <span class="math inline">\(h\)</span> belongs to <span class="math inline">\(G\)</span>, and local membership descends because
+<span class="math inline">\(G\hookrightarrow H\)</span> is a monomorphism of sheaves. Thus <span class="math inline">\(h\in G(T)\)</span>.
+This proves simple transitivity on every test object and local existence
+of sections, hence <span class="math inline">\(P\)</span> is a <span class="math inline">\(G\)</span>-torsor. Maps of pairs restrict to maps
+of these fibres.</p>
+<p>The map <span class="math inline">\(P\times^G H\to E\)</span>, <span class="math inline">\([p,h]\mapsto ph\)</span>, is an equivariant
+isomorphism after any covering with a section of <span class="math inline">\(P\)</span>, and therefore is
+an isomorphism of sheaves. In the opposite composite the map
+<span class="math inline">\(P\to(P\times^G H)_{G}\)</span> is <span class="math inline">\(p\mapsto[p,1]\)</span> and is an isomorphism
+by the same local calculation. Both maps commute with morphisms and
+with base change. They give mutually inverse equivalences, including
+all arrows. No flatness of <span class="math inline">\(G\)</span> or of a represented torsor projection
+has been used.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0032.001">A</a>.</em>
+If <span class="math inline">\(G\to S\)</span> is flat, it is flat and finitely presented. Its right
+multiplication action on <span class="math inline">\(H\)</span> is free. The free-action quotient theorem
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06PH">06PH</a>) gives an algebraic space <span class="math inline">\(Q\)</span> and an fppf
+<span class="math inline">\(G\)</span>-torsor <span class="math inline">\(H\to Q\)</span>, with the asserted flatness and presentation.</p>
+<p>Conversely, suppose the quotient sheaf <span class="math inline">\(Q\)</span> is an algebraic space.
+The group <span class="math inline">\(H=\GL_{n,S}\)</span> is smooth and finitely presented. Consequently
+its quotient stack <span class="math inline">\([Q/H]\)</span> is algebraic, by the flat-groupoid theorem
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06FI">06FI</a>). The preceding lemma identifies it with <span class="math inline">\(BG\)</span>.
+The classifying-stack criterion (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06PL">06PL</a>) implies that
+<span class="math inline">\(G\to S\)</span> is flat and locally of finite presentation. In particular it
+is flat, as required. Example <a class="ref" href="#WB-0032.006">3.2</a>
+verifies the asserted finite group, embedding and nonflatness. Applying
+the reverse implication just proved to that group gives the claimed
+failure of algebraic-space representability.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0032.006"><p class="sh"><a class="num" href="#WB-0032.006">Example 3.2</a> <span class="ttl">(A finite nonflat subgroup)</span>. <a class="tag" href="../../t/WB-0032.006/index.html" title="permanent address of this statement">WB-0032.006</a></p><div class="st">
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be as in Theorem A. The formulas
+<span class="math display">\[\Delta(x)=x\otimes1+1\otimes x,\quad
+ \varepsilon_B(x)=0,\quad \iota(x)=x\]</span>
+define a commutative group scheme <span class="math inline">\(G=\Spec B\)</span> over <span class="math inline">\(A\)</span>.
+It embeds as the upper unitriangular subgroup of <span class="math inline">\(\GL_{2,A}\)</span> cut out
+by <span class="math inline">\(x^2=\epsilon x=0\)</span>, and it is not flat over <span class="math inline">\(A\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0032.001">Theorem A</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 computation or formal certificate, 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Example 3.2 [E:VOL_III_D_SCHEMES:example-nonflat-finite-subgroup]] Scope: Whole sealed V1 statement 367–377 and proof/cited deduction 379–403; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked all Hopf operations on the defining generators and relations in characteristic two, the closed upper-unipotent GL₂ embedding, and the three-dimensional F₂ coordinate algebra. Finite flat modules over the length-two local Artinian base are free, so odd F₂ length proves nonflatness. This is a mathematical reading, not a program execution. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 3.2 [E:VOL_III_D_SCHEMES:example-nonflat-finite-subgroup]] Scope: Complete native adaptation: Primitive Hopf operations respect both relations; explicit upper-unipotent coordinate map is surjective and a group homomorphism. Tensor of (epsilon) into A has nonzero epsilon tensor x killed in B, proving nonflatness independently of main A. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/groupoids/example-nonflat-finite-subgroup.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Example 3.2 [E:VOL_III_D_SCHEMES:example-nonflat-finite-subgroup]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Primitive Hopf operations respect epsilon*x=x^2=0 in characteristic two. Surjective upper-unipotent coordinate map gives closed embedding. Dimension3 overF2 contradicts flatness over the local Artinian dual numbers; independent tensor witness and exact finite execution also checked. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, computation or formal certificate; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Example 3.2 [E:VOL_III_D_SCHEMES:example-nonflat-finite-subgroup]] Scope: Root rewrote the selected finite example in exactF2 arithmetic and executed it08:59:38UTC. All512 associativity triples,64 coproduct multiplicativity and64 additivity pairs,8 each coassociativity/counit/antipode tests; tensor basis dimension5 and beta rank5/involution on32elements. General theorems are proved in prose. Original execution time 2026-11-30T08:59:38.451710+00:00. Imported without rerun. Outcome: PASS: bounded exact finite Hopf/trivial-torsor checks only; no general theorem verified by enumeration. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_20_finite_hopf_check.json ; checks/code/VOL_III_D_SCHEMES_20_finite_hopf_check.py.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 3.2] Checked by hand: (x^2, ex) is a Hopf ideal in characteristic two (Delta(x^2) = x^2 tensor 1 + 1 tensor x^2, Delta(ex) = e Delta(x)); B has F_2-basis 1, e, x, odd dimension, so it is not free, hence not flat, over the Artinian local ring A.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The relation <span class="math inline">\(x^2=0\)</span> is preserved by <span class="math inline">\(\Delta\)</span> because the characteristic
+is two. The relation <span class="math inline">\(\epsilon x=0\)</span> is preserved because
+<span class="math inline">\(\epsilon(x\otimes1+1\otimes x)=0\)</span> in <span class="math inline">\(B\otimes_A B\)</span>.
+The counit and antipode also preserve both relations.
+Coassociativity and the counit identities hold on <span class="math inline">\(x\)</span> by expanding
+the primitive formula, and on <span class="math inline">\(A\)</span> by <span class="math inline">\(A\)</span>-linearity. The antipode
+identity holds since <span class="math inline">\(x+x=0\)</span>. These identities on algebra generators
+prove all Hopf identities. The coproduct is symmetric, so the group
+is commutative.</p>
+<p>The assignment
+<span class="math inline">\(x\mapsto\left(\begin{smallmatrix}1&amp;x\\0&amp;1\end{smallmatrix}\right)\)</span>
+respects the additive group law. On coordinate rings it is a surjection
+from the coordinate ring of <span class="math inline">\(\GL_{2,A}\)</span> onto <span class="math inline">\(B\)</span>: the off-diagonal
+coordinate maps to <span class="math inline">\(x\)</span>, the two diagonal coordinates to <span class="math inline">\(1\)</span>, and
+the remaining coordinate to <span class="math inline">\(0\)</span>. Its kernel includes the displayed
+relations and gives exactly <span class="math inline">\(B\)</span>. Hence it is a closed immersion of
+finite presentation.</p>
+<p>As an <span class="math inline">\(\mathbf F_2\)</span>-vector space, <span class="math inline">\(B\)</span> has basis <span class="math inline">\(1,\epsilon,x\)</span>.
+If this finite <span class="math inline">\(A\)</span>-module were flat, it would be free over the local
+Artinian ring <span class="math inline">\(A\)</span>. A finite free <span class="math inline">\(A\)</span>-module has even <span class="math inline">\(\mathbf F_2\)</span>-dimension,
+whereas <span class="math inline">\(B\)</span> has dimension three. Thus <span class="math inline">\(G\)</span> is not flat.</p>
+<p class="qed">□</p></div>
+<p>The trivial torsor <span class="math inline">\(G\)</span> under itself nevertheless has represented orbit
+quotient <span class="math inline">\(S=\Spec A\)</span>. Indeed its identity section trivializes it, and
+<span class="math inline">\((g,h)\mapsto(g,gh)\)</span> has inverse <span class="math inline">\((g,g')\mapsto(g,g^{-1}g')\)</span>.
+Its projection to <span class="math inline">\(S\)</span> is not flat. This explains why an epimorphism
+of fppf sheaves must not be identified with an fppf morphism of schemes.
+The same distinction occurs in the integral-base example following
+<a href="#bib-OpenMathsQuotients2026">Open Maths contributors (2026, Theorem C.13)</a>.</p>
+<p>The <em>Finite Hopf check</em>, available through the
+<a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">workbench</a>, independently evaluates the finite
+algebra above in exact characteristic-two arithmetic. It checks all
+<span class="math inline">\(512\)</span> associativity triples, <span class="math inline">\(64\)</span> coproduct-multiplicativity pairs, and
+all <span class="math inline">\(8\)</span> elements for the coassociativity, counit and antipode identities.
+The proof above does not rely on interpreting a numerical experiment
+as a general Hopf-algebra theorem.</p>
+<article class="stmt corollary" id="WB-0032.007"><p class="sh"><a class="num" href="#WB-0032.007">Corollary 3.3</a> <span class="ttl">(The free general-linear action)</span>. <a class="tag" href="../../t/WB-0032.007/index.html" title="permanent address of this statement">WB-0032.007</a></p><div class="st it">
+<p>If <span class="math inline">\(\GL_{n,S}\)</span> acts freely on an algebraic space <span class="math inline">\(X\)</span> over <span class="math inline">\(S\)</span>, then
+the fppf quotient <span class="math inline">\(X/\GL_{n,S}\)</span> is an algebraic space and the quotient
+map is an fppf <span class="math inline">\(\GL_{n,S}\)</span>-torsor.</p>
+</div><p class="notes" data-pagefind-ignore><b>Special case of:</b> <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06PH">Tag <span class="tagno">06PH</span></a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-bootstrap">80 Bootstrap</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Corollary 3.3 [E:VOL_III_D_SCHEMES:corollary-free-general-linear]] Scope: Whole sealed V1 statement 421–426 and proof/cited deduction 428–430; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked the exact known specialization of 06PH to the smooth finitely presented group GL_n; all-test-scheme freeness, algebraic-space quotient and fppf-torsor conclusion match. The wider source theorem is cited, not reproved. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Corollary 3.3 [E:VOL_III_D_SCHEMES:corollary-free-general-linear]] Scope: Complete native adaptation: Known exact GL_n specialization of 06PH, with right-to-left inversion, all-test-scheme freeness, flat finite presentation and quotient torsor conclusions matched. Native label changes from corollary to lemma only. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/bootstrap/lemma-free-general-linear.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 3.3 [E:VOL_III_D_SCHEMES:corollary-free-general-linear]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Exact GL_n specialization of known06PH; source hypotheses and all three quotient conclusions matched. No new representability theorem or redundant full proof claimed. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 3.3] Checked: the specialization of the free-action quotient theorem to the smooth group GL_n.</li></ul></details></article>
+<p>This is exactly the specialization of the cited free-action theorem
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06PH">06PH</a>) to the smooth group <span class="math inline">\(\GL_{n,S}\)</span>.
+It is a known result, not an additional representability theorem.</p>
+<article class="stmt example" id="WB-0032.008"><p class="sh"><a class="num" href="#WB-0032.008">Example 3.4</a> <span class="ttl">(No common fixed point does not mean free)</span>. <a class="tag" href="../../t/WB-0032.008/index.html" title="permanent address of this statement">WB-0032.008</a></p><div class="st">
+<p>Over <span class="math inline">\(\mathbf Q\)</span>, let <span class="math inline">\(\Gm\)</span> act on itself by <span class="math inline">\(x\cdot g=xg^2\)</span>.
+There is no point fixed by the entire group, but every stabilizer
+group scheme is <span class="math inline">\(\mu_2\)</span>. The orbit sheaf is a point and the map to
+that point is not a torsor for this action.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Example 3.4 [E:VOL_III_D_SCHEMES:example-fixed-point-free-not-free]] Scope: Whole sealed V1 statement 432–438 and proof/cited deduction 440–450; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked stabilizer μ₂, movement of every geometric point by g=2, fppf-local square roots and terminal orbit sheaf. The example disproves the torsor/freeness inference only; it explicitly has a represented quotient. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 3.4 [E:VOL_III_D_SCHEMES:example-fixed-point-free-not-free]] Scope: Complete native adaptation: Stabilizer is mu_2 on every test; g=2 rules out a common geometric fixed point. Adjoining a square root of a unit is a faithfully flat rank-two cover, so the orbit sheaf is terminal while its action projection is not a torsor. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/groupoids/example-fixed-point-free-not-free.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Example 3.4 [E:VOL_III_D_SCHEMES:example-fixed-point-free-not-free]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Squared G_m-action overQ has stabilizer mu2 and no point fixed by the whole group. Adjoining a square root of a unit is finite free, so the orbit sheaf is a point; only the torsor conclusion fails. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 3.4] Checked: x g^2 = x gives the stabilizer mu_2; g^2 = y/x is solvable after adjoining a square root, so the orbit sheaf is a point; 1 and -1 act identically, so it is not a torsor.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For a unit <span class="math inline">\(x\)</span>, the equation <span class="math inline">\(xg^2=x\)</span> is exactly <span class="math inline">\(g^2=1\)</span>, so its
+stabilizer is <span class="math inline">\(\mu_2\)</span>, and, for example, <span class="math inline">\(g=2\)</span> moves every geometric
+point. Given two units <span class="math inline">\(x,y\)</span> on a test scheme, the equation
+<span class="math inline">\(g^2=y/x\)</span> has a unit solution on the finite free cover obtained by
+adjoining a square root of <span class="math inline">\(y/x\)</span>. Thus all points become equivalent
+fppf locally, and the orbit sheaf is the terminal sheaf.
+Simple transitivity fails because <span class="math inline">\(1\)</span> and <span class="math inline">\(-1\)</span> act identically.
+This example refutes the torsor conclusion under the weaker wording;
+its quotient still exists.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Rigidity and the descent datum</h2>
+<p>This section isolates exactly what the absence of automorphisms
+contributes to descent.</p>
+<div class="proof">
+<p><em>Proof of the general-site part of Theorem <a class="ref" href="#WB-0032.002">B</a>.</em>
+Write <span class="math inline">\(U_2=U\times_S U\)</span> and <span class="math inline">\(U_3=U\times_S U\times_S U\)</span>.
+For any two objects <span class="math inline">\(x,y\)</span> over one test object, two isomorphisms
+<span class="math inline">\(x\to y\)</span> differ by an automorphism of <span class="math inline">\(x\)</span>. Thus, if <span class="math inline">\(x\)</span> has trivial
+automorphism sheaf, its sheaf of isomorphisms to <span class="math inline">\(y\)</span> has at most
+one section on every test object.</p>
+<p>Apply this to the two pullbacks of <span class="math inline">\(\xi\)</span> over <span class="math inline">\(U_2\)</span>.
+By hypothesis their isomorphism sheaf has sections on a cover.
+On pairwise intersections those sections agree by uniqueness; the
+sheaf condition for isomorphisms in a stack glues them to a unique
+isomorphism <span class="math inline">\(\alpha:p_1^*\xi\to p_2^*\xi\)</span>.
+On <span class="math inline">\(U_3\)</span>, the two maps
+<span class="math display">\[p_{23}^*\alpha\circ p_{12}^*\alpha,
+ \qquad p_{13}^*\alpha\]</span>
+have the same source and target and hence agree. The pullback of
+<span class="math inline">\(\alpha\)</span> along the diagonal of <span class="math inline">\(U_2\)</span> is the identity for the same
+reason. Therefore <span class="math inline">\(\alpha\)</span> is a descent datum.</p>
+<p>Effectivity of descent in the stack provides an object <span class="math inline">\(\eta\)</span> over
+<span class="math inline">\(S\)</span> and an identification <span class="math inline">\(\eta|_U\simeq\xi\)</span> inducing <span class="math inline">\(\alpha\)</span>.
+For any two such marked descents the prescribed isomorphism over
+<span class="math inline">\(U\)</span> is compatible on <span class="math inline">\(U_2\)</span>, since both data equal <span class="math inline">\(\alpha\)</span>.
+Descent for morphisms gives a unique compatible isomorphism over
+<span class="math inline">\(S\)</span>. The resulting nonempty groupoid is therefore equivalent to
+the terminal groupoid.</p>
+<p>Finally, pull back <span class="math inline">\(\eta\)</span> to any test object <span class="math inline">\(T\to S\)</span>.
+An automorphism becomes the identity after the covering
+<span class="math inline">\(U\times_S T\to T\)</span>, because it is there an automorphism of a
+pullback of <span class="math inline">\(\xi\)</span>. The isomorphism-sheaf condition then makes it
+the identity on <span class="math inline">\(T\)</span>. This proves triviality of the descended
+automorphism sheaf.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of the finite-Galois part of Theorem <a class="ref" href="#WB-0032.002">B</a>.</em>
+Put <span class="math inline">\(\Gamma=\operatorname{Gal}(L/k)\)</span>. The map
+<span class="math display">\[L\otimes_k L\longrightarrow\prod_{\sigma\in\Gamma}L,
+ \qquad a\otimes b\longmapsto(a\sigma(b))_{\sigma}\]</span>
+is an isomorphism. On its <span class="math inline">\(\sigma\)</span>-component the two pullbacks
+of <span class="math inline">\(\xi\)</span> are <span class="math inline">\(\xi\)</span> and <span class="math inline">\(\sigma^*\xi\)</span>, up to the coherent pullback
+identifications. The assumed isomorphism exists, and is unique
+because <span class="math inline">\(\Aut_L(\xi)\)</span> is trivial; the same holds for every conjugate.
+These unique componentwise isomorphisms give an isomorphism on the
+whole double intersection.</p>
+<p>The triple tensor product likewise is a product of copies of <span class="math inline">\(L\)</span>.
+On each component the two maps in the cocycle identity are
+isomorphisms between the same conjugates, so they agree by uniqueness.
+The identity condition follows on the identity component. Thus this
+is an effective descent datum for the finite étale cover
+<span class="math inline">\(\Spec L\to\Spec k\)</span>. The uniqueness argument for marked descents
+uses the sheaf of isomorphisms exactly as above. An automorphism
+over <span class="math inline">\(k\)</span> is the identity after this cover, hence is the identity.
+No conclusion about its values on all nonreduced <span class="math inline">\(k\)</span>-schemes is used.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0032.009"><p class="sh"><a class="num" href="#WB-0032.009">Example 4.1</a> <span class="ttl">(Geometric points do not detect universal rigidity)</span>. <a class="tag" href="../../t/WB-0032.009/index.html" title="permanent address of this statement">WB-0032.009</a></p><div class="st">
+<p>Over a field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p\)</span>, the trivial object of
+<span class="math inline">\(B\alpha_p\)</span> has one automorphism on every geometric field point,
+but its automorphism sheaf is nontrivial.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-examples-stacks">95 Examples of Stacks</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Example 4.1 [E:VOL_III_D_SCHEMES:example-infinitesimal-automorphisms]] Scope: Whole sealed V1 statement 518–523 and proof/cited deduction 525–533; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked α_p(K)=0 for every field K and the nonzero infinitesimal translation over k[δ]/(δ²), including p=2. This distinguishes pointwise from universal rigidity and is not presented as a counterexample to finite-Galois descent. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 4.1 [E:VOL_III_D_SCHEMES:example-infinitesimal-automorphisms]] Scope: Complete native adaptation: Automorphisms of the trivial right alpha_p torsor are translations. Field tests give only zero; nonzero delta over the dual numbers gives a nonidentity automorphism. No finite-Galois counterexample is asserted. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/examples-stacks/example-infinitesimal-automorphisms.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Example 4.1 [E:VOL_III_D_SCHEMES:example-infinitesimal-automorphisms]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Trivial alpha_p torsor has one automorphism on field tests, but translation by delta over k[delta]/delta^2 is nontrivial. This distinguishes universal rigidity and does not refute the finite-Galois result. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 4.1] Checked: Aut of the trivial alpha_p-torsor on T is alpha_p(T), zero on fields, containing delta over k[delta]/(delta^2).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The automorphism group of the trivial <span class="math inline">\(\alpha_p\)</span>-torsor on a test
+scheme <span class="math inline">\(T\)</span> is <span class="math inline">\(\alpha_p(T)\)</span>. For a field <span class="math inline">\(K\)</span>, the equation
+<span class="math inline">\(b^p=0\)</span> forces <span class="math inline">\(b=0\)</span>. Over <span class="math inline">\(k[\delta]/(\delta^2)\)</span>, however,
+<span class="math inline">\(\delta\)</span> is nonzero and satisfies <span class="math inline">\(\delta^p=0\)</span>. Translation by
+<span class="math inline">\(\delta\)</span> is a nonidentity automorphism. This proves the asserted
+distinction. It does not refute the finite-Galois conclusion,
+whose intersections in the preceding proof are spectra of fields.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Cocycles and finite locally free torsors</h2>
+<p>This section keeps the morphisms in the classification and then
+translates them into coordinate algebras.</p>
+<article class="stmt proposition" id="WB-0032.010"><p class="sh"><a class="num" href="#WB-0032.010">Proposition 5.1</a> <span class="ttl">(The cocycle classification, with arrows)</span>. <a class="tag" href="../../t/WB-0032.010/index.html" title="permanent address of this statement">WB-0032.010</a></p><div class="st it">
+<p>Let <span class="math inline">\(G\to Y\)</span> be an affine group scheme and <span class="math inline">\(X\to Y\)</span> any scheme.
+For an fppf cover <span class="math inline">\(\{U_i\to X\}\)</span>, right <span class="math inline">\(G_X\)</span>-torsors trivializable
+on that cover are described by sections
+<span class="math inline">\(g_{ij}\in G(U_i\times_X U_j)\)</span> with <span class="math inline">\(g_{ij}g_{jk}=g_{ik}\)</span>.
+Changes of trivialization have the form
+<span class="anchor" id="eq-5"></span><span class="math display">\[g'_{ij}=h_i^{-1}g_{ij}h_j,\qquad h_i\in G(U_i).\tag{5}\]</span>
+These formulas give all equivariant isomorphisms; allowing refinements
+describes every torsor. The isomorphism classes form
+<span class="math inline">\(H^1_{\mathrm{fppf}}(X,G_X)\)</span>, a pointed set in general and an abelian
+group when <span class="math inline">\(G\)</span> is commutative. No flatness hypothesis on <span class="math inline">\(G\)</span> is
+required for this covering-and-cocycle description.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-moduli">108 Moduli Stacks</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Proposition 5.1 [E:VOL_III_D_SCHEMES:proposition-torsor-cocycles]] Scope: Whole sealed V1 statement 540–555 and proof/cited deduction 557–575; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked the right-torsor gauge orientation g′ij=h_i⁻¹g_ij h_j and map s_i↦s′_i h_i⁻¹; composition, refinement and recovery of every equivariant map. The class-level known theorem is credited to Open Maths 7.1 and affine representability to 6.2; abelian derived H¹ uses 03AJ. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Proposition 5.1 [E:VOL_III_D_SCHEMES:proposition-torsor-cocycles]] Scope: Complete native adaptation: Known object classification/relative affine representability now cited without redundant reconstruction. Full gauge map s_i to s_prime_i h_i_inverse, overlap equation, composition h_i k_i, inverses, refinements and abelian cohomology law checked. Diagonal normalization is correctly distinguished from a whole self-intersection. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/moduli/proposition-torsor-cocycles.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 5.1 [E:VOL_III_D_SCHEMES:proposition-torsor-cocycles]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Known cocycle classification cited at OpenMaths Theorem7.1/Proposition6.2. Checked the explicit equivariant map s_i↦s_prime_i*h_i_inverse for g_prime_ij=h_i_inverse*g_ij*h_j, all morphisms and refinements, and the abelian group clause via03AJ. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 5.1] Followed: the cocycle and gauge formulas with the equivariant maps s_i -&gt; s&#x27;_i h_i^(-1); the group structure for commutative G.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The pointed-set classification and affine representability are the
+standard descent theorem, stated with these conventions in
+<a href="#bib-OpenMathsQuotients2026">Open Maths contributors (2026, Theorem 7.1 and Proposition 6.2)</a>.
+We specify the arrows to pass from classes to the asserted groupoid.
+For local sections satisfying <span class="math inline">\(s_j=s_i g_{ij}\)</span>, a gauge family
+as in <a class="ref" href="#eq-5">(5)</a> defines the equivariant map to the
+second torsor by <span class="math inline">\(s_i\mapsto s'_i h_i^{-1}\)</span>.
+The same identity is exactly its overlap compatibility.
+Conversely every equivariant map has this form, uniquely on each
+trivialization. These identifications respect composition and
+refinement, giving the full groupoid assertion.</p>
+<p>For abelian <span class="math inline">\(G\)</span>, identification with derived first cohomology is
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 03AJ)</a>. Multiplying cocycles gives the contracted
+product law on classes; the trivial and inverse cocycles give its
+zero and inverses. Commutativity ensures these operations respect
+both the cocycle equation and the gauge relation.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0032.003">C</a>.</em>
+Let <span class="math inline">\(P\)</span> be a <span class="math inline">\(G\)</span>-torsor. Since <span class="math inline">\(G\)</span> is affine, affine descent
+represents <span class="math inline">\(P\)</span> by <span class="math inline">\(\Spec C\)</span>. On a trivializing fppf cover,
+the structural algebra is a base change of <span class="math inline">\(B\)</span>. Finite local
+freeness descends (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?05B2">05B2</a>); therefore <span class="math inline">\(C\)</span> is
+finite locally free over <span class="math inline">\(R\)</span>. The torsor has sections locally
+and is locally flat, so <span class="math inline">\(P\to\Spec R\)</span> is surjective and flat;
+equivalently, <span class="math inline">\(C\)</span> is faithfully flat. The right action gives
+the algebra coaction <a class="ref" href="#eq-1">(1)</a>.</p>
+<p>The torsor identity is the isomorphism
+<span class="math display">\[P\times_R G\longrightarrow P\times_R P,
+ \qquad (p,g)\longmapsto(p,pg).\]</span>
+Taking its coordinate pullback gives exactly <a class="ref" href="#eq-2">(2)</a>.
+This proves all conditions required of <span class="math inline">\(C\)</span>.</p>
+<p>Conversely, let <span class="math inline">\((C,\rho)\)</span> satisfy the stated conditions. The
+coaction identities define a right action on <span class="math inline">\(P=\Spec C\)</span>.
+A finite locally free algebra is finitely presented as an algebra:
+locally a finite basis and its multiplication table give a finite
+presentation. Thus faithful flatness makes <span class="math inline">\(P\to\Spec R\)</span> an fppf cover.
+The isomorphism <a class="ref" href="#eq-2">(2)</a>, read contravariantly,
+identifies <span class="math inline">\(P\times_R G\)</span> with <span class="math inline">\(P\times_R P\)</span> over the first
+factor. After the cover <span class="math inline">\(P\to\Spec R\)</span>, the diagonal is a
+section of the latter projection. It therefore trivializes
+the action. Hence <span class="math inline">\(P\)</span> is an fppf <span class="math inline">\(G\)</span>-torsor.</p>
+<p>An algebra homomorphism compatible with the coactions is
+precisely an equivariant map of the corresponding schemes in
+the opposite direction. Every equivariant map of torsors is
+an isomorphism by the standard torsor property
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03AG">03AG</a>, after the definition). This proves the asserted
+equivalence, including its arrows.</p>
+<p>At a prime of <span class="math inline">\(R\)</span>, let <span class="math inline">\(m\)</span> and <span class="math inline">\(q\)</span> be the ranks of <span class="math inline">\(C\)</span> and
+<span class="math inline">\(B\)</span>. Faithful flatness gives <span class="math inline">\(m&gt;0\)</span>. The isomorphism <span class="math inline">\(\beta\)</span>
+gives <span class="math inline">\(m^2=mq\)</span>, so <span class="math inline">\(m=q\)</span>. Faithfully flat descent also gives
+the equalizer
+<span class="math display">\[R\longrightarrow C\rightrightarrows C\otimes_R C,
+ \qquad c\longmapsto c\otimes1,\ 1\otimes c.\]</span>
+Under <span class="math inline">\(\beta\)</span> these maps become <span class="math inline">\(c\mapsto c\otimes1\)</span> and
+<span class="math inline">\(c\mapsto\rho(c)\)</span>. Thus <span class="math inline">\(C^G=R\)</span>, with <span class="math inline">\(R\)</span> identified through
+its injective structure map.</p>
+<p>Every construction is compatible with tensoring by an
+<span class="math inline">\(R\)</span>-algebra: the coaction identities and <span class="math inline">\(\beta\)</span> tensor to
+the corresponding identities and isomorphism; finite local
+freeness and faithful flatness persist. For a general base
+scheme apply the affine description on each affine open.
+Compatible algebras, coactions and equivariant arrows glue
+as quasi-coherent algebras and their relative spectra. The
+inverse constructions agree on intersections by the
+contravariant equivalence just proved. This proves the
+gluing and base-change assertions.</p>
+<p class="qed">□</p></div>
+<p>The zero algebra over a nonzero ring satisfies
+<span class="math inline">\(0\otimes_R0\simeq0\otimes_RB\)</span> but has empty spectrum.
+It does not define a locally nonempty torsor. For a nonflat
+finite group scheme, the trivial torsor still exists in
+the sheaf sense, while its coordinate algebra need not
+be flat. Thus the cocycle description of
+Proposition <a class="ref" href="#WB-0032.010">5.1</a> remains valid,
+but Theorem C’s finite locally free criterion cannot simply
+be used with its flatness clauses removed.</p>
+<h2 id="s-6"><span class="n">6</span> The inseparable finite-group example</h2>
+<p>This section proves the normal form and the arrows of
+Theorem D over an arbitrary <span class="math inline">\(\Fp\)</span>-algebra, including a
+nonreduced one.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0032.004">D</a>.</em>
+The algebra <span class="math inline">\(C_a=R[z]/(z^p-a)\)</span> is free of rank <span class="math inline">\(p\)</span> with basis
+<span class="math inline">\(1,z,\ldots,z^{p-1}\)</span> and is faithfully flat. Its displayed
+coaction respects the defining relation, since
+<span class="math inline">\((z+t)^p=z^p+t^p\)</span>. On coordinate algebras the torsor map is
+<span class="math display">\[R[z,w]/(z^p-a,w^p-a)
+ \longrightarrow R[z,t]/(z^p-a,t^p),
+ \qquad z\longmapsto z,\quad w\longmapsto z+t.\]</span>
+Its inverse sends <span class="math inline">\(t\)</span> to <span class="math inline">\(w-z\)</span>. Both defining relations
+are preserved because <span class="math inline">\((w-z)^p=0\)</span> in the source. Therefore
+<span class="math inline">\(T_a\)</span> is a torsor by Theorem C.</p>
+<p>We next obtain this form for every torsor. The additive
+sheaf on an affine scheme has vanishing first fppf
+cohomology: comparison with Zariski cohomology and affine
+vanishing give
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03P2">03P2</a>, 01XB)
+<span class="math display">\[H^1_{\mathrm{fppf}}(\Spec R,\Ga)=0.\]</span>
+Choose local sections <span class="math inline">\(s_i\)</span> of an <span class="math inline">\(\alpha_p\)</span>-torsor on an
+fppf cover <span class="math inline">\(\{U_i\}\)</span>. Write <span class="math inline">\(s_j=s_i+c_{ij}\)</span>.
+Their additive cocycle satisfies <span class="math inline">\(c_{ij}^p=0\)</span>.
+Its class as a <span class="math inline">\(\Ga\)</span>-torsor is zero, so there are
+<span class="math inline">\(b_i\in\Gamma(U_i,\mathcal O_{U_i})\)</span> with
+<span class="math inline">\(c_{ij}=b_j-b_i\)</span>. One can obtain them by expressing the
+local sections of the extended <span class="math inline">\(\Ga\)</span>-torsor relative to
+a global section. Consequently <span class="math inline">\(b_j^p=b_i^p\)</span> on overlaps.
+The structure sheaf satisfies fppf descent, so these
+powers descend to <span class="math inline">\(a\in R\)</span>.</p>
+<p>On <span class="math inline">\(U_i\)</span> send the point <span class="math inline">\(s_i+c\)</span> to the coordinate
+<span class="math inline">\(z=b_i+c\)</span>. This defines an equivariant isomorphism with
+<span class="math inline">\((T_a)_{U_i}\)</span>. On overlaps,
+<span class="math inline">\(s_j+c=s_i+(b_j-b_i)+c\)</span> gives the same coordinate by
+either formula. The maps glue to an isomorphism of the
+given torsor with <span class="math inline">\(T_a\)</span>. This proves essential surjectivity.</p>
+<p>An equivariant map <span class="math inline">\(T_a\to T_{a'}\)</span> gives a pullback
+<span class="math inline">\(C_{a'}\to C_a\)</span>. If <span class="math inline">\(v\)</span> is the image of <span class="math inline">\(z'\)</span>, equivariance
+means <span class="math inline">\(\rho(v)=v\otimes1+1\otimes t\)</span>. Subtracting the
+same identity for <span class="math inline">\(z\)</span> shows <span class="math inline">\(v-z\in C_a^{\alpha_p}=R\)</span>
+by Theorem C. Thus <span class="math inline">\(v=z+b\)</span> for a unique <span class="math inline">\(b\in R\)</span>.
+The defining relation then gives <span class="math inline">\(a'=a+b^p\)</span>.
+Conversely every such <span class="math inline">\(b\)</span> defines the indicated
+equivariant isomorphism, with inverse given by <span class="math inline">\(-b\)</span>.
+Composing two coordinate pullbacks adds their parameters.
+This proves full faithfulness and the claimed composition
+law, and therefore both descriptions in <a class="ref" href="#eq-4">(4)</a>.</p>
+<p>Finally, for a perfect field <span class="math inline">\(k\)</span>,
+<span class="math inline">\(k[u]^p=k[u^p]\)</span>. Indeed Frobenius sends each polynomial
+to a polynomial with exponents divisible by <span class="math inline">\(p\)</span>, and
+perfection supplies the <span class="math inline">\(p\)</span>th root of every coefficient.
+The usual monomial basis of <span class="math inline">\(k[u]\)</span> therefore decomposes
+as those monomials with exponent divisible by <span class="math inline">\(p\)</span> and
+those with positive exponent not divisible by <span class="math inline">\(p\)</span>.
+Passing to the quotient proves the asserted basis.</p>
+<p class="qed">□</p></div>
+<p>For example, the classes of <span class="math inline">\(u,u^{p+1},u^{2p+1},\ldots\)</span>
+already give infinitely many different torsors on
+<span class="math inline">\(\mathbf A^1_k\)</span>. Over a reduced ring the automorphism
+group in Theorem D is zero, while over
+<span class="math inline">\(\Fp[\delta]/(\delta^2)\)</span> it contains translation by
+<span class="math inline">\(\delta\)</span>. The classification of finite constant-group
+torsors by the étale fundamental group applies to
+finite étale torsors (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0BND">0BND</a>); it does
+not replace this infinitesimal classification.</p>
+<h2 id="s-7"><span class="n">7</span> What the principal-bundle stack represents</h2>
+<p>This section supplies the separate representability
+statements needed by the programme’s bundle question.</p>
+<p>For <span class="math inline">\(f:X\to Y\)</span> and a group scheme <span class="math inline">\(G\to Y\)</span>, define
+<span class="math inline">\(\Bun_G(X/Y)(T)\)</span> to be the groupoid of <span class="math inline">\(G_T\)</span>-torsors
+on <span class="math inline">\(X_T=X\times_Y T\)</span>, for each <span class="math inline">\(Y\)</span>-scheme <span class="math inline">\(T\)</span>.
+Equivalently this is the mapping stack <span class="math inline">\(\Hom_Y(X,BG)\)</span>.</p>
+<article class="stmt proposition" id="WB-0032.011"><p class="sh"><a class="num" href="#WB-0032.011">Proposition 7.1</a> <span class="ttl">(Bundle stacks on proper families)</span>. <a class="tag" href="../../t/WB-0032.011/index.html" title="permanent address of this statement">WB-0032.011</a></p><div class="st it">
+<p>If <span class="math inline">\(X\to Y\)</span> is proper, flat and finitely presented and
+<span class="math inline">\(G\to Y\)</span> is affine, flat and finitely presented, then
+<span class="math inline">\(\Bun_G(X/Y)\)</span> is an algebraic stack, locally of finite
+presentation over <span class="math inline">\(Y\)</span>, with affine diagonal.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-moduli">108 Moduli Stacks</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-proper-bundle-stack]] Scope: Whole sealed V1 statement 735–741 and proof/cited deduction 743–760; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Checked BG algebraic by 06PL, its fppf atlas and locally finite presentation, descent of its affine finitely presented diagonal, and every hypothesis of published Hall–Rydh 1.2. Its affine-diagonal conclusion is the theorem’s part (iii), with proper flat finitely presented source and no projectivity assumption. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-proper-bundle-stack]] Scope: Complete native adaptation: BG algebraicity, locally finite presentation, affine finitely presented diagonal, quasi-separatedness and affine stabilizers checked. Exact Hall-Rydh Theorem 1.2(i)-(iii) then applies to the proper-flat-finitely-presented source; its complete statement was reopened during this native check. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/moduli/proposition-proper-bundle-stack.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-proper-bundle-stack]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Checked Hall–Rydh1.2 hypotheses: BG algebraic by06PL, lfp via representable fppf cover, diagonal affine fp by local G model and descent; hence quasi-separated affine-stabilizer target. Proper-flat-fp source and theorem1.2(iii) give claimed Hom-stack/affine diagonal. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 7.1] Followed: BG algebraic with affine finitely presented diagonal; Hall and Rydh&#x27;s Theorem 1.2 for a proper flat finitely presented source, as cited.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The stack <span class="math inline">\(BG\)</span> is algebraic by Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06PL">06PL</a>. The trivial
+torsor defines a representable fppf cover locally of finite
+presentation; hence <span class="math inline">\(BG\to Y\)</span> is locally of finite
+presentation. Its diagonal parametrizes equivariant
+isomorphisms between torsors. After a cover trivializing
+both torsors this diagonal is represented by <span class="math inline">\(G\)</span>.
+Affineness and finite presentation descend, so the
+diagonal is affine and finitely presented. In particular
+<span class="math inline">\(BG\)</span> is quasi-separated and has affine stabilizers.</p>
+<p>The source <span class="math inline">\(X\to Y\)</span> has exactly the properness, flatness
+and finite-presentation hypotheses in
+<a href="#bib-HallRydh2019Hom">Hall and Rydh (2019, Theorem 1.2)</a>. That theorem makes
+<span class="math inline">\(\Hom_Y(X,BG)\)</span> algebraic and locally of finite
+presentation; its part (iii) gives affine diagonal.
+No projectivity assumption on <span class="math inline">\(X\to Y\)</span> is required.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0032.012"><p class="sh"><a class="num" href="#WB-0032.012">Proposition 7.2</a> <span class="ttl">(The known smooth curve case)</span>. <a class="tag" href="../../t/WB-0032.012/index.html" title="permanent address of this statement">WB-0032.012</a></p><div class="st it">
+<p>Let <span class="math inline">\(S\)</span> be locally Noetherian, <span class="math inline">\(C\to S\)</span> a smooth
+projective curve with geometrically connected fibres
+of genus <span class="math inline">\(g\)</span>, and <span class="math inline">\(G\to S\)</span> reductive. Then
+<span class="math inline">\(\Bun_G(C/S)\)</span> is an algebraic stack, smooth and locally
+of finite presentation over <span class="math inline">\(S\)</span>. Its relative dimension
+at a geometric fibre <span class="math inline">\(s\)</span> is <span class="math inline">\((g-1)\dim G_s\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-moduli">108 Moduli Stacks</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/sa23_audit: [Proposition 7.2 [E:VOL_III_D_SCHEMES:proposition-curve-bundle-stack]] Scope: Whole sealed V1 statement 762–770 and proof/cited deduction 772–779; entire manuscript context read. TeX SHA256 d6400c20564481c8eca4fde98d5ee5a6c9ebd3c41bb30790dd4679d7ae8324d7. Source-aware mathematical review; not an independent reconstruction or computation. Outcome: PASS for the stated mathematical unit. Compared the complete known curve/reductive-group statement with the independently opened standing hypotheses and Proposition 2.1.1 on Heinloth–Schmitt p.426. The source credits Behrend; no original Behrend thesis proof is claimed read. Smoothness also implies locally finite presentation by 0DNP; the printed Noetherian formulation is valid. Record: the run&#x27;s checks/records/sa23_audit/PAPER20/VOL_III_D_SCHEMES_PAPER20_expert_review_v1.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Proposition 7.2 [E:VOL_III_D_SCHEMES:proposition-curve-bundle-stack]] Scope: Complete native adaptation: Known Behrend conclusion matched through Heinloth-Schmitt Proposition 2.1.1 with its standing hypotheses. Left/right conventions and locally finite type to locally finite presentation over a locally Noetherian base checked. No reread of the original thesis is claimed. Outcome: No mathematical fault found in the final native bytes. Source-aware adaptation check, not independent reproof, computation or new theorem. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_native_root_read.json ; checks/records/quotient_blind/PAPER20_NATIVE/stacks_units/moduli/proposition-curve-bundle-stack.tex.</li><li><b>2026-11-30</b>, targeted proof check; root, GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 7.2 [E:VOL_III_D_SCHEMES:proposition-curve-bundle-stack]] Scope: Actual complete printed-unit/proof review at V2 036f547c6999486b037f7ef2b66e8c559e5da9689d7ffff37d8e903e14637ddd. Known Behrend theorem matched to Heinloth–Schmitt2010 Prop2.1.1p426 with all standing hypotheses. Source says locally finite type and smooth; stated lfp follows over its locally Noetherian base. No original Behrend thesis-proof reading claimed. Outcome: Accepted at the exact stated scope; source-aware proof check, not an independent reconstruction. Record: the run&#x27;s checks/records/paper20_root/VOL_III_D_SCHEMES_20_root_targeted_review.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 7.2] Checked as cited: Behrend&#x27;s theorem as stated by Heinloth and Schmitt, Proposition 2.1.1; locally of finite type over a locally Noetherian base is locally of finite presentation.</li></ul></details></article>
+<p>This is Behrend’s theorem as stated by
+<a href="#bib-HeinlothSchmitt2010">Heinloth and Schmitt (2010, Proposition 2.1.1, p. 426)</a>.
+Their formulation says locally of finite type;
+over a locally Noetherian base this is locally of
+finite presentation. The quoted smoothness and dimension
+are additional known conclusions for curves and
+reductive groups, and do not follow merely from the
+preceding algebraicity statement.</p>
+<h2 id="s-8"><span class="n">8</span> Scope of the programme and the remaining questions</h2>
+<p>The five headings considered here now have precise
+answers at the stated scope. Universal rigidity removes
+the cocycle obstruction once local isomorphisms and
+effective descent are available. For homogeneous
+quotients inside <span class="math inline">\(\GL_n\)</span>, flatness is both necessary
+and sufficient. A free <span class="math inline">\(\GL_n\)</span>-action has an algebraic-space
+quotient, while the wording “sans point fixe” needs
+the test-scheme meaning of freeness to give the torsor
+conclusion. Affine principal bundles have the full
+cocycle groupoid, and the proper-family and curve
+representability assertions have the respective known
+hypotheses stated above. Finite locally free groups
+have the Hopf-algebra classification; infinitesimal
+finite groups cannot be replaced by finite étale ones.</p>
+<p>The sheet’s parenthesis in item (f) is uncertain between
+readings involving “exemple” and “courbes”. Neither
+reading specifies a coarse moduli problem for arbitrary
+bundles. A coarse space, a fine representing scheme,
+and the stack of bundles are different objects; the
+theorems here concern the last of these. A further coarse
+moduli question must specify its class of bundles,
+its equivalence relation and any intended stability
+condition. The representability results quoted here
+do not themselves assert such a coarse-space conclusion.
+Likewise, the heading on rings of definition does not
+specify a family of possible base rings or a minimum
+operation. Theorem B answers the effective-descent
+question for each specified cover, without assigning
+a theorem to that unspecified minimum problem.</p>
+<p>Every mathematical assertion made in Theorems A–D
+and the propositions above has its proof or exact
+known source. The broader unquantified headings are
+not asserted as additional theorems.</p>
+<h2 id="s-note-on-method">Note on method</h2>
+<p>The mathematics and text are AI-produced by GPT-6
+Astra (OpenAI), ChatGPT Pro mode, on 30 November 2026.
+The main statements were separately reconstructed
+from their statements by the same model, before that
+reconstruction was compared with these proofs.
+The finite algebra was evaluated in exact arithmetic,
+and the complete text received distinct mathematical
+and expository readings. These are same-model checks,
+not human verification. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page and checked the cited lesson’s numbered statements at its address.
+No human has checked this paper.
+The original text is dedicated to the public domain
+under CC0 1.0. The <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">workbench</a>
+contains the original programs and their records;
+the <a href="https://github.com/KokunoYumeto/mathematics-workbenches">permanent records catalogue</a>
+provides the address for the paper’s eventual record.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-HallRydh2019Hom"><span class="lab">[Hall and Rydh, 2019]</span>Jack Hall and David Rydh.
+Coherent Tannaka duality and algebraicity of Hom-stacks.
+<em>Algebra &amp; Number Theory</em>, 13 (7):
+1633–1675, 2019.
+<a href="https://doi.org/10.2140/ant.2019.13.1633">doi:10.2140/ant.2019.13.1633</a>.
+URL <a href="https://msp.org/ant/2019/13-7/ant-v13-n7-p04-p.pdf" class="uri">https://msp.org/ant/2019/13-7/ant-v13-n7-p04-p.pdf</a>.</li><li id="bib-HeinlothSchmitt2010"><span class="lab">[Heinloth and Schmitt, 2010]</span>Jochen Heinloth and Alexander H. W. Schmitt.
+The cohomology rings of moduli stacks of principal bundles over
+curves.
+<em>Documenta Mathematica</em>, 15: 423–488, 2010.
+URL
+<a href="https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-15/12.pdf" class="uri">https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-15/12.pdf</a>.</li><li id="bib-Montpellier26Programme"><span class="lab">[Montpellier papers of Alexander Grothendieck, n.d.]</span>Montpellier papers of Alexander Grothendieck.
+Problèmes-types à résoudre.
+Programme sheet, cote 26, scan 11, items (a), (c), (d), (f), (g),
+n.d.
+The transcription leaves the working hand unattributed and retains
+uncertain readings in item (f).</li><li id="bib-OpenMathsQuotients2026"><span class="lab">[Open Maths contributors, 2026]</span>Open Maths contributors.
+Quotients and torsors.
+Open Maths, Group schemes, Lesson 4, 2026.
+URL <a href="https://openmaths.org/courses/AG-GS/AG-GS-04.html" class="uri">https://openmaths.org/courses/AG-GS/AG-GS-04.html</a>.
+AI-produced by GPT-6.1 Sol (OpenAI), Codex Ultra setting, October
+2026; the subsection on ample neighbourhoods and finite descent is attributed
+to Claude Opus 5.5 (Anthropic), October 2026.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors.
+The Stacks Project, 2026.
+URL <a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A short proof of Deligne&#x27;s bound for Frobenius eigenvalues, after Alpöge | Mathematics workbenches</title><meta name="description" content="We write out in full the proof, sketched by L. Alpöge in a footnote of his note of 20 November 2026, of Deligne’s bound for the eigenvalues of Frobenius. Let \(X\) be a separated scheme of finite type over a finite field with \(q\) elements, and let \(\mathcal F\) be a constructible \(\ell\) -adic s"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Fq": "\\mathbf F_q", "Fqb": "\\overline{\\mathbf F}_q", "Ql": "\\overline{\\mathbf Q}_\\ell", "A": "\\mathbf A", "F": "\\mathcal F", "G": "\\mathcal G", "Tr": "\\operatorname{Tr}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0001</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">A short proof of Deligne’s bound for Frobenius eigenvalues, after Alpöge</h1><p class="meta">WB-0001 · <a href="https://hexagonmath.org/2611.00789">hexagon:2611.00789</a>, version 2 · <a href="https://github.com/KokunoYumeto/algebraic-cycles-and-motives-workbench/tree/main/work/WB-0001/v2">source, checks and records</a> · Version 3, 2 December 2026 (first version: 21 November 2026) CC0 1.0</p><p class="meta">Field: <a href="../../index.html#algebraic-cycles-and-motives-workbench">Algebraic cycles and motives</a></p><p class="meta">Cited by: <a href="../WB-0005/index.html">Divisibility of invariant derivatives on formal groups of every height, on a question of Katz</a></p></div>
+<div class="abstract" data-pagefind-body><p>We write out in full the proof, sketched by L. Alpöge in a footnote of his note of 20 November 2026, of Deligne’s
+bound for the eigenvalues of Frobenius. Let <span class="math inline">\(X\)</span> be a separated scheme of finite type over a finite field with <span class="math inline">\(q\)</span>
+elements, and let <span class="math inline">\(\mathcal F\)</span> be a constructible <span class="math inline">\(\ell\)</span>-adic sheaf on <span class="math inline">\(X\)</span> whose Frobenius eigenvalues at each closed
+point <span class="math inline">\(x\)</span> have absolute value at most <span class="math inline">\(|\kappa(x)|^{w/2}\)</span>. Then the eigenvalues of Frobenius on <span class="math inline">\(H^i_c(X,\mathcal F)\)</span>
+have absolute value at most <span class="math inline">\(q^{(w+i)/2}\)</span>, and they have absolute value exactly <span class="math inline">\(q^{(w+i)/2}\)</span> if <span class="math inline">\(X\)</span> is smooth and
+proper and <span class="math inline">\(\mathcal F\)</span> is lisse and pure of weight <span class="math inline">\(w\)</span>. The proof is short. Granted the formalism of étale
+cohomology (the trace formula, the Künneth formula, Poincaré duality and Artin’s vanishing theorem) and a weak
+Lefschetz theorem for generic hyperplane sections of affine varieties, it takes six pages, and its only
+estimate is the Cauchy–Schwarz inequality for a character sum over a finite field. Lefschetz pencils, monodromy and
+Rankin’s method are not used. The proof was produced by GPT-6 Astra (ChatGPT Pro mode) from that sketch. It was
+checked by Claude Opus 5.5 at effort high and, independently, by Claude Fable 5.2 at effort max, which also wrote
+this text. In the second version the presentation followed, where it was cleaner, the exposition of the case of the
+affine line by D. Zhang (arXiv:2611.30749), and a section of remarks was added: his formulation with a single
+cohomology group, and three statements of what the method does not give. Apart from that exposition, we know of no
+check of the proof by a human.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The theorem</a></li><li><a href="#s-2"><span class="n">2</span> The proof, its source and its length</a></li><li><a href="#s-3"><span class="n">3</span> Power sums of an actual module</a></li><li><a href="#s-4"><span class="n">4</span> A character sum along a path</a></li><li><a href="#s-5"><span class="n">5</span> The remainder of a point count</a></li><li><a href="#s-6"><span class="n">6</span> Hypersurfaces with the weak Lefschetz property</a></li><li><a href="#s-7"><span class="n">7</span> The lowest degree of a smooth affine variety</a></li><li><a href="#s-8"><span class="n">8</span> Proof of Theorem 1</a></li><li><a href="#s-9"><span class="n">9</span> Remarks on the method</a></li><li><a href="#s-provenance-and-checks">Provenance and checks</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0001.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 5 checks: 4 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-12-01</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting version 3: [the paper as a whole: every proof and page read] The new proof in Remark 12 checked step by step on 1 December 2026: orthogonality in h; Gauss sums of the quadratic forms with determinant D_k(h); the singular fibres through the Schur complement and D_{k-1}; consecutive determinants coprime; the curve z^2 = D_k(h) with 1 + chi(a) points at infinity and D_k(0) = 1; the signs for even k; the twist by C; squarefreeness when p does not divide k + 1 through P_k(z + 1/z). The order-four counterexample of Remark 11 multiplied out by hand.</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting version 3: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Opened on 1 December 2026: Lafforgue, Invent. Math. 147 (2002), Corollaire VII.8, pp. 201-202 (the decomposition with fixed representatives and mixed summands, almost all zero).</li><li><b>2026-12-01</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting version 3: [the paper as a whole: the review&#x27;s verdicts] On 2 December 2026 every verdict of the Pro review was read against the text; the proof of the finite signed-spectrum criterion followed step by step, and both examples checked; decisions in pro_review_20261202/B1_OUTCOMES_FORK2.md.</li><li><b>2026-12-01</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, audit run HEXAGON_SELF_CORRECTION (checkpoint 13 of 1 December 2026): [the paper as a whole: every proof and page read] Statement-by-statement audit (13 numbered units and the remarks): the main theorem and every proof correct as printed; Remark 11&#x27;s necessity claim refuted and replaced; Remark 12 restricted to continuous twists and completed with the explicit formula and its proof; Remark 13&#x27;s historical description corrected; citation scopes corrected.</li><li><b>2026-12-01</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, review run B1 (WAITING_REVIEW) of 2 December 2026, before posting: [the paper as a whole: every statement, proof, computation and citation] All 13 numbered statements and the complete main proof (17 verdicts, 71 events); nine sources opened; 200 determinant and 37 Gauss-sum cases recomputed; the archival passages compared with the scans of cote 16; the finite signed-spectrum criterion added with its scope.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The theorem</h2>
+<p>Let <span class="math inline">\(\Fq\)</span> be a finite field, <span class="math inline">\(\ell\)</span> a prime not dividing <span class="math inline">\(q\)</span>, and <span class="math inline">\(\iota:\Ql\hookrightarrow\mathbf C\)</span> an embedding of
+fields, fixed throughout. The absolute value of an element of <span class="math inline">\(\Ql\)</span> always means the absolute value of its image
+under <span class="math inline">\(\iota\)</span>. Let <span class="math inline">\(X\)</span> be a separated scheme of finite type over <span class="math inline">\(\Fq\)</span> and <span class="math inline">\(\F\)</span> a constructible <span class="math inline">\(\Ql\)</span>-sheaf on <span class="math inline">\(X\)</span>.
+The groups <span class="math inline">\(H^i_c(X,\F)\)</span> are those of <span class="math inline">\(X\otimes\Fqb\)</span>; they are finite-dimensional, and the geometric Frobenius <span class="math inline">\(F\)</span>
+acts on them. At a closed point <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span>, with residue field <span class="math inline">\(\kappa(x)\)</span>, the geometric Frobenius of <span class="math inline">\(\kappa(x)\)</span>
+acts on the stalk <span class="math inline">\(\F_{\bar x}\)</span>. For a real number <span class="math inline">\(w\)</span>, we say that <span class="math inline">\(\F\)</span> <em>has weights at most <span class="math inline">\(w\)</span></em> if at every
+closed point <span class="math inline">\(x\)</span> all eigenvalues of this local Frobenius have absolute value at most <span class="math inline">\(|\kappa(x)|^{w/2}\)</span>, and that
+<span class="math inline">\(\F\)</span> is <em>pure of weight <span class="math inline">\(w\)</span></em> if they all have absolute value exactly <span class="math inline">\(|\kappa(x)|^{w/2}\)</span>.</p>
+<article class="stmt theorem" id="WB-0001.003"><p class="sh"><a class="num" href="#WB-0001.003">Theorem 1</a>. <a class="tag" href="../../t/WB-0001.003/index.html" title="permanent address of this statement">WB-0001.003</a></p><div class="st it"><p>Let <span class="math inline">\(X\)</span> be a separated scheme of finite type over <span class="math inline">\(\Fq\)</span> and <span class="math inline">\(\F\)</span> a constructible <span class="math inline">\(\Ql\)</span>-sheaf on <span class="math inline">\(X\)</span>.</p>
+<ul class="l-custom">
+<li><p>(a) If <span class="math inline">\(\F\)</span> has weights at most <span class="math inline">\(w\)</span>, then for every <span class="math inline">\(i\)</span> every eigenvalue of <span class="math inline">\(F\)</span> on <span class="math inline">\(H^i_c(X,\F)\)</span> has absolute
+value at most <span class="math inline">\(q^{(w+i)/2}\)</span>.</p></li>
+<li><p>(b) If <span class="math inline">\(X\)</span> is smooth and proper and <span class="math inline">\(\F\)</span> is lisse and pure of weight <span class="math inline">\(w\)</span>, then for every <span class="math inline">\(i\)</span> every eigenvalue
+of <span class="math inline">\(F\)</span> on <span class="math inline">\(H^i(X,\F)\)</span> has absolute value <span class="math inline">\(q^{(w+i)/2}\)</span>.</p></li>
+</ul>
+</div><p class="notes" data-pagefind-ignore><b>Supersedes:</b> parts (a) and (b) had the tags WB-0001.001 and WB-0001.002 in version 1; unchanged</p></article>
+<p>Part (a) says that the passage from the stalks of <span class="math inline">\(\F\)</span> to its cohomology in degree <span class="math inline">\(i\)</span> raises the weights by at most
+<span class="math inline">\(i\)</span>. Part (b) says that on a smooth proper scheme nothing is lost: the cohomology in degree <span class="math inline">\(i\)</span> of a pure sheaf is
+pure, of weight <span class="math inline">\(w+i\)</span>. For the constant sheaf <span class="math inline">\(\Ql\)</span> on a smooth projective variety <span class="math inline">\(X\)</span> the hypothesis of (b) holds
+with <span class="math inline">\(w=0\)</span> for every embedding <span class="math inline">\(\iota\)</span>, so each eigenvalue of <span class="math inline">\(F\)</span> on <span class="math inline">\(H^i(X,\Ql)\)</span> has absolute value <span class="math inline">\(q^{i/2}\)</span> under
+every embedding. This is the Riemann hypothesis for <span class="math inline">\(X\)</span>.</p>
+<p>Both statements are theorems of Deligne. Part (b) for the constant sheaf on a smooth projective scheme is [<a href="#bib-WeilI">3</a>, Théorème 1.6], apart
+from the assertions made there about integrality and independence of <span class="math inline">\(\ell\)</span>, which we do not treat. Part (a) is the
+statement about absolute values contained in [<a href="#bib-WeilII">4</a>, Théorème 3.3.1] for a scheme over a finite field. That
+theorem concerns a morphism <span class="math inline">\(f:X\to S\)</span> and a mixed sheaf, and says that <span class="math inline">\(R^if_!\F\)</span> is mixed of weights at most <span class="math inline">\(w+i\)</span>.
+The corresponding assertion for a fixed embedding and real weights, still for an <span class="math inline">\(\iota\)</span>-mixed sheaf, is stated in [<a href="#bib-WeilII">4</a>, §3.3.10, p. 207].
+For absolute values the relative statement follows from (a), applied to the fibres of <span class="math inline">\(f\)</span>, because the stalks of
+<span class="math inline">\(R^if_!\F\)</span> are the groups <span class="math inline">\(H^i_c\)</span> of the fibres. Part (a) asks only for a bound at each closed point, for the one
+embedding <span class="math inline">\(\iota\)</span>, and does not assume that <span class="math inline">\(\F\)</span> is mixed. We do not claim this as a gain in generality. By results
+of L. Lafforgue, an irreducible lisse sheaf on a smooth curve over <span class="math inline">\(\Fq\)</span> whose determinant has finite order is pure
+of weight zero for every embedding [<a href="#bib-Lafforgue">9</a>, Théorème VII.6 (ii)], and on a normal scheme of finite type
+over <span class="math inline">\(\Fq\)</span> every lisse sheaf has a unique decomposition <span class="math inline">\(\bigoplus_\chi\sigma_\chi\otimes\chi\)</span> once representatives
+<span class="math inline">\(\chi\)</span> are fixed for the classes of rank-one lisse sheaves on <span class="math inline">\(\operatorname{Spec}\Fq\)</span> modulo the relation that
+<span class="math inline">\(\chi^{-1}\chi'\)</span> is pure of an integral weight; the <span class="math inline">\(\sigma_\chi\)</span> are mixed and almost all zero
+[<a href="#bib-Lafforgue">9</a>, Corollaire VII.8, pp. 201–202]. Here purity and mixedness have Lafforgue’s meaning: the pure
+constituents have algebraic eigenvalues of integral weight under all complex embeddings. Without the fixed
+representatives and the mixedness requirement, uniqueness would already fail for the constant rank-one sheaf,
+which can be written as <span class="math inline">\(\chi^{-1}\otimes\chi\)</span> for any rank-one character <span class="math inline">\(\chi\)</span>.
+Nothing is proved here about the other parts of Deligne’s
+theory: that the sheaves <span class="math inline">\(R^if_!\F\)</span> are mixed, the weight filtration, the local monodromy theorem and the hard
+Lefschetz theorem of [<a href="#bib-WeilII">4</a>], the rationality and the functional equation of zeta functions, or the
+semisimplicity of Frobenius.</p>
+<h2 id="s-2"><span class="n">2</span> The proof, its source and its length</h2>
+<p><strong>The source.</strong>
+The note [<a href="#bib-Alpoge">1</a>] of L. Alpöge mentions a proof of the theorems of Weil and Deligne that uses only a sign,
+based on an identity <span class="math inline">\(qN=M^k+R\)</span>, and sketches it in a footnote [<a href="#bib-Alpoge">1</a>, pp. 2–3, footnote 3]. In the sketch <span class="math inline">\(N\)</span>
+is a weighted count of the zeros of the form <span class="math inline">\(x_1x_2+\dots+x_{k-1}x_k\)</span>, written as a sum over additive characters, and
+<span class="math inline">\(M^k\)</span> is the term of the trivial character. An argument with a hyperplane section gives the contribution of middle
+cohomology a definite sign, one degree away from that of <span class="math inline">\(M^k\)</span>. The remainder <span class="math inline">\(R\)</span> has square-root size, by Parseval’s
+identity applied <span class="math inline">\(k\)</span> times. Because of the sign, the inverse roots cannot cancel one another, so the bound for <span class="math inline">\(R\)</span> is
+a bound for each of them. In higher dimension vectors replace the scalars <span class="math inline">\(x_i\)</span>.</p>
+<p>The present note writes this argument out in full. Its ideas are those of the sketch. What is supplied here is the
+detail: the reduction to the lowest cohomology group of a smooth affine variety, a finite map to affine space that
+turns the count into the character sum, the weak Lefschetz theorem that provides the sign, and the passage to all
+degrees.</p>
+<p><strong>An exposition.</strong>
+D. Zhang has written an exposition of this proof, dated 22 November 2026, for a lisse sheaf on the affine line
+[<a href="#bib-Zhang">18</a>]. In that case the auxiliary choices of the general argument disappear, and Zhang organizes the
+cohomological half of the proof around a single cohomology group (Remark <a class="ref" href="#remark-10">10</a>). His note lists no error
+in the first version of the present text; it describes that version as not well polished. The present version
+follows his presentation in three places. The lemma on power sums is stated for one space, and the passage to
+<span class="math inline">\(k\)</span>-th roots is made where it is used, in the proof of Theorem <a class="ref" href="#WB-0001.010">9</a> [<a href="#bib-Zhang">18</a>, Lemma 2.1, and the deduction
+of Theorem 1.1 from Proposition 1.5]. The weak Lefschetz property has a name and one definition
+(Section <a class="ref" href="#s-5">5</a>; compare [<a href="#bib-Zhang">18</a>, Definition 2.3]). And the sketch below begins with the affine
+line. Two of his remarks are recalled at their places: on the form of the equation, after
+Lemma <a class="ref" href="#WB-0001.005">3</a>, and on the single cohomology group, in Remark <a class="ref" href="#remark-10">10</a>. For an open subscheme
+of the affine line, Zhang reduces to the affine line itself by Abhyankar’s finite étale map
+<span class="math inline">\(t\mapsto t+h(t)^{-q}\)</span> [<a href="#bib-Zhang">18</a>, Remark 1.2]. In the present note the finite map <span class="math inline">\(\pi\)</span> of
+Section <a class="ref" href="#s-7">7</a> plays this role; it need not be étale, because only trace functions are pushed forward
+along it. Zhang describes the present note as a direct proof of Deligne’s general theorem [<a href="#bib-Zhang">18</a>, Remark 1.3].
+Its exact scope is that of Section 1: the bound for absolute values is proved, and the other assertion of that
+theorem, that the sheaves <span class="math inline">\(R^if_!\F\)</span> are mixed, is not.</p>
+<p><strong>The length.</strong>
+The proof is short, and we say in what sense. We take for granted the formalism of <span class="math inline">\(\ell\)</span>-adic cohomology as it stood
+before [<a href="#bib-WeilI">3</a>]: the trace formula, the Künneth formula, Poincaré duality, the vanishing of the cohomology of
+an affine scheme above its dimension, and the exact sequence attached to an open subscheme and its complement. We
+also take for granted one theorem of a less elementary kind: for a generic hyperplane section <span class="math inline">\(Y\)</span> of a smooth
+affine variety <span class="math inline">\(Z\)</span>, and a lisse sheaf on <span class="math inline">\(Z\)</span>, restriction from <span class="math inline">\(Z\)</span> to <span class="math inline">\(Y\)</span> is bijective on cohomology below the
+dimension of <span class="math inline">\(Y\)</span> and injective in that degree. The proof of it that we use is Deligne’s, printed in the appendix of
+[<a href="#bib-KatzACT">6</a>]. It is a few pages long and rests on his generic base change theorem and on Artin’s vanishing theorem;
+Section <a class="ref" href="#s-6">6</a> recalls it. With these inputs, the proof of Theorem <a class="ref" href="#WB-0001.003">1</a> occupies
+Sections <a class="ref" href="#s-3">3</a> to <a class="ref" href="#s-8">8</a>, six pages, and its only estimate is the Cauchy–Schwarz
+inequality, applied to a character sum over a finite field (Lemma <a class="ref" href="#WB-0001.005">3</a>).</p>
+<p>For comparison, [<a href="#bib-WeilI">3</a>] uses the same formalism together with the theory of Lefschetz pencils, a theorem of
+Kazhdan and Margulis on their monodromy, and Rankin’s method. In [<a href="#bib-WeilII">4</a>] the general statement is reduced to
+the case of curves, which is proved by a study of monodromy and by the method of Hadamard and de la
+Vallée-Poussin. None of these enters below. Laumon [<a href="#bib-Laumon">10</a>] gave another proof of the main theorem of
+[<a href="#bib-WeilII">4</a>], by the <span class="math inline">\(\ell\)</span>-adic Fourier transform, and Kedlaya [<a href="#bib-Kedlaya">8</a>] carried that proof over to <span class="math inline">\(p\)</span>-adic
+cohomology. Katz gave a variant of Laumon’s proof for curves that uses Larsen’s alternative [<a href="#bib-KatzLectures">7</a>]; we
+take this description from [<a href="#bib-Zhang">18</a>, Remark 1.4], which also observes that all these proofs pass through tensor
+powers, as the present one does.</p>
+<p>For curves, the estimate for the number of points has an elementary proof, by the method of Stepanov
+[<a href="#bib-Bombieri">2</a>]. Scholl [<a href="#bib-Scholl">11</a>] reduced the Riemann hypothesis for smooth projective varieties to the case of
+hypersurfaces, and remarked that an elementary proof of the point-count estimate for hypersurfaces, in the manner of
+Stepanov, would be of great interest. The proof below is not of that kind. Its estimate is elementary, but it
+concerns one explicit hypersurface in a power of the variety, and the passage from that estimate to the eigenvalues
+uses cohomology throughout.</p>
+<p><strong>The idea, on the affine line.</strong>
+The case of a lisse sheaf <span class="math inline">\(\F\)</span> on the affine line <span class="math inline">\(\A^1\)</span> over <span class="math inline">\(\Fq\)</span>, with weights at most <span class="math inline">\(w\)</span>, already contains the
+whole idea; it is the case treated in [<a href="#bib-Zhang">18</a>]. The group to be bounded is <span class="math inline">\(V=H^1_c(\A^1,\F)\)</span>. For a finite
+extension of <span class="math inline">\(\Fq\)</span> with <span class="math inline">\(Q\)</span> elements, write <span class="math inline">\(t(x)\)</span> for the trace of Frobenius on the stalk of <span class="math inline">\(\F\)</span> at a point <span class="math inline">\(x\)</span>
+of <span class="math inline">\(\A^1\)</span> with values in that extension, so that <span class="math inline">\(|t(x)|\)</span> is at most a constant times <span class="math inline">\(Q^{w/2}\)</span>. The trace formula
+expresses <span class="math inline">\(\sum_xt(x)\)</span> through the traces of Frobenius on <span class="math inline">\(V\)</span> and on <span class="math inline">\(H^2_c(\A^1,\F)\)</span>, and the trivial estimate of
+this sum gives for <span class="math inline">\(V\)</span> only the weights at most <span class="math inline">\(w+2\)</span>. To gain one, a sum has to be shown to cancel, and the sum
+<span class="math inline">\(\sum_xt(x)\)</span> itself offers no hold.</p>
+<p>The way out is to compare two counts on the <span class="math inline">\(k\)</span>-fold product <span class="math inline">\(\A^k\)</span>, for large <span class="math inline">\(k\)</span>. Let <span class="math inline">\(Y\subset\A^k\)</span> be the
+hypersurface
+<span class="math display">\[x_1x_2+x_2x_3+\dots+x_{k-1}x_k+a_1x_1+\dots+a_kx_k+c=0,\]</span>
+and put <span class="math inline">\(M=\sum_xt(x)\)</span> and <span class="math inline">\(N=\sum_{x\in Y}t(x_1)\cdots t(x_k)\)</span>, the sums running over the points with values in
+the field with <span class="math inline">\(Q\)</span> elements. A hypersurface in general position should carry one <span class="math inline">\(Q\)</span>-th of the total <span class="math inline">\(M^k\)</span>, so we
+put <span class="math inline">\(R=QN-M^k\)</span> and call it the remainder. The proof has two halves.</p>
+<p><em>The sign.</em> For generic coefficients <span class="math inline">\(a_1,\dots,a_k\)</span> and <span class="math inline">\(c\)</span> the hypersurface <span class="math inline">\(Y\)</span> is smooth and has the weak
+Lefschetz property: every compactly supported cohomology group of <span class="math inline">\(\A^k\)</span> above the lowest degree <span class="math inline">\(k\)</span> is the image,
+bijectively or surjectively, of a group of <span class="math inline">\(Y\)</span> (Lemma <a class="ref" href="#WB-0001.009">8</a>). Written with the trace formula, <span class="math inline">\(R\)</span> is an
+alternating sum over the groups of <span class="math inline">\(\A^k\)</span> and of <span class="math inline">\(Y\)</span>, and along these maps the terms cancel in pairs. Two terms
+survive. One is the lowest group of <span class="math inline">\(\A^k\)</span>, which by the Künneth formula is <span class="math inline">\(V^{\otimes k}\)</span>. The other is the
+kernel <span class="math inline">\(K\)</span> of the map out of the lowest group of <span class="math inline">\(Y\)</span>. The first sits in degree <span class="math inline">\(k\)</span> and is subtracted; the second
+sits in degree <span class="math inline">\(k-1\)</span> and is added; so they enter <span class="math inline">\(R\)</span> with the same sign (Proposition <a class="ref" href="#WB-0001.006">4</a>). Up to
+that one sign, <span class="math inline">\(R\)</span> is therefore the trace of Frobenius on an actual vector space, the sum of <span class="math inline">\(V^{\otimes k}\)</span> and
+<span class="math inline">\(K\)</span>, and not a difference of two traces. This matters because of an elementary fact about power sums
+(Lemma <a class="ref" href="#WB-0001.004">2</a>): if the traces of the powers of an automorphism are at most <span class="math inline">\(C\,B^n\)</span> in absolute value,
+then every one of its eigenvalues has absolute value at most <span class="math inline">\(B\)</span>. For a difference of two traces this is false,
+since eigenvalues can cancel (Remark <a class="ref" href="#remark-11">11</a>).</p>
+<p><em>The estimate.</em> Detecting the equation of <span class="math inline">\(Y\)</span> by additive characters writes <span class="math inline">\(QN\)</span> as a sum over the characters
+<span class="math inline">\(\psi(h\,\cdot)\)</span> of the field. The term with <span class="math inline">\(h=0\)</span> is exactly <span class="math inline">\(M^k\)</span>, so <span class="math inline">\(R\)</span> is the sum of the other terms. For
+<span class="math inline">\(h\ne0\)</span> the term is
+<span class="math display">\[\psi(hc)\sum_{x}t_1(x_1)\cdots t_k(x_k)\,\psi\bigl(h(x_1x_2+\dots+x_{k-1}x_k)\bigr),\qquad
+t_i(x)=t(x)\,\psi(ha_ix).\]</span>
+It is a product of <span class="math inline">\(k-1\)</span> Fourier transforms on the field, interlaced with the multiplications by the functions
+<span class="math inline">\(t_i\)</span>. A Fourier transform is <span class="math inline">\(Q^{1/2}\)</span> times a unitary operator, which is Parseval’s identity, and the
+multiplications are bounded by a constant times <span class="math inline">\(Q^{w/2}\)</span>. So each term is at most a constant to the power <span class="math inline">\(k\)</span>,
+times <span class="math inline">\(Q^{kw/2}\,Q^{(k+1)/2}\)</span> (Lemma <a class="ref" href="#WB-0001.005">3</a>), and <span class="math inline">\(|R|\)</span> is at most a constant to the power <span class="math inline">\(k\)</span>, times
+<span class="math inline">\(Q^{k(w+1)/2}\)</span>, times <span class="math inline">\(Q^{3/2}\)</span>. This is square-root size, up to the factor <span class="math inline">\(Q^{3/2}\)</span>, which does not depend on <span class="math inline">\(k\)</span>.</p>
+<p>Putting the two halves together, every eigenvalue of Frobenius on <span class="math inline">\(V^{\otimes k}\)</span>, in particular <span class="math inline">\(\alpha^k\)</span> for an
+eigenvalue <span class="math inline">\(\alpha\)</span> on <span class="math inline">\(V\)</span>, has absolute value at most <span class="math inline">\(q^{k(w+1)/2+3/2}\)</span>. Taking <span class="math inline">\(k\)</span>-th roots gives
+<span class="math inline">\(|\alpha|\le q^{(w+1)/2}\cdot q^{3/(2k)}\)</span>, and letting <span class="math inline">\(k\)</span> grow removes the loss. This last step is known as the
+tensor power trick.</p>
+<p><strong>In general.</strong>
+Three things are added to the case of the affine line. First, for a smooth affine scheme <span class="math inline">\(U\)</span> of pure dimension
+<span class="math inline">\(d\)</span> and a lisse sheaf <span class="math inline">\(\F\)</span> on <span class="math inline">\(U\)</span>, the same argument bounds the lowest group <span class="math inline">\(H^d_c(U,\F)\)</span>
+(Theorem <a class="ref" href="#WB-0001.010">9</a>). One chooses a finite map <span class="math inline">\(\pi\)</span> from <span class="math inline">\(U\)</span> to the affine space <span class="math inline">\(\A^d\)</span> and a nondegenerate
+bilinear form <span class="math inline">\(b\)</span> on <span class="math inline">\(\A^d\)</span>, and takes for <span class="math inline">\(Y\subset U^k\)</span> the hypersurface
+<span class="math display">\[\sum_{i=1}^{k-1}b\bigl(\pi(u_i),\pi(u_{i+1})\bigr)+\sum_{i=1}^kg_i(u_i)+c=0,\]</span>
+where each <span class="math inline">\(g_i\)</span> is a linear combination of coordinates of <span class="math inline">\(U\)</span>. Consecutive factors are coupled through <span class="math inline">\(b\)</span>, and
+there is no other coupling. Collecting the points of <span class="math inline">\(U\)</span> according to their images under <span class="math inline">\(\pi\)</span> turns the terms with
+<span class="math inline">\(h\ne0\)</span> into sums of the same kind on <span class="math inline">\(\A^d\)</span>, and the loss becomes <span class="math inline">\(Q^{d/2+1}\)</span>. That such a <span class="math inline">\(Y\)</span> can be chosen with
+the weak Lefschetz property is not obvious, because the bilinear part of its equation is fixed in advance. But <span class="math inline">\(Y\)</span>
+is a hyperplane section of <span class="math inline">\(U^k\)</span> for the embedding given by the coordinates together with the fixed bilinear
+expression, and a generic hyperplane whose coefficient on that expression is <span class="math inline">\(1\)</span> will do (Lemma <a class="ref" href="#WB-0001.009">8</a>).
+Secondly, the groups <span class="math inline">\(H^i_c(U,\F)\)</span> with <span class="math inline">\(i&gt;d\)</span> are images of groups of a hyperplane section of <span class="math inline">\(U\)</span>, of smaller
+dimension, again by the weak Lefschetz theorem; with the first point this gives part (a) for <span class="math inline">\(U\)</span> and <span class="math inline">\(\F\)</span>, by
+induction on <span class="math inline">\(d\)</span>. Thirdly, for general <span class="math inline">\(X\)</span> and <span class="math inline">\(\F\)</span> one cuts <span class="math inline">\(X\)</span> into pieces and uses induction on the dimension
+(Section <a class="ref" href="#s-8">8</a>). Part (b) follows from part (a) by Poincaré duality.</p>
+<h2 id="s-3"><span class="n">3</span> Power sums of an actual module</h2>
+<p>Let <span class="math inline">\(W\)</span> be a finite-dimensional vector space over <span class="math inline">\(\Ql\)</span> with an automorphism <span class="math inline">\(\Phi\)</span>. Then
+<span class="math inline">\(\Tr(\Phi^n\mid W)=\sum_jm_j\lambda_j^n\)</span>, where the <span class="math inline">\(\lambda_j\)</span> are the distinct eigenvalues of <span class="math inline">\(\Phi\)</span> and the
+<span class="math inline">\(m_j\ge1\)</span> their algebraic multiplicities. The next lemma is the form in which we use the positivity of the <span class="math inline">\(m_j\)</span>.</p>
+<article class="stmt lemma" id="WB-0001.004"><p class="sh"><a class="num" href="#WB-0001.004">Lemma 2</a>. <a class="tag" href="../../t/WB-0001.004/index.html" title="permanent address of this statement">WB-0001.004</a></p><div class="st it"><p>Let <span class="math inline">\(W\)</span> be a finite-dimensional <span class="math inline">\(\Ql\)</span>-vector space with an automorphism <span class="math inline">\(\Phi\)</span>, and let <span class="math inline">\(C&gt;0\)</span> and <span class="math inline">\(B&gt;0\)</span> be real
+numbers such that
+<span class="math display">\[|\iota\Tr(\Phi^n\mid W)|\le C\,B^n\qquad\text{for all }n\ge1.\]</span>
+Then every eigenvalue <span class="math inline">\(\mu\)</span> of <span class="math inline">\(\Phi\)</span> satisfies <span class="math inline">\(|\iota\mu|\le B\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0001.010">Theorem 9</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(\mu_1,\dots,\mu_s\)</span> be the images under <span class="math inline">\(\iota\)</span> of the distinct eigenvalues of <span class="math inline">\(\Phi\)</span>, and <span class="math inline">\(m_1,\dots,m_s\ge1\)</span>
+their multiplicities, so that <span class="math inline">\(\iota\Tr(\Phi^n\mid W)=\sum_jm_j\mu_j^n\)</span> for all <span class="math inline">\(n\ge1\)</span>. The <span class="math inline">\(\mu_j\)</span> are distinct,
+because <span class="math inline">\(\iota\)</span> is injective, and nonzero. By the hypothesis, the power series
+<span class="math inline">\(\sum_{n\ge1}\iota\Tr(\Phi^n\mid W)\,z^n\)</span> converges in the disc <span class="math inline">\(|z|&lt;1/B\)</span>. Near <span class="math inline">\(z=0\)</span> it is equal to the rational
+function <span class="math inline">\(\sum_jm_j\mu_jz/(1-\mu_jz)\)</span>. Since the <span class="math inline">\(\mu_j\)</span> are distinct and no <span class="math inline">\(m_j\)</span> is zero, this rational function
+has a pole at each of the points <span class="math inline">\(1/\mu_j\)</span>. It agrees on the disc with a holomorphic function, so none of these
+points lies in the disc. Hence <span class="math inline">\(|\mu_j|\le B\)</span> for every <span class="math inline">\(j\)</span>.</p>
+<p class="qed">□</p></div>
+<p>The lemma will be applied, for each <span class="math inline">\(k\)</span>, to a space of the form <span class="math inline">\(W=V^{\otimes k}\oplus K\)</span>, with <span class="math inline">\(\Phi\)</span> a power of
+Frobenius. If <span class="math inline">\(v\ne0\)</span> and <span class="math inline">\(Fv=\alpha v\)</span> on <span class="math inline">\(V\)</span>, then <span class="math inline">\(v\otimes\dots\otimes v\)</span> is an eigenvector on <span class="math inline">\(V^{\otimes k}\)</span>
+with eigenvalue <span class="math inline">\(\alpha^k\)</span>, so a bound for the eigenvalues on <span class="math inline">\(W\)</span> is a bound for <span class="math inline">\(\alpha^k\)</span>. The lemma is false for
+a difference of two traces: the coefficients <span class="math inline">\(m_j\)</span> can then be negative or zero, and eigenvalues can cancel
+(Remark <a class="ref" href="#remark-11">11</a>).</p>
+<h2 id="s-4"><span class="n">4</span> A character sum along a path</h2>
+<p>The estimate of this note is the following. The sum runs over <span class="math inline">\(k\)</span> points of a finite vector space; each point is
+weighted by an arbitrary bounded function, and the phase couples only consecutive points.</p>
+<article class="stmt lemma" id="WB-0001.005"><p class="sh"><a class="num" href="#WB-0001.005">Lemma 3</a>. <a class="tag" href="../../t/WB-0001.005/index.html" title="permanent address of this statement">WB-0001.005</a></p><div class="st it"><p>Let <span class="math inline">\(E\)</span> be a finite field with <span class="math inline">\(Q\)</span> elements, <span class="math inline">\(\psi\)</span> a nontrivial additive character of <span class="math inline">\(E\)</span>, <span class="math inline">\(d\ge1\)</span>, <span class="math inline">\(A=E^d\)</span> and
+<span class="math inline">\(k\ge2\)</span>. Let <span class="math inline">\(b_1,\dots,b_{k-1}\)</span> be nondegenerate bilinear forms on <span class="math inline">\(A\)</span> with values in <span class="math inline">\(E\)</span>, and let
+<span class="math inline">\(t_1,\dots,t_k:A\to\mathbf C\)</span> be functions with <span class="math inline">\(|t_i(x)|\le T\)</span> for all <span class="math inline">\(i\)</span> and <span class="math inline">\(x\)</span>. Then for every <span class="math inline">\(h\in E^\times\)</span>
+and <span class="math inline">\(c\in E\)</span>
+<span class="math display">\[\Bigl|\sum_{x\in A^k}t_1(x_1)\cdots t_k(x_k)\,\psi\Bigl(h\Bigl(\sum_{i=1}^{k-1}b_i(x_i,x_{i+1})+c\Bigr)\Bigr)\Bigr|
+\le T^kQ^{d(k+1)/2}.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0001.010">Theorem 9</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+For <span class="math inline">\(i&lt;k\)</span> let <span class="math inline">\(K_i\)</span> be the matrix with rows and columns indexed by <span class="math inline">\(A\)</span> and entries <span class="math inline">\(K_i(x,y)=\psi(h\,b_i(x,y))\)</span>. The
+entry of <span class="math inline">\(K_iK_i^*\)</span> at <span class="math inline">\((x,x')\)</span> is <span class="math inline">\(\sum_{y\in A}\psi\bigl(h\,b_i(x-x',y)\bigr)\)</span>. If <span class="math inline">\(x\ne x'\)</span>, the map
+<span class="math inline">\(y\mapsto h\,b_i(x-x',y)\)</span> is a nonzero linear form on <span class="math inline">\(A\)</span>, because <span class="math inline">\(b_i\)</span> is nondegenerate and <span class="math inline">\(h\ne0\)</span>, and the sum
+of a nontrivial character over <span class="math inline">\(A\)</span> is zero. If <span class="math inline">\(x=x'\)</span> the sum is <span class="math inline">\(Q^d\)</span>. So <span class="math inline">\(K_iK_i^*=Q^d\)</span>, and <span class="math inline">\(K_i\)</span> is <span class="math inline">\(Q^{d/2}\)</span>
+times a unitary matrix. Let <span class="math inline">\(D_i\)</span> be the diagonal matrix with entries <span class="math inline">\(t_i(x)\)</span>; its norm is at most <span class="math inline">\(T\)</span>. Regard
+<span class="math inline">\(t_1\)</span> and <span class="math inline">\(t_k\)</span> as vectors; their norms are at most <span class="math inline">\(TQ^{d/2}\)</span>. The sum in the lemma equals
+<span class="math inline">\(\psi(hc)\,t_1^{\mathsf T}K_1D_2K_2\cdots D_{k-1}K_{k-1}t_k\)</span>, and by the Cauchy–Schwarz inequality its absolute value
+is at most
+<span class="math display">\[\|t_1\|\,\|t_k\|\,\prod_{i=1}^{k-1}\|K_i\|\,\prod_{i=2}^{k-1}\|D_i\|\le(TQ^{d/2})^2\,Q^{d(k-1)/2}\,T^{k-2}
+=T^kQ^{d(k+1)/2}.\]</span></p>
+<p class="qed">□</p></div>
+<p>The trivial bound for the sum is <span class="math inline">\(T^kQ^{dk}\)</span>. The lemma gains a factor <span class="math inline">\(Q^{d/2}\)</span> for each of the <span class="math inline">\(k-1\)</span> couplings.
+For <span class="math inline">\(k=2\)</span> and <span class="math inline">\(d=1\)</span> it is the form over a finite field of Vinogradov’s bilinear estimate, as Zhang remarks
+[<a href="#bib-Zhang">18</a>, Remark 2.7]. He also observes there that the path matters. If the <span class="math inline">\(k\)</span> points were coupled in <span class="math inline">\(k/2\)</span>
+disjoint pairs, by the phase <span class="math inline">\(b(x_1,x_2)+b(x_3,x_4)+\cdots\)</span>, the sum would be a product of <span class="math inline">\(k/2\)</span> sums of the case
+<span class="math inline">\(k=2\)</span>, and the gain would be only <span class="math inline">\(Q^{dk/4}\)</span>. Along the path the gain is <span class="math inline">\(Q^{d(k-1)/2}\)</span>, which is what
+Section <a class="ref" href="#s-7">7</a> needs, up to a factor that does not depend on <span class="math inline">\(k\)</span>.</p>
+<h2 id="s-5"><span class="n">5</span> The remainder of a point count</h2>
+<p>We recall what duality gives. Let <span class="math inline">\(Z\)</span> be a smooth scheme of pure dimension <span class="math inline">\(m\)</span> over a finite field <span class="math inline">\(\mathbf F_r\)</span> and
+<span class="math inline">\(\G\)</span> a lisse <span class="math inline">\(\Ql\)</span>-sheaf on <span class="math inline">\(Z\)</span>. Poincaré duality [<a href="#bib-SGA4">12</a>, XVIII, §3] is a perfect pairing, compatible with
+Frobenius, between <span class="math inline">\(H^i_c(Z,\G)\)</span> and <span class="math inline">\(H^{2m-i}(Z,\G^\vee)(m)\)</span>. Here <span class="math inline">\((m)\)</span> is the Tate twist; on a space twisted by
+<span class="math inline">\((-1)\)</span> the eigenvalues of Frobenius are multiplied by <span class="math inline">\(r\)</span>. If <span class="math inline">\(Z\)</span> is affine, then <span class="math inline">\(H^i(Z,\G^\vee)=0\)</span> for <span class="math inline">\(i&gt;m\)</span> by
+Artin’s theorem [<a href="#bib-SGA4">12</a>, XIV, 3.1], and therefore <span class="math inline">\(H^i_c(Z,\G)=0\)</span> for <span class="math inline">\(i&lt;m\)</span>. If <span class="math inline">\(Y\subset Z\)</span> is a smooth closed
+subscheme of pure dimension <span class="math inline">\(m-1\)</span>, we use duality on <span class="math inline">\(Z\)</span> and on <span class="math inline">\(Y\)</span>: the transpose of the restriction map
+<span class="math inline">\(H^a(Z,\G^\vee)\to H^a(Y,\G^\vee)\)</span> is a map
+<span class="math display">\[H^j_c(Y,\G)(-1)\longrightarrow H^{j+2}_c(Z,\G),\qquad j=2m-2-a,\]</span>
+compatible with Frobenius. We call it the <em>Gysin map</em>. It is bijective when the restriction map is bijective,
+and surjective when the restriction map is injective.</p>
+<p>We say that <span class="math inline">\(Y\)</span> has the <em>weak Lefschetz property</em> for <span class="math inline">\(\G\)</span> if, over <span class="math inline">\(\overline{\mathbf F}_r\)</span>, the restriction
+map <span class="math inline">\(H^a(Z,\G^\vee)\to H^a(Y,\G^\vee)\)</span> is bijective for <span class="math inline">\(a&lt;m-1\)</span> and injective for <span class="math inline">\(a=m-1\)</span>. Equivalently, the Gysin
+map <span class="math inline">\(H^j_c(Y,\G)(-1)\to H^{j+2}_c(Z,\G)\)</span> is bijective for <span class="math inline">\(j&gt;m-1\)</span> and surjective for <span class="math inline">\(j=m-1\)</span>. The empty subscheme
+is allowed, and the same definition is used over an algebraically closed field. The property is named for the
+sheaf whose compactly supported cohomology is studied, as in [<a href="#bib-Zhang">18</a>, Definition 2.3]; it is a condition on
+the cohomology of the dual sheaf.</p>
+<article class="stmt proposition" id="WB-0001.006"><p class="sh"><a class="num" href="#WB-0001.006">Proposition 4</a>. <a class="tag" href="../../t/WB-0001.006/index.html" title="permanent address of this statement">WB-0001.006</a></p><div class="st it"><p>Let <span class="math inline">\(U\)</span> be a smooth affine scheme of pure dimension <span class="math inline">\(d\ge1\)</span> over a finite field <span class="math inline">\(\mathbf F_r\)</span>, and <span class="math inline">\(\F\)</span> a lisse
+<span class="math inline">\(\Ql\)</span>-sheaf on <span class="math inline">\(U\)</span>. Let <span class="math inline">\(k\ge1\)</span>, <span class="math inline">\(X=U^k\)</span>, <span class="math inline">\(D=kd\)</span> and <span class="math inline">\(\F_k=\F\boxtimes\dots\boxtimes\F\)</span> on <span class="math inline">\(X\)</span>. Let <span class="math inline">\(Y\subset X\)</span> be a
+smooth closed subscheme of pure dimension <span class="math inline">\(D-1\)</span>, possibly empty, defined over <span class="math inline">\(\mathbf F_r\)</span>, with the weak Lefschetz
+property for <span class="math inline">\(\F_k\)</span>: over <span class="math inline">\(\overline{\mathbf F}_r\)</span> the restriction map
+<span class="math display">\[H^a(X,\F_k^\vee)\longrightarrow H^a(Y,\F_k^\vee)\]</span>
+is an isomorphism for <span class="math inline">\(a&lt;D-1\)</span> and injective for <span class="math inline">\(a=D-1\)</span>. For <span class="math inline">\(n\ge1\)</span> let <span class="math inline">\(M_n\)</span> be the sum of the traces
+<span class="math inline">\(\Tr(F_{u,n}\mid\F_{\bar u})\)</span> over <span class="math inline">\(u\in U(\mathbf F_{r^n})\)</span>, let <span class="math inline">\(N_n\)</span> be the corresponding sum for <span class="math inline">\(\F_k\)</span> over
+<span class="math inline">\(Y(\mathbf F_{r^n})\)</span>, and put <span class="math inline">\(R_n=r^nN_n-M_n^k\)</span>. Let <span class="math inline">\(F\)</span> be the geometric Frobenius of <span class="math inline">\(\mathbf F_r\)</span>, and let <span class="math inline">\(K\)</span> be
+the kernel of the Gysin map <span class="math inline">\(H^{D-1}_c(Y,\F_k)(-1)\to H^{D+1}_c(X,\F_k)\)</span>. Then for all <span class="math inline">\(n\ge1\)</span>
+<span class="math display">\[(-1)^{D-1}R_n=\Tr\bigl(F^n\mid H^d_c(U,\F)^{\otimes k}\bigr)+\Tr\bigl(F^n\mid K\bigr).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0001.010">Theorem 9</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The schemes <span class="math inline">\(U\)</span>, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are smooth and affine, of pure dimensions <span class="math inline">\(d\)</span>, <span class="math inline">\(D\)</span> and <span class="math inline">\(D-1\)</span>. By what was recalled, the
+groups <span class="math inline">\(H^j_c(U,\F)\)</span> vanish for <span class="math inline">\(j&lt;d\)</span>, the groups <span class="math inline">\(H^j_c(X,\F_k)\)</span> for <span class="math inline">\(j&lt;D\)</span>, and the groups <span class="math inline">\(H^j_c(Y,\F_k)\)</span> for
+<span class="math inline">\(j&lt;D-1\)</span>. The hypothesis on restriction says that the Gysin map <span class="math inline">\(H^j_c(Y,\F_k)(-1)\to H^{j+2}_c(X,\F_k)\)</span> is an
+isomorphism for <span class="math inline">\(j&gt;D-1\)</span> and surjective for <span class="math inline">\(j=D-1\)</span>.</p>
+<p>The stalk of <span class="math inline">\(\F_k\)</span> at a point <span class="math inline">\((u_1,\dots,u_k)\)</span> is the tensor product of the stalks of <span class="math inline">\(\F\)</span> at the <span class="math inline">\(u_i\)</span>, so the
+sum of the traces of <span class="math inline">\(\F_k\)</span> over <span class="math inline">\(X(\mathbf F_{r^n})=U(\mathbf F_{r^n})^k\)</span> is <span class="math inline">\(M_n^k\)</span>. By the trace formula
+[<a href="#bib-SGA4h">13</a>, Rapport, Théorème 3.2], applied on <span class="math inline">\(X\)</span> and on <span class="math inline">\(Y\)</span>,
+<span class="math display">\[\begin{align*}
+M_n^k&amp;=\sum_{b\ge0}(-1)^{D+b}\,\Tr\bigl(F^n\mid H^{D+b}_c(X,\F_k)\bigr),\\
+r^nN_n&amp;=\sum_{a\ge0}(-1)^{D-1+a}\,\Tr\bigl(F^n\mid H^{D-1+a}_c(Y,\F_k)(-1)\bigr).\end{align*}\]</span>
+Therefore, in <span class="math inline">\((-1)^{D-1}R_n\)</span>, the trace on <span class="math inline">\(H^{D-1+a}_c(Y,\F_k)(-1)\)</span> enters with the sign <span class="math inline">\((-1)^a\)</span> and the
+trace on <span class="math inline">\(H^{D+b}_c(X,\F_k)\)</span> with the sign <span class="math inline">\((-1)^b\)</span>. For <span class="math inline">\(a\ge1\)</span> the Gysin map identifies <span class="math inline">\(H^{D-1+a}_c(Y,\F_k)(-1)\)</span>
+with <span class="math inline">\(H^{D+1+a}_c(X,\F_k)\)</span>, which enters with the opposite sign, and the two traces cancel. Three terms remain: the
+trace on <span class="math inline">\(H^{D-1}_c(Y,\F_k)(-1)\)</span>, minus the trace on <span class="math inline">\(H^{D+1}_c(X,\F_k)\)</span>, plus the trace on <span class="math inline">\(H^D_c(X,\F_k)\)</span>. The
+second space is the quotient of the first by <span class="math inline">\(K\)</span>, so the first two terms together are the trace on <span class="math inline">\(K\)</span>. Finally, by
+the Künneth formula [<a href="#bib-SGA4">12</a>, XVII, 5.4.3] the group <span class="math inline">\(H^D_c(X,\F_k)\)</span> is the sum of the tensor products
+<span class="math inline">\(H^{j_1}_c(U,\F)\otimes\dots\otimes H^{j_k}_c(U,\F)\)</span> with <span class="math inline">\(j_1+\dots+j_k=D\)</span>. Since the factors vanish for <span class="math inline">\(j_i&lt;d\)</span>,
+only <span class="math inline">\(j_1=\dots=j_k=d\)</span> contributes, and <span class="math inline">\(H^D_c(X,\F_k)=H^d_c(U,\F)^{\otimes k}\)</span>.</p>
+<p class="qed">□</p></div>
+<p>Nothing is assumed about the higher cohomology groups of <span class="math inline">\(U\)</span> or of <span class="math inline">\(Y\)</span>: they cancel through actual isomorphisms, and
+the surjection at the border leaves an actual kernel. The two spaces of the proposition are the two steps of a
+filtration of one cohomology group (Remark <a class="ref" href="#remark-10">10</a>).</p>
+<article class="stmt example" id="WB-0001.007"><p class="sh"><a class="num" href="#WB-0001.007">Example 5</a>. <a class="tag" href="../../t/WB-0001.007/index.html" title="permanent address of this statement">WB-0001.007</a></p><div class="st"><p>Let <span class="math inline">\(U=\A^1\)</span>, <span class="math inline">\(\F=\Ql\)</span> and <span class="math inline">\(k=2\)</span>, and let <span class="math inline">\(Y\subset\A^2\)</span> be the conic <span class="math inline">\(xy+ax+by+c=0\)</span> with <span class="math inline">\(ab\ne c\)</span>. It is
+isomorphic to the multiplicative group, so <span class="math inline">\(N_n=r^n-1\)</span>, while <span class="math inline">\(M_n=r^n\)</span>; hence <span class="math inline">\(R_n=-r^n\)</span> and
+<span class="math inline">\((-1)^{D-1}R_n=r^n\)</span>. On the other side <span class="math inline">\(H^1_c(\A^1,\Ql)=0\)</span>, and <span class="math inline">\(K=H^1_c(Y,\Ql)(-1)\)</span> has dimension one, with
+Frobenius acting by <span class="math inline">\(r\)</span>. The group <span class="math inline">\(H^2_c(Y,\Ql)(-1)\)</span> is identified with <span class="math inline">\(H^4_c(\A^2,\Ql)\)</span> and has cancelled.</p>
+</div></article>
+<article class="stmt remark" id="remark-6"><p class="sh"><a class="num" href="#remark-6">Remark 6</a>.</p><div class="st"><p>The space <span class="math inline">\(K\)</span> is the analogue, for compact supports on an affine variety, of the part of the cohomology of a
+hyperplane section that the Gysin map kills. In Grothendieck’s notes on the standard conjectures in the Montpellier
+archive this part is his <em>partie évanescente</em> <span class="math inline">\(E^{n-1}\)</span> (<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/16/#p40">cote 16, scan 40</a>; see the original scan
+[<a href="#bib-Archive16">16</a>] and the transcription [<a href="#bib-Archive">15</a>]). The comparison plays no role in the proof.</p>
+</div></article>
+<h2 id="s-6"><span class="n">6</span> Hypersurfaces with the weak Lefschetz property</h2>
+<article class="stmt theorem" id="WB-0001.008"><p class="sh"><a class="num" href="#WB-0001.008">Theorem 7</a> <span class="ttl">(Deligne; [<a href="#bib-KatzACT">6</a>, Appendix, A.5, with A.3 and A.4])</span>. <a class="tag" href="../../t/WB-0001.008/index.html" title="permanent address of this statement">WB-0001.008</a></p><div class="st it">
+<p>Let <span class="math inline">\(Z\)</span> be a separated scheme of finite type over an algebraically closed field of characteristic different from
+<span class="math inline">\(\ell\)</span>, let <span class="math inline">\(\varphi:Z\to\mathbf P^N\)</span> be a quasi-finite morphism, and let <span class="math inline">\(\mathcal K\)</span> be a perverse sheaf on <span class="math inline">\(Z\)</span>.
+Then there is a dense open set of hyperplanes <span class="math inline">\(H\subset\mathbf P^N\)</span> for which the restriction map
+<span class="math display">\[H^a(Z,\mathcal K)\longrightarrow H^a(\varphi^{-1}H,\mathcal K)\]</span>
+is an isomorphism for <span class="math inline">\(a&lt;-1\)</span> and injective for <span class="math inline">\(a=-1\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0001.009">Lemma 8</a></p></article>
+<p>Katz attributes this proof to Deligne [<a href="#bib-KatzACT">6</a>, p. 152]. It runs as follows. Let
+<span class="math inline">\(\alpha:Z\smallsetminus\varphi^{-1}H\to Z\)</span> be the inclusion. The assertion is equivalent to the vanishing of
+<span class="math inline">\(H^a(Z,\alpha_!\alpha^*\mathcal K)\)</span> for <span class="math inline">\(a&lt;0\)</span>. For generic <span class="math inline">\(H\)</span>, the generic base change theorem
+[<a href="#bib-SGA4h">13</a>, Théorèmes de finitude, 1.9], applied over the space of hyperplanes, identifies these groups with
+the compactly supported cohomology of the affine scheme <span class="math inline">\(\mathbf P^N\smallsetminus H\)</span> with coefficients in a direct
+image of <span class="math inline">\(\alpha^*\mathcal K\)</span>; duality and Artin’s theorem then give the vanishing. No weights occur. If <span class="math inline">\(Z\)</span> is
+smooth of pure dimension <span class="math inline">\(D\)</span> and <span class="math inline">\(\G\)</span> is a lisse sheaf on <span class="math inline">\(Z\)</span>, then <span class="math inline">\(\G^\vee[D]\)</span> is perverse, and the conclusion
+reads: the restriction map <span class="math inline">\(H^a(Z,\G^\vee)\to H^a(\varphi^{-1}H,\G^\vee)\)</span> is an isomorphism for <span class="math inline">\(a&lt;D-1\)</span> and
+injective for <span class="math inline">\(a=D-1\)</span>. When <span class="math inline">\(\varphi^{-1}H\)</span> is smooth, this is the weak Lefschetz property of
+<span class="math inline">\(\varphi^{-1}H\)</span> for <span class="math inline">\(\G\)</span>. For affine space, the dual form of this statement is [<a href="#bib-Zhang">18</a>, Theorem 2.4].</p>
+<p>We need this for hypersurfaces whose equation has a fixed part. Corollary 3.4.1 of [<a href="#bib-KatzACT">6</a>] states exactly that
+form, but it is deduced there from the main theorem of that article, whose proof is by the Fourier transform. The
+next lemma deduces it from Theorem <a class="ref" href="#WB-0001.008">7</a> instead, so that only the inputs named above are used. It also
+gives the smoothness of the hypersurface, which the trace formula on <span class="math inline">\(Y\)</span> and duality on <span class="math inline">\(Y\)</span> require and which does
+not follow from the weak Lefschetz theorem.</p>
+<article class="stmt lemma" id="WB-0001.009"><p class="sh"><a class="num" href="#WB-0001.009">Lemma 8</a>. <a class="tag" href="../../t/WB-0001.009/index.html" title="permanent address of this statement">WB-0001.009</a></p><div class="st it"><p>Let <span class="math inline">\(V\)</span> be a smooth affine scheme of pure dimension <span class="math inline">\(D\ge1\)</span> over <span class="math inline">\(\Fqb\)</span>, let <span class="math inline">\(y_1,\dots,y_M\)</span> be functions on <span class="math inline">\(V\)</span>
+such that <span class="math inline">\(\Gamma=(y_1,\dots,y_M):V\to\A^M\)</span> is a closed immersion, and let <span class="math inline">\(\G\)</span> be a lisse <span class="math inline">\(\Ql\)</span>-sheaf on <span class="math inline">\(V\)</span>.
+Consider the hypersurfaces
+<span class="math display">\[Y_{\lambda,\mu}=V\cap\Bigl(\,\sum_{m=1}^M\lambda_my_m+\mu=0\Bigr),\qquad\lambda\ne0.\]</span>
+For <span class="math inline">\((\lambda,\mu)\)</span> in a dense open subset of the space of all parameters, and also for <span class="math inline">\((\lambda,\mu)\)</span> in a dense
+open subset of the space of parameters with <span class="math inline">\(\lambda_M=1\)</span>, the scheme <span class="math inline">\(Y_{\lambda,\mu}\)</span> is smooth, of pure dimension
+<span class="math inline">\(D-1\)</span> or empty on each connected component of <span class="math inline">\(V\)</span>, and it has the weak Lefschetz property for <span class="math inline">\(\G\)</span>: the restriction
+map <span class="math inline">\(H^a(V,\G^\vee)\to H^a(Y_{\lambda,\mu},\G^\vee)\)</span> is an isomorphism for <span class="math inline">\(a&lt;D-1\)</span> and injective for <span class="math inline">\(a=D-1\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0001.008">Theorem 7</a>. <b>Used by:</b> <a href="#WB-0001.010">Theorem 9</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Regard <span class="math inline">\(\A^M\)</span> as the complement of the hyperplane at infinity in <span class="math inline">\(\mathbf P^M\)</span>. The hyperplanes of <span class="math inline">\(\mathbf P^M\)</span>
+other than the one at infinity are the zero sets of the equations <span class="math inline">\(\sum_m\lambda_my_m+\mu=0\)</span> with <span class="math inline">\(\lambda\ne0\)</span>, and
+the inverse image of such a hyperplane under <span class="math inline">\(\Gamma\)</span> is <span class="math inline">\(Y_{\lambda,\mu}\)</span>.</p>
+<p>The restriction property holds for a dense open set of hyperplanes by Theorem <a class="ref" href="#WB-0001.008">7</a>, applied to
+<span class="math inline">\(\varphi=\Gamma\)</span>, which is quasi-finite, and to the perverse sheaf <span class="math inline">\(\G^\vee[D]\)</span>.</p>
+<p>Smoothness holds for a dense open set of hyperplanes by a count of dimensions. Consider the pairs <span class="math inline">\((v,H)\)</span> of a point
+<span class="math inline">\(v\)</span> of <span class="math inline">\(V\)</span> and a hyperplane <span class="math inline">\(H\)</span> that contains the tangent space of <span class="math inline">\(\Gamma(V)\)</span> at <span class="math inline">\(\Gamma(v)\)</span>. Since <span class="math inline">\(\Gamma\)</span> is an
+immersion, this tangent space has dimension <span class="math inline">\(D\)</span>, and the hyperplanes containing it form a projective space of
+dimension <span class="math inline">\(M-D-1\)</span>. So the set of such pairs has dimension at most <span class="math inline">\(D+(M-D-1)=M-1\)</span>, and its image in the space of
+hyperplanes, which has dimension <span class="math inline">\(M\)</span>, is not dense. If <span class="math inline">\(H\)</span> lies outside the closure of this image, the equation of
+<span class="math inline">\(H\)</span> restricts to a nonzero linear form on the tangent space of <span class="math inline">\(V\)</span> at each point of <span class="math inline">\(\Gamma^{-1}H\)</span>, so
+<span class="math inline">\(\Gamma^{-1}H\)</span> is smooth, and of pure dimension <span class="math inline">\(D-1\)</span> or empty on each component of <span class="math inline">\(V\)</span>. This argument is valid in
+every characteristic, because <span class="math inline">\(\Gamma\)</span> is an immersion; compare [<a href="#bib-Jouanolou">5</a>, I.6.10].</p>
+<p>The hyperplanes with both properties form a dense open subset of the space of all hyperplanes. It meets the open
+subset <span class="math inline">\(\lambda_M\ne0\)</span> in a dense open subset, and on that subset we may scale the equation so that <span class="math inline">\(\lambda_M=1\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> The lowest degree of a smooth affine variety</h2>
+<article class="stmt theorem" id="WB-0001.010"><p class="sh"><a class="num" href="#WB-0001.010">Theorem 9</a>. <a class="tag" href="../../t/WB-0001.010/index.html" title="permanent address of this statement">WB-0001.010</a></p><div class="st it"><p>Let <span class="math inline">\(U\)</span> be a smooth affine scheme of pure dimension <span class="math inline">\(d\ge1\)</span> over <span class="math inline">\(\Fq\)</span> and <span class="math inline">\(\F\)</span> a lisse <span class="math inline">\(\Ql\)</span>-sheaf on <span class="math inline">\(U\)</span>. Suppose
+that there are a constant <span class="math inline">\(C&gt;0\)</span> and a real number <span class="math inline">\(w\)</span> with
+<span class="math display">\[|\iota\Tr(F_{u,n}\mid\F_{\bar u})|\le C\,q^{nw/2}\qquad\text{for all }n\ge1\text{ and }u\in U(\mathbf F_{q^n}).\]</span>
+Then every eigenvalue of <span class="math inline">\(F\)</span> on <span class="math inline">\(H^d_c(U,\F)\)</span> has absolute value at most <span class="math inline">\(q^{(w+d)/2}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0001.009">Lemma 8</a>, <a href="#WB-0001.006">Proposition 4</a>, <a href="#WB-0001.005">Lemma 3</a>, <a href="#WB-0001.004">Lemma 2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+<em>Choices.</em> By Noether normalization [<a href="#bib-Stacks">14</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00OY">00OY</a>] there is a finite morphism <span class="math inline">\(\pi:U\to\A^d\)</span> over
+<span class="math inline">\(\Fq\)</span>. Let <span class="math inline">\(B\)</span> be the number of elements in a set of generators of the coordinate ring <span class="math inline">\(\mathcal O(U)\)</span> as a module
+over that of <span class="math inline">\(\A^d\)</span>. Over any field, each fibre of <span class="math inline">\(\pi\)</span> is the spectrum of an algebra of dimension at most <span class="math inline">\(B\)</span>, so
+it has at most <span class="math inline">\(B\)</span> rational points. Choose generators <span class="math inline">\(z_1,\dots,z_s\)</span> of <span class="math inline">\(\mathcal O(U)\)</span> as an <span class="math inline">\(\Fq\)</span>-algebra, so that
+<span class="math inline">\(z=(z_1,\dots,z_s):U\to\A^s\)</span> is a closed immersion, and a nondegenerate bilinear form <span class="math inline">\(b\)</span> on <span class="math inline">\(\A^d\)</span> defined over
+<span class="math inline">\(\Fq\)</span>. Fix <span class="math inline">\(k\ge2\)</span> and put <span class="math inline">\(D=kd\)</span>.</p>
+<p><em>The hypersurface.</em> For parameters <span class="math inline">\(a=(a_{ij})\)</span>, with <span class="math inline">\(1\le i\le k\)</span> and <span class="math inline">\(1\le j\le s\)</span>, and <span class="math inline">\(c\)</span>, let <span class="math inline">\(P_{a,c}\)</span>
+be the function on <span class="math inline">\(U^k\)</span>
+<span class="math display">\[P_{a,c}(u_1,\dots,u_k)=\sum_{i=1}^{k-1}b\bigl(\pi(u_i),\pi(u_{i+1})\bigr)+\sum_{i=1}^k\sum_{j=1}^sa_{ij}\,z_j(u_i)+c,\]</span>
+and let <span class="math inline">\(Y_{a,c}\subset U^k\)</span> be its zero set. Over <span class="math inline">\(\Fqb\)</span> the map
+<span class="math display">\[\Gamma:\ u\longmapsto\Bigl(z(u_1),\dots,z(u_k),\ \sum_{i=1}^{k-1}b\bigl(\pi(u_i),\pi(u_{i+1})\bigr)\Bigr)\]</span>
+is a closed immersion of <span class="math inline">\(U^k\)</span> into <span class="math inline">\(\A^{sk+1}\)</span>, because its first <span class="math inline">\(sk\)</span> coordinates already are one. The <span class="math inline">\(Y_{a,c}\)</span>
+are exactly the hypersurfaces of Lemma <a class="ref" href="#WB-0001.009">8</a> for <span class="math inline">\(\Gamma\)</span> whose coefficient on the last coordinate is <span class="math inline">\(1\)</span>.
+By that lemma, applied to the sheaf <span class="math inline">\(\F_k\)</span>, there is a dense open set of parameters <span class="math inline">\((a,c)\)</span> for which <span class="math inline">\(Y_{a,c}\)</span>
+is smooth of pure dimension <span class="math inline">\(D-1\)</span>, or empty, and has the weak Lefschetz property for <span class="math inline">\(\F_k\)</span>, as required in
+Proposition <a class="ref" href="#WB-0001.006">4</a>. A dense open subset of an affine space over <span class="math inline">\(\Fqb\)</span> has a point with coordinates in
+a finite field. Fix such a point <span class="math inline">\((a,c)\)</span>, with coordinates in <span class="math inline">\(\mathbf F_r\)</span>, <span class="math inline">\(r=q^e\)</span>, and write <span class="math inline">\(P=P_{a,c}\)</span> and
+<span class="math inline">\(Y=Y_{a,c}\)</span>. The exponent <span class="math inline">\(e\)</span> and the point <span class="math inline">\((a,c)\)</span> depend on <span class="math inline">\(k\)</span>.</p>
+<p><em>The remainder as a character sum.</em> Let <span class="math inline">\(n\ge1\)</span>, <span class="math inline">\(Q=r^n\)</span> and <span class="math inline">\(E=\mathbf F_Q\)</span>, and let <span class="math inline">\(M_n\)</span>, <span class="math inline">\(N_n\)</span> and
+<span class="math inline">\(R_n=QN_n-M_n^k\)</span> be formed over <span class="math inline">\(\mathbf F_r\)</span> as in Proposition <a class="ref" href="#WB-0001.006">4</a>. Let <span class="math inline">\(\psi\)</span> be a nontrivial
+additive character of <span class="math inline">\(E\)</span>, and for <span class="math inline">\(u\in U(E)\)</span> put <span class="math inline">\(\tau(u)=\iota\Tr(F_{u,en}\mid\F_{\bar u})\)</span>; by hypothesis
+<span class="math inline">\(|\tau(u)|\le CQ^{w/2}\)</span>. For a point <span class="math inline">\(u=(u_1,\dots,u_k)\)</span> of <span class="math inline">\(U^k\)</span> with values in <span class="math inline">\(E\)</span>, the sum
+<span class="math inline">\(\sum_{h\in E}\psi(hP(u))\)</span> is <span class="math inline">\(Q\)</span> if <span class="math inline">\(P(u)=0\)</span> and <span class="math inline">\(0\)</span> otherwise. Therefore
+<span class="math display">\[Q\cdot\iota N_n=\sum_{h\in E}\ \sum_{u\in U(E)^k}\tau(u_1)\cdots\tau(u_k)\,\psi\bigl(hP(u)\bigr).\]</span>
+In the inner sum we collect the <span class="math inline">\(u_i\)</span> according to their images <span class="math inline">\(x_i=\pi(u_i)\)</span> in <span class="math inline">\(E^d\)</span>. With
+<span class="math display">\[t_{i,h}(x)=\sum_{u\in U(E),\ \pi(u)=x}\tau(u)\,\psi\Bigl(h\sum_{j=1}^sa_{ij}z_j(u)\Bigr),\]</span>
+the inner sum becomes
+<span class="math display">\[\psi(hc)\sum_{x\in(E^d)^k}t_{1,h}(x_1)\cdots t_{k,h}(x_k)\,\psi\Bigl(h\sum_{i=1}^{k-1}b(x_i,x_{i+1})\Bigr).\]</span>
+For <span class="math inline">\(h=0\)</span> all phases are <span class="math inline">\(1\)</span>, and the inner sum is <span class="math inline">\(\bigl(\sum_{u\in U(E)}\tau(u)\bigr)^k=(\iota M_n)^k\)</span>. For
+<span class="math inline">\(h\ne0\)</span>, each <span class="math inline">\(t_{i,h}(x)\)</span> is a sum of at most <span class="math inline">\(B\)</span> terms of absolute value at most <span class="math inline">\(CQ^{w/2}\)</span>, so
+Lemma <a class="ref" href="#WB-0001.005">3</a> applies with <span class="math inline">\(T=BCQ^{w/2}\)</span> and all <span class="math inline">\(b_i\)</span> equal to <span class="math inline">\(b\)</span>. There are <span class="math inline">\(Q-1\)</span> such <span class="math inline">\(h\)</span>, and we
+obtain
+<span class="math display">\[|\iota R_n|=\bigl|Q\cdot\iota N_n-(\iota M_n)^k\bigr|\le(Q-1)\,(BC)^kQ^{kw/2}\,Q^{d(k+1)/2}
+\le(BC)^k\,q^{en\{k(w+d)/2+d/2+1\}}.\]</span></p>
+<p><em>The eigenvalues of a tensor power.</em> The geometric Frobenius of <span class="math inline">\(\mathbf F_r\)</span> is <span class="math inline">\(F^e\)</span>. Put
+<span class="math inline">\(V=H^d_c(U,\F)\)</span> and <span class="math inline">\(W=V^{\otimes k}\oplus K\)</span>, with <span class="math inline">\(K\)</span> as in Proposition <a class="ref" href="#WB-0001.006">4</a>, and let <span class="math inline">\(\Phi\)</span> be
+the automorphism of <span class="math inline">\(W\)</span> induced by <span class="math inline">\(F^e\)</span> on both summands. By that proposition, applied over <span class="math inline">\(\mathbf F_r\)</span>,
+<span class="math display">\[(-1)^{D-1}\,\iota R_n=\iota\Tr\bigl(F^{en}\mid V^{\otimes k}\bigr)+\iota\Tr\bigl((F^e)^n\mid K\bigr)
+=\iota\Tr\bigl(\Phi^n\mid W\bigr)\]</span>
+for all <span class="math inline">\(n\ge1\)</span>. With the estimate just proved, <span class="math inline">\(|\iota\Tr(\Phi^n\mid W)|\le(BC)^k\,B_k^{\,n}\)</span> for all <span class="math inline">\(n\ge1\)</span>,
+where <span class="math inline">\(B_k=q^{e\{k(w+d)/2+d/2+1\}}\)</span>. By Lemma <a class="ref" href="#WB-0001.004">2</a> every eigenvalue of <span class="math inline">\(\Phi\)</span> on <span class="math inline">\(W\)</span> has absolute value
+at most <span class="math inline">\(B_k\)</span>.</p>
+<p><em>Conclusion.</em> Let <span class="math inline">\(\alpha\)</span> be an eigenvalue of <span class="math inline">\(F\)</span> on <span class="math inline">\(V\)</span> and <span class="math inline">\(v\)</span> an eigenvector. Then <span class="math inline">\(v\otimes\dots\otimes v\)</span>
+is an eigenvector of <span class="math inline">\(\Phi\)</span> in <span class="math inline">\(V^{\otimes k}\subset W\)</span>, with eigenvalue <span class="math inline">\(\alpha^{ke}\)</span>. Hence
+<span class="math inline">\(|\iota\alpha|^{ke}\le q^{e\{k(w+d)/2+d/2+1\}}\)</span>, that is,
+<span class="math display">\[|\iota\alpha|\le q^{(w+d)/2}\cdot q^{(d/2+1)/k}.\]</span>
+This holds for every <span class="math inline">\(k\ge2\)</span>: the field <span class="math inline">\(\mathbf F_r\)</span>, the hypersurface <span class="math inline">\(Y\)</span> and the space <span class="math inline">\(K\)</span> depend on <span class="math inline">\(k\)</span>, and
+<span class="math inline">\(\alpha\)</span> does not. Letting <span class="math inline">\(k\)</span> tend to infinity gives <span class="math inline">\(|\iota\alpha|\le q^{(w+d)/2}\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-8"><span class="n">8</span> Proof of Theorem <a class="ref" href="#WB-0001.003">1</a></h2>
+<p>A bound for the eigenvalues may be proved after replacing <span class="math inline">\(\Fq\)</span> by a finite extension <span class="math inline">\(\mathbf F_{q^e}\)</span>: the
+eigenvalues of <span class="math inline">\(F^e\)</span> are the <span class="math inline">\(e\)</span>-th powers of those of <span class="math inline">\(F\)</span>, so a bound <span class="math inline">\(q^{e(w+i)/2}\)</span> for the former gives the bound
+<span class="math inline">\(q^{(w+i)/2}\)</span> for the latter.</p>
+<p><em>Part (a), for <span class="math inline">\(X\)</span> smooth and affine of pure dimension <span class="math inline">\(d\)</span> and <span class="math inline">\(\F\)</span> lisse.</em> We prove the
+statement by induction on <span class="math inline">\(d\)</span>, for all finite fields at once. Let <span class="math inline">\(d=0\)</span>. Then <span class="math inline">\(H^0_c(X,\F)\)</span> is the sum of the stalks
+of <span class="math inline">\(\F\)</span> at the geometric points of <span class="math inline">\(X\)</span>. If <span class="math inline">\(x\)</span> is a closed point of degree <span class="math inline">\(m\)</span>, the Frobenius <span class="math inline">\(F\)</span> permutes the <span class="math inline">\(m\)</span>
+geometric points above <span class="math inline">\(x\)</span> cyclically, and <span class="math inline">\(F^m\)</span> acts on each of their stalks as the local Frobenius at <span class="math inline">\(x\)</span>. So for
+an eigenvalue <span class="math inline">\(\alpha\)</span> of <span class="math inline">\(F\)</span> on the part of <span class="math inline">\(H^0_c\)</span> above <span class="math inline">\(x\)</span>, <span class="math inline">\(\alpha^m\)</span> is an eigenvalue of the local Frobenius,
+and <span class="math inline">\(|\alpha|^m\le q^{mw/2}\)</span>.</p>
+<p>Let <span class="math inline">\(d\ge1\)</span>. For <span class="math inline">\(i&lt;d\)</span> the group <span class="math inline">\(H^i_c(X,\F)\)</span> vanishes (Section <a class="ref" href="#s-5">5</a>). For <span class="math inline">\(i=d\)</span> we apply
+Theorem <a class="ref" href="#WB-0001.010">9</a>, with <span class="math inline">\(C\)</span> the rank of <span class="math inline">\(\F\)</span>: if <span class="math inline">\(u\)</span> is a point with values in <span class="math inline">\(\mathbf F_{q^n}\)</span> over a closed
+point <span class="math inline">\(x\)</span> of degree <span class="math inline">\(m\)</span>, then <span class="math inline">\(F_{u,n}\)</span> is the <span class="math inline">\((n/m)\)</span>-th power of the local Frobenius at <span class="math inline">\(x\)</span>, so its eigenvalues
+have absolute value at most <span class="math inline">\(q^{nw/2}\)</span>. For <span class="math inline">\(i&gt;d\)</span> we cut by a hyperplane. Choose a closed immersion of <span class="math inline">\(X\)</span> into an
+affine space. By Lemma <a class="ref" href="#WB-0001.009">8</a>, applied to this immersion, to all hyperplanes and to the sheaf <span class="math inline">\(\F\)</span>,
+there is, over some finite extension <span class="math inline">\(\mathbf F_{q^{e}}\)</span>, a hyperplane section <span class="math inline">\(Y\)</span> of <span class="math inline">\(X\)</span> that is smooth and affine
+of pure dimension <span class="math inline">\(d-1\)</span>, or empty, and has the weak Lefschetz property for <span class="math inline">\(\F\)</span>. So the Gysin map
+<span class="math display">\[H^{i-2}_c(Y,\F)(-1)\longrightarrow H^i_c(X,\F)\]</span>
+is surjective for <span class="math inline">\(i=d+1\)</span> and bijective for <span class="math inline">\(i&gt;d+1\)</span> (Section <a class="ref" href="#s-5">5</a>). By the induction hypothesis for
+<span class="math inline">\(Y\)</span> over <span class="math inline">\(\mathbf F_{q^e}\)</span>, the eigenvalues of <span class="math inline">\(F^e\)</span> on <span class="math inline">\(H^{i-2}_c(Y,\F)\)</span> have absolute value at most
+<span class="math inline">\(q^{e(w+i-2)/2}\)</span>. The twist multiplies them by <span class="math inline">\(q^e\)</span>. So the eigenvalues of <span class="math inline">\(F^e\)</span> on <span class="math inline">\(H^i_c(X,\F)\)</span> have absolute
+value at most <span class="math inline">\(q^{e(w+i)/2}\)</span>, which is the bound.</p>
+<p><em>Part (a) in general.</em> The cohomology of <span class="math inline">\(X\)</span> is that of the reduced scheme, so we may assume
+<span class="math inline">\(X\)</span> reduced. We use induction on the dimension of <span class="math inline">\(X\)</span>; in dimension <span class="math inline">\(0\)</span> the scheme <span class="math inline">\(X\)</span> is smooth and affine and
+<span class="math inline">\(\F\)</span> is lisse, which is the case already treated. Since <span class="math inline">\(\Fq\)</span> is perfect, <span class="math inline">\(X\)</span> has a dense open subscheme <span class="math inline">\(U\)</span> that is
+smooth and affine, of pure dimension on each of its connected components, and on which <span class="math inline">\(\F\)</span> is lisse. Its complement
+<span class="math inline">\(Z\)</span> has smaller dimension, and the restriction of <span class="math inline">\(\F\)</span> to <span class="math inline">\(Z\)</span> again has weights at most <span class="math inline">\(w\)</span>. The sequence
+<span class="math display">\[H^i_c(U,\F)\longrightarrow H^i_c(X,\F)\longrightarrow H^i_c(Z,\F)\]</span>
+is exact and compatible with Frobenius; it is part of the long exact sequence of
+<span class="math inline">\(0\to j_!j^*\F\to\F\to i_*i^*\F\to0\)</span>, where <span class="math inline">\(j\)</span> and <span class="math inline">\(i\)</span> are the inclusions of <span class="math inline">\(U\)</span> and <span class="math inline">\(Z\)</span>. So every eigenvalue of
+<span class="math inline">\(F\)</span> on <span class="math inline">\(H^i_c(X,\F)\)</span> is an eigenvalue on <span class="math inline">\(H^i_c(U,\F)\)</span> or on <span class="math inline">\(H^i_c(Z,\F)\)</span>. The first are bounded by the case
+already treated, applied to the components of <span class="math inline">\(U\)</span>, and the second by the induction hypothesis.</p>
+<p><em>Part (b).</em> Treating the connected components of <span class="math inline">\(X\)</span> separately, we may assume that <span class="math inline">\(X\)</span> has
+pure dimension <span class="math inline">\(d\)</span>. Since <span class="math inline">\(X\)</span> is proper, <span class="math inline">\(H^i(X,\F)=H^i_c(X,\F)\)</span>, and part (a) gives the upper bound. The dual sheaf
+<span class="math inline">\(\F^\vee\)</span> is lisse and pure of weight <span class="math inline">\(-w\)</span>, because the eigenvalues of a local Frobenius on its stalk are the
+inverses of those on the stalk of <span class="math inline">\(\F\)</span>; here we use that <span class="math inline">\(\F\)</span> is pure at every point, and not only bounded.
+Poincaré duality is a perfect pairing of <span class="math inline">\(H^i(X,\F)\)</span> with <span class="math inline">\(H^{2d-i}(X,\F^\vee)\)</span> into <span class="math inline">\(\Ql(-d)\)</span>, compatible with
+Frobenius. So if <span class="math inline">\(\alpha\)</span> is an eigenvalue of <span class="math inline">\(F\)</span> on <span class="math inline">\(H^i(X,\F)\)</span>, then <span class="math inline">\(q^d/\alpha\)</span> is an eigenvalue of <span class="math inline">\(F\)</span> on
+<span class="math inline">\(H^{2d-i}(X,\F^\vee)\)</span>. Part (a), applied to <span class="math inline">\(\F^\vee\)</span>, gives <span class="math inline">\(|q^d/\alpha|\le q^{(-w+2d-i)/2}\)</span>, that is,
+<span class="math inline">\(|\alpha|\ge q^{(w+i)/2}\)</span>.</p>
+<h2 id="s-9"><span class="n">9</span> Remarks on the method</h2>
+<p>The four remarks of this section are not used in the proof. The first is a reformulation, due to Zhang. The other
+three say what the method does not give; they come from other runs on the same subject, and their status is given
+under “Provenance and checks”.</p>
+<article class="stmt remark" id="remark-10"><p class="sh"><a class="num" href="#remark-10">Remark 10</a> <span class="ttl">(One cohomology group)</span>.</p><div class="st">
+<p>In the situation of Proposition <a class="ref" href="#WB-0001.006">4</a>, the spaces <span class="math inline">\(H^d_c(U,\F)^{\otimes k}\)</span> and <span class="math inline">\(K\)</span> are the two steps
+of a filtration of one cohomology group. Let <span class="math inline">\(i:Y\to X\)</span> be the inclusion and <span class="math inline">\(j:X\smallsetminus Y\to X\)</span> that of the
+complement. The distinguished triangle <span class="math inline">\(i_*i^!\F_k\to\F_k\to Rj_*j^*\F_k\)</span> and the purity isomorphism
+<span class="math inline">\(i^!\F_k\simeq i^*\F_k(-1)[-2]\)</span> give a long exact sequence, compatible with Frobenius,
+<span class="math display">\[\cdots\to H^e_c(X,\F_k)\to H^e_c(X,Rj_*j^*\F_k)\to H^{e-1}_c(Y,\F_k)(-1)\to H^{e+1}_c(X,\F_k)\to\cdots,\]</span>
+in which the third arrow is, up to sign, the Gysin map. Since <span class="math inline">\(H^e_c(X,\F_k)\)</span> vanishes for <span class="math inline">\(e&lt;D\)</span> and
+<span class="math inline">\(H^e_c(Y,\F_k)\)</span> for <span class="math inline">\(e&lt;D-1\)</span>, the subscheme <span class="math inline">\(Y\)</span> has the weak Lefschetz property for <span class="math inline">\(\F_k\)</span> if and only if
+<span class="math inline">\(H^e_c(X,Rj_*j^*\F_k)=0\)</span> for all <span class="math inline">\(e\ne D\)</span>, and then the sequence
+<span class="math display">\[0\to H^d_c(U,\F)^{\otimes k}\to H^D_c(X,Rj_*j^*\F_k)\to K\to0\]</span>
+is exact. So Proposition <a class="ref" href="#WB-0001.006">4</a> says that <span class="math inline">\((-1)^{D-1}R_n\)</span> is the trace of <span class="math inline">\(F^n\)</span> on the single space
+<span class="math inline">\(H^D_c(X,Rj_*j^*\F_k)\)</span>. This is how Zhang organizes the argument, for <span class="math inline">\(X=\A^k\)</span> [<a href="#bib-Zhang">18</a>, the sequence <span class="math inline">\((\dagger)\)</span>,
+Lemma 2.2 and Definition 2.3]; he quotes the purity isomorphism from [<a href="#bib-SGA4">12</a>, XVI, 3.7, 3.8 and 3.10]. The
+proof above keeps the formulation with restriction maps, which needs only the trace formula on <span class="math inline">\(X\)</span> and on <span class="math inline">\(Y\)</span> and
+duality.</p>
+</div></article>
+<article class="stmt remark" id="remark-11"><p class="sh"><a class="num" href="#remark-11">Remark 11</a> <span class="ttl">(The sign)</span>.</p><div class="st">
+<p>The sign enters the proof at one point: by Proposition <a class="ref" href="#WB-0001.006">4</a> the number <span class="math inline">\((-1)^{D-1}R_n\)</span> is the trace
+of <span class="math inline">\(F^n\)</span> on one space, so that Lemma <a class="ref" href="#WB-0001.004">2</a> applies. Can a phase, or an operator of finite order, take the
+place of the scalar <span class="math inline">\((-1)^{D-1}\)</span>? Let <span class="math inline">\(M\)</span> be a finite-dimensional <span class="math inline">\(\Ql\)</span>-vector space, <span class="math inline">\(\Phi\)</span> an automorphism of <span class="math inline">\(M\)</span>,
+and <span class="math inline">\(s\)</span> an automorphism of <span class="math inline">\(M\)</span> of finite order <span class="math inline">\(m\)</span>.</p>
+<p>(a) If <span class="math inline">\(s\)</span> commutes with <span class="math inline">\(\Phi\)</span>, then <span class="math inline">\((s\Phi)^{mn}=\Phi^{mn}\)</span>. So the traces of the powers <span class="math inline">\((s\Phi)^{mn}\)</span> are power
+sums with positive multiplicities, and a bound <span class="math inline">\(|\iota\Tr((s\Phi)^{mn})|\le C\,B^{mn}\)</span> for all <span class="math inline">\(n\ge1\)</span> gives
+<span class="math inline">\(|\iota\alpha|\le B\)</span> for every eigenvalue <span class="math inline">\(\alpha\)</span> of <span class="math inline">\(\Phi\)</span>, by Lemma <a class="ref" href="#WB-0001.004">2</a> applied to <span class="math inline">\(\Phi^m\)</span>.</p>
+<p>(b) A single insertion of <span class="math inline">\(s\)</span> is not enough, even when <span class="math inline">\(s\)</span> commutes with <span class="math inline">\(\Phi\)</span>. In that case
+<span class="math inline">\(\Tr(s\Phi^n)=\sum_\mu\mu^n\,\Tr(s\mid M(\mu))\)</span>, where <span class="math inline">\(\mu\)</span> runs over the eigenvalues of <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(M(\mu)\)</span> is
+the generalized eigenspace; the coefficient <span class="math inline">\(\Tr(s\mid M(\mu))\)</span> can vanish. For <span class="math inline">\(M=M'\oplus M'\)</span> with <span class="math inline">\(\Phi\)</span> acting
+in the same way on both summands and <span class="math inline">\(s=(1,-1)\)</span>, all these traces are zero. Here is a less artificial case. Let
+<span class="math inline">\(a\)</span> be a further automorphism of <span class="math inline">\(M\)</span>, of order <span class="math inline">\(3\)</span>, commuting with <span class="math inline">\(\Phi\)</span>, with <span class="math inline">\(sas^{-1}=a^{-1}\)</span>. Then <span class="math inline">\(s\)</span>
+exchanges the eigenspaces of <span class="math inline">\(a\)</span> for the two primitive cube roots of unity, and <span class="math inline">\(\Phi\)</span> preserves them, so
+<span class="math inline">\(\Tr(s\Phi^n\mid M)=\Tr(s\Phi^n\mid M^{a})\)</span>, where <span class="math inline">\(M^a\)</span> is the space of invariants of <span class="math inline">\(a\)</span>: the traces do not see
+the part of <span class="math inline">\(M\)</span> on which <span class="math inline">\(a\)</span> acts nontrivially. On the two-dimensional irreducible representation of the symmetric
+group <span class="math inline">\(S_3\)</span>, twisted so that Frobenius acts by <span class="math inline">\(q^N\)</span>, one has <span class="math inline">\(\Tr(s\Phi^n)=0\)</span> for all <span class="math inline">\(n\)</span>, and the same holds on
+all its tensor powers. Nor can <span class="math inline">\(s\)</span> be made central: in a quotient of the group generated by <span class="math inline">\(a\)</span> and <span class="math inline">\(s\)</span> in which
+the image of <span class="math inline">\(s\)</span> is central, the image of <span class="math inline">\(a\)</span> is equal to its inverse and has order dividing <span class="math inline">\(3\)</span>, so it is trivial.</p>
+<p>(c) Without commutation, (a) fails as well. Let <span class="math inline">\(\Phi\)</span> be the diagonal matrix with entries <span class="math inline">\(L\)</span> and <span class="math inline">\(L^{-1}\)</span>, with
+<span class="math inline">\(L&gt;1\)</span>, and <span class="math inline">\(s\)</span> the exchange of the two coordinates. Then <span class="math inline">\(s\Phi s^{-1}=\Phi^{-1}\)</span> and <span class="math inline">\((s\Phi)^2=1\)</span>, so
+<span class="math inline">\(\Tr((s\Phi)^{2n})=2\)</span> for all <span class="math inline">\(n\)</span>, although <span class="math inline">\(\Phi\)</span> has the eigenvalue <span class="math inline">\(L\)</span>.</p>
+<p>Commutation is a sufficient condition in (a), but it is not necessary. For example, if <span class="math inline">\(c\ne0\)</span> and
+<span class="math display">\[s=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},\qquad
+\Phi=c\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\]</span>
+then <span class="math inline">\(s\)</span> has order <span class="math inline">\(4\)</span> and does not commute with <span class="math inline">\(\Phi\)</span>, but <span class="math inline">\((s\Phi)^4=\Phi^4=c^4I\)</span>.
+More generally, whenever <span class="math inline">\((s\Phi)^r=\Phi^r\)</span> for some <span class="math inline">\(r\ge1\)</span>, the argument in (a) applies to the powers <span class="math inline">\(rn\)</span>.
+Without an additional condition, (c) shows that the traces of powers of <span class="math inline">\(s\Phi\)</span> need not bound the eigenvalues of
+<span class="math inline">\(\Phi\)</span>, and (b) shows that a single insertion need not detect them even under commutation. A scalar of absolute
+value one on the whole space, such as <span class="math inline">\((-1)^{D-1}\)</span> in Proposition <a class="ref" href="#WB-0001.006">4</a>, preserves the absolute
+trace bound directly.</p>
+</div></article>
+<p><strong>Finite signed spectra.</strong>
+The published research intake [<a href="#bib-GCTNSRH">17</a>, Section 1, finding F24] records a related signed variant; the following is a quantitative finite-spectrum specialization. Let <span class="math inline">\(s\ge1\)</span> and
+<span class="math display">\[M_n=\sum_{j=1}^s c_j\alpha_j^n,
+ \qquad \alpha_j\in\mathbf C^\times\text{ distinct},
+ \quad c_j\in\mathbf R\smallsetminus\{0\}.\]</span>
+Suppose that, for an unbounded set of even integers <span class="math inline">\(k\)</span>, there are finite sums
+<span class="math inline">\(E_{k,n}=\sum_t b_{k,t}\beta_{k,t}^n\)</span> with <span class="math inline">\(b_{k,t}\ge0\)</span> and <span class="math inline">\(\beta_{k,t}\ne0\)</span>, constants <span class="math inline">\(C_k&gt;0\)</span>, and real numbers <span class="math inline">\(\eta_k\)</span> with <span class="math inline">\(\eta_k/k\to0\)</span>, such that, for one fixed <span class="math inline">\(A&gt;0\)</span>,
+<span class="math display">\[|M_n^k+E_{k,n}|\le C_k A^{kn}\exp(\eta_k n)
+ \qquad\text{for every }n\ge1.\]</span>
+Then <span class="math inline">\(|\alpha_j|\le A\)</span> for every <span class="math inline">\(j\)</span>.
+Indeed, put <span class="math inline">\(R=\max_j|\alpha_j|\)</span>. The <span class="math inline">\(k\)</span>-th power of the part of <span class="math inline">\(M_n\)</span> with roots of modulus <span class="math inline">\(R\)</span> has a nonzero finite spectrum: otherwise that part would vanish for every <span class="math inline">\(n\)</span>, contrary to the Vandermonde determinant. After equal product roots are combined, its coefficients are real and their sum is <span class="math inline">\((\sum_{|\alpha_j|=R}c_j)^k\ge0\)</span>, so at least one is strictly positive. Its root has modulus <span class="math inline">\(R^k\)</span> and its coefficient cannot be cancelled by a lower-radius product or by <span class="math inline">\(E_{k,n}\)</span>. The pole argument of Lemma <a class="ref" href="#WB-0001.004">2</a>, applied to this combined finite sum, gives <span class="math inline">\(R^k\le A^k\exp(\eta_k)\)</span>; letting <span class="math inline">\(k\)</span> tend to infinity proves the assertion.</p>
+<p>Visibility and real coefficients matter. Passing to the subsequence <span class="math inline">\(M_{2n}\)</span> can hide the roots of <span class="math inline">\(M_n=R^n-(-R)^n\)</span>, so powered roots must first be combined and only their nonzero coefficients are visible. With the nonreal coefficient <span class="math inline">\(M_n=iR^n\)</span>, taking <span class="math inline">\(k\equiv2\pmod4\)</span> and <span class="math inline">\(E_{k,n}=R^{kn}\)</span> makes the sum zero for all <span class="math inline">\(n\)</span>, independently of <span class="math inline">\(R\)</span>. These examples prevent extending the criterion to hidden roots or arbitrary complex coefficients. The main proof uses the positive multiplicities of an actual module, which remain visible after every finite extension of the ground field.</p>
+<article class="stmt remark" id="remark-12"><p class="sh"><a class="num" href="#remark-12">Remark 12</a> <span class="ttl">(Twists, and the Gauss sum)</span>.</p><div class="st">
+<p>Theorem <a class="ref" href="#WB-0001.003">1</a> turns a bound on the stalks into a bound on the cohomology. Twisting shows that the bound is
+sharp, and that the hypothesis on the stalks carries all the information. Let <span class="math inline">\(q\)</span> be odd, let <span class="math inline">\(\psi\)</span> be a nontrivial
+additive character of <span class="math inline">\(\Fq\)</span> with values in <span class="math inline">\(\Ql\)</span>, and let <span class="math inline">\(\mathcal L\)</span> be the pullback by <span class="math inline">\(x\mapsto x^2\)</span> of the
+Artin–Schreier sheaf of <span class="math inline">\(\psi\)</span> on <span class="math inline">\(\A^1\)</span>. It is lisse of rank one, and its local trace at a point <span class="math inline">\(x\)</span> with values
+in <span class="math inline">\(\mathbf F_{q^n}\)</span> is the root of unity <span class="math inline">\(\psi(\Tr_{\mathbf F_{q^n}/\Fq}(x^2))\)</span>, so <span class="math inline">\(\mathcal L\)</span> is pure of weight
+<span class="math inline">\(0\)</span> for every embedding. Its compactly supported cohomology is a line <span class="math inline">\(G_\psi\)</span>, in degree <span class="math inline">\(1\)</span>
+[<a href="#bib-SGA4h">13</a>, Sommes trig., (3.5.4)–(3.5.5), pp. 191–192; Proposition 4.2, p. 196], and by the trace formula <span class="math inline">\(F\)</span> acts on <span class="math inline">\(G_\psi\)</span> by <span class="math inline">\(\gamma_\psi=-g\)</span>, where
+<span class="math inline">\(g=\sum_{x\in\Fq}\psi(x^2)\)</span> is the quadratic Gauss sum. Theorem <a class="ref" href="#WB-0001.010">9</a>, with <span class="math inline">\(d=1\)</span>, <span class="math inline">\(C=1\)</span> and <span class="math inline">\(w=0\)</span>, gives
+<span class="math inline">\(|\iota g|\le q^{1/2}\)</span>. Since <span class="math inline">\(|\iota g|^2=q\)</span> by the classical direct computation, the bound of
+Theorem <a class="ref" href="#WB-0001.003">1</a> is attained here. The example is also the simplest test of the proof: for this sheaf the sums
+of Lemma <a class="ref" href="#WB-0001.005">3</a> have <span class="math inline">\(t_i(x)=\psi_E(x^2+ha_ix)\)</span>, of absolute value <span class="math inline">\(1\)</span>, where <span class="math inline">\(\psi_E\)</span> is <span class="math inline">\(\psi\)</span>
+composed with the trace from <span class="math inline">\(E\)</span> to <span class="math inline">\(\Fq\)</span>; no weight enters anywhere.</p>
+<p>Now let <span class="math inline">\(C\)</span> be a lisse <span class="math inline">\(\Ql\)</span>-sheaf on <span class="math inline">\(\operatorname{Spec}\Fq\)</span>, with geometric Frobenius <span class="math inline">\(\varphi\)</span>, and let <span class="math inline">\(\F\)</span>
+be the tensor product of <span class="math inline">\(\mathcal L\)</span> with the pullback of <span class="math inline">\(C\)</span> to <span class="math inline">\(\A^1\)</span>. The continuity in this assumption is
+essential: multiplication by <span class="math inline">\(\ell\)</span> on a one-dimensional space does not extend to a continuous representation of
+<span class="math inline">\(\operatorname{Gal}(\Fqb/\Fq)\)</span>, since the powers of <span class="math inline">\(\ell\)</span> do not lie in a compact subgroup of
+<span class="math inline">\(\mathbf Q_\ell^\times\)</span>.
+The sheaf <span class="math inline">\(\F\)</span> has weights at most <span class="math inline">\(w\)</span> if and only if <span class="math inline">\(|\iota\alpha|\le q^{w/2}\)</span> for every eigenvalue <span class="math inline">\(\alpha\)</span> of
+<span class="math inline">\(\varphi\)</span>. Its only cohomology group is <span class="math inline">\(H^1_c(\A^1,\F)=G_\psi\otimes C\)</span>, on which the eigenvalues of <span class="math inline">\(F\)</span> are the
+products <span class="math inline">\(\gamma_\psi\alpha\)</span>, of absolute value <span class="math inline">\(q^{1/2}|\iota\alpha|\)</span>. So for these sheaves the hypothesis and the
+conclusion of Theorem <a class="ref" href="#WB-0001.003">1</a>(a) are the same statement: the theorem gives exactly as much about the
+cohomology as is assumed on the stalks. Every such <span class="math inline">\(C\)</span> occurs in this way, since <span class="math inline">\(C\)</span> is the cohomology of the twist of
+<span class="math inline">\(\mathcal L\)</span> by <span class="math inline">\(C\otimes G_\psi^\vee\)</span>. So a vector space with an automorphism cannot be bounded by realizing it as
+a cohomology group and appealing to the sign: the bound on the stalks has to come from elsewhere.</p>
+<p>For these sheaves the half of the argument that concerns the sign holds in an explicit form even for the
+possibly singular hypersurface <span class="math inline">\(x_1x_2+\dots+x_{k-1}x_k=0\)</span>, without linear terms. Here is the space and its proof.
+Let <span class="math inline">\(k=2m\ge2\)</span>, and let <span class="math inline">\(D_j(h)\)</span> be the determinant of the <span class="math inline">\(j\times j\)</span> matrix with entries <span class="math inline">\(1\)</span> on the diagonal,
+<span class="math inline">\(h/2\)</span> next to the diagonal and <span class="math inline">\(0\)</span> elsewhere. Thus
+<span class="math display">\[D_0=D_1=1,\qquad D_j=D_{j-1}-\frac{h^2}{4}D_{j-2}.\]</span>
+Assume that <span class="math inline">\(D_k\)</span> is squarefree. It has degree <span class="math inline">\(k\)</span>, constant term <span class="math inline">\(1\)</span> and leading coefficient
+<span class="math inline">\(a=(-1)^m/4^m\)</span>. Let <span class="math inline">\(\mathcal C_k\)</span> be the smooth projective curve with affine equation <span class="math inline">\(z^2=D_k(h)\)</span>, let
+<span class="math inline">\(\epsilon_a\)</span> be the one-dimensional representation on which <span class="math inline">\(F\)</span> acts by the quadratic character <span class="math inline">\(\chi_q(a)\)</span>,
+and let <span class="math inline">\(Z_k\)</span> be the finite étale scheme <span class="math inline">\(D_k(h)=0\)</span>. Consecutive determinants have no common zero, by the
+recurrence and <span class="math inline">\(D_0=D_1=1\)</span>, so <span class="math inline">\(D_{k-1}\)</span> is invertible on <span class="math inline">\(Z_k\)</span>. Let <span class="math inline">\(V_k\)</span> be the anti-invariant part of
+<span class="math inline">\(H^0\)</span> of the finite étale double cover <span class="math inline">\(z^2=D_{k-1}(h)\)</span> of <span class="math inline">\(Z_k\)</span>. Set
+<span class="math display">\[\begin{split}
+W_k={}&amp;G_\psi^{\otimes k}\otimes
+ \bigl(H^1(\mathcal C_k,\Ql)\oplus\Ql\oplus\epsilon_a\bigr)\\
+&amp;\quad\oplus\ G_\psi^{\otimes(k-1)}(-1)\otimes V_k.
+\end{split}\]</span>
+For the remainder <span class="math inline">\(R_n=q^nN_n-M_n^k\)</span> formed from <span class="math inline">\(\F=\mathcal L\otimes C\)</span> on this hypersurface, one has
+<span class="math display">\[-R_n=\Tr\bigl(F^n\mid W_k\otimes C^{\otimes k}\bigr)\qquad(n\ge1).\]</span>
+In particular the space is an actual direct sum, with no error term.</p>
+<p>To prove the formula, first take <span class="math inline">\(C=\Ql\)</span>. Put <span class="math inline">\(E=\mathbf F_{q^n}\)</span>, <span class="math inline">\(Q=q^n\)</span>, and let <span class="math inline">\(\chi_E\)</span> be the quadratic
+character, extended by <span class="math inline">\(\chi_E(0)=0\)</span>. The trace formula on <span class="math inline">\(\A^1\)</span> gives
+<span class="math inline">\(g_E=\sum_{x\in E}\psi_E(x^2)=-\gamma_\psi^n\)</span>. Character orthogonality writes <span class="math inline">\(R_n\)</span> as the sum over <span class="math inline">\(h\in E^\times\)</span>
+of the quadratic-form sums with matrix defining <span class="math inline">\(D_k(h)\)</span>. Diagonalization and the one-variable quadratic Gauss
+sum give <span class="math inline">\(\chi_E(D_k(h))g_E^k\)</span> if <span class="math inline">\(D_k(h)\ne0\)</span>. If <span class="math inline">\(D_k(h)=0\)</span>, its leading <span class="math inline">\((k-1)\times(k-1)\)</span> minor is invertible;
+the Schur complement is zero, and the sum is <span class="math inline">\(Q\chi_E(D_{k-1}(h))g_E^{k-1}\)</span>. Thus
+<span class="math display">\[R_n=g_E^k\sum_{h\in E^\times}\chi_E(D_k(h))
+ +Qg_E^{k-1}\sum_{\substack{h\in E\\D_k(h)=0}}\chi_E(D_{k-1}(h)).\]</span>
+The second character sum is <span class="math inline">\(\Tr(F^n\mid V_k)\)</span>. The curve <span class="math inline">\(\mathcal C_k\)</span> has <span class="math inline">\(1+\chi_E(a)\)</span> points at infinity,
+so its trace formula and <span class="math inline">\(D_k(0)=1\)</span> give
+<span class="math display">\[\sum_{h\in E^\times}\chi_E(D_k(h))
+ =-\Tr(F^n\mid H^1(\mathcal C_k,\Ql))-\chi_E(a)-1.\]</span>
+Now <span class="math inline">\(k\)</span> is even, <span class="math inline">\(g_E=-\gamma_\psi^n\)</span>, and <span class="math inline">\(\chi_E(a)=\chi_q(a)^n\)</span>, which proves the asserted direct sum.
+Twisting by <span class="math inline">\(C\)</span> multiplies <span class="math inline">\(N_n\)</span> and <span class="math inline">\(M_n^k\)</span> by <span class="math inline">\((\Tr(\varphi^n))^k\)</span>, giving the formula stated above.</p>
+<p>Finally, <span class="math inline">\(D_k\)</span> is squarefree whenever the characteristic <span class="math inline">\(p\)</span> does not divide <span class="math inline">\(k+1\)</span>. Indeed, if <span class="math inline">\(A_j\)</span> is the
+adjacency matrix of a path on <span class="math inline">\(j\)</span> vertices and <span class="math inline">\(P_j(t)=\det(tI-A_j)\)</span>, then
+<span class="math inline">\(P_0=1\)</span>, <span class="math inline">\(P_1=t\)</span>, <span class="math inline">\(P_j=tP_{j-1}-P_{j-2}\)</span> and
+<span class="math display">\[P_k(z+z^{-1})=\frac{z^{k+1}-z^{-(k+1)}}{z-z^{-1}}.\]</span>
+When <span class="math inline">\(p\nmid k+1\)</span>, the <span class="math inline">\(2(k+1)\)</span>-st roots of unity other than <span class="math inline">\(1\)</span> and <span class="math inline">\(-1\)</span> give <span class="math inline">\(k\)</span> distinct roots of <span class="math inline">\(P_k\)</span>,
+paired by <span class="math inline">\(z\leftrightarrow z^{-1}\)</span>. None is zero because <span class="math inline">\(k\)</span> is even and <span class="math inline">\(P_k(0)=(-1)^m\)</span>.
+Since <span class="math inline">\(D_k(h)=(h/2)^kP_k(2/h)\)</span>, its roots are also distinct. This applies in particular to every
+<span class="math inline">\(k=2pr\)</span> with <span class="math inline">\(r\ge1\)</span>.</p>
+</div></article>
+<article class="stmt remark" id="remark-13"><p class="sh"><a class="num" href="#remark-13">Remark 13</a> <span class="ttl">(Traces and semisimplicity)</span>.</p><div class="st">
+<p>Every quantity that enters the proof is the trace of a power of Frobenius: the local traces in <span class="math inline">\(M_n\)</span> and <span class="math inline">\(N_n\)</span>, and
+the two traces of Proposition <a class="ref" href="#WB-0001.006">4</a>. Such traces depend only on the semisimplification of the space
+on which Frobenius acts. So the method says nothing about the semisimplicity of Frobenius, nor about any statement
+that would imply it. An example makes this concrete. Let <span class="math inline">\(N\)</span> be a nonzero nilpotent matrix with rational
+coefficients, and let <span class="math inline">\(\mathcal U\)</span> be the lisse sheaf on <span class="math inline">\(\operatorname{Spec}\Fq\)</span> on which the Galois group
+<span class="math inline">\(\widehat{\mathbf Z}\)</span> acts by <span class="math inline">\(z\mapsto\exp(z_\ell N)\)</span>, where <span class="math inline">\(z_\ell\)</span> is the component of <span class="math inline">\(z\)</span> in <span class="math inline">\(\mathbf Z_\ell\)</span>;
+the action is continuous because <span class="math inline">\(\exp(z_\ell N)\)</span> is a polynomial in <span class="math inline">\(z_\ell\)</span>. The sheaf <span class="math inline">\(\mathcal U\)</span> is pure of
+weight <span class="math inline">\(0\)</span>, and the characteristic polynomial of Frobenius on it is that of the constant sheaf of the same rank, but
+Frobenius is not semisimple on it. If <span class="math inline">\(\F\)</span> satisfies the hypothesis of Theorem <a class="ref" href="#WB-0001.003">1</a>(a) or (b), so does its
+tensor product with the pullback of <span class="math inline">\(\mathcal U\)</span> to <span class="math inline">\(X\)</span>. The cohomology of that sheaf is
+<span class="math inline">\(H^i_c(X,\F)\otimes\mathcal U\)</span>, and Frobenius is not semisimple on it as soon as it is nonzero.</p>
+<p>The same example bears on Grothendieck’s notes on the standard conjectures. Take for <span class="math inline">\(N\)</span> the nilpotent Jordan block
+of size <span class="math inline">\(3\)</span>. The algebra <span class="math inline">\(\mathbf Q[N]\)</span> has the involution <span class="math inline">\(N\mapsto-N\)</span>, which is the adjoint with respect to a
+nondegenerate symmetric form, and for it the trace form <span class="math inline">\(u\mapsto\Tr(u^\dagger u)\)</span> vanishes at <span class="math inline">\(u=N\)</span>. Yet for
+<span class="math inline">\(\Phi=c\exp(N)\)</span> the traces <span class="math inline">\(\Tr(u\Phi^n)\)</span>, <span class="math inline">\(u\in\mathbf Q[N]\)</span>, and all identities that follow from them by tensor
+products, exterior powers and duals, are those of the semisimple case <span class="math inline">\(\Phi=c\)</span>. So trace identities of the kind
+used here cannot give the positivity <span class="math inline">\(\Tr(u^\dagger u)&gt;0\)</span> for nonzero algebraic correspondences <span class="math inline">\(u\)</span>. That
+positivity implies that the algebra of correspondences is semisimple. The question recorded in the transcription
+at <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/16/#p49">cote 16, scan 49</a> is how <span class="math inline">\(C(X)\)</span>, together with the index relation <span class="math inline">\(I(X\times X)\)</span>, implies semisimplicity of the
+ring of correspondence classes and hence the existence of algebraic left and right inverses (original scan [<a href="#bib-Archive16">16</a>]; transcription [<a href="#bib-Archive">15</a>]).</p>
+</div></article>
+<h2 id="s-provenance-and-checks">Provenance and checks</h2>
+<p><strong>The proof.</strong>
+The proof is Part I, Section 1 of the output of a research run of GPT-6 Astra (ChatGPT Pro mode) on 21 November 2026,
+whose task was to work out footnote 3 of [<a href="#bib-Alpoge">1</a>]. The same day Claude Opus 5.5 at effort high checked every
+step of it. Claude Fable 5.2 at effort max, without seeing that check, re-proved every step and found no gap; it read
+the pages of [<a href="#bib-KatzACT">6</a>] used here (pp. 152–158, 179–181 and 219–222) and re-proved
+Theorem <a class="ref" href="#WB-0001.008">7</a> independently. One correction came from that second check and is adopted here: the weak
+Lefschetz input is taken from Deligne’s proof in Katz’s appendix, through Lemma <a class="ref" href="#WB-0001.009">8</a>, and not from the
+printed proof of Katz’s Corollary 3.4.1.</p>
+<p><strong>Version 2.</strong>
+The proof is that of the first version, of 21 November 2026. Its presentation was revised on 24 November 2026 by
+Claude Fable 5.2 at effort max, after reading the exposition [<a href="#bib-Zhang">18</a>] in full, in its source. That exposition
+lists no error in the first version. The changes are these. Lemma <a class="ref" href="#WB-0001.004">2</a> is stated for one space; the
+eigenvector <span class="math inline">\(v\otimes\dots\otimes v\)</span> and the passage to the limit in <span class="math inline">\(k\)</span>, which were part of that lemma, are now the
+last two steps of the proof of Theorem <a class="ref" href="#WB-0001.010">9</a>. The weak Lefschetz property has one definition, stated for
+the sheaf itself, and Lemma <a class="ref" href="#WB-0001.009">8</a> is applied to <span class="math inline">\(\F_k\)</span> and to <span class="math inline">\(\F\)</span> where the first version applied it to
+their duals. Section 2 has a paragraph on the exposition and begins its sketch with the affine line. The remarks
+after Lemma <a class="ref" href="#WB-0001.005">3</a> and all of Section <a class="ref" href="#s-9">9</a> are new. No step of the proof was removed, and
+the numbers of the statements are those of the first version. The same model read the revised proof again in full
+and compared it step by step with the first version. Claude Opus 5.5 at effort max read every change and the four remarks step by step before deposit. No human has checked the revision.</p>
+<p><strong>The remarks.</strong>
+Remark <a class="ref" href="#remark-10">10</a> is Zhang’s formulation; Claude Fable 5.2 at effort max verified it in the generality of
+Proposition <a class="ref" href="#WB-0001.006">4</a>. Remark <a class="ref" href="#remark-11">11</a> states findings AM-S1 to AM-S3 of a run of GPT-6 Astra
+(ChatGPT Pro mode) on Alpöge’s argument (run ALP_MACHINE, 21 and 22 November 2026), where the question arose for
+an operator of order two that inverts one of order three. Claude Opus 5.5 at effort high checked their proofs on 22 November 2026,
+and Claude Fable 5.2 at effort max re-derived them for this text. The first two paragraphs of
+Remark <a class="ref" href="#remark-12">12</a> were written and verified for this text by Claude Fable 5.2 at effort max; they put in the
+terms of this note the conclusion of finding F50 of a run of GPT-6 Astra (ChatGPT Pro mode) that examined Mulmuley’s
+nonstandard Riemann hypothesis in the light of the sign argument (run GCT_NSRH, 21 November 2026). In version 2, the third paragraph stated the explicit part of
+F50. Claude Opus 5.5 at effort high checked the proof of F50 on 21 November 2026, and on 24 November recomputed the
+squarefreeness of the determinants for the odd primes up to <span class="math inline">\(13\)</span> and all <span class="math inline">\(k\le40\)</span>. Claude Fable 5.2 at effort max verified the argument for squarefreeness
+and the case <span class="math inline">\(k=2\)</span> of the explicit formula, and did not re-derive the formula for larger <span class="math inline">\(k\)</span>.
+Remark <a class="ref" href="#remark-13">13</a> states finding SN-14 of a run of GPT-6 Astra (ChatGPT Pro mode) on Grothendieck’s notes
+(run SIGN_NEXT, 21 November 2026); the run re-proved it with a second instance and checked the matrix identities by exact
+computation, Claude Opus 5.5 at effort high checked its proof the same day, and Claude Fable 5.2 at effort max
+re-derived the statements quoted here. In version 2, scan 49 of <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/16/">cote 16</a> was not
+reopened; what was said about it was the reading of that run.</p>
+<p><strong>The references in version 2.</strong>
+The other references were not reopened for version 2. The foundational ones were cited with the locators of the run.
+What the first two sections say about [<a href="#bib-Bombieri">2</a>], [<a href="#bib-WeilI">3</a>], [<a href="#bib-WeilII">4</a>], [<a href="#bib-Kedlaya">8</a>] and
+[<a href="#bib-Laumon">10</a>] is from memory. The two statements of [<a href="#bib-Lafforgue">9</a>] and the introduction of [<a href="#bib-Scholl">11</a>] were read
+at the source by Claude Opus 5.5 at effort max. What is said about [<a href="#bib-KatzLectures">7</a>], about Vinogradov’s estimate
+and about Abhyankar’s map is taken from [<a href="#bib-Zhang">18</a>] and was not checked at the sources; that Abhyankar’s map is
+finite and étale was verified directly. The locator in [<a href="#bib-SGA4h">13</a>] for Gauss sums is that of the run on F50.</p>
+<p>No human has checked this text. The case of the affine line has been written out by a human reader [<a href="#bib-Zhang">18</a>].</p>
+<p>The prompt, the output of the run and the checks of the proof are public at</p>
+<p><a href="https://github.com/KokunoYumeto/grothendieck-montpellier-archive/tree/main/research/grh_20261120/deligne_sign_only" class="uri">https://github.com/KokunoYumeto/grothendieck-montpellier-archive/tree/main/research/grh_20261120/deligne_sign_only</a>.</p>
+<p>This text was written by Claude (Claude Fable 5.2 at effort max), using an earlier text by Claude Opus 5.5 at effort
+max. It is dedicated to the public domain (CC0 1.0). Version 3: an audit of the published text by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 1 December 2026 corrected the scope of the Deligne and Lafforgue citations, the necessity claim for commutation, the continuity condition for twists and the description of <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/16/#p49">cote 16, scan 49</a>, and supplied the full explicit Gauss-remainder formula and proof. Claude Opus 5.5 (Anthropic) at effort max checked the new proof step by step, the counterexample to necessity, and Corollaire VII.8 of [<a href="#bib-Lafforgue">9</a>] at pp. 201–202, on 1 and 2 December 2026; these checks are in the records of this work. The main theorem and its proof are unchanged.
+A review by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 2 December 2026, checked the main proof and the sign and Gauss-remainder arguments, sharpened the source locators, compared the archival passages with the scans, reproduced the determinant and matrix calculations with new exact implementations, and stated the related finite signed-spectrum criterion with its precise scope.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-Alpoge">L. Alpöge, note on the Riemann hypothesis, 20 November 2026, <a href="https://alpo.ge/remark.pdf" class="uri">https://alpo.ge/remark.pdf</a>.</li><li id="bib-Bombieri">E. Bombieri, Counting points on curves over finite fields (d’après S. A. Stepanov), Séminaire
+Bourbaki 1972/73, Exposé 430, Lecture Notes in Math. 383, Springer, 1974, 234–241.</li><li id="bib-WeilI">P. Deligne, La conjecture de Weil. I, Publ. Math. IHÉS 43 (1974), 273–307.</li><li id="bib-WeilII">P. Deligne, La conjecture de Weil. II, Publ. Math. IHÉS 52 (1980), 137–252.</li><li id="bib-Jouanolou">J.-P. Jouanolou, Théorèmes de Bertini et applications, Birkhäuser, 1983.</li><li id="bib-KatzACT">N. M. Katz, Affine cohomological transforms, perversity, and monodromy, J. Amer. Math. Soc. 6
+(1993), 149–222.</li><li id="bib-KatzLectures">N. M. Katz, <span class="math inline">\(L\)</span>-functions and monodromy: four lectures on Weil II, Adv. Math. 160 (2001),
+81–132.</li><li id="bib-Kedlaya">K. S. Kedlaya, Fourier transforms and <span class="math inline">\(p\)</span>-adic “Weil II”, Compos. Math. 142 (2006), 1426–1450.</li><li id="bib-Lafforgue">L. Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands, Invent. Math. 147 (2002),
+1–241.</li><li id="bib-Laumon">G. Laumon, Transformation de Fourier, constantes d’équations fonctionnelles et conjecture de
+Weil, Publ. Math. IHÉS 65 (1987), 131–210.</li><li id="bib-Scholl">A. J. Scholl, Hypersurfaces and the Weil conjectures,
+<a href="https://arxiv.org/abs/0912.2073">arXiv:0912.2073</a>.</li><li id="bib-SGA4">M. Artin, A. Grothendieck, J.-L. Verdier, Théorie des topos et cohomologie étale des schémas
+(SGA 4), Lecture Notes in Math. 269, 270, 305, Springer, 1972–1973.</li><li id="bib-SGA4h">P. Deligne, Cohomologie étale (SGA <span class="math inline">\(4\frac12\)</span>), Lecture Notes in Math. 569, Springer, 1977.</li><li id="bib-Stacks">The Stacks Project, <a href="https://stacks.math.columbia.edu/tag/00OY" class="uri">https://stacks.math.columbia.edu/tag/00OY</a>.</li><li id="bib-Archive">Transcription of A. Grothendieck’s papers in the Montpellier archive,
+<a href="https://github.com/KokunoYumeto/grothendieck-montpellier-archive" class="uri">https://github.com/KokunoYumeto/grothendieck-montpellier-archive</a>.</li><li id="bib-Archive16">A. Grothendieck, Formalisme algébrique des correspondances et algèbres de Poincaré–Hodge,
+Université de Montpellier, cote 16, <a href="https://grothendieck.umontpellier.fr/16.pdf" class="uri">https://grothendieck.umontpellier.fr/16.pdf</a>.
+Locators are PDF scan numbers, including the cover; scans 40 and 49 have archival footer numbers 39 and 48.</li><li id="bib-GCTNSRH">GCT_NSRH research intake, checkpoint 03, 21 November 2026, Section 1, finding F24,
+<a href="https://github.com/KokunoYumeto/grothendieck-montpellier-archive/blob/ae80d3c85be3f159306576e0911a4a28364ea0e0/research/grh_20261120/intakes/GCT_NSRH/INTAKE_GCT_NSRH_cp03_20261121.md" class="uri">https://github.com/KokunoYumeto/grothendieck-montpellier-archive/blob/ae80d3c85be3f159306576e0911a4a28364ea0e0/research/grh_20261120/intakes/GCT_NSRH/INTAKE_GCT_NSRH_cp03_20261121.md</a>.</li><li id="bib-Zhang">D. Zhang, On an elementary proof of Weil II, 22 November 2026,
+<a href="https://arxiv.org/abs/2611.30749">arXiv:2611.30749</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

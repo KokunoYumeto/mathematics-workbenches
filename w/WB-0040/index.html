@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discriminants of projective hypersurfaces and plane cubics, after Demazure and Mordant | Mathematics workbenches</title><meta name="description" content="Demazure’s integral discriminant and Mordant’s relative construction give the precise setting for two unsigned leaves in the Grothendieck archive on equations of hypersurfaces. We apply these known theorems to correct the proposed coefficient degree and record both the equation-line and determinant "><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Disc": "\\operatorname{Disc}", "Res": "\\operatorname{Res}", "Sym": "\\operatorname{Sym}", "Proj": "\\operatorname{Proj}", "Hom": "\\operatorname{Hom}", "OO": "\\mathcal O"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0040</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Discriminants of projective hypersurfaces
+and plane cubics, after Demazure and Mordant</h1><p class="sub">Cohomology and motives IV: schemes, XII</p><p class="meta">WB-0040 · <a href="https://hexagonmath.org/2611.01499">hexagon:2611.01499</a> · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0040/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Demazure’s integral discriminant and Mordant’s relative construction
+give the precise setting for two unsigned leaves in the Grothendieck
+archive on equations of hypersurfaces. We apply these known theorems
+to correct the proposed coefficient degree and record both the
+equation-line and determinant twists over an arbitrary base.
+A smooth conic in characteristic two shows why the universal
+normalization must precede specialization. For a smooth plane
+cubic, adjunction identifies the discriminant line with the twelfth
+power of the Hodge line and recovers the equation weight six in the
+archive’s tangent-line convention. The statements retain the
+nonzero-fibre condition required by the smoothness interpretation.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The discriminant line and the cubic equation</a></li><li><a href="#s-2"><span class="n">2</span> The integral invariant and the relative criterion</a></li><li><a href="#s-3"><span class="n">3</span> The equation twist and two diagnostic forms</a></li><li><a href="#s-4"><span class="n">4</span> Adjunction and the Hodge line</a></li><li><a href="#s-5"><span class="n">5</span> Boundary cases and remaining questions</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0040.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 7 checks: 2 computation or formal certificate, 1 targeted proof check, 3 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-E-conic; earlier records of a run of ours, unpublished]] Scope: Original geometry_discriminant.py freshly executed22:13:53UTC; complete script read; receipt and output preserved [Original event type: actual-computation-rerun; original version, chronology and exposure retained.]. Outcome: Return0: ternary quadratic formula, all three geometric singular charts, and Fermat cubic degree12 pass. Not the general theorem. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER12_SOURCE_CREDIT_AUDIT.md.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-E-conic; earlier records of a run of ours, unpublished]] Scope: Separate source-aware implementation22:13:53–54UTC; exact integral identities and32768 matrix/form pairs overF2 [Original event type: independent-code-check-after-exposure; original version, chronology and exposure retained.]. Outcome: PASS: half-Hessian formula, chart ideal certificates, every F2 matrix covariance, cubic scaling and archival L exponent. No blind or general-theorem claim. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER12_SOURCE_CREDIT_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-E-conic; earlier records of a run of ours, unpublished]] Scope: Hua Hexagon2611.00125v3 title/author/date; full half-discriminant unit part21:918–936 and quadric example/proof part24:192–211 [Original event type: primary-scope-comparison; original version, chronology and exposure retained.]. Outcome: Exact quadratic specialization overlaps; arbitrary-degree relative formation not supplied. Linked Lean files neither opened nor run by this auditor. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER12_SOURCE_CREDIT_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-E-conic; earlier records of a run of ours, unpublished]] Scope: Hua Hexagon2611.00125v3 article.tex286–288, actual AI-usage declaration [Original event type: primary-attribution-check; original version, chronology and exposure retained.]. Outcome: Source supports the narrow AI-produced treatment description; no linked Lean proof opened or compiled by this reviewer. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER12_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-E-conic; earlier records of a run of ours, unpublished]] Scope: Complete available mathematical statement and substantive source clauses compared with the final manuscript; source-aware identity comparison, not a retrospective historical or independent proof event. Outcome: After renaming the three mixed coefficients, the full integral half-Hessian formula, the characteristic-two form x^2+yz, its geometric smoothness, divided value1 and zero unnormalized resultant agree. The old program execution is historical provenance, not a new computation event. The current full TeX occurrence repairs the old CSV-only extractor locator without discarding that history. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (2,000 works): nothing on discriminants of projective hypersurfaces or the Hodge line of plane cubics.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its EGA citations] Citation check against the source. EGA III 2.1.12 (an arbitrary ring) and 2.1.15 (the projective bundle of a locally free module) read in the French edition: pi_* O = O, pi_* O(-3) = 0 and R^1 pi_* O(-3) = 0 for relative dimension two follow as used.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The discriminant line and the cubic equation</h2>
+<p>This twelfth paper of <em>Cohomology and motives IV: schemes</em>
+returns from the local algebra of Papers IX–XI to equations in
+projective bundles. Unsigned notes in the Grothendieck archive,
+<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c23">cote 23</a>, scans 005–006, compute the equation weight of an elliptic
+cubic and propose a discriminant for a relative hypersurface
+(<a href="#bib-ArchiveDiscriminants">Montpellier Grothendieck Archive, n.d.</a>). The cubic calculation is correct.
+The following leaf assigns the discriminant the coefficient degree
+<span class="math inline">\((r+1)(d-1)\)</span> for degree-<span class="math inline">\(d\)</span> forms on projective <span class="math inline">\(r\)</span>-space; the
+correct degree is <span class="math inline">\((r+1)(d-1)^r\)</span>. Ternary cubics distinguish the
+two expressions, whereas binary forms and quadrics do not.</p>
+<p>Throughout, rings are commutative with identity. We use the
+quotient convention
+<span class="math display">\[\mathbf P(E)=\Proj(\Sym E),\qquad
+ \pi^*E\longrightarrow\OO_{\mathbf P(E)}(1).\]</span>
+For an invertible sheaf <span class="math inline">\(L\)</span>, write <span class="math inline">\(L^m=L^{\otimes m}\)</span>, with
+negative powers formed from the dual. Write <span class="math inline">\(N=r+1\)</span> for the
+number of homogeneous coordinates. For <span class="math inline">\(N\geq1\)</span> and <span class="math inline">\(d\geq2\)</span>,
+put
+<span class="anchor" id="eq-1"></span><span class="math display">\[a_{N,d}=\frac{(d-1)^N-(-1)^N}{d},\qquad
+ D=N(d-1)^{N-1},\qquad w=d(d-1)^{N-1}.\tag{1}\]</span>
+The symbol <span class="math inline">\(\Disc\)</span> always denotes Demazure’s <em>divided</em>
+discriminant, defined integrally in Section <a class="ref" href="#s-2">2</a>.
+It is not the unnormalized resultant of the partial derivatives.</p>
+<article class="stmt maintheorem" id="WB-0040.001"><p class="sh"><a class="num" href="#WB-0040.001">Theorem A</a> <span class="ttl">(The known relative discriminant in quotient convention)</span>. <a class="tag" href="../../t/WB-0040.001/index.html" title="permanent address of this statement">WB-0040.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(S\)</span> be a scheme, <span class="math inline">\(E\)</span> a locally free sheaf of constant rank
+<span class="math inline">\(N\geq1\)</span>, <span class="math inline">\(M\)</span> an invertible sheaf, and
+<span class="math inline">\(\varphi:M\to\Sym^dE\)</span> a morphism, with <span class="math inline">\(d\geq2\)</span>.
+Let <span class="math inline">\(X\subset\mathbf P(E)\)</span> be its equation locus. There is a
+canonical section
+<span class="anchor" id="eq-2"></span><span class="math display">\[\delta_\varphi\in
+ \Gamma\bigl(S,M^{-D}\otimes(\det E)^w\bigr),\tag{2}\]</span>
+whose scalar in local frames of <span class="math inline">\(M\)</span> and <span class="math inline">\(E\)</span> is the divided
+discriminant of the representing form. Its formation commutes
+with arbitrary base change.</p>
+<p>If <span class="math inline">\(\varphi\)</span> is an invertible subbundle inclusion, then <span class="math inline">\(X\to S\)</span>
+is smooth if and only if <span class="math inline">\(\delta_\varphi\)</span> generates its line
+bundle at every point. Here subbundle means a locally split
+inclusion, equivalently that the form in every residue fibre
+is nonzero. No Noetherian hypothesis or inversion of <span class="math inline">\(d\)</span> is
+required.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-constructions">27 Constructions of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 4 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-relative-discriminant]] Scope: Complete generated standalone statement and proof/cited-known justification read after source exposure. All scheme, rank, degree, line-bundle and arbitrary-map hypotheses are explicit. The quotient convention fixes the determinant sign. Mordant6.2.7(1) is credited for the full formation theorem after dualizing both conventions. Only the smoothness clause requires a subbundle. Fibre-Cartier062Y(3) and Saito2.3 apply over any base, and rank1 is separately covered by Demazure Example3. No inversion of the degree or Noetherian hypothesis is introduced. Outcome: PASS in the stated scope. Final unit SHA256 bc8b7780a4c0be38c61746633f88dca5dfab35e78adea1893f7ff48f5b47b978. Manuscript SHA256 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09. All nine generated units were read, targeted extraction corrections were read, and the native harness compiled with exit0, zero overfull boxes and no unresolved references/citations. This is not a blind reconstruction, a new computation, human verification or proof-assistant verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md ; checks/stacks_units/constructions/theorem-relative-discriminant.tex.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem A [E:VOL_III_D_SCHEMES:theorem-relative-discriminant]] Scope: Actual final seven-page image review by the parent and clean final build; no page-image inspection by the integrator is implied. Outcome: Root publication gate PASS at 2026-11-29T22:43:11.719959+00:00; final source 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09; final PDF dd2d97797809fc1b082437169ec678a84618e6727a530f13ac1622f942e7a604. All nine numbered units in scope. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-relative-discriminant]] Scope: Complete printed statement and entire specialized proof; exact known dependencies and stated boundaries checked [Original event type: proof-review; imported source-aware root event.]. Outcome: PASS at the stated scope. Source-aware root review; preserved same-model statement-only chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md ; checks/records/VOL_III_D_SCHEMES_12_root_checks.tsv.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/discriminant_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-relative-discriminant]] Scope: One preserved same-model statement-only reconstruction of A,B and the supplied equation-twist, conic, cubic-degree, zero-equation and boundary assertions. Demazure integral theorem was a granted known input; its proof and attribution are not independently reconstructed. The known Saito Weierstrass-sign assertion was not in the packet. Only the packet was opened before sealing; no target or external proof exposure. Outcome: PASS in exactly the manifest and recorded assertion scopes; original preserved SHA 0b12b5c88d7159b6506ee54e92051b172833220e78c7912b176e381cad04aed5. No human or formal verification. Record: the run&#x27;s checks/records/discriminant_blind/VOL_III_D_SCHEMES_12_original_reconstruction.md ; checks/records/discriminant_blind/VOL_III_D_SCHEMES_12_exposure_log.json.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/discriminant_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-relative-discriminant]] Scope: One same-worker revisit of the preserved reconstruction. After preservation the worker opened Stacks01XS,00T7 and0FMH and saw search snippets/proof fragments; this audit is not externally proof-blind. No target manuscript or source proof was opened. The degree-one constant is explicitly a separate convention. This is not a second independent reconstruction. Outcome: PASS in exactly the manifest and recorded assertion scopes; original preserved SHA 0b12b5c88d7159b6506ee54e92051b172833220e78c7912b176e381cad04aed5. No human or formal verification. Record: the run&#x27;s checks/records/discriminant_blind/VOL_III_D_SCHEMES_12_independent_self_audit.md ; checks/records/discriminant_blind/VOL_III_D_SCHEMES_12_exposure_log.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem A] Followed: the convention change E_0 = E dual, M_0 = M dual; the fibrewise Cartier criterion; the case N = 1; the exponents and the scaling D and w checked against each other.</li></ul></details></article>
+<p>The formation assertion is Mordant’s Definition and
+Proposition 6.2.7(1), expressed in the stated projective-bundle
+convention (<a href="#bib-Mordant2024">Mordant, 2024</a>, p. 89). The smoothness assertion is
+the relative hypersurface specialization of Demazure’s criterion,
+in the all-ring formulation of <a href="#bib-Saito2011">Saito (2011, Proposition 2.3)</a>.
+Theorem A specifies the line on which the corrected discriminant
+lives. A nonzero element of the base ring is not enough: it must
+be a unit locally, or equivalently nonzero in every residue field.
+This distinction is necessary when the base has several fibres
+or nilpotents.</p>
+<p>For plane cubics both exponents in <a class="ref" href="#eq-2">(2)</a> equal
+twelve. Their equality has a geometric interpretation.</p>
+<article class="stmt maintheorem" id="WB-0040.002"><p class="sh"><a class="num" href="#WB-0040.002">Theorem B</a> <span class="ttl">(Adjunction and the cubic Hodge line)</span>. <a class="tag" href="../../t/WB-0040.002/index.html" title="permanent address of this statement">WB-0040.002</a></p><div class="st it">
+<p>In Theorem A, suppose <span class="math inline">\(N=d=3\)</span> and <span class="math inline">\(\varphi\)</span> is a subbundle
+inclusion. Write <span class="math inline">\(p:X\to S\)</span>. Then the natural map
+<span class="math inline">\(\OO_S\to p_*\OO_X\)</span> is an isomorphism.
+If <span class="math inline">\(p\)</span> is smooth, the Hodge sheaf
+<span class="math inline">\(\Lambda=p_*\Omega^1_{X/S}\)</span> is invertible, and there is a
+canonical isomorphism
+<span class="anchor" id="eq-3"></span><span class="math display">\[\Lambda\simeq\det E\otimes M^{-1}.\tag{3}\]</span>
+Thus the line in <a class="ref" href="#eq-2">(2)</a> is <span class="math inline">\(\Lambda^{12}\)</span>.</p>
+<p>In the smooth case, suppose <span class="math inline">\(E\)</span> has a filtration with successive
+quotients <span class="math inline">\(\OO_S,L^2,L^3\)</span>, where <span class="math inline">\(L\)</span> is invertible, and suppose
+an isomorphism <span class="math inline">\(\Omega^1_{X/S}\simeq p^*L^{-1}\)</span> is given.
+Then <span class="math inline">\(M\simeq L^6\)</span>, <span class="math inline">\(\Lambda\simeq L^{-1}\)</span>, and the
+discriminant line is <span class="math inline">\(L^{-12}\)</span>. A section of <span class="math inline">\(p\)</span> is not required.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-constructions">27 Constructions of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-cubic-hodge-line]] Scope: Complete generated standalone statement and proof/cited-known justification read after source exposure. The rank3 cubic hypotheses are fully restated, rather than referring to TheoremA. The complete unwrapped Section4 deduction is included: equation ideal, arbitrary-ring projective cohomology, projection formula, functorial Euler gluing on the graded symmetric algebra, conormal determinant and final base descent. p_*O=O is proved before smoothness is used. The specified differential-line identity descends without a section and gives M=L^6. No construction of the assumed filtration is claimed. Outcome: PASS in the stated scope. Final unit SHA256 4c88c612a1901b6da93a7fb9909e95351aaacd668d6cd491dec4ee9dd87d214a. Manuscript SHA256 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09. All nine generated units were read, targeted extraction corrections were read, and the native harness compiled with exit0, zero overfull boxes and no unresolved references/citations. This is not a blind reconstruction, a new computation, human verification or proof-assistant verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md ; checks/stacks_units/constructions/theorem-cubic-hodge-line.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Theorem B [E:VOL_III_D_SCHEMES:theorem-cubic-hodge-line]] Scope: Complete printed statement and entire specialized proof; exact known dependencies and stated boundaries checked [Original event type: proof-review; imported source-aware root event.]. Outcome: PASS at the stated scope. Source-aware root review; preserved same-model statement-only chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md ; checks/records/VOL_III_D_SCHEMES_12_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem B] Followed: p_* O_X = O_S by projective-space cohomology; the Euler and conormal determinants with their cancelling twists; descent by the projection formula; L^5 and L^6.</li></ul></details></article>
+<p>The last assertion verifies the calculation on scan 005 without
+assuming that pullback of line bundles is automatically injective:
+the equality <span class="math inline">\(p_*\OO_X=\OO_S\)</span> supplies the descent. The symbol
+<span class="math inline">\(L\)</span> there follows the tangent-line convention, so the Hodge line
+is its dual. The filtration itself is a hypothesis of this
+calculation; no construction of a Weierstrass presentation is
+being asserted.</p>
+<h3 id="s-credit-and-context">Credit and context</h3>
+<p>The integral normalization, its coefficient degree and its
+change-of-variables character are due to
+<a href="#bib-Demazure2012">Demazure (2012, §5, Lemma 11, Definition 4 and Propositions 11–12)</a>.
+Mordant states the entire discriminant-line construction over an
+arbitrary scheme. These are known theorems, used here with their
+exact normalizations rather than reproved. The cubic Hodge
+calculation is a specialization of the Euler and conormal
+sequences, projective-space cohomology and the projection formula.
+The contribution of this paper is the explicit comparison of
+those results with the two archive leaves, including the
+counterexamples to the incorrect degree and to an unrestricted
+smoothness interpretation.</p>
+<p>The following table separates the assertions in the leaves
+from their mathematical resolution.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Archive assertion</th>
+<th style="text-align: left;">Resolution and credit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Cubic equation, scan 005</td>
+<td style="text-align: left;">Correct weight six; Theorem B gives
+the full adjunction and descent calculation.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Discriminant degree, scan 006</td>
+<td style="text-align: left;">The proposed degree is false in general;
+Demazure’s degree is <span class="math inline">\((r+1)(d-1)^r\)</span>. Example <a class="ref" href="#WB-0040.006">3.3</a>
+gives twelve in place of six.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Smoothness criterion, scan 006</td>
+<td style="text-align: left;">Correct for
+nonzero-fibre hypersurfaces with the divided integral
+discriminant; Theorem A gives the full line and base scope.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Equation ideal, scan 006</td>
+<td style="text-align: left;">The map is <span class="math inline">\(\pi^*M\otimes\OO(-d)\to\OO\)</span> in our convention.
+Proposition <a class="ref" href="#WB-0040.004">3.1</a> verifies the sign;
+it does not decide the doubtful final glyph.</td>
+</tr>
+</tbody>
+</table>
+<p>Saito’s comparison with a Weierstrass equation also fixes a sign:
+in his compatible Jacobian normalization the divided cubic
+discriminant is the negative of the classical Weierstrass
+discriminant (<a href="#bib-Saito2011">Saito, 2011</a>, §5.3). The line
+<span class="math inline">\(\Lambda^{12}\)</span> does not determine that sign.
+Among recent AI-produced treatments, Hua’s edition of the archive
+gives the odd-rank quadratic half-discriminant and a ternary
+quadratic example (<a href="#bib-Hua2026">Hua, 2026</a>, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c77">cotes 77</a> and 70).
+Those are the quadratic specialization of the integral
+normalization used here. The present argument uses the published
+discriminant theorems and the explicit calculations below.</p>
+<h3 id="s-proof-overview">Proof overview</h3>
+<p>The first issue is integral normalization: the partial-derivative
+resultant has a predictable integer content, which must be
+removed in the universal coefficient ring before any reduction
+of characteristic. The second is the distinction between
+rescaling an equation and changing projective coordinates.
+Their characters give two different tensor factors in the
+discriminant line. Mordant’s theorem already carries out this
+global construction. The nonzero-fibre hypothesis makes the
+equation a relative effective Cartier divisor, where Saito’s
+smooth-divisor criterion applies.</p>
+<p>For a cubic, the Euler sequence gives the determinant of the
+ambient cotangent bundle, and the conormal line removes the
+equation. The two degree-three twists cancel. Projective-space
+cohomology then identifies <span class="math inline">\(p_*\OO_X\)</span> with <span class="math inline">\(\OO_S\)</span>, allowing
+the resulting line-bundle identity to descend to the base.
+The conic and cubic examples isolate the two mistakes that an
+uncorrected determinant or exponent would introduce.</p>
+<h2 id="s-2"><span class="n">2</span> The integral invariant and the relative criterion</h2>
+<p>This section fixes the known invariant and translates its
+relative formulation into our convention. Let
+<span class="math inline">\(U=\mathbf Z[c_\alpha:|\alpha|=d]\)</span> and
+<span class="math inline">\(F=\sum_{|\alpha|=d}c_\alpha X^\alpha\)</span> in <span class="math inline">\(N\)</span> variables.
+Normalize the multivariate resultant by
+<span class="math inline">\(\Res(X_1^{e_1},\ldots,X_N^{e_N})=1\)</span>.</p>
+<article class="stmt theorem" id="WB-0040.003"><p class="sh"><a class="num" href="#WB-0040.003">Theorem 2.1</a> <span class="ttl">(Demazure’s integral discriminant)</span>. <a class="tag" href="../../t/WB-0040.003/index.html" title="permanent address of this statement">WB-0040.003</a></p><div class="st it">
+<p>With <a class="ref" href="#eq-1">(1)</a>, there is a primitive polynomial
+<span class="math inline">\(\Disc_{N,d}\in U\)</span> characterized by
+<span class="anchor" id="eq-4"></span><span class="math display">\[\Res(\partial_1F,\ldots,\partial_NF)
+   =d^{a_{N,d}}\Disc_{N,d}(F).\tag{4}\]</span>
+The positive content of the left side is exactly <span class="math inline">\(d^{a_{N,d}}\)</span>.
+For a degree-<span class="math inline">\(d\)</span> form <span class="math inline">\(f\)</span> over any ring <span class="math inline">\(R\)</span>, evaluate this
+integral polynomial on its coefficients to define <span class="math inline">\(\Disc(f)\)</span>.
+For <span class="math inline">\(\lambda\in R\)</span> and every <span class="math inline">\(N\times N\)</span> matrix <span class="math inline">\(g\)</span> over <span class="math inline">\(R\)</span>,
+<span class="math display">\[\Disc(\lambda f)=\lambda^D\Disc(f),\qquad
+ \Disc(f\circ g)=\det(g)^w\Disc(f).\]</span>
+Evaluation commutes with every ring homomorphism. Over a field,
+<span class="math inline">\(\Disc(f)=0\)</span> if and only if <span class="math inline">\(f\)</span> and all its partial derivatives
+have a common nonzero zero after a finite field extension.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-constructions">27 Constructions of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem 2.1 [E:VOL_III_D_SCHEMES:theorem-integral-discriminant]] Scope: Complete generated standalone statement and proof/cited-known justification read after source exposure. The universal integer coefficient ring, normalized resultant, positive content, all matrices over all rings, coefficient degree, base change and finite-extension critical-zero condition are explicit. This is a known Demazure theorem with exact citations. The unit does not reproduce its long proof or claim priority. Outcome: PASS in the stated scope. Final unit SHA256 f3a5a77ead8da0259fb97c78d4da479f1a8091aeccbf5525fd782d6713c566d1. Manuscript SHA256 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09. All nine generated units were read, targeted extraction corrections were read, and the native harness compiled with exit0, zero overfull boxes and no unresolved references/citations. This is not a blind reconstruction, a new computation, human verification or proof-assistant verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md ; checks/stacks_units/constructions/theorem-integral-discriminant.tex.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Theorem 2.1 [E:VOL_III_D_SCHEMES:theorem-integral-discriminant]] Scope: Complete printed known statement and exact primary-source comparison; cited without general reproof [Original event type: source-comparison; imported source-aware root event.]. Outcome: PASS at the stated scope. Source-aware root review; preserved same-model statement-only chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md ; checks/records/VOL_III_D_SCHEMES_12_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem 2.1] A known theorem, cited (Demazure); the degrees and the content exponent checked in the examples.</li></ul></details></article>
+<p>These are precisely <a href="#bib-Demazure2012">Demazure (2012, §5, Lemma 11, Definition 4,
+Proposition 11(a)–(c),(e) and Proposition 12)</a>.
+Equation <a class="ref" href="#eq-4">(4)</a> is imposed over <span class="math inline">\(U\)</span>,
+where division by the positive content is unambiguous. Over a
+ring where <span class="math inline">\(d\)</span> is a zerodivisor, it is the resulting integral
+polynomial, not division in <span class="math inline">\(R\)</span>, that defines <span class="math inline">\(\Disc(f)\)</span>.
+The fixed resultant convention also fixes the sign.</p>
+<div class="proof">
+<p><em>Convention specialization for Theorem A.</em>
+Mordant’s Definition and Proposition 6.2.7(1) applies to a
+section of <span class="math inline">\(\Sym^d(E_0^\vee)\otimes M_0\)</span> and gives a section
+of <span class="math inline">\(M_0^D\otimes(\det E_0)^{-w}\)</span>. Set
+<span class="math inline">\(E_0=E^\vee\)</span> and <span class="math inline">\(M_0=M^{-1}\)</span>. The section is exactly
+<span class="math inline">\(\varphi\)</span>, and the resulting line is
+<span class="math inline">\(M^{-D}\otimes(\det E)^w\)</span> as claimed. Its prescribed local
+coefficient polynomial is the integral polynomial in
+<a class="ref" href="#eq-4">(4)</a>; polynomial evaluation gives
+arbitrary base-change compatibility.</p>
+<p>Suppose now that <span class="math inline">\(\varphi\)</span> is a subbundle. Its nonzero equation
+on each projective-space fibre is a nonzerodivisor wherever
+it vanishes. The fibrewise Cartier criterion therefore makes
+<span class="math inline">\(X\)</span> a relative effective Cartier divisor
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?062Y">062Y</a>, part (3)). For <span class="math inline">\(N\geq2\)</span>, trivialize
+<span class="math inline">\(E\)</span> and <span class="math inline">\(M\)</span> over an affine open of <span class="math inline">\(S\)</span> and apply
+<a href="#bib-Saito2011">Saito (2011, Proposition 2.3)</a>: the local divided
+discriminant is a unit exactly when the equation defines a
+smooth divisor. This proves the asserted equivalence locally
+on <span class="math inline">\(S\)</span>. When <span class="math inline">\(N=1\)</span>, the subbundle map
+<span class="math inline">\(M\to E^d\)</span> is an isomorphism, so its equation locus in
+<span class="math inline">\(\mathbf P(E)=S\)</span> is empty. Demazure’s Example 3 gives
+<span class="math inline">\(\Disc(cX^d)=c\)</span>, a unit in each such frame, proving this
+remaining case.</p>
+<p class="qed">□</p></div>
+<p>No assertion that the zero scheme of <span class="math inline">\(\delta_\varphi\)</span> is
+itself an effective Cartier divisor on an arbitrary base is
+implicit here. Its local coefficient may be a zerodivisor,
+or may vanish identically.</p>
+<h2 id="s-3"><span class="n">3</span> The equation twist and two diagnostic forms</h2>
+<p>This section records the elementary calculations that determine
+the signs, coefficient degree and characteristic-two behavior
+needed for the archive comparison.</p>
+<article class="stmt proposition" id="WB-0040.004"><p class="sh"><a class="num" href="#WB-0040.004">Proposition 3.1</a> <span class="ttl">(The equation map has negative twist)</span>. <a class="tag" href="../../t/WB-0040.004/index.html" title="permanent address of this statement">WB-0040.004</a></p><div class="st it">
+<p>A map <span class="math inline">\(\varphi:M\to\Sym^dE\)</span> defines its equation through
+<span class="math display">\[\pi^*M\otimes\OO_{\mathbf P(E)}(-d)
+       \longrightarrow\OO_{\mathbf P(E)}.\]</span>
+If <span class="math inline">\(\varphi\)</span> is a subbundle, this identifies its source with
+the ideal sheaf of <span class="math inline">\(X\)</span>. On <span class="math inline">\(\mathbf P^1_k\)</span> over a field,
+<span class="math inline">\(\Hom(\OO(1),\OO)=0\)</span>, whereas every nonzero linear form
+defines a nonzero map <span class="math inline">\(\OO(-1)\to\OO\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-constructions">27 Constructions of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-equation-twist]] Scope: Complete generated standalone statement and proof/cited-known justification read after source exposure. The full quotient convention and finite-rank equation data are repeated. Tautological evaluation gives the negative twist; the subbundle premise gives the ideal identification. The field P1 Hom calculation is a distinct linear diagnostic. This establishes the mathematical sign and does not decide the ambiguous archival glyph. Outcome: PASS in the stated scope. Final unit SHA256 22199cf45994b173fa47c016e0f0cc8bfcef68ae1fac310b18ee057868f7f881. Manuscript SHA256 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09. All nine generated units were read, targeted extraction corrections were read, and the native harness compiled with exit0, zero overfull boxes and no unresolved references/citations. This is not a blind reconstruction, a new computation, human verification or proof-assistant verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md ; checks/stacks_units/constructions/proposition-equation-twist.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-equation-twist]] Scope: Complete printed statement and entire specialized proof; exact known dependencies and stated boundaries checked [Original event type: proof-review; imported source-aware root event.]. Outcome: PASS at the stated scope. Source-aware root review; preserved same-model statement-only chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md ; checks/records/VOL_III_D_SCHEMES_12_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 3.1] Followed.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Compose <span class="math inline">\(\pi^*\varphi\)</span> with the symmetric power of the
+tautological quotient <span class="math inline">\(\pi^*E\to\OO(1)\)</span>. This gives
+<span class="math inline">\(\pi^*M\to\OO(d)\)</span>; tensoring by <span class="math inline">\(\OO(-d)\)</span> gives the
+displayed map. Its image is the equation ideal by definition.
+In the subbundle case the relative Cartier assertion used in
+Theorem A shows that the local equation is a nonzerodivisor,
+so the map is injective and identifies the ideal with its source.
+Finally,
+<span class="math inline">\(\Hom(\OO(1),\OO)=H^0(\mathbf P^1_k,\OO(-1))=0\)</span> by
+<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/III/2/#2.1.12">EGA III, Proposition 2.1.12</a> (<a href="#bib-EGAIIIone">Grothendieck and Dieudonné, 1961</a>), while a
+nonzero degree-one polynomial yields the stated negative-twist
+map by the same construction.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0040.005"><p class="sh"><a class="num" href="#WB-0040.005">Example 3.2</a> <span class="ttl">(A smooth conic in characteristic two)</span>. <a class="tag" href="../../t/WB-0040.005/index.html" title="permanent address of this statement">WB-0040.005</a></p><div class="st">
+<p>For <span class="math inline">\(q=ax^2+by^2+cz^2+u xy+v xz+t yz\)</span>, one has
+<span class="anchor" id="eq-5"></span><span class="math display">\[\Disc(q)=4abc-at^2-bv^2-cu^2+uvt.\tag{5}\]</span>
+In particular <span class="math inline">\(x^2+yz\)</span> over <span class="math inline">\(\mathbf F_2\)</span> is smooth and
+has divided discriminant <span class="math inline">\(1\)</span>, although the resultant of
+its three partial derivatives is zero.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-constructions">27 Constructions of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 computation or formal certificate, 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 3.2 [E:VOL_III_D_SCHEMES:example-characteristic-two-conic]] Scope: Complete generated standalone statement and proof/cited-known justification read after source exposure. All six universal integer coefficients and the three-by-three Hessian are included. Division by two occurs integrally before specialization. Over F2, simultaneous vanishing of the form and derivatives forces all three homogeneous coordinates to vanish over every field extension. The divided value is1 while the unnormalized resultant is0. No finite enumeration is used as proof of this geometric statement. Outcome: PASS in the stated scope. Final unit SHA256 0a583ae39d33ff7c3dadc0a9be8fb2b36eb7e089055e5210053190e12a886a37. Manuscript SHA256 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09. All nine generated units were read, targeted extraction corrections were read, and the native harness compiled with exit0, zero overfull boxes and no unresolved references/citations. This is not a blind reconstruction, a new computation, human verification or proof-assistant verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md ; checks/stacks_units/constructions/example-characteristic-two-conic.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Example 3.2 [E:VOL_III_D_SCHEMES:example-characteristic-two-conic]] Scope: Complete printed statement and entire specialized proof; exact known dependencies and stated boundaries checked [Original event type: proof-review; imported source-aware root event.]. Outcome: PASS at the stated scope. Source-aware root review; preserved same-model statement-only chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md ; checks/records/VOL_III_D_SCHEMES_12_root_checks.tsv.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/discriminant_blind: [Example 3.2 [E:VOL_III_D_SCHEMES:example-characteristic-two-conic]] Scope: Actual separate exact computation at22:33:24.526083UTC: integral quadratic determinant, its F2 specialization, diagonal Macaulay exponent calculation, Fermat scaling and eight integral Cech support patterns. Background-source exposure had occurred after original preservation. These finite calculations do not mechanically prove the general discriminant theorem or sheaf arguments. Outcome: PASS in exactly the manifest and recorded assertion scopes; original preserved SHA 0b12b5c88d7159b6506ee54e92051b172833220e78c7912b176e381cad04aed5. No human or formal verification. Record: the run&#x27;s checks/records/discriminant_blind/VOL_III_D_SCHEMES_12_independent_calculation_results.json ; checks/records/discriminant_blind/VOL_III_D_SCHEMES_12_exposure_log.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Example 3.2] Recomputed: the determinant 8abc - 2at^2 - 2bv^2 - 2cu^2 + 2uvt and its half; x^2 + yz in characteristic two.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The partial derivatives are linear forms with matrix
+<span class="math display">\[H=\begin{pmatrix}2a&amp;u&amp;v\\u&amp;2b&amp;t\\v&amp;t&amp;2c\end{pmatrix}.\]</span>
+Their resultant is its determinant. Direct expansion gives
+<span class="math display">\[\det H=8abc-2at^2-2bv^2-2cu^2+2uvt.\]</span>
+For <span class="math inline">\(N=3,d=2\)</span>, the exponent <span class="math inline">\(a_{N,d}\)</span> in
+<a class="ref" href="#eq-4">(4)</a> is one. Dividing this
+integer polynomial by two proves <a class="ref" href="#eq-5">(5)</a>;
+this is also Demazure’s Example 6. On specializing to
+<span class="math inline">\(x^2+yz\)</span>, the integral divided value is <span class="math inline">\(-1\)</span>, which becomes
+<span class="math inline">\(1\)</span> over <span class="math inline">\(\mathbf F_2\)</span>. The partial derivatives in
+characteristic two are <span class="math inline">\(0,z,y\)</span>. A common zero of the equation
+and these derivatives over any field extension has
+<span class="math inline">\(y=z=0\)</span> and then <span class="math inline">\(x^2=0\)</span>, hence <span class="math inline">\(x=0\)</span>. There is no critical
+projective point, so the conic is smooth by Theorem A.
+Its partial-derivative resultant is zero because its first
+partial derivative is zero.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0040.006"><p class="sh"><a class="num" href="#WB-0040.006">Example 3.3</a> <span class="ttl">(The coefficient degree of a plane cubic)</span>. <a class="tag" href="../../t/WB-0040.006/index.html" title="permanent address of this statement">WB-0040.006</a></p><div class="st">
+<p>For <span class="math inline">\(f_\lambda=\lambda(x^3+y^3+z^3)\)</span> over
+<span class="math inline">\(\mathbf Q[\lambda]\)</span>,
+<span class="math display">\[\Res(\partial_x f_\lambda,\partial_y f_\lambda,
+                 \partial_z f_\lambda)=3^{12}\lambda^{12},
+ \qquad
+ \Disc(f_\lambda)=3^9\lambda^{12}.\]</span>
+Consequently the proposed coefficient degree six on scan 006
+is false; the degree is twelve.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-constructions">27 Constructions of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 3.3 [E:VOL_III_D_SCHEMES:example-cubic-degree]] Scope: Complete generated standalone statement and proof/cited-known justification read after source exposure. The exact scaled Fermat cubic is over Q[lambda]. Multidegree four in each derivative coefficient gives3^12 lambda^12 and division by3^3 gives3^9 lambda^12. This is a polynomial-degree diagnostic. No subbundle or smooth-family assertion is made at the zero parameter. Outcome: PASS in the stated scope. Final unit SHA256 327b669b4d2fe5d8c05a313828fed62e1f7fecf928a336965cf8571983a7f6ab. Manuscript SHA256 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09. All nine generated units were read, targeted extraction corrections were read, and the native harness compiled with exit0, zero overfull boxes and no unresolved references/citations. This is not a blind reconstruction, a new computation, human verification or proof-assistant verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md ; checks/stacks_units/constructions/example-cubic-degree.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Example 3.3 [E:VOL_III_D_SCHEMES:example-cubic-degree]] Scope: Complete printed statement and entire specialized proof; exact known dependencies and stated boundaries checked [Original event type: proof-review; imported source-aware root event.]. Outcome: PASS at the stated scope. Source-aware root review; preserved same-model statement-only chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md ; checks/records/VOL_III_D_SCHEMES_12_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Example 3.3] Recomputed: the resultant (3 lambda)^12 and the content 3^3.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The three partial derivatives are <span class="math inline">\(3\lambda x^2\)</span>,
+<span class="math inline">\(3\lambda y^2\)</span> and <span class="math inline">\(3\lambda z^2\)</span>. The resultant has degree
+four in each of these three scalar coefficients, so its
+normalized monomial value is <span class="math inline">\((3\lambda)^{12}\)</span>; equivalently
+this is Demazure’s §5, Example 1. Formula
+<a class="ref" href="#eq-1">(1)</a> gives <span class="math inline">\(a_{3,3}=(2^3+1)/3=3\)</span>, and division
+by <span class="math inline">\(3^3\)</span> gives the displayed divided discriminant. A
+homogeneous coefficient polynomial of degree six with
+nonzero value at <span class="math inline">\(f_1\)</span> would instead scale as <span class="math inline">\(\lambda^6\)</span>,
+which is incompatible with this identity.</p>
+<p class="qed">□</p></div>
+<p>The parameter value <span class="math inline">\(\lambda=0\)</span> is used only for the
+polynomial-degree comparison. The equation is not a
+subbundle family over the whole affine parameter line.
+On its open set <span class="math inline">\(\lambda\ne0\)</span> it is a smooth cubic family.</p>
+<h2 id="s-4"><span class="n">4</span> Adjunction and the Hodge line</h2>
+<p>This section proves Theorem B by specializing the standard
+exact sequences, with the base descent included.
+Since the cubic equation is a relative effective Cartier
+divisor, Proposition <a class="ref" href="#WB-0040.004">3.1</a> gives
+<span class="anchor" id="eq-6"></span><span class="math display">\[0\longrightarrow\pi^*M\otimes\OO(-3)
+  \longrightarrow\OO_{\mathbf P(E)}
+  \longrightarrow i_*\OO_X\longrightarrow0,\tag{6}\]</span>
+where <span class="math inline">\(i:X\hookrightarrow\mathbf P(E)\)</span>.
+<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/III/2/#2.1.15">EGA III, Proposition 2.1.15</a>, applied with projective
+relative dimension two, gives
+<span class="math display">\[\pi_*\OO=\OO_S,\qquad
+ \pi_*\OO(-3)=0,\qquad R^1\pi_*\OO(-3)=0.\]</span>
+These formulas hold over an arbitrary ring, as in
+Proposition 2.1.12 of the same source; see also
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 01XT)</a>. The projection formula with the
+invertible sheaf <span class="math inline">\(M\)</span> (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?01E8">01E8</a>) therefore
+shows, by applying <span class="math inline">\(\pi_*\)</span> to <a class="ref" href="#eq-6">(6)</a>, that
+the natural map <span class="math inline">\(\OO_S\to p_*\OO_X\)</span> is an isomorphism.
+Smoothness of <span class="math inline">\(p\)</span> has not been used in this step.</p>
+<p>Assume now that <span class="math inline">\(p\)</span> is smooth. The relative Euler sequence
+in quotient convention is
+<span class="math display">\[0\longrightarrow\Omega^1_{\mathbf P(E)/S}
+ \longrightarrow\pi^*E\otimes\OO(-1)
+ \longrightarrow\OO\longrightarrow0.\]</span>
+It is the functorial projective-bundle form of
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 0FMH)</a>. On the graded algebra <span class="math inline">\(\Sym E\)</span>,
+relative differentials of degree-one generators transform
+by the frame matrix. Hence the Euler maps and their
+sheafified kernels glue. Taking the determinant gives
+<span class="anchor" id="eq-7"></span><span class="math display">\[\det\Omega^1_{\mathbf P(E)/S}
+       \simeq\pi^*\det E\otimes\OO(-3).\tag{7}\]</span>
+The conormal line of the cubic is
+<span class="math inline">\(p^*M\otimes\OO_X(-3)\)</span>
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0B3P">0B3P</a>). Smoothness of <span class="math inline">\(X/S\)</span> makes
+the conormal sequence short exact
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06AA">06AA</a>):
+<span class="math display">\[0\longrightarrow p^*M\otimes\OO_X(-3)
+ \longrightarrow i^*\Omega^1_{\mathbf P(E)/S}
+ \longrightarrow\Omega^1_{X/S}\longrightarrow0.\]</span>
+Here the last term has rank one, since a nonzero smooth
+cubic in a projective plane has relative dimension one.
+Taking determinants and using <a class="ref" href="#eq-7">(7)</a>
+therefore yields
+<span class="anchor" id="eq-8"></span><span class="math display">\[\Omega^1_{X/S}\simeq p^*(\det E\otimes M^{-1}).\tag{8}\]</span>
+The projection formula and <span class="math inline">\(p_*\OO_X=\OO_S\)</span> give
+<a class="ref" href="#eq-3">(3)</a>. Since <span class="math inline">\(D=w=12\)</span>, this also identifies
+the discriminant line with <span class="math inline">\(\Lambda^{12}\)</span>.</p>
+<p>Finally, the indicated filtration gives
+<span class="math inline">\(\det E\simeq L^{2+3}=L^5\)</span>. Push the specified
+isomorphism <span class="math inline">\(\Omega^1_{X/S}\simeq p^*L^{-1}\)</span> forward
+and apply the projection formula once more. It follows that
+<span class="math display">\[\det E\otimes M^{-1}\simeq L^{-1},
+ \qquad M\simeq L\otimes\det E\simeq L^6.\]</span>
+Consequently <span class="math inline">\(\Lambda\simeq L^{-1}\)</span> and the
+discriminant line is <span class="math inline">\(L^{-12}\)</span>. This proves all of
+Theorem B.</p>
+<article class="stmt remark" id="WB-0040.007"><p class="sh"><a class="num" href="#WB-0040.007">Remark 4.1</a> <span class="ttl">(Comparison with the classical Weierstrass sign)</span>. <a class="tag" href="../../t/WB-0040.007/index.html" title="permanent address of this statement">WB-0040.007</a></p><div class="st">
+<p>For the Jacobian Weierstrass equation associated with a
+ternary cubic in Saito’s conventions, his §5.3 gives
+<span class="math inline">\(\Disc(F)=-\Delta\)</span>, where <span class="math inline">\(\Delta\)</span> is the classical
+Weierstrass discriminant. In particular the Fermat cubic
+has <span class="math inline">\(\Disc(F)=3^9\)</span> and the associated <span class="math inline">\(\Delta=-3^9\)</span>.
+There is no further numerical factor in that comparison.
+We keep the divided-discriminant sign throughout; the
+identification with <span class="math inline">\(\Lambda^{12}\)</span> alone does not choose it.
+This is a known comparison, not an additional theorem here.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-constructions">27 Constructions of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Remark 4.1 [E:VOL_III_D_SCHEMES:remark-weierstrass-sign]] Scope: Complete generated standalone statement and proof/cited-known justification read after source exposure. The divided resultant convention is explicit. Saito section5.3 supplies the compatible associated-Jacobian Weierstrass comparison, with negative sign and no extra factor. The Fermat values fix that sign. The Hodge-line notation is defined in the standalone unit, and the line-identification theorem is an explicit dependency rather than an unexplained symbol. Outcome: PASS in the stated scope. Final unit SHA256 8eaece4628d8e02a9554b1227dfc4e01a2b75a490a6e3069a2b6ab4d1b830535. Manuscript SHA256 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09. All nine generated units were read, targeted extraction corrections were read, and the native harness compiled with exit0, zero overfull boxes and no unresolved references/citations. This is not a blind reconstruction, a new computation, human verification or proof-assistant verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md ; checks/stacks_units/constructions/remark-weierstrass-sign.tex.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Remark 4.1 [E:VOL_III_D_SCHEMES:remark-weierstrass-sign]] Scope: Complete printed known statement and exact primary-source comparison; cited without general reproof [Original event type: source-comparison; imported source-aware root event.]. Outcome: PASS at the stated scope. Source-aware root review; preserved same-model statement-only chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md ; checks/records/VOL_III_D_SCHEMES_12_root_checks.tsv.</li></ul></details></article>
+<h2 id="s-5"><span class="n">5</span> Boundary cases and remaining questions</h2>
+<p>This section specifies the exact boundary of the smoothness
+claim and the documentary questions left by the leaves.</p>
+<article class="stmt example" id="WB-0040.008"><p class="sh"><a class="num" href="#WB-0040.008">Example 5.1</a> <span class="ttl">(The zero equation)</span>. <a class="tag" href="../../t/WB-0040.008/index.html" title="permanent address of this statement">WB-0040.008</a></p><div class="st">
+<p>Let <span class="math inline">\(S\)</span> be nonempty and let <span class="math inline">\(\varphi=0\)</span> in Theorem A.
+Then <span class="math inline">\(X=\mathbf P(E)\)</span> is smooth over <span class="math inline">\(S\)</span>, but
+<span class="math inline">\(\delta_\varphi=0\)</span> and does not generate its line.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-constructions">27 Constructions of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 5.1 [E:VOL_III_D_SCHEMES:example-zero-equation]] Scope: Complete generated standalone statement and proof/cited-known justification read after source exposure. The nonempty base, rankN&gt;=1, degree&gt;=2, arbitrary zero map and full discriminant line are restated. The zero equation is the smooth ambient projective bundle, including rank1, while positive coefficient degree makes its section zero and nongenerating. This is not a refutation of the archive projective parameter family. Outcome: PASS in the stated scope. Final unit SHA256 51b43c5f1580f93e1106f3a25df6cb170e88d5d1876576703b1894044bc75416. Manuscript SHA256 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09. All nine generated units were read, targeted extraction corrections were read, and the native harness compiled with exit0, zero overfull boxes and no unresolved references/citations. This is not a blind reconstruction, a new computation, human verification or proof-assistant verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md ; checks/stacks_units/constructions/example-zero-equation.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Example 5.1 [E:VOL_III_D_SCHEMES:example-zero-equation]] Scope: Complete printed statement and entire specialized proof; exact known dependencies and stated boundaries checked [Original event type: proof-review; imported source-aware root event.]. Outcome: PASS at the stated scope. Source-aware root review; preserved same-model statement-only chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md ; checks/records/VOL_III_D_SCHEMES_12_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Example 5.1] Followed: the zero form has discriminant zero and a smooth zero locus; it bears on property (2) of Mordant&#x27;s 6.2.7 read for arbitrary sections.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting: [Example 5.1] Citation check against the source. Mordant&#x27;s Definitions and Propositions 6.2.6 and 6.2.7, the homogeneity formula, the definition of a horizontal hypersurface and the application read in the LaTeX source of arXiv:2212.11019v3: property (2), read for an arbitrary section, needs the value to be nonzero; property (1) and the application are unaffected. The author was told on 30 November 2026.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The ideal of the zero equation is zero, so its equation
+locus is the ambient projective bundle, which is smooth.
+The polynomial <span class="math inline">\(\Disc\)</span> is homogeneous of positive
+coefficient degree <span class="math inline">\(D\)</span>, and hence evaluates to zero at
+the zero form. On a nonempty base the zero section does
+not generate an invertible sheaf.</p>
+<p class="qed">□</p></div>
+<p>This also explains the qualification needed in the
+smoothness sentence following Mordant’s formation
+theorem (<a href="#bib-Mordant2024">Mordant, 2024</a>, Definition and Proposition 6.2.7(2)):
+if it is read for arbitrary sections, it requires the
+nonzero-fibre hypothesis or the smooth-divisor formulation.
+The formation assertion in part (1) remains valid for
+every section. In the archive, forms are parametrized
+projectively, which already supplies their nonzero-fibre
+condition.</p>
+<article class="stmt proposition" id="WB-0040.009"><p class="sh"><a class="num" href="#WB-0040.009">Proposition 5.2</a> <span class="ttl">(Linear forms and one-variable forms)</span>. <a class="tag" href="../../t/WB-0040.009/index.html" title="permanent address of this statement">WB-0040.009</a></p><div class="st it">
+<p>A subbundle inclusion <span class="math inline">\(M\hookrightarrow E\)</span> defining a
+degree-one equation cuts out a smooth relative hyperplane;
+the corresponding discriminant invariant may be taken to
+be <span class="math inline">\(1\)</span>. For rank <span class="math inline">\(N=1\)</span> and degree <span class="math inline">\(d\geq2\)</span>, a subbundle
+inclusion <span class="math inline">\(M\hookrightarrow E^d\)</span> has empty equation locus
+and generating divided discriminant.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-constructions">27 Constructions of Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 5.2 [E:VOL_III_D_SCHEMES:proposition-boundary-ranks]] Scope: Complete generated standalone statement and proof/cited-known justification read after source exposure. The degree-one subbundle and rank-one degree&gt;=2 cases are separate. Local split coordinates give a smooth hyperplane or the empty scheme. Degree1 uses the independent invariant1 convention and never extrapolates through0^0. In rank1 the map of line bundles is an isomorphism and the known discriminant is its unit coefficient. Outcome: PASS in the stated scope. Final unit SHA256 7c8bf0f7c0f577205f1272c0dd97f0c86ba89b675982431c2a02bd73fcf86238. Manuscript SHA256 8234a0ca80deb37e666e05a8aa45ca5a317b80c72730fd53ba8714c44836fe09. All nine generated units were read, targeted extraction corrections were read, and the native harness compiled with exit0, zero overfull boxes and no unresolved references/citations. This is not a blind reconstruction, a new computation, human verification or proof-assistant verification. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper12_units_and_identity_review.md ; checks/stacks_units/constructions/proposition-boundary-ranks.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Proposition 5.2 [E:VOL_III_D_SCHEMES:proposition-boundary-ranks]] Scope: Complete printed statement and entire specialized proof; exact known dependencies and stated boundaries checked [Original event type: proof-review; imported source-aware root event.]. Outcome: PASS at the stated scope. Source-aware root review; preserved same-model statement-only chronology recorded separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_12_page_review.md ; checks/records/VOL_III_D_SCHEMES_12_root_checks.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 5.2] Followed.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+A degree-one subbundle can locally be made the first
+coordinate line of <span class="math inline">\(E\)</span>. Its equation is then <span class="math inline">\(X_1=0\)</span>,
+which defines <span class="math inline">\(\mathbf P^{N-2}_S\)</span> when <span class="math inline">\(N\geq2\)</span> and
+the empty scheme when <span class="math inline">\(N=1\)</span>. Thus every such equation
+is smooth and the singular parameter locus is empty;
+the constant <span class="math inline">\(1\)</span> is the invariant for this case.
+For <span class="math inline">\(N=1,d\geq2\)</span>, the map between invertible sheaves
+is an isomorphism. In local frames its form is <span class="math inline">\(cX^d\)</span>
+with <span class="math inline">\(c\)</span> a unit; Demazure’s Example 3 gives
+<span class="math inline">\(\Disc(cX^d)=c\)</span>. This proves the second assertion.</p>
+<p class="qed">□</p></div>
+<p>No unresolved mathematical step remains in the two
+archive claims as formulated here. The working hand of
+the unsigned leaves and the doubtful final twist glyph
+are documentary questions. The negative twist proved
+above is not an emendation of that glyph. The statements
+also make no assertion about multiplicities of the
+discriminant on a singular base or about constructing
+the assumed cubic filtration.</p>
+<h3 id="s-method-and-records">Method and records</h3>
+<p>The mathematics and text are AI-produced by GPT-6 Astra
+(OpenAI), ChatGPT Pro mode, on 29 November 2026. Checks
+by the same model included a separate reconstruction
+of the main statements before exposure to their proofs,
+source comparison, and symbolic calculations. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic)
+at effort max read every proof and every page and recomputed the
+examples; the citations of EGA III were checked against the French
+edition of the EGA, FGA and SGA site
+<a href="https://kokunoyumeto.github.io/ega-fga-sga/" class="uri">https://kokunoyumeto.github.io/ega-fga-sga/</a>. No human
+or formal verification of this paper is claimed.
+The <em>Discriminant normalization checks</em> program
+and its computation records are available through the
+<a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">Schemes and Moduli Workbench</a>.
+The <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Mathematics Workbenches</a> provide
+the permanent record address for this series.
+The exposition and deductions in this paper are
+dedicated to the public domain under CC0 1.0.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-Demazure2012"><span class="lab">[Demazure, 2012]</span>Michel Demazure.
+Résultant, discriminant.
+<em>L’Enseignement Mathématique</em>, 58 (3–4):
+333–373, 2012.
+<a href="https://doi.org/10.4171/LEM/58-3-5">doi:10.4171/LEM/58-3-5</a>.
+URL <a href="https://ems.press/content/serial-article-files/44241" class="uri">https://ems.press/content/serial-article-files/44241</a>.</li><li id="bib-EGAIIIone"><span class="lab">[Grothendieck and Dieudonné, 1961]</span>Alexander Grothendieck and Jean Dieudonné.
+Éléments de géométrie algébrique. III:
+Étude cohomologique des faisceaux cohérents, première partie.
+<em>Publications Mathématiques de l’IHÉS</em>, 11:
+5–167, 1961.
+URL <a href="https://www.numdam.org/item/PMIHES_1961__11__5_0/" class="uri">https://www.numdam.org/item/PMIHES_1961__11__5_0/</a>.</li><li id="bib-Hua2026"><span class="lab">[Hua, 2026]</span>Michel Hua.
+Énoncés des notes de travail de Grothendieck
+démontrés en Lean 4, et questions ouvertes.
+Hexagon:2611.00125v3, 2026.
+URL <a href="https://hexagonmath.org/2611.00125v3" class="uri">https://hexagonmath.org/2611.00125v3</a>.
+November; cote 77, odd-rank half-discriminant, and cote 70,
+icosahedral quadric.</li><li id="bib-ArchiveDiscriminants"><span class="lab">[Montpellier Grothendieck Archive, n.d.]</span>Montpellier Grothendieck Archive.
+Notes on equations of hypersurfaces and their discriminants.
+Montpellier mathematical archive, cote 23, n.d.
+URL <a href="https://grothendieck.umontpellier.fr/23.pdf" class="uri">https://grothendieck.umontpellier.fr/23.pdf</a>.
+Unsigned leaves, working hand unconfirmed; scans 005–006; manuscript
+footer pages 4–5.</li><li id="bib-Mordant2024"><span class="lab">[Mordant, 2024]</span>Thomas Mordant.
+Griffiths heights and pencils of hypersurfaces.
+arXiv:2212.11019v3, 2024.
+URL <a href="https://arxiv.org/abs/2212.11019v3" class="uri">https://arxiv.org/abs/2212.11019v3</a>.
+20 December.</li><li id="bib-Saito2011"><span class="lab">[Saito, 2011]</span>Takeshi Saito.
+The discriminant and the determinant of a hypersurface of even
+dimension.
+arXiv:1110.1717v2, 2011.
+URL <a href="https://arxiv.org/abs/1110.1717v2" class="uri">https://arxiv.org/abs/1110.1717v2</a>.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors.
+The Stacks Project, 2026.
+URL <a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weak fundamental localizers that are not fundamental localizers, and Corollaire 7.7.2 of Grothendieck&#x27;s Les Dérivateurs | Mathematics workbenches</title><meta name="description" content="In Chapter XVI of Les Dérivateurs Grothendieck axiomatized the classes \(W\) of weak equivalences between small categories by a saturation axiom, the asphericity of categories with a final object, and Quillen’s Theorem A in an absolute form, Loc (3). He wrote that a relative form, Loc (3 bis), was t"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Cat": "\\mathsf{Cat}", "sSet": "\\mathsf{sSet}", "Fl": "\\operatorname{Fl}", "Loc": ["\\mathrm{Loc}\\,(#1)", 1], "Winf": "W_{\\infty}", "Wpi": "W_{\\pi}", "Wcirc": "W_{\\mathrm{circ}}", "Wtor": "W_{\\mathrm{tor}}", "Wfin": "W_{\\mathrm{fin}}", "Wctbl": "W_{\\mathrm{ctbl}}", "Tor": "\\operatorname{Tor}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "N": "\\mathbb{N}", "id": "\\mathrm{id}", "colim": "\\operatorname*{colim}", "Ho": "\\operatorname{Ho}", "Pione": "\\Pi_1"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0020</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Weak fundamental localizers that are not fundamental localizers,
+and Corollaire 7.7.2 of Grothendieck’s <em>Les Dérivateurs</em></h1><p class="meta">WB-0020 · <a href="https://hexagonmath.org/2611.01424">hexagon:2611.01424</a> · <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench/tree/main/work/WB-0020/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#homotopy-and-categories-workbench">Homotopy and categories</a></p></div>
+<p class="ai">AI-produced.
+The four classes and the sufficiency in Theorem B are due to runs of GPT-6 Astra (OpenAI,
+ChatGPT Pro mode); the necessity, some complements and the text are by Claude Opus 5.5
+(Anthropic) at effort max; Proposition <a class="ref" href="#WB-0020.010">4.2</a> and two further complements are by
+Claude Fable 5.2 (Anthropic) at effort max; see Section <a class="ref" href="#s-8">8</a> for who proved, wrote
+and checked what. No human has checked this text. To the extent that any
+rights exist in it, they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>In Chapter XVI of <em>Les Dérivateurs</em> Grothendieck axiomatized the classes <span class="math inline">\(W\)</span> of weak
+equivalences between small categories by a saturation axiom, the asphericity of categories
+with a final object, and Quillen’s Theorem A in an absolute form, Loc (3). He wrote that a
+relative form, Loc (3 bis), was the more important one, and in Corollaire 7.7.2 he derived
+it from three further axioms: gluing along Mayer–Vietoris squares, Loc (<span class="math inline">\(6'\)</span>a); stability
+under filtered colimits, Loc (8); and accessibility, Loc (9). A footnote adds that Loc (3 bis)
+is not proved and probably false. Classes satisfying the absolute form are now called weak
+fundamental localizers (Maltsiniotis), classes satisfying the relative form fundamental
+localizers, and Cisinski proved that the weak homotopy equivalences form the smallest class
+of either kind. We show that the absolute form does not imply the relative one: there are
+weak fundamental localizers that are not fundamental localizers. The smallest of our witnesses is a
+functor between groupoids with two objects over the group of order two; other examples are
+strongly saturated and satisfy Loc (8) and Loc (9), or are accessible and satisfy
+Loc (<span class="math inline">\(6'\)</span>a). Conversely, a weak fundamental localizer is a fundamental localizer if and only
+if it satisfies Loc (<span class="math inline">\(6'\)</span>a) and Loc (8); this direction rests on Cisinski’s correspondence
+between fundamental localizers and localizers of simplicial sets. So Corollaire 7.7.2 holds,
+and holds without Loc (9): the footnote’s doubt is not borne out. Neither of
+the other two hypotheses can be omitted, and the doubt becomes true as soon as one of them is
+dropped; nor can Loc (8) be weakened to stability under countable colimits. In all our examples the
+aspherical categories are exactly the weakly contractible ones, so the difference between the
+two axiom systems is invisible to asphericity. The four classes and the sufficiency of the two axioms
+were found by GPT-6 Astra (OpenAI, ChatGPT Pro mode); their necessity and the text are by
+Claude Opus 5.5 (Anthropic) at effort max, and the example showing that Loc (8) cannot be
+weakened is by Claude Fable 5.2 (Anthropic) at effort max. The proofs were checked by Claude
+Opus 5.5 at efforts max and high and by Claude Fable 5.2 at effort max. No human has checked
+them.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Introduction</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Preliminaries</a></li><li><a href="#s-4"><span class="n">4</span> Four separating classes</a></li><li><a href="#s-5"><span class="n">5</span> Gluing and filtered colimits give Loc (3 bis)</a></li><li><a href="#s-6"><span class="n">6</span> The passage of <em>Les Dérivateurs</em></a></li><li><a href="#s-7"><span class="n">7</span> What remains open</a></li><li><a href="#s-8"><span class="n">8</span> Note on method</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0020.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 16 checks: 3 independent re-proof, 1 computation or formal certificate, 5 targeted proof check, 2 used and rechecked in this run, 3 carried as background without fault found, 2 refuted, with the refined statement&#x27;s id</summary><ul><li><b>2026-11-25</b>, independent re-proof; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Lemmas 3.1-3.4] the writer&#x27;s formulation of the shared tools (asphericity, inverse images, Grothendieck construction, MV squares); holds; Quillen 1973 Sect. 1 Cor. 1, Cor. 2 and Th. A cited without reopening (the DER_LOCALIZERS run opened Sect. 1 and Th. A)</li><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Section 6 [Corollaire 7.7.2, footnotes 53, 55, 56, 57, 58]] quotations and page/line references compared with the edition&#x27;s pages (chapter XVI, version 18 March 2019; printed p. 55 viewed as an image, Cor. 7.7.2 at ll. 16-17, footnote 56 at the foot); holds</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Section 4.3, the sentence on the degrees of face-poset maps (used again in Section 4.4)] confirmed for every simplicial map, injective on simplices or not: both maps send a point of a simplex sigma into the simplex g(sigma). Optional wording R11; Quillen&#x27;s Example after Theorem A states the fact</li><li><b>2026-11-25</b>, computation or formal certificate; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; program work/CHECK_D3_INDEPENDENT_counts.py, standard library): [Sizes and degrees of the witnesses: 50, 26, 77, 53, 10, 6, 38, 20, 58 objects, 518 arrows; degrees 2 (h) and 1, 2 (u, v)] all confirmed by an independent recount (518 = 146 + 74 + 164 + 134); output work/CHECK_D3_INDEPENDENT_counts.out</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Section 5, (F1), (F2), (F3)] confirmed against Cisinski 2006: Th. 4.2.15, Cor. 2.1.21, proof of Cor. 4.2.19, Th. 4.1.26 (last assertions), Ex. 4.1.29, Th. 6.1.18; section 4.1 fixes an arbitrary fundamental localizer</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Section 6: Corollaire 7.7.2, footnotes 1, 53, 55, 56, 57, 58, the axioms, with pages and lines] every quotation and locator exact. Edition of 18 March 2019 read in our transcription and printed p. 55 viewed as an image (page 57 of the file): Corollaire 7.7.2 at lines 16-17 below the running head, footnote 56 the second footnote line. The note&#x27;s reading of footnote 56 is right: the corollary is true as printed, its &#x27;not proved&#x27; was right, its &#x27;probably false&#x27; is not borne out. Repairs R2, R9</li><li><b>2026-11-25</b>, refuted, with the refined statement&#x27;s id; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Section 6, the sentence &#x27;Footnote 56 is ... right that Loc (3 bis) can fail for a localiseur fondamental satisfying almost all of these axioms&#x27;] the footnote says no such thing: it doubts the implication from all three axioms. Refined statement: repair R2 of CHECK_D3_INDEPENDENT.md (&#x27;footnote 56 is right in its first half and wrong in its second ...&#x27;)</li><li><b>2026-11-25</b>, refuted, with the refined statement&#x27;s id; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [The reading &#x27;footnote 56 is right as printed / decided in his favour&#x27; in DERIVATEURS.md item 4 (lines 68-69), INTAKE_S2COUNT_REVLOC_20261117.md line 32 and claude_math_notes/NOTES_20261117.md lines 66-68] wrong: Theorem B(ii) proves Corollaire 7.7.2 as printed, and the class of REVLOC F.1 lacks Loc (6&#x27;a). Refined statement: DER_LOCALIZERS A5.4, REVLOC F.1.1, and INTAKE_DER_FOLLOWUP_FINMON_20261117.md lines 279, 509-511 (afbbdefd, Claude Fable 5.2 at effort max, 17 Nov 2026); replacements in section 8 of CHECK_D3_INDEPENDENT.md</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Abstract and introduction against what is proved] no claim beyond what is proved, except &#x27;The smallest witness&#x27; (no minimality is proved: R6) and the credit lines, which give all results to the runs although the necessity in Theorem B(ii) and other parts are the writer&#x27;s (R10). Two uses of &#x27;Theorem A&#x27; for different theorems: R7</li><li><b>2026-11-25</b>, carried as background without fault found; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Citations of Cisinski 2006 (Asterisque 308), all places cited in the note] opened in the text extraction of the local copy: Def. 1.1.2, Rem. 1.1.3, Def. 1.4.1, Cor. 1.4.7, 1.4.12, Cor. 2.1.21, Def. 3.3.2, Def. 3.4.1, Prop. 3.4.25, Cor. 3.4.41, section 4.1 (opening), Ex. 4.1.21, Def. 4.1.24, Th. 4.1.26, Ex. 4.1.29, 4.2.1-4.2.4, Prop. 4.2.9, Def. 4.2.11, Lemma 4.2.14, Th. 4.2.15, Rem. 4.2.16, Cor. 4.2.19, Cor. 4.2.22, 6.1.12, Prop. 6.1.16, Cor. 6.1.17, Th. 6.1.18: all as the note cites them. Cisinski&#x27;s proofs behind them not checked</li><li><b>2026-11-25</b>, carried as background without fault found; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Citations from the writer&#x27;s memory: Hatcher Th. 4.5 and 4.32; Quillen 1973 section 1; Maltsiniotis, Asterisque 301, 1.1.2; Brown, Topology and Groupoids, 6.7] opened (Hatcher: text of the book; Quillen: text copy; Maltsiniotis: the author&#x27;s version of 2020; Brown: the author&#x27;s free electronic version, section 6.7, statement 6.7.2): as cited. Quillen&#x27;s section 1 has two pairs of Corollaries 1, 2 (after Proposition 2 and after Proposition 3): locator to be made exact, R5. Maltsiniotis Prop. 1.1.21 gives W = W-opposite for weak fundamental localizers: R4</li><li><b>2026-11-25</b>, carried as background without fault found; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Citation not opened: Thomason 1979] NOT opened. The use is standard (the classifying space of a Grothendieck construction as a homotopy colimit); it occurs only in the overview, and Lemma 3.4 proves the cases used</li><li><b>2026-11-25</b>, independent re-proof; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Table 1, entry Loc (8) for W_circ (undecided in the note)] the original proof of a new statement, not in the note: W_circ fails Loc (8 bis), by the Grothendieck construction of Z -2-&gt; Z -2-&gt; ... (CHECK_D3_INDEPENDENT.md, section 6.2). Read by nobody but the checker</li><li><b>2026-11-25</b>, independent re-proof; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Table 1, entry Loc (9) for W_pi (undecided in the note)] the original proof of a new statement, not in the note: W_pi is not an accessible part of the category of arrows in the sense of Les Derivateurs XVIII, Def. 4.13.1 and 4.8.7, because a kappa-directed diagram in it has no colimit in it, for every regular kappa (CHECK_D3_INDEPENDENT.md, section 6.3). Rests on the checker&#x27;s reading of those two definitions; read by nobody but the checker</li><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Section 7, item 2: Loc (1)(c) from Loc (8 bis) (check report R1)] X -&gt; X_infty is the colimit of the arrows (gf)^n with transition maps (id, gf); f and g induce mutually inverse maps X_infty &lt;-&gt; Y_infty (f gf = fg f, gf g = g fg); two out of three; holds</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every page read before posting] All 19 pages read and every proof followed on 30 Nov 2026; no fault found. The quotations of Grothendieck&#x27;s text (footnotes 1, 53, 55, 56; the wording of Corollaire 7.7.2) were replaced by paraphrases with their locators for posting; the mathematics is unchanged.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Introduction</h2>
+<p>In Chapter XVI of the manuscript <em>Les Dérivateurs</em> [<a href="#bib-Der">3</a>], Grothendieck returns to
+the axioms for a class <span class="math inline">\(W\)</span> of functors between small categories that is to play the rôle
+of the weak homotopy equivalences. His Définition 1.1 calls <em>localiseur fondamental</em> a
+class satisfying three axioms: a saturation axiom Loc (1), the asphericity of categories
+with a final object Loc (2), and Loc (3), Quillen’s Theorem A in an absolute form: a functor
+whose comma categories are all aspherical belongs to <span class="math inline">\(W\)</span>. On the next page he states the
+relative form Loc (3 bis), of which Loc (3) is the special case of a functor over its own
+target, and in footnote 1 he proposes to exchange the two numberings in a final version,
+because Loc (3 bis) seemed to him the more important of the two [<a href="#bib-Der">3</a>, XVI, p. 1].
+At the end of the chapter, in Corollaire 7.7.2 (manuscript page 118), he derives Loc (3 bis)
+from three further axioms, and adds footnote 56: Loc (3 bis) is not proved, and probably
+false. The preceding footnote 55 names the difficulty: the identification of <span class="math inline">\(W\)</span> with the
+localizer of the derivator <span class="math inline">\(\mathrm{HOT}_W\)</span>, on which the argument rests, had been proved
+under Loc (3 bis), and he warns of a vicious circle.</p>
+<p>The terminology now in use follows footnote 1. Cisinski [<a href="#bib-Cis06">2</a>, Déf. 3.3.2] calls
+<em>fundamental localizer</em> a class satisfying the relative form, and, following
+Maltsiniotis [<a href="#bib-Mal05">6</a>, 1.1.2], <em>weak fundamental localizer</em> a class satisfying the
+absolute form [<a href="#bib-Cis06">2</a>, 6.1.12]. He observes that a large part of Grothendieck’s
+homotopy theory, for instance the theory of test categories and test functors, only uses the
+axioms of weak fundamental localizers, and he proves that the class <span class="math inline">\(\Winf\)</span> of functors whose
+nerve is a weak homotopy equivalence is the smallest weak fundamental localizer
+[<a href="#bib-Cis06">2</a>, Th. 6.1.18], as it is the smallest fundamental localizer
+[<a href="#bib-Cis06">2</a>, Cor. 4.2.19]. Whether the two notions differ is the question of footnote 56 in
+its plainest form. This paper answers it and decides Corollaire 7.7.2.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> The axioms</h3>
+<p><span class="math inline">\(\Cat\)</span> is the category of small categories and <span class="math inline">\(\Fl(\Cat)\)</span> its class of arrows. For a
+functor <span class="math inline">\(u\colon A\to B\)</span> and an object <span class="math inline">\(b\)</span> of <span class="math inline">\(B\)</span>, <span class="math inline">\(A/b\)</span> is the category of pairs <span class="math inline">\((a,\beta)\)</span>
+with <span class="math inline">\(a\)</span> in <span class="math inline">\(A\)</span> and <span class="math inline">\(\beta\colon u(a)\to b\)</span>. For a functor <span class="math inline">\(p\colon X\to S\)</span> and <span class="math inline">\(s\)</span> in <span class="math inline">\(S\)</span>
+we write <span class="math inline">\(X/s\)</span> for the corresponding comma category, and for a functor <span class="math inline">\(u\colon X\to Y\)</span> over
+<span class="math inline">\(S\)</span> we write <span class="math inline">\(u/s\colon X/s\to Y/s\)</span>. <span class="math inline">\(BA\)</span> denotes the classifying space <span class="math inline">\(|NA|\)</span>, and <span class="math inline">\(\Winf\)</span>
+the class of functors <span class="math inline">\(u\)</span> such that <span class="math inline">\(Bu\)</span> is a weak homotopy equivalence. Let
+<span class="math inline">\(W\subseteq\Fl(\Cat)\)</span>. A small category <span class="math inline">\(A\)</span> is <em><span class="math inline">\(W\)</span>-aspherical</em> if <span class="math inline">\(A\to e\)</span> lies in
+<span class="math inline">\(W\)</span>, where <span class="math inline">\(e\)</span> is the final category. The axioms are those of [<a href="#bib-Der">3</a>, XVI].</p>
+<ul class="l-custom">
+<li><p>Loc (1) <em>(Moderate saturation.)</em> (a) Isomorphisms lie in <span class="math inline">\(W\)</span>; (b) if two of
+<span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span>, <span class="math inline">\(gf\)</span> lie in <span class="math inline">\(W\)</span>, so does the third; (c) if <span class="math inline">\(gf\)</span> and <span class="math inline">\(fg\)</span> lie in <span class="math inline">\(W\)</span>, so do <span class="math inline">\(f\)</span> and
+<span class="math inline">\(g\)</span>.</p></li>
+<li><p>Loc (1 bis) Loc (1), and <span class="math inline">\(W\)</span> is closed under retracts in the category of arrows.</p></li>
+<li><p>Loc (1 ter) <em>(Strong saturation.)</em> A functor lies in <span class="math inline">\(W\)</span> as soon as its image in
+the localization <span class="math inline">\(\Cat[W^{-1}]\)</span> is invertible.</p></li>
+<li><p>Loc (2) Every small category with a final object is <span class="math inline">\(W\)</span>-aspherical.</p></li>
+<li><p>Loc (3) <em>(Quillen’s Theorem A, absolute form.)</em> If <span class="math inline">\(u\colon A\to B\)</span> is such that <span class="math inline">\(A/b\)</span> is
+<span class="math inline">\(W\)</span>-aspherical for every object <span class="math inline">\(b\)</span> of <span class="math inline">\(B\)</span>, then <span class="math inline">\(u\in W\)</span>.</p></li>
+<li><p>Loc (3 bis) <em>(Quillen’s Theorem A, relative form.)</em> If <span class="math inline">\(u\colon X\to Y\)</span> is a functor over a small
+category <span class="math inline">\(S\)</span> and <span class="math inline">\(u/s\in W\)</span> for every object <span class="math inline">\(s\)</span> of <span class="math inline">\(S\)</span>, then <span class="math inline">\(u\in W\)</span>.</p></li>
+</ul>
+<p>Loc (1 ter) implies Loc (1 bis), which implies Loc (1). A class is <em>weakly saturated</em>
+[<a href="#bib-Cis06">2</a>, 1.4.12] if it contains the identities, satisfies two out of three, and contains
+<span class="math inline">\(i\)</span> (hence <span class="math inline">\(r\)</span>) whenever <span class="math inline">\(ri=1\)</span> and <span class="math inline">\(ir\in W\)</span>; by Loc (1)(c) applied to <span class="math inline">\(f=i\)</span>, <span class="math inline">\(g=r\)</span>, every
+class satisfying Loc (1) is weakly saturated.</p>
+<p>A <em>Mayer–Vietoris square</em>, or <em>MV square</em>, is a small category <span class="math inline">\(X\)</span> with two full
+subcategories <span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_2\)</span> that are sieves (an arrow whose target lies in <span class="math inline">\(X_k\)</span> has its
+source in <span class="math inline">\(X_k\)</span>) and whose objects together exhaust <span class="math inline">\(X\)</span>; we put <span class="math inline">\(X_0=X_1\cap X_2\)</span>.</p>
+<ul class="l-custom">
+<li><p>Loc (<span class="math inline">\(6'\)</span>a) <em>(Gluing.)</em> For every MV square, if the inclusion <span class="math inline">\(X_0\to X_1\)</span> lies in
+<span class="math inline">\(W\)</span>, so does the inclusion <span class="math inline">\(X_2\to X\)</span>.</p></li>
+<li><p>Loc (8) <em>(Filtered colimits.)</em> For every small filtered category <span class="math inline">\(I\)</span> and every
+functor <span class="math inline">\(I\to\Fl(\Cat)\)</span>, <span class="math inline">\(i\mapsto(u_i\colon A_i\to B_i)\)</span>, with all <span class="math inline">\(u_i\)</span> in <span class="math inline">\(W\)</span>, the
+functor <span class="math inline">\(\colim_i A_i\to\colim_i B_i\)</span> lies in <span class="math inline">\(W\)</span> (for any choice of the colimits). <em>Loc (8 bis)</em> is the case
+<span class="math inline">\(I=\N\)</span>.</p></li>
+<li><p>Loc (9) <em>(Accessibility.)</em> <span class="math inline">\(W\)</span> is an accessible full subcategory of the category of
+arrows of <span class="math inline">\(\Cat\)</span>.</p></li>
+</ul>
+<p>Grothendieck’s MV squares are formed with <em>ouverts</em> [<a href="#bib-Der">3</a>, XVI, pp. 12–13]. Under Loc (1),
+(2), (3) one has <span class="math inline">\(f\in W\)</span> if and only if <span class="math inline">\(f^{\circ}\in W\)</span>, where <span class="math inline">\(f^{\circ}\)</span> is the functor
+between opposite categories [<a href="#bib-Der">3</a>, XVI, Rappel 1], and the same holds for every weak
+fundamental localizer [<a href="#bib-Mal05">6</a>, Prop. 1.1.21]; since passing to opposite categories
+exchanges sieves and cosieves, Loc (<span class="math inline">\(6'\)</span>a) has the same meaning in either convention for every
+weak fundamental localizer. We shall verify Loc (9) in the following form: for <span class="math inline">\(\kappa=\aleph_1\)</span>,
+<span class="math inline">\(W\)</span> is closed under <span class="math inline">\(\kappa\)</span>-filtered colimits in <span class="math inline">\(\Fl(\Cat)\)</span>, and every member of <span class="math inline">\(W\)</span> is the
+<span class="math inline">\(\kappa\)</span>-filtered union of its sub-functors that lie in <span class="math inline">\(W\)</span> and are functors between
+countable categories. Since a functor between countable categories is an <span class="math inline">\(\aleph_1\)</span>-presentable
+object of <span class="math inline">\(\Fl(\Cat)\)</span>, hence of <span class="math inline">\(W\)</span>, and there is only a set of them up to isomorphism, this
+makes <span class="math inline">\(W\)</span> an <span class="math inline">\(\aleph_1\)</span>-accessible full subcategory, closed under <span class="math inline">\(\aleph_1\)</span>-filtered colimits.
+This is what Loc (9) asks. By [<a href="#bib-Der">3</a>, XVI, 5.2] a part of <span class="math inline">\(\Fl(\Cat)\)</span> is accessible in the
+sense of Chapter XVIII of the manuscript: it is closed under isomorphism, the full subcategory
+it defines is accessible, that is, equivalent to a category of ind-objects of a small category,
+and its inclusion is an accessible functor [<a href="#bib-DerXVIII">4</a>, Déf. 4.13.1 and 4.8.7]. For a
+class satisfying Loc (8), the existence of the countable sub-functors is the criterion of
+[<a href="#bib-Der">3</a>, XVI, Cor. 5.3.2] for <span class="math inline">\(\pi=\aleph_0\)</span>.</p>
+<article class="stmt definition" id="definition-1.1"><p class="sh"><a class="num" href="#definition-1.1">Definition 1.1</a>.</p><div class="st"><p>A <em>weak fundamental localizer</em> is a weakly saturated class <span class="math inline">\(W\subseteq\Fl(\Cat)\)</span>
+satisfying Loc (2) and Loc (3) [<a href="#bib-Mal05">6</a>, 1.1.2], [<a href="#bib-Cis06">2</a>, 6.1.12]. A
+<em>fundamental localizer</em> is a weakly saturated class satisfying Loc (2) and Loc (3 bis)
+[<a href="#bib-Cis06">2</a>, Déf. 3.3.2].</p>
+</div></article>
+<p>Taking <span class="math inline">\(Y=S\)</span> in Loc (3 bis) gives Loc (3) (the comma categories <span class="math inline">\(S/s\)</span> have final objects), so
+every fundamental localizer is a weak fundamental localizer [<a href="#bib-Cis06">2</a>, 6.1.12]. A localiseur
+fondamental in the sense of [<a href="#bib-Der">3</a>, XVI, Déf. 1.1] is a weak fundamental localizer that
+satisfies Loc (1).</p>
+<h3 id="s-1.2"><span class="n">1.2</span> Results</h3>
+<p>For a functor <span class="math inline">\(u\colon A\to B\)</span> consider the following conditions.</p>
+<ul class="l-custom">
+<li><p>(<span class="math inline">\(\pi\)</span>) <span class="math inline">\(\pi_0(u)\)</span> is bijective, and <span class="math inline">\(u\in\Winf\)</span> if <span class="math inline">\(A\)</span> is connected.</p></li>
+<li><p>(circ) <span class="math inline">\(u\in\Winf\)</span>, or <span class="math inline">\(BA\)</span> and <span class="math inline">\(BB\)</span> are homotopy equivalent to the circle and
+<span class="math inline">\(H_1(Bu;\Q)\)</span> is an isomorphism.</p></li>
+<li><p>(tor) <span class="math inline">\(\Pione(Bu)\)</span> is an equivalence of fundamental groupoids, <span class="math inline">\(H_n(Bu;\Z)\)</span> is an
+isomorphism for every <span class="math inline">\(n\ge3\)</span>, <span class="math inline">\(H_2(Bu;\Q)\)</span> is an isomorphism, and <span class="math inline">\(Bu\)</span> induces an
+isomorphism of the torsion subgroups <span class="math inline">\(\Tor H_2(BA;\Z)\to\Tor H_2(BB;\Z)\)</span>.</p></li>
+<li><p>(fin) <span class="math inline">\(\Pione(Bu)\)</span> is an equivalence, <span class="math inline">\(H_*(Bu;\Z)\)</span> is an isomorphism, and <span class="math inline">\(Bu\)</span>
+restricts to a weak homotopy equivalence on all but finitely many connected components of
+<span class="math inline">\(BA\)</span>.</p></li>
+</ul>
+<p>Let <span class="math inline">\(\Wpi\)</span>, <span class="math inline">\(\Wcirc\)</span>, <span class="math inline">\(\Wtor\)</span>, <span class="math inline">\(\Wfin\)</span> be the classes of functors between small categories
+satisfying (<span class="math inline">\(\pi\)</span>), (circ), (tor), (fin) respectively.</p>
+<article class="stmt theorema" id="WB-0020.001"><p class="sh"><a class="num" href="#WB-0020.001">Theorem A</a>. <a class="tag" href="../../t/WB-0020.001/index.html" title="permanent address of this statement">WB-0020.001</a></p><div class="st it"><p>Each of the classes <span class="math inline">\(\Wpi\)</span>, <span class="math inline">\(\Wcirc\)</span>, <span class="math inline">\(\Wtor\)</span>, <span class="math inline">\(\Wfin\)</span> satisfies Loc <span class="upright">(1)</span>,
+<span class="upright">(2)</span> and <span class="upright">(3)</span>; it is therefore a weak fundamental localizer, and a localiseur
+fondamental in the sense of [<a href="#bib-Der">3</a>, XVI, Déf. 1.1]. None of them satisfies
+Loc <span class="upright">(3 bis)</span>, so none is a fundamental localizer. For each of them the aspherical
+categories are exactly the weakly contractible categories. Moreover:</p>
+<ul class="l-custom">
+<li><p>(a) <span class="math inline">\(\Wpi\)</span> satisfies neither Loc <span class="upright">(1 bis)</span>, nor Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span>, nor
+Loc <span class="upright">(8 bis)</span>, nor Loc <span class="upright">(9)</span>. Loc <span class="upright">(3 bis)</span> fails for the projection <span class="math inline">\(E\times BC_2\to E\)</span> over
+<span class="math inline">\(BC_2\)</span>, where <span class="math inline">\(E\)</span> is the groupoid with two objects and exactly one arrow between any two
+objects, mapped to <span class="math inline">\(BC_2\)</span> as the translation groupoid of the group <span class="math inline">\(C_2\)</span> of order two.</p></li>
+<li><p>(b) <span class="math inline">\(\Wcirc\)</span> is strongly saturated and satisfies neither Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span> nor
+Loc <span class="upright">(8 bis)</span>.
+Loc <span class="upright">(3 bis)</span> fails over the ordered set <span class="math inline">\(\{o&lt;+,\ o&lt;-\}\)</span>, for an order-preserving map
+from an ordered set with <span class="math inline">\(10\)</span> elements to one with <span class="math inline">\(6\)</span>.</p></li>
+<li><p>(c) <span class="math inline">\(\Wtor\)</span> is strongly saturated and satisfies Loc <span class="upright">(8)</span> and
+Loc <span class="upright">(9)</span>; it does not satisfy Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span>. Loc <span class="upright">(3 bis)</span> fails over the
+ordered set <span class="math inline">\(\{0&lt;1,\ 0&lt;2\}\)</span>, for an order-preserving map from an ordered set with <span class="math inline">\(77\)</span>
+elements to one with <span class="math inline">\(53\)</span>.</p></li>
+<li><p>(d) <span class="math inline">\(\Wfin\)</span> is strongly saturated and satisfies Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span> and
+Loc <span class="upright">(9)</span>; it does not satisfy Loc <span class="upright">(8 bis)</span>. Loc <span class="upright">(3 bis)</span> fails over the
+discrete category <span class="math inline">\(\N\)</span>, for a coproduct of copies of one functor between finite categories
+with <span class="math inline">\(2\)</span> and <span class="math inline">\(58\)</span> objects.</p></li>
+</ul>
+</div><details class="checks" data-pagefind-ignore><summary>32 checks: 3 independent re-proof, 5 computation or formal certificate, 16 targeted proof check, 4 used and rechecked in this run, 4 carried as background without fault found</summary><ul><li><b>2026-11-11</b>, computation or formal certificate; BISITE run, GPT-6 Astra (ChatGPT Pro mode): [Theorem A(a) [W_pi = BISITE A.32]] program a_absolute_relative.py: finite category laws, both functors, both comma categories, components and automorphism groups, the arrow retract; in-run</li><li><b>2026-11-11</b>, carried as background without fault found; ac003b3d (Claude Fable 5.2 at the session&#x27;s default effort, none set at launch; BISITE combined review), effort not stated in the record: [Theorem A(a) [W_pi = BISITE A.32]] recorded A.32 as answering POLES A.16 and said why the class works (COMBINED_REVIEW.md l.13, l.51); proof not followed step by step</li><li><b>2026-11-11</b>, computation or formal certificate; RESIDUE run, GPT-6 Astra (ChatGPT Pro mode): [Theorem A(b) [W_circ = RESIDUE B.2-B.4]] program code/BC/verify_counterexamples.py: orders, chain maps, d^2 = 0, Smith normal forms through degree 4, the two degree equations, fundamental-group presentations; in-run</li><li><b>2026-11-16</b>, computation or formal certificate; REVLOC run, GPT-6 Astra (ChatGPT Pro mode): [Theorem A(c) [W_tor = REVLOC F.1]] program FGH_literal_axioms.py: simplicial complexes, face posets, collages (521 and 321 arrows), evaluation adjunctions, h_* z_8 = 2 z_4; in-run (checkpoint of 16 Nov)</li><li><b>2026-11-17</b>, carried as background without fault found; a5ead5c6 (Claude Fable 5.2 at effort high; intake of 17 Nov): [Theorem A(c) [W_tor = REVLOC F.1]] holds on reading the definition (saturation, asphericity); the finite witness not checked</li><li><b>2026-11-18</b>, targeted proof check; sweep 1, Dérivateurs scope (Claude Opus 5.5 at effort max): [Theorem A(c) [W_tor = REVLOC F.1]] claim and whole proof in sections/F12.tex read; no fault</li><li><b>2026-11-18</b>, computation or formal certificate; DER_LOCALIZERS run, GPT-6 Astra (ChatGPT Pro mode): [Theorem A(d) [W_fin = DER_LOCALIZERS A5.2, A5.3]] program A5_finite_component_counterexample.py: 58 objects, 518 arrows, 1,920 composable pairs, 4,924 triples; degrees on fundamental cycles; double-cylinder homology; in-run</li><li><b>2026-11-19</b>, targeted proof check; a8081d1b (Claude Opus 5.5 at effort max; Opus-max intake 19 Nov): [Theorem A(b) [W_circ = RESIDUE B.2-B.4]] B.2 (quotient category) and B.4 (crowns C_m, degree 2 of v on z_m, suspension over {o&lt;+, o&lt;-}, degree 2 on H_2) followed; no fault</li><li><b>2026-11-19</b>, independent re-proof; a8081d1b (Claude Opus 5.5 at effort max; Opus-max intake 19 Nov): [Theorem A(b) [W_circ = RESIDUE B.3]] re-derived before reading the proof: inverse image of isomorphisms under (q, H_1(-;Q)), strongly saturated; aspherical = weakly contractible; absolute Theorem A by Quillen; then proof read, agrees</li><li><b>2026-11-19</b>, targeted proof check; a8081d1b (Claude Opus 5.5 at effort max; Opus-max intake 19 Nov): [Theorem A(d) [W_fin = DER_LOCALIZERS A5.2]] two out of three, Loc (1c) by two out of six, Loc (2), (3), forward excision for every homotopy pushout, aleph_1-accessibility; no fault</li><li><b>2026-11-19</b>, targeted proof check; a8081d1b (Claude Opus 5.5 at effort max; Opus-max intake 19 Nov): [Theorem A(d) [W_fin = DER_LOCALIZERS A5.3]] u, v of degrees 1 and 2; BP the mapping torus of a degree-two self-map of S^2; universal cover H_2 = Z[1/2]; j in W_fin; coproduct over N not in W_fin; no fault</li><li><b>2026-11-24</b>, targeted proof check; cluster reader of the intake pile (Claude Opus 5.5 at effort high): [Theorem A(a) [W_pi = BISITE A.32]] every step of sections/A.tex:434 followed: Loc (1) with moderate saturation, (2), (3); u: E x BC2 -&gt; E over BC2; u/c in the class, u not; retract failure; no fault</li><li><b>2026-11-24</b>, targeted proof check; cluster reader of the intake pile (Claude Opus 5.5 at effort high): [Theorem A(c) [W_tor = REVLOC F.1]] every step of sections/F12.tex followed: strong saturation, aspherical objects, Quillen A, the face posets (50, 26), collages (77, 53), cofibre with H_2 = Z/2, Loc (6&#x27;a) failure, Loc (8), Loc (9); no fault</li><li><b>2026-11-24</b>, targeted proof check; cluster reader of the intake pile (Claude Opus 5.5 at effort high): [Theorem A(d) [W_fin = DER_LOCALIZERS A5.3]] key homological step re-derived: pi_1(T) = Z, H_*(T) = H_*(S^1), universal cover H_2 = Z[1/2]; no fault</li><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem A(a) [W_pi = BISITE A.32]] re-derived while writing: Loc (1)(a)-(c), aspherical = weakly contractible, the comma category E/c (invariant x+t, two contractible components), A/c = (E/c) x BC2, failure of Loc (1 bis); holds</li><li><b>2026-11-25</b>, independent re-proof; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem A(a), failure of Loc (6&#x27;a) for W_pi] the writer&#x27;s own six-element ordered set (crown C4 plus q &lt; m &gt; 0); holds; read by nobody else</li><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem A(b) [W_circ]] re-derived while writing: Lemma 4.1 (quotient), the inverse-image description, the cycles z_m and the cone cycles, the comma categories over o, +, -; holds</li><li><b>2026-11-25</b>, independent re-proof; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem A(b), failure of Loc (6&#x27;a) for W_circ] the writer&#x27;s own example (collage M_v with a cone point over C_8; cofibre RP^2); holds; read by nobody else</li><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem A(c) [W_tor]] re-derived while writing; counts 10+24+16 = 50 and 6+12+8 = 26 faces recomputed; carrier-homotopy justification of deg Bf = 2 added by the writer; holds</li><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem A(d) [W_fin]] re-derived while writing; |L| = 38, |K| = 20 and the 518 arrows recomputed by hand (146 + 74 + 164 + 134); homotopy coequalizer, Mayer-Vietoris of the mapping torus and the telescope H_2 = Z[1/2] re-derived; holds</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem A(a): W_pi satisfies Loc (1), (2), (3); Loc (3 bis) fails for E x BC_2 -&gt; E over BC_2; Loc (1 bis) and Loc (8 bis) fail] confirmed, followed in full as the note states it (comma category E/c with two contractible components; the retract BG -&gt; e of BG + e -&gt; e + e)</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem A(a): W_pi fails Loc (6&#x27;a) (the ordered set {0,1,2,3,q,m})] confirmed: X_1, X_2 sieves exhausting X, X_0 = {0,q} discrete, X_0 -&gt; X_1 bijective on components with non-connected source, X_2 contractible, X a circle</li><li><b>2026-11-25</b>, computation or formal certificate; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; program work/CHECK_D3_INDEPENDENT_counts.py, standard library): [Theorem A(a): W_pi fails Loc (6&#x27;a)] sieves, cover, numbers of components 2, 2, 1, 1 and Euler characteristic 0 of the order complex confirmed (work/CHECK_D3_INDEPENDENT_counts.out)</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem A(b): Loc (3 bis) fails for W_circ (10 -&gt; 6 elements over {o&lt;+, o&lt;-})] confirmed</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem A(b): W_circ fails Loc (6&#x27;a) (X = M_v with a cone point over C_8)] confirmed: X_1 = M_v and X_2 = C_8 + t are sieves, C_8 -&gt; M_v has degree 2 between circles, BX is the cofibre of degree 2 on the circle, X_2 contractible</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem A(c): W_tor strongly saturated; Loc (2), (3); the witness 77 -&gt; 53 over {0&lt;1, 0&lt;2}; Loc (3 bis) and Loc (6&#x27;a) fail] confirmed. Hatcher, Theorem 4.32 (Hurewicz) opened: as cited</li><li><b>2026-11-25</b>, carried as background without fault found; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem A(c): Loc (8) and Loc (9) for W_tor] read with attention, no fault found; not re-derived in every detail (the run&#x27;s proof was checked at the intakes of 18 and 24 Nov, see who_checked REVLOC:F.1). For Loc (9) the form verified is XVI, Cor. 5.3.2 with pi = aleph_0 (opened)</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem A(d): Loc (1), (2), (3), Loc (6&#x27;a) for W_fin; the functor j: Q -&gt; P; Loc (3 bis) and Loc (8 bis) fail] confirmed; homology and universal cover of the mapping torus re-derived. Brown, Topology and Groupoids, 6.7.2 opened (the author&#x27;s free electronic version): as cited. Optional precision R14</li><li><b>2026-11-25</b>, carried as background without fault found; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem A(d): Loc (9) for W_fin] read with attention, no fault found; not re-derived in every detail (checked at the intake of 19 Nov, see who_checked DER_LOCALIZERS:A5.2). The claim stands in the sense of Les <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/derivateurs/XVIII/#4.13.1">Derivateurs XVIII, Def. 4.13.1</a> and <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/derivateurs/XVIII/#4.8.7">4.8.7</a> (opened); the locator in Section 1.1 covers only classes with Loc (8): repair R3</li><li><b>2026-11-25</b>, targeted proof check; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem A(b), Loc (8 bis) fails for W_circ (check report section 6.2, by afceadd46f7598ec4)] followed line by line: T the Grothendieck construction of Z -2-&gt; Z -2-&gt; ... over N; r_n a left adjoint by Lemma 3.3 at the greatest element; r_n u_n = d^n of degree 2^n; r_{n+1} restricted to T_n is d r_n; pi_1(BT) = Z[1/2], pi_1(Bu) the inclusion of Z; holds</li><li><b>2026-11-25</b>, targeted proof check; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem A(a), Loc (9) fails for W_pi (check report section 6.3, by afceadd46f7598ec4)] followed line by line: kappa-directed diagram (kappa &gt; pi_0 regular) with colimit BG -&gt; e in Fl(Cat) and no colimit in W_pi (a colimit would be a reflection; P connected; nu a retraction of alpha; B(BG) = RP^infinity would be contractible); XVIII Def. 4.13.1 (pp. 104-105) and Def. 4.8.7 (p. 72) opened; the property of Ind_pi0(C) used is standard and not reopened; holds</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A: the four classes] W_pi: E/c has two components each equivalent to e, so the premise of Loc (3 bis) holds and u is not in W_pi; BG -&gt; e is a retract of BG+e -&gt; e+e (Loc (1 bis) and, by Lemma 3.5, Loc (8 bis) fail); the six-element ordered set fails Loc (6&#x27;a); the reflection argument for Loc (9) (B(BG) would be null-homotopic). W_circ: Lemma 4.1; the 10 -&gt; 6 witness over {o&lt;+, o&lt;-}; RP^2 for Loc (6&#x27;a); the Z[1/2] telescope for Loc (8 bis). W_tor: L_8 -&gt; L_4 of degree 2 (50 and 26 simplices), the double collages of 77 and 53 elements, the Moore space with H_2 = Z/2. W_fin: 38 and 20 simplices, the mapping torus of a degree-2 self-map of S^2 with the homology of a circle and pi_2 = Z[1/2]; the coproduct over N. Recomputed by hand; the Loc (9) closure arguments for W_tor and W_fin read, not re-derived in every detail.</li></ul></details></article>
+<article class="stmt theoremb" id="WB-0020.002"><p class="sh"><a class="num" href="#WB-0020.002">Theorem B</a>. <a class="tag" href="../../t/WB-0020.002/index.html" title="permanent address of this statement">WB-0020.002</a></p><div class="st it"><p>Let <span class="math inline">\(W\)</span> be a weak fundamental localizer.</p>
+<ul class="l-custom">
+<li><p>(i) If <span class="math inline">\(W\)</span> satisfies Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span>, then <span class="math inline">\(W\)</span> is strongly saturated.</p></li>
+<li><p>(ii) <span class="math inline">\(W\)</span> is a fundamental localizer if and only if it satisfies Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span>
+and Loc <span class="upright">(8)</span>.</p></li>
+</ul>
+</div><details class="checks" data-pagefind-ignore><summary>12 checks: 1 independent re-proof, 5 targeted proof check, 4 used and rechecked in this run, 2 carried as background without fault found</summary><ul><li><b>2026-11-17</b>, carried as background without fault found; a5ead5c6 (Claude Fable 5.2 at effort high; intake of 17 Nov): [Theorem B(ii), sufficiency [REVLOC F.1.1 = DER_FOLLOWUP G.9; DER_LOCALIZERS A5.4]] statement read with F.1; proof not followed</li><li><b>2026-11-18</b>, used and rechecked in this run; DER_LOCALIZERS run, GPT-6 Astra (ChatGPT Pro mode): [Theorem B(i) [DER_LOCALIZERS A5.1]] Radulescu-Banu Def. 7.2.6 and Th. 7.2.7 read; saturation hypotheses match; in-run</li><li><b>2026-11-18</b>, used and rechecked in this run; DER_LOCALIZERS run, GPT-6 Astra (ChatGPT Pro mode): [Theorem B(ii), sufficiency [REVLOC F.1.1 = DER_FOLLOWUP G.9; DER_LOCALIZERS A5.4]] DER_FOLLOWUP G.9 proof reread; Loc (8) used only for transfinite closure; footnote-55 circle avoided; in-run</li><li><b>2026-11-18</b>, carried as background without fault found; sweep 1, Dérivateurs scope (Claude Opus 5.5 at effort max): [Theorem B(ii), sufficiency [REVLOC F.1.1]] statement compared with XVI ms. 117-118 (Corollaire 7.7.2, footnote 56); proof not followed</li><li><b>2026-11-19</b>, targeted proof check; a8081d1b (Claude Opus 5.5 at effort max; Opus-max intake 19 Nov): [Theorem B(i) [DER_LOCALIZERS A5.1]] double-collage pushout step followed; Cisinski 2006 Th. 6.1.18 and Radulescu-Banu Th. 7.2.7 not opened; no fault in the step checked</li><li><b>2026-11-19</b>, targeted proof check; a8081d1b (Claude Opus 5.5 at effort max; Opus-max intake 19 Nov): [Theorem B(ii), sufficiency [DER_LOCALIZERS A5.4]] audit read; consistent with A5.1-A5.3 and with DER_FOLLOWUP G.9; Cisinski&#x27;s cited results not opened</li><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem B(i)] Cisinski 2006 Th. 6.1.18 (p. 242) and 6.1.12 (p. 240) opened; Radulescu-Banu arXiv:math/0610009v4 Def. 1.1.1 (CF1-CF4), Def. 7.2.6 (WS1-WS3; WS3 typed ri = 1_B in the source, read ri = 1_A), Th. 7.2.7 opened; hypotheses match; holds</li><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Theorem B(ii), sufficiency] Cisinski 2006 opened at Def. 1.4.1, Prop. 3.4.25, Def. 4.2.11, Th. 4.2.15, Rem. 4.2.16, Ex. 4.1.21, Th. 4.1.26, Ex. 4.1.29, Cor. 2.1.21, Cor. 4.2.19; statements match their use; argument re-derived; holds</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem B(i)] confirmed. Radulescu-Banu, arXiv:math/0610009v4, opened in the source: Def. 1.1.1 (CF1-CF6; precofibration = CF1-CF4), Def. 7.2.6 (WS1-WS3), Th. 7.2.7; the four numbers confirmed by counting the numbered environments</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Theorem B(ii), sufficiency [REVLOC F.1.1 = DER_FOLLOWUP G.9]] confirmed with the cited statements open (no earlier outside check had opened them): Cisinski, Def. 1.1.2 and Rem. 1.1.3, Def. 1.4.1, 1.4.12, Prop. 3.4.25, Def. 4.2.11, Th. 4.2.15 with its proof, Rem. 4.2.16, Ex. 4.1.29. No circle: Ex. 4.1.29 is applied to the fundamental localizer V_Cat</li><li><b>2026-11-25</b>, independent re-proof; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Section 7, item 1 (open in the note): can Loc (8) be replaced by Loc (8 bis) in Theorem B(ii)?] the original proof of a new statement, not in the note: no. The class W_ctbl (Pi_1 equivalence, integral homology isomorphism, weak equivalence on all but countably many components) is a strongly saturated localiseur fondamental with Loc (6&#x27;a) and Loc (8 bis) and without Loc (3 bis) (CHECK_D3_INDEPENDENT.md, section 6.1). Read by nobody but the checker</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B: gluing and filtered colimits] B(i) through Radulescu-Banu&#x27;s saturation of a weakly saturated precofibration category, B(ii) through Cisinski&#x27;s correspondence (localizer of simplicial sets: two out of three, trivial fibrations, monomorphisms stable under pushouts by Lemma 5.1 and transfinite compositions by Loc (8)); followed with the cited statements as the independent checker confirmed them at the sources.</li></ul></details></article>
+<article class="stmt corollaryc" id="WB-0020.003"><p class="sh"><a class="num" href="#WB-0020.003">Corollary C</a>. <a class="tag" href="../../t/WB-0020.003/index.html" title="permanent address of this statement">WB-0020.003</a></p><div class="st it"><p>Let <span class="math inline">\(W\)</span> be a class of functors satisfying Loc <span class="upright">(1)</span>, <span class="upright">(2)</span>, <span class="upright">(3)</span>.</p>
+<ul class="l-custom">
+<li><p>(i) Grothendieck’s Corollaire 7.7.2, <span class="math inline">\(\mathrm{Loc}\,(6'\mathrm{a},8,9)\Rightarrow
+\mathrm{Loc}\,(1\ \mathrm{ter},3\ \mathrm{bis})\)</span>, holds. More precisely Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span>
+alone gives Loc <span class="upright">(1 ter)</span>, and Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span> with Loc <span class="upright">(8)</span> gives
+Loc <span class="upright">(3 bis)</span>; Loc <span class="upright">(9)</span> is not needed.</p></li>
+<li><p>(ii) Neither Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span> nor Loc <span class="upright">(8)</span> can be omitted from the
+hypotheses giving Loc <span class="upright">(3 bis)</span>, even if Loc <span class="upright">(1 ter)</span> and Loc <span class="upright">(9)</span> are
+kept: <span class="math inline">\(\Wtor\)</span> and <span class="math inline">\(\Wfin\)</span> are counterexamples. Nor can Loc <span class="upright">(8)</span> be weakened to
+Loc <span class="upright">(8 bis)</span>: the class <span class="math inline">\(\Wctbl\)</span> of Proposition <a class="ref" href="#WB-0020.010">4.2</a> is a counterexample.</p></li>
+<li><p>(iii) Loc <span class="upright">(1)</span>, <span class="upright">(2)</span>, <span class="upright">(3)</span> alone imply neither
+Loc <span class="upright">(1 bis)</span> nor Loc <span class="upright">(3 bis)</span>.</p></li>
+</ul>
+</div><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Corollary C] assembled from Theorems A and B; holds</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Corollary C] confirmed: (i) is Theorem B, (ii) is Theorem A(c), (d), (iii) is Theorem A(a)</li></ul></details></article>
+<p>Table <a class="ref" href="#l-tab-classes">1</a> collects the properties of the four classes and of the class
+<span class="math inline">\(\Wctbl\)</span> of Proposition <a class="ref" href="#WB-0020.010">4.2</a>. Every class that is not a fundamental localizer must,
+by Theorem B, fail Loc (<span class="math inline">\(6'\)</span>a) or Loc (8), and each of the five does.</p>
+<table>
+<caption>The four weak fundamental localizers of Theorem A and the class <span class="math inline">\(\Wctbl\)</span> of
+Proposition <a class="ref" href="#WB-0020.010">4.2</a>. A dash means that the property is not decided here. Each class
+fails Loc (3 bis). <span class="math inline">\({}^{*}\)</span> <span class="math inline">\(\Wctbl\)</span> satisfies Loc (8 bis); <span class="math inline">\(\Wpi\)</span> and <span class="math inline">\(\Wcirc\)</span> fail it.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Class</th>
+<th style="text-align: left;">Saturation</th>
+<th style="text-align: left;">(<span class="math inline">\(6'\)</span>a)</th>
+<th style="text-align: left;">(8)</th>
+<th style="text-align: left;">(9)</th>
+<th style="text-align: left;">Base of the witness</th>
+<th style="text-align: left;">Size of the witness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Wpi\)</span></td>
+<td style="text-align: left;">Loc (1), not (1 bis)</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;"><span class="math inline">\(BC_2\)</span></td>
+<td style="text-align: left;">groupoids, <span class="math inline">\(2\to2\)</span> objects</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Wcirc\)</span></td>
+<td style="text-align: left;">Loc (1 ter)</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"><span class="math inline">\(\{o&lt;+,\ o&lt;-\}\)</span></td>
+<td style="text-align: left;">posets, <span class="math inline">\(10\to6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Wtor\)</span></td>
+<td style="text-align: left;">Loc (1 ter)</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;"><span class="math inline">\(\{0&lt;1,\ 0&lt;2\}\)</span></td>
+<td style="text-align: left;">posets, <span class="math inline">\(77\to53\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Wfin\)</span></td>
+<td style="text-align: left;">Loc (1 ter)</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">discrete <span class="math inline">\(\N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\coprod_{\N}\)</span> of <span class="math inline">\(2\to58\)</span> objects</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\Wctbl\)</span></td>
+<td style="text-align: left;">Loc (1 ter)</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">no<span class="math inline">\(^{*}\)</span></td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">discrete, uncountable</td>
+<td style="text-align: left;"><span class="math inline">\(\coprod\)</span> of <span class="math inline">\(2\to58\)</span> objects</td>
+</tr>
+</tbody>
+</table>
+<p><span class="anchor" id="l-tab-classes"></span></p>
+<h3 id="s-1.3"><span class="n">1.3</span> What the results mean</h3>
+<p>Theorem A shows, for the literal axioms of Chapter XVI and for every strengthening of the
+saturation axiom that Grothendieck considers, that the absolute form of Quillen’s Theorem A, Loc (3), does
+not imply the relative form, Loc (3 bis). Theorem B says exactly what
+has to be added: the gluing axiom and stability under filtered colimits. Both are properties
+of every fundamental localizer (Proposition <a class="ref" href="#WB-0020.012">5.2</a>), so for a weak fundamental
+localizer, being a fundamental localizer <em>is</em> the conjunction of Loc (<span class="math inline">\(6'\)</span>a) and
+Loc (8). Corollary C settles Corollaire 7.7.2: it is true as stated and remains true without
+the accessibility axiom, while the doubt of footnote 56 is borne out as soon as Loc (<span class="math inline">\(6'\)</span>a)
+or Loc (8) is dropped.</p>
+<h3 id="s-1.4"><span class="n">1.4</span> Why it matters</h3>
+<p>The axioms of fundamental localizers are the foundation of Grothendieck’s homotopy theory of
+small categories, as developed by Maltsiniotis [<a href="#bib-Mal05">6</a>] and Cisinski [<a href="#bib-Cis06">2</a>]: test
+categories, the comparison of homotopy theories of presheaves, and the derivators
+<span class="math inline">\(\mathrm{HOT}_W\)</span> of Chapter XVI all rest on them. Since much of the theory needs only the
+absolute form, the weak notion was isolated and shown to agree with the strong one at the
+bottom, for <span class="math inline">\(\Winf\)</span> [<a href="#bib-Cis06">2</a>, Th. 6.1.18], and for the weak fundamental localizers
+generated by the aspherical categories of a fundamental localizer [<a href="#bib-Cis06">2</a>, Cor. 6.1.17].
+Theorem A shows that the two notions differ in general, by finite examples (for <span class="math inline">\(\Wfin\)</span>, a
+coproduct of copies of one finite example), and that the
+difference cannot be seen on aspherical categories: our classes have the same aspherical
+categories as <span class="math inline">\(\Winf\)</span> and are strictly larger. A class of weak equivalences defined by
+homological or homotopical invariants, which one wants to use as a localizer, therefore has to
+be checked against the relative axiom, or against Loc (<span class="math inline">\(6'\)</span>a) and Loc (8); Theorem B makes
+that check practical, and once it is passed Cisinski’s theory applies in full. For the reading
+of <em>Les Dérivateurs</em>, the corollary removes a doubt that Grothendieck left in his text:
+the <em>localiseurs spéciaux</em> of XVI 7.8, those satisfying Loc (<span class="math inline">\(6'\)</span>a, 8, 9), satisfy
+Loc (3 bis): his footnote 57 hesitates to add Loc (3 bis) to their definition, and footnote 58
+notes that recovering <span class="math inline">\(W\)</span> from <span class="math inline">\(\mathrm{HOT}_W\)</span> needs it; the axiom that both footnotes ask for
+holds automatically.</p>
+<h3 id="s-1.5"><span class="n">1.5</span> Credit</h3>
+<p>The axioms Loc (1)–(9), the question, Corollaire 7.7.2 and its footnotes are Grothendieck’s
+[<a href="#bib-Der">3</a>, XVI]; his footnote 53 [<a href="#bib-Der">3</a>, XVI, p. 53] announces that
+Loc (6 a, 8, 9) already implies Loc (3 bis), the implication that footnote 56 later doubts. The notion of
+weak fundamental localizer is Maltsiniotis’s [<a href="#bib-Mal05">6</a>, 1.1.2]. The formal definition of
+fundamental localizers in the relative form, the minimality theorem [<a href="#bib-Cis06">2</a>, Th. 6.1.18],
+the theory of localizers of simplicial sets and its correspondence with fundamental
+localizers [<a href="#bib-Cis06">2</a>, Th. 4.2.15], and the stability of fundamental localizers under
+filtered colimits [<a href="#bib-Cis06">2</a>, Cor. 4.2.22] are Cisinski’s; the proof of Theorem B rests on
+them. Cisinski also proves that every fundamental localizer is strongly saturated
+[<a href="#bib-Cis06">2</a>, Prop. 4.2.4]; Theorem B(i) extends this to the weak fundamental localizers that
+satisfy Loc (<span class="math inline">\(6'\)</span>a). The saturation criterion used for Theorem B(i) is Rădulescu-Banu’s
+[<a href="#bib-RB09">8</a>, Th. 7.2.7], and Quillen’s Theorem A [<a href="#bib-Qui73">7</a>, §1] is used throughout. Supplied
+here are the four classes and their witnesses (Theorem A), the sufficiency in Theorem B(ii)
+and Theorem B(i) as deductions from the results just named, and the resulting decision of
+Corollaire 7.7.2. Proposition <a class="ref" href="#WB-0020.010">4.2</a>, the failure of Loc (8 bis) for <span class="math inline">\(\Wcirc\)</span> and the
+failure of Loc (9) for <span class="math inline">\(\Wpi\)</span> are due to the checker of this paper. Section <a class="ref" href="#s-8">8</a>
+says which AI model found which part.</p>
+<h3 id="s-1.6"><span class="n">1.6</span> Context</h3>
+<p>Cisinski introduces weak fundamental localizers in [<a href="#bib-Cis06">2</a>, 6.1.12] and proves three
+comparison results: a weak fundamental localizer contains every proper fundamental localizer
+whose aspherical categories it makes aspherical [<a href="#bib-Cis06">2</a>, Prop. 6.1.16]; the smallest weak
+fundamental localizer making the aspherical categories of a fundamental localizer <span class="math inline">\(W\)</span>
+aspherical is a fundamental localizer [<a href="#bib-Cis06">2</a>, Cor. 6.1.17]; and <span class="math inline">\(\Winf\)</span> is the smallest
+weak fundamental localizer [<a href="#bib-Cis06">2</a>, Th. 6.1.18]. All three are statements about the weak
+fundamental localizers generated by asphericity. Theorem A concerns the others: each of our
+classes has the same aspherical categories as <span class="math inline">\(\Winf\)</span>, the smallest weak fundamental localizer
+[<a href="#bib-Cis06">2</a>, Th. 6.1.18], and is strictly larger than <span class="math inline">\(\Winf\)</span>. In the other direction
+Cisinski proves that every fundamental localizer is stable under filtered colimits
+[<a href="#bib-Cis06">2</a>, Cor. 4.2.22]; Proposition <a class="ref" href="#WB-0020.012">5.2</a> adds the gluing axiom by the same
+method, and Theorem B shows that the two properties together characterize fundamental
+localizers among weak ones. Grothendieck’s own route to Loc (3 bis) in XVI 7.7 passes through
+the derivator <span class="math inline">\(\mathrm{HOT}_W\)</span>; ours passes through localizers of simplicial sets and needs
+neither a model structure on <span class="math inline">\(\Cat\)</span> nor a derivator, which is how it avoids the circle of
+footnote 55. We know of no earlier example of a weak fundamental localizer that is not a
+fundamental localizer; Maltsiniotis’s and Cisinski’s treatments [<a href="#bib-Mal05">6</a>, §1.1],
+[<a href="#bib-Cis06">2</a>, §6.1] give none.</p>
+<h3 id="s-1.7"><span class="n">1.7</span> Scope</h3>
+<p>What follows: Corollaire 7.7.2 and its sharpening (Corollary C); the localiseurs spéciaux of
+XVI 7.8 satisfy Loc (3 bis); a weak fundamental localizer that satisfies Loc (8 bis) is closed
+under retracts (Lemma <a class="ref" href="#WB-0020.008">3.5</a>). What is not proved: whether Loc (8) can be replaced
+in Theorem B by stability under coproducts (Loc (8 bis) does not suffice,
+Proposition <a class="ref" href="#WB-0020.010">4.2</a>); whether Loc (8) and Loc (9)
+without Loc (<span class="math inline">\(6'\)</span>a) imply strong saturation; the entries marked by a dash in
+Table <a class="ref" href="#l-tab-classes">1</a>. These are stated in Section <a class="ref" href="#s-7">7</a>. We do not discuss the
+other axioms of Chapter XVI (Loc (4), (5), (6 b), (7)), nor derivators.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The absolute form of Quillen’s Theorem A, Loc (3), constrains a class <span class="math inline">\(W\supseteq\Winf\)</span> only through its
+aspherical categories. If these are exactly the weakly contractible categories, Quillen’s
+Theorem A does the rest: a functor with weakly contractible comma categories lies in <span class="math inline">\(\Winf\)</span>,
+hence in <span class="math inline">\(W\)</span> (Lemma <a class="ref" href="#WB-0020.004">3.1</a>). The relative form is of another nature: it is a
+gluing property. For a functor <span class="math inline">\(D\colon J\to\Cat\)</span> the comma categories of the Grothendieck
+construction <span class="math inline">\(\int_J D\to J\)</span> recover the values <span class="math inline">\(D(j)\)</span> up to adjunction
+(Lemma <a class="ref" href="#WB-0020.006">3.3</a>), and the classifying space of <span class="math inline">\(\int_J D\)</span> is the homotopy colimit
+of the spaces <span class="math inline">\(BD(j)\)</span> [<a href="#bib-Tho79">9</a>]. So Loc (3 bis) asks that <span class="math inline">\(W\)</span> be closed under homotopy
+colimits of diagrams of categories, and a separating class is a class that contains <span class="math inline">\(\Winf\)</span>,
+has only weakly contractible aspherical categories, and is not closed under one kind of
+homotopy colimit. Theorem A gives four:</p>
+<ul class="l-custom">
+<li><p>(a) <span class="math inline">\(\Wpi\)</span> forgets everything about a category with several components except their
+number; the homotopy orbit space of a free action of <span class="math inline">\(C_2\)</span> on two points is a single point, and
+over <span class="math inline">\(BC_2\)</span> two components become one.</p></li>
+<li><p>(b) <span class="math inline">\(\Wcirc\)</span> accepts maps of circles of non-zero degree but not their suspensions; over
+the three-element ordered set <span class="math inline">\(\{o&lt;+,\ o&lt;-\}\)</span> the homotopy colimit is a suspension.</p></li>
+<li><p>(c) <span class="math inline">\(\Wtor\)</span> accepts the map of degree <span class="math inline">\(2\)</span> of the <span class="math inline">\(2\)</span>-sphere, which is a rational
+isomorphism and creates no torsion; its cofibre, a homotopy pushout over <span class="math inline">\(\{0&lt;1,\ 0&lt;2\}\)</span>, is
+the Moore space with <span class="math inline">\(H_2=\Z/2\)</span>.</p></li>
+<li><p>(d) <span class="math inline">\(\Wfin\)</span> accepts any map that fails to be a weak equivalence on finitely many
+components; over the discrete category <span class="math inline">\(\N\)</span> the homotopy colimit is an infinite coproduct.</p></li>
+</ul>
+<p>The finite witness of (d) is a functor whose classifying space is the inclusion of a circle
+into the mapping torus of a self-map of degree <span class="math inline">\(2\)</span> of the <span class="math inline">\(2\)</span>-sphere: it induces isomorphisms on the fundamental group and on integral
+homology, but the universal cover of the mapping torus has <span class="math inline">\(H_2=\Z[1/2]\)</span>.</p>
+<p>For the positive direction, Theorem B(ii), let
+<span class="math inline">\(V=\{f\colon X\to Y\ \text{in}\ \sSet: \Delta/f\in W\}\)</span>, where <span class="math inline">\(\Delta/X\)</span> is the category of
+simplices. Cisinski’s correspondence [<a href="#bib-Cis06">2</a>, Th. 4.2.15] turns <span class="math inline">\(V\)</span> into a fundamental
+localizer on <span class="math inline">\(\Cat\)</span> as soon as <span class="math inline">\(V\)</span> is a localizer of simplicial sets in his sense
+[<a href="#bib-Cis06">2</a>, Déf. 1.4.1]: two out of three, trivial fibrations in <span class="math inline">\(V\)</span>, and monomorphisms in
+<span class="math inline">\(V\)</span> stable under pushouts and transfinite composition. The fundamental localizer obtained is
+<span class="math inline">\(W\)</span> itself, because the functor <span class="math inline">\(\Delta/NA\to A\)</span> is a natural weak equivalence. Two out of
+three and the trivial fibrations come from <span class="math inline">\(W\supseteq\Winf\)</span> [<a href="#bib-Cis06">2</a>, Th. 6.1.18]. The
+pushouts are where Loc (<span class="math inline">\(6'\)</span>a) is used: a pushout of simplicial sets along a monomorphism
+becomes, after replacing the other map by its mapping cylinder, a union of two simplicial
+subsets, and the categories of simplices of two simplicial subsets form an MV square
+(Lemma <a class="ref" href="#WB-0020.011">5.1</a>). The transfinite compositions are where Loc (8) is used, at limit
+ordinals. Loc (9) is used nowhere. Theorem B(i) uses only the pushout step, together with a
+saturation theorem for cofibration categories [<a href="#bib-RB09">8</a>, Th. 7.2.7]. The point of this route
+is that the relative axiom is never assumed on the way; Grothendieck’s argument in XVI 7.7
+identified <span class="math inline">\(W\)</span> with the localizer of the derivator <span class="math inline">\(\mathrm{HOT}_W\)</span>, which he had proved under
+Loc (3 bis).</p>
+<h2 id="s-3"><span class="n">3</span> Preliminaries</h2>
+<p>This section gives the tools shared by the four examples and the proof of Theorem B.</p>
+<article class="stmt lemma" id="WB-0020.004"><p class="sh"><a class="num" href="#WB-0020.004">Lemma 3.1</a>. <a class="tag" href="../../t/WB-0020.004/index.html" title="permanent address of this statement">WB-0020.004</a></p><div class="st it"><p>Let <span class="math inline">\(W\)</span> be a weakly saturated class with <span class="math inline">\(\Winf\subseteq W\)</span> whose aspherical categories are
+weakly contractible. Then <span class="math inline">\(W\)</span> satisfies Loc <span class="upright">(2)</span> and Loc <span class="upright">(3)</span>, so it is a weak
+fundamental localizer, and its aspherical categories are exactly the weakly contractible
+categories.</p>
+</div><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Lemma 3.1 [lem:absolute]] confirmed. Quillen 1973, section 1, opened: Theorem A, its dual formulation for the categories f/Y (the form used), and Corollary 2 of Proposition 2</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+A category with a final object has a contractible classifying space [<a href="#bib-Qui73">7</a>, §1, Corollary 2 of Proposition 2],
+so <span class="math inline">\(A\to e\)</span> lies in <span class="math inline">\(\Winf\subseteq W\)</span>; this is Loc (2), and the same argument shows that
+every weakly contractible category is <span class="math inline">\(W\)</span>-aspherical. If <span class="math inline">\(u\colon A\to B\)</span> has <span class="math inline">\(W\)</span>-aspherical
+comma categories <span class="math inline">\(A/b\)</span>, these are weakly contractible by hypothesis, and Quillen’s Theorem A
+[<a href="#bib-Qui73">7</a>, §1, Th. A], in its dual formulation for the comma categories <span class="math inline">\(A/b\)</span>, which Quillen
+states right after the theorem, shows that
+<span class="math inline">\(u\in\Winf\subseteq W\)</span>. This is Loc (3).</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0020.005"><p class="sh"><a class="num" href="#WB-0020.005">Lemma 3.2</a>. <a class="tag" href="../../t/WB-0020.005/index.html" title="permanent address of this statement">WB-0020.005</a></p><div class="st it"><p>Let <span class="math inline">\(F\colon\Cat\to\mathcal D\)</span> be a functor to any category, and let <span class="math inline">\(W\)</span> be the class of
+functors <span class="math inline">\(u\)</span> such that <span class="math inline">\(F(u)\)</span> is invertible. Then <span class="math inline">\(W\)</span> is strongly saturated; in particular it
+satisfies Loc <span class="upright">(1 bis)</span> and is weakly saturated.</p>
+</div><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Lemma 3.2 [lem:inverse-image]] confirmed</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+<span class="math inline">\(F\)</span> inverts <span class="math inline">\(W\)</span>, so it factors as <span class="math inline">\(F=\bar F\gamma\)</span> through the localization
+<span class="math inline">\(\gamma\colon\Cat\to\Cat[W^{-1}]\)</span> (formed if necessary in a larger universe). If <span class="math inline">\(\gamma(u)\)</span>
+is invertible, so is <span class="math inline">\(F(u)=\bar F(\gamma(u))\)</span>, and <span class="math inline">\(u\in W\)</span>. A strongly saturated class
+satisfies Loc (1 bis), because <span class="math inline">\(\gamma\)</span> sends a retract of an arrow with invertible image to
+an arrow with invertible image.</p>
+<p class="qed">□</p></div>
+<p>For a functor <span class="math inline">\(D\colon J\to\Cat\)</span> the <em>Grothendieck construction</em> <span class="math inline">\(\int_JD\)</span> has as
+objects the pairs <span class="math inline">\((j,x)\)</span> with <span class="math inline">\(x\)</span> in <span class="math inline">\(D(j)\)</span>, and as arrows <span class="math inline">\((j,x)\to(j',x')\)</span> the pairs
+<span class="math inline">\((\alpha,\varphi)\)</span> with <span class="math inline">\(\alpha\colon j\to j'\)</span> and <span class="math inline">\(\varphi\colon D(\alpha)x\to x'\)</span>; it comes
+with the projection to <span class="math inline">\(J\)</span>. A natural transformation <span class="math inline">\(\phi\colon D\to D'\)</span> induces a functor
+<span class="math inline">\(\int\phi\colon\int_JD\to\int_JD'\)</span> over <span class="math inline">\(J\)</span>.</p>
+<article class="stmt lemma" id="WB-0020.006"><p class="sh"><a class="num" href="#WB-0020.006">Lemma 3.3</a>. <a class="tag" href="../../t/WB-0020.006/index.html" title="permanent address of this statement">WB-0020.006</a></p><div class="st it"><p>For every object <span class="math inline">\(j\)</span> of <span class="math inline">\(J\)</span> the functor
+<span class="math inline">\(\mathrm{ev}_j\colon(\int_JD)/j\to D(j)\)</span>, <span class="math inline">\(\bigl((j',x),\alpha\colon j'\to j\bigr)\mapsto
+D(\alpha)x\)</span>, is left adjoint to <span class="math inline">\(x\mapsto((j,x),\id_j)\)</span>, and <span class="math inline">\(\mathrm{ev}_j\circ(\int\phi)/j=
+\phi_j\circ\mathrm{ev}_j\)</span>. Consequently, if <span class="math inline">\(W\supseteq\Winf\)</span> satisfies two out of three, then
+<span class="math inline">\((\int\phi)/j\in W\)</span> if and only if <span class="math inline">\(\phi_j\in W\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Lemma 3.3 [lem:grothendieck], the collage and the double collage] confirmed: the adjunction, the formula ev_j (int phi)/j = phi_j ev_j, the retraction of a collage. Quillen, section 1, Corollary 1 of Proposition 2 opened</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+An arrow from <span class="math inline">\(((j',x),\alpha)\)</span> to <span class="math inline">\(((j,y),\id_j)\)</span> in <span class="math inline">\((\int_JD)/j\)</span> is an arrow
+<span class="math inline">\((\gamma,\psi)\)</span> of <span class="math inline">\(\int_JD\)</span> with <span class="math inline">\(\id_j\circ\gamma=\alpha\)</span>; it is therefore determined by an
+arrow <span class="math inline">\(\psi\colon D(\alpha)x\to y\)</span> of <span class="math inline">\(D(j)\)</span>, naturally in both variables. The second
+formula is immediate. A functor with an adjoint lies in <span class="math inline">\(\Winf\)</span> [<a href="#bib-Qui73">7</a>, §1, Corollary 1 of Proposition 2], and
+the last assertion follows by two out of three.</p>
+<p class="qed">□</p></div>
+<p>Two special cases recur. For a functor <span class="math inline">\(f\colon A\to B\)</span>, the <em>collage</em> <span class="math inline">\(M_f\)</span> is the
+Grothendieck construction over the ordered set <span class="math inline">\(\{0&lt;1\}\)</span> of the diagram <span class="math inline">\(f\)</span>: its objects are
+those of <span class="math inline">\(A\)</span> and of <span class="math inline">\(B\)</span>, with the arrows of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, arrows <span class="math inline">\(a\to b\)</span> given by the arrows
+<span class="math inline">\(f(a)\to b\)</span> of <span class="math inline">\(B\)</span>, and no arrows from <span class="math inline">\(B\)</span> to <span class="math inline">\(A\)</span>. <span class="math inline">\(A\)</span> is a sieve in <span class="math inline">\(M_f\)</span>. The functor
+<span class="math inline">\(r\colon M_f\to B\)</span> that is <span class="math inline">\(f\)</span> on <span class="math inline">\(A\)</span> and the identity on <span class="math inline">\(B\)</span> is left adjoint to the inclusion
+of <span class="math inline">\(B\)</span>, and <span class="math inline">\(r\)</span> restricted to <span class="math inline">\(A\)</span> is <span class="math inline">\(f\)</span>; hence for <span class="math inline">\(W\supseteq\Winf\)</span> with two out of three,
+the inclusion <span class="math inline">\(A\to M_f\)</span> lies in <span class="math inline">\(W\)</span> if and only if <span class="math inline">\(f\)</span> does. For a span
+<span class="math inline">\(B\xleftarrow{f}A\xrightarrow{g}C\)</span>, the <em>double collage</em> is the Grothendieck construction
+over <span class="math inline">\(J=\{0&lt;1,\ 0&lt;2\}\)</span>; it is the union of <span class="math inline">\(M_f\)</span> and <span class="math inline">\(M_g\)</span> along <span class="math inline">\(A\)</span>, with no arrows between
+<span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>.</p>
+<article class="stmt lemma" id="WB-0020.007"><p class="sh"><a class="num" href="#WB-0020.007">Lemma 3.4</a>. <a class="tag" href="../../t/WB-0020.007/index.html" title="permanent address of this statement">WB-0020.007</a></p><div class="st it"><p>For an MV square <span class="math inline">\(X=X_1\cup X_2\)</span>, the nerve <span class="math inline">\(NX\)</span> is the union of the simplicial subsets
+<span class="math inline">\(NX_1\)</span> and <span class="math inline">\(NX_2\)</span>, with intersection <span class="math inline">\(NX_0\)</span>. Consequently <span class="math inline">\(BX\)</span> is the homotopy pushout of
+<span class="math inline">\(BX_1\leftarrow BX_0\to BX_2\)</span>, and <span class="math inline">\(\pi_0(BX)\)</span> is the pushout of the sets <span class="math inline">\(\pi_0(BX_k)\)</span>. In a
+double collage <span class="math inline">\(P\)</span> of <span class="math inline">\(B\xleftarrow{f}A\xrightarrow{g}C\)</span>, the collages <span class="math inline">\(M_f\)</span> and <span class="math inline">\(M_g\)</span> form an
+MV square with intersection <span class="math inline">\(A\)</span>, and <span class="math inline">\(BP\)</span> is homotopy equivalent to the homotopy pushout of
+<span class="math inline">\(BB\xleftarrow{Bf}BA\xrightarrow{Bg}BC\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0020.012">Proposition 5.2</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Lemma 3.4 [lem:mv]] confirmed</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+A simplex of <span class="math inline">\(NX\)</span> is a chain <span class="math inline">\(x_0\to\dots\to x_n\)</span>; its last object lies in <span class="math inline">\(X_1\)</span> or <span class="math inline">\(X_2\)</span>, and
+since these are sieves and full, the whole chain lies there. A chain lying in both lies in
+<span class="math inline">\(X_0\)</span>. The realization of a union of two simplicial subsets is a union of two subcomplexes, hence
+a homotopy pushout. For the double collage, the full subcategories <span class="math inline">\(M_f\)</span> (objects of <span class="math inline">\(A\)</span> and
+<span class="math inline">\(B\)</span>) and <span class="math inline">\(M_g\)</span> (objects of <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span>) are sieves, they exhaust <span class="math inline">\(P\)</span>, and they meet in <span class="math inline">\(A\)</span>. The
+retractions <span class="math inline">\(r\colon M_f\to B\)</span> and <span class="math inline">\(M_g\to C\)</span> are weak equivalences restricting to <span class="math inline">\(f\)</span> and
+<span class="math inline">\(g\)</span> on <span class="math inline">\(A\)</span>, so the homotopy pushout of <span class="math inline">\(BM_f\leftarrow BA\to BM_g\)</span> is that of
+<span class="math inline">\(BB\leftarrow BA\to BC\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0020.008"><p class="sh"><a class="num" href="#WB-0020.008">Lemma 3.5</a>. <a class="tag" href="../../t/WB-0020.008/index.html" title="permanent address of this statement">WB-0020.008</a></p><div class="st it"><p>A class <span class="math inline">\(W\)</span> satisfying Loc <span class="upright">(8 bis)</span> is closed under retracts in the category of
+arrows of <span class="math inline">\(\Cat\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-25</b>, independent re-proof; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Lemma 3.5 [Loc (8 bis) gives retract closure]] the writer&#x27;s own lemma (colimit of g -&gt;e g -&gt;e ... is the retract); holds; read by nobody else</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Lemma 3.5 [lem:retracts] (Loc (8 bis) gives closure under retracts)] confirmed line by line (e = sr idempotent; the cone r; all c_n equal; uniqueness). Optional precision R12: Loc (8) read for any choice of the colimit</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Section 7, item 2: &#x27;By Lemma 3.5 it satisfies Loc (1 bis)&#x27;] gap: Lemma 3.5 gives closure under retracts, and Loc (1)(c) is not part of weak saturation. The claim is true: Loc (8 bis) gives Loc (1)(c) by the colimits of X -gf-&gt; X -&gt; ... and Y -fg-&gt; Y -&gt; ... (repair R1, with the proof)</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(f\)</span> be a retract of <span class="math inline">\(g\in W\)</span> in the category of arrows, with <span class="math inline">\(s\colon f\to g\)</span> and
+<span class="math inline">\(r\colon g\to f\)</span> such that <span class="math inline">\(rs=\id_f\)</span>, and let <span class="math inline">\(e=sr\)</span>. The sequence
+<span class="math inline">\(g\xrightarrow{e}g\xrightarrow{e}g\to\cdots\)</span> has colimit <span class="math inline">\(f\)</span>, with the maps <span class="math inline">\(r\)</span> as colimit
+cone: <span class="math inline">\(re=r\)</span>; and if maps <span class="math inline">\(c_n\colon g\to Z\)</span> satisfy <span class="math inline">\(c_{n+1}e=c_n\)</span>, then
+<span class="math inline">\(c_ne=c_{n+1}ee=c_{n+1}e=c_n\)</span>, so all <span class="math inline">\(c_n\)</span> are equal to <span class="math inline">\(c_0\)</span>, and <span class="math inline">\(c_0s\)</span> is the unique map
+<span class="math inline">\(\varphi\)</span> with <span class="math inline">\(\varphi r=c_0\)</span> (indeed <span class="math inline">\(c_0sr=c_0e=c_0\)</span>, and <span class="math inline">\(\varphi=\varphi rs\)</span>). Loc (8 bis)
+gives <span class="math inline">\(f\in W\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Four separating classes</h2>
+<p>This section proves Theorem A, one class at a time; for the strong saturation of <span class="math inline">\(\Wfin\)</span> it
+uses Theorem B(i), proved in Section <a class="ref" href="#s-5">5</a> independently of this section.</p>
+<h3 id="s-4.1"><span class="n">4.1</span> Components: the class <span class="math inline">\(\Wpi\)</span></h3>
+<p><em>Loc (1).</em> Isomorphisms satisfy (<span class="math inline">\(\pi\)</span>). If two of <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span>, <span class="math inline">\(gf\)</span> satisfy (<span class="math inline">\(\pi\)</span>), then
+all three are bijective on components, so the three categories involved have the same number
+of components. If that number is not <span class="math inline">\(1\)</span> nothing more is required; if it is <span class="math inline">\(1\)</span>, two of the
+three functors lie in <span class="math inline">\(\Winf\)</span>, and so does the third. If <span class="math inline">\(gf\)</span> and <span class="math inline">\(fg\)</span> satisfy (<span class="math inline">\(\pi\)</span>), then
+<span class="math inline">\(\pi_0(f)\)</span> and <span class="math inline">\(\pi_0(g)\)</span> are bijective; if the categories are connected, <span class="math inline">\(Bf\)</span> has a left
+inverse <span class="math inline">\((Bgf)^{-1}Bg\)</span> and a right inverse <span class="math inline">\(Bg(Bfg)^{-1}\)</span> in the homotopy category of spaces,
+so <span class="math inline">\(Bf\)</span> is a homotopy equivalence of CW complexes; symmetrically so is <span class="math inline">\(Bg\)</span>, and <span class="math inline">\(f,g\in\Wpi\)</span>.</p>
+<p><em>Loc (2), (3).</em> A functor <span class="math inline">\(A\to e\)</span> satisfies (<span class="math inline">\(\pi\)</span>) exactly when <span class="math inline">\(A\)</span> is connected and
+<span class="math inline">\(BA\)</span> is weakly contractible. Since <span class="math inline">\(\Winf\subseteq\Wpi\)</span>, Lemma <a class="ref" href="#WB-0020.004">3.1</a> applies.</p>
+<p><em>Loc (3 bis) fails.</em> Write <span class="math inline">\(G=C_2=\{0,1\}\)</span> additively, and let <span class="math inline">\(C=BG\)</span> be the category with
+one object <span class="math inline">\(c\)</span> and endomorphisms <span class="math inline">\(G\)</span>. Let <span class="math inline">\(E\)</span> be the groupoid with objects <span class="math inline">\(x\in G\)</span> and one
+arrow <span class="math inline">\((x,g)\colon x\to x+g\)</span> for each <span class="math inline">\(g\in G\)</span>, composed by
+<span class="math inline">\((x+g,h)\circ(x,g)=(x,g+h)\)</span>, and let <span class="math inline">\(p\colon E\to C\)</span> send <span class="math inline">\((x,g)\)</span> to <span class="math inline">\(g\)</span>. Let
+<span class="math inline">\(A=E\times BG\)</span>, let <span class="math inline">\(u\colon A\to E\)</span> be the projection, and regard <span class="math inline">\(u\)</span> as a functor over <span class="math inline">\(C\)</span>
+through <span class="math inline">\(pu\)</span> and <span class="math inline">\(p\)</span>. The groupoid <span class="math inline">\(E\)</span> is connected with trivial automorphism groups, so <span class="math inline">\(BE\)</span>
+is contractible; <span class="math inline">\(A\)</span> is connected with automorphism group <span class="math inline">\(G\)</span>, so <span class="math inline">\(BA\simeq BG\)</span> has
+fundamental group <span class="math inline">\(\Z/2\)</span>. Hence <span class="math inline">\(u\notin\Winf\)</span>, and since <span class="math inline">\(A\)</span> is connected, <span class="math inline">\(u\notin\Wpi\)</span>.</p>
+<p>The comma category <span class="math inline">\(E/c\)</span> has as objects the pairs <span class="math inline">\((x,t)\in G\times G\)</span>, with <span class="math inline">\(t\colon p(x)\to
+c\)</span>, and an arrow <span class="math inline">\((x,g)\)</span> from <span class="math inline">\((x,t)\)</span> to <span class="math inline">\((x+g,t')\)</span> exactly when <span class="math inline">\(t'+g=t\)</span>. The sum <span class="math inline">\(x+t\)</span> is
+invariant under arrows, and each of its two values is taken by two objects joined by exactly
+one arrow in each direction. So <span class="math inline">\(E/c\)</span> has exactly two components, each equivalent to <span class="math inline">\(e\)</span>. Since
+<span class="math inline">\(pu\)</span> ignores the factor <span class="math inline">\(BG\)</span>, <span class="math inline">\(A/c=(E/c)\times BG\)</span>, and <span class="math inline">\(u/c\)</span> is the projection; both
+categories have two components and <span class="math inline">\(u/c\)</span> is bijective on them. As <span class="math inline">\(A/c\)</span> is not connected,
+<span class="math inline">\(u/c\in\Wpi\)</span>. This is the only object of <span class="math inline">\(C\)</span>, so the premise of Loc (3 bis) holds while its
+conclusion fails.</p>
+<p><em>Loc (1 bis), (8 bis) and (<span class="math inline">\(6'\)</span>a) fail.</em> The functor <span class="math inline">\(BG\to e\)</span> is a retract, in the
+category of arrows, of <span class="math inline">\(BG\amalg e\to e\amalg e\)</span> (collapse on the first summand, identity on
+the second), using the inclusions of the first summands and the retractions sending the
+added object to the unique object; the latter functor lies in <span class="math inline">\(\Wpi\)</span> because its source has two
+components, the former does not. By Lemma <a class="ref" href="#WB-0020.008">3.5</a>, <span class="math inline">\(\Wpi\)</span> does not satisfy
+Loc (8 bis). For Loc (<span class="math inline">\(6'\)</span>a), let <span class="math inline">\(X\)</span> be the ordered set with elements <span class="math inline">\(0,1,2,3,q,m\)</span>, where
+<span class="math inline">\(0&lt;1\)</span>, <span class="math inline">\(0&lt;3\)</span>, <span class="math inline">\(2&lt;1\)</span>, <span class="math inline">\(2&lt;3\)</span> (a square whose nerve is a circle), <span class="math inline">\(0&lt;m\)</span> and <span class="math inline">\(q&lt;m\)</span>. The subsets
+<span class="math inline">\(X_1=\{0,1,2,3,q\}\)</span> and <span class="math inline">\(X_2=\{0,q,m\}\)</span> are sieves exhausting <span class="math inline">\(X\)</span>, with <span class="math inline">\(X_0=\{0,q\}\)</span>. The
+inclusion <span class="math inline">\(X_0\to X_1\)</span> is bijective on components, and <span class="math inline">\(X_0\)</span> has two of them, so it lies in
+<span class="math inline">\(\Wpi\)</span>; but <span class="math inline">\(X_2\)</span> is connected and contractible while <span class="math inline">\(BX\)</span> is a circle with an arc attached,
+so <span class="math inline">\(X_2\to X\)</span> is not in <span class="math inline">\(\Wpi\)</span>.</p>
+<p><em>Loc (9) fails.</em> By [<a href="#bib-Der">3</a>, XVI, 5.2] and [<a href="#bib-DerXVIII">4</a>, Déf. 4.13.1 and 4.8.7], an
+accessible part of <span class="math inline">\(\Fl(\Cat)\)</span> defines a full subcategory equivalent to a category of
+ind-objects <span class="math inline">\(\mathrm{Ind}_{\pi_0}(C)\)</span> of a small category <span class="math inline">\(C\)</span>, for some infinite cardinal
+<span class="math inline">\(\pi_0\)</span>; such a category has colimits of all diagrams indexed by ordered sets in which every
+subset of cardinality at most <span class="math inline">\(\pi_0\)</span> has an upper bound. We show that the full subcategory
+<span class="math inline">\(\Wpi\)</span> of the category of arrows lacks such colimits, whatever <span class="math inline">\(\pi_0\)</span>. Let <span class="math inline">\(\kappa&gt;\pi_0\)</span> be a
+regular cardinal, <span class="math inline">\(\Omega\)</span> a set of cardinality <span class="math inline">\(\kappa\)</span>, and <span class="math inline">\(I\)</span> the set of subsets of <span class="math inline">\(\Omega\)</span>
+of cardinality less than <span class="math inline">\(\kappa\)</span>, ordered by inclusion; a subset of <span class="math inline">\(I\)</span> of cardinality at most
+<span class="math inline">\(\pi_0\)</span> is bounded by its union. For <span class="math inline">\(i\in I\)</span> let <span class="math inline">\(A_i=BG\amalg(\Omega\smallsetminus i)\)</span> and
+<span class="math inline">\(B_i=\{\ast\}\amalg(\Omega\smallsetminus i)\)</span>, with <span class="math inline">\(\Omega\smallsetminus i\)</span> discrete, and let
+<span class="math inline">\(u_i\colon A_i\to B_i\)</span> collapse <span class="math inline">\(BG\)</span> to <span class="math inline">\(\ast\)</span> and be the identity elsewhere; for <span class="math inline">\(i\subseteq j\)</span>
+the transition functors send the points of <span class="math inline">\(j\smallsetminus i\)</span> to the object of <span class="math inline">\(BG\)</span> and to
+<span class="math inline">\(\ast\)</span>. Each <span class="math inline">\(u_i\)</span> is bijective on components and its source is not connected, so
+<span class="math inline">\(u_i\in\Wpi\)</span>; the colimit of the diagram in <span class="math inline">\(\Fl(\Cat)\)</span> is <span class="math inline">\(c\colon BG\to e\)</span>. A colimit
+<span class="math inline">\(w\colon P\to R\)</span> of the diagram in the full subcategory <span class="math inline">\(\Wpi\)</span> would be a reflection of <span class="math inline">\(c\)</span>:
+an arrow <span class="math inline">\(\lambda=(\alpha,\beta)\)</span> from <span class="math inline">\(c\)</span> to <span class="math inline">\(w\)</span> through which every arrow from <span class="math inline">\(c\)</span> to a member
+of <span class="math inline">\(\Wpi\)</span> factors uniquely. Then <span class="math inline">\(P\)</span> is connected: otherwise let <span class="math inline">\(P_0\)</span> be the component
+containing <span class="math inline">\(\alpha(BG)\)</span>, <span class="math inline">\(P_1\ne\varnothing\)</span> the rest, and <span class="math inline">\(R_0\)</span>, <span class="math inline">\(R_1\)</span> the corresponding parts
+of <span class="math inline">\(R\)</span>; the functor <span class="math inline">\(w\amalg\id_e\)</span> lies in <span class="math inline">\(\Wpi\)</span>, and the inclusion of <span class="math inline">\(w\)</span> into it and the
+arrow that is the identity on <span class="math inline">\(P_0\)</span>, <span class="math inline">\(R_0\)</span> and sends <span class="math inline">\(P_1\)</span>, <span class="math inline">\(R_1\)</span> to the added object are two
+different arrows that agree on <span class="math inline">\(\lambda\)</span>, since <span class="math inline">\(\beta\)</span> lands in <span class="math inline">\(R_0\)</span>. So <span class="math inline">\(w\in\Winf\)</span>. The
+arrow from <span class="math inline">\(c\)</span> to the member <span class="math inline">\(BG\amalg e\to e\amalg e\)</span> of <span class="math inline">\(\Wpi\)</span> given by the inclusions of
+the first summands factors through <span class="math inline">\(\lambda\)</span>, which gives a functor <span class="math inline">\(\nu\colon P\to BG\amalg e\)</span>
+with <span class="math inline">\(\nu\alpha\)</span> the inclusion of <span class="math inline">\(BG\)</span>; as <span class="math inline">\(P\)</span> is connected, <span class="math inline">\(\nu\)</span> is a retraction <span class="math inline">\(P\to BG\)</span> of
+<span class="math inline">\(\alpha\)</span>. But <span class="math inline">\(w\alpha\)</span> factors through <span class="math inline">\(e\)</span> and <span class="math inline">\(Bw\)</span> is a homotopy equivalence, so <span class="math inline">\(B\alpha\)</span> is
+null-homotopic, and then so is the identity of <span class="math inline">\(B(BG)\)</span>, the infinite real projective space,
+which is absurd. So <span class="math inline">\(\Wpi\)</span> is not an accessible part of <span class="math inline">\(\Fl(\Cat)\)</span>.</p>
+<h3 id="s-4.2"><span class="n">4.2</span> Circles: the class <span class="math inline">\(\Wcirc\)</span></h3>
+<p>Let <span class="math inline">\(\mathcal K\)</span> be the homotopy category of CW complexes, and let <span class="math inline">\(I(X,Y)\subseteq\mathcal
+K(X,Y)\)</span> be the set of classes that factor through the circle <span class="math inline">\(S^1\)</span>. Let <span class="math inline">\(\mathcal Q\)</span> be the
+category with the same objects and with
+<span class="math display">\[\mathcal Q(X,Y)=\bigl(\mathcal K(X,Y)\amalg\{0\}\bigr)\big/\bigl(I(X,Y)\sim 0\bigr),\]</span>
+composition being that of <span class="math inline">\(\mathcal K\)</span> on classes outside <span class="math inline">\(I\)</span> and absorbing on <span class="math inline">\(0\)</span>; this is
+well defined and associative because <span class="math inline">\(I\)</span> is a two-sided ideal. Let <span class="math inline">\(q\colon\mathcal K\to\mathcal
+Q\)</span> be the quotient functor.</p>
+<article class="stmt lemma" id="WB-0020.009"><p class="sh"><a class="num" href="#WB-0020.009">Lemma 4.1</a>. <a class="tag" href="../../t/WB-0020.009/index.html" title="permanent address of this statement">WB-0020.009</a></p><div class="st it"><p><span class="math inline">\(q(f)\)</span> is invertible if and only if <span class="math inline">\(f\)</span> is invertible in <span class="math inline">\(\mathcal K\)</span>, or the source and target
+of <span class="math inline">\(f\)</span> are both homotopy retracts of <span class="math inline">\(S^1\)</span>. A homotopy retract of <span class="math inline">\(S^1\)</span> is homotopy equivalent
+to a point or to <span class="math inline">\(S^1\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Lemma 4.1 [lem:quotient] and the strong saturation of W_circ] confirmed, the empty space included. Hatcher, Theorem 4.5 (Whitehead) opened: as cited</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+<span class="math inline">\(q(\id_X)=0\)</span> exactly when <span class="math inline">\(\id_X\)</span> factors through <span class="math inline">\(S^1\)</span>, that is, when <span class="math inline">\(X\)</span> is a homotopy
+retract of <span class="math inline">\(S^1\)</span>; such an <span class="math inline">\(X\)</span> is a zero object of <span class="math inline">\(\mathcal Q\)</span>, all of whose hom-sets are
+singletons. If neither <span class="math inline">\(q(\id_X)\)</span> nor <span class="math inline">\(q(\id_Y)\)</span> is <span class="math inline">\(0\)</span> and <span class="math inline">\(q(f)\)</span> has an inverse, the inverse is
+not <span class="math inline">\(0\)</span>, so it is <span class="math inline">\(q(g)\)</span> for some <span class="math inline">\(g\)</span>, and since non-zero classes of <span class="math inline">\(\mathcal Q\)</span> are
+singletons, <span class="math inline">\(gf=\id_X\)</span> and <span class="math inline">\(fg=\id_Y\)</span> in <span class="math inline">\(\mathcal K\)</span>. If exactly one of the identities is <span class="math inline">\(0\)</span>,
+no morphism is invertible; if both are, every morphism is. A homotopy retract <span class="math inline">\(X\)</span> of <span class="math inline">\(S^1\)</span> is
+connected with <span class="math inline">\(\pi_n(X)=0\)</span> for <span class="math inline">\(n\ge2\)</span>, and <span class="math inline">\(\pi_1(X)\)</span> is a retract of <span class="math inline">\(\Z\)</span>, which is <span class="math inline">\(0\)</span> or
+<span class="math inline">\(\Z\)</span>; by Whitehead’s theorem [<a href="#bib-Hat02">5</a>, Th. 4.5], <span class="math inline">\(X\)</span> is a point or <span class="math inline">\(S^1\)</span> up to homotopy.</p>
+<p class="qed">□</p></div>
+<p><em>Saturation and Loc (2), (3).</em> By Lemma <a class="ref" href="#WB-0020.009">4.1</a>, a map <span class="math inline">\(f\)</span> of CW complexes is
+inverted by <span class="math inline">\((q,H_1(-;\Q))\colon\mathcal K\to\mathcal Q\times\mathrm{Vect}_{\Q}\)</span> if and only
+if it is a homotopy equivalence or a map between spaces homotopy equivalent to <span class="math inline">\(S^1\)</span> inducing
+an isomorphism on <span class="math inline">\(H_1(-;\Q)\)</span>: between a point and a circle the rational <span class="math inline">\(H_1\)</span> test fails. So
+<span class="math inline">\(\Wcirc\)</span> is the class of functors <span class="math inline">\(u\)</span> for which this functor inverts <span class="math inline">\(Bu\)</span>, and it is strongly
+saturated by Lemma <a class="ref" href="#WB-0020.005">3.2</a>. It contains <span class="math inline">\(\Winf\)</span>; since <span class="math inline">\(e\)</span> is not of circle
+type, <span class="math inline">\(A\to e\)</span> lies in <span class="math inline">\(\Wcirc\)</span> only when <span class="math inline">\(BA\)</span> is weakly contractible, and
+Lemma <a class="ref" href="#WB-0020.004">3.1</a> gives Loc (2) and (3).</p>
+<p><em>Loc (3 bis) fails.</em> For even <span class="math inline">\(m\ge4\)</span> let <span class="math inline">\(C_m\)</span> be the ordered set on <span class="math inline">\(\{0,\dots,m-1\}\)</span>
+whose only relations are <span class="math inline">\(2i&lt;2i-1\)</span> and <span class="math inline">\(2i&lt;2i+1\)</span> (indices mod <span class="math inline">\(m\)</span>). Its nerve is the polygon with
+<span class="math inline">\(m\)</span> edges, and the <span class="math inline">\(1\)</span>-cycle <span class="math inline">\(z_m=\sum_{i\ \text{even}}\bigl([i,i+1]-[i,i-1]\bigr)\)</span> generates
+<span class="math inline">\(H_1(NC_m;\Z)\)</span>. The map <span class="math inline">\(v\colon C_8\to C_4\)</span>, <span class="math inline">\(i\mapsto i\bmod4\)</span>, preserves the order and
+<span class="math inline">\(v_*z_8=2z_4\)</span>, so <span class="math inline">\(Bv\)</span> has degree <span class="math inline">\(2\)</span> and <span class="math inline">\(v\in\Wcirc\)</span>. Let <span class="math inline">\(\widehat C_m\)</span> be <span class="math inline">\(C_m\)</span> with two
+incomparable elements <span class="math inline">\(t_+\)</span>, <span class="math inline">\(t_-\)</span> added above every element; its nerve is the union of two
+cones on <span class="math inline">\(NC_m\)</span>, a <span class="math inline">\(2\)</span>-sphere, and the cycle obtained by coning <span class="math inline">\(z_m\)</span> to <span class="math inline">\(t_+\)</span> minus its cone
+to <span class="math inline">\(t_-\)</span> generates <span class="math inline">\(H_2(N\widehat C_m;\Z)\)</span>. Let <span class="math inline">\(S=\{o&lt;+,\ o&lt;-\}\)</span>, map <span class="math inline">\(C_m\)</span> to <span class="math inline">\(o\)</span> and <span class="math inline">\(t_\pm\)</span>
+to <span class="math inline">\(\pm\)</span>, and let <span class="math inline">\(\hat v\colon\widehat C_8\to\widehat C_4\)</span> extend <span class="math inline">\(v\)</span> by fixing <span class="math inline">\(t_\pm\)</span>; it
+is a map over <span class="math inline">\(S\)</span> between ordered sets with <span class="math inline">\(10\)</span> and <span class="math inline">\(6\)</span> elements. For ordered sets the comma
+category over <span class="math inline">\(s\)</span> is the inverse image of <span class="math inline">\(\{s'\le s\}\)</span>. Over <span class="math inline">\(o\)</span> the comparison <span class="math inline">\(\hat v/o\)</span> is
+<span class="math inline">\(v\in\Wcirc\)</span>; over <span class="math inline">\(\pm\)</span> it is a map between cones <span class="math inline">\(C_m\cup\{t_\pm\}\)</span>, which have greatest
+elements, so it lies in <span class="math inline">\(\Winf\)</span>. But <span class="math inline">\(\hat v\)</span> maps the generator of <span class="math inline">\(H_2\)</span> to twice the
+generator, so it is not a weak equivalence, and its source and target are <span class="math inline">\(2\)</span>-spheres, not
+circles: <span class="math inline">\(\hat v\notin\Wcirc\)</span>.</p>
+<p><em>Loc (<span class="math inline">\(6'\)</span>a) fails.</em> In the collage <span class="math inline">\(M_v\)</span> glue a cone point <span class="math inline">\(t\)</span> above <span class="math inline">\(C_8\)</span>: the ordered
+set <span class="math inline">\(X=M_v\cup\{t\}\)</span> has the sieves <span class="math inline">\(X_1=M_v\)</span> and <span class="math inline">\(X_2=C_8\cup\{t\}\)</span>, with <span class="math inline">\(X_0=C_8\)</span>. The
+inclusion <span class="math inline">\(X_0\to X_1\)</span> lies in <span class="math inline">\(\Wcirc\)</span>, since its composite with the retraction <span class="math inline">\(M_v\to C_4\)</span>
+is <span class="math inline">\(v\)</span>. By Lemma <a class="ref" href="#WB-0020.007">3.4</a>, <span class="math inline">\(BX\)</span> is the cofibre of a map of degree <span class="math inline">\(2\)</span> of the circle, the
+real projective plane, with <span class="math inline">\(H_1=\Z/2\)</span>; so the inclusion of the contractible <span class="math inline">\(X_2\)</span> into <span class="math inline">\(X\)</span> is
+not in <span class="math inline">\(\Wcirc\)</span>.</p>
+<p><em>Loc (8 bis) fails.</em> Regard the additive group <span class="math inline">\(\Z\)</span> as a category with one object, let
+<span class="math inline">\(d\colon\Z\to\Z\)</span> be the functor <span class="math inline">\(m\mapsto 2m\)</span>, and let <span class="math inline">\(D\)</span> be the diagram on the ordered set
+<span class="math inline">\(\N\)</span> with <span class="math inline">\(D(k)=\Z\)</span> and <span class="math inline">\(D(k\le l)=d^{\,l-k}\)</span>. Let <span class="math inline">\(T\)</span> be its Grothendieck construction and
+<span class="math inline">\(T_n\subseteq T\)</span> the full subcategory over <span class="math inline">\(\{0,\dots,n\}\)</span>, the Grothendieck construction of the
+restriction of <span class="math inline">\(D\)</span>; an arrow of <span class="math inline">\(T_n\)</span> is a pair <span class="math inline">\((k\le l,\ m)\)</span> with <span class="math inline">\(m\in\Z\)</span>. Over
+<span class="math inline">\(\{0,\dots,n\}\)</span> the comma category at the greatest element <span class="math inline">\(n\)</span> is all of <span class="math inline">\(T_n\)</span>, so by
+Lemma <a class="ref" href="#WB-0020.006">3.3</a> the functor <span class="math inline">\(r_n\colon T_n\to\Z\)</span>,
+<span class="math inline">\((k\le l,\ m)\mapsto 2^{\,n-l}m\)</span>, is a left adjoint, and <span class="math inline">\(BT_n\)</span> is a circle. The inclusion
+<span class="math inline">\(u_n\colon T_0\to T_n\)</span> satisfies <span class="math inline">\(r_nu_n=d^{\,n}\)</span>, of degree <span class="math inline">\(2^n\)</span>, so <span class="math inline">\(u_n\in\Wcirc\)</span>. With
+the maps <span class="math inline">\((\id_{T_0},\ T_n\subseteq T_{n+1})\)</span> the <span class="math inline">\(u_n\)</span> form a sequence in the category of
+arrows whose colimit is the inclusion <span class="math inline">\(u\colon T_0\to T\)</span>. Since <span class="math inline">\(r_{n+1}\)</span> restricted to <span class="math inline">\(T_n\)</span> is
+<span class="math inline">\(d\,r_n\)</span>, and homotopy groups commute with filtered colimits (Section <a class="ref" href="#s-4.3">4.3</a>), the
+fundamental group of <span class="math inline">\(BT\)</span> is the colimit of <span class="math inline">\(\Z\xrightarrow{2}\Z\xrightarrow{2}\cdots\)</span>, that is
+<span class="math inline">\(\Z[1/2]\)</span>, and <span class="math inline">\(\pi_1(Bu)\)</span> is the inclusion of <span class="math inline">\(\Z\)</span>. So <span class="math inline">\(u\)</span> is not a weak equivalence, and <span class="math inline">\(BT\)</span>
+is not homotopy equivalent to a circle: <span class="math inline">\(u\notin\Wcirc\)</span>, although every <span class="math inline">\(u_n\)</span> is in <span class="math inline">\(\Wcirc\)</span>.</p>
+<h3 id="s-4.3"><span class="n">4.3</span> Torsion: the class <span class="math inline">\(\Wtor\)</span></h3>
+<p><em>Saturation and Loc (2), (3).</em> Each of the four conditions in (tor) asks that a functor
+inverts <span class="math inline">\(Bu\)</span>: the fundamental groupoid with values in the category of groupoids and
+isomorphism classes of functors (where equivalences become isomorphisms), <span class="math inline">\(H_n(-;\Z)\)</span> for
+<span class="math inline">\(n\ge3\)</span>, <span class="math inline">\(H_2(-;\Q)\)</span>, and <span class="math inline">\(\Tor H_2(-;\Z)\)</span>. So <span class="math inline">\(\Wtor\)</span> is strongly saturated
+(Lemma <a class="ref" href="#WB-0020.005">3.2</a>), and it contains <span class="math inline">\(\Winf\)</span>. If <span class="math inline">\(A\to e\)</span> lies in <span class="math inline">\(\Wtor\)</span>, then
+<span class="math inline">\(BA\)</span> is non-empty, connected and simply connected, <span class="math inline">\(H_n(BA)=0\)</span> for <span class="math inline">\(n\ge3\)</span>, and the group
+<span class="math inline">\(H=H_2(BA;\Z)\)</span> satisfies <span class="math inline">\(H\otimes\Q=0\)</span> and <span class="math inline">\(\Tor H=0\)</span>; the first says that <span class="math inline">\(H\)</span> is torsion, the
+second then that <span class="math inline">\(H=0\)</span>. So <span class="math inline">\(BA\)</span> is simply connected and acyclic, hence weakly contractible by
+the Hurewicz theorem [<a href="#bib-Hat02">5</a>, Th. 4.32], and Lemma <a class="ref" href="#WB-0020.004">3.1</a> applies.</p>
+<p><em>The witness.</em> Let <span class="math inline">\(C_m\)</span> now be the polygon with vertices <span class="math inline">\(0,\dots,m-1\)</span> and edges
+<span class="math inline">\(\{i,i+1\}\)</span> (indices mod <span class="math inline">\(m\)</span>), and let <span class="math inline">\(L_m=C_m*\{a,b\}\)</span> be its suspension, a simplicial
+<span class="math inline">\(2\)</span>-sphere. The simplicial map <span class="math inline">\(h\colon L_8\to L_4\)</span>, <span class="math inline">\(i\mapsto i\bmod4\)</span>, <span class="math inline">\(a\mapsto a\)</span>,
+<span class="math inline">\(b\mapsto b\)</span>, is injective on each simplex and has degree <span class="math inline">\(2\)</span>: the fundamental cycle
+<span class="math inline">\(z_m=\sum_{i}\bigl([a,i,i+1]-[b,i,i+1]\bigr)\)</span> satisfies <span class="math inline">\(h_*z_8=2z_4\)</span>. Let <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> be the
+ordered sets of non-empty simplices of <span class="math inline">\(L_8\)</span> and <span class="math inline">\(L_4\)</span>, with <span class="math inline">\(50\)</span> and <span class="math inline">\(26\)</span> elements, and
+<span class="math inline">\(f\colon P\to Q\)</span> the map induced by <span class="math inline">\(h\)</span>. The nerves of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span> are the barycentric
+subdivisions of the two spheres. The map of face posets induced by a simplicial map <span class="math inline">\(g\)</span> sends the
+barycentre of each simplex to the barycentre of its image. On realizations it is homotopic to
+<span class="math inline">\(|g|\)</span>: a point of a simplex <span class="math inline">\(\sigma\)</span> is sent by both maps into the simplex <span class="math inline">\(g(\sigma)\)</span>, and the
+straight-line homotopy inside <span class="math inline">\(g(\sigma)\)</span> joins them (compare the Example after Theorem A in
+[<a href="#bib-Qui73">7</a>, §1]); <span class="math inline">\(g\)</span> need not be injective on simplices. So <span class="math inline">\(Bf\)</span> has degree <span class="math inline">\(2\)</span>. Since both spheres are simply connected and torsion free and multiplication by <span class="math inline">\(2\)</span>
+is rationally invertible, <span class="math inline">\(f\in\Wtor\)</span>.</p>
+<p>Let <span class="math inline">\(J=\{0&lt;1,\ 0&lt;2\}\)</span> and consider the diagrams <span class="math inline">\(D=(Q\xleftarrow{f}P\to e)\)</span> and
+<span class="math inline">\(D'=(Q\xleftarrow{\id}Q\to e)\)</span> on <span class="math inline">\(J\)</span>, with the natural transformation
+<span class="math inline">\(\phi=(f,\id_Q,\id_e)\colon D\to D'\)</span>. The Grothendieck constructions are the double
+collages: <span class="math inline">\(\int_JD\)</span> is the ordered set <span class="math inline">\(P\amalg Q\amalg\{t\}\)</span> with the orders of <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>,
+<span class="math inline">\(p&lt;q\)</span> when <span class="math inline">\(f(p)\le q\)</span>, and <span class="math inline">\(p&lt;t\)</span> for every <span class="math inline">\(p\in P\)</span>; it has <span class="math inline">\(77\)</span> elements, and <span class="math inline">\(\int_JD'\)</span>,
+built in the same way from <span class="math inline">\(\id_Q\)</span>, has <span class="math inline">\(53\)</span>. By Lemma <a class="ref" href="#WB-0020.006">3.3</a> the comparisons
+<span class="math inline">\((\int\phi)/j\)</span> lie in <span class="math inline">\(\Wtor\)</span> for <span class="math inline">\(j=0,1,2\)</span>, because <span class="math inline">\(\phi_0=f\)</span>, <span class="math inline">\(\phi_1=\id_Q\)</span> and
+<span class="math inline">\(\phi_2=\id_e\)</span> do. By Lemma <a class="ref" href="#WB-0020.007">3.4</a>, <span class="math inline">\(B\int_JD\)</span> is the homotopy pushout of
+<span class="math inline">\(BQ\xleftarrow{Bf}BP\to\ast\)</span>, the cofibre of a map of degree <span class="math inline">\(2\)</span> of the <span class="math inline">\(2\)</span>-sphere, whose
+reduced homology is <span class="math inline">\(\Z/2\)</span> in degree <span class="math inline">\(2\)</span> and zero otherwise; <span class="math inline">\(B\int_JD'\)</span> is the cofibre of an
+identity, which is contractible. So <span class="math inline">\(\int\phi\)</span> is not an isomorphism on <span class="math inline">\(\Tor H_2\)</span>, and
+<span class="math inline">\(\int\phi\notin\Wtor\)</span>: Loc (3 bis) fails.</p>
+<p><em>Loc (<span class="math inline">\(6'\)</span>a) fails.</em> In <span class="math inline">\(\int_JD\)</span>, the sieves <span class="math inline">\(X_1=P\cup Q\)</span> (the collage <span class="math inline">\(M_f\)</span>) and
+<span class="math inline">\(X_2=P\cup\{t\}\)</span> form an MV square with <span class="math inline">\(X_0=P\)</span>. The inclusion <span class="math inline">\(P\to M_f\)</span> lies in <span class="math inline">\(\Wtor\)</span>, as
+its composite with the retraction <span class="math inline">\(M_f\to Q\)</span> is <span class="math inline">\(f\)</span>; but <span class="math inline">\(X_2\)</span> has a greatest element, so it is
+contractible, while <span class="math inline">\(H_2(B\int_JD)=\Z/2\)</span>. So <span class="math inline">\(X_2\to\int_JD\)</span> is not in <span class="math inline">\(\Wtor\)</span>.</p>
+<p><em>Loc (8).</em> The nerve commutes with filtered colimits, an <span class="math inline">\(n\)</span>-simplex being a finite chain of
+arrows. The realizations of simplicial sets then form a filtered colimit in which every compact
+subset, in particular every image of a sphere or of a homotopy, comes from a finite simplicial
+subset and hence from some stage; so homotopy groups and fundamental groupoids commute with
+filtered colimits. Homology commutes with filtered colimits, filtered colimits of abelian groups
+being exact. The torsion subgroup commutes with them as well: a class that is torsion in the
+colimit is represented at some stage by an element <span class="math inline">\(a\)</span> with <span class="math inline">\(na=0\)</span> already at a later stage.
+Finally a filtered colimit of equivalences of groupoids is an equivalence, since hom-sets and
+objects of the colimit are colimits of those of the stages. So every condition in (tor) passes to
+filtered colimits, and <span class="math inline">\(\Wtor\)</span> satisfies Loc (8).</p>
+<p><em>Loc (9).</em> Let <span class="math inline">\(u\colon A\to B\)</span> lie in <span class="math inline">\(\Wtor\)</span>, and let <span class="math inline">\(A'\subseteq A\)</span> and <span class="math inline">\(B'\subseteq B\)</span>
+be countable subcategories with <span class="math inline">\(u(A')\subseteq B'\)</span>. The conditions in (tor) for the
+restriction <span class="math inline">\(u'\colon A'\to B'\)</span> are of the following kinds: every object of <span class="math inline">\(B'\)</span> is joined by a
+path to an object <span class="math inline">\(u(a)\)</span>; every path in <span class="math inline">\(B'\)</span> between objects <span class="math inline">\(u(a_1)\)</span>, <span class="math inline">\(u(a_2)\)</span> is homotopic to
+the image of a path in <span class="math inline">\(A'\)</span>; a path in <span class="math inline">\(A'\)</span> whose image is homotopic to a constant path is itself
+so; every integral cycle of <span class="math inline">\(NB'\)</span> in degree <span class="math inline">\(n\ge3\)</span> is homologous to the image of a cycle of
+<span class="math inline">\(NA'\)</span>, and every cycle of <span class="math inline">\(NA'\)</span> whose image bounds itself bounds; the same with rational
+coefficients in degree <span class="math inline">\(2\)</span>; and the same for torsion classes in degree <span class="math inline">\(2\)</span>, where with a source
+class we also record a chain showing that a multiple of it bounds. There are countably many such
+requests, since <span class="math inline">\(NA'\)</span> and <span class="math inline">\(NB'\)</span> are countable. Because <span class="math inline">\(u\in\Wtor\)</span>, each request has a witness in
+<span class="math inline">\(A\)</span> or <span class="math inline">\(B\)</span>, and each witness, a finite zigzag, a finite homotopy of zigzags or a finite chain,
+uses finitely many arrows. Adjoin all of them to <span class="math inline">\(A'\)</span> and <span class="math inline">\(B'\)</span>, close under composition and under
+<span class="math inline">\(u\)</span>, and repeat this countably many times. The union <span class="math inline">\(u''\)</span> is a functor between countable
+categories; every request concerning <span class="math inline">\(u''\)</span> involves finitely many arrows, hence already arose at
+a finite stage and was answered at the next one. So <span class="math inline">\(u''\in\Wtor\)</span>. Hence the countable
+sub-functors of <span class="math inline">\(u\)</span> lying in <span class="math inline">\(\Wtor\)</span> form an <span class="math inline">\(\aleph_1\)</span>-filtered family with union <span class="math inline">\(u\)</span>, and with
+Loc (8) this is the form of Loc (9) stated in Section <a class="ref" href="#s-1.1">1.1</a>.</p>
+<h3 id="s-4.4"><span class="n">4.4</span> Finitely many bad components: the class <span class="math inline">\(\Wfin\)</span></h3>
+<p>For <span class="math inline">\(u\in\Wfin\)</span> the map <span class="math inline">\(\pi_0(Bu)\)</span> is bijective, and we call a component <span class="math inline">\(c\)</span> of <span class="math inline">\(BB\)</span>
+<em>bad</em> if <span class="math inline">\(Bu\)</span> is not a weak equivalence from the corresponding component of <span class="math inline">\(BA\)</span> to <span class="math inline">\(c\)</span>;
+the condition is that there are finitely many bad components.</p>
+<p><em>Loc (1).</em> Fundamental groupoid equivalences and homology isomorphisms satisfy the
+conditions of Loc (1). If two of <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span>, <span class="math inline">\(gf\)</span> lie in <span class="math inline">\(\Wfin\)</span>, identify the components of the
+three categories along the bijections; on each component two out of three holds for weak
+equivalences, so the bad components of the third map are among those of the other two. If
+<span class="math inline">\(gf\)</span> and <span class="math inline">\(fg\)</span> lie in <span class="math inline">\(\Wfin\)</span>, then for every component <span class="math inline">\(c\)</span> of the source of <span class="math inline">\(f\)</span> such that
+<span class="math inline">\(c\)</span> is not bad for <span class="math inline">\(gf\)</span> and <span class="math inline">\(f(c)\)</span> is not bad for <span class="math inline">\(fg\)</span>, that is, for all but finitely many <span class="math inline">\(c\)</span>, the maps
+<span class="math inline">\(A_c\to B_{f(c)}\to A_{gf(c)}\to B_{fgf(c)}\)</span> have weak equivalences as composites of the first
+two and of the last two, so all three are weak equivalences (two out of six for weak homotopy
+equivalences, which holds since they are the maps inverted in the homotopy category). Hence
+<span class="math inline">\(f,g\in\Wfin\)</span>.</p>
+<p><em>Loc (2), (3).</em> <span class="math inline">\(\Winf\subseteq\Wfin\)</span>. If <span class="math inline">\(A\to e\)</span> lies in <span class="math inline">\(\Wfin\)</span>, then <span class="math inline">\(BA\)</span> is
+non-empty, connected, simply connected and acyclic, hence weakly contractible
+[<a href="#bib-Hat02">5</a>, Th. 4.32]; Lemma <a class="ref" href="#WB-0020.004">3.1</a> applies.</p>
+<p><em>Loc (<span class="math inline">\(6'\)</span>a).</em> Let <span class="math inline">\(X=X_1\cup X_2\)</span> be an MV square with <span class="math inline">\(i\colon X_0\to X_1\)</span> in <span class="math inline">\(\Wfin\)</span>,
+and <span class="math inline">\(j\colon X_2\to X\)</span>. By Lemma <a class="ref" href="#WB-0020.007">3.4</a> the square of classifying spaces is a homotopy
+pushout. The van Kampen theorem for fundamental groupoids [<a href="#bib-Bro06">1</a>, §6.7] shows that
+<span class="math inline">\(\Pione(Bj)\)</span> is an equivalence, a homotopy pushout of groupoids along an equivalence being an
+equivalence; the Mayer–Vietoris sequences and the five lemma show that <span class="math inline">\(Bj\)</span> is a homology
+isomorphism. Let <span class="math inline">\(\bar S\)</span> be the image in <span class="math inline">\(\pi_0(BX)\)</span> of the finite set of bad components of
+<span class="math inline">\(i\)</span>. For a component <span class="math inline">\(c\)</span> of <span class="math inline">\(BX\)</span> outside <span class="math inline">\(\bar S\)</span>, restrict the whole square to the parts lying
+over <span class="math inline">\(c\)</span>; it is still a homotopy pushout, and its map from <span class="math inline">\(BX_0\)</span> to <span class="math inline">\(BX_1\)</span> is a disjoint union
+of weak equivalences, so the map from <span class="math inline">\(BX_2\)</span> to <span class="math inline">\(c\)</span> is a weak equivalence. Hence the bad
+components of <span class="math inline">\(j\)</span> lie in the finite set <span class="math inline">\(\bar S\)</span>, and <span class="math inline">\(j\in\Wfin\)</span>. By Theorem B(i), <span class="math inline">\(\Wfin\)</span> is
+strongly saturated.</p>
+<p><em>The finite category.</em> Let <span class="math inline">\(S_n=C_n*\{N,S\}\)</span> be the suspension of the polygon <span class="math inline">\(C_n\)</span> of
+Section <a class="ref" href="#s-4.3">4.3</a>, and let <span class="math inline">\(L\)</span>, <span class="math inline">\(K\)</span> be the ordered sets of non-empty simplices of
+<span class="math inline">\(S_6\)</span> and <span class="math inline">\(S_3\)</span>, with <span class="math inline">\(38\)</span> and <span class="math inline">\(20\)</span> elements. Let <span class="math inline">\(u,v\colon S_6\to S_3\)</span> be the simplicial maps
+fixing the poles and sending the vertices <span class="math inline">\(0,\dots,5\)</span> of the polygon to <span class="math inline">\(0,0,1,1,2,2\)</span> and to
+<span class="math inline">\(0,1,2,0,1,2\)</span> respectively; on the polygons they have degrees <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>, and so do their
+suspensions on <span class="math inline">\(H_2\)</span>. Denote also by <span class="math inline">\(u,v\colon L\to K\)</span> the induced maps, a simplex going to
+its image; as in Section <a class="ref" href="#s-4.3">4.3</a>, <span class="math inline">\(Bu\)</span> and <span class="math inline">\(Bv\)</span> have degrees <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>. Let <span class="math inline">\(P\)</span> be the category with the objects of <span class="math inline">\(L\)</span> and of <span class="math inline">\(K\)</span>, the arrows of <span class="math inline">\(L\)</span> and of
+<span class="math inline">\(K\)</span>, and, for <span class="math inline">\(a\in L\)</span> and <span class="math inline">\(b\in K\)</span>, the arrows
+<span class="math display">\[\{(0,a,b): u(a)\subseteq b\}\ \amalg\ \{(1,a,b): v(a)\subseteq b\}\]</span>
+from <span class="math inline">\(a\)</span> to <span class="math inline">\(b\)</span>, composites with arrows of <span class="math inline">\(L\)</span> or <span class="math inline">\(K\)</span> keeping the label <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>; there are
+no arrows from <span class="math inline">\(K\)</span> to <span class="math inline">\(L\)</span>. This is the Grothendieck construction of the pair <span class="math inline">\(u,v\)</span> over the
+category with two objects and two parallel arrows; <span class="math inline">\(P\)</span> has <span class="math inline">\(58\)</span> objects and <span class="math inline">\(518\)</span> arrows. Let
+<span class="math inline">\(Q\subseteq P\)</span> be the full subcategory on the two north poles <span class="math inline">\(\{N\}\in L\)</span> and <span class="math inline">\(\{N\}\in K\)</span>: it has
+two objects and two parallel arrows besides the identities, and <span class="math inline">\(BQ\)</span> is a circle. Let
+<span class="math inline">\(j\colon Q\to P\)</span> be the inclusion.</p>
+<p>A chain in <span class="math inline">\(P\)</span> passes at most once from <span class="math inline">\(L\)</span> to <span class="math inline">\(K\)</span>, so <span class="math inline">\(NP\)</span> is the union of the nerves of the
+two collages <span class="math inline">\(M_u\)</span> (label <span class="math inline">\(0\)</span>) and <span class="math inline">\(M_v\)</span> (label <span class="math inline">\(1\)</span>), which meet in <span class="math inline">\(NL\amalg NK\)</span>. Hence <span class="math inline">\(BP\)</span> is
+the homotopy coequalizer of <span class="math inline">\(Bu,Bv\colon BL\rightrightarrows BK\)</span>, two maps of <span class="math inline">\(2\)</span>-spheres of
+degrees <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>; as <span class="math inline">\(Bu\)</span> is a homotopy equivalence, <span class="math inline">\(BP\)</span> is homotopy equivalent to the
+mapping torus <span class="math inline">\(T\)</span> of a self-map <span class="math inline">\(\sigma\)</span> of degree <span class="math inline">\(2\)</span> of <span class="math inline">\(S^2\)</span>, and <span class="math inline">\(BQ\)</span> is the circle traced
+by the fixed north pole, a section of <span class="math inline">\(T\to S^1\)</span>. By van Kampen’s theorem <span class="math inline">\(\pi_1(T)=\Z\)</span>,
+generated by this circle, so <span class="math inline">\(Bj\)</span> is an isomorphism on <span class="math inline">\(\pi_1\)</span>. The Mayer–Vietoris sequence of
+the mapping torus, <span class="math inline">\(H_n(S^2)\xrightarrow{1-\sigma_*}H_n(S^2)\to H_n(T)\to H_{n-1}(S^2)
+\xrightarrow{1-\sigma_*}H_{n-1}(S^2)\)</span>, with <span class="math inline">\(1-\sigma_*=-1\)</span> on <span class="math inline">\(H_2\)</span>, gives <span class="math inline">\(H_*(T)\cong
+H_*(S^1)\)</span>, so <span class="math inline">\(Bj\)</span> is a homology isomorphism and <span class="math inline">\(j\)</span> satisfies the first two conditions of
+(fin), with one component. But the universal cover of <span class="math inline">\(T\)</span> is the infinite mapping telescope of
+<span class="math inline">\(\cdots\xrightarrow{\sigma}S^2\xrightarrow{\sigma}S^2\xrightarrow{\sigma}\cdots\)</span>, which is simply
+connected with <span class="math inline">\(H_2=\colim(\Z\xrightarrow{2}\Z\xrightarrow{2}\cdots)=\Z[1/2]\)</span>; so
+<span class="math inline">\(\pi_2(BP)\cong\Z[1/2]\ne0=\pi_2(BQ)\)</span>, and <span class="math inline">\(j\)</span> is not a weak equivalence. Thus <span class="math inline">\(j\in\Wfin\)</span>,
+with exactly one bad component.</p>
+<p><em>Loc (3 bis) and Loc (8 bis) fail.</em> Over the discrete category <span class="math inline">\(\N\)</span> consider
+<span class="math inline">\(\coprod_{n\in\N}j\colon\coprod_{n}Q\to\coprod_nP\)</span>, the <span class="math inline">\(n\)</span>-th summands lying over <span class="math inline">\(n\)</span>. The
+comparison over <span class="math inline">\(n\)</span> is <span class="math inline">\(j\in\Wfin\)</span>, but <span class="math inline">\(\coprod_nj\)</span> has infinitely many bad components, so it is
+not in <span class="math inline">\(\Wfin\)</span>. It is also the colimit of the sequence of finite coproducts <span class="math inline">\(\coprod_{n&lt;m}j\)</span>,
+which lie in <span class="math inline">\(\Wfin\)</span>.</p>
+<p><em>Loc (9).</em> First, <span class="math inline">\(\Wfin\)</span> is closed under <span class="math inline">\(\aleph_1\)</span>-filtered colimits. Let
+<span class="math inline">\(u=\colim_iu_i\)</span> over an <span class="math inline">\(\aleph_1\)</span>-filtered category, with <span class="math inline">\(u_i\in\Wfin\)</span>. The first two
+conditions of (fin) pass to the colimit as in Section <a class="ref" href="#s-4.3">4.3</a>. If <span class="math inline">\(u\)</span> had infinitely
+many bad components, choose countably many of them, and in each a based homotopy class
+witnessing the failure, in some degree <span class="math inline">\(n\ge2\)</span>: a non-zero class of the source mapped to zero,
+or a class of the target outside the image. These countably many classes, with the null
+homotopies of the first kind, come from one stage <span class="math inline">\(i\)</span>. There the chosen components are still
+distinct, a class of the first kind is still non-zero and still mapped to zero, and a class of
+the second kind is still outside the image, since otherwise it would be in the image in the
+colimit. So <span class="math inline">\(u_i\)</span> would have infinitely many bad components, which is impossible. Secondly, every
+countable sub-functor of <span class="math inline">\(u\in\Wfin\)</span> lies in a countable sub-functor <span class="math inline">\(u'\)</span> that belongs to
+<span class="math inline">\(\Wfin\)</span>: run the construction of Section <a class="ref" href="#s-4.3">4.3</a> with the requests of (fin) (the
+fundamental groupoid and integral homology), with paths joining any two objects of the
+sub-categories that lie in one component of <span class="math inline">\(A\)</span> or of <span class="math inline">\(B\)</span>, and, on every component on which <span class="math inline">\(u\)</span>
+is a weak equivalence, with all requests on <span class="math inline">\(\pi_n\)</span>, <span class="math inline">\(n\ge2\)</span>. Then <span class="math inline">\(\pi_0(u')\)</span> is bijective,
+each component of <span class="math inline">\(B\)</span> contains at most one component of <span class="math inline">\(u'\)</span>, and <span class="math inline">\(u'\)</span> is a weak equivalence on
+every component of <span class="math inline">\(u'\)</span> lying in a good component of <span class="math inline">\(u\)</span>; so <span class="math inline">\(u'\)</span> has at most as many bad
+components as <span class="math inline">\(u\)</span>, and <span class="math inline">\(u'\in\Wfin\)</span>. As for <span class="math inline">\(\Wtor\)</span>, this is the form of Loc (9) of
+Section <a class="ref" href="#s-1.1">1.1</a>. This completes the proof of Theorem A.</p>
+<h3 id="s-4.5"><span class="n">4.5</span> Countably many bad components: the class <span class="math inline">\(\Wctbl\)</span></h3>
+<p>Let <span class="math inline">\(\Wctbl\)</span> be the class of functors <span class="math inline">\(u\colon A\to B\)</span> such that <span class="math inline">\(\Pione(Bu)\)</span> is an
+equivalence, <span class="math inline">\(H_*(Bu;\Z)\)</span> is an isomorphism, and <span class="math inline">\(Bu\)</span> restricts to a weak homotopy equivalence
+on all but countably many connected components of <span class="math inline">\(BA\)</span>; bad components are defined as in
+Section <a class="ref" href="#s-4.4">4.4</a>.</p>
+<article class="stmt proposition" id="WB-0020.010"><p class="sh"><a class="num" href="#WB-0020.010">Proposition 4.2</a>. <a class="tag" href="../../t/WB-0020.010/index.html" title="permanent address of this statement">WB-0020.010</a></p><div class="st it"><p><span class="math inline">\(\Wctbl\)</span> satisfies Loc <span class="upright">(1)</span>, <span class="upright">(2)</span>, <span class="upright">(3)</span>; it is a strongly saturated weak
+fundamental localizer that satisfies Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span> and Loc <span class="upright">(8 bis)</span>, and it does
+not satisfy Loc <span class="upright">(3 bis)</span>. So Loc <span class="upright">(8)</span> cannot be replaced by
+Loc <span class="upright">(8 bis)</span> in Theorem B<span class="upright">(ii)</span>, nor in Corollaire 7.7.2.</p>
+</div><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-25</b>, targeted proof check; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Proposition 4.2 [prop:ctbl] (the class W_ctbl; check report section 6.1, by afceadd46f7598ec4)] followed line by line: Loc (1)-(3) and (6&#x27;a) as for W_fin with countable sets; strong saturation by Theorem B(i); Loc (8 bis): a component receiving no bad component of any u_n is good (its parts are sequential colimits of weak equivalences); bad components countable; Loc (3 bis) fails over an uncountable discrete set; holds</li><li><b>2026-11-25</b>, used and rechecked in this run; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Citations added by the repairs: Chapter XVIII Def. 4.13.1, 4.8.7; Maltsiniotis Prop. 1.1.21; Cisinski Prop. 4.2.4, Rem. 1.1.3; Quillen section 1, Theorem A with its dual sentence and the Example after it] each opened at the place cited (Maltsiniotis in the author&#x27;s version of 2020, standing hypothesis of section 1.1 a weak fundamental localizer); statements match their use</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Loc (1), (2), (3) and Loc (<span class="math inline">\(6'\)</span>a) are proved word for word as for <span class="math inline">\(\Wfin\)</span> in
+Section <a class="ref" href="#s-4.4">4.4</a>, with “countably many” in place of “finitely many”: a union of two
+countable sets is countable, an aspherical category is simply connected and acyclic, and in
+the proof of Loc (<span class="math inline">\(6'\)</span>a) the set <span class="math inline">\(\bar S\)</span> is now countable. Strong saturation follows by
+Theorem B(i). For Loc (8 bis) let <span class="math inline">\(u=\colim_nu_n\)</span> over <span class="math inline">\(\N\)</span>, with <span class="math inline">\(u_n\colon A_n\to B_n\)</span> in
+<span class="math inline">\(\Wctbl\)</span>; the first two conditions pass to the colimit as in Section <a class="ref" href="#s-4.3">4.3</a>. Let <span class="math inline">\(c\)</span>
+be a component of <span class="math inline">\(BB\)</span>, where <span class="math inline">\(B=\colim_nB_n\)</span>, into which no bad component of any <span class="math inline">\(u_n\)</span> maps.
+The objects of <span class="math inline">\(B_n\)</span> lying over <span class="math inline">\(c\)</span> form a union <span class="math inline">\(B_n^c\)</span> of components of <span class="math inline">\(B_n\)</span>, the
+corresponding components of <span class="math inline">\(A_n\)</span> form <span class="math inline">\(A_n^c\)</span>, and <span class="math inline">\(u_n\)</span> restricts to a weak equivalence
+<span class="math inline">\(A_n^c\to B_n^c\)</span>, a disjoint union of weak equivalences. The parts of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> over <span class="math inline">\(c\)</span> are
+the colimits of the <span class="math inline">\(A_n^c\)</span> and of the <span class="math inline">\(B_n^c\)</span>, and a sequential colimit of weak equivalences
+is a weak equivalence, since homotopy groups commute with such colimits; so <span class="math inline">\(c\)</span> is not bad.
+Hence every bad component of <span class="math inline">\(u\)</span> receives a bad component of some <span class="math inline">\(u_n\)</span>, and <span class="math inline">\(u\)</span> has countably
+many bad components. Finally, over the discrete category on an uncountable set <span class="math inline">\(\Lambda\)</span>, the
+coproduct of <span class="math inline">\(\Lambda\)</span> copies of the functor <span class="math inline">\(j\colon Q\to P\)</span> of Section <a class="ref" href="#s-4.4">4.4</a> has
+the comparison <span class="math inline">\(j\in\Wfin\subseteq\Wctbl\)</span> over every point and uncountably many bad
+components, so Loc (3 bis) fails. By Theorem B(ii), <span class="math inline">\(\Wctbl\)</span> does not satisfy Loc (8);
+directly, that coproduct is the filtered colimit of the coproducts over the countable subsets
+of <span class="math inline">\(\Lambda\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Gluing and filtered colimits give Loc (3 bis)</h2>
+<p>This section proves Theorem B. Throughout, <span class="math inline">\(W\)</span> is a weak fundamental localizer; by
+[<a href="#bib-Cis06">2</a>, Th. 6.1.18], <span class="math inline">\(\Winf\subseteq W\)</span>. For a simplicial set <span class="math inline">\(X\)</span> let <span class="math inline">\(\Delta/X\)</span> be its
+category of simplices, and put
+<span class="math display">\[V=\{f\colon X\to Y\ \text{in}\ \sSet:\ \Delta/f\in W\}.\]</span>
+We use three facts from [<a href="#bib-Cis06">2</a>]. (F1) A map <span class="math inline">\(f\)</span> of simplicial sets is a weak homotopy
+equivalence if and only if <span class="math inline">\(\Delta/f\in\Winf\)</span>: by [<a href="#bib-Cis06">2</a>, Th. 4.2.15], <span class="math inline">\(W'\mapsto
+\{f:\Delta/f\in W'\}\)</span> is the inverse of the bijection between test localizers of simplicial sets
+and fundamental localizers modelable by <span class="math inline">\(\Delta\)</span>, and the minimal fundamental localizer <span class="math inline">\(\Winf\)</span>
+corresponds to the minimal test localizer, the weak homotopy equivalences
+[<a href="#bib-Cis06">2</a>, Cor. 2.1.21 and proof of Cor. 4.2.19]. (F2) For every small category <span class="math inline">\(A\)</span> the
+natural functor <span class="math inline">\(\Delta/NA\to A\)</span>, sending a simplex to its last vertex, lies in <span class="math inline">\(\Winf\)</span>
+[<a href="#bib-Cis06">2</a>, Th. 4.1.26 and Ex. 4.1.29]. (F3) By (F2), two out of three and
+<span class="math inline">\(\Winf\subseteq W\)</span>, a functor <span class="math inline">\(u\)</span> lies in <span class="math inline">\(W\)</span> if and only if <span class="math inline">\(Nu\in V\)</span>.</p>
+<p>By (F1), <span class="math inline">\(V\)</span> contains every weak homotopy equivalence; it satisfies two out of three because <span class="math inline">\(W\)</span>
+does, and it contains <span class="math inline">\(i\)</span> and <span class="math inline">\(r\)</span> whenever <span class="math inline">\(ri=1\)</span> and <span class="math inline">\(ir\in V\)</span>, because <span class="math inline">\(W\)</span> is weakly
+saturated.</p>
+<article class="stmt lemma" id="WB-0020.011"><p class="sh"><a class="num" href="#WB-0020.011">Lemma 5.1</a>. <a class="tag" href="../../t/WB-0020.011/index.html" title="permanent address of this statement">WB-0020.011</a></p><div class="st it"><p>If <span class="math inline">\(W\)</span> satisfies Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span>, then <span class="math inline">\(V\)</span> is stable under pushout along monomorphisms: if
+<span class="math inline">\(k\colon X\to Y\)</span> is a monomorphism in <span class="math inline">\(V\)</span> and <span class="math inline">\(g\colon X\to Z\)</span> is any map, the map from <span class="math inline">\(Z\)</span> to
+<span class="math inline">\(T=Y\amalg_XZ\)</span> lies in <span class="math inline">\(V\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-25</b>, independent re-proof; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Lemma 5.1 [pushout stability of V]] the writer&#x27;s mapping-cylinder proof (MV square in Delta/T&#x27;; Radulescu-Banu Lemma 1.4.2 opened), replacing the runs&#x27; double-collage comparison; holds; read by nobody else</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Lemma 5.1 [lem:pushout] (the mapping-cylinder proof)] confirmed line by line. Radulescu-Banu, Lemma 1.4.2 (Excision) opened</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 5.1: pushouts along monomorphisms] The mapping-cylinder proof followed: the MV square of the sieves Delta/Y and Delta/M in Delta/T&#x27;, and the pushout of the weak equivalence rho along a monomorphism (left properness of simplicial sets).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(M=(X\times\Delta^1)\amalg_{X\times\{1\}}Z\)</span> be the mapping cylinder of <span class="math inline">\(g\)</span>, with the
+monomorphisms <span class="math inline">\(\iota_0\colon X\to M\)</span> (at <span class="math inline">\(X\times\{0\}\)</span>) and <span class="math inline">\(\iota_Z\colon Z\to M\)</span>, and the
+retraction <span class="math inline">\(\rho\colon M\to Z\)</span>, so that <span class="math inline">\(\rho\iota_0=g\)</span> and <span class="math inline">\(\rho\iota_Z=\id_Z\)</span>. The realization
+of <span class="math inline">\(M\)</span> deformation retracts onto that of <span class="math inline">\(Z\)</span>, so <span class="math inline">\(\rho\)</span> and <span class="math inline">\(\iota_Z\)</span> are weak homotopy
+equivalences. Put <span class="math inline">\(T'=Y\amalg_XM\)</span>, formed along the monomorphisms <span class="math inline">\(k\)</span> and <span class="math inline">\(\iota_0\)</span>. Then <span class="math inline">\(Y\)</span> and
+<span class="math inline">\(M\)</span> are simplicial subsets of <span class="math inline">\(T'\)</span> whose union is <span class="math inline">\(T'\)</span> and whose intersection is <span class="math inline">\(X\)</span>.</p>
+<p>For a simplicial subset <span class="math inline">\(U\subseteq T'\)</span> the category <span class="math inline">\(\Delta/U\)</span> is the full subcategory of
+<span class="math inline">\(\Delta/T'\)</span> of the simplices lying in <span class="math inline">\(U\)</span>, and it is a sieve, since the faces and degeneracies of
+a simplex of <span class="math inline">\(U\)</span> lie in <span class="math inline">\(U\)</span>. So <span class="math inline">\(\Delta/Y\)</span> and <span class="math inline">\(\Delta/M\)</span> form an MV square in <span class="math inline">\(\Delta/T'\)</span> with
+intersection <span class="math inline">\(\Delta/X\)</span>, and the inclusion of the intersection into <span class="math inline">\(\Delta/Y\)</span> is <span class="math inline">\(\Delta/k\in W\)</span>.
+Loc (<span class="math inline">\(6'\)</span>a) gives <span class="math inline">\(\Delta/M\to\Delta/T'\)</span> in <span class="math inline">\(W\)</span>.</p>
+<p>The map <span class="math inline">\(T'\to T\)</span> induced by <span class="math inline">\(\id_Y\)</span> and <span class="math inline">\(\rho\)</span> is the pushout of <span class="math inline">\(\rho\)</span> along the monomorphism
+<span class="math inline">\(M\to T'\)</span>, since <span class="math inline">\(T'\amalg_MZ=Y\amalg_XZ\)</span>. In the cofibration category of simplicial sets, with
+the monomorphisms as cofibrations and the weak homotopy equivalences, every object is cofibrant,
+and the pushout of a weak equivalence along a cofibration is a weak equivalence
+[<a href="#bib-RB09">8</a>, Lemma 1.4.2]; so <span class="math inline">\(T'\to T\)</span> is a weak homotopy equivalence. The map <span class="math inline">\(Z\to T\)</span> is the
+composite <span class="math inline">\(Z\xrightarrow{\iota_Z}M\to T'\to T\)</span>, and its image under <span class="math inline">\(\Delta/-\)</span> is the composite of
+<span class="math inline">\(\Delta/\iota_Z\in\Winf\)</span>, <span class="math inline">\(\Delta/M\to\Delta/T'\in W\)</span> and <span class="math inline">\(\Delta/T'\to\Delta/T\in\Winf\)</span> (by (F1)).
+So <span class="math inline">\(Z\to T\)</span> lies in <span class="math inline">\(V\)</span>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem B(i).</em>
+Equip <span class="math inline">\(\sSet\)</span> with the monomorphisms as cofibrations and <span class="math inline">\(V\)</span> as weak equivalences. The axioms
+CF1–CF4 of a precofibration category [<a href="#bib-RB09">8</a>, Def. 1.1.1] hold: the initial object is
+cofibrant, monomorphisms are closed under composition, isomorphisms lie in <span class="math inline">\(V\)</span>, and isomorphisms
+are trivial cofibrations (CF1); two out of three (CF2); pushouts of monomorphisms are
+monomorphisms, and those of monomorphisms in <span class="math inline">\(V\)</span> lie in <span class="math inline">\(V\)</span> by Lemma <a class="ref" href="#WB-0020.011">5.1</a> (CF3);
+every map <span class="math inline">\(g\)</span> factors as <span class="math inline">\(\rho\iota_0\)</span> through its mapping cylinder, with <span class="math inline">\(\iota_0\)</span> a
+monomorphism and <span class="math inline">\(\rho\)</span> a weak homotopy equivalence, hence in <span class="math inline">\(V\)</span> (CF4). <span class="math inline">\(V\)</span> is weakly saturated
+in the sense of [<a href="#bib-RB09">8</a>, Def. 7.2.6], as noted above. By [<a href="#bib-RB09">8</a>, Th. 7.2.7], <span class="math inline">\(V\)</span> is
+saturated: a map lies in <span class="math inline">\(V\)</span> as soon as it becomes invertible in <span class="math inline">\(\sSet[V^{-1}]\)</span>.</p>
+<p>Let <span class="math inline">\(u\)</span> be a functor whose image in <span class="math inline">\(\Cat[W^{-1}]\)</span> is invertible. By (F3) the nerve sends <span class="math inline">\(W\)</span>
+into <span class="math inline">\(V\)</span>, so it induces a functor <span class="math inline">\(\Cat[W^{-1}]\to\sSet[V^{-1}]\)</span>, and the image of <span class="math inline">\(Nu\)</span> in
+<span class="math inline">\(\sSet[V^{-1}]\)</span> is invertible. So <span class="math inline">\(Nu\in V\)</span>, and <span class="math inline">\(u\in W\)</span> by (F3).</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem B(ii), sufficiency.</em>
+Assume Loc (<span class="math inline">\(6'\)</span>a) and Loc (8). We show that <span class="math inline">\(V\)</span> is a localizer of simplicial sets in the sense of
+[<a href="#bib-Cis06">2</a>, Déf. 1.4.1]: (L1) two out of three; (L2) every trivial fibration lies in <span class="math inline">\(V\)</span>;
+(L3) the monomorphisms in <span class="math inline">\(V\)</span> are stable under pushouts and transfinite compositions. (L1) and
+(L2) hold since <span class="math inline">\(V\)</span> contains the weak homotopy equivalences. Stability under pushouts is
+Lemma <a class="ref" href="#WB-0020.011">5.1</a>. Let <span class="math inline">\(X_0\to X_1\to\cdots\to X_\beta\to\cdots\)</span> (<span class="math inline">\(\beta&lt;\lambda\)</span>) be a
+transfinite sequence of monomorphisms in <span class="math inline">\(V\)</span>, continuous at limit ordinals (the form of [<a href="#bib-Cis06">2</a>, Rem. 1.1.3]); we show by induction
+that <span class="math inline">\(X_0\to X_\beta\)</span> lies in <span class="math inline">\(V\)</span> for all <span class="math inline">\(\beta\le\lambda\)</span>. Successor steps follow from two out of
+three. At a limit ordinal <span class="math inline">\(\beta\)</span>, the arrow <span class="math inline">\(X_0\to X_\beta\)</span> is the colimit, over the filtered
+set of <span class="math inline">\(\beta'&lt;\beta\)</span>, of the arrows <span class="math inline">\(X_0\to X_{\beta'}\)</span>; the functor <span class="math inline">\(X\mapsto\Delta/X\)</span> commutes
+with filtered colimits, because simplices, the maps between them and their relations are finite
+data; and Loc (8) gives <span class="math inline">\(\Delta/X_0\to\Delta/X_\beta\)</span> in <span class="math inline">\(W\)</span>.</p>
+<p>So <span class="math inline">\(V\)</span> is a localizer of simplicial sets; it is regular [<a href="#bib-Cis06">2</a>, Prop. 3.4.25], and since the
+maps <span class="math inline">\(\Delta^n\to\Delta^0\)</span> are weak equivalences it is a test localizer
+[<a href="#bib-Cis06">2</a>, Déf. 4.2.11]. By [<a href="#bib-Cis06">2</a>, Th. 4.2.15 and Rem. 4.2.16], applied with the
+inclusion of <span class="math inline">\(\Delta\)</span> into <span class="math inline">\(\Cat\)</span>, whose associated functor is the nerve [<a href="#bib-Cis06">2</a>, Ex. 4.1.29],
+the class <span class="math inline">\(N^{-1}V\)</span> of functors <span class="math inline">\(u\)</span> with <span class="math inline">\(Nu\in V\)</span> is a fundamental localizer. By (F3),
+<span class="math inline">\(N^{-1}V=W\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0020.012"><p class="sh"><a class="num" href="#WB-0020.012">Proposition 5.2</a>. <a class="tag" href="../../t/WB-0020.012/index.html" title="permanent address of this statement">WB-0020.012</a></p><div class="st it"><p>Every fundamental localizer satisfies Loc <span class="upright">(<span class="math inline">\(6'\)</span>a)</span> and Loc <span class="upright">(8)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0020.007">Lemma 3.4</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-11-25</b>, independent re-proof; a34c04448e8299803 (Claude Opus 5.5 at effort max; this writing run): [Proposition 5.2 [necessity in Theorem B(ii)]] the writer&#x27;s deduction from Cisinski 2006 Cor. 4.2.22 (p. 188), Prop. 4.2.9, Ex. 4.1.21, Th. 4.1.26 with Ex. 4.1.29 (all opened); holds; read by nobody else</li><li><b>2026-11-25</b>, targeted proof check; afceadd46f7598ec4 (Claude Fable 5.2 at effort max; independent check of D3, CHECK_D3_INDEPENDENT.md): [Proposition 5.2 [prop:necessity]] confirmed. Cisinski, Cor. 4.2.22 with its proof, Prop. 4.2.9, Ex. 4.1.21 opened: as cited; the argument is that of Cisinski&#x27;s proof of Cor. 4.2.22 with a pushout in place of a filtered colimit</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(W\)</span> be a fundamental localizer. Loc (8) is [<a href="#bib-Cis06">2</a>, Cor. 4.2.22]. The category <span class="math inline">\(\Delta\)</span> is
+a <span class="math inline">\(W\)</span>-test category [<a href="#bib-Cis06">2</a>, Ex. 4.1.21], so <span class="math inline">\(V=\{f:\Delta/f\in W\}\)</span> is a regular localizer of
+simplicial sets [<a href="#bib-Cis06">2</a>, Prop. 4.2.9], and <span class="math inline">\(W=N^{-1}V\)</span> [<a href="#bib-Cis06">2</a>, Th. 4.1.26 and
+Ex. 4.1.29]. For an MV square <span class="math inline">\(X=X_1\cup X_2\)</span>, Lemma <a class="ref" href="#WB-0020.007">3.4</a> says that
+<span class="math inline">\(NX=NX_1\amalg_{NX_0}NX_2\)</span>. If <span class="math inline">\(X_0\to X_1\)</span> lies in <span class="math inline">\(W\)</span>, then <span class="math inline">\(NX_0\to NX_1\)</span> is a monomorphism in
+<span class="math inline">\(V\)</span>, so is its pushout <span class="math inline">\(NX_2\to NX\)</span> by axiom (L3) of [<a href="#bib-Cis06">2</a>, Déf. 1.4.1], and <span class="math inline">\(X_2\to X\)</span>
+lies in <span class="math inline">\(N^{-1}V=W\)</span>.</p>
+<p class="qed">□</p></div>
+<p>Proposition <a class="ref" href="#WB-0020.012">5.2</a> is the necessity in Theorem B(ii), which is now proved.</p>
+<h2 id="s-6"><span class="n">6</span> The passage of <em>Les Dérivateurs</em></h2>
+<p>We cite the edition of Chapter XVI, <em>Les localiseurs fondamentaux</em>, deciphered and
+transcribed by M. Künzer and edited by M. Künzer, J. Malgoire and G. Maltsiniotis, in its
+version of 18 March 2019 [<a href="#bib-Der">3</a>]; page numbers are those printed in the edition, and the
+manuscript pages are given in brackets in the edition. Loc (1), (2), (3) are stated on p. 1
+(ms. pp. 1–2), together with footnote 1 on the exchange of Loc (3) and Loc (3 bis);
+Définition 1.1 and Loc (3 bis) are on p. 2 (ms. pp. 2–3), the MV axiom Loc (<span class="math inline">\(6'\)</span>) on p. 13
+(ms. p. <span class="math inline">\(17'\)</span>), Loc (8) and Loc (9) in §5, on pp. 40–41.</p>
+<p>In §7.7 Grothendieck shows that a closed model category given by a special Quillen triple
+defines a prederivator whose localizer on <span class="math inline">\(\Cat\)</span> is a localiseur fondamental satisfying
+Loc (1 ter, 3 bis), and a derivator when the triple is very special (Proposition 7.7.1). He continues: if a localiseur fondamental <span class="math inline">\(W\)</span> satisfies Loc (<span class="math inline">\(6'\)</span>a, 8, 9),
+then <span class="math inline">\(\mathrm{HOT}_W\)</span> is a derivator, and he recalls from 7.6 (page 111) that then
+<span class="math inline">\(W=W_{\mathrm{HOT}_W}\)</span>; footnote 55 remarks that this had been proved under Loc (3 bis), and warns of
+a vicious circle. Then, on p. 55, lines 16–17 (counting every line of the page below the running head,
+including the editors’ manuscript-page markers; page 57 of the edition’s file for the chapter),
+manuscript page 118, Corollaire 7.7.2 states the implication
+<span class="math display">\[\mathrm{Loc}\,(6'\ \mathrm{a},8,9)\ \Longrightarrow\ \mathrm{Loc}\,(1\ \mathrm{ter},3\ \mathrm{bis}),\]</span>
+with a call to footnote 56, at the foot of the same page, which says that Loc (3 bis) is not proved
+and probably false.</p>
+<p>Corollary C gives the status of each part. The implication is true (Theorem B), and the
+circularity named in footnote 55 is avoided because the proof of Theorem B never identifies <span class="math inline">\(W\)</span>
+with the localizer of a derivator before Loc (3 bis) is established. So footnote 56 is right in
+its first half and wrong in its second. The argument of §7.7 does not prove Loc (3 bis); but
+under the hypotheses of the corollary Loc (3 bis) is not false: it holds, and so does
+Loc (1 ter) (Theorem B(i)), and Loc (9) plays no part. The doubt is borne out only for weaker
+hypotheses: Loc (3 bis) fails as soon as Loc (<span class="math inline">\(6'\)</span>a) is dropped, even with Loc (1 ter), (8) and
+(9) (the class <span class="math inline">\(\Wtor\)</span>), and as soon as Loc (8) is dropped, even with Loc (1 ter), (<span class="math inline">\(6'\)</span>a) and
+(9) (the class <span class="math inline">\(\Wfin\)</span>), or is weakened to Loc (8 bis) (the class <span class="math inline">\(\Wctbl\)</span>). This also settles the hesitation of footnote 57 of §7.8, whether to add Loc (3 bis) to
+the definition of the <em>localiseurs spéciaux</em> (those satisfying Loc (<span class="math inline">\(6'\)</span>a, 8, 9)): they
+satisfy it automatically.</p>
+<div class="proof">
+<p><em>Proof of Corollary C.</em>
+A class satisfying Loc (1), (2), (3) is a weak fundamental localizer
+(Section <a class="ref" href="#s-1.1">1.1</a>). Part (i) is Theorem B. Part (ii) is Theorem A(c) and (d). Part (iii)
+is Theorem A(a).</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> What remains open</h2>
+<ol class="l-dec">
+<li><p><em>Coproducts.</em> Loc (8) cannot be replaced by Loc (8 bis) in Theorem B
+(Proposition <a class="ref" href="#WB-0020.010">4.2</a>). Does a weak fundamental localizer satisfying Loc (<span class="math inline">\(6'\)</span>a) and
+stability under arbitrary coproducts satisfy Loc (3 bis)? <span class="math inline">\(\Wfin\)</span> and <span class="math inline">\(\Wctbl\)</span> are not stable
+under arbitrary coproducts.</p></li>
+<li><p><em>Strong saturation without gluing.</em> Does a weak fundamental localizer satisfying
+Loc (8) and Loc (9) satisfy Loc (1 ter)? It satisfies Loc (1 bis). It is closed under retracts
+by Lemma <a class="ref" href="#WB-0020.008">3.5</a>. It satisfies Loc (1)(c): if <span class="math inline">\(f\colon X\to Y\)</span> and <span class="math inline">\(g\colon Y\to X\)</span>
+have <span class="math inline">\(gf\)</span> and <span class="math inline">\(fg\)</span> in <span class="math inline">\(W\)</span>, the canonical maps from <span class="math inline">\(X\)</span> and from <span class="math inline">\(Y\)</span> to the colimits <span class="math inline">\(X_\infty\)</span>
+of <span class="math inline">\(X\xrightarrow{gf}X\xrightarrow{gf}\cdots\)</span> and <span class="math inline">\(Y_\infty\)</span> of
+<span class="math inline">\(Y\xrightarrow{fg}Y\xrightarrow{fg}\cdots\)</span> lie in <span class="math inline">\(W\)</span> by Loc (8 bis), being the colimits of the
+arrows <span class="math inline">\((gf)^n\)</span> and <span class="math inline">\((fg)^n\)</span>; the map <span class="math inline">\(X_\infty\to Y_\infty\)</span> induced by <span class="math inline">\(f\)</span> is an isomorphism,
+with inverse induced by <span class="math inline">\(g\)</span>; so <span class="math inline">\(f\in W\)</span> by two out of three, and likewise <span class="math inline">\(g\)</span>. The class
+<span class="math inline">\(\Wtor\)</span>, which fails Loc (<span class="math inline">\(6'\)</span>a), is strongly saturated; we have no example either way.</p></li>
+<li><p><em>The remaining entries of Table <a class="ref" href="#l-tab-classes">1</a></em>: Loc (9) for <span class="math inline">\(\Wcirc\)</span> and for
+<span class="math inline">\(\Wctbl\)</span>.</p></li>
+</ol>
+<h2 id="s-8"><span class="n">8</span> Note on method</h2>
+<p>This paper is AI-produced. No human has proved, written or checked any part of it.</p>
+<p><strong>What is whose.</strong> The axioms and Corollaire 7.7.2 with its footnotes are Grothendieck’s;
+the weak notion is Maltsiniotis’s; the results of [<a href="#bib-Cis06">2</a>] named in
+Section <a class="ref" href="#s-1.5">1.5</a>, on which Theorem B and Proposition <a class="ref" href="#WB-0020.012">5.2</a> rest, are
+Cisinski’s, and the saturation theorem used for Theorem B(i) is Rădulescu-Banu’s. The new
+mathematics was found by GPT-6 Astra (OpenAI, ChatGPT Pro mode) in four runs, between 11 and
+18 November 2026: the class <span class="math inline">\(\Wpi\)</span> with its witness on 11 November, first, and <span class="math inline">\(\Wcirc\)</span> with its
+witness in another run later that day; <span class="math inline">\(\Wtor\)</span> and the sufficiency in Theorem B(ii) in a third run
+(by 16 November); and <span class="math inline">\(\Wfin\)</span> with Theorem B(i) in a fourth (18 November). The text was written by Claude Opus 5.5 at effort max, who assembled
+the four runs into one argument and renamed their classes. The following are the writer’s: the
+formulation through Lemmas <a class="ref" href="#WB-0020.004">3.1</a>–<a class="ref" href="#WB-0020.007">3.4</a>; Lemma <a class="ref" href="#WB-0020.008">3.5</a>; the
+failure of Loc (<span class="math inline">\(6'\)</span>a) for <span class="math inline">\(\Wpi\)</span> and <span class="math inline">\(\Wcirc\)</span>; the mapping-cylinder proof of
+Lemma <a class="ref" href="#WB-0020.011">5.1</a>, which replaces a comparison between a double collage and a category of
+simplices; and Proposition <a class="ref" href="#WB-0020.012">5.2</a>, deduced from Cisinski’s results.
+Proposition <a class="ref" href="#WB-0020.010">4.2</a> (the class <span class="math inline">\(\Wctbl\)</span>), the failure of Loc (8 bis) for <span class="math inline">\(\Wcirc\)</span>
+and the failure of Loc (9) for <span class="math inline">\(\Wpi\)</span> were found by Claude Fable 5.2 at effort max while
+checking this paper.</p>
+<p><strong>Checks.</strong> Before this text was written, each of the four separating classes and its
+witness was followed step by step by a Claude model: <span class="math inline">\(\Wpi\)</span> and <span class="math inline">\(\Wtor\)</span> by Claude Opus 5.5 at
+effort high (24 November 2026), <span class="math inline">\(\Wtor\)</span> also by Claude Opus 5.5 at effort max (18 November),
+and <span class="math inline">\(\Wcirc\)</span> and <span class="math inline">\(\Wfin\)</span> by Claude Opus 5.5 at effort max (19 November), who also proved the
+strong saturation of <span class="math inline">\(\Wcirc\)</span> again independently; the homological step of the witness for
+<span class="math inline">\(\Wfin\)</span> was derived again on 24 November (Claude Opus 5.5 at effort high). The gluing step of
+Theorem B(i) was followed, and the sufficiency in Theorem B(ii) audited, by Claude Opus 5.5 at
+effort max (19 November), without opening the cited theorems of Cisinski and
+Rădulescu-Banu. The writer opened every cited statement of [<a href="#bib-Cis06">2</a>], [<a href="#bib-RB09">8</a>], [<a href="#bib-Der">3</a>] and
+[<a href="#bib-DerXVIII">4</a>] and derived every proof in this text again while writing it. The runs verified each
+finite witness with a program. All these checks are by models of a family
+other than the one that found the results; the arguments that are the writer’s own were checked line by
+line on 25 November 2026 by Claude Fable 5.2 at effort max, which also checked
+Section <a class="ref" href="#s-5">5</a> against the cited statements of [<a href="#bib-Cis06">2</a>] and [<a href="#bib-RB09">8</a>],
+opened [<a href="#bib-Bro06">1</a>], [<a href="#bib-Hat02">5</a>], [<a href="#bib-Qui73">7</a>] and [<a href="#bib-Mal05">6</a>] at the places cited, and
+recounted the finite witnesses with a program of its own. That checker is a model of the same
+family as the writer. Its three results named above were checked line by line by the
+writer. Before posting, on 30 November 2026, another instance of Claude Opus 5.5 at effort max read the
+whole paper again, followed every proof, and replaced the paper’s quotations of Grothendieck’s text by
+paraphrases with their locators. Nothing is formalized. The record of every check, with model, effort and
+date, is in the file <code>CHECK_EVENTS.tsv</code> that accompanies this paper in its workbench,
+reached from <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>;
+<code>PROVENANCE.md</code> lists every contributor and says where each citation was confirmed.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-Bro06">R. Brown, <em>Topology and groupoids</em>, third edition, BookSurge, 2006.</li><li id="bib-Cis06">D.-C. Cisinski, <em>Les préfaisceaux comme modèles des types
+d’homotopie</em>, Astérisque 308, Soc. Math. France, 2006.</li><li id="bib-Der">A. Grothendieck, <em>Les Dérivateurs</em>, manuscript, 1990–1991; Chapitre XVI,
+<em>Les localiseurs fondamentaux</em>, deciphered and transcribed by M. Künzer, edited by
+M. Künzer, J. Malgoire and G. Maltsiniotis, version of 18 March 2019,
+<a href="https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html" class="uri">https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html</a>.</li><li id="bib-DerXVIII">A. Grothendieck, <em>Les Dérivateurs</em>, Chapitre XVIII, <em>Catégories
+et ensembles accessibles</em>, same edition, version of 17 December 2025, pp. 72 and 104–105.</li><li id="bib-Hat02">A. Hatcher, <em>Algebraic topology</em>, Cambridge University Press, 2002.</li><li id="bib-Mal05">G. Maltsiniotis, <em>La théorie de l’homotopie de Grothendieck</em>,
+Astérisque 301, Soc. Math. France, 2005.</li><li id="bib-Qui73">D. Quillen, Higher algebraic <span class="math inline">\(K\)</span>-theory I, in <em>Algebraic <span class="math inline">\(K\)</span>-theory I</em>,
+Lecture Notes in Math. 341, Springer, 1973, 85–147.</li><li id="bib-RB09">A. Rădulescu-Banu, Cofibrations in homotopy theory, arXiv:math/0610009v4,
+2009.</li><li id="bib-Tho79">R. W. Thomason, Homotopy colimits in the category of small categories,
+Math. Proc. Cambridge Philos. Soc. 85 (1979), 91–109.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

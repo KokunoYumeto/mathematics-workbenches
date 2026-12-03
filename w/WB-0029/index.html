@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pro-Tor comparison and algebraic residue-field lifting, after Deligne | Mathematics workbenches</title><meta name="description" content="Deligne’s letter to Grothendieck of 17 October 1966 proposes a pro-Tor comparison for local Noetherian homomorphisms and asks for presentations of algebraic field extensions whose equations can be lifted flatly to every Artinian local base. We prove the comparison for every ideal of the source, incl"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "Ext": "\\operatorname{Ext}", "Tor": "\\operatorname{Tor}", "Der": "\\operatorname{Der}", "QQ": "\\mathbf Q", "ZZ": "\\mathbf Z"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0029</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Pro-Tor comparison and algebraic residue-field lifting,
+after Deligne</h1><p class="sub">Cohomology and motives IV: schemes, IX</p><p class="meta">WB-0029 · <a href="https://hexagonmath.org/2611.01474">hexagon:2611.01474</a> · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0029/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p><p class="meta">Cited by: <a href="../WB-0035/index.html">Flatness of graded algebras and Deligne&#x27;s formal-projectivity criterion</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Deligne’s letter to Grothendieck of 17 October 1966 proposes a
+pro-Tor comparison for local Noetherian homomorphisms and asks
+for presentations of algebraic field extensions whose equations
+can be lifted flatly to every Artinian local base. We prove the
+comparison for every ideal of the source, including its asserted
+identity of inverse limits. The proof follows Deligne’s reduction
+to a flat intermediate ring, using the established minimal Cohen
+factorization theorem and the Artin–Rees comparison for finite
+complexes. For every algebraic field extension, with arbitrary
+cardinality and inseparability, we construct a presentation for
+which every lift of the equations gives a free module over the
+Artinian base. The lifted equations may involve later variables
+and need not remain triangular. We distinguish the known inputs
+from the precise deductions and supply explicit examples of the
+pro-system and lifting assertions.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Two local-algebra passages in Deligne’s letter</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Cohen factorization and the pro-Tor comparison</a></li><li><a href="#s-4"><span class="n">4</span> Presentations whose arbitrary Artinian lifts are flat</a></li><li><a href="#s-5"><span class="n">5</span> Exact scope of the two conclusions</a></li><li><a href="#s-method-and-records">Method and records</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0029.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 20 checks: 5 targeted proof check, 15 used and rechecked in this run</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-1; earlier records of a run of ours, unpublished: the research run&#x27;s statement on the minimal factorization]] Scope: Complete minimal-factorization statement and supplied proof [Original event type: proof-review; original identity: E:RESEARCH_SA23:SA23-B1-1; actual actor, exposure and version scope retained.]. Outcome: Pass after exposure. Minimality is exactly degree0/1 associated-graded isomorphism on closed fibres via dimension formula and cotangent dimension. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-1; earlier records of a run of ours, unpublished: the research run&#x27;s statement on the minimal factorization]] Scope: NSW arXiv1205.2119v3 global conventions; Definitions2.1/2.3/2.5; full Fact2.6; Stacks00ON [Original event type: source-comparison; original identity: E:RESEARCH_SA23:SA23-B1-1; actual actor, exposure and version scope retained.]. Outcome: Exact source read. Existence requires no separability; Cohen factorization is distinct from the separately defined Cohen homomorphism. Original AFH source remains unopened; credited through NSW. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-2; earlier records of a run of ours, unpublished: the research run&#x27;s finite-complex statement]] Scope: Full supplied lemma/proof and full Stacks0EGU statement/proof [Original event type: source-comparison; original identity: E:RESEARCH_SA23:SA23-B1-2; actual actor, exposure and version scope retained.]. Outcome: Exact known comparison identified. Fixed homological degree uses three adjacent finite terms, not a bounded total complex. Cite rather than reprove. Harmless final part6 cycle-letter slip is separately owned by root. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-3; earlier records of a run of ours, unpublished: the research run&#x27;s pro-Tor statement]] Scope: Complete pro-Tor proof including complete-target factorization and descent [Original event type: proof-review; original identity: E:RESEARCH_SA23:SA23-B1-3; actual actor, exposure and version scope retained.]. Outcome: Pass. F is A-flat with finite C-terms after tensoring finite N; quotient complex is exact intended one. Zero transition maps of kernels/cokernels descend faithfully flatly. No tensor/limit interchange is used. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-3; earlier records of a run of ours, unpublished: the research run&#x27;s pro-Tor statement]] Scope: Stacks00MC/05PX and CHW2009§2p897; original arXivmath0703133v2 TeX526–553; author and final PDF versions [Original event type: source-comparison; original identity: E:RESEARCH_SA23:SA23-B1-3; actual actor, exposure and version scope retained.]. Outcome: Exact pro-kernel/cokernel criterion found in CHW, not in05PX alone. Full unit versions agree. Completion faithful-flat criterion read in full. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-3; earlier records of a run of ours, unpublished: the research run&#x27;s pro-Tor statement]] Scope: Complete cote23 scans060–063 transcriptions; actual original images060–063 [Original event type: archival-comparison; original identity: E:RESEARCH_SA23:SA23-B1-3; actual actor, exposure and version scope retained.]. Outcome: Letter date17October1966 and scan061 arbitrary-ideal pro-Tor assertion verified; M finite over B and N finite over A retained. Regular closed fibre is an explicit archival insertion. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B2-1; earlier records of a run of ours, unpublished: the research run&#x27;s lifting statement]] Scope: Complete supplied nilpotent-filtration lifting proof and proposed finite-support reduction [Original event type: proof-review; original identity: E:RESEARCH_SA23:SA23-B2-1; actual actor, exposure and version scope retained.]. Outcome: Both pass. Infinite basis is allowed because filtration is finite; alternative finite-variable proof includes unit-generator case and adjoins remaining variables freely. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B2-1; earlier records of a run of ours, unpublished: the research run&#x27;s lifting statement]] Scope: EGA0_IV15.1.16 full French statement/proof; Stacks00MG/051G/051H/062F/062H/0663 complete units [Original event type: source-comparison; original identity: E:RESEARCH_SA23:SA23-B2-1; actual actor, exposure and version scope retained.]. Outcome: Exact hypotheses verified. All localizations over Artinian A are local because m is nilpotent. No finite-generation assumption on final A-module is inserted. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B2-2; earlier records of a run of ours, unpublished: the research run&#x27;s presentation statement]] Scope: Complete arbitrary-cardinality transfinite presentation and arbitrary-lift proof [Original event type: proof-review; original identity: E:RESEARCH_SA23:SA23-B2-2; actual actor, exposure and version scope retained.]. Outcome: Pass. Every finite residual subsequence is monic regular in increasing index order. Lifts may introduce later variables. Truncated ambient polynomial ring should be explicit in transfinite induction; root draft does so. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B2-2; earlier records of a run of ours, unpublished: the research run&#x27;s presentation statement]] Scope: Stacks05UT and051G full units; original scan063 first question [Original event type: source-comparison; original identity: E:RESEARCH_SA23:SA23-B2-2; actual actor, exposure and version scope retained.]. Outcome: Filtered colimit flatness and flat=free over local nilpotent-maximal-ideal rings apply without finite-generation restriction. Literal algebraic-extension question matches. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-3; earlier records of a run of ours, unpublished: the research run&#x27;s pro-Tor statement]] Scope: Full Stacks0921 and setup0BKC; full0911; scan065 transcription final request [Original event type: source-comparison; original identity: E:RESEARCH_SA23:SA23-B1-3; actual actor, exposure and version scope retained.]. Outcome: Known Koszul pro-isomorphism exactly supplies the input. Finite coefficients follow by Noetherian idealization; derived tensor and cofinality give direct pro-Tor vanishing for M finite over B, without Cohen factorization or locality. Independent reconstruction not opened. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-3; earlier records of a run of ours, unpublished: the research run&#x27;s pro-Tor statement]] Scope: Original cote23 PDF page065 actually viewed, especially final direct-vanishing request [Original event type: archival-comparison; original identity: E:RESEARCH_SA23:SA23-B1-3; actual actor, exposure and version scope retained.]. Outcome: The original final paragraph matches the transcription: requested N=A and M=B special case, positive pro-Tor vanishing. Earlier target-adic assertions remain a distinct scope. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_SOURCE_PROOF_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-1; earlier records of a run of ours, unpublished: the research run&#x27;s statement on the minimal factorization]] Scope: Full available source statement and every substantive clause compared with the final paper. Original source availability, inherited context and historical checks retained; this is a source-exposed comparison, not promotion of an earlier check. Outcome: Both assert a local factorization of a local map of Noetherian local rings with B complete, with C complete Noetherian, flat A-to-C, surjective C-to-B, regular closed fibre and the degree0/1 graded isomorphisms. No separability is imposed. NSW Fact2.6(a), with Definitions2.3/2.5 and00ON, supplies the exact known statement. The separate comparison theorem2.6(c) is not silently added. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-2; earlier records of a run of ours, unpublished: the research run&#x27;s finite-complex statement]] Scope: Full available source statement and every substantive clause compared with the final paper. Original source availability, inherited context and historical checks retained; this is a source-exposed comparison, not promotion of an earlier check. Outcome: The original imposes finite terms in an arbitrary complex, with no boundedness assumption. The new explicit no-boundedness sentence retains that scope. Taking the three terms adjacent to p gives exactly the pro-isomorphism clause of Stacks0EGU. Its further fixed-shift, Mittag-Leffler and annihilator conclusions are stronger than this displayed lemma; no whole same relation to all of0EGU is inferred. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B1-3; earlier records of a run of ours, unpublished: the research run&#x27;s pro-Tor statement]] Scope: Full available source statement and every substantive clause compared with the final paper. Original source availability, inherited context and historical checks retained; this is a source-exposed comparison, not promotion of an earlier check. Outcome: The comparison is canonical, is a pro-B-module isomorphism for every p≥0 and every ideal of A, and gives the inverse-limit completion identity. N is finite over A, M only finite over B. Neither B completeness nor finite flat dimension nor residue-field separability is imposed. The complete case and faithful-flat descent retain all of these quantifiers. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B2-1; earlier records of a run of ours, unpublished: the research run&#x27;s lifting statement]] Scope: Full available source statement and every substantive clause compared with the final paper. Original source availability, inherited context and historical checks retained; this is a source-exposed comparison, not promotion of an earlier check. Outcome: A is Artinian local, the polynomial variable set is arbitrary, and only a finite family of equations is selected. Residual regularity implies both an A-free quotient and Koszul regularity upstairs. The finite-support proof invokes the known local criterion after descending regularity to a finite-variable polynomial ring; it does not call the infinite polynomial ring Noetherian. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:SA23-B2-2; earlier records of a run of ours, unpublished: the research run&#x27;s presentation statement]] Scope: Full available source statement and every substantive clause compared with the final paper. Original source availability, inherited context and historical checks retained; this is a source-exposed comparison, not promotion of an earlier check. Outcome: Both statements quantify over every algebraic extension, with arbitrary cardinality and inseparability, then choose one presentation admitting every lift to every Artinian local residue-k base. The base need not contain k. Lifted relations may involve later variables and need not remain triangular; the quotient is free without a rank bound. Existence of a suitable presentation is not a claim about arbitrary presentations or uniqueness of the lifts. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:POLISH_ALGEBRAIC_GEOMETRY:lem:koszul; earlier records of a run of ours, unpublished: a Koszul lemma of an earlier paper draft]] Scope: Full available source statement and every substantive clause compared with the final paper. Original source availability, inherited context and historical checks retained; this is a source-exposed comparison, not promotion of an earlier check. Outcome: The full ledger statement has the same arbitrary variable set, Artinian local base, finite residual regular sequence, A-freeness and positive Koszul homology vanishing as the printed finite-lifting lemma. The old paper proof is not attached: its original main.tex301–313 locator and historical checks are retained without claiming a fresh opening. The present complete proof was read and checked after exposure. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:DOSSIER_EGA_SGA:C-SA23-ega-056; earlier records of a run of ours, unpublished: an item of the EGA and SGA dossier]] Scope: Full available source statement and every substantive clause compared with the final paper. Original source availability, inherited context and historical checks retained; this is a source-exposed comparison, not promotion of an earlier check. Outcome: The complete reconstructed claim has exactly the complete target and intermediate ring, local maps, surjection, flatness, regular closed fibre and degree0/1 conditions in the new proposition. Its historical proof’s transcendental/separable/purely inseparable stages are attribution context, not additional conclusions or hypotheses. The modern existence result is credited through the opened NSW theorem, not through an unverified original AFH opening. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (1,973 works): nothing on pro-Tor comparisons, Cohen factorizations or Deligne&#x27;s letter.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Two local-algebra passages in Deligne’s letter</h2>
+<p>This ninth paper of <em>Cohomology and motives IV: schemes</em>
+treats the completion and residue-field questions in Deligne’s
+letter of 17 October 1966. On <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c23">cote 23, scan 061</a>, he states an
+identity of pro-Tor objects and proposes to prove it by completing
+the target and factoring through a flat Noetherian algebra.
+Scans 062–063 discuss the residue-field extension in that
+factorization. The opening paragraph of scan 063 then asks for
+a presentation of an arbitrary algebraic field extension whose
+equations lift flatly over an Artinian local ring
+(<a href="#bib-Deligne1966">Deligne, 1966</a>).</p>
+<p>All rings are commutative with identity, and <em>finite module</em>
+means finitely generated module. We index Tor homologically.
+For an ideal <span class="math inline">\(I\)</span> of a ring and a module <span class="math inline">\(T\)</span>, its <span class="math inline">\(I\)</span>-adic
+completion means <span class="math inline">\(\varprojlim_{r\geq1}T/I^rT\)</span>, without any
+prior separatedness assumption. An inverse system is
+<em>pro-zero</em> if for every index <span class="math inline">\(r\)</span> some transition from
+an index <span class="math inline">\(s\geq r\)</span> to <span class="math inline">\(r\)</span> is zero. An isomorphism of pro-objects
+allows such changes of index; it does not assert an isomorphism
+at each level. We use the usual pro-category convention
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?05PX">05PX</a>).</p>
+<article class="stmt maintheorem" id="WB-0029.001"><p class="sh"><a class="num" href="#WB-0029.001">Theorem A</a> <span class="ttl">(Deligne’s pro-Tor comparison)</span>. <a class="tag" href="../../t/WB-0029.001/index.html" title="permanent address of this statement">WB-0029.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(A\to B\)</span> be a local homomorphism of Noetherian local rings,
+let <span class="math inline">\(\mathfrak a\subset A\)</span> be any ideal, let <span class="math inline">\(N\)</span> be a finite
+<span class="math inline">\(A\)</span>-module, and let <span class="math inline">\(M\)</span> be a finite <span class="math inline">\(B\)</span>-module. For every <span class="math inline">\(p\geq0\)</span>
+the canonical map
+<span class="math display">\[\left\{\Tor^A_p(N,M)/\mathfrak a^r\Tor^A_p(N,M)\right\}_{r\geq1}
+ \longrightarrow
+ \left\{\Tor^A_p(N/\mathfrak a^rN,M)\right\}_{r\geq1}\]</span>
+is an isomorphism of pro-<span class="math inline">\(B\)</span>-modules. Consequently,
+<span class="math display">\[\varprojlim_r\Tor^A_p(N/\mathfrak a^rN,M)
+ \simeq \Tor^A_p(N,M)^{\wedge}_{\mathfrak a}.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>8 checks: 1 independent re-proof, 5 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-deligne-pro-tor-comparison]] Scope: Complete generated standalone statement and proof read after source exposure. The canonical map factors through the quotient because the target Tor is annihilated by the ideal power. Completion and minimal Cohen factorization make M finite over a Noetherian A-flat ring C. A finite-term C-free resolution is an A-flat resolution, and tensor with the finite A-module N has finite C-terms. Homology and quotient homology compute exactly the displayed systems. C-linearity is B-linearity on homology because C surjects onto B. Completion descends the canonical strict comparison by the separate lemma, preserving every ideal and p≥0. Outcome: Passed in the stated scope. Unit SHA256 0b6e81dda44f15be8f0bd05f9413424d24193a70fc6e9f1678a4a38d2a9b4eb5. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; checks/stacks_units/more-algebra/theorem-deligne-pro-tor-comparison.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-deligne-pro-tor-comparison]] Scope: Complete612-line manuscript plus full BibTeX/generated bibliography; source SHA e49dff528c76e8fe56502bdb75953fb108dde675b4d9d9b86fb29745b924b2e1 [Original event type: expert-reading; original identity: E:VOL_III_D_SCHEMES:paper09-deligne-local-algebra; actual actor, exposure and version scope retained.]. Outcome: All ten mathematical units and source-credit scopes pass. After-exposure review; independent worker proof not opened. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-deligne-pro-tor-comparison]] Scope: Separate full eight-page rendered-text reading and all eight page images; PDF SHA b2f8961cae33bb88312d97cba89cf68880c1abaff3a39d5aa747357e5a976216 [Original event type: newcomer-reading; original identity: E:VOL_III_D_SCHEMES:paper09-deligne-local-algebra; actual actor, exposure and version scope retained.]. Outcome: No mathematical or credit issue. Seven specific clarity/layout suggestions recorded. No clipping, missing references, or unreadable expressions. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-deligne-pro-tor-comparison]] Scope: Final source SHA efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24; identified wording, convention, layout-source and bibliography revisions [Original event type: targeted-final-confirmation; original identity: E:VOL_III_D_SCHEMES:paper09-deligne-local-algebra; actual actor, exposure and version scope retained.]. Outcome: All requested source revisions confirmed; mathematical hypotheses and proofs unchanged. Two full prior passes carry to final source. Final PDF page inspection remains root-owned; independent proof unread. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER09_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem A [E:VOL_III_D_SCHEMES:theorem-deligne-pro-tor-comparison]] Scope: Complete final eight-page visual inspection and final build imported from the parent record; not a visual review by the integrator. Outcome: Parent publication gate passed at the final source/PDF hashes in records/VOL_III_D_SCHEMES_09_page_review.md. All ten printed mathematical units are in scope. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_09_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-deligne-pro-tor-comparison]] Scope: Complete manuscript proof, complete preserved statement-only reconstruction, exact-source scopes and final revisions [Imported original proof-review event; after target-proof exposure.]. Outcome: No gap found. Root review is after exposure; the unchanged separate reconstruction retains its independent chronology. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_09_page_review.md ; checks/records/VOL_III_D_SCHEMES_09_root_checks.tsv.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, worker /root/power_series_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-deligne-pro-tor-comparison]] Scope: same-model statement-only independent reproof; no human review; not formal verification. Main A saved19:56:55UTC; complete A/B proof preserved19:59:12UTC, without mathematical-source retrieval or target-proof exposure. Original statement identity: PROVISIONAL:VOL_III_D_SCHEMES:deligne-local-pro-tor-comparison. Prior general background exposure is disclosed in the preserved note. Outcome: reproved as stated; canonical pro-isomorphism and completion consequence established. VOL_III_D_SCHEMES_DELIGNE_LOCAL_INDEPENDENT_REPROOF.md Sections 1-5,10.1,11.1; explicit pro-inverse criterion; Artin-Rees Koszul pro-acyclicity; natural edge maps and cofinality; SHA-256 09007aba23e416e2b8a912ffe97f0726ef17786940e9aa2dc688ac851f5df516. Imported once. Root read the complete preserved proof; this integrator read its event table and exposure note and verified its bytes, without claiming another reconstruction or a complete proof reading. Record: the run&#x27;s checks/records/deligne_local_blind/VOL_III_D_SCHEMES_DELIGNE_LOCAL_INDEPENDENT_REPROOF.md ; checks/records/deligne_local_blind/VOL_III_D_SCHEMES_DELIGNE_LOCAL_CHECK_EVENTS.tsv ; checks/records/deligne_local_blind/VOL_III_D_SCHEMES_DELIGNE_LOCAL_EXPOSURE.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Followed: over a complete target, a finite free resolution over the flat intermediate ring computes both Tor systems, and the finite-complex Artin-Rees comparison applies over it; the general case by flat base change to the completion and faithfully flat descent of the pro-isomorphism.</li></ul></details></article>
+<p>The map is induced by <span class="math inline">\(N\to N/\mathfrak a^rN\)</span>; it factors
+through the displayed quotient because <span class="math inline">\(\mathfrak a^r\)</span> annihilates
+the target Tor group. The ideal need not be maximal, as Deligne
+explicitly states. The result controls the whole inverse system,
+which carries more information than its inverse limit alone.
+The target module need only be finite over <span class="math inline">\(B\)</span>, so it need not
+be finite over the source <span class="math inline">\(A\)</span>.</p>
+<p>Taking <span class="math inline">\(N=A\)</span> gives vanishing of
+<span class="math inline">\(\{\Tor^A_p(A/\mathfrak a^r,M)\}_r\)</span> for <span class="math inline">\(p&gt;0\)</span>.
+At the end of scan 065 Deligne asks for a direct proof of
+this special case, with <span class="math inline">\(M=B\)</span>. Corollary <a class="ref" href="#WB-0029.006">3.4</a>
+gives such a proof from the known Noetherian Koszul comparison
+and Artin–Rees vanishing, without a factorization
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0921">0921</a> and 0911).</p>
+<p>For a set of variables, a polynomial always has finite support.
+An algebraic field extension below has no cardinality bound.</p>
+<article class="stmt maintheorem" id="WB-0029.002"><p class="sh"><a class="num" href="#WB-0029.002">Theorem B</a> <span class="ttl">(Lifting every equation over an Artinian base)</span>. <a class="tag" href="../../t/WB-0029.002/index.html" title="permanent address of this statement">WB-0029.002</a></p><div class="st it">
+<p>For every algebraic field extension <span class="math inline">\(K/k\)</span> there is an ordinal
+<span class="math inline">\(\lambda\)</span> and a presentation
+<span class="math display">\[K\simeq k[T_\alpha\mid\alpha&lt;\lambda]/
+                  (P_\alpha\mid\alpha&lt;\lambda)\]</span>
+with the following property. For every Artinian local ring
+<span class="math inline">\((A,\mathfrak m)\)</span> with a specified identification <span class="math inline">\(A/\mathfrak m=k\)</span>,
+and every family
+<span class="math display">\[\widetilde P_\alpha\in A[T_\beta\mid\beta&lt;\lambda]
+ \quad\text{with}\quad
+ \widetilde P_\alpha\bmod\mathfrak m=P_\alpha,\]</span>
+the algebra
+<span class="math display">\[A[T_\beta\mid\beta&lt;\lambda]/
+                  (\widetilde P_\alpha\mid\alpha&lt;\lambda)\]</span>
+is flat, and in fact free, as an <span class="math inline">\(A\)</span>-module.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-algebraic-field-universal-artinian-lifting]] Scope: Complete generated standalone statement and proof read after source exposure. The single presentation is chosen before the base and the lifts. Every finite lifted subfamily meets the finite-sequence lemma even when nilpotent terms use later variables. The full quotient is the filtered colimit of the finite-relation quotients; no injectivity of transition maps is required.05UT gives flatness and051G gives freeness over every Artinian local base, which need not contain k. No rank, cardinality, separability, finite exponent, or arbitrary-presentation claim is inserted. Outcome: Passed in the stated scope. Unit SHA256 e544f06859c355e4b800ad39a3ff62d2bb1a96e10aaf543ab5272040131a787a. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; checks/stacks_units/more-algebra/theorem-algebraic-field-universal-artinian-lifting.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29November2026: [Theorem B [E:VOL_III_D_SCHEMES:theorem-algebraic-field-universal-artinian-lifting]] Scope: Complete manuscript proof, complete preserved statement-only reconstruction, exact-source scopes and final revisions [Imported original proof-review event; after target-proof exposure.]. Outcome: No gap found. Root review is after exposure; the unchanged separate reconstruction retains its independent chronology. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_09_page_review.md ; checks/records/VOL_III_D_SCHEMES_09_root_checks.tsv.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode by runtime, worker /root/power_series_blind: [Theorem B [E:VOL_III_D_SCHEMES:theorem-algebraic-field-universal-artinian-lifting]] Scope: same-model statement-only independent reproof; no human review; not formal verification. Main A saved19:56:55UTC; complete A/B proof preserved19:59:12UTC, without mathematical-source retrieval or target-proof exposure. Original statement identity: PROVISIONAL:VOL_III_D_SCHEMES:deligne-local-universal-algebraic-field-lifts. Prior general background exposure is disclosed in the preserved note. Outcome: reproved as stated for every cardinality and inseparability, with arbitrary nontriangular lifts; explicit free monomial basis. VOL_III_D_SCHEMES_DELIGNE_LOCAL_INDEPENDENT_REPROOF.md Sections 6-11; transfinite monic presentation; finite-subfamily regularity; infinite Koszul complex; nilpotent-filtration strictness; SHA-256 09007aba23e416e2b8a912ffe97f0726ef17786940e9aa2dc688ac851f5df516. Imported once. Root read the complete preserved proof; this integrator read its event table and exposure note and verified its bytes, without claiming another reconstruction or a complete proof reading. Record: the run&#x27;s checks/records/deligne_local_blind/VOL_III_D_SCHEMES_DELIGNE_LOCAL_INDEPENDENT_REPROOF.md ; checks/records/deligne_local_blind/VOL_III_D_SCHEMES_DELIGNE_LOCAL_CHECK_EVENTS.tsv ; checks/records/deligne_local_blind/VOL_III_D_SCHEMES_DELIGNE_LOCAL_EXPOSURE.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B] Followed: the finite quotients are free by Lemma 4.1, and their filtered colimit is flat, hence free over the Artinian base.</li></ul></details></article>
+<p>The ring <span class="math inline">\(A\)</span> is not required to contain a copy of <span class="math inline">\(k\)</span>.
+The quantifier on the lifted polynomials is unrestricted: terms
+with coefficients in <span class="math inline">\(\mathfrak m\)</span> may introduce any variables.
+This gives the presentation requested on scan 063, including
+infinite and inseparable algebraic extensions.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> Credit and relation to the known theorems</h3>
+<p>The pro-Tor assertion and the strategy through a flat intermediate
+ring are Deligne’s. The intermediate factorization is the known
+theorem of Avramov, Foxby and Herzog, in the precise formulation
+of <a href="#bib-NassehSatherWagstaff2015">Nasseh and Sather-Wagstaff (2015, Definitions 2.3 and 2.5, Fact 2.6(a))</a>.
+The degree-zero and degree-one condition in Deligne’s letter is
+exactly minimality of that factorization; we spell out this
+identification. This theorem imposes no separability condition
+on the residue-field extension. Its terminology of <em>Cohen
+factorization</em> uses a flat map with regular closed fibre.</p>
+<p>The finite-complex Artin–Rees comparison is exactly
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 0EGU)</a>. It is stated below as a known input,
+with no new proof. The relative regular-sequence criterion used
+for the second question is already
+<a href="#bib-EGAIVone">Grothendieck and Dieudonné (1964, <span class="math inline">\(0_{\mathrm{IV}}\)</span>, Proposition 15.1.16)</a>;
+its local form is also Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MG">00MG</a>. The short finite-support
+argument below explains its application to infinitely many
+polynomial variables. Freeness of arbitrary flat modules over
+an Artinian local ring is the known theorem in Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?051G">051G</a>.</p>
+<table style="width:90%;">
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 33%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Passage</th>
+<th style="text-align: left;">Established input</th>
+<th style="text-align: left;">Deduction here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pro-Tor comparison</td>
+<td style="text-align: left;">Minimal Cohen factorization;
+Stacks 0EGU</td>
+<td style="text-align: left;">The exact canonical pro-isomorphism and its descent</td>
+</tr>
+<tr>
+<td style="text-align: left;">Degree-zero and degree-one fibre condition</td>
+<td style="text-align: left;">Nasseh–Sather-Wagstaff, Fact 2.6(a)</td>
+<td style="text-align: left;">Identification with minimality</td>
+</tr>
+<tr>
+<td style="text-align: left;">Algebraic residue extension</td>
+<td style="text-align: left;">EGA 15.1.16;
+Stacks 00MG and 051G</td>
+<td style="text-align: left;">A presentation admitting every arbitrary Artinian lift</td>
+</tr>
+</tbody>
+</table>
+<p>These results make the two passages usable with their full
+hypotheses and quantifiers. The ideas in the letter and the
+general published inputs retain their authors’ credit. The
+construction and deductions are given without a priority claim.
+The later regular-sequence and depth assertions on scan 063
+are separate questions, beyond the two statements considered here.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The first difficulty is that <span class="math inline">\(M\)</span> need not be finitely
+generated over <span class="math inline">\(A\)</span>, preventing a direct application of Artin–Rees
+over <span class="math inline">\(A\)</span> to a resolution involving <span class="math inline">\(M\)</span>. After completing <span class="math inline">\(B\)</span>,
+a Cohen factorization <span class="math inline">\(A\to C\twoheadrightarrow B\)</span> makes <span class="math inline">\(M\)</span>
+finite over a Noetherian ring <span class="math inline">\(C\)</span> that is flat over <span class="math inline">\(A\)</span>.
+A free resolution over <span class="math inline">\(C\)</span> with finite free terms then computes the
+required Tor groups over <span class="math inline">\(A\)</span>. Artin–Rees applies over <span class="math inline">\(C\)</span>.
+Faithful flatness of completion descends the resulting
+pro-isomorphism, one transition map at a time.
+For the direct vanishing assertion, Koszul complexes on
+powers of generators compare the derived quotients over
+<span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. Artin–Rees over <span class="math inline">\(B\)</span> then applies to the
+finite <span class="math inline">\(B\)</span>-module <span class="math inline">\(M\)</span>.</p>
+<p>For the second question, well-ordering algebraic generators
+gives monic equations in successive new variables. Every
+finite subfamily of those equations is a regular sequence.
+An arbitrary finite family of lifted equations uses only
+finitely many variables, even when its nilpotent coefficients
+introduce later variables. The relative regular-sequence
+criterion therefore gives a flat quotient at each finite
+stage. The full quotient is a filtered colimit of these
+flat modules. The Artinian hypothesis makes every resulting
+flat module free.</p>
+<h2 id="s-3"><span class="n">3</span> Cohen factorization and the pro-Tor comparison</h2>
+<p>We first identify the known factorization in the exact
+associated-graded form of Deligne’s letter. For a local ring
+<span class="math inline">\((S,\mathfrak n)\)</span>, write
+<span class="math inline">\(\operatorname{gr}S=\bigoplus_{j\geq0}\mathfrak n^j/\mathfrak n^{j+1}\)</span>
+and <span class="math inline">\(\operatorname{edim}S=\dim_{S/\mathfrak n}\mathfrak n/\mathfrak n^2\)</span>.</p>
+<article class="stmt proposition" id="WB-0029.003"><p class="sh"><a class="num" href="#WB-0029.003">Proposition 3.1</a> <span class="ttl">(The known minimal Cohen factorization)</span>. <a class="tag" href="../../t/WB-0029.003/index.html" title="permanent address of this statement">WB-0029.003</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,\mathfrak m,k)\to(B,\mathfrak n,K)\)</span> be a local map
+of Noetherian local rings, with <span class="math inline">\(B\)</span> complete. There is a
+factorization by local maps
+<span class="math display">\[A\longrightarrow C\twoheadrightarrow B\]</span>
+such that <span class="math inline">\(C\)</span> is complete Noetherian local, <span class="math inline">\(A\to C\)</span> is flat,
+<span class="math inline">\(C_0=C/\mathfrak mC\)</span> is regular, and
+<span class="math display">\[\operatorname{gr}C_0\longrightarrow
+ \operatorname{gr}(B/\mathfrak mB)\]</span>
+is an isomorphism in degrees zero and one.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0029.005">Lemma 3.3</a>. <b>Special case of:</b> <a href="https://arxiv.org/src/1205.2119v3">Nasseh and Sather-Wagstaff (2015), Cohen factorizations: Weak functoriality and applications, Definitions 2.1, 2.3, 2.5 and Fact 2.6(a)</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-minimal-cohen-graded-fibres]] Scope: Complete generated standalone statement and proof read after source exposure. NSW Fact2.6(a) assumes the target complete, without a residue separability hypothesis. Its global Noetherian convention and Definitions2.3/2.5 are expanded. Flat local dimension equality00ON and regularity of the closed fibre identify minimality with equality of cotangent dimensions; the closed-fibre surjection is then an isomorphism in degrees0/1. The distinct separable comparison clause2.6(c) is not added. Outcome: Passed in the stated scope. Unit SHA256 60871c572b202a1e946a713dd4fc53f6dfa843c46f818d425b1c96941d1ecf87. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; checks/stacks_units/more-algebra/proposition-minimal-cohen-graded-fibres.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 3.1] Followed: minimality translated into the degree-zero and degree-one fibre conditions through the flat local dimension formula and equality of cotangent dimensions.</li></ul></details></article>
+<p>Existence of a minimal Cohen factorization is
+<a href="#bib-NassehSatherWagstaff2015">Nasseh and Sather-Wagstaff (2015, Fact 2.6(a))</a>, crediting
+Avramov–Foxby–Herzog, Theorem 1.1 and Proposition 1.5.
+Here is the short translation of its minimality condition.
+By definition,
+<span class="math display">\[\dim C-\dim A=\operatorname{edim}(B/\mathfrak mB).\]</span>
+The flat local dimension formula
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00ON">00ON</a>) identifies the left side with
+<span class="math inline">\(\dim C_0=\operatorname{edim}C_0\)</span>. The surjection of closed
+fibres identifies their residue fields and surjects on their
+cotangent spaces. Equality of those finite dimensions makes
+the cotangent map bijective. These are exactly the two
+graded assertions. Conversely, those assertions give the
+same embedding-dimension equality and hence minimality.</p>
+<article class="stmt lemma" id="WB-0029.004"><p class="sh"><a class="num" href="#WB-0029.004">Lemma 3.2</a> <span class="ttl">(The known finite-complex comparison)</span>. <a class="tag" href="../../t/WB-0029.004/index.html" title="permanent address of this statement">WB-0029.004</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\)</span> be Noetherian, let <span class="math inline">\(I\subset R\)</span> be an ideal, and let
+<span class="math inline">\(L_\bullet\)</span> be a complex of finite <span class="math inline">\(R\)</span>-modules. For every
+fixed <span class="math inline">\(p\)</span>, the canonical map
+<span class="math display">\[\{H_p(L)/I^rH_p(L)\}_r
+ \longrightarrow\{H_p(L/I^rL)\}_r\]</span>
+is an isomorphism of pro-<span class="math inline">\(R\)</span>-modules. No boundedness of
+the whole complex is required.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0029.005">Lemma 3.3</a>. <b>Special case of:</b> <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0EGU">Tag <span class="tagno">0EGU</span></a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-known-finite-complex-pro-homology]] Scope: Complete generated standalone statement and proof read after source exposure. The full arbitrary complex has finite modules in each degree; no boundedness is imposed. At a fixed p the three adjacent terms meet every hypothesis of0EGU. Its canonical fixed-shift inverse supplies the pro-isomorphism. This unit is an exact known consequence, not a fresh Artin–Rees proof or equality with all six conclusions of0EGU. Outcome: Passed in the stated scope. Unit SHA256 db488febca3fc54428bd091dbde03658041bda30a729ed21761d27793f52e3c8. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; checks/stacks_units/more-algebra/lemma-known-finite-complex-pro-homology.tex.</li></ul></details></article>
+<p>This is Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0EGU">0EGU</a>, applied to the three terms
+<span class="math inline">\(L_{p+1}\to L_p\to L_{p-1}\)</span>. Its statement supplies
+canonical inverse maps after a fixed shift of the index,
+so it gives the pro-isomorphism itself, as well as the
+identity of inverse limits (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>).</p>
+<article class="stmt lemma" id="WB-0029.005"><p class="sh"><a class="num" href="#WB-0029.005">Lemma 3.3</a> <span class="ttl">(Faithfully flat descent for a level comparison)</span>. <a class="tag" href="../../t/WB-0029.005/index.html" title="permanent address of this statement">WB-0029.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(R\to R'\)</span> be faithfully flat, and let
+<span class="math inline">\(u_r:X_r\to Y_r\)</span> be a compatible family of maps between
+inverse systems of <span class="math inline">\(R\)</span>-modules. If the maps
+<span class="math inline">\(u_r\otimes_RR'\)</span> induce an isomorphism of pro-<span class="math inline">\(R'\)</span>-modules,
+then the <span class="math inline">\(u_r\)</span> induce an isomorphism of pro-<span class="math inline">\(R\)</span>-modules.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0029.003">Proposition 3.1</a>, <a href="#WB-0029.004">Lemma 3.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.3 [E:VOL_III_D_SCHEMES:lemma-faithfully-flat-descent-pro-comparison]] Scope: Complete generated standalone statement and proof read after source exposure. The actual CHW strict-map criterion applies to towers. Flat tensor identifies level kernels and cokernels, and faithful flatness reflects each eventually zero transition. Both pro-zero systems therefore descend. The argument never exchanges tensor product and an inverse limit.05PX is used only for the definition of the pro-category. Outcome: Passed in the stated scope. Unit SHA256 5cc6d4043d2c89c407f3349da613a49f98c27867ff2d87d21406250016bb470d. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; checks/stacks_units/more-algebra/lemma-faithfully-flat-descent-pro-comparison.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.3] Followed: kernels and cokernels commute with flat base change, and faithful flatness reflects a zero transition.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For towers of modules, a level map is an isomorphism in
+the pro-category precisely when its kernel and cokernel
+systems are pro-zero; this is the criterion recalled by
+<a href="#bib-CortinasHaesemeyerWeibel2009">Cortiñas et al. (2009, §2, p. 897, before Lemma 2.1)</a>.</p>
+<p>Flat base change identifies the kernels and cokernels of
+<span class="math inline">\(u_r\otimes_RR'\)</span> with the base changes of those of <span class="math inline">\(u_r\)</span>.
+For each index the assumed pro-isomorphism gives a later
+index at which each of these transition maps becomes zero.
+Faithful flatness reflects a zero module map, so the same
+transition was already zero over <span class="math inline">\(R\)</span>. Both original systems
+are pro-zero, and the cited criterion applies.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem A.</em>
+First suppose <span class="math inline">\(B\)</span> complete, and choose the factorization
+in Proposition <a class="ref" href="#WB-0029.003">3.1</a>.
+Since <span class="math inline">\(C\twoheadrightarrow B\)</span> is surjective, <span class="math inline">\(M\)</span> is finite
+over <span class="math inline">\(C\)</span>. Take a free <span class="math inline">\(C\)</span>-resolution <span class="math inline">\(F_\bullet\to M\)</span>
+whose terms are finite free; Noetherianity permits this
+construction in every degree. The resolution may be unbounded.
+Since <span class="math inline">\(C\)</span> is flat over <span class="math inline">\(A\)</span>, it is also an <span class="math inline">\(A\)</span>-flat resolution.
+Put <span class="math inline">\(L_\bullet=F_\bullet\otimes_A N\)</span>. Its terms are finite
+<span class="math inline">\(C\)</span>-modules and
+<span class="math display">\[H_p(L)=\Tor^A_p(N,M),\qquad
+ H_p(L/\mathfrak a^rL)=\Tor^A_p(N/\mathfrak a^rN,M).\]</span>
+The second identity follows from
+<span class="math inline">\(L/\mathfrak a^rL=F_\bullet\otimes_A(N/\mathfrak a^rN)\)</span>.
+Apply Lemma <a class="ref" href="#WB-0029.004">3.2</a>
+over <span class="math inline">\(C\)</span> with <span class="math inline">\(I=\mathfrak aC\)</span>. The resulting comparison
+is the canonical one induced by <span class="math inline">\(N\to N/\mathfrak a^rN\)</span>.
+Its homology modules carry the natural <span class="math inline">\(B\)</span>-action, so the
+pro-isomorphism is one of <span class="math inline">\(B\)</span>-modules.</p>
+<p>For general <span class="math inline">\(B\)</span>, let <span class="math inline">\(\widehat B\)</span> be its maximal-ideal
+completion and <span class="math inline">\(\widehat M=M\otimes_B\widehat B\)</span>.
+The ring <span class="math inline">\(\widehat B\)</span> is complete Noetherian local, and
+<span class="math inline">\(B\to\widehat B\)</span> is faithfully flat
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MC">00MC</a> and 05GH). The module <span class="math inline">\(\widehat M\)</span>
+is finite over <span class="math inline">\(\widehat B\)</span> and <span class="math inline">\(A\to\widehat B\)</span> is local.
+Using a free <span class="math inline">\(A\)</span>-resolution of <span class="math inline">\(N\)</span> with finite free terms shows that
+<span class="math display">\[\Tor^A_p(N,M)\otimes_B\widehat B
+ \simeq\Tor^A_p(N,\widehat M).\]</span>
+The same argument applies to <span class="math inline">\(N/\mathfrak a^rN\)</span>, and
+flat tensor product also commutes with the quotients by
+<span class="math inline">\(\mathfrak a^r\)</span>. Thus the completed comparison is exactly
+the base change of the desired comparison. The complete
+case and Lemma <a class="ref" href="#WB-0029.005">3.3</a>
+give the result over <span class="math inline">\(B\)</span>. Isomorphic pro-objects have
+isomorphic inverse limits, giving the displayed completion
+identity.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0029.006"><p class="sh"><a class="num" href="#WB-0029.006">Corollary 3.4</a> <span class="ttl">(Direct positive pro-Tor vanishing)</span>. <a class="tag" href="../../t/WB-0029.006/index.html" title="permanent address of this statement">WB-0029.006</a></p><div class="st it">
+<p>Under the hypotheses of Theorem A, for every <span class="math inline">\(p&gt;0\)</span> one has
+<span class="math display">\[\{\Tor^A_p(A/\mathfrak a^r,M)\}_{r\geq1}=0
+ \quad\text{as a pro-}B\text{-module}.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Corollary 3.4 [E:VOL_III_D_SCHEMES:corollary-direct-positive-pro-tor]] Scope: Complete generated standalone statement and proof read after source exposure. The inherited ambient context is explicitly expanded to a local map of Noetherian local rings, any ideal and a finite B-module; no irrelevant N is introduced. Apply0921 over A and B, then the two derived-tensor functors and homology. The bounded free Koszul tensors agree with their ordinary tensors. The inclusions a^{d(r−1)+1}⊂J_r⊂a^r and their B-extensions are cofinal and canonical.0911 applies over B, where M is finite. This direct proof has no dependency on Theorem A or Cohen factorization; all B-actions and zero/unit-ideal cases remain explicit. Outcome: Passed in the stated scope. Unit SHA256 e585ab804de8aa34a28cc80139926614a7f96cff0625d9d1b42448c8fde3fec3. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; stacks_units/more-algebra/corollary-direct-positive-pro-tor.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Corollary 3.4] Followed: Koszul complexes on powers of generators identify the two systems; the cofinality of the ideals J_r with the powers of the ideal (by counting exponents) and Artin-Rees vanishing over the target.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Here is a direct argument using only the known Noetherian
+Koszul and Artin–Rees comparisons. The cases
+<span class="math inline">\(\mathfrak a=0,A\)</span> are immediate. Choose generators
+<span class="math inline">\(x_1,\ldots,x_d\)</span> of <span class="math inline">\(\mathfrak a\)</span>, with <span class="math inline">\(d\geq1\)</span>, and put
+<span class="math inline">\(J_r=(x_1^r,\ldots,x_d^r)\subset A\)</span>. Write <span class="math inline">\(K_r(A)\)</span> and
+<span class="math inline">\(K_r(B)\)</span> for the corresponding bounded free Koszul complexes,
+in nonnegative homological degrees. Their transition maps
+from level <span class="math inline">\(s\)</span> to <span class="math inline">\(r\)</span> send the degree-one generator <span class="math inline">\(e_i\)</span>
+to <span class="math inline">\(x_i^{s-r}e_i\)</span>.</p>
+<p>Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0921">0921</a>, says that
+<span class="math inline">\(\{K_r(A)\}_r\to\{A/J_r\}_r\)</span> is an isomorphism of
+pro-objects in the derived category <span class="math inline">\(D(A)\)</span>. The same
+statement holds over <span class="math inline">\(B\)</span> for <span class="math inline">\(J_rB\)</span>. Apply derived tensor
+product with <span class="math inline">\(M\)</span> to both isomorphisms. Because the Koszul
+complexes are bounded and free, their derived tensor
+products are the ordinary complexes, with the natural
+identification
+<span class="math display">\[K_r(A)\otimes_A M=K_r(B)\otimes_B M.\]</span>
+Consequently, after taking homology, there are isomorphisms
+<span class="math display">\[\{\Tor^A_p(A/J_r,M)\}_r
+ \simeq\{H_p(K_r(B)\otimes_B M)\}_r
+ \simeq\{\Tor^B_p(B/J_rB,M)\}_r.\]</span>
+All transitions and comparisons are compatible with the
+<span class="math inline">\(B\)</span>-action. Applying a functor to an inverse and its two
+identities preserves a pro-isomorphism; no exchange of
+derived tensor product with an inverse limit is used.</p>
+<p>Put <span class="math inline">\(I=\mathfrak aB\)</span>. The inclusions
+<span class="math display">\[\mathfrak a^{d(r-1)+1}\subset J_r\subset\mathfrak a^r,
+ \qquad I^{d(r-1)+1}\subset J_rB\subset I^r\]</span>
+follow by counting exponents in monomials. They show
+cofinality with the ordinary ideal powers, compatibly
+with the quotient maps. Since <span class="math inline">\(M\)</span> is finite over the
+Noetherian ring <span class="math inline">\(B\)</span>, Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0911">0911</a>, makes
+<span class="math inline">\(\{\Tor^B_p(B/I^r,M)\}_r\)</span> pro-zero for <span class="math inline">\(p&gt;0\)</span>.
+The two comparisons and cofinality give the assertion
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>).</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0029.007"><p class="sh"><a class="num" href="#WB-0029.007">Example 3.5</a> <span class="ttl">(The comparison need not be a level isomorphism)</span>. <a class="tag" href="../../t/WB-0029.007/index.html" title="permanent address of this statement">WB-0029.007</a></p><div class="st">
+<p>Let <span class="math inline">\(A=B=k[[t]]\)</span>, let <span class="math inline">\(N=A\)</span>, let <span class="math inline">\(M=k\)</span>, and take
+<span class="math inline">\(\mathfrak a=(t)\)</span> and <span class="math inline">\(p=1\)</span>. The left system in Theorem A
+is zero. The resolution
+<span class="math display">\[0\longrightarrow A\xrightarrow{t^r}A
+ \longrightarrow A/(t^r)\longrightarrow0\]</span>
+gives <span class="math inline">\(\Tor^A_1(A/(t^r),k)=k\)</span> for every <span class="math inline">\(r\geq1\)</span>.
+For <span class="math inline">\(s&gt;r\)</span> the quotient map is lifted by the identity in
+degree zero and multiplication by <span class="math inline">\(t^{s-r}\)</span> in degree
+one. Tensoring with <span class="math inline">\(k\)</span> makes the latter map zero.
+Thus the right system has nonzero terms, but all transition
+maps between distinct levels are zero. It is pro-zero, exactly as the theorem
+requires.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 3.5 [E:VOL_III_D_SCHEMES:example-pro-tor-not-level-isomorphism]] Scope: Complete generated standalone statement and proof read after source exposure. The positive Tor groups are k at every level, computed by the two-term t^r-resolution. A transition s→r lifts to multiplication by t^{s−r} in degree1, hence is zero after tensoring with k when s&gt;r. The left system is zero since N=A. This proves precisely a pro-isomorphism with no level isomorphism. Outcome: Passed in the stated scope. Unit SHA256 ab5d2659ac33274245977f629cdcae01eb53f705dcd70268fa117c1b925ecf00. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; checks/stacks_units/more-algebra/example-pro-tor-not-level-isomorphism.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 3.5] Checked: the transition maps are multiplication by a positive power of t in degree one, zero after tensoring with k.</li></ul></details></article>
+<h2 id="s-4"><span class="n">4</span> Presentations whose arbitrary Artinian lifts are flat</h2>
+<p>The finite-support step makes the published local criterion
+applicable without assuming that an infinite polynomial ring
+is Noetherian. A <em>regular sequence</em> consists of successive
+nonzerodivisors and has a nonzero final quotient.
+A finite sequence is called <em>Koszul-regular</em>
+when its Koszul complex has zero homology in every positive
+degree; its degree-zero homology is the quotient by the sequence.</p>
+<article class="stmt lemma" id="WB-0029.008"><p class="sh"><a class="num" href="#WB-0029.008">Lemma 4.1</a> <span class="ttl">(Finite regular sequences in any set of variables)</span>. <a class="tag" href="../../t/WB-0029.008/index.html" title="permanent address of this statement">WB-0029.008</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,\mathfrak m,k)\)</span> be Artinian local, let
+<span class="math inline">\(P=A[T_\alpha\mid\alpha\in\Lambda]\)</span>, and let
+<span class="math inline">\(f_1,\ldots,f_s\in P\)</span>. If their reductions form a regular
+sequence in <span class="math inline">\(k[T_\alpha\mid\alpha\in\Lambda]\)</span>, then
+<span class="math inline">\(P/(f_1,\ldots,f_s)\)</span> is free over <span class="math inline">\(A\)</span>, and
+<span class="math inline">\(f_1,\ldots,f_s\)</span> is Koszul-regular in <span class="math inline">\(P\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0029.009">Lemma 4.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-artinian-lifting-finite-polynomial-sequence]] Scope: Complete generated standalone statement and proof read after source exposure. Finite support produces a finite-variable Noetherian polynomial ring. Residual regularity descends along the faithfully flat free polynomial extension. At primes containing the relations, the Artinian maximal ideal is nilpotent, so the map from A is local, flat, and Noetherian and00MG applies. At other primes the quotient and Koszul homology vanish by the unit-ideal homotopy.00HT/062F/0663 and free remaining-variable extension062H give flatness and positive Koszul vanishing;051G supplies arbitrary-rank freeness. Outcome: Passed in the stated scope. Unit SHA256 a98105bcacd5cc591021370210ce83aac4296e9f99c2686e14c4594b2331b8dc. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; checks/stacks_units/more-algebra/lemma-artinian-lifting-finite-polynomial-sequence.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 4.1] Followed: the residual regular sequence descends to finitely many variables by faithful flatness; the fibrewise criterion at primes containing the ideal; Koszul vanishing at the others; freeness over the Artinian base.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Lemma 4.1] Checked against the printed text of EGA 0_IV (15.1.16) (EGA IV, part 1, p. 18) in the French edition of the EGA, FGA and SGA site: the proposition is the equivalence of four conditions for a local homomorphism of Noetherian local rings and a finite module; the paper uses (c) implies (a) with M = B (B flat over A and the images regular in the closed fibre give a B-regular sequence with A-flat quotients). At the use in Lemma 4.1 the map from the Artinian (hence Noetherian) base to the localized polynomial ring is flat and local, the elements lie in the prime and the residual sequence is regular there: the hypotheses hold. The Stacks project&#x27;s Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MG">00MG</a> (Lemma 10.99.3) is the same local form.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Choose a finite subset <span class="math inline">\(E\subset\Lambda\)</span> containing every
+variable occurring in the <span class="math inline">\(f_i\)</span>, and put <span class="math inline">\(P_0=A[T_\alpha\mid\alpha\in E]\)</span>.
+The extension <span class="math inline">\(k[T_\alpha\mid\alpha\in E]\to k[T_\alpha\mid\alpha\in\Lambda]\)</span>
+is faithfully flat: the larger polynomial algebra is free
+with its monomial basis including <span class="math inline">\(1\)</span>. Consequently the
+successive injectivity maps defining regularity of the
+residual sequence descend to the smaller polynomial ring.
+Its final quotient is nonzero as well.</p>
+<p>The ring <span class="math inline">\(P_0\)</span> is Noetherian. At a prime <span class="math inline">\(\mathfrak q\)</span>
+containing all the <span class="math inline">\(f_i\)</span>, the local map <span class="math inline">\(A\to(P_0)_{\mathfrak q}\)</span>
+is flat and local; every prime of <span class="math inline">\(P_0\)</span> contains
+<span class="math inline">\(\mathfrak mP_0\)</span> because <span class="math inline">\(\mathfrak m\)</span> is nilpotent.
+The residual sequence remains regular at <span class="math inline">\(\mathfrak q\)</span>.
+The fibrewise criterion, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/0/15/#15.1.16">EGA <span class="math inline">\(0_{\mathrm{IV}}\)</span>,15.1.16</a>,
+or Stacks, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00MG">00MG</a>, makes the lifted local sequence
+regular and its quotient flat over <span class="math inline">\(A\)</span>. At a prime not
+containing the ideal <span class="math inline">\((f_1,\ldots,f_s)\)</span>, that quotient
+is zero. Local testing of flatness, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00HT">00HT</a>, therefore
+shows that <span class="math inline">\(P_0/(f_1,\ldots,f_s)\)</span> is <span class="math inline">\(A\)</span>-flat.</p>
+<p>At primes containing the ideal, the positive Koszul
+homology vanishes because a regular sequence is
+Koszul-regular, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?062F">062F</a>. At every other prime the
+sequence generates the unit ideal, so its Koszul homology
+vanishes by the Koszul homotopy, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0663">0663</a>. Thus its
+positive homology vanishes globally. Adjoining the
+remaining variables is a free extension, preserving
+flatness and this Koszul vanishing, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?062H">062H</a>. Finally,
+Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?051G">051G</a> makes the resulting flat <span class="math inline">\(A\)</span>-module free
+(<a href="#bib-EGAIVone">Grothendieck and Dieudonné, 1964</a>; <a href="#bib-Stacks">The Stacks Project Authors, 2026</a>).</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0029.009"><p class="sh"><a class="num" href="#WB-0029.009">Lemma 4.2</a> <span class="ttl">(A triangular algebraic presentation)</span>. <a class="tag" href="../../t/WB-0029.009/index.html" title="permanent address of this statement">WB-0029.009</a></p><div class="st it">
+<p>Every algebraic extension <span class="math inline">\(K/k\)</span> has a presentation
+<span class="math display">\[K=k[T_\alpha\mid\alpha&lt;\lambda]/(P_\alpha\mid\alpha&lt;\lambda)\]</span>
+in which <span class="math inline">\(P_\alpha\)</span> is monic of positive degree in
+<span class="math inline">\(T_\alpha\)</span> and has coefficients in <span class="math inline">\(k[T_\beta\mid\beta&lt;\alpha]\)</span>.
+Every finite subfamily, in increasing order of its indices,
+is a regular sequence in the full polynomial ring.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0029.008">Lemma 4.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 4.2 [E:VOL_III_D_SCHEMES:lemma-transfinite-triangular-field-presentation]] Scope: Complete generated standalone statement and proof read after source exposure. The statement now explicitly names the ordinal. At each step every coefficient of a monic minimal polynomial is represented by finitely many earlier generators. Successor and limit stages use the truncated ambient polynomial ring, with finite support at limits. For a finite selected subfamily, each next relation is monic in a new variable over the preceding quotient; leading coefficients give injectivity over an arbitrary coefficient ring. Each quotient maps to K and remains nonzero. Outcome: Passed in the stated scope. Unit SHA256 6d3a3d55920c9c0ec02349e77a01e8a6a9633246f9805e0e749cc5f494b6bcfd. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; checks/stacks_units/algebra/lemma-transfinite-triangular-field-presentation.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 4.2] Followed: monic minimal polynomials over the fields generated by the earlier generators; every finite subfamily regular because each new equation is monic in a variable the earlier ones do not contain.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Well-order a family <span class="math inline">\((x_\alpha)_{\alpha&lt;\lambda}\)</span> generating
+<span class="math inline">\(K\)</span> over <span class="math inline">\(k\)</span>. Set <span class="math inline">\(K_{&lt;\alpha}=k[x_\beta\mid\beta&lt;\alpha]\)</span>.
+This is a field: each element and its inverse belong to
+the field generated by finitely many of these algebraic
+elements. The element <span class="math inline">\(x_\alpha\)</span> has a monic minimal
+polynomial over <span class="math inline">\(K_{&lt;\alpha}\)</span>. Represent each of its finitely
+many coefficients by a polynomial in finitely many preceding
+generators, and call the resulting polynomial <span class="math inline">\(P_\alpha\)</span>.
+It is monic in <span class="math inline">\(T_\alpha\)</span> and uses no later variable.</p>
+<p>Transfinite induction identifies
+<span class="math display">\[k[T_\beta\mid\beta&lt;\alpha]/(P_\beta\mid\beta&lt;\alpha)
+ \simeq K_{&lt;\alpha}.\]</span>
+At a successor ordinal this is the minimal-polynomial
+presentation. At a limit ordinal it follows by taking the
+union; each polynomial and relation expression has finite
+support. At <span class="math inline">\(\alpha=\lambda\)</span> it gives the asserted
+presentation of <span class="math inline">\(K\)</span>.</p>
+<p>Let <span class="math inline">\(\alpha_1&lt;\cdots&lt;\alpha_s\)</span> be any finite set of
+indices. Before imposing <span class="math inline">\(P_{\alpha_i}\)</span>, none of the
+previously imposed polynomials contains <span class="math inline">\(T_{\alpha_i}\)</span>.
+The quotient is still a polynomial ring in that variable
+over a coefficient ring. Multiplication by a monic
+polynomial in one variable is injective over every
+coefficient ring, by comparison of leading coefficients.
+Each intermediate quotient maps to <span class="math inline">\(K\)</span> and is nonzero.
+Thus the displayed finite subfamily is a regular sequence.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem B.</em>
+Use the presentation in
+Lemma <a class="ref" href="#WB-0029.009">4.2</a>.
+Fix an Artinian base and any family of lifted polynomials
+as in the theorem. For each finite set of indices <span class="math inline">\(E\)</span>,
+the quotient
+<span class="math display">\[Q_E=A[T_\beta\mid\beta&lt;\lambda]/
+                         (\widetilde P_\alpha\mid\alpha\in E)\]</span>
+is free over <span class="math inline">\(A\)</span> by
+Lemma <a class="ref" href="#WB-0029.008">4.1</a>.
+The finite sets are directed by inclusion, and
+<span class="math display">\[\varinjlim_E Q_E
+ =A[T_\beta\mid\beta&lt;\lambda]/
+                         (\widetilde P_\alpha\mid\alpha&lt;\lambda).\]</span>
+The equality holds because every element of the generated
+ideal is a finite sum of multiples of relations. A filtered
+colimit of flat modules is flat, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?05UT">05UT</a>, and a flat
+module over an Artinian local ring is free, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?051G">051G</a>
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>). Neither statement requires finite generation
+of the modules or injectivity of the transition maps.
+This proves both assertions for every chosen family of lifts.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0029.010"><p class="sh"><a class="num" href="#WB-0029.010">Example 4.3</a> <span class="ttl">(A lift involving a later variable)</span>. <a class="tag" href="../../t/WB-0029.010/index.html" title="permanent address of this statement">WB-0029.010</a></p><div class="st">
+<p>Let <span class="math inline">\(k=\mathbf F_p(s)\)</span> and <span class="math inline">\(K=k(\theta)\)</span> with <span class="math inline">\(\theta^p=s\)</span>.
+Use the presentation <span class="math inline">\(K=k[X,Y]/(X^p-s,Y)\)</span> and the base
+<span class="math inline">\(A=k[\epsilon]/(\epsilon^2)\)</span>. Lift its equations to
+<span class="math display">\[X^p-s+\epsilon Y,\qquad Y+\epsilon X^p.\]</span>
+The first lift involves the later variable <span class="math inline">\(Y\)</span>. The second
+equation gives <span class="math inline">\(Y=-\epsilon X^p\)</span>, so substitution in the
+first gives <span class="math inline">\(X^p-s\)</span>, since <span class="math inline">\(\epsilon^2=0\)</span>. The quotient
+is therefore <span class="math inline">\(A[X]/(X^p-s)\)</span>, free on
+<span class="math inline">\(1,X,\ldots,X^{p-1}\)</span>. This is an explicit instance of the
+unrestricted lifting quantifier.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 4.3 [E:VOL_III_D_SCHEMES:example-nontriangular-artinian-field-lift]] Scope: Complete generated standalone statement and proof read after source exposure. The first equation actually involves the later variable. Eliminating Y via the second equation leaves X^p−s because epsilon²=0, so monic division gives the explicit basis. The example works for every prime p and illustrates the arbitrary-lift quantifier without a triangularity restriction upstairs. Outcome: Passed in the stated scope. Unit SHA256 08d5dfe0dd09345c6f0a6221847122ba08026d1e686a5a664bc1b2ea6693aee4. Source SHA256 efc611c0493b393a72d55a04211ced9497fce27933b36d7aa9938fc2228cbb24. The ten-unit standalone harness built cleanly. This is not a blind reconstruction, numerical computation, human review or formal verification by the integrator. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper09_units_and_identity_review.md ; checks/stacks_units/algebra/example-nontriangular-artinian-field-lift.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 4.3] Checked by substitution: the second lifted equation gives Y = -epsilon X^p, and the first reduces to X^p - s.</li></ul></details></article>
+<h2 id="s-5"><span class="n">5</span> Exact scope of the two conclusions</h2>
+<p>Theorem A proves the pro-object assertion written on
+scan 061 for every ideal of the Noetherian local source.
+Its proof needs no finite flat dimension, no finite
+residue-field extension, and no finite generation of <span class="math inline">\(M\)</span>
+over <span class="math inline">\(A\)</span>. It does use finiteness over the Noetherian target.
+The example in §3 shows why its conclusion is formulated
+in the pro-category.
+The direct vanishing proof answers the request at the end
+of scan 065. The target-adic Tor and Ext comparison earlier
+on that page, used there to discuss formal projectivity,
+is a different assertion and is not deduced here merely
+by changing the ideal in Theorem A.</p>
+<p>Theorem B proves existence of a suitable presentation.
+Its regularity property is a property of that chosen
+presentation, and no triangularity condition is imposed
+after lifting. The Artinian hypothesis is used through
+nilpotence of the maximal ideal in the finite lifting
+criterion and through the known flat-to-free theorem.
+The argument addresses the algebraic-extension question
+itself; it does not assert a classification or uniqueness
+of the lifted algebras. The separate depth and
+regular-sequence equivalences discussed later in the
+letter require their own hypotheses and proofs.</p>
+<h2 id="s-method-and-records">Method and records</h2>
+<p>This paper is AI-produced by GPT-6 Astra (OpenAI), ChatGPT
+Pro mode, on 29 November 2026. The known sources are cited at
+the exact statements used, and the deductions above are
+proved in the text. Both main theorems were independently
+reconstructed from their statements by the same model:
+the first by Koszul complexes and Artin–Rees, the second
+by a finite nilpotent filtration of the lifted Koszul complex.
+These are mathematical checks, not formal verification.
+Supporting records are available through
+<a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench" class="uri">https://github.com/KokunoYumeto/schemes-and-moduli-workbench</a>; the permanent record address is
+<a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. Our text is dedicated to the public
+domain under CC0 1.0. The cited authors retain their
+own rights. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page; the citation of EGA was checked against the French edition of the EGA, FGA and SGA site
+<a href="https://kokunoyumeto.github.io/ega-fga-sga/" class="uri">https://kokunoyumeto.github.io/ega-fga-sga/</a>.
+No human has checked the paper.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-CortinasHaesemeyerWeibel2009"><span class="lab">[Cortiñas et al., 2009]</span>Guillermo Cortiñas, Christian Haesemeyer, and Charles A. Weibel.
+Infinitesimal cohomology and the Chern character to negative cyclic
+homology.
+<em>Mathematische Annalen</em>, 344 (4): 891–922,
+2009.
+<a href="https://doi.org/10.1007/s00208-009-0333-9">doi:10.1007/s00208-009-0333-9</a>.
+URL <a href="https://arxiv.org/abs/math/0703133" class="uri">https://arxiv.org/abs/math/0703133</a>.
+Section 2, p. 897, opening paragraph before Lemma 2.1.</li><li id="bib-Deligne1966"><span class="lab">[Deligne, 1966]</span>Pierre Deligne.
+Letter to Alexander Grothendieck, 17 October 1966, 1966.
+URL <a href="https://grothendieck.umontpellier.fr/23.pdf" class="uri">https://grothendieck.umontpellier.fr/23.pdf</a>.
+Montpellier archive, cote 23, scans 060–063 and 065; archive footer
+pages 59–62 and 64.</li><li id="bib-EGAIVone"><span class="lab">[Grothendieck and Dieudonné, 1964]</span>Alexander Grothendieck and Jean Dieudonné.
+Éléments de géométrie algébrique, IV: Étude
+locale des schémas et des morphismes de schémas, première partie.
+<em>Publications Mathématiques de l’IHÉS</em>, 20:
+5–259, 1964.
+URL <a href="https://www.numdam.org/item/PMIHES_1964__20__5_0/" class="uri">https://www.numdam.org/item/PMIHES_1964__20__5_0/</a>.
+Chapter 0, Proposition 15.1.16.</li><li id="bib-NassehSatherWagstaff2015"><span class="lab">[Nasseh and Sather-Wagstaff, 2015]</span>Saeed Nasseh and Sean Sather-Wagstaff.
+Cohen factorizations: Weak functoriality and applications.
+<em>Journal of Pure and Applied Algebra</em>, 219
+(3): 622–645, 2015.
+<a href="https://doi.org/10.1016/j.jpaa.2014.05.017">doi:10.1016/j.jpaa.2014.05.017</a>.
+URL <a href="https://arxiv.org/abs/1205.2119" class="uri">https://arxiv.org/abs/1205.2119</a>.
+Definitions 2.1, 2.3, 2.5 and Fact 2.6(a), p. 625; original arXiv v3
+TeX also consulted.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors.
+The Stacks project, 2026.
+URL <a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

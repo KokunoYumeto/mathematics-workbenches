@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algebraic natural bundles and the finite-jet question in Grothendieck&#x27;s archive | Mathematics workbenches</title><meta name="description" content="Unsigned notes in the Grothendieck archive ask which natural constructions on smooth schemes arise from actions on truncated coordinate algebras. We answer a precise fixed-order version over an arbitrary base: equality of pointed jets, tested over every parameter scheme, characterizes the associated"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "OO": "\\mathcal O", "Aff": "\\mathbf A", "PP": "\\mathbf P", "GL": "\\operatorname{GL}", "Spec": "\\operatorname{Spec}", "Spf": "\\operatorname{Spf}", "Aut": "\\underline{\\operatorname{Aut}}", "Isom": "\\underline{\\operatorname{Isom}}", "FF": "\\mathcal F", "BB": "\\mathcal B"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0034</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Algebraic natural bundles and the finite-jet question
+in Grothendieck’s archive</h1><p class="sub">Cohomology and motives IV: schemes, XIII</p><p class="meta">WB-0034 · <a href="https://hexagonmath.org/2611.01483">hexagon:2611.01483</a>, version 2 · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0034/v2">source, checks and records</a> · 30 November 2026; version~2, 2 December 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Unsigned notes in the Grothendieck archive ask which natural constructions
+on smooth schemes arise from actions on truncated coordinate algebras.
+We answer a precise fixed-order version over an arbitrary base: equality
+of pointed jets, tested over every parameter scheme, characterizes the
+associated bundles for the augmented coordinate group. The same argument
+works in any fibred category with effective Zariski descent. For affine
+values of finite type, an additional extension to formal disks gives a
+finite order locally on the base, and one common order on a quasi-compact
+base. Explicit examples explain the roles of augmentation, effective
+descent, finite type and global boundedness. The classical smooth classification of Kolář, Michor and
+Slovák, the holomorphic classification of Navarro, Navarro and
+Tejero Prieto, and Frenkel’s formal-coordinate construction are
+credited separately from this arbitrary-base formulation.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The coordinate-frame question</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Coordinate groups and principal parts</a></li><li><a href="#s-4"><span class="n">4</span> Recovering the action and the bundle</a></li><li><a href="#s-5"><span class="n">5</span> Why formal locality can force finite order</a></li><li><a href="#s-6"><span class="n">6</span> The hypotheses in small examples</a></li><li><a href="#s-7"><span class="n">7</span> Scope of the answer</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0034.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 22 checks: 2 computation or formal certificate, 8 targeted proof check, 8 used and rechecked in this run, 4 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: All354lines geometry_F.tex, beginning22:44:17UTC; source SHA f777198a0f16ab5fb2a52769cf20bdf4e2ef8bc223aac771fddfb001ecd671dd Original recorded event type: full-source-proof-reading. Imported actual source-auditor event; no independent reproof or new integrator execution is inferred. Outcome: Source-aware fixed-order/action/descent/formal-locality proof review complete; precise known-input retrieval still ongoing. No blind proof opened. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_SOURCE_CREDIT_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Pinned Stacks0H8Z,0H90,0H93,054L,023E,0245 complete supplied units and proofs; locators in audit Original recorded event type: primary-source-opening. Imported actual source-auditor event; no independent reproof or new integrator execution is inferred. Outcome: Exact base-change/diagonal/coordinate/descent inputs opened; omitted proof details not described as supplied. 0H93 has isolated undefined Rprime in ideal definition. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_SOURCE_CREDIT_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Pinned0H94 complete statement/proof and official page; original source cached outside deliverables, fetched22:48:37UTC Original recorded event type: candidate-source-erratum. Imported actual source-auditor event; no independent reproof or new integrator execution is inferred. Outcome: Wrong module tensor base refuted at order0 by R=k,S=Sprime=k[x],M=S; proof has related subscripts. Separate parent adjudication required; no central mutation. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_CANDIDATE_ERRATUM_0H94.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Pinned0H93 complete statement/proof and official page Original recorded event type: candidate-source-typography. Imported actual source-auditor event; no independent reproof or new integrator execution is inferred. Outcome: Undefined Rprime in second diagonal ideal definition should be R. Displayed isomorphism and argument are valid; exact source/hash preserved separately. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_CANDIDATE_ERRATUM_0H94.md.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-augmentation; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: geometry_augmented_check.py complete read and fresh run22:49:19UTC, receipt saved Original recorded event type: actual-computation-rerun. Imported actual source-auditor event; no independent reproof or new integrator execution is inferred. Outcome: PASS: four algebra automorphisms, two actions, all24 bijections; no equivariant bijection. Finite certificate only. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_SOURCE_CREDIT_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: EGA IV16.1.1–5,16.3.1–2,16.3.7 attached French transcription; original printed pp14–15 actually viewed; event recorded 2026-11-29T23:08:04.238794+00:00 Original recorded event type: primary-source-full-unit-reading. Imported actual source-auditor event; no independent reproof or new integrator execution is inferred. Outcome: Arbitrary-prescheme augmented principal parts and locality cover the nonseparated case. No globally closed diagonal assumed. Original PDF SHA b4277fb99c6edf8feec5b01f54368e4b8521bcd52871316c0edf6ff4ae69389e. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_SOURCE_CREDIT_AUDIT.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Pinned Stacks0H1D and0G3S/0G3T complete statements and supplied proofs; event recorded 2026-11-29T23:08:04.238794+00:00 Original recorded event type: primary-source-full-unit-reading. Imported actual source-auditor event; no independent reproof or new integrator execution is inferred. Outcome: Formally étale infinitesimal-neighborhood invariance and universal sheaf of principal parts verified at the stated scopes; scheme-algebra identification supplied separately. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_SOURCE_CREDIT_AUDIT.md.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-augmentation; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Fresh original pair-encoding implementation after source exposure; actual run23:01:47.696015–23:01:47.712259UTC; event recorded 2026-11-29T23:08:04.238794+00:00 Original recorded event type: independent-implementation-execution. Imported actual source-auditor event; no independent reproof or new integrator execution is inferred. Outcome: PASS: orbit partitions2+2 versus1+1+2, kernel sizes1 versus2, all24 bijections fail. Script and JSON hashes preserved; not a blind proof claim. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_SOURCE_CREDIT_AUDIT.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: EGA IV16.1.2 continuation, printedp6 physical5, original image actually viewed and transcription compared; event recorded 2026-11-29T23:08:04.238794+00:00 Original recorded event type: candidate-printed-source-erratum. Imported actual source-auditor event; no independent reproof or new integrator execution is inferred. Outcome: Transition-kernel subscript/exponent description is inconsistent; corrected formula and n=m=1 identity check preserved. No effect on paper input; no central edit. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_CANDIDATE_EGA_16_1_2.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Every679 TeX lines and28 Bib lines,23:08:24–23:10:21UTC; stable TeX9ebb05606e3ea1888dfaf5e3cd2130f48b39e98e42a95e8d9541dea6b39e32ae Original recorded event type: full-expert-manuscript-reading. Source-aware review; earlier findings and actual textual/PDF-reading scope are preserved. Outcome: Two repairs requested: positive/dimension-one hypothesis for unbounded-order example; explicit left-coaction or inverse-right-action tensor convention. Complete source-aware review, no blind proof exposure. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Every717 TeX lines and full Bib,23:12:17–23:12:56UTC; TeX9d88b82d327fc7eafb2f23aa04ae2dbada76dcb7cdcca7f0910a58fb30564f00; Bib760b629e49f8dce35638287f5aff767101614f039258d306594887b3c003841a Original recorded event type: full-expert-revised-manuscript-reading. Source-aware review; earlier findings and actual textual/PDF-reading scope are preserved. Outcome: PASS all11 units and proofs. Both earlier repairs consistent; new EGA transition correction and holomorphic attribution checked; zero cases/nonseparated base/finite type/coaction/descent scopes correct. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: All543 extracted lines of10-page PDFf5db312631d3808a623d0d37fc45531949a34082ad43cc7cb9a038091b795965,23:13:52–23:15:50UTC, four untruncated chunks Original recorded event type: full-newcomer-pdf-text-reading. Source-aware review; earlier findings and actual textual/PDF-reading scope are preserved. Outcome: PASS with pronoun repair: clarify that the image b+at has square zero. Optional inverse-principal-parts description of formal completion. Whole references and disclosure included. No page-image inspection claimed. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-augmentation; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete amended Example6.1 statement/proof at candidate67ea5c51711909bda24cac968686f46590a3f7697e6d969a50b3bfc4bb6e82e7, after23:23:32UTC Original recorded event type: final-targeted-convention-check. Source-aware review; earlier findings and actual textual/PDF-reading scope are preserved. Outcome: PASS: image b+at square-zero wording; inverse affine actions compose under algebra composition, restrict equally to augmented subgroup and retain alpha2 obstruction; literal frame extension-of-group proof is valid. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Final source deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13 and Bib760b629e49f8dce35638287f5aff767101614f039258d306594887b3c003841a; final phrase reread23:24:51UTC Original recorded event type: final-targeted-manuscript-confirmation. Source-aware review; earlier findings and actual textual/PDF-reading scope are preserved. Outcome: PASS: formal completion encoded by inverse system of principal-parts algebras; abstract/closing distinguish source-aware review, statement-only reconstruction and later audit. Blind-record status supplied by parent; blind files not opened by this auditor. No remaining correction; no claim of final page inspection. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-fixed; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete source statement and substantive clauses compared with the final target; source-aware identity comparison, not a historical or blind proof promotion. Outcome: Full scheme-valued category equivalence for every scheme S and d,n&gt;=0, including morphisms, zero-order and dimension-zero clauses. Values are affine finitely presented; locality is equality after every test-scheme base change, not only geometric points. The archived full subcategory C is more general than the full smooth category used in this precise formulation. Target-exact comparison is source-aware and uses the complete current manuscript; no blind reconstruction claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-augmentation; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete source statement and substantive clauses compared with the final target; source-aware identity comparison, not a historical or blind proof promotion. Outcome: The two actions of H=Aut(F2[t]/t^2), v-&gt;av+b and v-&gt;av, agree on the augmented Gm subgroup and give isomorphic associated natural bundles, but are not H-equivariantly isomorphic. All nilpotent test rings matter. The old sixteen-element computation is historical, not a current execution. Target-exact comparison is source-aware and uses the complete current manuscript; no blind reconstruction claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-categorical; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete source statement and substantive clauses compared with the final target; source-aware identity comparison, not a historical or blind proof promotion. Outcome: Arbitrary category fibred in categories with effective Zariski descent for objects and morphisms. There is no affine, finite-type or finite-presentation restriction on its objects. Morphism descent is part of full faithfulness. The same full smooth source category and all test-scheme locality are required. Target-exact comparison is source-aware and uses the complete current manuscript; no blind reconstruction claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA23:geo-F-descent; earlier records of a run of ours, unpublished: the research run&#x27;s statement that this paper completes]] Scope: Complete source statement and substantive clauses compared with the final target; source-aware identity comparison, not a historical or blind proof promotion. Outcome: The fibred category of schemes isomorphic over T to A1_T is not closed under the relevant descent: the first-frame Gm character produces the cotangent line O(-2) over P1_Q. Its total space cannot be the trivial A1-bundle, by the normal bundle of a section. This is a precise failure of an arbitrary fibred target, not a failure of effective descent in all schemes. Target-exact comparison is source-aware and uses the complete current manuscript; no blind reconstruction claim. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (1,980 works): nothing on natural bundles, jet groups or principal parts.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [the paper as a whole: its EGA citations] Citation check against the source. Checked against our diplomatic transcription of EGA IV_4 and the corrected French edition. The transition paragraph after Definition 16.1.2 (definition p. 5, formula p. 6) prints the kernel of O_{Y^(m)} -&gt; O_{Y^(n)} as the power (I_f/I_f^{n+1})^m: the misprint is real and is in no printed erratum (no entry for section 16.1 in list 3, and no later list); the kernel is (I_f/I_f^{m+1})^{n+1} = I_f^{n+1}/I_f^{m+1}, and the paper&#x27;s n = m = 1 test is right. Our corrected French edition already prints the right power, without a note (sentence added to the text). EGA IV 16.3.1, 16.3.2 (p. 14) and 16.3.7 (p. 15) as cited: P^n_{X/S} is the n-th normal invariant of the diagonal, an immersion for every morphism (I, 5.3.9), so no separatedness is needed.</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting version 2: [the paper as a whole: the comparison in Remark 1.1] Citation check against the source. Opened on 1 December 2026: Katsylo and Timashev, arXiv:math/0607074, Section 1. The papers of 1977 and 1979 were not opened; they are cited through the book of Kolář, Michor and Slovák.</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting version 2: [the paper as a whole: the statements] Citation check against the source. The statements of version 2 compared with those of version 1 by program: the same eleven statements and the same proofs; the only words that differ are the added sentences in Remark 1.1.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The coordinate-frame question</h2>
+<p>This thirteenth paper of <em>Cohomology and motives IV: schemes</em>
+follows the projective constructions of Paper XII with a local question:
+when does a geometric construction depend on only finitely many
+coefficients of a change of coordinates? Unsigned notes in the
+Grothendieck archive, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c23">cote 23</a>, scans 040–041, propose twisting an object
+by the principal bundle of truncated coordinates and ask for the image
+of that construction (<a href="#bib-ArchiveNaturalBundles">Montpellier Grothendieck Archive, n.d.</a>). The question concerns
+a specified order. The leaves make no assertion that every cartesian
+construction has some finite order.</p>
+<p>The fixed-order answer makes a classification problem concrete: a
+construction on all smooth schemes can be recovered from one fibre and
+one algebraic group action. Over a nonreduced parameter scheme, equality
+on geometric points is insufficient for this purpose. The locality
+condition below requires equality of morphisms over the entire parameter
+scheme. A second issue is whether a finite order exists at all. We give
+a sufficient algebraic hypothesis and examples separating it from the
+fixed-order classification.</p>
+<h3 id="s-conventions-and-locality">Conventions and locality</h3>
+<p>Fix a scheme <span class="math inline">\(S\)</span> and an integer <span class="math inline">\(d\geq0\)</span>. All schemes and morphisms
+below are over <span class="math inline">\(S\)</span> when appropriate. For <span class="math inline">\(n\geq0\)</span>, set
+<span class="math display">\[R_{d,n}=\OO_S[t_1,\ldots,t_d]/(t_1,\ldots,t_d)^{n+1},
+ \qquad G_n=\Aut_{\mathrm{aug},\OO_S}(R_{d,n}).\]</span>
+The augmentation sends every <span class="math inline">\(t_i\)</span> to zero; multiplication in <span class="math inline">\(G_n\)</span> is
+composition of algebra automorphisms. Thus <span class="math inline">\(G_n\)</span> is trivial if <span class="math inline">\(d=0\)</span>
+or <span class="math inline">\(n=0\)</span>. For a smooth morphism <span class="math inline">\(X\to T\)</span> of pure relative dimension <span class="math inline">\(d\)</span>,
+write <span class="math inline">\(P^n_{X/T}\)</span> for the augmented algebra of the <span class="math inline">\(n\)</span>th infinitesimal
+neighborhood of the diagonal, over <span class="math inline">\(X\)</span> by the first projection. It is
+defined on affine charts by the diagonal ideal and glued under open
+restriction. This definition applies to nonseparated <span class="math inline">\(X/T\)</span>, as in
+<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/IV/16/#16.3.1">EGA IV, 16.3.1</a>–<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/IV/16/#16.3.2">16.3.2</a> and <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/IV/16/#16.3.7">16.3.7</a> (<a href="#bib-EGAIVfour">Grothendieck and Dieudonné, 1967</a>).
+The coordinate-frame bundle is
+<span class="anchor" id="eq-1"></span><span class="math display">\[\FF_n(X/T)=\Isom_{\mathrm{aug},\OO_X}
+       (R_{d,n}\otimes_{\OO_S}\OO_X,P^n_{X/T}).\tag{1}\]</span>
+It has the right action <span class="math inline">\(p\cdot g=p\circ g\)</span>.</p>
+<p>A <em>natural bundle</em> <span class="math inline">\(\BB\)</span> assigns an <span class="math inline">\(X\)</span>-scheme <span class="math inline">\(\BB_{X/T}\)</span> to
+every such <span class="math inline">\(X/T\)</span>, with cartesian comparison isomorphisms for all
+étale <span class="math inline">\(T\)</span>-maps in <span class="math inline">\(X\)</span> and all changes of base <span class="math inline">\(T'\to T\)</span>.
+They satisfy the identity, composition and interchange laws. A morphism
+of natural bundles is a family of <span class="math inline">\(X\)</span>-morphisms compatible with these
+comparisons. Affineness and finiteness conditions will be stated
+explicitly. For an étale map <span class="math inline">\(f:X\to Y\)</span>, our comparison direction is
+<span class="math display">\[c_f:f^*\BB_{Y/T}\xrightarrow{\ \sim\ }\BB_{X/T}.\]</span></p>
+<p>Call <span class="math inline">\(\BB\)</span> <em><span class="math inline">\(n\)</span>-local at pointed germs</em> if the following holds
+over every <span class="math inline">\(T/S\)</span>. Let <span class="math inline">\(x:T\to X\)</span> and <span class="math inline">\(y:T\to Y\)</span> be sections. For two
+étale maps <span class="math inline">\(f,g\)</span> from a common open neighborhood of <span class="math inline">\(x\)</span> to <span class="math inline">\(Y\)</span>,
+with <span class="math inline">\(fx=gx=y\)</span>, equality on the <span class="math inline">\(n\)</span>th infinitesimal neighborhoods of
+the sections implies equality
+<span class="math display">\[x^*c_f=x^*c_g:y^*\BB_{Y/T}\longrightarrow x^*\BB_{X/T}.\]</span>
+This is equality of <span class="math inline">\(T\)</span>-morphisms. The requirement includes every base
+change, and restriction to a smaller common neighborhood is allowed.</p>
+<article class="stmt maintheorem" id="WB-0034.001"><p class="sh"><a class="num" href="#WB-0034.001">Theorem A</a> <span class="ttl">(Classification at a fixed order)</span>. <a class="tag" href="../../t/WB-0034.001/index.html" title="permanent address of this statement">WB-0034.001</a></p><div class="st it">
+<p>For every scheme <span class="math inline">\(S\)</span> and <span class="math inline">\(d,n\geq0\)</span>, the assignment
+<span class="math display">\[(\xi,\rho:G_n\times_S\xi\to\xi)
+ \longmapsto
+ \bigl\{\FF_n(X/T)\times^{G_n}\xi_T\bigr\}_{X/T}\]</span>
+is an equivalence between affine finitely presented <span class="math inline">\(S\)</span>-schemes with
+algebraic left <span class="math inline">\(G_n\)</span>-action and <span class="math inline">\(n\)</span>-local natural bundles with affine
+finitely presented values. Equivariant maps correspond to natural
+transformations. The associated bundle uses
+<span class="math inline">\((pg,v)\sim(p,gv)\)</span>, and the inverse recovers
+<span class="math inline">\(\xi=0^*\BB_{\Aff^d_S/S}\)</span>.
+For <span class="math inline">\(n=0\)</span> these bundles are precisely pullbacks of <span class="math inline">\(S\)</span>-schemes.
+For <span class="math inline">\(d=0\)</span> every natural bundle has order zero.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 4 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-fixed-order-natural-bundles]] Scope: Complete generated native unit read source-aware, not blind. Read the full expanded all-test-scheme locality definition, all base and dimension/order hypotheses, universal translation trivialization, algebra/geometric composition reversal, centered-overlap comparison, zero cases and complete morphism equivalence. No Zariski inverse to an etale chart is used. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA 59c4c6604465938200b4dfbf1e7447b65598637a6fec6d71a82ceac9b227ffd4; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/theorem-fixed-order-natural-bundles.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Theorem A [E:VOL_III_D_SCHEMES:theorem-fixed-order-natural-bundles]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem A [E:VOL_III_D_SCHEMES:theorem-fixed-order-natural-bundles]] Scope: Actual parent inspection of all ten final raster pages. Pages 1,2,4,5,6 were actually viewed before the last wording correction and are byte-identical to the final rasters. Final page 3 and pages 7–10 were actually viewed on 29 November 2026 at 23:28–23:30 UTC. A truncated earlier tool output of pages 3,7,8 was excluded and those images were subsequently displayed successfully. Outcome: PASS: ten final pages actually viewed by the parent. The integrator did not claim a separate visual inspection. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md ; checks/records/VOL_III_D_SCHEMES_13_publication_gate.json.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/jets_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-fixed-order-natural-bundles]] Scope: Original statement-only reconstruction sealed 23:09:13.539669 UTC before external source or other-worker proof exposure. Covers main A/B/C, including finite-type local/global order, and the four counterexample mechanisms. Partial preservation is not counted as another proof; known comparison and later EGA transition correction are excluded. Outcome: PASS at the listed scopes, as recorded in the immutable reconstruction and self-audit and read in full by the parent. Same-model independent reconstruction, not human review, different-model verification, or a second integrator reproof. Record: the run&#x27;s checks/records/jets_blind/VOL_III_D_SCHEMES_13_original_reconstruction.md ; checks/records/jets_blind/VOL_III_D_SCHEMES_13_original_seal.json.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/jets_blind: [Theorem A [E:VOL_III_D_SCHEMES:theorem-fixed-order-natural-bundles]] Scope: Post-preservation self-audit sealed 23:21:31.911420 UTC. Standard Stacks proofs 01KH,01TO,054L,02HF were opened after the original seal; no target manuscript, source-return proof or other-worker proof was exposed. This is a source-assisted self-audit, not a second blind proof. Outcome: PASS on the listed theorem/example scopes, with conventions, nonseparated principal parts, descent and finite-type strengthening checked. The original proof remained immutable; optional additional unprinted examples are not counted as printed results. Record: the run&#x27;s checks/records/jets_blind/VOL_III_D_SCHEMES_13_independent_self_audit.md ; checks/records/jets_blind/VOL_III_D_SCHEMES_13_post_seal_source_exposure.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Followed: the translation trivialization over the parameter scheme of affine space; the action from the universal polynomial representative, well defined by n-locality and a left action by the cartesian composition law c_(g o f) = c_f o f^* c_g pulled back to zero; the centered-overlap transition theta_v = theta_u o rho(g, -) with no Zariski inverse of an etale chart; the cases n = 0 and d = 0; morphisms.</li></ul></details></article>
+<p>The categorical version identifies the exact descent requirement in
+the archive’s more general target. A category fibred in categories
+<span class="math inline">\(\Phi\to\mathrm{Sch}/S\)</span> has <em>effective Zariski descent</em> if objects
+with isomorphism-valued descent data glue, and morphisms between them
+glue uniquely. Coherent identifications of iterated pullbacks are
+understood.</p>
+<article class="stmt maintheorem" id="WB-0034.002"><p class="sh"><a class="num" href="#WB-0034.002">Theorem B</a> <span class="ttl">(The fibred-category formulation)</span>. <a class="tag" href="../../t/WB-0034.002/index.html" title="permanent address of this statement">WB-0034.002</a></p><div class="st it">
+<p>Let <span class="math inline">\(\Phi\)</span> have effective Zariski descent for objects and morphisms.
+Replace scheme values by cartesian assignments
+<span class="math inline">\(\BB_{X/T}\in\Phi(X)\)</span> and interpret pointed <span class="math inline">\(n\)</span>-locality as equality
+of comparison morphisms in <span class="math inline">\(\Phi(T)\)</span>. Then the same construction is
+an equivalence between <span class="math inline">\(G_n\)</span>-equivariant objects of <span class="math inline">\(\Phi(S)\)</span> and
+<span class="math inline">\(n\)</span>-local assignments. An action is an automorphism of the pullback
+of an object over <span class="math inline">\(G_n\)</span>, satisfying the identity and multiplication
+laws. No finiteness or affineness assumption on these objects is needed.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-categorical-natural-bundles]] Scope: Complete generated native unit read source-aware, not blind. Read the full category-valued declaration and proof, with effective object and morphism descent, the concrete frame-transition gluing construction and explicit reference to the fixed-order inverse argument. No affine, finite-type or finite-presentation condition was added to categorical objects. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA 5962be914ba0ab46fca5083b0532020482d17aadc9ec547176fc101996658df0; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/theorem-categorical-natural-bundles.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Theorem B [E:VOL_III_D_SCHEMES:theorem-categorical-natural-bundles]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B] Followed: the same steps use only pullbacks, cartesian isomorphisms and equalities of morphisms, so effective descent for objects and morphisms suffices.</li></ul></details></article>
+<p>For the finite-order question, put <span class="math inline">\(G_\infty=\varprojlim_nG_n\)</span>.
+A natural bundle is <em>formally local</em> if it extends, compatibly
+with base change, to the groupoids of pointed formal <span class="math inline">\(d\)</span>-disks over
+every <span class="math inline">\(T/S\)</span>, with all continuous augmented isomorphisms. These disks
+are Zariski locally isomorphic to
+<span class="math inline">\(\Spf\OO_T[[t_1,\ldots,t_d]]\)</span>. Its value on the formal completion of
+<span class="math inline">\(X\times_T X\)</span> along the diagonal, considered over <span class="math inline">\(X\)</span>, must be
+<span class="math inline">\(\BB_{X/T}\)</span>, with the specified naturality comparisons. This completion
+is encoded by the inverse system of augmented principal-parts algebras. This is
+additional data and a hypothesis, not a consequence of the definition
+of a natural bundle.</p>
+<article class="stmt maintheorem" id="WB-0034.003"><p class="sh"><a class="num" href="#WB-0034.003">Theorem C</a> <span class="ttl">(Finite order from algebraic formal locality)</span>. <a class="tag" href="../../t/WB-0034.003/index.html" title="permanent address of this statement">WB-0034.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(\BB\)</span> be formally local, with affine values of finite type over
+their parameter bases. There is an open cover of <span class="math inline">\(S\)</span> on each member
+of which <span class="math inline">\(\BB\)</span> is associated to a finite coordinate-frame bundle.
+If <span class="math inline">\(S\)</span> is quasi-compact, one integer <span class="math inline">\(n\)</span> works over all of <span class="math inline">\(S\)</span> and
+after every base change. The assertion also holds for finite locally
+free module values with linear actions.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem C [E:VOL_III_D_SCHEMES:theorem-formal-locality-finite-order]] Scope: Complete generated native unit read source-aware, not blind. Read the full formal-disk definition with the local principal-parts completion, finite-type value hypothesis, universal action, affine/module descent and finite-stage lemma. Local order over every base and common order over a quasi-compact base remain distinct; no quasi-separatedness or automatic formal locality is inserted. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA 260ae6360a3f96fedaab8047ee4cd0ccc005abd906b0101f7b88a82e8fece173; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/theorem-formal-locality-finite-order.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Theorem C [E:VOL_III_D_SCHEMES:theorem-formal-locality-finite-order]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem C] Followed: the formal-disk functor gives a G_infinity-action on the standard fibre; Lemma 5.1 factors it through a finite G_n locally (globally on a quasi-compact base); the formal-coordinate torsor then acts through its truncations.</li></ul></details></article>
+<p>Finite presentation is therefore more than is needed for Theorem C.
+The examples in §6 show that arbitrary affine values may have
+infinite order, and that even finitely presented values on a
+non-quasi-compact base need not have a common order.</p>
+<h3 id="s-credit-and-context">Credit and context</h3>
+<p>The archive supplies the coordinate-frame construction and its
+fixed-order essential-image question. Scan 040 already gives principal
+parts as augmented algebras; the augmentation must also be specified
+in the automorphism group. The reconstruction on scan 041 is cancelled.
+The leaves allow a full fibred subcategory of smooth schemes, usually
+the whole category. Our theorems concern the whole category used in
+the definitions, which contains affine space, translations and all
+relative coordinate charts. The working hand of these unsigned
+leaves is not identified.</p>
+<article class="stmt remark" id="WB-0034.004"><p class="sh"><a class="num" href="#WB-0034.004">Remark 1.1</a> <span class="ttl">(The classical smooth comparison)</span>. <a class="tag" href="../../t/WB-0034.004/index.html" title="permanent address of this statement">WB-0034.004</a></p><div class="st">
+<p>For smooth manifolds of fixed dimension, natural bundles with
+finite-dimensional smooth fibres satisfy locality on open sets and
+smooth regularity in parameter families. At a fixed finite order they
+correspond to smooth actions of the corresponding jet group, and
+natural transformations correspond to equivariant maps
+(<a href="#bib-KMS1993">Kolář et al., 1993</a>, §§14.1–14.6 and Theorem 14.12, pp. 138–143).
+The vector-bundle case is §14.8. The same source attributes the
+automatic finite-order theory to Palais–Terng and Epstein–Thurston
+(<a href="#bib-PalaisTerng1977">Palais and Terng, 1977</a>; <a href="#bib-EpsteinThurston1979">Epstein and Thurston, 1979</a>). An algebraic treatment over
+smooth real or complex manifolds is due to <a href="#bib-KatsyloTimashev2008">Katsylo and Timashev (2008, §1)</a>:
+there a natural bundle is by definition associated to the coframe bundle of
+some finite order, whose group is the automorphism group of a truncated
+polynomial algebra, and the subject is the classification of the algebraic
+natural operations between such bundles, not the recognition of the bundles
+themselves.
+These smooth statements use a different category and do not assert
+formal locality or finite order for arbitrary scheme-valued
+assignments. Theorems A–B give the algebraic fixed-order formulation;
+Theorem C has the explicit additional formal-locality hypothesis.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Remark 1.1 [E:VOL_III_D_SCHEMES:remark-smooth-natural-bundle-comparison]] Scope: Complete generated native unit read source-aware, not blind. Read the complete known comparison with its expanded KMS14.1 regularity/locality/base-projection convention and14.6/14.8/14.12 conclusions. The full cached primary sections and supplied proofs were also read. No original Palais-Terng/Epstein proof access or algebraic automatic-order implication is claimed. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA 2545b1534fcc9f94339b30eb09cbd42ad08236bd3e9f5b588c68f1d4fe47b41d; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/remark-smooth-natural-bundle-comparison.tex.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Remark 1.1 [E:VOL_III_D_SCHEMES:remark-smooth-natural-bundle-comparison]] Scope: Complete printed known statement and primary source at exact locators; no general reproof Original recorded event type: source-comparison. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li></ul></details></article>
+<p>Navarro, Navarro and Tejero Prieto give the holomorphic fixed-order
+classification in Theorem 1.6 and its equivalence with the functorial
+formulation in Proposition 1.11 (<a href="#bib-NavarroNavarroTejero2018">Navarro et al., 2018</a>).
+Their holomorphic regularity condition controls parameter families.
+The corresponding role here is played by algebraic comparisons over
+every parameter scheme, including nonreduced ones. Their classification
+and the smooth one are known inputs for comparison, not statements
+reproved in this paper.</p>
+<p>Formal-coordinate torsors and associated vector bundles are classical
+in algebraic geometry as well. Frenkel constructs them on smooth
+complex curves in §4.2 and discusses their higher-dimensional version
+in §6.1 (<a href="#bib-Frenkel2001">Frenkel, 2001</a>). That construction is the relevant
+formal-geometric context; it does not supply the arbitrary-base
+equivalence for the general targets of Theorem B. The proof below
+uses the known étale-coordinate, principal-parts and affine-descent
+theorems at their exact scope (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?054L">054L</a>, 0H8Z, 0H90, 0H93,
+023E and 0245). It spells out the parameter-dependent
+comparison and the coefficient argument needed for these formulations.
+No priority claim is made.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The central difficulty in recovering the group action is to obtain an
+algebraic morphism, with its laws over every base, from a rule on smooth
+schemes. Translation by the universal point trivializes the value on
+affine space as a whole scheme. A universal truncated coordinate
+change is a polynomial map that is étale near the zero section.
+Applying the natural bundle there gives the action. Pointed locality
+identifies different representatives and proves the group law over
+<span class="math inline">\(G_n\times_SG_n\)</span>.</p>
+<p>An étale chart need not have an inverse on a Zariski neighborhood.
+On overlaps we instead center both coordinate systems at their universal
+point and compare two maps on the same pointed neighborhood. Their jets
+agree, so locality gives the required equality. Effective descent then
+glues the fibre models. The same steps use only pullbacks and descent,
+which explains Theorem B and the necessity of its target hypothesis.</p>
+<p>Formal locality supplies an action of <span class="math inline">\(G_\infty\)</span>. For an affine fibre
+of finite type, the images of finitely many algebra generators involve
+only finitely many coordinate coefficients. The coefficient-ring
+inclusions are faithfully flat, so every relation and every action
+identity already holds at that finite stage. Quasi-compactness is used
+only to choose one bound from a finite cover of the base.</p>
+<h2 id="s-3"><span class="n">3</span> Coordinate groups and principal parts</h2>
+<p>We first identify the group and its torsor, keeping the low-order cases
+separate from the invertible-linear-term construction.</p>
+<article class="stmt lemma" id="WB-0034.005"><p class="sh"><a class="num" href="#WB-0034.005">Lemma 3.1</a> <span class="ttl">(The truncated coordinate group and its frames)</span>. <a class="tag" href="../../t/WB-0034.005/index.html" title="permanent address of this statement">WB-0034.005</a></p><div class="st it">
+<p>If <span class="math inline">\(d,n\geq1\)</span>, the group scheme <span class="math inline">\(G_n\)</span> is affine and finitely presented;
+its underlying scheme is
+<span class="math display">\[\GL_{d,S}\times_S\Aff_S^{q_{d,n}},\qquad
+ q_{d,n}=d\left(\binom{d+n}{n}-1-d\right).\]</span>
+For <span class="math inline">\(m\geq n\geq1\)</span>, truncation <span class="math inline">\(G_m\to G_n\)</span> is faithfully flat,
+and as a morphism of schemes it is a projection with affine-space
+factor. The map <span class="math inline">\(G_m\to G_0\)</span> is faithfully flat too; when <span class="math inline">\(d,m&gt;0\)</span>
+its fibre is <span class="math inline">\(\GL_d\)</span> times an affine space.
+For smooth <span class="math inline">\(X/T\)</span> of pure relative dimension <span class="math inline">\(d\)</span>, <a class="ref" href="#eq-1">(1)</a>
+is a Zariski locally trivial right <span class="math inline">\(G_n\)</span>-torsor. It commutes with
+arbitrary base change in <span class="math inline">\(T\)</span> and with étale maps in <span class="math inline">\(X\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0034.006">Lemma 3.2</a>, <a href="#WB-0034.007">Lemma 5.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-truncated-coordinate-frames]] Scope: Complete generated native unit read source-aware, not blind. Read the coefficient count, recursive inverse with invertible linear matrix, positive and zero cases, faithful-flat truncation and exact GL factor at level zero. Checked the known principal-parts/etale-coordinate references and the nonseparated local gluing argument. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA 0e71205a44defdca51e70d9f6b5c048efd82e1c8a63f740f13fefa06cfbf225b; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/lemma-truncated-coordinate-frames.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-truncated-coordinate-frames]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.1] Checked: augmented automorphisms are d polynomials without constant term with invertible linear part (inverse by successive homogeneous degrees); the count q = d(C(d+n, n) - 1 - d) of nonlinear coefficients; truncations are polynomial extensions, hence faithfully flat; the frames are locally given by etale coordinates.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+An augmented endomorphism of <span class="math inline">\(R_{d,n}\)</span> is specified by <span class="math inline">\(d\)</span> polynomials
+of degree at most <span class="math inline">\(n\)</span> with zero constant terms. It is invertible exactly
+when its linear coefficient matrix is invertible. Necessity follows
+on the augmentation ideal modulo its square. For sufficiency, invert
+the linear matrix and then solve successively for the homogeneous
+terms of the inverse in degrees <span class="math inline">\(2,\ldots,n\)</span>; at each step the already
+known lower terms leave a linear equation with that invertible matrix.
+No integer is divided out. Substitution and truncation give the group
+law, and this recursion gives its inverse morphism. Counting monomials
+gives <span class="math inline">\(q_{d,n}\)</span>.</p>
+<p>Truncation above level one forgets only higher coefficient variables.
+Its coordinate-ring map is a polynomial extension, hence faithfully
+flat. At level zero the target is <span class="math inline">\(S\)</span> and the source is the displayed
+product with <span class="math inline">\(\GL_d\)</span>; it is flat and has the identity section, hence
+is faithfully flat. If <span class="math inline">\(d=0\)</span> or <span class="math inline">\(n=0\)</span>, both the algebra and group have
+the stated trivial form.</p>
+<p>Smooth morphisms admit Zariski open charts with an étale map
+<span class="math inline">\(u:U\to\Aff^d_V\)</span>, where <span class="math inline">\(V\)</span> is open in <span class="math inline">\(T\)</span>
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?054L">054L</a>). The principal-parts diagonal description,
+arbitrary base-change formula and formally étale invariance
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0H90">0H90</a>, 0H8Z and 0H93) identify <span class="math inline">\(P^n_{U/V}\)</span> with
+the truncated polynomial algebra on the differences
+<span class="math inline">\(u_i(\text{second point})-u_i(\text{first point})\)</span>.
+Here the common coefficient ring in Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0H93">0H93</a> is <span class="math inline">\(R\)</span> throughout.
+These are augmented isomorphisms, hence local sections of the frame
+torsor. Two such frames differ uniquely by source composition with
+<span class="math inline">\(G_n\)</span>, which proves the torsor assertion.</p>
+<p>The cited maps are functorial, so their base-change and étale
+identifications respect overlaps. In particular, the same argument
+glues the affine-chart definitions of <span class="math inline">\(P^n\)</span> under open restriction.
+It does not require the diagonal to be closed in all of <span class="math inline">\(X\times_T X\)</span>,
+nor <span class="math inline">\(X/T\)</span> to be separated. The universal isomorphism sheaf is
+represented by the locally trivial affine torsor obtained from these
+transition maps. This proves all the claimed compatibilities.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0034.006"><p class="sh"><a class="num" href="#WB-0034.006">Lemma 3.2</a> <span class="ttl">(The normal-neighborhood transition)</span>. <a class="tag" href="../../t/WB-0034.006/index.html" title="permanent address of this statement">WB-0034.006</a></p><div class="st it">
+<p>For a sheaf of rings <span class="math inline">\(C\)</span> with ideal <span class="math inline">\(I\)</span> and <span class="math inline">\(0\leq n\leq m\)</span>, the
+kernel of <span class="math inline">\(C/I^{m+1}\to C/I^{n+1}\)</span> is
+<span class="math display">\[I^{n+1}/I^{m+1}=\bigl(I/I^{m+1}\bigr)^{n+1}
+ \quad\text{in }C/I^{m+1}.\]</span>
+This corrects the transition paragraph following <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/IV/16/#16.1.2">EGA IV, 16.1.2</a>,
+printed p. 6 (<a href="#bib-EGAIVfour">Grothendieck and Dieudonné, 1967</a>). The corrected French edition on the EGA, FGA and SGA
+site already prints <span class="math inline">\(\bigl(I/I^{m+1}\bigr)^{n+1}\)</span> there, without a note.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0034.005">Lemma 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 4 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-normal-neighborhood-transition]] Scope: Complete generated native unit read source-aware, not blind. Read the arbitrary sheaf-of-rings quotient-kernel proof and the n=m=1 identity-map witness. Reopened complete attached EGA16.1.1-2 setup and transition paragraph; original page inspection is credited to the parent/source auditor. No historical result ID or priority claim is invented. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA fb0ef9836e42eb48befee8574adacc98be8726f0441ac269a4f5ee0269392c81; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/lemma-normal-neighborhood-transition.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-normal-neighborhood-transition]] Scope: New Lemma3.2 in whole revised expert and newcomer readings; original EGAIV16.1.2 continuation printedp6 independently viewed Original recorded event type: printed-source-correction-and-proof-check. Source-aware review; earlier findings and actual textual/PDF-reading scope are preserved. Outcome: PASS exact kernel I^(n+1)/I^(m+1)=(I/I^(m+1))^(n+1); n=m=1 identity check refutes the printed expression. No implication of a defect in other principal-parts definitions. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER13_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-normal-neighborhood-transition]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.2] Checked: the kernel of C/I^(m+1) -&gt; C/I^(n+1) is I^(n+1)/I^(m+1) = (I/I^(m+1))^(n+1); for C = k[t], I = (t), n = m = 1 the kernel is zero while the first power of I/I^2 is not, as the paper says of the printed paragraph.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The inverse image of zero is <span class="math inline">\(I^{n+1}\)</span>, modulo the source’s quotient
+ideal <span class="math inline">\(I^{m+1}\)</span>. Multiplication in the quotient identifies this ideal
+with the displayed power of the source augmentation ideal. The printed
+expression instead takes the <span class="math inline">\(m\)</span>th power of <span class="math inline">\(I/I^{n+1}\)</span> and refers
+to the target ring. For <span class="math inline">\(C=k[t]\)</span>, <span class="math inline">\(I=(t)\)</span> and <span class="math inline">\(n=m=1\)</span>, the transition
+is the identity of <span class="math inline">\(k[t]/(t^2)\)</span>, so its kernel is zero; the printed
+first power is nonzero. The corrected square is zero, as required.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Recovering the action and the bundle</h2>
+<p>We now prove the fixed-order equivalence, including its action
+convention and its statement about morphisms.</p>
+<div class="proof">
+<p><em>Proof of Theorem A.</em>
+Given a left <span class="math inline">\(G_n\)</span>-scheme <span class="math inline">\(\xi\)</span>, trivialize the right torsor <span class="math inline">\(\FF_n\)</span>
+on coordinate charts. Its transition maps act on <span class="math inline">\(\xi\)</span>, and the
+torsor cocycle gives descent data on the schemes <span class="math inline">\(U\times_S\xi\)</span>.
+Affine descent is effective (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0245">0245</a>); affineness and
+finite presentation are local on the target for these Zariski charts.
+The gluing produces the associated bundle. The compatibilities in
+Lemma <a class="ref" href="#WB-0034.005">3.1</a> make it natural.
+On a fibre at a section its comparison depends only on the induced
+map on the truncated algebra, so it is <span class="math inline">\(n\)</span>-local.</p>
+<p>Conversely, let <span class="math inline">\(\BB\)</span> be <span class="math inline">\(n\)</span>-local and put
+<span class="math inline">\(\xi=0^*\BB_{\Aff^d_S/S}\)</span>. Translation gives a canonical isomorphism
+<span class="anchor" id="eq-2"></span><span class="math display">\[\BB_{\Aff^d_S/S}\simeq\Aff^d_S\times_S\xi.\tag{2}\]</span>
+To see that this is an isomorphism over the whole affine space, use
+the parameter scheme <span class="math inline">\(T=\Aff^d_S\)</span>, with universal point <span class="math inline">\(a\)</span>, and the
+automorphism <span class="math inline">\(z\mapsto z+a\)</span> of <span class="math inline">\(\Aff^d_T\)</span>. Pulling its cartesian
+comparison back to the zero section identifies the fibre at <span class="math inline">\(a\)</span>
+with the fibre at zero. Base-change compatibility identifies these
+with the two sides of <a class="ref" href="#eq-2">(2)</a>; translation
+by <span class="math inline">\(-a\)</span> supplies the inverse. The construction is compatible with
+all further base changes.</p>
+<p>Assume first <span class="math inline">\(d,n\geq1\)</span>. Over <span class="math inline">\(G_n\)</span>, represent its universal element
+<span class="math inline">\(g\)</span> by polynomials <span class="math inline">\(P_g\)</span> of degrees at most <span class="math inline">\(n\)</span>, with zero constant
+terms. The map <span class="math inline">\(P_g:\Aff^d_{G_n}\to\Aff^d_{G_n}\)</span> is étale on
+the open set where its Jacobian determinant is invertible; that set
+contains the zero section. The restricted comparison <span class="math inline">\(c_{P_g}\)</span> at
+zero, and <a class="ref" href="#eq-2">(2)</a>, give a morphism
+<span class="math display">\[\rho:G_n\times_S\xi\longrightarrow\xi.\]</span>
+If another polynomial or étale representative has the same
+<span class="math inline">\(n\)</span>-jet, <span class="math inline">\(n\)</span>-locality makes the two maps equal. This equality holds
+over the parameter scheme, not just at its geometric points.</p>
+<p>For clarity about multiplication, write <span class="math inline">\(gh=g\circ h\)</span> as algebra
+automorphisms. On geometric maps, <span class="math inline">\(P_{gh}\)</span> has the same <span class="math inline">\(n\)</span>-jet as
+<span class="math inline">\(P_h\circ P_g\)</span>. The cartesian composition law reads
+<span class="math inline">\(c_{P_h\circ P_g}=c_{P_g}\circ P_g^*c_{P_h}\)</span>. Apply <span class="math inline">\(n\)</span>-locality
+over <span class="math inline">\(G_n\times_SG_n\)</span> on the common open neighborhood of zero
+where the compositions are étale. Pullback to zero gives
+<span class="math display">\[\rho(gh,-)=\rho(g,-)\circ\rho(h,-).\]</span>
+The identity representative gives the identity map. Thus <span class="math inline">\(\rho\)</span> is
+an algebraic left action with precisely the convention in the theorem.</p>
+<p>For a relative coordinate chart <span class="math inline">\(u:U\to\Aff^d_T\)</span>, the comparison
+<span class="math inline">\(c_u\)</span> and <a class="ref" href="#eq-2">(2)</a> give
+<span class="math display">\[\theta_u:U\times_S\xi\xrightarrow{\ \sim\ }\BB_{U/T}.\]</span>
+We check its transition as a morphism over an overlap <span class="math inline">\(W\)</span> of two
+charts <span class="math inline">\(u,v\)</span>. Make <span class="math inline">\(W\)</span> the parameter base and center both coordinate
+maps at its universal point. They give frames <span class="math inline">\(p_u,p_v\)</span> of
+<span class="math inline">\(P^n\)</span> over <span class="math inline">\(W\)</span>. Write <span class="math inline">\(p_v=p_u g\)</span> for their unique transition
+<span class="math inline">\(g:W\to G_n\)</span>. The maps <span class="math inline">\(v\)</span> and <span class="math inline">\(P_g\circ u\)</span>, after centering,
+have the same <span class="math inline">\(n\)</span>-jet at the diagonal section. Both are étale
+on a common open neighborhood of that section. Locality therefore
+gives the transition below. The comparison for each centered chart,
+pulled back to the diagonal section, is exactly <span class="math inline">\(\theta_u\)</span> or
+<span class="math inline">\(\theta_v\)</span>: centering composes the chart with translation by the
+negative universal point, and the translation trivialization was
+defined by that same comparison. Thus
+<span class="anchor" id="eq-3"></span><span class="math display">\[\theta_v=\theta_u\circ\rho(g,-)
+ \quad\text{over }W.\tag{3}\]</span>
+There is no use of a Zariski inverse to an étale chart.
+Equation <a class="ref" href="#eq-3">(3)</a> is exactly the relation
+<span class="math inline">\((p_u g,v_0)\sim(p_u,g v_0)\)</span> for the associated bundle. The local
+isomorphisms glue and respect all naturality comparisons, because
+the same argument applies after every base change and étale map.</p>
+<p>For <span class="math inline">\(n=0\)</span>, the translation trivialization still exists. Every pair
+of centered pointed maps has the same zeroth neighborhood, namely
+the parameter scheme itself. Zero-locality makes every centered
+overlap transition the identity. Hence the local pullbacks of
+<span class="math inline">\(\xi\)</span> glue to <span class="math inline">\(X\times_S\xi\)</span>. No polynomial representative of
+a zero-jet is needed. For <span class="math inline">\(d=0\)</span>, the smooth structure map <span class="math inline">\(X\to T\)</span>
+is étale. Naturality gives
+<span class="math inline">\(\BB_{X/T}\simeq X\times_T\BB_{T/T}\)</span>, and base change from
+<span class="math inline">\(S/S\)</span> identifies the latter with <span class="math inline">\(X\times_S\BB_{S/S}\)</span>.</p>
+<p>Finally, a natural transformation restricts at zero to a map between
+the fibres <span class="math inline">\(\xi\)</span>. Naturality for the universal polynomial coordinate
+change makes it equivariant. Conversely, an equivariant map gives
+compatible maps on all associated bundles. Translations determine
+the transformation on affine space from its zero fibre, and coordinate
+charts then determine it everywhere. These operations are mutually
+inverse on morphisms. They also identify the recovered action of an
+associated bundle with its original action, proving the equivalence.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem B.</em>
+Choose coordinate charts and use the action on <span class="math inline">\(\xi\in\Phi(S)\)</span>
+to turn the frame transitions into isomorphisms of its pullbacks.
+Their cocycle law is the action law. Effective descent gives an
+object of <span class="math inline">\(\Phi(X)\)</span>, and descent for morphisms makes the construction
+independent, up to a unique compatible isomorphism, of the chart
+cover. It is compatible with the required pullbacks.</p>
+<p>Conversely, the translation comparison, universal polynomial
+representative and centered-overlap comparison in the preceding
+proof use only pullbacks, cartesian isomorphisms and equalities of
+morphisms. They therefore give a universal automorphism over <span class="math inline">\(G_n\)</span>
+with its action laws in <span class="math inline">\(\Phi\)</span>. Pointed locality gives the same
+overlap equality <a class="ref" href="#eq-3">(3)</a>. Effective descent
+identifies the given object with the associated object. Restriction
+at zero and equivariant gluing are inverse on morphisms by the same
+translation and chart comparisons. The zero cases use only these
+comparisons as well. No finiteness property of <span class="math inline">\(\xi\)</span> enters the argument.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Why formal locality can force finite order</h2>
+<p>The remaining assertion is a coefficient calculation for a particular
+inverse system of affine groups.</p>
+<article class="stmt lemma" id="WB-0034.007"><p class="sh"><a class="num" href="#WB-0034.007">Lemma 5.1</a> <span class="ttl">(Finite coefficient stage)</span>. <a class="tag" href="../../t/WB-0034.007/index.html" title="permanent address of this statement">WB-0034.007</a></p><div class="st it">
+<p>Let <span class="math inline">\(S\)</span> be any scheme, and let <span class="math inline">\(\xi\)</span> be an affine <span class="math inline">\(S\)</span>-scheme of finite
+type with an algebraic <span class="math inline">\(G_\infty\)</span>-action. Zariski locally on <span class="math inline">\(S\)</span> the
+action factors through some <span class="math inline">\(G_n\)</span>. If <span class="math inline">\(S\)</span> is quasi-compact, one <span class="math inline">\(n\)</span>
+works globally. The same holds for linear actions on finite locally
+free modules.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0034.005">Lemma 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-finite-coordinate-action-stage]] Scope: Complete generated native unit read source-aware, not blind. Read the left coaction H_infinity tensor B, descent of finitely many generator images, arbitrary relation ideal via injectivity, double tensor coassociativity and counit, and global equality gluing without quasi-separated intersections. Finite type, not finite presentation, is the exact hypothesis. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA be23f054523e6df49e1014188a7c49e07bb6dfafe5896e9fae51a8e4915b8d17; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/lemma-finite-coordinate-action-stage.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-finite-coordinate-action-stage]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 5.1] Followed: images of finitely many generators lie in H_n tensor B; injectivity of H_n tensor B into H_infinity tensor B (H_infinity is a polynomial ring over H_n, so H_n is a direct summand) carries every relation and the counit and coassociativity identities down to level n; on a quasi-compact base the local actions agree after the faithfully flat pullback to G_infinity.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The case <span class="math inline">\(d=0\)</span> is immediate. Suppose <span class="math inline">\(d&gt;0\)</span> and work over
+<span class="math inline">\(V=\Spec A\subset S\)</span>, with <span class="math inline">\(\xi_V=\Spec B\)</span> and
+<span class="math inline">\(G_{n,V}=\Spec H_n\)</span>. For <span class="math inline">\(n\geq1\)</span>, Lemma <a class="ref" href="#WB-0034.005">3.1</a>
+identifies the transitions with polynomial extensions in the higher
+coefficients. In particular,
+<span class="math display">\[H_\infty=\varinjlim_nH_n,
+ \qquad H_n\longrightarrow H_\infty\]</span>
+is faithfully flat, as is the corresponding inclusion with two
+copies of the coefficient rings. The left action is a left coaction
+<span class="math display">\[\delta:B\longrightarrow H_\infty\otimes_AB.\]</span>
+Choose finitely many <span class="math inline">\(A\)</span>-algebra generators of <span class="math inline">\(B\)</span>. Their images lie
+in <span class="math inline">\(H_n\otimes_AB\)</span> for some <span class="math inline">\(n\geq1\)</span>. Because
+<span class="math inline">\(H_n\otimes_AB\to H_\infty\otimes_AB\)</span> is injective, every
+relation between those generators already vanishes at level <span class="math inline">\(n\)</span>.
+Thus the chosen images define an <span class="math inline">\(A\)</span>-algebra map
+<span class="math inline">\(\delta_n:B\to H_n\otimes_AB\)</span>. This argument applies to all
+relations individually; finite presentation of <span class="math inline">\(B\)</span> is unnecessary.</p>
+<p>The counit identity follows by applying the counit at the finite
+stage. The two sides of coassociativity become equal in
+<span class="math inline">\(H_\infty\otimes_AH_\infty\otimes_AB\)</span>; injectivity of
+<span class="math display">\[H_n\otimes_AH_n\otimes_AB
+ \longrightarrow H_\infty\otimes_AH_\infty\otimes_AB\]</span>
+makes them equal already at level <span class="math inline">\(n\)</span>. Since each <span class="math inline">\(H_n\)</span> is a Hopf
+subalgebra of <span class="math inline">\(H_\infty\)</span>, these are exactly the action identities
+for <span class="math inline">\(G_n\)</span>.</p>
+<p>For quasi-compact <span class="math inline">\(S\)</span>, choose finitely many affine opens and take
+the maximum of their bounds. On any intersection the resulting
+<span class="math inline">\(G_n\)</span>-actions become the given action after pullback along the
+faithfully flat affine morphism <span class="math inline">\(G_\infty\to G_n\)</span>. Equality of
+morphisms is detected by this cover, so the local actions agree
+and glue. This argument does not require the intersections to be
+quasi-compact. For a finite locally free module, trivialize it on
+the affine cover and apply the same argument to the finitely many
+entries of its coaction matrix; the linear action identities descend
+by the same injections.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem C.</em>
+Let <span class="math inline">\(\xi\)</span> be the value of the formal-disk functor on the standard
+disk over <span class="math inline">\(S\)</span>. Base-change compatibility identifies its value on
+the standard disk over <span class="math inline">\(T\)</span> with <span class="math inline">\(\xi_T\)</span>. Apply the functor to the
+universal formal coordinate change over <span class="math inline">\(G_\infty\)</span>. It gives an
+algebraic action on <span class="math inline">\(\xi\)</span>; compatibility with composition gives
+the action laws over <span class="math inline">\(G_\infty\times_SG_\infty\)</span>.</p>
+<p>Trivialize any formal disk on a Zariski cover of its parameter base.
+On overlaps its coordinate changes are elements of <span class="math inline">\(G_\infty\)</span>,
+so functoriality identifies its value with the object obtained by
+twisting <span class="math inline">\(\xi\)</span> with the formal-coordinate torsor. Affine descent
+is effective. In particular this applies to the completed diagonal
+disk of <span class="math inline">\(X/T\)</span>, whose value is <span class="math inline">\(\BB_{X/T}\)</span> by formal locality.</p>
+<p>Lemma <a class="ref" href="#WB-0034.007">5.1</a> factors the action
+through <span class="math inline">\(G_n\)</span> locally on <span class="math inline">\(S\)</span>, or globally for quasi-compact <span class="math inline">\(S\)</span>.
+Transition functions for the formal-coordinate torsor then act
+only through their truncations. The same descent data therefore
+give <span class="math inline">\(\FF_n(X/T)\times^{G_n}\xi_T\)</span>. This proves the assertion,
+including compatibility with every later base change. The module
+case uses the last clause of the lemma and descent for modules
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?023E">023E</a>).</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> The hypotheses in small examples</h2>
+<p>Four examples distinguish the marked point, descent, finite type and
+the existence of a single bound on the base.</p>
+<article class="stmt example" id="WB-0034.008"><p class="sh"><a class="num" href="#WB-0034.008">Example 6.1</a> <span class="ttl">(Unaugmented dual-number automorphisms)</span>. <a class="tag" href="../../t/WB-0034.008/index.html" title="permanent address of this statement">WB-0034.008</a></p><div class="st">
+<p>Over <span class="math inline">\(k=\mathbf F_2\)</span>, let <span class="math inline">\(H\)</span> be the unaugmented automorphism group
+of <span class="math inline">\(k[t]/(t^2)\)</span>. In geometric composition notation,
+<span class="math display">\[H(A)=\{v\mapsto av+b:a\in A^\times,\ b^2=0\}\]</span>
+for every <span class="math inline">\(k\)</span>-algebra <span class="math inline">\(A\)</span>. Its marked-point subgroup is
+<span class="math inline">\(G=\mathbf G_m\)</span>. The two <span class="math inline">\(H\)</span>-actions on <span class="math inline">\(\Aff^1_k\)</span> given by
+<span class="math inline">\(v\mapsto av+b\)</span> and <span class="math inline">\(v\mapsto av\)</span> have equal restrictions to
+<span class="math inline">\(G\)</span>, but are not equivariantly isomorphic. Thus replacing augmented
+frames and actions by unaugmented ones does not give the equivalence
+of Theorem A.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 computation or formal certificate, 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 6.1 [E:VOL_III_D_SCHEMES:example-unaugmented-jet-actions]] Scope: Complete generated native unit read source-aware, not blind. Read the full dual-number group description over arbitrary F2-algebras, the trivial/nontrivial alpha2 obstruction and extension-of-structure-group argument. Rechecked the explicit inverse actions a^-1(v-b),a^-1v for algebra composition and the nonreduced witness. No historical program execution is promoted. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA 592cf7294e6e43a345c2f45ecd125733efd5740c4099a1a2bf490c3d05a51342; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/example-unaugmented-jet-actions.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Example 6.1 [E:VOL_III_D_SCHEMES:example-unaugmented-jet-actions]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/jets_blind: [Example 6.1 [E:VOL_III_D_SCHEMES:example-unaugmented-jet-actions]] Scope: Actual worker run at 23:12:53.701985 UTC using SymPy1.14.0, after original preservation and standard-source exposure. 35 mathematical checks and 3 integrity checks: finite nilpotent substitutions, order-zero witnesses, composition conventions, and characteristic-two actions. Imported execution only; no rerun or general proof from finite testing is claimed. Outcome: PASS all 38 recorded checks (35 mathematical plus 3 integrity). Supplemental evidence for explicit finite identities only. Record: the run&#x27;s checks/records/jets_blind/VOL_III_D_SCHEMES_13_exact_checks.py ; checks/records/jets_blind/VOL_III_D_SCHEMES_13_exact_checks_results.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 6.1] Checked: over F_2, (b + at)^2 = b^2 in k[t]/(t^2), so H(A) = {v -&gt; av + b : a a unit, b^2 = 0}; alpha_2 acts trivially in one action and by translation (0 to epsilon over k[epsilon]) in the other, so no equivariant isomorphism exists, while the associated bundles agree.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+An <span class="math inline">\(A\)</span>-algebra endomorphism sends <span class="math inline">\(t\)</span> to <span class="math inline">\(b+at\)</span>. The image <span class="math inline">\(b+at\)</span>
+has square zero exactly when <span class="math inline">\(b^2=0\)</span>, and the endomorphism is invertible
+exactly when <span class="math inline">\(a\)</span> is a unit.
+Both displayed actions satisfy the affine-group composition law.
+The subgroup <span class="math inline">\(a=1\)</span> is <span class="math inline">\(\alpha_2\)</span>, the kernel of Frobenius on the
+additive group. It acts trivially in the second action and
+nontrivially in the first. For example, over
+<span class="math inline">\(A=k[\epsilon]/(\epsilon^2)\)</span>, translation by <span class="math inline">\(\epsilon\)</span> takes zero
+to <span class="math inline">\(\epsilon\)</span>. An equivariant isomorphism would conjugate a
+nontrivial action into a trivial one, which is impossible.</p>
+<p>To compare with algebra frames, give <span class="math inline">\(H\)</span> the algebra-composition
+law and use the left actions
+<span class="math display">\[v\longmapsto a^{-1}(v-b),\qquad v\longmapsto a^{-1}v.\]</span>
+Their restrictions to the augmented algebra group are again equal,
+and their <span class="math inline">\(\alpha_2\)</span> actions still differ. In these conventions the
+unaugmented frame torsor is obtained from the augmented one by
+extension of structure group <span class="math inline">\(G\to H\)</span>. Locally both are the
+corresponding groups, so the associated object for an <span class="math inline">\(H\)</span>-action
+is the associated object for its restricted <span class="math inline">\(G\)</span>-action. The two
+nonisomorphic actions therefore give isomorphic natural bundles.
+This detects nilpotent translations that geometric points alone
+would miss.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0034.009"><p class="sh"><a class="num" href="#WB-0034.009">Example 6.2</a> <span class="ttl">(A fibred target without effective descent)</span>. <a class="tag" href="../../t/WB-0034.009/index.html" title="permanent address of this statement">WB-0034.009</a></p><div class="st">
+<p>Over <span class="math inline">\(S=\Spec\mathbf Q\)</span>, let <span class="math inline">\(\Phi(T)\)</span> be the full category of
+<span class="math inline">\(T\)</span>-schemes isomorphic to <span class="math inline">\(\Aff^1_T\)</span>, with the usual pullbacks.
+This is a fibred category, but the coordinate-frame construction
+need not take values in it.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 6.2 [E:VOL_III_D_SCHEMES:example-ineffective-natural-bundle-descent]] Scope: Complete generated native unit read source-aware, not blind. Read the exact fibred target, d=n=1 cotangent character, Euler/cohomology inputs and normal-bundle obstruction for the zero section. The counterexample concerns membership in the restricted target, not effectivity of descent for all schemes. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA 4cbaf3af46af16f84296d132233b01146dd507377d21a0f6f77624ae10c5e759; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/example-ineffective-natural-bundle-descent.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Example 6.2 [E:VOL_III_D_SCHEMES:example-ineffective-natural-bundle-descent]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 6.2] Checked: the weight-one associated bundle is the total space of the cotangent line, O(-2) on the projective line, which is not X-isomorphic to the affine line (normal bundle of the zero section).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Take <span class="math inline">\(d=n=1\)</span>. A frame sends <span class="math inline">\(t\)</span> to a basis of the cotangent line;
+the left weight-one action of <span class="math inline">\(G_1=\mathbf G_m\)</span> therefore associates
+to it the total space of <span class="math inline">\(\Omega^1_{X/S}\)</span>. On <span class="math inline">\(X=\PP^1_{\mathbf Q}\)</span>
+this line is <span class="math inline">\(\OO_X(-2)\)</span>, by the Euler sequence
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0FMH">0FMH</a>). Its total space is not <span class="math inline">\(X\)</span>-isomorphic
+to <span class="math inline">\(\Aff^1_X\)</span>. Indeed, an isomorphism would send its zero section
+to a section of the trivial affine line. Every such section has
+trivial normal bundle, by translating it to zero. The normal bundle
+of the zero section of the total space of a line bundle is that
+line bundle, whereas <span class="math inline">\(\OO_X(-2)\)</span> is not trivial. The latter also
+follows from <span class="math inline">\(H^0(X,\OO_X(-2))=0\)</span> and
+<span class="math inline">\(H^0(X,\OO_X)=\mathbf Q\)</span> (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?01XT">01XT</a>).
+Thus the local objects glue as schemes but leave the chosen target.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0034.010"><p class="sh"><a class="num" href="#WB-0034.010">Example 6.3</a> <span class="ttl">(An affine natural bundle of infinite order)</span>. <a class="tag" href="../../t/WB-0034.010/index.html" title="permanent address of this statement">WB-0034.010</a></p><div class="st">
+<p>For relative dimension one over <span class="math inline">\(\mathbf Q\)</span>, the full formal-frame
+bundle <span class="math inline">\(\FF_\infty(X/T)=\varprojlim_n\FF_n(X/T)\)</span> is affine and
+formally local, but has no finite order. Its fibre is not of finite type.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 6.3 [E:VOL_III_D_SCHEMES:example-infinite-formal-frame-bundle]] Scope: Complete generated native unit read source-aware, not blind. Read the affine infinite-coordinate representation, formal extension, arbitrary base-change/etale compatibility, lack of finite type and all-order coefficient witness, including n=0. The general proof is not inferred from finite enumerations. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA 00f7c1366d3553111f07907a2d11a5387c80318f7a3cae654428f3149c830324; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/example-infinite-formal-frame-bundle.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Example 6.3 [E:VOL_III_D_SCHEMES:example-infinite-formal-frame-bundle]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 6.3] Checked: t -&gt; t + t^(n+1) is etale near zero with identity n-jet and changes the (n+1)st frame coefficient; t -&gt; 2t for n = 0.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+On an étale coordinate chart, compatible frames at all orders
+are represented by
+<span class="math display">\[\Spec\OO_U[a_1,a_1^{-1},a_2,a_3,\ldots].\]</span>
+The coordinate changes glue these affine schemes, and the finite
+principal-parts compatibilities give arbitrary base change and
+étale naturality. A pointed formal disk has the same frame
+construction, so it defines the required formal extension. The
+polynomial algebra with all these independent coefficients is not
+finitely generated over the ground field.</p>
+<p>For each <span class="math inline">\(n\geq1\)</span>, the map <span class="math inline">\(t\mapsto t+t^{n+1}\)</span> is étale
+on an open neighborhood of zero and has the identity <span class="math inline">\(n\)</span>-jet.
+It changes the <span class="math inline">\((n+1)\)</span>st coefficient of the standard formal frame,
+so it acts nontrivially on the fibre of <span class="math inline">\(\FF_\infty\)</span>. Consequently
+the natural bundle is not <span class="math inline">\(n\)</span>-local. For <span class="math inline">\(n=0\)</span>, the map <span class="math inline">\(t\mapsto2t\)</span>
+already changes the first coefficient while fixing the zeroth jet.
+This proves failure at every finite order without a rational-point
+enumeration or a claim about arbitrary unmarked formal automorphisms.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0034.011"><p class="sh"><a class="num" href="#WB-0034.011">Example 6.4</a> <span class="ttl">(No common order on a non-quasi-compact base)</span>. <a class="tag" href="../../t/WB-0034.011/index.html" title="permanent address of this statement">WB-0034.011</a></p><div class="st">
+<p>Fix relative dimension one and let <span class="math inline">\(S=\coprod_{m\geq1}\Spec\mathbf Q\)</span>. On component <span class="math inline">\(m\)</span>, assign
+the order-<span class="math inline">\(m\)</span> frame bundle. These assignments form a formally local
+natural bundle with affine finitely presented values, but no single
+order works on all of <span class="math inline">\(S\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-groupoids">39 Groupoid Schemes</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Example 6.4 [E:VOL_III_D_SCHEMES:example-unbounded-jet-orders]] Scope: Complete generated native unit read source-aware, not blind. Read the explicit d=1 hypothesis and infinite disjoint-union base, componentwise natural/formal construction, global affine finite presentation and every proposed order n failure. The two clauses of the older compound geo-F-infinite remain separate identities. Original eleven-unit reading and exact six-unit final refresh are preserved separately. Outcome: PASS for the exact standalone statement/proof and extraction. Unit SHA 98c119650c8d1cd94d0b670227a232a61710863ab3fdcf01f14b8a58f655b2e3; paper source SHA deec4c88e54c9139a8a7bcbdd3146226620614a02a0d5b8d6d6068f3fff6ac13. Native collective build is recorded separately; no extra independent proof or page-image inspection is asserted. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper13_units_and_identity_review.md ; work/unit_checks/paper13/units/groupoids/example-unbounded-jet-orders.tex.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, 29 November 2026: [Example 6.4 [E:VOL_III_D_SCHEMES:example-unbounded-jet-orders]] Scope: Complete printed statement and full proof, all stated boundaries and known dependencies Original recorded event type: proof-review. Outcome: PASS at precisely the stated scope; source-aware root reading, separate statement-only chronology retained. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_13_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Example 6.4] Checked: the disjoint union of the order-m frame bundles over the components is affine and finitely presented on each piece, while the same maps show that no single order works.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Every <span class="math inline">\(T/S\)</span> and every <span class="math inline">\(X/T\)</span> split into their open-and-closed component
+pieces. Assign <span class="math inline">\(\FF_m\)</span> on the piece above component <span class="math inline">\(m\)</span> and take
+their disjoint union. This is an affine morphism locally of finite
+presentation, since both properties hold on the open cover by those
+pieces. An affine morphism is quasi-compact and quasi-separated,
+so it is finitely presented. Truncating the formal-coordinate
+torsor to order <span class="math inline">\(m\)</span> gives the compatible formal-disk extension.</p>
+<p>Given <span class="math inline">\(n\geq1\)</span>, choose a component <span class="math inline">\(m&gt;n\)</span>. The same map
+<span class="math inline">\(t\mapsto t+t^{n+1}\)</span> has identity <span class="math inline">\(n\)</span>-jet but acts nontrivially
+on its order-<span class="math inline">\(m\)</span> frames. For <span class="math inline">\(n=0\)</span>, use <span class="math inline">\(t\mapsto2t\)</span> on any
+component. Thus no common bound exists, despite finite presentation
+of every assigned morphism.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> Scope of the answer</h2>
+<p>Theorems A–B answer the fixed-order essential-image question for
+the full smooth category, with augmented coordinate groups,
+parameter-wise pointed locality and effective Zariski descent.
+They do not claim the same result for an arbitrary chosen
+subcategory that omits affine space or the coordinate comparisons.
+The descent counterexample explains why an unqualified fibred
+target is insufficient. The augmentation example states the
+consequence of removing the marked point; it does not resolve
+the cancelled notation on the archival leaf.</p>
+<p>Theorem C proves finite order under formal locality and finite type,
+with quasi-compactness supplying the global bound. Whether a proposed
+algebraic construction given only by étale functoriality admits
+that formal extension is a separate problem. No implication removing
+the formal-locality hypothesis is established here. The infinite-frame
+example refutes unrestricted finite order without a finiteness
+hypothesis, and the disjoint-union example isolates the global bound.
+These limitations leave no unproved step in the stated theorems.</p>
+<h3 id="s-method-and-availability">Method and availability</h3>
+<p>The mathematics and exposition were produced by GPT-6 Astra (OpenAI),
+ChatGPT Pro mode, on 29 November 2026. A separate instance of the same model reconstructed the main
+statements from statement-only input, preserved its original argument,
+and audited it separately with standard supporting references.
+The original reconstruction preceded any external proof exposure.
+These are same-model checks, not human or formal verification.
+Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page; the citations of EGA were checked against the French edition of the EGA, FGA and SGA site
+<a href="https://kokunoyumeto.github.io/ega-fga-sga/" class="uri">https://kokunoyumeto.github.io/ega-fga-sga/</a>.
+Version 2 (2 December 2026) adds three references and the sentence on the algebraic treatment in Remark <a class="ref" href="#WB-0034.004">1.1</a>,
+written by Claude Opus 5.5 at effort max after reading <a href="#bib-KatsyloTimashev2008">Katsylo and Timashev (2008)</a>; the two papers of 1977 and 1979 are cited
+through the book of Kolář, Michor and Slovák. No statement or proof is changed.
+No human has checked this paper. Exact finite examples supplement
+the displayed proofs; they do not establish the general equivalence.
+The program <em>Finite jet action checks</em>, with its inputs and
+outputs, is available through the
+<a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">schemes and moduli workbench</a>.
+The text is dedicated to the public domain under CC0 1.0.
+The <a href="https://github.com/KokunoYumeto/mathematics-workbenches">permanent records address</a> records the
+statements, sources and precisely scoped checks.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-EpsteinThurston1979"><span class="lab">[Epstein and Thurston, 1979]</span>D. B. A. Epstein and W. P. Thurston.
+Transformation groups and natural bundles.
+<em>Proceedings of the London Mathematical Society (3)</em>,
+38 (2): 219–236, 1979.
+<a href="https://doi.org/10.1112/plms/s3-38.2.219">doi:10.1112/plms/s3-38.2.219</a>.</li><li id="bib-Frenkel2001"><span class="lab">[Frenkel, 2001]</span>Edward Frenkel.
+Vertex algebras and algebraic curves.
+arXiv:math/0007054v4; Séminaire Bourbaki, exposé 875, 2001.
+URL <a href="https://arxiv.org/abs/math/0007054v4" class="uri">https://arxiv.org/abs/math/0007054v4</a>.
+Version of 7 September; published in Astérisque 276 (2002), pp.
+299–339.</li><li id="bib-EGAIVfour"><span class="lab">[Grothendieck and Dieudonné, 1967]</span>Alexander Grothendieck and Jean Dieudonné.
+Éléments de géométrie algébrique. IV: Étude
+locale des schémas et des morphismes de schémas, quatrième
+partie.
+<em>Publications Mathématiques de l’IHÉS</em>, 32:
+5–361, 1967.
+<a href="https://doi.org/10.1007/BF02732123">doi:10.1007/BF02732123</a>.
+URL <a href="https://www.numdam.org/item/PMIHES_1967__32__5_0/" class="uri">https://www.numdam.org/item/PMIHES_1967__32__5_0/</a>.</li><li id="bib-KatsyloTimashev2008"><span class="lab">[Katsylo and Timashev, 2008]</span>P. I. Katsylo and D. A. Timashev.
+Natural differential operations on manifolds: an algebraic approach.
+<em>Sbornik: Mathematics</em>, 199 (10): 1481–1503,
+2008.
+<a href="https://doi.org/10.1070/SM2008v199n10ABEH003969">doi:10.1070/SM2008v199n10ABEH003969</a>.
+Read in the version arXiv:math/0607074 (2006).</li><li id="bib-KMS1993"><span class="lab">[Kolář et al., 1993]</span>Ivan Kolář, Peter W. Michor, and Jan Slovák.
+<em>Natural Operations in Differential Geometry</em>.
+Springer, 1993.
+<a href="https://doi.org/10.1007/978-3-662-02950-3">doi:10.1007/978-3-662-02950-3</a>.
+URL <a href="https://www.mat.univie.ac.at/~michor/kmsbookh.pdf" class="uri">https://www.mat.univie.ac.at/~michor/kmsbookh.pdf</a>.
+Corrected electronic version hosted by the author.</li><li id="bib-ArchiveNaturalBundles"><span class="lab">[Montpellier Grothendieck Archive, n.d.]</span>Montpellier Grothendieck Archive.
+Notes on differential functors of finite order.
+Montpellier mathematical archive, cote 23, n.d.
+URL <a href="https://grothendieck.umontpellier.fr/23.pdf" class="uri">https://grothendieck.umontpellier.fr/23.pdf</a>.
+Unsigned leaves, working hand unconfirmed; scans 040–041; manuscript
+footer pages 39–40.</li><li id="bib-NavarroNavarroTejero2018"><span class="lab">[Navarro et al., 2018]</span>Alberto Navarro, José Navarro, and Carlos Tejero Prieto.
+Natural operations on holomorphic forms.
+<em>Archivum Mathematicum</em>, 54 (4): 239–254,
+2018.
+<a href="https://doi.org/10.5817/AM2018-4-239">doi:10.5817/AM2018-4-239</a>.
+URL <a href="https://www.dml.cz/manakin/handle/10338.dmlcz/147500" class="uri">https://www.dml.cz/manakin/handle/10338.dmlcz/147500</a>.
+Original source: arXiv:1610.04559v1 (2016).</li><li id="bib-PalaisTerng1977"><span class="lab">[Palais and Terng, 1977]</span>Richard S. Palais and Chuu-Lian Terng.
+Natural bundles have finite order.
+<em>Topology</em>, 16 (3): 271–277, 1977.
+<a href="https://doi.org/10.1016/0040-9383(77)90008-8">doi:10.1016/0040-9383(77)90008-8</a>.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors.
+The Stacks Project, 2026.
+URL <a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

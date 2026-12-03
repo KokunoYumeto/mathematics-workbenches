@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small finite models of the complex projective plane after Ben-Bassat | Mathematics workbenches</title><meta name="description" content="Ben-Bassat proved Fiedorowicz’s conjecture that every finite simply connected CW complex is the classifying space of a finite monoid up to homotopy, and asked how small a monoid model of the complex projective plane can be. A previously constructed monoid with twenty-three elements gives a category "><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Z": "\\mathbb Z", "Q": "\\mathbb Q", "CP": "\\mathbb{CP}", "C": "\\mathcal C", "Hom": "\\operatorname{Hom}", "Kar": "\\operatorname{Kar}", "op": "\\mathrm{op}", "id": "\\mathrm{id}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0021</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Small finite models of the complex projective plane</p>
+<p>after Ben-Bassat</h1><p class="meta">WB-0021 · <a href="https://hexagonmath.org/2611.01426">hexagon:2611.01426</a> · <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench/tree/main/work/WB-0021/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#homotopy-and-categories-workbench">Homotopy and categories</a></p><p class="meta">Cites, among these works: <a href="../WB-0013/index.html">Classifying spaces of finite monoids with bounded homology</a></p></div>
+<p class="ai">AI-produced.
+The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the last
+section for who found, wrote and checked what. No human has checked this text. To the extent
+that any rights exist in it, they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Ben-Bassat proved Fiedorowicz’s conjecture that every finite simply connected CW complex is the classifying space of a finite monoid up to homotopy, and asked how small a monoid model of the complex projective plane can be.
+A previously constructed monoid with twenty-three elements gives a category with two objects and twenty-two arrows.
+We give the complete construction, an integral resolution with a primitive cup square, and a proof of the compression equivalence by contractible comma categories.
+We also prove that deleting the complement of an equivariant retract of a biset preserves the homotopy type of the projective plane, and rule out permutation bisets.
+An explicit acyclic model has five objects and thirty-two arrows, proving that five is the least possible acyclic object count.
+These results verify upper bounds and structural restrictions; the least arrow count and the classification of all minimizers remain unresolved here.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The question and the verified results</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> A recognition lemma</a></li><li><a href="#s-4"><span class="n">4</span> The twenty-three-element monoid</a></li><li><a href="#s-5"><span class="n">5</span> Compression of a constant minimal band</a></li><li><a href="#s-6"><span class="n">6</span> The category with twenty-two arrows</a></li><li><a href="#s-7"><span class="n">7</span> Two restrictions on smaller models</a></li><li><a href="#s-8"><span class="n">8</span> An acyclic model on five objects</a></li><li><a href="#s-9"><span class="n">9</span> The lower-bound question</a></li><li><a href="#s-provenance-and-checks">Provenance and checks</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0021.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 14 checks: 2 independent re-proof, 1 computation or formal certificate, 5 targeted proof check, 6 used and rechecked in this run</summary><ul><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra Pro; effort not exposed; agent /root/cp2_blind_check; same-model, no human, effort ChatGPT Pro mode: [the paper as a whole [E:FINMON_CP2:A7:exact-object-and-arrow-minima]: Exact acyclic object count five only; no minimum-arrow or classification claim] Independent five-object CP2 witness plus nerve-dimension obstruction for at most four objects; standard topology inputs explicitly granted Record: checks/reviews/cp2_acyclic32_statement_only.md:1-404 ; checks/reviews/cp2_acyclic32_portability_addendum.md:1-55.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra Pro; effort not exposed; agent /root/cp2_blind_check; same-model, no human, effort ChatGPT Pro mode: [the paper as a whole [E:FINMON_CP2:A7:exact-object-and-arrow-minima]: Only the five-object upper witness for the object-minimum statement; lower bound is proved separately; no arrow-minimum search] Literal witness independently verified over integers with primitive square; 32 arrows counted, without claiming an arrow minimum Record: checks/reviews/cp2_acyclic32_statement_only.md:1-404 ; checks/reviews/cp2_acyclic32_portability_addendum.md:1-55 ; checks/code/cp2/verify_acyclic32_statement_only.py:1-245 ; checks/certificates/cp2/acyclic32_statement_only/certificate.json:1-49934.</li><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra Pro; effort not exposed; agent /root/cp2_blind_check; same-model, no human, effort ChatGPT Pro mode: [the paper as a whole [E:FINMON_CP2:A7:dimension-chain]: Acyclic nerve dimension bound and at least five objects for a CP2 model] A nonidentity chain cannot revisit an object; nerve dimension at most r-1; nonzero integral H4 forces r at least five Record: checks/reviews/cp2_acyclic32_statement_only.md:1-404 ; checks/reviews/cp2_acyclic32_portability_addendum.md:1-55.</li><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra Pro at inherited effort (not exposed), agent /root/exit_categories, effort ChatGPT Pro mode: [the paper as a whole [E:FINMON_CP2:A7:dimension-chain]: Only at least five objects for an acyclic CP2 model] Acyclic nerve dimension at most object count minus one; nonzero H4 forces at least five. No 32-arrow lower bound checked. Record: checks/reviews/cp2_author_review.md:1-55.</li><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra Pro at inherited effort (not exposed), agent /root/exit_categories, effort ChatGPT Pro mode: [the paper as a whole [E:FINMON_CP2:A7:exact-object-and-arrow-minima]: Only exact acyclic object count five; thirty-two-arrow minimum is not checked] The reconstructed five-object upper model and nerve dimension lower bound prove the object count. No through31 exclusion was used. Record: checks/reviews/cp2_acyclic32_reconstruction.md:1-13.</li><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra Pro; inherited effort not exposed; agent /root/exit_categories, effort ChatGPT Pro mode: [the paper as a whole [E:Hatcher2002:relative-hurewicz-simply-connected]: Statement and simply connected specialization only; not whole general proof] Absolute and successive relative uses satisfy the connectivity and coefficient hypotheses. Record: checks/reviews/cp2_recognition_inventory.md:17-17.</li><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra Pro; inherited effort not exposed; agent /root/exit_categories, effort ChatGPT Pro mode: [the paper as a whole [E:Hatcher2002:homological-whitehead]: Complete displayed statement/proof and application hypotheses] No fault in mapping-cylinder relative Hurewicz argument; infinite CW complexes permitted. Record: checks/reviews/cp2_recognition_inventory.md:23-23.</li><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra Pro; inherited effort not exposed; agent /root/exit_categories, effort ChatGPT Pro mode: [the paper as a whole [E:Hatcher2002:hopf-generator]: Hopf-fibration calculation and cup normalization] Generator and Hopf invariant one verified; Adams theorem not used. Record: checks/reviews/cp2_recognition_inventory.md:29-29.</li><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra Pro; inherited effort not exposed; agent /root/exit_categories, effort ChatGPT Pro mode: [the paper as a whole [E:Hatcher2002:hopf-additivity]: Full displayed additivity proof; only n=2 used here] Pinch quotient and cellular cohomology give additivity with the stated orientations. Record: checks/reviews/cp2_recognition_inventory.md:35-35.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra Pro; effort not exposed; SMALL_CATEGORIES_AS_MODELS/root, effort ChatGPT Pro mode: [the paper as a whole: Complete expert and newcomer reads of the final12-page paper] No new mathematical gap found within the paper scope; no new lower-bound or external dependency certification is claimed. Method-exposed reader event. Record: checks/reviews/root_cp2_final_readers.md:1-24.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra Pro; effort not exposed; SMALL_CATEGORIES_AS_MODELS/root, effort ChatGPT Pro mode: [the paper as a whole [E:FINMON_CP2:A7:dimension-chain]: Complete independent dimension lower bound for acyclic object count] No mathematical gap in the complete sealed reconstruction and its standard-input boundary; method-exposed root check, not another independent reproof. Record: checks/reviews/root_cp2_acyclic32_whole_audit.md:1-15.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra Pro; effort not exposed; SMALL_CATEGORIES_AS_MODELS/root, effort ChatGPT Pro mode: [the paper as a whole [E:FINMON_CP2:A7:exact-object-and-arrow-minima]: Object-minimum clause only; the32-arrow lower bound and classification remain uncertified] No mathematical gap in the complete sealed reconstruction and its standard-input boundary; method-exposed root check, not another independent reproof. Record: checks/reviews/root_cp2_acyclic32_whole_audit.md:1-15.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra Pro; effort not exposed; SMALL_CATEGORIES_AS_MODELS/root, effort ChatGPT Pro mode: [the paper as a whole: Final prose revision following complete expert/newcomer readings; three changed page images inspected] Final source/PDF synchronized; all mathematical text unchanged; nine pages pixel-identical and changed pages 6,11,12 inspected. Independent reproof remains a separate event. Record: checks/reviews/root_cp2_final_readers.md:1-36.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 Nov 2026, and every page of the deposit and of Hexagon&#x27;s preview looked at; no fault found.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The question and the verified results</h2>
+<p>This paper concerns the size of a finite category, with every identity counted as an arrow.
+For a category <span class="math inline">\(\C\)</span>, let <span class="math inline">\(N\C\)</span> be its nerve and <span class="math inline">\(B\C=|N\C|\)</span> its classifying space.
+The invariant under consideration is
+<span class="math display">\[a(\CP^2)=\min\{\,|\operatorname{Mor}\C|:\C\text{ finite},\ B\C\simeq\CP^2\,\}.\]</span>
+The minimum among one-object categories is the minimum order of a finite monoid.
+The minimum number of objects among acyclic categories is a different invariant: an acyclic category has no nonidentity endomorphisms and no arrows in both directions between different objects.
+Allowing nontrivial endomorphism monoids changes both the constructions and the lower-bound problem.</p>
+<p><a href="#bib-BenBassat2026">Ben-Bassat (2026, Theorem C)</a> proved the existence of finite monoid models for every finite simply connected CW complex, answering the conjecture of <a href="#bib-Fiedorowicz1984">Fiedorowicz (1984, p. 323)</a>.
+His explicit examples for <span class="math inline">\(\CP^2\)</span> have <span class="math inline">\(1795\)</span> and <span class="math inline">\(122\)</span> elements, and his final computational discussion asks for the least monoid order.
+<a href="#bib-Carcacia2026">Carcacía-Campos (2026, Sections 2–3)</a> develops the complementary problem for finite acyclic categories, using cone attachments and object counts.
+The previously published twenty-three-element monoid, its integral resolution and its cup cocycle occur in <a href="#bib-D2">Classifying spaces (2026, Proposition 5.3)</a>.
+We use that explicit example, with the finite arithmetic written out below, and prove its comparison with a twenty-two-arrow category.
+No optimality of either number is assumed in the proofs.</p>
+<article class="stmt theorem" id="WB-0021.001"><p class="sh"><a class="num" href="#WB-0021.001">Theorem 1.1</a>. <a class="tag" href="../../t/WB-0021.001/index.html" title="permanent address of this statement">WB-0021.001</a></p><div class="st it"><p>There is a finite category <span class="math inline">\(\C\)</span> with two objects <span class="math inline">\(a,b\)</span> such that
+<span class="math display">\[|\C(a,a)|=18,\qquad |\C(b,b)|=1,\qquad
+ |\C(a,b)|=3,\qquad \C(b,a)=\varnothing,\]</span>
+and <span class="math inline">\(B\C\simeq\CP^2\)</span>.
+In particular, <span class="math inline">\(a(\CP^2)\leq22\)</span>.
+The category is specified by the transformation pairs in Section <a class="ref" href="#s-4">4</a> and the restriction in Section <a class="ref" href="#s-6">6</a>; these data determine every composition.</p>
+</div><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 2 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra Pro at inherited effort (not exposed), agent /root/exit_categories, effort ChatGPT Pro mode: [Theorem 1.1 [E:FINMON_CP2:A:category-upper22]: Existence of one explicit twenty-two-arrow category; not classification or comparison of the two inherited constructions] Fresh source monoid, three-state action, all 6862 typed associativity equations and 529 compression products; topological equivalence checked separately. Record: checks/code/cp2/certify_upper.py:1-270 ; checks/certificates/cp2/upper22_certificate.json:1-8617.</li><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra Pro; effort not exposed; separate fresh CP2 worker, effort ChatGPT Pro mode: [Theorem 1.1 [E:FINMON_CP2:A:category-upper22]: Concrete22-arrow application, with published23-element CP2 monoid input expressly granted] Independent associativity and compression-isomorphism computation plus general topological proof; no lower bound or minimizer classification and no blind check of the granted23-element topological input. Record: checks/reviews/cp2_compression_statement_only.md:1-921.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra Pro; effort not exposed; root, effort ChatGPT Pro mode: [Theorem 1.1 [E:FINMON_CP2:A:category-upper22]: Whole concrete application in both proofs; coordinate reversal and non-surjective constant-value map] No fault found; minimal band is5×2 in the opposite monoid and compression restores all15 constants;23-element CP2 topological input remains outside the blind reconstruction. Record: checks/reviews/root_cp2_compression_audit.md:1-19.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra Pro; effort not exposed; root, effort ChatGPT Pro mode: [Theorem 1.1 [E:FINMON_CP2:A:category-upper22]: Whole independently written finite-algebra program read and rerun] All529 products,12167 associativity triples, submonoid/ideal/action identities and529 compression-isomorphism products pass. No lower-bound search. Record: checks/reviews/root_cp2_compression_audit.md:1-19.</li></ul></details></article>
+<p>This upper bound puts the complexity into one endomorphism monoid and a three-element set of arrows to a sink.
+Its proof is integral: rational homology alone would not recognize the projective plane, and neither would a nonzero square that was a nonunit multiple of the top class.
+The comparison used to obtain the category is the following general result.</p>
+<article class="stmt theorem" id="WB-0021.002"><p class="sh"><a class="num" href="#WB-0021.002">Theorem 1.2</a>. <a class="tag" href="../../t/WB-0021.002/index.html" title="permanent address of this statement">WB-0021.002</a></p><div class="st it"><p>Let <span class="math inline">\(M\)</span> be a finite monoid with a proper rectangular-band minimal ideal
+<span class="math inline">\(K=I\times J\)</span>, whose product is <span class="math inline">\((i,j)(i',j')=(i,j')\)</span>.
+Let <span class="math inline">\(S\)</span> be a nonempty finite right <span class="math inline">\(M\)</span>-set, and suppose every element of <span class="math inline">\(K\)</span> acts as a constant transformation of <span class="math inline">\(S\)</span>.
+Let <span class="math inline">\(\C(M,S)\)</span> have source endomorphism monoid <span class="math inline">\(M\)</span>, a sink with only its identity, and cross-hom set <span class="math inline">\(S\)</span>, with precomposition given by the right action.
+There is a finite monoid
+<span class="math display">\[M'=(M\setminus K)\amalg(I\times S),\qquad
+ |M'|=|M|-|I||J|+|I||S|,\]</span>
+such that <span class="math inline">\(B\C(M,S)\simeq BM'\)</span>.
+Its multiplication is given explicitly in Section <a class="ref" href="#s-5">5</a>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra Pro at inherited effort (not exposed), agent /root/exit_categories, effort ChatGPT Pro mode: [Theorem 1.2 [E:FINMON_CP2:A:band-action-compression]: Rectangular-band case with proper ideal and constant right action] Checked all multiplication types, exact comma categories, right-act pushout, row contractions and homotopy pushout; independent review requested. Record: checks/reviews/cp2_author_review.md:1-55.</li><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra Pro; effort not exposed; separate fresh CP2 worker, effort ChatGPT Pro mode: [Theorem 1.2 [E:FINMON_CP2:A:band-action-compression]: Entire general rectangular-band compression statement, no author proof read] Complete independent reconstruction by an explicit presheaf resolution, homological Theorem A proved by a bar bisimplicial argument, and simple connectivity. No comma contractibility asserted. Record: checks/reviews/cp2_compression_statement_only.md:1-921.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra Pro; effort not exposed; root, effort ChatGPT Pro mode: [Theorem 1.2 [E:FINMON_CP2:A:band-action-compression]: Entire921-line independent reconstruction, full current author compression proof, and their dependencies as stated] No fault found; homological independent route and stronger author comma-contractibility route agree, with exact right-act pushout/cofibration and simple-connectivity hypotheses. Record: checks/reviews/root_cp2_compression_audit.md:1-19.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 1.2: the compression] Followed step by step: the coordinates of the rectangular band, c_(tau_m(j)) = c_j m, associativity in M&#x27; (a mixed case checked: sigma_(mn) is constant at i_0 when mn is in K), the Karoubi subcategory D with D(1,1) = M&#x27;, D(e,e) = {e}, D(1,e) = {i_0} x S, D(e,1) = I x {s_0}, the natural contraction to v giving BM&#x27; = BD, the functor F and its composition law, F/e with a terminal object, F/1 as the action category of the pushout M +_K (I x S) with a cone on each row, A(M) with terminal object 1, the rows e_i M, and the homotopy pushout.</li></ul></details></article>
+<p>The proof uses Quillen’s Theorem A, with the comma categories identified rather than only their homology.
+The construction belongs to the same circle of ideas as the collage and retract-object arguments in <a href="#bib-BenBassat2026">Ben-Bassat (2026, Section 2)</a>; its size formula makes it useful for the arrow-minimum question.
+Theorems <a class="ref" href="#WB-0021.006">7.1</a> and <a class="ref" href="#WB-0021.007">7.2</a> give two restrictions on possible smaller two-object models.
+The exact minimum among arbitrary finite categories, and all minimizing categories up to isomorphism and opposition, are not determined by these results.</p>
+<article class="stmt theorem" id="WB-0021.003"><p class="sh"><a class="num" href="#WB-0021.003">Theorem 1.3</a>. <a class="tag" href="../../t/WB-0021.003/index.html" title="permanent address of this statement">WB-0021.003</a></p><div class="st it"><p>There is an acyclic category with five objects and thirty-two arrows whose classifying space is homotopy equivalent to <span class="math inline">\(\CP^2\)</span>.
+The minimum number of objects among all finite acyclic models of <span class="math inline">\(\CP^2\)</span> is therefore exactly five.
+The hom-set sizes and every composition are displayed in Section <a class="ref" href="#s-8">8</a>.
+No assertion that thirty-two is the least arrow count among five-object models is made here.</p>
+</div><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 4 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-11-27</b>, independent re-proof; GPT-6 Astra Pro; effort not exposed; agent /root/cp2_blind_check; same-model, no human, effort ChatGPT Pro mode: [Theorem 1.3 [E:FINMON_CP2:A7:model32]: Entire supplied literal five-object/32-arrow category, statement only before seal; standard normalized-chain, Hurewicz, Whitehead and Hopf inputs granted] Complete independent associativity, integral contraction, primitive cup square, simple connectivity and relative-Hurewicz recognition; no author proof/certificate read before sealing Record: checks/reviews/cp2_acyclic32_statement_only.md:1-404 ; checks/reviews/cp2_acyclic32_portability_addendum.md:1-55.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra Pro; effort not exposed; agent /root/cp2_blind_check; same-model, no human, effort ChatGPT Pro mode: [Theorem 1.3 [E:FINMON_CP2:A7:model32]: Independent literal data and exact integral nerve contraction; no archived producer/certificate imported] All 481 associativity triples; ranks 5,27,89,128,64; 155 unit cancellations; complete I/P/H identities; integral homology Z in 0,2,4; cup-square pairing +1 Record: checks/reviews/cp2_acyclic32_statement_only.md:1-404 ; checks/reviews/cp2_acyclic32_portability_addendum.md:1-55 ; checks/code/cp2/verify_acyclic32_statement_only.py:1-245 ; checks/certificates/cp2/acyclic32_statement_only/certificate.json:1-49934.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra Pro at inherited effort (not exposed), agent /root/exit_categories, effort ChatGPT Pro mode: [Theorem 1.3 [E:FINMON_CP2:A7:model32]: Existence of one explicit acyclic32 model; no isomorphism comparison to absent old literal table] Reconstructed all products from fixed cochain constraints; verified all481 associativity equations, integral homology, primitive square and trivial pi1. Record: checks/reviews/cp2_acyclic32_reconstruction.md:1-13.</li><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra Pro at inherited effort (not exposed), agent /root/exit_categories, effort ChatGPT Pro mode: [Theorem 1.3 [E:FINMON_CP2:A7:model32]: Same explicit model, distinct checker, reverse chain order and elementary chain contractions] No producer or solver imported;155 integral unit cancellations leave ranks1,0,1,0,1; all cochain and cycle equations and both unit pairings pass. Record: checks/reviews/cp2_acyclic32_reconstruction.md:1-13.</li><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra Pro; effort not exposed; SMALL_CATEGORIES_AS_MODELS/root, effort ChatGPT Pro mode: [Theorem 1.3 [E:FINMON_CP2:A7:model32]: Complete independent reconstruction and verifier for the literal five-object32-arrow upper model] No mathematical gap in the complete sealed reconstruction and its standard-input boundary; method-exposed root check, not another independent reproof. Record: checks/reviews/root_cp2_acyclic32_whole_audit.md:1-15.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 1.3: the acyclic model] check_acyclic32.py rerun (PASS: 481 associativity equations, f-vector (5, 27, 89, 128, 64), residual ranks (1, 0, 1, 0, 1), cup square 1, the extreme arrow for pi_1); the pi_1 argument through C(0,4) = {12} and the bound k - 1 on the dimension of the nerve followed by hand.</li></ul></details></article>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The upper-bound proof has an algebraic part and a topological part.
+The algebraic part begins with a monoid of pairs of transformations on sets of sizes three and five.
+Its fifteen constant pairs form a rectangular band.
+Four idempotents in the integral monoid algebra give a projective resolution of length four.
+Explicit bases reduce exactness to equations between small free abelian groups.
+A two-cocycle and a comparison with the normalized bar resolution give unit pairings in degrees two and four.
+Aperiodicity makes the fundamental group trivial, and the relative Hurewicz theorem then recognizes the homotopy type as <span class="math inline">\(\CP^2\)</span>.</p>
+<p>The topological part replaces a rectangular minimal ideal by a band of constant states.
+One idempotent adds a retract object to the new monoid.
+The category with two objects maps to this retract completion.
+One comma category has a terminal object; the other is assembled from contractible action categories by coning off the rows of the minimal ideal.
+Quillen’s theorem proves the comparison.
+For the explicit monoid, a two-element invariant subset of the three states reduces the source monoid to eighteen elements; restoring the third state under compression recovers the original twenty-three-element monoid, with opposite multiplication.</p>
+<p>The structural restrictions use the double mapping cylinder of a biset action bar.
+An equivariant retract gives a topological retract whose quotient is a suspension.
+The nonzero square prevents the degree-two generator from disappearing in that retract.
+For permutation actions, a finite covering and transfer force every degree-two class to vanish on both corners, so its square vanishes.</p>
+<h2 id="s-3"><span class="n">3</span> A recognition lemma</h2>
+<p>This section states precisely why the integral calculation suffices.</p>
+<article class="stmt lemma" id="WB-0021.004"><p class="sh"><a class="num" href="#WB-0021.004">Lemma 3.1</a>. <a class="tag" href="../../t/WB-0021.004/index.html" title="permanent address of this statement">WB-0021.004</a></p><div class="st it"><p>Let <span class="math inline">\(X\)</span> be a simply connected CW complex with
+<span class="math display">\[H_i(X;\Z)=
+ \begin{cases}\Z,&amp;i=0,2,4,\\0,&amp;\text{otherwise}.
+ \end{cases}\]</span>
+If a generator <span class="math inline">\(u\in H^2(X;\Z)\)</span> has square generating <span class="math inline">\(H^4(X;\Z)\)</span>, then <span class="math inline">\(X\simeq\CP^2\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0021.005">Proposition 4.1</a>, <a href="#WB-0021.006">Theorem 7.1</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-27</b>, targeted proof check; GPT-6 Astra Pro; inherited effort not exposed; agent /root/exit_categories, effort ChatGPT Pro mode: [Lemma 3.1 [E:SMALL_CATEGORIES_AS_MODELS:CP2-RECOGNITION]: Complete recognition statement and proof, including no finite-dimensional assumption] No fault in relative Hurewicz attachments, homological Whitehead, Hopf generator or sign change. Record: checks/reviews/cp2_recognition_inventory.md:11-11.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By the Hurewicz theorem, choose <span class="math inline">\(f:S^2\to X\)</span> inducing an isomorphism on <span class="math inline">\(H_2\)</span> and on <span class="math inline">\(\pi_2\)</span>.
+Replace <span class="math inline">\(f\)</span> by its mapping-cylinder inclusion, writing the resulting pair as <span class="math inline">\((X,S^2)\)</span> without changing the homotopy type of <span class="math inline">\(X\)</span>.
+The pair is two-connected.
+Its relative integral homology is <span class="math inline">\(\Z\)</span> in degree four and zero in every other degree.
+Relative Hurewicz first gives <span class="math inline">\(\pi_3(X,S^2)=0\)</span> and then
+<span class="math inline">\(\pi_4(X,S^2)\cong H_4(X,S^2)\cong\Z\)</span>; see <a href="#bib-Hatcher2002">Hatcher (2002, Theorem 4.37)</a>.
+Represent a generator by a map of pairs <span class="math inline">\((D^4,S^3)\to(X,S^2)\)</span>, whose boundary is a map <span class="math inline">\(h:S^3\to S^2\)</span>.
+The resulting map <span class="math inline">\(S^2\cup_hD^4\to X\)</span> is an integral homology equivalence.
+Both spaces are simply connected, so the homological Whitehead theorem makes it a homotopy equivalence (<a href="#bib-Hatcher2002">Hatcher, 2002</a>, Corollary 4.33).
+The square condition says that the Hopf invariant of <span class="math inline">\(h\)</span> is <span class="math inline">\(\pm1\)</span>.
+The Hopf invariant is a homomorphism <span class="math inline">\(\pi_3(S^2)\to\Z\)</span> and takes the Hopf map, a generator, to <span class="math inline">\(1\)</span> (<a href="#bib-Hatcher2002">Hatcher, 2002</a>, Example 4.51 and Proposition 4B.1).
+Thus <span class="math inline">\(h\)</span> is the Hopf map or its negative.
+Changing the orientation of the attached four-cell identifies the resulting homotopy types, both of which are <span class="math inline">\(\CP^2\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> The twenty-three-element monoid</h2>
+<p>This section verifies the explicit monoid used by the upper construction.
+Put <span class="math inline">\(I=\{0,1,2\}\)</span> and <span class="math inline">\(J=\{0,1,2,3,4\}\)</span>.
+For transformations <span class="math inline">\(\sigma:I\to I\)</span> and <span class="math inline">\(\tau:J\to J\)</span>, use the product
+<span class="math display">\[(\sigma,\tau)(\sigma',\tau')=(\sigma\circ\sigma',\tau'\circ\tau).\]</span>
+Let <span class="math inline">\(L\)</span> consist of the identity, all fifteen pairs <span class="math inline">\(x_{ij}\)</span> of constant maps with values <span class="math inline">\(i,j\)</span>, and the following seven pairs.
+A word records the images of the states in increasing order.
+<span class="math display">\[\begin{array}{c|ccccccc}
+ &amp;a&amp;b&amp;c&amp;d&amp;e&amp;f&amp;g\\\hline
+\sigma&amp;002&amp;002&amp;010&amp;202&amp;202&amp;202&amp;212\\
+\tau&amp;02200&amp;41144&amp;04034&amp;03300&amp;12211&amp;40044&amp;00334
+\end{array}\]</span>
+The convention for a product of endomorphisms is categorical: <span class="math inline">\(mn\)</span> means <span class="math inline">\(m\circ n\)</span>.</p>
+<article class="stmt proposition" id="WB-0021.005"><p class="sh"><a class="num" href="#WB-0021.005">Proposition 4.1</a>. <a class="tag" href="../../t/WB-0021.005/index.html" title="permanent address of this statement">WB-0021.005</a></p><div class="st it"><p>The set <span class="math inline">\(L\)</span> is a monoid of order twenty-three and <span class="math inline">\(BL\simeq\CP^2\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0021.004">Lemma 3.1</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 computation or formal certificate</summary><ul><li><b>2026-11-27</b>, computation or formal certificate; GPT-6 Astra Pro at inherited effort (not exposed), agent /root/exit_categories, effort ChatGPT Pro mode: [Proposition 4.1 [E:FINMON_CP2:A:monoid-upper23]: One explicit twenty-three-element monoid only; not two constructions or its automorphism group] Fresh transformation table, all 23^3 associativity equations, integral resolution bases and exactness, normalized bar comparison, primitive pairings -1 and 1. Record: checks/code/cp2/certify_upper.py:1-270 ; checks/certificates/cp2/upper22_certificate.json:1-8617.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 1.1 and Proposition 4.1: the certificate] certify_upper.py rerun: monoid order 23, category arrows 22, resolution ranks 3, 10, 13, 8, 3 with differential ranks 1, 2, 8, 5, 3 (exactness), cup pairings -1 and 1, all 6,862 associativity equations of the category.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Composition of transformations is associative, so it suffices to check closure.
+Products involving a constant pair are
+<span class="math display">\[mx_{ij}=x_{\sigma_m(i),j},\qquad
+ x_{ij}m=x_{i,\tau_m(j)}.\]</span>
+Products of the seven remaining elements are obtained by the displayed transformation rule; they belong to the same twenty-three-element set.
+For reproducibility, the complete table is determined by the two words of each actor, with no unspecified choice.
+Every element satisfies <span class="math inline">\(m^3=m^2\)</span>: <span class="math inline">\(a,b,c,g\)</span> are idempotent, while
+<span class="math inline">\(d^2=x_{20}\)</span>, <span class="math inline">\(e^2=x_{22}\)</span> and <span class="math inline">\(f^2=x_{24}\)</span>.
+In the group completion these equations force every element to be the identity.
+The fundamental group of the nerve is the group with generators the arrows and relations <span class="math inline">\([m][n]=[mn]\)</span>, as follows from its two-skeleton.
+Thus <span class="math inline">\(BL\)</span> is simply connected.</p>
+<p>Set <span class="math inline">\(R=\Z L\)</span> and introduce the idempotents
+<span class="math display">\[p=x_{00},\qquad q=c-x_{00},\qquad r=1-c,\qquad t=a-x_{00}.\]</span>
+The left ideals <span class="math inline">\(P=Rp\)</span>, <span class="math inline">\(E=Rq\)</span>, <span class="math inline">\(F=Rr\)</span>, <span class="math inline">\(G=Rt\)</span> are projective.
+Consider the augmented sequence
+<span class="anchor" id="eq-1"></span><span class="math display">\[0\longrightarrow P\xrightarrow{d_4}G\oplus G
+\xrightarrow{d_3}P\oplus F\xrightarrow{d_2}E
+\xrightarrow{d_1}P\xrightarrow{\epsilon}\Z\longrightarrow0,\tag{1}\]</span>
+where <span class="math inline">\(\epsilon\)</span> is augmentation and the maps are determined <span class="math inline">\(R\)</span>-linearly by
+<span class="math display">\[\begin{align*}
+d_1(q)&amp;=x_{10}-x_{00},&amp; d_2(p,0)&amp;=x_{03}-x_{00},\\
+d_2(0,r)&amp;=c+d-g-x_{00},&amp;
+d_3(t,0)&amp;=(x_{00}-x_{20},b+e-f-x_{01}),\\
+d_3(0,t)&amp;=(0,a-x_{00}),&amp;
+d_4(p)&amp;=(x_{02}-x_{00},x_{00}-x_{02}).\end{align*}\]</span>
+Each stated image is fixed on the left by the generating idempotent of its source, which is exactly the condition for the map out of that left ideal to be well defined.</p>
+<p>Here are integral bases in which exactness can be checked directly:
+<span class="math display">\[\begin{align*}
+P:&amp;\quad x_{00},x_{10},x_{20};\\
+E:&amp;\quad x_{03}-x_{00},\ x_{04}-x_{00},\ x_{13}-x_{10},\ x_{14}-x_{10},\\
+ &amp;\quad x_{23}-x_{20},\ x_{24}-x_{20},\ c-x_{00},\ d-x_{20},\ f-x_{20},\ g-x_{20};\\
+F:&amp;\quad x_{02}-x_{00},\ x_{04}-x_{01},\ x_{12}-x_{10},\ x_{14}-x_{11},\\
+ &amp;\quad x_{22}-x_{20},\ x_{24}-x_{21},\ a-x_{00},\ b-x_{01},\ c-1,\ f-e;\\
+G:&amp;\quad x_{02}-x_{00},\ x_{12}-x_{10},\ x_{22}-x_{20},\ a-x_{00}.\end{align*}\]</span>
+To verify that these are bases, multiply each generating idempotent by each of the twenty-three elements.
+Every product lies in the displayed integer span; conversely every displayed vector is such a product or an integer combination of them.
+Linear independence follows by the coefficients of <span class="math inline">\(x_{i3},x_{i4},c,d,f,g\)</span> for <span class="math inline">\(E\)</span>, of <span class="math inline">\(x_{i2},x_{i4},a,b,c,f\)</span> for <span class="math inline">\(F\)</span>, and immediately for <span class="math inline">\(P,G\)</span>.</p>
+<p>Write <span class="math inline">\(E_i\)</span> for the displayed basis of <span class="math inline">\(E\)</span>, <span class="math inline">\(V_i\)</span> for the concatenated basis of <span class="math inline">\(P\oplus F\)</span>, and <span class="math inline">\(W_i\)</span> for that of <span class="math inline">\(G\oplus G\)</span>; subscripts start at one.
+The only nonzero values of <span class="math inline">\(d_1\)</span> are
+<span class="math display">\[E_7\mapsto -P_1+P_2,\quad
+ E_8,E_9\mapsto P_1-P_3,\quad
+ E_{10}\mapsto P_2-P_3.\]</span>
+Hence its image is <span class="math inline">\(\ker\epsilon\)</span>, and its kernel has basis
+<span class="math display">\[E_1,\ldots,E_6,\ E_8-E_9,\ E_7+E_8-E_{10}.\]</span>
+The nonzero values of <span class="math inline">\(d_2\)</span> are
+<span class="math display">\[\begin{align*}
+V_1&amp;\mapsto E_1,&amp; V_2&amp;\mapsto E_3,&amp;V_3&amp;\mapsto E_5,\\
+V_5&amp;\mapsto-E_1-E_2,&amp;V_7&amp;\mapsto-E_3-E_4,&amp;V_9&amp;\mapsto-E_5-E_6,\\
+V_{11}&amp;\mapsto-E_1+E_8-E_9,&amp;
+V_{12}&amp;\mapsto-E_7-E_8+E_{10},&amp;
+V_{13}&amp;\mapsto-E_5+E_8-E_9.\end{align*}\]</span>
+These generate the displayed kernel of <span class="math inline">\(d_1\)</span>, and their relations show that <span class="math inline">\(\ker d_2\)</span> has basis
+<span class="math display">\[V_4,V_6,V_8,V_{10},V_1-V_3+V_{11}-V_{13}.\]</span>
+The map <span class="math inline">\(d_3\)</span> sends <span class="math inline">\(W_1,W_5\)</span> to <span class="math inline">\(V_4\)</span>, <span class="math inline">\(W_2,W_6\)</span> to <span class="math inline">\(V_6\)</span>, <span class="math inline">\(W_3,W_7\)</span> to <span class="math inline">\(V_8\)</span>, <span class="math inline">\(W_8\)</span> to <span class="math inline">\(V_{10}\)</span>, and <span class="math inline">\(W_4\)</span> to the last displayed vector.
+Its image is therefore <span class="math inline">\(\ker d_2\)</span>, and its kernel has basis
+<span class="math inline">\(W_1-W_5,W_2-W_6,W_3-W_7\)</span>.
+These are the respective images of the three basis vectors of <span class="math inline">\(P\)</span> under <span class="math inline">\(d_4\)</span>.
+This proves exactness of <a class="ref" href="#eq-1">(1)</a> over the integers, including injectivity at the left end.</p>
+<p>For an idempotent <span class="math inline">\(v\in R\)</span>, the tensor product <span class="math inline">\(\Z\otimes_RRv\)</span> is the image of the endomorphism <span class="math inline">\(\epsilon(v)\)</span> of <span class="math inline">\(\Z\)</span>.
+The augmentations of <span class="math inline">\(p,q,r,t\)</span> are <span class="math inline">\(1,0,0,0\)</span>.
+Tensoring <a class="ref" href="#eq-1">(1)</a> with the trivial right module therefore gives <span class="math inline">\(\Z\)</span> in degrees <span class="math inline">\(0,2,4\)</span> and zero groups elsewhere.
+Consequently <span class="math inline">\(H_i(BL;\Z)\)</span> has the groups in Lemma <a class="ref" href="#WB-0021.004">3.1</a>.</p>
+<p>It remains to compute a primitive cup square.
+Let <span class="math inline">\(\lambda:J\times I\to\Z\)</span> be zero except for
+<span class="math display">\[\lambda(1,1)=\lambda(1,2)=\lambda(2,2)=\lambda(4,1)=1,
+\qquad \lambda(3,1)=-1,\]</span>
+and define
+<span class="anchor" id="eq-2"></span><span class="math display">\[u(m,n)=\lambda(\tau_m(0),\sigma_n(0)).\tag{2}\]</span>
+It is normalized and satisfies
+<span class="math display">\[u(n,l)-u(mn,l)+u(m,nl)-u(m,n)=0.\]</span>
+This is a finite identity of the displayed transformations.
+One can check it by substituting each constant actor using the two product formulas, then the seven pairs in the table; the accompanying arithmetic certificate checks every ordered triple as well.
+The Alexander–Whitney formula represents its square by
+<span class="math inline">\(u(m_1,m_2)u(m_3,m_4)\)</span>.</p>
+<p>For completeness, the integral generators used for evaluating this square are determined without any kernel choice.
+Let <span class="math inline">\(B_\bullet\)</span> be the normalized free left <span class="math inline">\(R\)</span> bar resolution, with
+<span class="math display">\[\begin{align*}
+\partial(z[m_1|\cdots|m_n])={}&amp;zm_1[m_2|\cdots|m_n]\\
+&amp;+\sum_{i=1}^{n-1}(-1)^iz[m_1|\cdots|m_im_{i+1}|\cdots|m_n]
++(-1)^nz[m_1|\cdots|m_{n-1}],\end{align*}\]</span>
+where a word containing the identity is zero.
+Define an additive contraction by
+<span class="math inline">\(s(z[m_1|\cdots|m_n])=[z|m_1|\cdots|m_n]\)</span> for <span class="math inline">\(z\ne1\)</span> and by zero for <span class="math inline">\(z=1\)</span>.
+The cancellation of adjacent faces gives <span class="math inline">\(\partial s+s\partial=\id\)</span> in positive degrees, and in degree zero after subtracting the augmentation.
+Set <span class="math inline">\(F_0(p)=p[\ ]\)</span>.
+For the generating idempotent <span class="math inline">\(v\)</span> of a summand in degree <span class="math inline">\(n&gt;0\)</span>, recursively set
+<span class="math display">\[F_n(v)=v\,s\bigl(F_{n-1}(d_nv)\bigr),\]</span>
+and extend <span class="math inline">\(R\)</span>-linearly.
+The factor <span class="math inline">\(v\)</span> ensures that this extension is well defined.
+Induction using the contraction identity gives <span class="math inline">\(\partial F_n=F_{n-1}d_n\)</span>.
+This is a comparison over the identity of the trivial module and hence induces an isomorphism on homology after tensoring.</p>
+<p>Let <span class="math inline">\(z_2,z_4\)</span> be the images of <span class="math inline">\(F_2(p,0),F_4(p)\)</span> after tensoring.
+For instance,
+<span class="math display">\[z_2=[x_{00}|x_{00}]-[x_{00}|x_{10}]
+      -[x_{03}|x_{00}]+[x_{03}|x_{10}].\]</span>
+Substitution in <a class="ref" href="#eq-2">(2)</a> gives <span class="math inline">\(u(z_2)=-1\)</span>.
+The same recursion gives <span class="math inline">\(z_4\)</span> with <span class="math inline">\(108\)</span> nonzero words.
+Among those words, exactly one contributes to <span class="math inline">\(u\smile u\)</span>:
+<span class="math display">\[[x_{02}|x_{20}|x_{03}|x_{10}],\qquad
+ \text{coefficient }-1,\quad
+ u(x_{02},x_{20})u(x_{03},x_{10})=-1.\]</span>
+Thus <span class="math inline">\((u\smile u)(z_4)=1\)</span>.
+The recursion, not a numerical approximation, specifies the whole cycle; its complete expansion and each differential equality are included in the certificate.
+The two pairings show that <span class="math inline">\([u]\)</span> and <span class="math inline">\([u]^2\)</span> are integral generators.
+Lemma <a class="ref" href="#WB-0021.004">3.1</a> proves <span class="math inline">\(BL\simeq\CP^2\)</span>.</p>
+<p class="qed">□</p></div>
+<p>The program <em>CP2 Upper Certificate</em> in the <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench">workbench</a> reconstructs the multiplication table from the transformations and verifies all <span class="math inline">\(23^3\)</span> associativity and cocycle equations, the projective-ideal bases, the integer differentials, the comparison chains and both pairings.
+It also verifies the twenty-two-arrow category constructed below.
+The exactness argument above makes the meaning of every matrix check explicit.</p>
+<h2 id="s-5"><span class="n">5</span> Compression of a constant minimal band</h2>
+<p>This section proves Theorem <a class="ref" href="#WB-0021.002">1.2</a>, including the comma-category contractions.
+For <span class="math inline">\(m\in M\)</span>, left and right multiplication induce transformations
+<span class="math inline">\(\sigma_m:I\to I\)</span> and <span class="math inline">\(\tau_m:J\to J\)</span> with
+<span class="math display">\[m(i,j)=(\sigma_m(i),j),\qquad (i,j)m=(i,\tau_m(j)).\]</span>
+These formulas follow directly from the rectangular-band law and associativity.
+If <span class="math inline">\(k\in K\)</span> acts constantly on <span class="math inline">\(S\)</span>, write <span class="math inline">\(c_k\)</span> for its value.
+The right-action identities give <span class="math inline">\(c_{kl}=c_l\)</span> for <span class="math inline">\(k,l\in K\)</span>.
+Consequently <span class="math inline">\(c_{(i,j)}\)</span> depends only on <span class="math inline">\(j\)</span>; write it as <span class="math inline">\(c_j\)</span>.
+Moreover <span class="math inline">\(c_{\tau_m(j)}=c_jm\)</span>.
+Define
+<span class="math display">\[\eta(i,j)=(i,c_j)\in I\times S.\]</span>
+Then <span class="math inline">\(\eta(mk)=m\eta(k)\)</span> and <span class="math inline">\(\eta(km)=\eta(k)m\)</span> for the actions below.</p>
+<p>On <span class="math inline">\(M'=(M\setminus K)\amalg(I\times S)\)</span>, keep an old product when it lies outside <span class="math inline">\(K\)</span>, and replace it by its <span class="math inline">\(\eta\)</span>-image when it lies in <span class="math inline">\(K\)</span>.
+Set
+<span class="math display">\[m(i,s)=(\sigma_m(i),s),\qquad
+ (i,s)m=(i,sm),\qquad
+ (i,s)(j,t)=(i,t).\]</span>
+The equivariance equations for <span class="math inline">\(\eta\)</span>, together with the left and right action laws, verify associativity for every placement of old and new factors.
+For three old factors whose product enters the ideal, both bracketings give the <span class="math inline">\(\eta\)</span>-image of their product in <span class="math inline">\(M\)</span>; if no intermediate product enters the ideal, associativity is unchanged.
+The old identity remains an identity because <span class="math inline">\(K\)</span> is proper.
+The map <span class="math inline">\(q:M\to M'\)</span> equal to the identity off <span class="math inline">\(K\)</span> and to <span class="math inline">\(\eta\)</span> on <span class="math inline">\(K\)</span> is a unital homomorphism.</p>
+<p>Fix <span class="math inline">\(i_0\in I\)</span>, <span class="math inline">\(s_0\in S\)</span> and <span class="math inline">\(e=(i_0,s_0)\)</span>.
+In the full subcategory <span class="math inline">\(D\)</span> of <span class="math inline">\(\Kar(M')\)</span> on the idempotents <span class="math inline">\(1,e\)</span>, use
+<span class="math inline">\(D(v,w)=wM'v\)</span>.
+Then
+<span class="math display">\[D(1,1)=M',\quad D(e,e)=\{e\},\quad
+ D(1,e)=\{i_0\}\times S,\quad D(e,1)=I\times\{s_0\}.\]</span>
+The inclusion of the object <span class="math inline">\(1\)</span> induces <span class="math inline">\(BM'\simeq BD\)</span>.
+Indeed, for an object <span class="math inline">\(v\in\{1,e\}\)</span> its comma category has objects <span class="math inline">\(x\in vM'\)</span> and morphisms <span class="math inline">\(x\to y\)</span> labelled <span class="math inline">\(m\in M'\)</span> with <span class="math inline">\(ym=x\)</span>.
+Since <span class="math inline">\(v^2=v\)</span>, the arrow <span class="math inline">\(x\to v\)</span> labelled <span class="math inline">\(x\)</span> defines a natural transformation from the identity functor to the constant functor at <span class="math inline">\(v\)</span>.
+Its nerve is contractible, and Quillen’s Theorem A applies (<a href="#bib-Quillen1973">Quillen, 1973</a>, Theorem A).</p>
+<p>There is a functor <span class="math inline">\(F:\C(M,S)\to D\)</span> taking the source to <span class="math inline">\(1\)</span>, the sink to <span class="math inline">\(e\)</span>, a source endomorphism to its <span class="math inline">\(q\)</span>-image, and <span class="math inline">\(s\in S\)</span> to <span class="math inline">\((i_0,s)\)</span>.
+The right-action law is exactly its composition condition.
+The comma category <span class="math inline">\(F\downarrow e\)</span> has the sink with its identity as terminal object.</p>
+<p>The objects of <span class="math inline">\(F\downarrow1\)</span> over the source are <span class="math inline">\(n\in M'\)</span>, and those over the sink are <span class="math inline">\(*_i\)</span>, <span class="math inline">\(i\in I\)</span>.
+An arrow <span class="math inline">\(n\to n'\)</span> over a source endomorphism <span class="math inline">\(m\)</span> satisfies <span class="math inline">\(n'q(m)=n\)</span>.
+An arrow from a source object to <span class="math inline">\(*_i\)</span> is labelled by a state <span class="math inline">\(s\)</span> and exists exactly when its source is <span class="math inline">\((i,s)\)</span>.
+There are no other nonidentity arrows with a star as source.</p>
+<p>For a right <span class="math inline">\(M\)</span>-set <span class="math inline">\(T\)</span>, let <span class="math inline">\(A(T)\)</span> have objects <span class="math inline">\(t\in T\)</span> and arrows <span class="math inline">\(t\to t'\)</span> labelled <span class="math inline">\(m\)</span> when <span class="math inline">\(t'm=t\)</span>.
+Its <span class="math inline">\(d\)</span>-simplices are naturally <span class="math inline">\(T\times M^d\)</span>, parametrized by the final object and the successive labels.
+Thus this nerve construction preserves pushouts of right <span class="math inline">\(M\)</span>-sets and inclusions.
+The right-act pushout
+<span class="math inline">\(M'=M\amalg_K(I\times S)\)</span> yields a pushout description of the source part of the comma category.
+Adding <span class="math inline">\(*_i\)</span> cones off the whole row action category <span class="math inline">\(A(S)\)</span>.
+Hence its classifying space is
+<span class="anchor" id="eq-3"></span><span class="math display">\[BA(M)\ \amalg_{BA(K)}\
+ \coprod_{i\in I}\operatorname{Cone}(BA(S)).\tag{3}\]</span>
+There are no omitted mixed simplices: a chain ending at <span class="math inline">\(*_i\)</span> has all earlier vertices in its row, since <span class="math inline">\(K\)</span> is a right ideal and right multiplication preserves rows.
+The inclusion <span class="math inline">\(BA(K)\to BA(M)\)</span> is a simplicial cofibration, so <a class="ref" href="#eq-3">(3)</a> computes the corresponding homotopy pushout.</p>
+<p>The category <span class="math inline">\(A(M)\)</span> has terminal object <span class="math inline">\(1\)</span>.
+Each row of <span class="math inline">\(K\)</span> is <span class="math inline">\(e_iM\)</span> for any idempotent <span class="math inline">\(e_i\)</span> in that row.
+As above, the arrows <span class="math inline">\(x\to e_i\)</span> labelled <span class="math inline">\(x\)</span> give a natural contraction of <span class="math inline">\(A(e_iM)\)</span>: naturality is precisely <span class="math inline">\(ym=x\)</span>.
+Thus <span class="math inline">\(BA(K)\to I\)</span> is a homotopy equivalence.
+Each cone in <a class="ref" href="#eq-3">(3)</a> is contractible, and the map from its row component of <span class="math inline">\(BA(K)\)</span> is a homotopy equivalence.
+The whole map from <span class="math inline">\(BA(K)\)</span> to the disjoint union of cones is therefore a homotopy equivalence.
+Its homotopy pushout with <span class="math inline">\(BA(M)\)</span> is homotopy equivalent to the contractible space <span class="math inline">\(BA(M)\)</span>.
+Both comma categories are contractible, so Quillen’s Theorem A proves <span class="math inline">\(B\C(M,S)\simeq BD\simeq BM'\)</span>, as asserted.</p>
+<h2 id="s-6"><span class="n">6</span> The category with twenty-two arrows</h2>
+<p>This section applies compression to the explicit monoid without a search over unspecified actions.
+Let <span class="math inline">\(L\)</span> be the monoid of Section <a class="ref" href="#s-4">4</a> and put <span class="math inline">\(L^{\op}\)</span> for its opposite.
+Every transformation <span class="math inline">\(\sigma_m\)</span> in the seven-element table preserves <span class="math inline">\(\{0,2\}\subset I\)</span>.
+Therefore
+<span class="math display">\[M=\{1,a,b,c,d,e,f,g\}
+    \amalg\{x_{ij}:i\in\{0,2\},\ j\in J\}\]</span>
+is an eighteen-element submonoid of <span class="math inline">\(L^{\op}\)</span>.
+Its minimal ideal is the rectangular band <span class="math inline">\(J\times\{0,2\}\)</span>, where <span class="math inline">\(x_{ij}\)</span> is written in coordinates <span class="math inline">\((j,i)\)</span>.
+The seven nonconstant actors cannot lie in that ideal, while multiplication by a constant enters it; it is indeed the minimal ideal.</p>
+<p>Use the right action on <span class="math inline">\(S=I\)</span> given by <span class="math inline">\(s\cdot m=\sigma_m(s)\)</span>.
+For opposite multiplication <span class="math inline">\(m*n=nm\)</span> in <span class="math inline">\(L\)</span>, one has
+<span class="math display">\[(s\cdot m)\cdot n=\sigma_n\sigma_m(s)=\sigma_{m*n}(s).\]</span>
+All band elements act constantly.
+Compression replaces <span class="math inline">\(J\times\{0,2\}\)</span> by <span class="math inline">\(J\times I\)</span>.
+Sending the new element <span class="math inline">\((j,i)\)</span> to <span class="math inline">\(x_{ij}\)</span> identifies the compressed monoid with <span class="math inline">\(L^{\op}\)</span>: on old elements the product is opposite multiplication, and the mixed products are the same two transformation formulas with their roles exchanged.
+Theorem <a class="ref" href="#WB-0021.002">1.2</a> gives
+<span class="math display">\[B\C(M,I)\simeq B(L^{\op})\cong BL\simeq\CP^2.\]</span>
+The middle homeomorphism reverses every simplex.
+There are <span class="math inline">\(18+1+3=22\)</span> arrows, proving Theorem <a class="ref" href="#WB-0021.001">1.1</a>.
+The literal typed composition table satisfies all <span class="math inline">\(6862\)</span> composable-triple associativity equations; these are checked directly by the certificate as well as implied by the action construction.</p>
+<h2 id="s-7"><span class="n">7</span> Two restrictions on smaller models</h2>
+<p>This section gives structural tests whose conclusions do not assume any finite census.
+Let <span class="math inline">\(M,N\)</span> be finite monoids and let <span class="math inline">\(S\)</span> be a nonempty finite left-<span class="math inline">\(N\)</span>, right-<span class="math inline">\(M\)</span> biset.
+Its collage <span class="math inline">\(\C_S\)</span> has two objects, corner monoids <span class="math inline">\(M,N\)</span>, cross-hom set <span class="math inline">\(S\)</span> and no arrows in the reverse direction.
+The classifying space has the double mapping cylinder model
+<span class="math display">\[BM\longleftarrow E_S\longrightarrow BN,\]</span>
+where <span class="math inline">\(E_S\)</span> is the two-sided action bar.
+One way to verify this model is to divide each nonconstant nerve simplex at its unique crossing arrow; the remaining blocks are words of endomorphisms in the two corners.
+Their face maps are precisely the two action-bar faces and the two endpoint maps.
+This is the collage description of <a href="#bib-BenBassat2026">Ben-Bassat (2026, Lemma 2.5)</a>.</p>
+<article class="stmt theorem" id="WB-0021.006"><p class="sh"><a class="num" href="#WB-0021.006">Theorem 7.1</a>. <a class="tag" href="../../t/WB-0021.006/index.html" title="permanent address of this statement">WB-0021.006</a></p><div class="st it"><p>Suppose <span class="math inline">\(T\subseteq S\)</span> is a nonempty sub-biset with an equivariant retraction <span class="math inline">\(r:S\to T\)</span>.
+If <span class="math inline">\(B\C_S\simeq\CP^2\)</span>, then <span class="math inline">\(B\C_T\simeq\CP^2\)</span>.
+Consequently an arrow-minimal collage of this homotopy type has no proper equivariant retract of its cross-hom biset.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0021.004">Lemma 3.1</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra Pro at inherited effort (not exposed), agent /root/exit_categories, effort ChatGPT Pro mode: [Theorem 7.1 [E:FINMON_CP2:CP2:A-biset-retract]: All nonempty finite equivariant biset retracts of a CP2 collage] Checked suspension quotient, integral splitting, preservation of primitive square, simple connectivity and recognition. Record: checks/reviews/cp2_author_review.md:1-55.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 7.1: retracts of the biset] Followed: the quotient by the retract is a suspension, so the degree-two generator survives in the retract, the summands of integral homology, Lemma 3.1.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Inclusion and retraction give functors that are the identity on both corners, hence a retraction <span class="math inline">\(B\C_S\to B\C_T\)</span>.
+Choose the double mapping cylinders as CW models.
+The action-bar inclusion <span class="math inline">\(E_T\subseteq E_S\)</span> is a simplicial subcomplex, and the two vertex spaces coincide.
+Their quotient is
+<span class="math display">\[B\C_S/B\C_T\cong\Sigma(E_S/E_T),\]</span>
+the reduced suspension of the pointed quotient.
+All positive-dimensional products in its reduced cohomology vanish.</p>
+<p>If <span class="math inline">\(H^2(B\C_T;\Q)\)</span> were zero, the generator in <span class="math inline">\(H^2(B\C_S;\Q)\)</span> would lift from the quotient by the long exact sequence of the pair.
+Its square would then be zero, contrary to <span class="math inline">\(B\C_S\simeq\CP^2\)</span>.
+Every integral homology group of <span class="math inline">\(B\C_T\)</span> is a direct summand of the corresponding group of <span class="math inline">\(B\C_S\)</span>.
+It follows that <span class="math inline">\(H_2(B\C_T;\Z)=\Z\)</span> and that the retraction and inclusion are isomorphisms there.
+The degree-two generator therefore pulls back to a generator on <span class="math inline">\(B\C_S\)</span>.
+Its square is nonzero, forcing <span class="math inline">\(H_4(B\C_T;\Z)=\Z\)</span>; the split maps are isomorphisms in that degree too, and the square is primitive.
+All other positive integral homology groups vanish.
+Its fundamental group is a retract of the trivial group, hence trivial.
+Lemma <a class="ref" href="#WB-0021.004">3.1</a> identifies its homotopy type.
+The arrow count has decreased by <span class="math inline">\(|S|-|T|\)</span> when the retract is proper.</p>
+<p class="qed">□</p></div>
+<article class="stmt theorem" id="WB-0021.007"><p class="sh"><a class="num" href="#WB-0021.007">Theorem 7.2</a>. <a class="tag" href="../../t/WB-0021.007/index.html" title="permanent address of this statement">WB-0021.007</a></p><div class="st it"><p>If both actions on <span class="math inline">\(S\)</span> are by permutations, every product of two degree-two rational cohomology classes of <span class="math inline">\(B\C_S\)</span> is zero.
+In particular, such a collage does not have the homotopy type of <span class="math inline">\(\CP^2\)</span>.</p>
+</div><details class="checks" data-pagefind-ignore><summary>2 checks: 1 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-27</b>, used and rechecked in this run; GPT-6 Astra Pro at inherited effort (not exposed), agent /root/exit_categories, effort ChatGPT Pro mode: [Theorem 7.2 [E:FINMON_CP2:CP2:A-permutation-biset]: Commuting permutation actions on a finite nonempty biset] Checked covering/transfer, H1 corner vanishing, Kunneth, restriction and relative cup product. Record: checks/reviews/cp2_author_review.md:1-55.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 7.2: permutation bisets] Followed: H^1 of a finite monoid vanishes rationally, the finite covering and its transfer, Kunneth, the vanishing of both corner restrictions and the relative cup product.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For a finite monoid <span class="math inline">\(M\)</span>, the group <span class="math inline">\(H^1(BM;\Q)\)</span> is zero.
+Indeed a one-cocycle is a homomorphism from <span class="math inline">\(M\)</span> to the additive group <span class="math inline">\(\Q\)</span>; the eventual repetition of powers of each element forces its value to vanish.
+The same holds for <span class="math inline">\(N\)</span>.</p>
+<p>For the left-action factor, identify <span class="math inline">\(B(N^{\mathrm{op}})\)</span> with <span class="math inline">\(BN\)</span> by reversing simplices; this fixes the variance convention.
+The commuting permutation actions define a finite covering
+<span class="math inline">\(p:E_S\to BM\times BN\)</span>, with <span class="math inline">\(|S|\)</span> sheets.
+In the action-category model each simplex of the base has exactly <span class="math inline">\(|S|\)</span> lifts, one for each initial state, and all transitions are bijections.
+The diagonal action bar has the same realization, over the product, as the two-sided bar used above.
+Summing lifts gives the usual transfer, whose composite with pullback is multiplication by <span class="math inline">\(|S|\)</span>.
+Thus <span class="math inline">\(p^*\)</span> is injective on rational cohomology.
+Künneth and the vanishing of first cohomology identify
+<span class="math display">\[H^2(BM\times BN;\Q)=H^2(BM;\Q)\oplus H^2(BN;\Q).\]</span>
+For a degree-two class on the double mapping cylinder, the two corner restrictions have equal pullbacks to <span class="math inline">\(E_S\)</span>.
+Their difference therefore lies in the kernel of <span class="math inline">\(p^*\)</span>, so both restrictions are zero.</p>
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be overlapping cylinder neighborhoods of the two corners that cover <span class="math inline">\(B\C_S\)</span> and deformation retract onto <span class="math inline">\(BM\)</span> and <span class="math inline">\(BN\)</span> respectively.
+Every degree-two class lifts both to relative cohomology with respect to <span class="math inline">\(A\)</span> and with respect to <span class="math inline">\(B\)</span>.
+Lift one of two classes relative to <span class="math inline">\(A\)</span> and the other relative to <span class="math inline">\(B\)</span>.
+Their relative cup product lies in
+<span class="math inline">\(H^4(B\C_S,A\cup B;\Q)=0\)</span>.
+Its image is the ordinary product, which therefore vanishes.</p>
+<p class="qed">□</p></div>
+<h2 id="s-8"><span class="n">8</span> An acyclic model on five objects</h2>
+<p>This section gives a second explicit model, for the acyclic object-count problem studied by <a href="#bib-Carcacia2026">Carcacía-Campos (2026)</a>.
+The five objects are <span class="math inline">\(0,1,2,3,4\)</span> and their identity arrows have the same labels.
+There are no other endomorphisms and no arrows from a larger object to a smaller one.
+The nonidentity hom-sets are
+<span class="math display">\[\begin{array}{c|ccccc}
+(i,j)&amp;01&amp;02&amp;03&amp;04&amp;12\\\hline
+\C(i,j)&amp;5,6&amp;7,8,9&amp;10,11&amp;12&amp;13,14,15,16\\[2pt]\hline
+(i,j)&amp;13&amp;14&amp;23&amp;24&amp;34\\\hline
+\C(i,j)&amp;17,18,19,20&amp;21,22&amp;23,24,25,26&amp;27,28,29&amp;30,31
+\end{array}\]</span>
+To avoid confusing the order of arrows with the order of multiplication in a monoid, the matrices below give <span class="math inline">\(b\circ a\)</span> with <span class="math inline">\(a\)</span> indexing rows and <span class="math inline">\(b\)</span> indexing columns, both in increasing order in their indicated hom-set.
+Write <span class="math inline">\(P_{ijk}\)</span> for this matrix on <span class="math inline">\(\C(i,j)\times\C(j,k)\)</span>.
+Every composition with endpoints <span class="math inline">\(0,4\)</span> is the sole arrow <span class="math inline">\(12\)</span>.
+The remaining matrices are
+<span class="math display">\[\begin{align*}
+P_{012}&amp;=\begin{pmatrix}7&amp;7&amp;8&amp;8\\8&amp;9&amp;7&amp;9\end{pmatrix},&amp;
+P_{013}&amp;=\begin{pmatrix}10&amp;10&amp;11&amp;10\\10&amp;11&amp;10&amp;10\end{pmatrix},\\
+P_{023}&amp;=\begin{pmatrix}10&amp;10&amp;10&amp;11\\10&amp;10&amp;11&amp;10\\10&amp;11&amp;10&amp;10\end{pmatrix},&amp;
+P_{123}&amp;=\begin{pmatrix}17&amp;17&amp;18&amp;19\\17&amp;18&amp;20&amp;19\\20&amp;20&amp;19&amp;18\\17&amp;18&amp;19&amp;17\end{pmatrix},\\
+P_{124}&amp;=\begin{pmatrix}21&amp;21&amp;22\\21&amp;22&amp;22\\22&amp;22&amp;21\\21&amp;22&amp;21\end{pmatrix},&amp;
+P_{134}&amp;=\begin{pmatrix}21&amp;21\\21&amp;22\\22&amp;21\\22&amp;22\end{pmatrix},\\
+P_{234}&amp;=\begin{pmatrix}27&amp;27\\27&amp;28\\28&amp;29\\29&amp;27\end{pmatrix}.&amp;&amp;\end{align*}\]</span>
+These data specify all products, including identities.
+Associativity is automatic when an identity occurs.
+For a triple of nonidentity arrows its object sequence is one of the five increasing four-term sequences.
+Three have endpoints <span class="math inline">\(0,4\)</span>, so both composites are <span class="math inline">\(12\)</span>.
+For <span class="math inline">\(0123\)</span> and <span class="math inline">\(1234\)</span>, substitution in the displayed matrices gives the same value in both bracketings for each of their <span class="math inline">\(32\)</span> triples.
+Thus the data define an acyclic category.
+There are <span class="math inline">\(5+27=32\)</span> arrows.</p>
+<p>Here is an integral homotopy-type check with all the required inputs explicit.
+Let <span class="math inline">\(C_d\)</span> be free on composable words of <span class="math inline">\(d\)</span> nonidentity arrows and let <span class="math inline">\(C_0\)</span> be free on the objects.
+The differential deletes the first or last arrow, or composes two consecutive arrows, with alternating signs.
+It follows directly from the hom-set sizes that
+<span class="math display">\[(\operatorname{rank}C_0,\ldots,\operatorname{rank}C_4)=(5,27,89,128,64),\qquad C_d=0\quad(d&gt;4).\]</span>
+Ordering words in decreasing lexicographic order fixes each integer matrix without a choice.
+The following elementary reduction describes the whole homology calculation.
+Starting with <span class="math inline">\(d=1\)</span> and proceeding to <span class="math inline">\(d=4\)</span>, choose the first entry <span class="math inline">\(\varepsilon=\pm1\)</span> of the matrix <span class="math inline">\(D_d\)</span>, reading rows and then columns.
+If it is in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>, delete that row and column and replace every surviving entry by
+<span class="math display">\[(D_d)_{ab}-(D_d)_{aj}\varepsilon^{-1}(D_d)_{ib}.\]</span>
+Delete column <span class="math inline">\(i\)</span> from <span class="math inline">\(D_{d-1}\)</span> and row <span class="math inline">\(j\)</span> from <span class="math inline">\(D_{d+1}\)</span> when those matrices exist; repeat until there is no unit entry.
+A row or column belonging to a zero-rank group is the empty matrix with its prescribed dimensions.
+Applied to the seven displayed product matrices, this gives
+<span class="math display">\[\begin{array}{c|rrrr}
+ d&amp;1&amp;2&amp;3&amp;4\\\hline
+ \text{unit cancellations}&amp;4&amp;23&amp;65&amp;63
+\end{array}\]</span>
+and every residual matrix is zero.
+The remaining chain ranks are <span class="math inline">\((1,0,1,0,1)\)</span>.
+This calculation can be checked entirely by integer additions and multiplications; it involves no numerical rank decision.</p>
+<p>For clarity, each reduction step is an integral chain homotopy equivalence.
+Subtract multiples of column <span class="math inline">\(j\)</span> to clear row <span class="math inline">\(i\)</span>, then multiples of row <span class="math inline">\(i\)</span> to clear column <span class="math inline">\(j\)</span>.
+The adjacent basis changes alter only the row of <span class="math inline">\(D_{d+1}\)</span> and the column of <span class="math inline">\(D_{d-1}\)</span> that will be deleted: the identities <span class="math inline">\(D_dD_{d+1}=0\)</span> and <span class="math inline">\(D_{d-1}D_d=0\)</span> force both to become zero.
+The isolated map <span class="math inline">\(\Z\xrightarrow{\varepsilon}\Z\)</span> is contractible, and its removal gives exactly the displayed formula.
+The stated reduction therefore proves integral homology <span class="math inline">\(\Z\)</span> in degrees <span class="math inline">\(0,2,4\)</span> and zero otherwise, including the absence of torsion.</p>
+<p>Define an integral two-cochain <span class="math inline">\(\alpha\)</span> as zero except for the following rectangles of composable pairs:
+<span class="math display">\[\begin{array}{c|c|r}
+ a&amp;b&amp;\alpha(a,b)\\\hline
+ 5&amp;15,16,17,19,21&amp;1\\
+ 7,15&amp;23,26,27&amp;1\\
+ 8,13&amp;24,28&amp;-1\\
+ 11,18,24&amp;30&amp;-1
+\end{array}\]</span>
+Each row assigns its value to every indicated pair.
+Put
+<span class="math display">\[(r_{13},r_{14},r_{15},r_{16})=(1,-2,-1,2),\qquad
+(s_{23},s_{24},s_{25},s_{26})=(3,-1,-1,-1),\]</span>
+and form the chains
+<span class="math display">\[\begin{align*}
+ y&amp;=\sum_{b=13}^{16}r_b\bigl([5,b]-[6,b]\bigr),\\
+ z&amp;=\sum_{b=13}^{16}\sum_{c=23}^{26}r_bs_c
+ \bigl([5,b,c,30]-[5,b,c,31]-[6,b,c,30]+[6,b,c,31]\bigr).\end{align*}\]</span>
+Using the seven composition matrices in the alternating nerve faces gives
+<span class="math display">\[\delta\alpha=0,\qquad \partial y=0,\qquad \partial z=0,
+ \qquad \alpha(y)=1,\qquad (\alpha\smile\alpha)(z)=1.\]</span>
+The last two evaluations use the ordinary Alexander–Whitney formula
+<span class="math inline">\((\alpha\smile\alpha)([a,b,c,d])=\alpha(a,b)\alpha(c,d)\)</span>.
+For the cycle equations, the first and last faces of <span class="math inline">\(z\)</span> cancel in pairs.
+The three remaining face types reduce, respectively, to
+<span class="math display">\[\begin{aligned}
+ \sum_b r_b\bigl(\mathbf1_{b\circ5=v}-\mathbf1_{b\circ6=v}\bigr)&amp;=0
+       &amp;&amp;(v\in\C(0,2)),\\
+ \sum_{b,c}r_bs_c\mathbf1_{c\circ b=v}&amp;=0
+       &amp;&amp;(v\in\C(1,3)),\\
+ \sum_c s_c\bigl(\mathbf1_{30\circ c=v}-\mathbf1_{31\circ c=v}\bigr)&amp;=0
+       &amp;&amp;(v\in\C(2,4)).
+\end{aligned}\]</span>
+These are small sums in the displayed matrices; the first also proves <span class="math inline">\(\partial y=0\)</span>.
+The cocycle equation is
+<span class="math inline">\(\alpha(b,c)-\alpha(b\circ a,c)+\alpha(a,c\circ b)-\alpha(a,b)=0\)</span>
+for each of the <span class="math inline">\(128\)</span> composable triples.
+Together with the integral homology calculation, the unit pairings show that <span class="math inline">\([\alpha]\)</span> and <span class="math inline">\([\alpha]^2\)</span> generate <span class="math inline">\(H^2\)</span> and <span class="math inline">\(H^4\)</span>.</p>
+<p>It remains to check the fundamental group.
+Choose one arrow <span class="math inline">\(p_i:0\to i\)</span> and one arrow <span class="math inline">\(q_i:i\to4\)</span> for each object, using the identity at an endpoint.
+Since <span class="math inline">\(\C(0,4)=\{12\}\)</span>, every arrow <span class="math inline">\(a:i\to j\)</span> satisfies
+<span class="math inline">\(q_j\circ a\circ p_i=q_j\circ p_j=12\)</span>.
+In the groupoid presentation of the fundamental groupoid, cancel <span class="math inline">\(q_j\)</span> to obtain <span class="math inline">\(a\circ p_i=p_j\)</span>.
+Every arrow is consequently <span class="math inline">\(p_jp_i^{-1}\)</span> in that groupoid, so every loop is trivial.
+Lemma <a class="ref" href="#WB-0021.004">3.1</a> proves that this category has classifying space <span class="math inline">\(\CP^2\)</span>.</p>
+<p>The arithmetic verifier <em>Acyclic32 Unit Check</em> in the <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench">workbench</a> reads only the literal arrows and products, reconstructs the nerve in decreasing lexicographic order, performs exactly the unit cancellations just specified, and checks the cocycle, cycles and both pairings.
+The verification uses the fixed displayed table and the integral contraction calculation.</p>
+<p>Finally, the nerve of an acyclic category on <span class="math inline">\(k\)</span> objects has dimension at most <span class="math inline">\(k-1\)</span>, because a nonidentity composable chain never repeats an object.
+Nonzero <span class="math inline">\(H_4\)</span> therefore forces <span class="math inline">\(k\geq5\)</span>.
+The example attains this bound, proving Theorem <a class="ref" href="#WB-0021.003">1.3</a>.</p>
+<h2 id="s-9"><span class="n">9</span> The lower-bound question</h2>
+<p>The verified upper construction and the structural restrictions leave an exact mathematical problem.
+One must exclude every finite category with fewer than twenty-two arrows, or construct one of the required type, and then determine every category attaining the true minimum up to isomorphism and reversal of arrows.
+A finite calculation of some homology groups alone does not settle a candidate with nontrivial endomorphisms: its nerve can have cells in all dimensions, and the higher homology must also be controlled.
+Similarly, a list of hom-set sizes specifies a scope of possible categories but does not verify associativity, integral homology, or cup products for its members.
+No unrestricted exclusion through eighteen, nineteen, twenty or twenty-one arrows is proved in this paper.</p>
+<p>The acyclic object minimum is five by Theorem <a class="ref" href="#WB-0021.003">1.3</a>, using the homological bound of <a href="#bib-Carcacia2026">Carcacía-Campos (2026, Proposition 3.2)</a>.
+The displayed acyclic model has thirty-two arrows, but no exclusion of smaller five-object models is proved here.
+The object bound does not supply an unrestricted arrow lower bound in the presence of endomorphisms.
+The minimum <span class="math inline">\(a(\CP^2)\)</span> and the minimizer classification therefore remain open in the scope established here.</p>
+<h2 id="s-provenance-and-checks">Provenance and checks</h2>
+<p>This paper is AI-produced. No human has proved, written or checked any part of it.</p>
+<p><strong>Who found and wrote what.</strong> The twenty-three-element monoid and its integral resolution are from our earlier deposit (<a href="#bib-D2">Classifying spaces, 2026</a>, Proposition 5.3). The compression theorem, the twenty-two-arrow category, the two structural restrictions and the five-object acyclic model were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro mode) on 26 and 27 November 2026. The lower bound for acyclic models is the homological bound of <a href="#bib-Carcacia2026">Carcacía-Campos (2026, Proposition 3.2)</a>.</p>
+<p><strong>How it was checked.</strong> The writing run checked the explicit construction and the integral certificates. Separate instances of GPT-6 Astra (ChatGPT Pro mode) reconstructed, from the statements alone, the compression theorem (granting the published monoid homotopy input) and the literal acyclic model (computing its integral chains and cup square independently). Before posting, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page, reran the three certificate programs named in the text and in the records, and checked that <a href="#bib-Carcacia2026">Carcacía-Campos (2026)</a> treats spheres, Moore spaces, real projective spaces and lens spaces but not the complex projective plane. Nothing is formalized.</p>
+<p><strong>Records.</strong> The editable paper, the programs and the check records are in our <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench">homotopy and categories workbench</a>; permanent records are indexed at <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-BenBassat2026"><span class="lab">[Ben-Bassat, 2026]</span>Ben-Bassat, O. (2026). <em>On a conjecture of Fiedorowicz</em> (arXiv:2610.38760v1). <a href="https://arxiv.org/abs/2610.38760v1" class="uri">https://arxiv.org/abs/2610.38760v1</a>.</li><li id="bib-Carcacia2026"><span class="lab">[Carcacía-Campos, 2026]</span>Carcacía-Campos, I. (2026). <em>How many points does it take to see the homotopy of a space? Minimal acyclic categorical models</em> (arXiv:2611.09718v1). <a href="https://arxiv.org/abs/2611.09718v1" class="uri">https://arxiv.org/abs/2611.09718v1</a>.</li><li id="bib-D2"><span class="lab">[Classifying spaces, 2026]</span><em>Classifying spaces of finite monoids with bounded homology</em>. (2026). Hexagon preprint 2611.01042v1, Proposition 5.3. AI-produced: GPT-6 Astra (ChatGPT Pro mode) and Claude Fable 5.2 at effort max. <a href="https://hexagonmath.org/2611.01042v1" class="uri">https://hexagonmath.org/2611.01042v1</a>.</li><li id="bib-Fiedorowicz1984"><span class="lab">[Fiedorowicz, 1984]</span>Fiedorowicz, Z. (1984). Classifying spaces of topological monoids and categories. <em>American Journal of Mathematics, 106</em>(2), 301–350. <a href="https://doi.org/10.2307/2374307" class="uri">https://doi.org/10.2307/2374307</a>.</li><li id="bib-Hatcher2002"><span class="lab">[Hatcher, 2002]</span>Hatcher, A. (2002). <em>Algebraic topology</em>. Cambridge University Press. <a href="https://pi.math.cornell.edu/~hatcher/AT/ATpage.html" class="uri">https://pi.math.cornell.edu/~hatcher/AT/ATpage.html</a>.</li><li id="bib-Quillen1973"><span class="lab">[Quillen, 1973]</span>Quillen, D. (1973). Higher algebraic <span class="math inline">\(K\)</span>-theory I. In H. Bass (Ed.), <em>Algebraic <span class="math inline">\(K\)</span>-theory I: Higher <span class="math inline">\(K\)</span>-theories</em> (Lecture Notes in Mathematics, Vol. 341, pp. 85–147). Springer. Theorem A.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

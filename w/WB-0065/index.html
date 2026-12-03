@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grothendieck&#x27;s henselian comparison question: closed points, proper components and a torsion counterexample | Mathematics workbenches</title><meta name="description" content="Grothendieck asked whether comparison of sections with a closed subscheme forces comparison in higher étale cohomology. The precise torsion version appears in SGA 4, Exposé XII, 6.13. Gabber’s theorem answers the affine question, and proper comparison gives another positive class. We prove compariso"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Spec": "\\operatorname{Spec}", "Frac": "\\operatorname{Frac}", "Clop": "\\operatorname{Clop}", "et": "\\mathrm{\\acute et}", "ZZ": "\\mathbf Z", "OO": "\\mathcal O"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0065</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Grothendieck’s henselian comparison question:
+closed points, proper components and a torsion counterexample</h1><p class="sub">Cohomology and motives IV: schemes, IV</p><p class="meta">WB-0065 · <a href="https://hexagonmath.org/2612.00026">hexagon:2612.00026</a>, version 2 · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0065/v2">source, checks and records</a> · Version 2, 3 December 2026; Prepared 1 December; reviewed 2 December 2026; Version 1: prepared 30 November; posted 1 December 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by runs of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Grothendieck asked whether comparison of sections with a closed
+subscheme forces comparison in higher étale cohomology.
+The precise torsion version appears in SGA 4, Exposé XII, 6.13.
+Gabber’s theorem answers the affine question, and proper comparison
+gives another positive class. We prove comparison for separated schemes
+of finite type over a Noetherian henselian ring pair whenever every
+closed point lies in the prescribed closed fibre. A local curve
+argument makes the horizontal components proper and reduces the
+cohomology to the known proper theorem. For arbitrary scheme pairs the
+torsion assertion is false: Nagata’s corrected nonvaluation example
+leads to a quasi-compact quasi-separated double with comparison for
+every sheaf of sets in degree zero but failure in degree one for every
+constant cyclic group of order greater than one. The counterexample
+is nonseparated and non-Noetherian.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The question and the two conclusions</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Known comparison results in the forms used</a></li><li><a href="#s-4"><span class="n">4</span> Closed points force horizontal properness</a></li><li><a href="#s-5"><span class="n">5</span> The two-branch construction and the double</a></li><li><a href="#s-6"><span class="n">6</span> The obstruction after degree zero</a></li><li><a href="#s-7"><span class="n">7</span> Henselized covers and their intersections</a></li><li><a href="#s-8"><span class="n">8</span> The coefficient hypothesis</a></li><li><a href="#s-9"><span class="n">9</span> Punctured completion and nonabelian comparison</a></li><li><a href="#s-10"><span class="n">10</span> Scope and the remaining obstruction</a></li><li><a href="#s-method-and-records">Method and records</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0065.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 43 checks: 3 targeted proof check, 36 used and rechecked in this run, 4 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-00IA; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-00KQ; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-00KV; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-01Z0; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Section-limit theorem under Situation01YT: directed system of qcqs schemes with affine transitions, fixed index0 and quasi-coherent sheaf pulled back from that index. Used for idempotent descent, not as an assertion that every inverse limit of connected spaces is connected. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-031E; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-035Q; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-03HV; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-03P2; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-03Q5; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-03QO; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: All sheaves on a strictly henselian local scheme have sections given by the closed geometric stalk and abelian higher cohomology vanishes; input to the double and coefficient examples. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-03QP; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-03SA; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-04CA; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-04FX; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-04MG; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-06DI; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-07QM; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0817; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0959; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-095L; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Open-closed sheaf exact sequence used in the supported criterion; not that whole criterion. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-09XI; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-09Z7; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Exact constructible embedding into finite, finitely presented pushforwards used for the cyclic-test refinement; not the whole torsor criterion. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-09ZH; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Exact affine henselian all-set H0 input; only one clause of the combined criteria proposition. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-09ZI; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Exact arbitrary affine henselian torsion cohomology theorem. Incomparable whole scope with the new separated finite-type theorem over a Noetherian henselian base: neither whole theorem subsumes the other. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0A0B; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0A0C; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Exact proper all-set H0 clause. The all-torsion cohomology clause of the current proper proposition is separately HHW Corollary2.34; do not equate that compound proposition with this lemma. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0A44; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Known H1(Gm,mu_n) computation and generator; proper clause of the fixed-sheaf boundary example. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0A50; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Two-open Mayer-Vietoris input only; no exact Stacks counterexample is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0AGU; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0AH2; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0ALJ; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0AY8; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Proper normal-base connectedness and global functions input for the conic and finite partial normalizations; not the two-branch overring construction. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0BBZ; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0CT9; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: Splits off the proper open-and-closed part when the prescribed closed fibre is proper. Input only; no equality with the horizontal-component properness theorem. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0DYD; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:stacks:tag-0F41; earlier records of a run of ours, unpublished]] Scope: Complete pinned source statement and proof read; 01Z0 also with its full directed-qcqs-affine-transition situation. Outcome: The complete known statement and proof were read and its explicitly cited hypothesis/conclusion clause is used as a proof input. No whole-statement match with a new Paper IV unit is asserted. Record: the run&#x27;s records/sa23_audit/VOL_III_D_SCHEMES_paper04_Stacks_comparisons.tsv.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026 (every proof followed, the pages of the deposit looked at); no fault found. The closing note says: Read every proof and every page, followed both main proofs line by line, read SGA 4, XII, 6.13 and the cited Stacks tags, and compared the question with the manuscript leaf.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Opened: SGA 4, XII, 6.13 in our French edition (the conjecture as the paper says), Stacks tags 0AY8, 0A0B, 0A0C and 0CT9; cote 66, scan 004 (text of record).</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting version 2: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Opened on 1 December 2026: Stacks Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0A02">0A02</a> (henselization), 0AGU, 0ALJ, 03QP, 015Z (a functor with an exact left adjoint preserves injectives), 0FWU (Moret-Bailly&#x27;s example), in the local copy of the Stacks project; de Jong&#x27;s post &#x27;No Theorem B for henselian affine schemes&#x27; (2 November 2018); Devadas, arXiv:2306.01722, the paragraph after the theorem on de Jong&#x27;s Theorem B (the published locators as the audit read them).</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting version 2: [the paper as a whole: the statements] Citation check against the source. Version 2 is made from version 1 by asserted replacements (make_citation_v2_tri_hensel_20261201.py): date, footnote, locators, two credit sentences, two references, the method paragraph; the earliest of our runs read at its source (RESEARCH_SA22 run 2, part_B.tex lines 768, 842, 1103).</li><li><b>2026-12-01</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting version 2: [the paper as a whole: the review&#x27;s verdicts] On 2 December 2026 every verdict of the Pro review was read against the text and the new text built and read; decisions in pro_review_20261202/B1_OUTCOMES_FORK2.md.</li><li><b>2026-12-01</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, audit run HEXAGON_SELF_CORRECTION (checkpoint 13 of 1 December 2026): [the paper as a whole: its citations and manuscript pages] Citation check against the source. Statement-by-statement audit (26 units): every proof, computation, citation and credit; two Stacks locators and three credits corrected, statements and proofs retained.</li><li><b>2026-12-01</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, review run B1 (WAITING_REVIEW) of 2 December 2026, before posting: [the paper as a whole: every statement, proof, computation and citation] All 24 statements and 22 proofs, the five hunks, the source and provenance gates, 13 identity checks with a separate replay; the earlier runs credited at their scope; Devadas pinned (arXiv v4, published p. 1553).</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The question and the two conclusions</h2>
+<p>This fourth paper turns from the local algebra of the preceding papers
+to the SGA theme of étale comparison. Its positive result isolates the
+geometric properness that carries the cohomology theorem, while its
+counterexample explains why a general henselian scheme pair is a
+strictly larger class than the affine pairs in Gabber’s theorem.</p>
+<p>In subject 21 of his Montpellier notes, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c66">cote 66, scan 004</a>,
+<a href="#bib-Grothendieck66">Grothendieck (nd)</a> asks when restriction from a scheme to a closed
+subscheme is an isomorphism on étale cohomology and whether degree
+zero suffices. He singles out an adically complete affine ring and
+étale localization along a closed subset of an affine scheme.
+That brief question does not specify a torsion restriction or write an
+all-sheaves quantifier. We use the following precise degree-zero
+condition, which is also the hypothesis of the torsion conjecture
+in SGA 4 (<a href="#bib-SGA4">Artin et al., 1973</a>, Exposé XII, 6.13, pp. 123–125).</p>
+<p>For a closed immersion <span class="math inline">\(i:Z\hookrightarrow X\)</span>, write <span class="math inline">\((H_0)\)</span> for
+<span class="math display">\[\Gamma(X,\mathcal F)\longrightarrow
+ \Gamma(Z,i^{-1}\mathcal F)\quad\text{being bijective for every
+ sheaf of sets }\mathcal F\text{ on }X_{\et}.
+ \tag{$H_0$}\]</span>
+All sheaf inverse images in this paper are inverse images on the
+small étale sites. For an abelian sheaf they are not tensor products
+with <span class="math inline">\(\OO_Z\)</span>. We write <span class="math inline">\(H^q(X,\mathcal F)\)</span> for étale cohomology.
+A torsion sheaf is allowed to have no single integer annihilating all
+of its sections.</p>
+<p>A ring pair <span class="math inline">\((A,I)\)</span> is henselian if <span class="math inline">\(I\)</span> is contained in the Jacobson
+radical and every coprime factorization of a monic polynomial modulo
+<span class="math inline">\(I\)</span> lifts to <span class="math inline">\(A\)</span>. The usual equivalent idempotent and étale-section
+criteria will also be used.
+A strictly local scheme is the spectrum of a henselian local ring
+with separably closed residue field.</p>
+<article class="stmt maintheorem" id="WB-0065.001"><p class="sh"><a class="num" href="#WB-0065.001">Theorem A</a> <span class="ttl">(Comparison over a Noetherian henselian base)</span>. <a class="tag" href="../../t/WB-0065.001/index.html" title="permanent address of this statement">WB-0065.001</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,I)\)</span> be a henselian ring pair with <span class="math inline">\(A\)</span> Noetherian. Let
+<span class="math inline">\(X\)</span> be separated and of finite type over <span class="math inline">\(A\)</span>, and put
+<span class="math inline">\(Z=X\times_A A/I\)</span>. Suppose every closed point of <span class="math inline">\(X\)</span> lies in <span class="math inline">\(Z\)</span>.
+Then for every torsion abelian étale sheaf <span class="math inline">\(\mathcal F\)</span> on <span class="math inline">\(X\)</span>
+and every <span class="math inline">\(q\geq0\)</span>, restriction is an isomorphism
+<span class="math display">\[H^q(X,\mathcal F)\xrightarrow{\sim}H^q(Z,i^{-1}\mathcal F).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-noetherian-henselian-comparison]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-noetherian-henselian-comparison]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem A [E:VOL_III_D_SCHEMES:theorem-noetherian-henselian-comparison]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<p>The hypothesis does not require <span class="math inline">\(X\)</span> to be flat or proper. It also does
+not require <span class="math inline">\(A\)</span> to be local, excellent, catenary or of bounded
+dimension. The geometric statement proved below is stronger than the
+cohomological reduction needs: every integral horizontal component
+is proper over <span class="math inline">\(A\)</span>. Here horizontal means that its generic point is
+outside the closed fibre defined by <span class="math inline">\(I\)</span>.</p>
+<article class="stmt corollary" id="WB-0065.002"><p class="sh"><a class="num" href="#WB-0065.002">Corollary 1.1</a> <span class="ttl">(The closed-point criterion)</span>. <a class="tag" href="../../t/WB-0065.002/index.html" title="permanent address of this statement">WB-0065.002</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,I)\)</span> be a Noetherian henselian pair, let <span class="math inline">\(X\)</span> be separated
+and of finite type over <span class="math inline">\(A\)</span>, and put <span class="math inline">\(Z=X\times_A A/I\)</span>.
+The following are equivalent:
+<span class="math inline">\((X,Z)\)</span> satisfies <span class="math inline">\((H_0)\)</span>; every closed point of <span class="math inline">\(X\)</span> lies in <span class="math inline">\(Z\)</span>;
+and restriction is an isomorphism in every degree for every torsion
+abelian étale sheaf on <span class="math inline">\(X\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Corollary 1.1 [E:VOL_III_D_SCHEMES:corollary-closed-point-criterion]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Corollary 1.1 [E:VOL_III_D_SCHEMES:corollary-closed-point-criterion]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Corollary 1.1 [E:VOL_III_D_SCHEMES:corollary-closed-point-criterion]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<article class="stmt maintheorem" id="WB-0065.003"><p class="sh"><a class="num" href="#WB-0065.003">Theorem B</a> <span class="ttl">(Failure for general henselian scheme pairs)</span>. <a class="tag" href="../../t/WB-0065.003/index.html" title="permanent address of this statement">WB-0065.003</a></p><div class="st it">
+<p>There are a normal integral quasi-compact quasi-separated scheme <span class="math inline">\(X\)</span>
+and a principal effective Cartier divisor <span class="math inline">\(i:Z\hookrightarrow X\)</span>
+satisfying <span class="math inline">\((H_0)\)</span> such that,
+for every integer <span class="math inline">\(n&gt;1\)</span>,
+<span class="math display">\[H^1(X,\underline{\ZZ/n\ZZ})=0,\qquad
+ H^1(Z,\underline{\ZZ/n\ZZ})\ne0.\]</span>
+In fact <span class="math inline">\(\ZZ/n\ZZ\)</span> is a direct summand of the second group.
+The scheme <span class="math inline">\(X\)</span> can be chosen to be the union of two strictly henselian
+affine schemes along a principal affine open. It is nonseparated
+and non-Noetherian.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-torsion-comparison-counterexample]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-torsion-comparison-counterexample]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem B [E:VOL_III_D_SCHEMES:theorem-torsion-comparison-counterexample]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<p>Thus even universal comparison of sections does not force higher
+torsion comparison for arbitrary schemes. This is the unrestricted
+scheme-pair question; it does not contradict Gabber’s affine theorem
+or Theorem A. The theorem also distinguishes the role of the coefficients
+from the role of the geometry: failure already occurs for the smallest
+nonzero constant cyclic coefficient group.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> What is known and what is proved here</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Mathematical role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Grothendieck; SGA 4</td>
+<td style="text-align: left;">The archive question and its precise torsion
+formulation; the finite-cover and low-degree reduction criteria.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gabber</td>
+<td style="text-align: left;">All-degree torsion comparison for affine henselian pairs.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hall and Rydh</td>
+<td style="text-align: left;">The equivalence of <span class="math inline">\((H_0)\)</span> with the finite-clopen
+criterion on quasi-compact quasi-separated schemes.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pippi</td>
+<td style="text-align: left;">The global-section henselian ring and comparison for the
+specified proper pairs.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Haine, Holzschuh and Wolf</td>
+<td style="text-align: left;">Nonabelian proper henselian and
+punctured-completion comparison; the corresponding profinite shapes.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bhatt and Mathew</td>
+<td style="text-align: left;">Descent for torsion étale cohomology and
+the general Fujiwara–Gabber completion theorem.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alper, Hall, Halpern-Leistner and Rydh</td>
+<td style="text-align: left;">Affine étale neighborhoods
+of affine closed subschemes; Česnavičius’s nodal
+integer-coefficient example.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gongyo, Kato and Uchiba</td>
+<td style="text-align: left;">The nonzero structure-sheaf class
+on the henselian affine line.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nagata</td>
+<td style="text-align: left;">The corrected one-dimensional local normal nonvaluation
+ring used as the starting input.</td>
+</tr>
+<tr>
+<td style="text-align: left;">This paper</td>
+<td style="text-align: left;">Horizontal properness and the resulting finite-type
+comparison; the two-branch local construction and the doubled
+torsion counterexample, with their complete proofs.</td>
+</tr>
+</tbody>
+</table>
+<p>The precise known results are stated or cited where they enter.
+The normalization in the proof of Theorem B may be infinite;
+finite birational approximations supply the connectedness needed
+there. We make no claim of priority.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The proof of Theorem A is geometric before it is cohomological.
+Compactify an integral horizontal component. A boundary point lies
+above the closed fibre. A one-dimensional local quotient through that
+point can avoid both the boundary equation and a nonzero element of
+<span class="math inline">\(I\)</span>. Its closure in the compactification is proper, and its closed
+fibre has that boundary point as an isolated point. Henselian
+connectedness forces this to be the entire closed fibre. The part
+inside <span class="math inline">\(X\)</span> is then a nonempty closed subset disjoint from <span class="math inline">\(Z\)</span>, contrary
+to the closed-point hypothesis. Thus the horizontal part is proper.
+The scheme is the union of that proper part and <span class="math inline">\(Z\)</span>; an exact
+closed-cover sequence reduces comparison to the proper theorem.
+No dimension formula or finite normalization enters this argument.</p>
+<p>For Theorem B, start with Nagata’s corrected local normal
+nonvaluation ring. Two fractions, each incomparable with its inverse
+in that ring, have product in the maximal ideal. Their graph closure
+has a special fibre consisting of two projective lines. Finite
+birational approximations to its normalization have connected special
+fibres, so the two branches have a common specialization in the
+normalization. At that point a principal punctured closed fibre is
+disconnected. Strict henselization preserves the two pieces.</p>
+<p>Double the resulting local spectrum along this punctured open.
+Sections on a strictly local chart are determined by its closed
+geometric stalk. Equality on the closed overlap forces equality on
+the entire overlap, giving <span class="math inline">\((H_0)\)</span>. The overlap itself is integral,
+whereas its closed fibre is disconnected. The two Mayer–Vietoris
+sequences turn exactly this difference into the failure of <span class="math inline">\(H^1\)</span>.</p>
+<h2 id="s-3"><span class="n">3</span> Known comparison results in the forms used</h2>
+<p>This section fixes the established comparison theorems and records
+the short deductions needed to apply them to the present pairs.
+For a scheme <span class="math inline">\(T\)</span>, <span class="math inline">\(\Clop(T)\)</span> denotes its set of open-and-closed subsets.</p>
+<article class="stmt proposition" id="WB-0065.004"><p class="sh"><a class="num" href="#WB-0065.004">Proposition 3.1</a> <span class="ttl">(The affine theorem and the geometric criterion)</span>. <a class="tag" href="../../t/WB-0065.004/index.html" title="permanent address of this statement">WB-0065.004</a></p><div class="st it">
+<p>For a ring <span class="math inline">\(A\)</span> and an ideal <span class="math inline">\(I\)</span>, the pair
+<span class="math inline">\((\Spec A,\Spec(A/I))\)</span> satisfies <span class="math inline">\((H_0)\)</span> if and only if <span class="math inline">\((A,I)\)</span>
+is henselian. In this case restriction is an isomorphism on all
+torsion abelian étale cohomology groups. This applies in particular
+to an <span class="math inline">\(I\)</span>-adically complete separated ring and to the henselization
+of a ring along an ideal.
+In the affine equivalence, <span class="math inline">\((H_0)\)</span> may be replaced by bijectivity
+on sections for every torsion abelian sheaf; it even suffices to
+test every sheaf of <span class="math inline">\(\mathbf F_2\)</span>-vector spaces.</p>
+<p>For a quasi-compact quasi-separated scheme <span class="math inline">\(X\)</span>, a closed pair
+<span class="math inline">\((X,Z)\)</span> satisfies <span class="math inline">\((H_0)\)</span> if and only if
+<span class="math display">\[\Clop(Y)\longrightarrow\Clop(Y\times_X Z)\]</span>
+is bijective for every finite morphism <span class="math inline">\(Y\to X\)</span>. Under these
+conditions the ring pair
+<span class="math display">\[\left(\Gamma(X,\OO_X),
+ \ker\bigl[\Gamma(X,\OO_X)\to\Gamma(Z,\OO_Z)\bigr]\right)\]</span>
+is henselian.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0065.006">Proposition 3.3</a>, <a href="#WB-0065.007">Corollary 3.4</a>, <a href="#WB-0065.014">Proposition 5.4</a>, <a href="#WB-0065.019">Proposition 7.2</a>, <a href="#WB-0065.021">Proposition 8.2</a>, <a href="#WB-0065.022">Proposition 8.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-known-henselian-criteria]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-known-henselian-criteria]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 3.1 [E:VOL_III_D_SCHEMES:proposition-known-henselian-criteria]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Henselianity implies <span class="math inline">\((H_0)\)</span> by <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 09ZH)</a>;
+the torsion conclusion is Gabber’s theorem,
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 09ZI)</a>. Conversely <span class="math inline">\((H_0)\)</span> applied to representable
+étale sheaves gives the étale-section lifting criterion for
+a henselian pair, <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 09XI)</a>.
+The complete and henselized cases are the known
+<a href="#bib-Stacks">The Stacks Project Authors (2026, Tags 0ALJ, 0A02 and 0AGU)</a> constructions.
+The geometric equivalence is <a href="#bib-HallRydh2023">Hall and Rydh (2023, Proposition 5.4 and
+Definition 5.5)</a>, and the assertion about global sections
+is <a href="#bib-Pippi2017">Pippi (2017, Lemma 8)</a>. These are applications with exactly
+the hypotheses in the cited statements.
+For the torsion test in the affine case, apply it to
+<span class="math inline">\(f_*\underline{\mathbf F_2}\)</span> for each finite map
+<span class="math inline">\(f:Y\to\Spec A\)</span>. Finite pushforward commutes with base change
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0959">0959</a>), and sections of the constant two-element
+sheaf correspond to clopen subsets. The test therefore gives
+the finite-clopen criterion, hence <span class="math inline">\((H_0)\)</span>. The reverse implication
+follows by forgetting the group structure.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0065.005"><p class="sh"><a class="num" href="#WB-0065.005">Proposition 3.2</a> <span class="ttl">(Proper comparison over a henselian ring pair)</span>. <a class="tag" href="../../t/WB-0065.005/index.html" title="permanent address of this statement">WB-0065.005</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,I)\)</span> be a henselian ring pair and let <span class="math inline">\(Y\)</span> be proper over <span class="math inline">\(A\)</span>.
+Put <span class="math inline">\(Y_0=Y\times_A A/I\)</span>. Then <span class="math inline">\((Y,Y_0)\)</span> satisfies <span class="math inline">\((H_0)\)</span>.
+Restriction is an isomorphism on cohomology for every torsion
+abelian étale sheaf and in every degree.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0065.007">Corollary 3.4</a>, <a href="#WB-0065.009">Proposition 4.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 3.2 [E:VOL_III_D_SCHEMES:proposition-proper-henselian-comparison]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 3.2 [E:VOL_III_D_SCHEMES:proposition-proper-henselian-comparison]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 3.2 [E:VOL_III_D_SCHEMES:proposition-proper-henselian-comparison]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The assertion <span class="math inline">\((H_0)\)</span> is precisely <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 0A0C)</a>.
+The cohomological assertion is the abelian case of
+<a href="#bib-HHW2024">Haine et al. (2024, Corollary 2.34)</a>, which allows any henselian
+ring pair and proper scheme over it. More explicitly, apply
+that theorem to the Eilenberg–MacLane sheaf <span class="math inline">\(K(\mathcal F,q)\)</span>.
+Every torsion abelian sheaf on a quasi-compact quasi-separated
+scheme is a filtered colimit of constructible abelian sheaves
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03SA">03SA</a>); consequently <span class="math inline">\(K(\mathcal F,q)\)</span> is
+a torsion sheaf of spaces in the sense of their Definition 1.9.
+Taking connected components of the equivalence of section
+spaces gives the stated cohomology isomorphism. This includes
+torsion sheaves without a uniform annihilator.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0065.006"><p class="sh"><a class="num" href="#WB-0065.006">Proposition 3.3</a> <span class="ttl">(Pippi’s proper-pair theorem)</span>. <a class="tag" href="../../t/WB-0065.006/index.html" title="permanent address of this statement">WB-0065.006</a></p><div class="st it">
+<p>Let <span class="math inline">\(A\)</span> be Noetherian, let <span class="math inline">\(I\subset A\)</span> be an ideal, and let
+<span class="math inline">\(X\)</span> be proper over <span class="math inline">\(A\)</span>. Put <span class="math inline">\(Z=X\times_A A/I\)</span>.
+If <span class="math inline">\((X,Z)\)</span> satisfies <span class="math inline">\((H_0)\)</span>, then restriction is an isomorphism
+on all torsion abelian étale cohomology groups. No henselian
+hypothesis on the original pair <span class="math inline">\((A,I)\)</span> is required.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0065.004">Proposition 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 3.3 [E:VOL_III_D_SCHEMES:proposition-pippi-proper-pair]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 3.3 [E:VOL_III_D_SCHEMES:proposition-pippi-proper-pair]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 3.3 [E:VOL_III_D_SCHEMES:proposition-pippi-proper-pair]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By Proposition <a class="ref" href="#WB-0065.004">3.1</a>,
+<span class="math inline">\((X,Z)\)</span> is a henselian couple in Pippi’s terminology.
+The assertion is <a href="#bib-Pippi2017">Pippi (2017, Theorem 3)</a>.
+Its geometric content is his Corollary 1: the map <span class="math inline">\(X\to\Spec A\)</span>
+factors as a proper map to the henselization of <span class="math inline">\((A,I)\)</span>, with
+<span class="math inline">\(Z\)</span> as its closed fibre.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0065.007"><p class="sh"><a class="num" href="#WB-0065.007">Corollary 3.4</a> <span class="ttl">(Proper or affine closed fibre)</span>. <a class="tag" href="../../t/WB-0065.007/index.html" title="permanent address of this statement">WB-0065.007</a></p><div class="st it">
+<p>Let <span class="math inline">\((X,Z)\)</span> satisfy <span class="math inline">\((H_0)\)</span>.</p>
+<ol class="l-dec">
+<li><p>If <span class="math inline">\(X\)</span> is separated and of finite type over a henselian
+pair <span class="math inline">\((A,I)\)</span>, if <span class="math inline">\(Z=X\times_A A/I\)</span>, and if <span class="math inline">\(Z\)</span> is proper over
+<span class="math inline">\(A/I\)</span>, then <span class="math inline">\(X\)</span> is proper over <span class="math inline">\(A\)</span> and all torsion comparisons
+are isomorphisms.</p></li>
+<li><p>If <span class="math inline">\(X\)</span> is quasi-separated and <span class="math inline">\(Z\)</span> is affine, then <span class="math inline">\(X\)</span> is
+affine. Consequently all torsion comparisons are isomorphisms.</p></li>
+</ol>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0065.005">Proposition 3.2</a>, <a href="#WB-0065.004">Proposition 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Corollary 3.4 [E:VOL_III_D_SCHEMES:corollary-proper-or-affine-closed-fibre]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Corollary 3.4 [E:VOL_III_D_SCHEMES:corollary-proper-or-affine-closed-fibre]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Corollary 3.4 [E:VOL_III_D_SCHEMES:corollary-proper-or-affine-closed-fibre]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For (1), <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 0CT9)</a> gives an open-and-closed
+subscheme <span class="math inline">\(W\subset X\)</span>, proper over <span class="math inline">\(A\)</span>, whose closed fibre is
+<span class="math inline">\(Z\)</span>. The open immersion <span class="math inline">\(W\hookrightarrow X\)</span> has a section over
+<span class="math inline">\(Z\)</span>. Condition <span class="math inline">\((H_0)\)</span> extends it to a section over <span class="math inline">\(X\)</span>, forcing
+<span class="math inline">\(W=X\)</span>. Proposition <a class="ref" href="#WB-0065.005">3.2</a>
+then applies.</p>
+<p>For (2), <a href="#bib-AHHR2024">Alper et al. (2024, Theorem 1.2)</a>, applied to the identity
+<span class="math inline">\(Z\to Z\)</span>, gives an affine scheme <span class="math inline">\(W\)</span> and an étale map
+<span class="math inline">\(W\to X\)</span> inducing an isomorphism over <span class="math inline">\(Z\)</span>. It has a section
+over <span class="math inline">\(Z\)</span>, and <span class="math inline">\((H_0)\)</span> extends that section to <span class="math inline">\(X\)</span>.
+The map <span class="math inline">\(W\to X\)</span> is separated: its diagonal is the pullback
+to <span class="math inline">\(W\times_XW\)</span> of the closed absolute diagonal of the affine
+scheme <span class="math inline">\(W\)</span>. Its section is therefore a closed immersion
+<span class="math inline">\(X\hookrightarrow W\)</span>. A closed subscheme of an affine scheme
+is affine, and the affine assertion of
+Proposition <a class="ref" href="#WB-0065.004">3.1</a> finishes.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Closed points force horizontal properness</h2>
+<p>We prove the local curve lemma and use it to remove every boundary
+point of an integral horizontal component.</p>
+<article class="stmt lemma" id="WB-0065.008"><p class="sh"><a class="num" href="#WB-0065.008">Lemma 4.1</a> <span class="ttl">(A local curve avoiding an equation)</span>. <a class="tag" href="../../t/WB-0065.008/index.html" title="permanent address of this statement">WB-0065.008</a></p><div class="st it">
+<p>Let <span class="math inline">\((B,\mathfrak m)\)</span> be a Noetherian local domain and let
+<span class="math inline">\(0\ne h\in\mathfrak m\)</span>. There is a prime <span class="math inline">\(\mathfrak p\subset B\)</span>
+such that <span class="math inline">\(h\notin\mathfrak p\)</span>,
+<span class="math inline">\(\dim(B/\mathfrak p)=1\)</span>, and
+<span class="math inline">\(\sqrt{\mathfrak p+(h)}=\mathfrak m\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0065.009">Proposition 4.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-local-curve-avoidance]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-local-curve-avoidance]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-local-curve-avoidance]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(d=\dim B\)</span>, which is finite for a Noetherian local ring
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00KQ">00KQ</a>). Since <span class="math inline">\(B\)</span> is a domain and <span class="math inline">\(h\ne0\)</span>,
+every chain in <span class="math inline">\(B/(h)\)</span> can be lengthened by the zero prime in
+<span class="math inline">\(B\)</span>. Hence <span class="math inline">\(\dim B/(h)\leq d-1\)</span>. Choose at most <span class="math inline">\(d-1\)</span>
+elements <span class="math inline">\(x_1,\ldots,x_r\)</span> whose images form a system of
+parameters of <span class="math inline">\(B/(h)\)</span>. Thus
+<span class="math inline">\(\sqrt{(x_1,\ldots,x_r,h)}=\mathfrak m\)</span>.
+Let <span class="math inline">\(\mathfrak p\)</span> be a minimal prime over <span class="math inline">\((x_1,\ldots,x_r)\)</span>.
+The height theorem (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0BBZ">0BBZ</a>) gives
+<span class="math inline">\(\operatorname{ht}\mathfrak p\leq r\leq d-1\)</span>, so
+<span class="math inline">\(\mathfrak p\ne\mathfrak m\)</span>. If <span class="math inline">\(h\)</span> belonged to <span class="math inline">\(\mathfrak p\)</span>,
+the displayed radical equality would imply
+<span class="math inline">\(\mathfrak p=\mathfrak m\)</span>, a contradiction. In <span class="math inline">\(B/\mathfrak p\)</span>
+the nonzero nonunit <span class="math inline">\(\bar h\)</span> has maximal radical. The principal
+ideal theorem (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00KV">00KV</a>) therefore makes that
+local domain one-dimensional. The radical assertion follows
+from the same parameter ideal.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0065.009"><p class="sh"><a class="num" href="#WB-0065.009">Proposition 4.2</a> <span class="ttl">(Horizontal properness)</span>. <a class="tag" href="../../t/WB-0065.009/index.html" title="permanent address of this statement">WB-0065.009</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,I)\)</span> be a Noetherian henselian ring pair.
+Let <span class="math inline">\(Y\)</span> be integral, separated and of finite type over <span class="math inline">\(A\)</span>,
+and suppose its generic point is outside <span class="math inline">\(Y_I=Y\times_A A/I\)</span>.
+If every closed point of <span class="math inline">\(Y\)</span> lies in <span class="math inline">\(Y_I\)</span>, then <span class="math inline">\(Y\)</span> is proper
+over <span class="math inline">\(A\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0065.008">Lemma 4.1</a>, <a href="#WB-0065.005">Proposition 3.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-morphisms">37 More on Morphisms</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-horizontal-properness]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-horizontal-properness]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-horizontal-properness]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Nagata compactification (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0F41">0F41</a>) embeds <span class="math inline">\(Y\)</span>
+as an open subscheme of a proper <span class="math inline">\(A\)</span>-scheme. Replacing the
+compactification by the reduced closure of <span class="math inline">\(Y\)</span>, call it
+<span class="math inline">\(\overline Y\)</span>, makes it integral with <span class="math inline">\(Y\)</span> dense.
+Suppose the boundary <span class="math inline">\(D=\overline Y\setminus Y\)</span> is nonempty.
+Its proper image in <span class="math inline">\(\Spec A\)</span> is closed and nonempty, so
+contains a maximal ideal <span class="math inline">\(\mathfrak n\)</span>. Every maximal ideal
+contains <span class="math inline">\(I\)</span>. Choose a closed point <span class="math inline">\(z\)</span> of the nonempty fibre
+<span class="math inline">\(D_{\mathfrak n}\)</span>. It is closed in <span class="math inline">\(\overline Y\)</span> and lies in
+<span class="math inline">\(\overline Y_I\)</span>.</p>
+<p>The local ring <span class="math inline">\(B=\OO_{\overline Y,z}\)</span> is a Noetherian domain.
+Its boundary ideal contains a nonzero element <span class="math inline">\(g\)</span>: the generic
+point lies in <span class="math inline">\(Y\)</span>. Some element of <span class="math inline">\(I\)</span> has nonzero image <span class="math inline">\(f\)</span>
+in <span class="math inline">\(B\)</span>: the generic point is outside <span class="math inline">\(\overline Y_I\)</span>.
+Thus <span class="math inline">\(h=fg\)</span> is a nonzero element of the maximal ideal of <span class="math inline">\(B\)</span>.
+Apply Lemma <a class="ref" href="#WB-0065.008">4.1</a>, obtaining a prime
+<span class="math inline">\(\mathfrak p\)</span> avoiding <span class="math inline">\(h\)</span>. Let <span class="math inline">\(c\)</span> be the corresponding point
+of <span class="math inline">\(\overline Y\)</span>, and let <span class="math inline">\(C\)</span> be its reduced closure.
+Then <span class="math inline">\(C\)</span> is integral and proper over <span class="math inline">\(A\)</span>, contains <span class="math inline">\(z\)</span>, and
+its generic point <span class="math inline">\(c\)</span> lies in <span class="math inline">\(Y\setminus Y_I\)</span>.</p>
+<p>The local ring of <span class="math inline">\(C\)</span> at <span class="math inline">\(z\)</span> is <span class="math inline">\(B/\mathfrak p\)</span>.
+Since <span class="math inline">\(f\in I\)</span> and
+<span class="math inline">\(\sqrt{\mathfrak p+(h)}=\mathfrak m_B\)</span>, the closed fibre
+<span class="math inline">\(C_I\)</span> has dimension zero at <span class="math inline">\(z\)</span>. In a Noetherian scheme a
+closed point with zero-dimensional local ring is isolated:
+it is a zero-dimensional irreducible component, and removing
+the finitely many other components gives its open singleton.
+Thus <span class="math inline">\(\{z\}\)</span> is open and closed in <span class="math inline">\(C_I\)</span>.
+The proper henselian connectedness theorem
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0A0B">0A0B</a>) implies that <span class="math inline">\(C_I\)</span> is connected,
+because <span class="math inline">\(C\)</span> is integral. Therefore <span class="math inline">\(|C_I|=\{z\}\)</span>.</p>
+<p>Now <span class="math inline">\(C\cap Y\)</span> is a nonempty closed subset of <span class="math inline">\(Y\)</span> and is
+disjoint from <span class="math inline">\(Y_I\)</span>, since <span class="math inline">\(z\notin Y\)</span>.
+A nonempty closed subset of a Noetherian scheme has a closed
+point. Such a point is closed in <span class="math inline">\(Y\)</span> and lies outside <span class="math inline">\(Y_I\)</span>,
+contradicting the hypothesis. The boundary is empty.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem A.</em>
+Let <span class="math inline">\(W\subset X\)</span> be the reduced closure of <span class="math inline">\(X\setminus Z\)</span>.
+Its finitely many irreducible components, with their reduced
+structures, are integral and horizontal. Each is closed in
+<span class="math inline">\(X\)</span>, so its closed points are closed in <span class="math inline">\(X\)</span> and belong to <span class="math inline">\(Z\)</span>.
+Proposition <a class="ref" href="#WB-0065.009">4.2</a> makes each
+component proper over <span class="math inline">\(A\)</span>. Hence <span class="math inline">\(W\)</span> is proper over <span class="math inline">\(A\)</span>:
+after any base change the image of a closed set is the finite
+union of its closed images from the proper components.
+The scheme <span class="math inline">\(W\)</span> is separated and of finite type, so universal
+closedness is the remaining properness condition.</p>
+<p>Put <span class="math inline">\(T=W\times_X Z\)</span>, and write <span class="math inline">\(a:W\hookrightarrow X\)</span>,
+<span class="math inline">\(i:Z\hookrightarrow X\)</span>, and <span class="math inline">\(c:T\hookrightarrow X\)</span>.
+The closed subsets <span class="math inline">\(W\)</span> and <span class="math inline">\(Z\)</span> cover <span class="math inline">\(X\)</span>. For every abelian
+étale sheaf <span class="math inline">\(\mathcal F\)</span> there is a short exact sequence
+<span class="math display">\[0\longrightarrow\mathcal F
+ \longrightarrow a_*a^{-1}\mathcal F\oplus i_*i^{-1}\mathcal F
+ \longrightarrow c_*c^{-1}\mathcal F\longrightarrow0,
+ \tag{4.1}\]</span>
+where the last arrow is the difference of restrictions.
+At a geometric point belonging to just one closed piece the
+sequence is an identity sequence; at a point of <span class="math inline">\(T\)</span> it is
+<span class="math inline">\(0\to F\to F\oplus F\to F\to0\)</span>.
+The closed-immersion stalk formula
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?04FX">04FX</a>) proves exactness.
+Closed direct image is exact (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03QP">03QP</a>) and
+preserves injectives because it is right adjoint to the exact
+inverse-image functor (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?015Z">015Z</a>), so the cohomology sequence uses
+the ordinary cohomology groups of <span class="math inline">\(W\)</span>, <span class="math inline">\(Z\)</span> and <span class="math inline">\(T\)</span>.
+Proposition <a class="ref" href="#WB-0065.005">3.2</a>
+identifies <span class="math inline">\(H^r(W,\mathcal F|_W)\)</span> with
+<span class="math inline">\(H^r(T,\mathcal F|_T)\)</span> for every <span class="math inline">\(r\)</span>.
+The difference maps in the long exact sequence are therefore
+surjective, and their kernels project isomorphically onto
+<span class="math inline">\(H^q(Z,\mathcal F|_Z)\)</span>. This gives the asserted restriction
+isomorphism for every <span class="math inline">\(q\)</span>, including zero.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Corollary <a class="ref" href="#WB-0065.002">1.1</a>.</em>
+Condition <span class="math inline">\((H_0)\)</span> implies the closed-point condition: if a
+closed point <span class="math inline">\(x\)</span> lay outside <span class="math inline">\(Z\)</span>, the open subterminal sheaf
+represented by <span class="math inline">\(X\setminus\{x\}\)</span> would have a section over <span class="math inline">\(Z\)</span>
+and no section over <span class="math inline">\(X\)</span>.
+Theorem A gives the torsion comparison from the closed-point
+condition. Conversely, if <span class="math inline">\(x\)</span> is such a closed point, the
+direct image of <span class="math inline">\(\underline{\ZZ/2\ZZ}\)</span> from <span class="math inline">\(\Spec\kappa(x)\)</span>
+has nonzero global sections on <span class="math inline">\(X\)</span> and zero restriction to <span class="math inline">\(Z\)</span>,
+contradicting even degree-zero torsion comparison.</p>
+<p>It remains to deduce <span class="math inline">\((H_0)\)</span> from the closed-point condition.
+Use <span class="math inline">\(W,T\)</span> from the proof of Theorem A. For sheaves of sets
+the same stalk computation identifies <span class="math inline">\(\mathcal F\)</span> with
+<span class="math display">\[a_*\mathcal F|_W
+ \mathbin{\times}_{c_*\mathcal F|_T} i_*\mathcal F|_Z.\]</span>
+Proper comparison of sections on <span class="math inline">\(W\)</span> and <span class="math inline">\(T\)</span> then identifies
+its global sections with <span class="math inline">\(\Gamma(Z,\mathcal F|_Z)\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0065.010"><p class="sh"><a class="num" href="#WB-0065.010">Corollary 4.3</a> <span class="ttl">(Flat local bases of positive dimension)</span>. <a class="tag" href="../../t/WB-0065.010/index.html" title="permanent address of this statement">WB-0065.010</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,\mathfrak m)\)</span> be a henselian Noetherian local ring
+with <span class="math inline">\(\dim A&gt;0\)</span>. If <span class="math inline">\(X\)</span> is flat, separated and of finite type
+over <span class="math inline">\(A\)</span>, and every closed point of <span class="math inline">\(X\)</span> lies in <span class="math inline">\(X_{\mathfrak m}\)</span>,
+then <span class="math inline">\(X\)</span> is proper over <span class="math inline">\(A\)</span>. In particular this holds under
+<span class="math inline">\((H_0)\)</span> for the closed fibre. Theorem A also applies to every
+separated finite-type scheme over a henselian discrete
+valuation ring whose closed points lie in the closed fibre,
+without a flatness hypothesis.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-morphisms">37 More on Morphisms</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Corollary 4.3 [E:VOL_III_D_SCHEMES:corollary-flat-local-properness]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Corollary 4.3 [E:VOL_III_D_SCHEMES:corollary-flat-local-properness]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Corollary 4.3 [E:VOL_III_D_SCHEMES:corollary-flat-local-properness]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Every generic point of <span class="math inline">\(X\)</span> maps to a minimal prime of <span class="math inline">\(A\)</span>,
+by going down for a flat map. A minimal prime of a
+positive-dimensional local ring is not its maximal ideal.
+Thus <span class="math inline">\(X\setminus X_{\mathfrak m}\)</span> is dense. The proper
+horizontal union <span class="math inline">\(W\)</span> in Theorem A has the same underlying
+space as <span class="math inline">\(X\)</span>. Universal closedness of <span class="math inline">\(W\)</span> implies universal
+closedness of <span class="math inline">\(X\)</span>, because nilpotent thickenings have the same
+underlying space after every base change. Hence <span class="math inline">\(X\)</span> is proper.
+The discrete-valuation-ring assertion is a direct case of
+Theorem A.</p>
+<p class="qed">□</p></div>
+<p>The hypotheses in the properness assertion have simple boundaries.
+Over an Artinian local ring, the affine line has the same étale
+sheaf theory as its closed fibre and satisfies <span class="math inline">\((H_0)\)</span>, but is
+not proper. Over a positive-dimensional local ring the affine
+line over the residue field gives a nonflat example with the
+same feature.</p>
+<h2 id="s-5"><span class="n">5</span> The two-branch construction and the double</h2>
+<p>This section constructs the input to Theorem B and proves its
+degree-zero and degree-one assertions.</p>
+<p>A domain will be called a Goldman domain here if its fraction field
+is obtained by inverting one nonzero element. For a local domain
+<span class="math inline">\(R\)</span> and <span class="math inline">\(0\ne d\)</span> in its maximal ideal, the equality
+<span class="math inline">\(R[1/d]=\Frac(R)\)</span> says that <span class="math inline">\(D(d)\)</span> is just the generic point.
+This elementary feature is what the double construction needs.</p>
+<article class="stmt lemma" id="WB-0065.011"><p class="sh"><a class="num" href="#WB-0065.011">Lemma 5.1</a> <span class="ttl">(An input from Nagata’s corrected example)</span>. <a class="tag" href="../../t/WB-0065.011/index.html" title="permanent address of this statement">WB-0065.011</a></p><div class="st it">
+<p>There exist a henselian normal local domain <span class="math inline">\((R,\mathfrak m)\)</span>,
+a nonzero <span class="math inline">\(d\in\mathfrak m\)</span>, and <span class="math inline">\(a,b\in\Frac(R)\)</span> such that
+<span class="math display">\[R[1/d]=\Frac(R),\qquad ab=d,\qquad
+ a,a^{-1},b,b^{-1}\notin R.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0065.014">Proposition 5.4</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-nagata-fractions]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-nagata-fractions]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-nagata-fractions]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+We specify the published ring and then check the additional fractions.
+Let <span class="math inline">\(K\)</span> be an algebraic closure of <span class="math inline">\(\mathbf Q(t)\)</span> with an extension
+<span class="math inline">\(w\)</span> of the <span class="math inline">\(t\)</span>-adic valuation, normalized by <span class="math inline">\(w(t)=1\)</span>.
+Its value group is <span class="math inline">\(\mathbf Q\)</span>. Indeed an algebraic equation forces
+two terms of least value and hence rational value for an algebraic
+element, while roots of <span class="math inline">\(t\)</span> give every rational value.
+Let <span class="math inline">\(x\)</span> be transcendental over <span class="math inline">\(K\)</span> and set <span class="math inline">\(\alpha=\sqrt2\)</span>.
+For <span class="math inline">\(\alpha\leq\lambda\leq2\alpha\)</span> use the Gauss valuation
+<span class="math display">\[v_\lambda\left(\sum_j c_jx^j\right)
+       =\min_j\{w(c_j)+j\lambda\},\]</span>
+and, for every <span class="math inline">\(e\in K\)</span> with <span class="math inline">\(\alpha&lt;w(e)&lt;2\alpha\)</span>, use
+<span class="math display">\[v_e\left(\sum_j c_j(x+e)^j\right)
+       =\min_j\{w(c_j)+2j\alpha\}.\]</span>
+Extend by quotients and let <span class="math inline">\(N\)</span> be the intersection of these
+valuation rings in <span class="math inline">\(K(x)\)</span>.
+<a href="#bib-Nagata1952">Nagata (1952, Theorem 1, pp. 29–31)</a>, with the corrected
+proof (<a href="#bib-Nagata1955">Nagata, 1955</a>, pp. 209–212), proves that <span class="math inline">\(N\)</span> is
+completely integrally closed and has exactly one nonzero prime.
+This is the precise known theorem used for normality, locality
+and dimension one.</p>
+<p>Choose a fourth root <span class="math inline">\(d\)</span> of <span class="math inline">\(t\)</span> in <span class="math inline">\(K\)</span> and set
+<span class="math display">\[a=d^8/x=t^2/x,\qquad b=d^{-7}x.\]</span>
+All defining valuations take the value <span class="math inline">\(1/4\)</span> on <span class="math inline">\(d\)</span>, so it
+is a nonzero nonunit, and <span class="math inline">\(ab=d\)</span>. The endpoint values are
+<span class="math display">\[\begin{array}{c|cc}
+       &amp;v_\alpha&amp;v_{2\alpha}\\ \hline
+ a&amp;2-\sqrt2&gt;0&amp;2-2\sqrt2&lt;0\\
+ b&amp;\sqrt2-7/4&lt;0&amp;2\sqrt2-7/4&gt;0 .
+ \end{array}\]</span>
+Each fraction and its inverse therefore has a negative value
+at an endpoint and does not belong to <span class="math inline">\(N\)</span>.
+Also <span class="math inline">\(x\in N\)</span>, and for every <span class="math inline">\(c\in K\)</span> some <span class="math inline">\(d^qc\)</span> belongs to
+<span class="math inline">\(N\)</span>. Thus <span class="math inline">\(\Frac(N)=K(x)\)</span>. Since the only primes of <span class="math inline">\(N\)</span>
+are zero and its maximal ideal, <span class="math inline">\(N[1/d]=K(x)\)</span>.</p>
+<p>Put <span class="math inline">\(R=N^h\)</span>. The henselization is a normal local domain and
+<span class="math inline">\(N\to R\)</span> is faithfully flat
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06DI">06DI</a> and 07QM). A domain that is ind-étale
+over a field is a field: each element comes from a finite
+étale algebra over that field, whose image in the domain
+factors through one field factor. Applying this after inverting
+<span class="math inline">\(d\)</span> gives <span class="math inline">\(R[1/d]=\Frac(R)\)</span>.
+Finally <span class="math inline">\(R\cap\Frac(N)=N\)</span>: if <span class="math inline">\(u/v\in R\)</span> with <span class="math inline">\(u,v\in N\)</span>,
+then <span class="math inline">\(u\in vR\cap N=vN\)</span> by faithful flatness.
+The four exclusions persist, proving the assertion.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0065.012"><p class="sh"><a class="num" href="#WB-0065.012">Lemma 5.2</a> <span class="ttl">(Two branches in a normal local overring)</span>. <a class="tag" href="../../t/WB-0065.012/index.html" title="permanent address of this statement">WB-0065.012</a></p><div class="st it">
+<p>Let <span class="math inline">\((R,\mathfrak m)\)</span> be a normal local domain,
+<span class="math inline">\(0\ne d\in\mathfrak m\)</span>, and <span class="math inline">\(a,b\in K=\Frac(R)\)</span> with
+<span class="math inline">\(ab=d\)</span> and <span class="math inline">\(a,b\notin R\)</span>. There is a normal local domain
+<span class="math inline">\((B,\mathfrak n)\)</span> with
+<span class="math inline">\(R[a,b]\subseteq B\subseteq K\)</span> and primes
+<span class="math inline">\(\mathfrak p,\mathfrak q\subsetneq\mathfrak n\)</span> such that
+<span class="math display">\[b\in\mathfrak p,\quad a\notin\mathfrak p,\qquad
+ a\in\mathfrak q,\quad b\notin\mathfrak q,\qquad
+ a,b\in\mathfrak n.\]</span>
+If <span class="math inline">\(R[1/d]=K\)</span>, then <span class="math inline">\(B[1/d]=K\)</span>. Henselianity of <span class="math inline">\(R\)</span> is
+not required for this lemma.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0065.014">Proposition 5.4</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Lemma 5.2 [E:VOL_III_D_SCHEMES:lemma-normal-overring-two-branches]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Lemma 5.2 [E:VOL_III_D_SCHEMES:lemma-normal-overring-two-branches]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Lemma 5.2 [E:VOL_III_D_SCHEMES:lemma-normal-overring-two-branches]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Consider the projective conic
+<span class="math display">\[Q=\operatorname{Proj}R[A,B',C]/(AB'-dC^2).\]</span>
+Let <span class="math inline">\(Y\)</span> be the reduced closure of the <span class="math inline">\(K\)</span>-point <span class="math inline">\([a:b:1]\)</span>.
+It is integral and proper over <span class="math inline">\(R\)</span>, its generic fibre is
+<span class="math inline">\(\Spec K\)</span>, and its chart <span class="math inline">\(C\ne0\)</span> is <span class="math inline">\(\Spec R[a,b]\)</span>.
+The normal-base connectedness theorem
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0AY8">0AY8</a>) gives
+<span class="math display">\[\Gamma(Y,\OO_Y)=R,\qquad
+ Y_0=Y\times_R R/\mathfrak m\ \text{connected}.\]</span>
+All its hypotheses hold: the base is normal and integral,
+<span class="math inline">\(Y\)</span> is reduced, its only generic point dominates the base,
+and the generic global-function ring is <span class="math inline">\(K\)</span>.</p>
+<p>Write <span class="math inline">\(k=R/\mathfrak m\)</span>. The special conic <span class="math inline">\(Q_0\)</span> is the
+union of the lines <span class="math inline">\(A=0\)</span> and <span class="math inline">\(B'=0\)</span>, meeting at
+<span class="math inline">\(o=[0:0:1]\)</span>. Their infinity points are
+<span class="math inline">\(P_a=[1:0:0]\)</span> and <span class="math inline">\(P_b=[0:1:0]\)</span>.
+If <span class="math inline">\(P_a\notin Y_0\)</span>, then <span class="math inline">\(Y\)</span> avoids the section <span class="math inline">\(V(B',C)\)</span>:
+its intersection with this section is a closed subset of the
+local spectrum <span class="math inline">\(\Spec R\)</span> missing the closed point, hence empty.
+The rational function <span class="math inline">\(a\)</span> is regular on that complement,
+being <span class="math inline">\(A/C\)</span> on <span class="math inline">\(D_+(C)\)</span> and <span class="math inline">\(dC/B'\)</span> on <span class="math inline">\(D_+(B')\)</span>.
+It would belong to <span class="math inline">\(\Gamma(Y,\OO_Y)=R\)</span>, a contradiction.
+Similarly <span class="math inline">\(P_b\in Y_0\)</span>.</p>
+<p>A connected closed subset of two projective lines containing
+these two infinity points must contain both lines.
+If its intersection with the line <span class="math inline">\(B'=0\)</span> were proper, that
+intersection would be finite; removing the other line and
+the other finitely many points would isolate <span class="math inline">\(P_a\)</span> as a
+nonempty proper clopen subset. This contradicts connectedness.
+The other line is treated in the same way. Thus <span class="math inline">\(Y_0\)</span> has
+the whole support of <span class="math inline">\(Q_0\)</span>.</p>
+<p>Normalize <span class="math inline">\(Y\)</span> in <span class="math inline">\(K\)</span>. The morphism
+<span class="math inline">\(Y^\nu\to Y\)</span> is integral, surjective and birational
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?035Q">035Q</a>); it need not be finite.
+By <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 0817(1))</a>, its integral quasi-coherent
+algebra is the directed union of finite quasi-coherent
+subalgebras. Hence
+<span class="math display">\[Y^\nu=\varprojlim_\gamma Y_\gamma\]</span>
+with <span class="math inline">\(Y_\gamma\)</span> integral, finite over <span class="math inline">\(Y\)</span> and birational
+over <span class="math inline">\(R\)</span>. Each <span class="math inline">\(Y_\gamma\)</span> is proper, and the same
+normal-base connectedness theorem makes its special fibre
+connected. The limit <span class="math inline">\(T=(Y^\nu)_0\)</span> is nonempty and connected.
+For the latter assertion use the section-limit theorem
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?01Z0">01Z0</a>):
+<span class="math inline">\(\Gamma(T,\OO_T)=\varinjlim_\gamma
+\Gamma((Y_\gamma)_0,\OO)\)</span>.
+An idempotent descends to a finite stage and satisfies its
+equation at a later stage, where it is zero or one.
+There is therefore no nontrivial clopen subset of <span class="math inline">\(T\)</span>.</p>
+<p>The morphism <span class="math inline">\(T\to Q_0\)</span> is integral and surjective.
+Let <span class="math inline">\(U_a\)</span> and <span class="math inline">\(U_b\)</span> be the inverse images of
+<span class="math inline">\(D_+(C)\cap D_+(A)\)</span> and <span class="math inline">\(D_+(C)\cap D_+(B')\)</span>.
+These are disjoint nonempty quasi-compact opens.
+Their complement <span class="math inline">\(F\)</span> lies over the three points
+<span class="math inline">\(P_a,P_b,o\)</span> and is a closed profinite subspace:
+each of its three fibres is the spectrum of an algebra
+integral over a field, hence is zero-dimensional and
+profinite by <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 04MG)</a>.</p>
+<p>We claim <span class="math inline">\(T=\overline{U_a}\cup\overline{U_b}\)</span>.
+Otherwise their complementary open <span class="math inline">\(O\)</span> is a nonempty subset
+of <span class="math inline">\(F\)</span>. Choose a nonempty clopen subset <span class="math inline">\(V\)</span> of the profinite
+space <span class="math inline">\(F\)</span> contained in <span class="math inline">\(O\)</span>. It is closed in <span class="math inline">\(T\)</span>.
+Writing <span class="math inline">\(V=F\cap W\)</span> for an open <span class="math inline">\(W\subset T\)</span> gives
+<span class="math inline">\(V=O\cap W\)</span>, so it is open in <span class="math inline">\(T\)</span> as well.
+It is proper since <span class="math inline">\(U_a\)</span> is nonempty, contradicting connectedness.
+The two closures therefore intersect, and their intersection
+lies over the intersection point <span class="math inline">\(o\)</span> of the two lines.</p>
+<p>Choose <span class="math inline">\(z\)</span> in that intersection. On the affine chart <span class="math inline">\(C\ne0\)</span>,
+write <span class="math inline">\(T'\)</span> for the integral closure of <span class="math inline">\(R[a,b]\)</span> in <span class="math inline">\(K\)</span> and
+<span class="math inline">\(\mathfrak N\)</span> for the prime corresponding to <span class="math inline">\(z\)</span>. Put
+<span class="math inline">\(B=T'_{\mathfrak N}\)</span>, with maximal ideal <span class="math inline">\(\mathfrak n\)</span>.
+It is a normal local domain, and <span class="math inline">\(a,b\in\mathfrak n\)</span>.
+The point <span class="math inline">\(z\)</span> lies in the closure of <span class="math inline">\(D(a)\)</span> in
+<span class="math inline">\(\Spec(T'/\mathfrak mT')\)</span>. Thus the image of <span class="math inline">\(a\)</span> is not
+nilpotent in <span class="math inline">\(B/\mathfrak mB\)</span>: otherwise an equation
+<span class="math inline">\(sa^r\in\mathfrak mT'\)</span> with <span class="math inline">\(s\notin\mathfrak N\)</span> would
+give an open neighborhood of <span class="math inline">\(z\)</span> missing that <span class="math inline">\(D(a)\)</span>.
+Choose a prime of <span class="math inline">\(B/\mathfrak mB\)</span> avoiding <span class="math inline">\(a\)</span>.
+Its inverse image <span class="math inline">\(\mathfrak p\)</span> contains <span class="math inline">\(b\)</span>, because
+<span class="math inline">\(ab=d\in\mathfrak mB\)</span>, and is strictly below <span class="math inline">\(\mathfrak n\)</span>.
+The identical argument supplies <span class="math inline">\(\mathfrak q\)</span> avoiding <span class="math inline">\(b\)</span>
+and containing <span class="math inline">\(a\)</span>. Finally <span class="math inline">\(R\subseteq B\subseteq K\)</span>
+implies <span class="math inline">\(B[1/d]=K\)</span> whenever <span class="math inline">\(R[1/d]=K\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0065.013"><p class="sh"><a class="num" href="#WB-0065.013">Proposition 5.3</a> <span class="ttl">(The double of a strictly local Goldman domain)</span>. <a class="tag" href="../../t/WB-0065.013/index.html" title="permanent address of this statement">WB-0065.013</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,\mathfrak m)\)</span> be a strictly henselian local domain.
+Suppose <span class="math inline">\(0\ne d\in\mathfrak m\)</span>, <span class="math inline">\(A[1/d]=\Frac(A)\)</span>, and
+<span class="math inline">\(T_0=D(h)\cap V(d)\)</span> is nonempty and disconnected for some
+<span class="math inline">\(h\in A\)</span>. Glue two copies of <span class="math inline">\(S=\Spec A\)</span> by the identity on
+<span class="math inline">\(U=D(h)\)</span> to form <span class="math inline">\(X\)</span>, and put <span class="math inline">\(Z=V_X(d)\)</span>.
+Then <span class="math inline">\(X\)</span> is integral, quasi-compact and quasi-separated,
+<span class="math inline">\(Z\)</span> is a principal effective Cartier divisor, and <span class="math inline">\((X,Z)\)</span>
+satisfies <span class="math inline">\((H_0)\)</span>. For every abelian group <span class="math inline">\(\Lambda\)</span>,
+<span class="math display">\[H^1(X,\underline\Lambda)=0,\qquad
+ H^1(Z,\underline\Lambda)
+   =\Gamma(T_0,\underline\Lambda)/\Lambda.\]</span>
+If <span class="math inline">\(A\)</span> is normal, so is <span class="math inline">\(X\)</span>. Any nontrivial clopen partition
+of <span class="math inline">\(T_0\)</span> gives a direct summand <span class="math inline">\(\Lambda\)</span> in the second group.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0065.014">Proposition 5.4</a>, <a href="#WB-0065.015">Corollary 5.5</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 5.3 [E:VOL_III_D_SCHEMES:proposition-goldman-double]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 5.3 [E:VOL_III_D_SCHEMES:proposition-goldman-double]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 5.3 [E:VOL_III_D_SCHEMES:proposition-goldman-double]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The two affine charts meet in a nonempty affine open, so <span class="math inline">\(X\)</span>
+is integral and quasi-compact quasi-separated. Normality is
+local. The functions <span class="math inline">\(d\)</span> agree on the overlap, and they are
+nonzerodivisors on both domain charts; hence <span class="math inline">\(Z\)</span> has the
+asserted Cartier property. The two closed charts
+<span class="math inline">\(Z_i=\Spec(A/dA)\)</span> are strictly local.</p>
+<p>For any sheaf of sets <span class="math inline">\(\mathcal F\)</span> on <span class="math inline">\(X_{\et}\)</span>, sections on
+<span class="math inline">\(S_i\)</span> and on <span class="math inline">\(Z_i\)</span> are both its stalk at the same closed
+geometric point (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03QO">03QO</a>).
+A section on <span class="math inline">\(Z\)</span> therefore lifts uniquely to sections
+<span class="math inline">\(s_1,s_2\)</span> on <span class="math inline">\(S_1,S_2\)</span>, which agree on <span class="math inline">\(T_0\)</span>.
+On <span class="math inline">\(U\)</span>, the locus where their geometric germs agree is
+open: an equality of germs is witnessed on an étale
+neighborhood; its image is open, and equality descends
+along that neighborhood’s surjective étale cover of
+the image. Call this open locus <span class="math inline">\(E\)</span>.
+It contains <span class="math inline">\(T_0\)</span>. The complement of <span class="math inline">\(T_0\)</span> in <span class="math inline">\(U\)</span> is
+only the generic point <span class="math inline">\(\eta\)</span>, because <span class="math inline">\(A[1/d]\)</span> is a field.
+Since <span class="math inline">\(T_0\)</span> is nonempty, <span class="math inline">\(E\)</span> is a nonempty open of the
+integral scheme <span class="math inline">\(U\)</span> and contains <span class="math inline">\(\eta\)</span>. Thus <span class="math inline">\(E=U\)</span>.
+The lifted sections agree and glue. Their uniqueness on
+each chart proves injectivity as well, establishing <span class="math inline">\((H_0)\)</span>.</p>
+<p>The same strict-local theorem gives zero higher cohomology
+on each <span class="math inline">\(S_i\)</span> and <span class="math inline">\(Z_i\)</span> for every abelian sheaf.
+The schemes <span class="math inline">\(S_i\)</span> and <span class="math inline">\(U\)</span> are connected, so their sections
+of the constant sheaf <span class="math inline">\(\underline\Lambda\)</span> are <span class="math inline">\(\Lambda\)</span>.
+Mayer–Vietoris (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0A50">0A50</a>) consequently gives
+<span class="math display">\[H^1(X,\underline\Lambda)
+  =\operatorname{coker}\bigl(\Lambda^2
+       \xrightarrow{(r,s)\mapsto r-s}\Lambda\bigr)=0\]</span>
+and the stated formula for <span class="math inline">\(H^1(Z,\underline\Lambda)\)</span>.
+If <span class="math inline">\(T_0=T_1\amalg T_2\)</span> is a partition into two nonempty
+clopen subsets, sending <span class="math inline">\(\lambda\)</span> to the function
+<span class="math inline">\(\lambda\)</span> on <span class="math inline">\(T_1\)</span> and <span class="math inline">\(0\)</span> on <span class="math inline">\(T_2\)</span> gives an injection
+into the quotient by constants. Choose a point in each
+part. Difference of the two evaluations is a retraction,
+so the injection splits.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0065.014"><p class="sh"><a class="num" href="#WB-0065.014">Proposition 5.4</a> <span class="ttl">(A double with a Jacobson-radical overlap)</span>. <a class="tag" href="../../t/WB-0065.014/index.html" title="permanent address of this statement">WB-0065.014</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,\mathfrak m)\)</span> be a strictly henselian local ring,
+let <span class="math inline">\(I\subseteq\mathfrak m\)</span>, and let <span class="math inline">\(h\in A\)</span>.
+Suppose <span class="math inline">\(U=\Spec A_h\)</span> is nonempty and connected,
+<span class="math inline">\(IA_h\subseteq\operatorname{Jac}(A_h)\)</span>, and
+<span class="math inline">\(T=\Spec(A_h/IA_h)\)</span> is disconnected.
+Let <span class="math inline">\(X\)</span> be the double of <span class="math inline">\(\Spec A\)</span> along <span class="math inline">\(U\)</span>, and let
+<span class="math inline">\(Z\subset X\)</span> be obtained by doubling <span class="math inline">\(\Spec(A/I)\)</span> along <span class="math inline">\(T\)</span>.
+Then <span class="math inline">\(X\)</span> is quasi-compact quasi-separated, <span class="math inline">\((X,Z)\)</span> satisfies
+<span class="math inline">\((H_0)\)</span>, and for every abelian group <span class="math inline">\(\Lambda\)</span>,
+<span class="math display">\[H^1(X,\underline\Lambda)=0,\qquad
+ H^1(Z,\underline\Lambda)=\Gamma(T,\underline\Lambda)/\Lambda.\]</span>
+A nontrivial clopen partition of <span class="math inline">\(T\)</span> splits off a copy of
+<span class="math inline">\(\Lambda\)</span> in the second group. No domain hypothesis on <span class="math inline">\(A\)</span>
+is required.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0065.004">Proposition 3.1</a>, <a href="#WB-0065.013">Proposition 5.3</a>, <a href="#WB-0065.011">Lemma 5.1</a>, <a href="#WB-0065.012">Lemma 5.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 5.4 [E:VOL_III_D_SCHEMES:proposition-jacobson-overlap-double]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 5.4 [E:VOL_III_D_SCHEMES:proposition-jacobson-overlap-double]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 5.4 [E:VOL_III_D_SCHEMES:proposition-jacobson-overlap-double]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Every ideal contained in the maximal ideal of a henselian
+local ring is a henselian ideal (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0DYD">0DYD</a>).
+Thus the chart pairs
+<span class="math inline">\((A,I)\)</span> are henselian. For a finite map <span class="math inline">\(Y\to X\)</span>, any
+clopen subset of <span class="math inline">\(Y\times_X Z\)</span> extends uniquely to a
+clopen subset over each of the two affine charts, by the
+idempotent criterion for henselian pairs
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?09XI">09XI</a>).</p>
+<p>Write <span class="math inline">\(Y\times_X U=\Spec B\)</span>, with <span class="math inline">\(B\)</span> finite over <span class="math inline">\(A_h\)</span>.
+Every maximal ideal of <span class="math inline">\(B\)</span> contracts to a maximal ideal
+of <span class="math inline">\(A_h\)</span>, so <span class="math inline">\(IB\subseteq\operatorname{Jac}(B)\)</span>.
+The symmetric difference of the two chartwise extensions
+is clopen in <span class="math inline">\(\Spec B\)</span> and misses <span class="math inline">\(V(IB)\)</span>. If it were
+nonempty, its affine clopen component would have a maximal
+point, which is also a maximal point of <span class="math inline">\(\Spec B\)</span> and
+therefore belongs to <span class="math inline">\(V(IB)\)</span>. This contradiction proves
+that the extensions agree. They glue uniquely to a clopen
+subset of <span class="math inline">\(Y\)</span>.
+The finite-clopen criterion of
+Proposition <a class="ref" href="#WB-0065.004">3.1</a>
+gives <span class="math inline">\((H_0)\)</span>; its quasi-compactness and quasi-separatedness
+hypotheses hold because the two affine charts have the
+affine intersection <span class="math inline">\(U\)</span>.</p>
+<p>Both chart rings <span class="math inline">\(A\)</span> and <span class="math inline">\(A/I\)</span> are strictly henselian
+local. Their higher abelian étale cohomology vanishes,
+and <span class="math inline">\(U\)</span> is connected. The two Mayer–Vietoris sequences
+are therefore the same difference sequences used in
+Proposition <a class="ref" href="#WB-0065.013">5.3</a>, and give
+the two displayed groups. The evaluation difference on
+two clopen parts gives the stated splitting, as there.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem B.</em>
+Take <span class="math inline">\(R,d,a,b\)</span> from Lemma <a class="ref" href="#WB-0065.011">5.1</a>
+and apply Lemma <a class="ref" href="#WB-0065.012">5.2</a>.
+Put <span class="math inline">\(h=a+b\)</span> in the resulting normal local domain <span class="math inline">\(B\)</span>.
+Both branch primes avoid <span class="math inline">\(h\)</span>, while <span class="math inline">\(h\)</span> is in the maximal
+ideal. In <span class="math inline">\(B_h/dB_h\)</span>, the element
+<span class="math display">\[e=\frac{a}{a+b}
+ \quad\text{satisfies}\quad
+ e^2-e=-\frac{ab}{(a+b)^2}=0.\]</span>
+It has value <span class="math inline">\(1\)</span> at the prime containing <span class="math inline">\(b\)</span> and value <span class="math inline">\(0\)</span>
+at the prime containing <span class="math inline">\(a\)</span>. Thus <span class="math inline">\(D(h)\cap V(d)\)</span> has two
+nonempty clopen pieces.</p>
+<p>Set <span class="math inline">\(A=B^{\mathrm{sh}}\)</span>. It remains a normal local domain
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?06DI">06DI</a>). The ind-étale argument used in
+Lemma <a class="ref" href="#WB-0065.011">5.1</a> gives
+<span class="math inline">\(A[1/d]=\Frac(A)\)</span>. Faithful flatness preserves nonemptiness
+of each of the two clopen pieces after base change.
+Proposition <a class="ref" href="#WB-0065.013">5.3</a> now constructs
+the normal integral scheme <span class="math inline">\(X\)</span> and its divisor <span class="math inline">\(Z\)</span>, proves
+<span class="math inline">\((H_0)\)</span>, and gives the asserted groups and direct summands.</p>
+<p>For completeness, the construction is outside the
+separated and Noetherian classes for explicit reasons.
+The two maps <span class="math inline">\(S\to X\)</span> agree on the dense proper open
+<span class="math inline">\(U\)</span>, but differ at the closed point. If <span class="math inline">\(X\)</span> were separated,
+their equalizer would be closed, forcing equality on all
+of <span class="math inline">\(S\)</span>. Hence <span class="math inline">\(X\)</span> is nonseparated.</p>
+<p>The ring <span class="math inline">\(A\)</span> is not Noetherian. Its two lifted branch
+primes give a nonzero prime strictly below its maximal
+ideal. If <span class="math inline">\(A\)</span> were Noetherian, every nonzero prime would
+contain <span class="math inline">\(d\)</span>, and the finitely many minimal primes
+<span class="math inline">\(P_1,\ldots,P_r\)</span> over <span class="math inline">\((d)\)</span> would all have height one
+by the principal ideal theorem. None would be maximal.
+Prime avoidance gives an element <span class="math inline">\(x\)</span> of the maximal
+ideal outside their union. A prime minimal over <span class="math inline">\((x)\)</span>
+is nonzero of height one, contains <span class="math inline">\(d\)</span>, and therefore
+contains some <span class="math inline">\(P_i\)</span>. The heights force equality,
+contradicting the choice of <span class="math inline">\(x\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0065.015"><p class="sh"><a class="num" href="#WB-0065.015">Corollary 5.5</a> <span class="ttl">(A dimension-two sufficient input)</span>. <a class="tag" href="../../t/WB-0065.015/index.html" title="permanent address of this statement">WB-0065.015</a></p><div class="st it">
+<p>Suppose <span class="math inline">\((B,\mathfrak m)\)</span> is a normal local domain of dimension
+two, and <span class="math inline">\(0\ne d\in\mathfrak m\)</span> satisfies
+<span class="math inline">\(B[1/d]=\Frac(B)\)</span>. If <span class="math inline">\(B\)</span> has two distinct height-one primes,
+its strict henselization supplies the input of
+Proposition <a class="ref" href="#WB-0065.013">5.3</a> and hence a
+counterexample as in Theorem B.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0065.013">Proposition 5.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Corollary 5.5 [E:VOL_III_D_SCHEMES:corollary-dimension-two-goldman-input]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Corollary 5.5 [E:VOL_III_D_SCHEMES:corollary-dimension-two-goldman-input]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Corollary 5.5 [E:VOL_III_D_SCHEMES:corollary-dimension-two-goldman-input]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(\mathfrak p\)</span> and <span class="math inline">\(\mathfrak q\)</span> be the two primes.
+Every nonzero prime of <span class="math inline">\(B\)</span> contains <span class="math inline">\(d\)</span>, since <span class="math inline">\(B[1/d]\)</span> is
+a field. Prime avoidance gives
+<span class="math inline">\(h\in\mathfrak m\setminus(\mathfrak p\cup\mathfrak q)\)</span>.
+Every prime of <span class="math inline">\(B_h/dB_h\)</span> comes from a nonzero nonmaximal
+prime of <span class="math inline">\(B\)</span>. Such primes have height one: a chain of length
+two ending at one of them could be extended by <span class="math inline">\(\mathfrak m\)</span>,
+contradicting <span class="math inline">\(\dim B=2\)</span>. They cannot contain one another.
+Thus <span class="math inline">\(\Spec(B_h/dB_h)\)</span> is zero-dimensional and has at least
+the two points induced by <span class="math inline">\(\mathfrak p\)</span> and <span class="math inline">\(\mathfrak q\)</span>.
+A zero-dimensional affine spectrum is a profinite space
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?04MG">04MG</a>); distinct points can be separated
+by a clopen subset. The displayed spectrum is therefore
+disconnected.</p>
+<p>Set <span class="math inline">\(A=B^{\mathrm{sh}}\)</span>. Normality, the identity
+<span class="math inline">\(A[1/d]=\Frac(A)\)</span>, and nonemptiness of both clopen pieces
+follow exactly as in the proof of Theorem B, respectively
+from normality under strict henselization, the ind-étale
+field argument, and faithful flatness. Apply
+Proposition <a class="ref" href="#WB-0065.013">5.3</a> to <span class="math inline">\(A,d,h\)</span>.</p>
+<p class="qed">□</p></div>
+<p>This criterion is conditional on the specified dimension-two
+ring. The construction proving Theorem B supplies the required
+two branches directly and does not assert that its local ring
+has dimension exactly two.</p>
+<h2 id="s-6"><span class="n">6</span> The obstruction after degree zero</h2>
+<p>The localization sequence identifies precisely which cohomology
+groups degree-zero comparison leaves uncontrolled.
+Write <span class="math inline">\(j:U=X\setminus Z\hookrightarrow X\)</span> for the open complement.
+For abelian sheaves on <span class="math inline">\(U\)</span>, <span class="math inline">\(j_!\)</span> denotes extension by zero to <span class="math inline">\(X\)</span>.</p>
+<article class="stmt proposition" id="WB-0065.016"><p class="sh"><a class="num" href="#WB-0065.016">Proposition 6.1</a> <span class="ttl">(Cohomology supported away from the closed pair)</span>. <a class="tag" href="../../t/WB-0065.016/index.html" title="permanent address of this statement">WB-0065.016</a></p><div class="st it">
+<p>Let <span class="math inline">\(i:Z\hookrightarrow X\)</span> be a closed immersion satisfying
+<span class="math inline">\((H_0)\)</span>. No quasi-compactness hypothesis is needed for the
+following assertions.</p>
+<ol class="l-dec">
+<li><p>Restriction on finite étale covers is fully faithful.
+For every étale sheaf of groups <span class="math inline">\(\mathcal G\)</span> on <span class="math inline">\(X\)</span>,
+the map of pointed sets
+<span class="math inline">\(H^1(X,\mathcal G)\to H^1(Z,i^{-1}\mathcal G)\)</span> is injective.</p></li>
+<li><p>For every abelian sheaf <span class="math inline">\(\mathcal G\)</span> on <span class="math inline">\(U\)</span>,
+<span class="math inline">\(H^0(X,j_!\mathcal G)=H^1(X,j_!\mathcal G)=0\)</span>.</p></li>
+<li><p>All-degree torsion comparison holds for <span class="math inline">\((X,Z)\)</span> if and
+only if
+<span class="math display">\[H^q(X,j_!\mathcal G)=0\qquad(q\geq2)\]</span>
+for every torsion abelian sheaf <span class="math inline">\(\mathcal G\)</span> on <span class="math inline">\(U\)</span>.
+In particular, it holds if the torsion étale cohomological
+dimension of <span class="math inline">\(X\)</span> is at most one.</p></li>
+</ol>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0065.017">Proposition 6.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 6.1 [E:VOL_III_D_SCHEMES:proposition-supported-cohomology-obstruction]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 6.1 [E:VOL_III_D_SCHEMES:proposition-supported-cohomology-obstruction]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 6.1 [E:VOL_III_D_SCHEMES:proposition-supported-cohomology-obstruction]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Part (1) is the degree-zero consequence in
+<a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga4/XII/#6.5">SGA 4, Exposé XII, Proposition 6.5</a>(i); Remark 6.7(3)
+explicitly removes quasi-compactness and quasi-separatedness
+for this implication (<a href="#bib-SGA4">Artin et al., 1973</a>).
+For clarity, the mechanism is the sheaf of isomorphisms
+between two torsors: its formation commutes with inverse
+image, and <span class="math inline">\((H_0)\)</span> lifts its sections uniquely. The same
+argument with the sheaf of morphisms between finite étale
+covers proves full faithfulness.</p>
+<p>The inverse image <span class="math inline">\(i^{-1}j_!\mathcal G\)</span> is zero.
+Condition <span class="math inline">\((H_0)\)</span> therefore gives the asserted <span class="math inline">\(H^0\)</span>
+vanishing, and (1) gives the <span class="math inline">\(H^1\)</span> vanishing. For any
+abelian <span class="math inline">\(\mathcal F\)</span> on <span class="math inline">\(X\)</span> there is an exact sequence
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?095L">095L</a>)
+<span class="math display">\[0\longrightarrow j_!j^{-1}\mathcal F
+ \longrightarrow\mathcal F
+ \longrightarrow i_*i^{-1}\mathcal F\longrightarrow0.\]</span>
+Closed pushforward is exact, and its cohomology is that
+of <span class="math inline">\(Z\)</span> (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03QP">03QP</a> and 04CA).
+The long exact sequence and (2) prove that the vanishing
+in (3) implies every comparison isomorphism. Conversely,
+apply the assumed comparison to <span class="math inline">\(\mathcal F=j_!\mathcal G\)</span>.
+Extension by zero preserves torsion, so both directions
+stay inside the indicated coefficient category. The final
+assertion follows from the definition of cohomological
+dimension.</p>
+<p class="qed">□</p></div>
+<p>For the pair in Theorem B and <span class="math inline">\(\Lambda=\ZZ/n\ZZ\)</span>, the
+same localization sequence gives an injection
+<span class="math inline">\(H^1(Z,\underline\Lambda)\hookrightarrow
+H^2(X,j_!\underline\Lambda)\)</span>, since
+<span class="math inline">\(H^1(X,\underline\Lambda)=0\)</span>.
+Thus the double explicitly has a nonzero supported
+degree-two obstruction.</p>
+<article class="stmt proposition" id="WB-0065.017"><p class="sh"><a class="num" href="#WB-0065.017">Proposition 6.2</a> <span class="ttl">(Finite cyclic torsors test the first obstruction)</span>. <a class="tag" href="../../t/WB-0065.017/index.html" title="permanent address of this statement">WB-0065.017</a></p><div class="st it">
+<p>Let <span class="math inline">\(i:Z\hookrightarrow X\)</span> be a closed immersion satisfying
+<span class="math inline">\((H_0)\)</span>, with <span class="math inline">\(X\)</span> quasi-compact and quasi-separated, and let
+<span class="math inline">\(j:U=X\setminus Z\hookrightarrow X\)</span>.
+The following conditions are equivalent.</p>
+<ol class="l-dec">
+<li><p><span class="math inline">\(H^2(X,j_!\mathcal G)=0\)</span> for every torsion abelian
+sheaf <span class="math inline">\(\mathcal G\)</span> on <span class="math inline">\(U\)</span>.</p></li>
+<li><p>Restriction on <span class="math inline">\(H^1\)</span> is surjective for every torsion
+abelian étale sheaf on <span class="math inline">\(X\)</span>.</p></li>
+<li><p>For every finite morphism <span class="math inline">\(f:Y\to X\)</span>, every prime
+<span class="math inline">\(\ell\)</span> and every <span class="math inline">\(\nu\geq1\)</span>, each torsor under the constant
+group <span class="math inline">\(\ZZ/\ell^\nu\ZZ\)</span> on <span class="math inline">\(Y\times_X Z\)</span> is the restriction
+of such a torsor on <span class="math inline">\(Y\)</span>.</p></li>
+</ol>
+<p>In (3) it suffices to test finite morphisms of finite
+presentation. Under these conditions, restriction on <span class="math inline">\(H^2\)</span>
+is injective for every torsion abelian sheaf on <span class="math inline">\(X\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0065.016">Proposition 6.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 6.2 [E:VOL_III_D_SCHEMES:proposition-cyclic-torsor-test]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 6.2 [E:VOL_III_D_SCHEMES:proposition-cyclic-torsor-test]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 6.2 [E:VOL_III_D_SCHEMES:proposition-cyclic-torsor-test]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The equivalence of (2) and (3), together with the final
+injectivity assertion, is <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga4/XII/#6.5">SGA 4, Exposé XII,
+Proposition 6.5</a>(iii), with <span class="math inline">\(n=1\)</span> and all primes allowed
+(<a href="#bib-SGA4">Artin et al., 1973</a>). Condition <span class="math inline">\((H_0)\)</span> supplies its degree-zero
+hypothesis. We give the deduction involving supported
+cohomology and the finite-presentation refinement.</p>
+<p>Condition (1) implies (2) by the localization sequence
+in Proposition <a class="ref" href="#WB-0065.016">6.1</a>.
+For the converse, we first construct an acyclic torsion
+sheaf containing any given torsion sheaf <span class="math inline">\(\mathcal K\)</span> on <span class="math inline">\(X\)</span>.
+Embed <span class="math inline">\(\mathcal K\)</span> in an injective abelian sheaf <span class="math inline">\(\mathcal I\)</span>.
+For every object <span class="math inline">\(V\)</span> of the small étale site and every
+<span class="math inline">\(m\geq1\)</span>, multiplication by <span class="math inline">\(m\)</span> is surjective on
+<span class="math inline">\(\mathcal I(V)\)</span>: apply injectivity to multiplication by <span class="math inline">\(m\)</span>
+on the free abelian sheaf generated by <span class="math inline">\(V\)</span>, which is a
+monomorphism, as is seen on geometric stalks. Thus
+<span class="math display">\[0\longrightarrow\mathcal I[m]\longrightarrow\mathcal I
+ \xrightarrow{m}\mathcal I\longrightarrow0\]</span>
+is exact and remains surjective on global sections.
+Its long exact sequence shows that <span class="math inline">\(\mathcal I[m]\)</span> is
+acyclic for global sections. The torsion sheaf
+<span class="math inline">\(\mathcal T=\varinjlim_r\mathcal I[r!]\)</span> contains
+<span class="math inline">\(\mathcal K\)</span> and is acyclic, because cohomology on <span class="math inline">\(X\)</span>
+commutes with filtered colimits (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03Q5">03Q5</a>).</p>
+<p>Take <span class="math inline">\(\mathcal K=j_!\mathcal G\)</span> and put
+<span class="math inline">\(\mathcal Q=\mathcal T/\mathcal K\)</span>. Both <span class="math inline">\(\mathcal T\)</span>
+and <span class="math inline">\(\mathcal Q\)</span> are torsion. Since <span class="math inline">\(i^{-1}\mathcal K=0\)</span>,
+restriction identifies <span class="math inline">\(i^{-1}\mathcal T\)</span> with
+<span class="math inline">\(i^{-1}\mathcal Q\)</span>. By (2) and <span class="math inline">\(H^1(X,\mathcal T)=0\)</span>,
+we have <span class="math inline">\(H^1(Z,i^{-1}\mathcal T)=0\)</span>.
+Proposition <a class="ref" href="#WB-0065.016">6.1</a>(1)
+then gives <span class="math inline">\(H^1(X,\mathcal Q)=0\)</span>. The long exact sequence
+of <span class="math inline">\(0\to\mathcal K\to\mathcal T\to\mathcal Q\to0\)</span>
+gives <span class="math inline">\(H^2(X,\mathcal K)=0\)</span>, proving (1).</p>
+<p>For the refinement, suppose the cyclic test is known for
+finite morphisms of finite presentation. Every constructible
+abelian sheaf <span class="math inline">\(\mathcal F\)</span> embeds in a finite direct sum
+<span class="math display">\[\mathcal F\hookrightarrow
+ \bigoplus_{a=1}^r(f_a)_*\underline{M_a},\]</span>
+where <span class="math inline">\(f_a\)</span> is finite and finitely presented and <span class="math inline">\(M_a\)</span> is
+a finite abelian group (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?09Z7">09Z7</a>).
+Decompose <span class="math inline">\(M_a\)</span> into cyclic prime-power groups. Exactness
+and base-change compatibility of finite pushforward
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03QP">03QP</a> and 0959) show that the cyclic
+test gives surjectivity on <span class="math inline">\(H^1\)</span> for the displayed target.
+The monomorphism transfer in <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga4/XII/#6.6">SGA 4, Exposé XII,
+Corollary 6.6</a>(ii), gives it for <span class="math inline">\(\mathcal F\)</span>.
+Finally, every torsion abelian sheaf is a filtered colimit
+of constructible ones (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03SA">03SA</a>), and
+cohomology on <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> commutes with these colimits.
+Thus (2) follows for every torsion sheaf.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> Henselized covers and their intersections</h2>
+<p>The affine comparison theorem suggests covering a pair by affine
+henselizations and applying descent. Such a cover exists, but its
+intersections can lose the degree-zero comparison property.
+A <span class="math inline">\(v\)</span>-cover means a map for which a map from any valuation spectrum
+lifts after a faithfully flat extension of valuation rings.
+For an arc-cover the test uses valuation rings of rank at most one.</p>
+<article class="stmt proposition" id="WB-0065.018"><p class="sh"><a class="num" href="#WB-0065.018">Proposition 7.1</a> <span class="ttl">(A cover by affine henselian pairs)</span>. <a class="tag" href="../../t/WB-0065.018/index.html" title="permanent address of this statement">WB-0065.018</a></p><div class="st it">
+<p>Let <span class="math inline">\(X\)</span> be quasi-compact and quasi-separated, and let <span class="math inline">\(Z\hookrightarrow X\)</span>
+be closed. Assume <span class="math inline">\((H_0)\)</span>. Choose finitely many affine opens
+<span class="math inline">\(U_a=\Spec A_a\)</span> whose union contains <span class="math inline">\(Z\)</span>, and write
+<span class="math inline">\(Z\cap U_a=\Spec(A_a/I_a)\)</span>. Then
+<span class="math display">\[W=\coprod_a\Spec (A_a)^h_{I_a}\longrightarrow X\]</span>
+is an fpqc cover and a <span class="math inline">\(v\)</span>-cover. Each summand, together with its inverse
+image of <span class="math inline">\(Z\)</span>, is an affine henselian pair. For every torsion abelian
+étale sheaf <span class="math inline">\(\mathcal F\)</span> on <span class="math inline">\(X\)</span>, the augmented Čech diagram of this
+cover computes <span class="math inline">\(R\Gamma(X,\mathcal F)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-henselized-affine-cover]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-henselized-affine-cover]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-henselized-affine-cover]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Every nonempty closed subset <span class="math inline">\(T\subset X\)</span> meets <span class="math inline">\(Z\)</span>. Otherwise the
+étale sheaf represented by <span class="math inline">\(X\setminus T\)</span> would have a section on
+<span class="math inline">\(Z\)</span> and none on <span class="math inline">\(X\)</span>, contrary to <span class="math inline">\((H_0)\)</span>. Applying this to
+<span class="math inline">\(\overline{\{x\}}\)</span> shows that each <span class="math inline">\(x\in X\)</span> specializes to a point of
+<span class="math inline">\(Z\)</span>. Since opens are stable under generalization, the <span class="math inline">\(U_a\)</span> cover <span class="math inline">\(X\)</span>.</p>
+<p>The henselization map <span class="math inline">\(A_a\to(A_a)^h_{I_a}\)</span> is ind-étale and flat,
+and induces an isomorphism modulo <span class="math inline">\(I_a\)</span>
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0AGU">0AGU</a>). A point <span class="math inline">\(z\in Z\cap U_a\)</span> therefore lifts to
+the henselization. If <span class="math inline">\(x\)</span> specializes to <span class="math inline">\(z\)</span>, flatness lifts this
+generalization as well (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03HV">03HV</a>). Thus <span class="math inline">\(W\to X\)</span> is
+surjective. Its summands are affine over the <span class="math inline">\(U_a\)</span>, and each <span class="math inline">\(U_a\to X\)</span>
+is quasi-compact because <span class="math inline">\(X\)</span> is quasi-separated. The morphism is flat
+and quasi-compact, so it is fpqc.</p>
+<p>For the valuative assertion, base change to a valuation ring <span class="math inline">\(V\)</span> and
+choose a point <span class="math inline">\(y\in W_V\)</span> over its closed point. Flatness gives a
+generalization <span class="math inline">\(\eta'\)</span> of <span class="math inline">\(y\)</span> over the generic point of <span class="math inline">\(\Spec V\)</span>.
+Let <span class="math inline">\(T\)</span> be the reduced closure of <span class="math inline">\(\eta'\)</span> in <span class="math inline">\(W_V\)</span>. The local domain
+<span class="math inline">\(\mathcal O_{T,y}\)</span> contains <span class="math inline">\(V\)</span> and has fraction field
+<span class="math inline">\(\kappa(\eta')\)</span>. There is a valuation ring <span class="math inline">\(V'\)</span> of this field
+dominating <span class="math inline">\(\mathcal O_{T,y}\)</span> (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00IA">00IA</a>). The map
+<span class="math inline">\(V\to V'\)</span> is injective and local. It is flat because a torsion-free
+module over a valuation ring is flat, and it is faithfully flat
+because it is local. The resulting map <span class="math inline">\(\Spec V'\to W_V\)</span> is the
+lift required for a <span class="math inline">\(v\)</span>-cover.</p>
+<p>Torsion étale cohomology satisfies <span class="math inline">\(v\)</span>-descent by
+<a href="#bib-BhattMathew2021">Bhatt and Mathew (2021, Lemma 5.1 and Proposition 5.2)</a>; their
+Theorem 5.4 gives arc-descent as well. Apply the affine-base statement
+on affine opens of <span class="math inline">\(X\)</span>, with the restricted sheaf <span class="math inline">\(\mathcal F\)</span>.
+Ordinary étale descent glues the resulting equivalences, yielding
+the asserted comparison with the totalization of the Čech diagram.</p>
+<p class="qed">□</p></div>
+<p>Failure of henselianity for tensor products already occurs in
+Moret-Bailly’s example (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0FWU">0FWU</a>). The following
+proposition realizes such a failure in a Čech intersection of
+the preceding cover and identifies a component lost under henselization.</p>
+<article class="stmt proposition" id="WB-0065.019"><p class="sh"><a class="num" href="#WB-0065.019">Proposition 7.2</a> <span class="ttl">(A Čech intersection that loses <span class="math inline">\((H_0)\)</span>)</span>. <a class="tag" href="../../t/WB-0065.019/index.html" title="permanent address of this statement">WB-0065.019</a></p><div class="st it">
+<p>Let <span class="math inline">\(k\)</span> be a field of characteristic zero and set
+<span class="math display">\[A=k[[x,t]],\qquad X=\Spec A,\qquad Z=V(t),\qquad
+ B=(A[1/x])^h_{(t)},\qquad C=B\otimes_A B.\]</span>
+The pair <span class="math inline">\((X,Z)\)</span> satisfies <span class="math inline">\((H_0)\)</span>, but
+<span class="math display">\[\Gamma(\Spec C,\underline{\{0,1\}})
+ \longrightarrow
+ \Gamma(\Spec(C/tC),\underline{\{0,1\}})\]</span>
+is not injective. The scheme <span class="math inline">\(\Spec C\)</span> is a clopen summand of the
+first Čech intersection of the cover in
+Proposition <a class="ref" href="#WB-0065.018">7.1</a> associated with
+<span class="math inline">\(\{X,D(x)\}\)</span>. Moreover,
+<span class="math inline">\(\Spec C^h_{(t)}\to\Spec C\)</span> is neither a <span class="math inline">\(v\)</span>-cover nor an arc-cover.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0065.004">Proposition 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.2 [E:VOL_III_D_SCHEMES:proposition-henselized-cech-obstruction]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 7.2 [E:VOL_III_D_SCHEMES:proposition-henselized-cech-obstruction]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 7.2 [E:VOL_III_D_SCHEMES:proposition-henselized-cech-obstruction]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The ring <span class="math inline">\(A\)</span> is <span class="math inline">\(t\)</span>-adically complete, so its pair with <span class="math inline">\((t)\)</span> is
+henselian. Proposition <a class="ref" href="#WB-0065.004">3.1</a>
+gives <span class="math inline">\((H_0)\)</span>. Since <span class="math inline">\(A[1/x]/tA[1/x]=k((x))\)</span>, the henselian ring
+<span class="math inline">\(B\)</span> is local. Every element outside <span class="math inline">\((t)\)</span> becomes a unit, and the
+universal property identifies <span class="math inline">\(B\)</span> with the ordinary henselization
+of the discrete valuation ring <span class="math inline">\(A_{(t)}\)</span>. In particular <span class="math inline">\(B\)</span> is a
+domain and its fraction field is separable algebraic over
+<span class="math inline">\(K=\Frac A\)</span>.</p>
+<p>Hensel’s lemma supplies <span class="math inline">\(u\in tB\)</span> with <span class="math inline">\(u^2-u=t/x\)</span>. Write
+<span class="math inline">\(u_1=u\otimes1\)</span> and <span class="math inline">\(u_2=1\otimes u\)</span>. The element
+<span class="math inline">\(d=2u_1-1\)</span> is a unit of <span class="math inline">\(C\)</span>, since it is the image of the unit
+<span class="math inline">\(2u-1\)</span> of <span class="math inline">\(B\)</span>. Subtracting the two quadratic equations gives
+<span class="math display">\[(u_1-u_2)^2=d(u_1-u_2),\qquad
+ e=\frac{u_1-u_2}{d},\qquad e^2=e.\]</span>
+Both <span class="math inline">\(u_i\)</span> lie in <span class="math inline">\(tC\)</span>, so <span class="math inline">\(e\)</span> reduces to zero modulo <span class="math inline">\(tC\)</span>.</p>
+<p>The discriminant <span class="math inline">\((x+4t)/x\)</span> is not a square in <span class="math inline">\(K\)</span>: its valuation
+at the height-one prime <span class="math inline">\((x+4t)\)</span> is one. Thus <span class="math inline">\(K(u)/K\)</span> is a
+quadratic extension whose other embedding sends <span class="math inline">\(u\)</span> to <span class="math inline">\(1-u\)</span>.
+Choose an embedding <span class="math inline">\(\Frac B\hookrightarrow\overline K\)</span>, and
+extend the nontrivial automorphism of <span class="math inline">\(K(u)/K\)</span> to <span class="math inline">\(\overline K\)</span>.
+The resulting pair of embeddings gives a map <span class="math inline">\(C\to\overline K\)</span>
+under which <span class="math inline">\(e\)</span> maps to <span class="math inline">\(1\)</span>. Thus <span class="math inline">\(e\ne0\)</span>. Multiplication
+<span class="math inline">\(C\to B\)</span> takes <span class="math inline">\(e\)</span> to <span class="math inline">\(0\)</span>, so <span class="math inline">\(e\ne1\)</span> also.</p>
+<p>The nonempty clopen component <span class="math inline">\(\Spec(eC)\)</span> is disjoint from <span class="math inline">\(V(t)\)</span>.
+Its characteristic function and the zero function are distinct
+sections of the constant two-element sheaf with the same restriction
+to <span class="math inline">\(V(t)\)</span>. This proves noninjectivity. For the redundant affine cover
+<span class="math inline">\(\{X,D(x)\}\)</span>, the henselized cover is
+<span class="math inline">\(X\amalg\Spec B\to X\)</span>, since <span class="math inline">\(A\)</span> is already henselian along <span class="math inline">\(t\)</span>.
+Its self-intersection contains <span class="math inline">\(\Spec C\)</span> as a clopen summand.</p>
+<p>Finally, an idempotent of a henselian pair that reduces to zero is
+zero. Hence <span class="math inline">\(e\)</span> maps to zero in <span class="math inline">\(C^h_{(t)}\)</span>, and its nonempty component
+has no preimage. A field-valued point on that component cannot lift
+after any extension of its field. The valuative criteria for both
+topologies therefore fail. Henselizing the intersection changes the
+descent diagram by a map which is not a cover.</p>
+<p class="qed">□</p></div>
+<h2 id="s-8"><span class="n">8</span> The coefficient hypothesis</h2>
+<p>There are two distinct limitations to a comparison claim: degree zero
+must be tested for all sheaves of sets, and the higher-degree theorem
+requires a specified coefficient class. The following examples
+separate these limitations.</p>
+<article class="stmt example" id="WB-0065.020"><p class="sh"><a class="num" href="#WB-0065.020">Example 8.1</a> <span class="ttl">(A single torsion sheaf)</span>. <a class="tag" href="../../t/WB-0065.020/index.html" title="permanent address of this statement">WB-0065.020</a></p><div class="st">
+<p>Let <span class="math inline">\(X=\Spec\mathbb C[s,s^{-1}]\)</span>, let <span class="math inline">\(Z=\{s=1\}\)</span>, and let
+<span class="math inline">\(n&gt;1\)</span>. Restriction identifies the groups of sections of <span class="math inline">\(\mu_n\)</span>, but
+<span class="math display">\[H^1(X,\mu_n)\cong\ZZ/n\ZZ,\qquad H^1(Z,\mu_n)=0.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Example 8.1 [E:VOL_III_D_SCHEMES:example-one-sheaf-kummer]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Example 8.1 [E:VOL_III_D_SCHEMES:example-one-sheaf-kummer]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Example 8.1 [E:VOL_III_D_SCHEMES:example-one-sheaf-kummer]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Both schemes are connected and all <span class="math inline">\(n\)</span>th roots of unity are in
+<span class="math inline">\(\mathbb C\)</span>, so their groups of sections are both <span class="math inline">\(\mu_n(\mathbb C)\)</span>.
+The group <span class="math inline">\(H^1(X,\mu_n)\)</span> and its generator, the cover
+<span class="math inline">\(r^n=s\)</span>, are precisely <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 0A44)</a> with
+<span class="math inline">\(k=\mathbb C\)</span>. The closed point is strictly local, so
+<span class="math inline">\(H^1(Z,\mu_n)=0\)</span> by <a href="#bib-Stacks">The Stacks Project Authors (2026, Tag 03QO)</a>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-8.1"><span class="n">8.1</span> Constant integers on a nodal closed fibre</h3>
+<p>The following example makes explicit the nodal construction of
+K. Česnavičius reported by
+<a href="#bib-AHHR2024">Alper et al. (2024, Example 3.1)</a>. The normalization also determines the
+whole degree-one group.</p>
+<article class="stmt proposition" id="WB-0065.021"><p class="sh"><a class="num" href="#WB-0065.021">Proposition 8.2</a> <span class="ttl">(A constant coefficient obstruction)</span>. <a class="tag" href="../../t/WB-0065.021/index.html" title="permanent address of this statement">WB-0065.021</a></p><div class="st it">
+<p>Put
+<span class="math display">\[f=y^2-x^2(x+1),\qquad
+ A=\varprojlim_{r\geq1}\mathbb C[x,y]/(f^r),\qquad
+ X=\Spec A,\qquad Z=V(f).\]</span>
+Then <span class="math inline">\((A,fA)\)</span> is a Noetherian henselian pair and <span class="math inline">\(X\)</span> is regular and
+integral. The pair <span class="math inline">\((X,Z)\)</span> satisfies <span class="math inline">\((H_0)\)</span>, whereas
+<span class="math display">\[H^1(X,\underline{\ZZ})=0,
+ \qquad H^1(Z,\underline{\ZZ})\cong\ZZ.\]</span>
+For this same pair, comparison holds in every degree for every
+torsion abelian étale sheaf.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0065.004">Proposition 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 8.2 [E:VOL_III_D_SCHEMES:proposition-nodal-integer-counterexample]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 8.2 [E:VOL_III_D_SCHEMES:proposition-nodal-integer-counterexample]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 8.2 [E:VOL_III_D_SCHEMES:proposition-nodal-integer-counterexample]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The completion <span class="math inline">\(A\)</span> is Noetherian and has quotient
+<span class="math inline">\(A/fA=\mathbb C[x,y]/(f)\)</span>. Since <span class="math inline">\(\mathbb C[x,y]\)</span> is a regular
+G-ring, its completion map is regular
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0AH2">0AH2</a>). Flat ascent from regular local rings with
+regular fibres makes <span class="math inline">\(A\)</span> regular (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?031E">031E</a>).
+Completeness makes <span class="math inline">\((A,fA)\)</span> henselian
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0ALJ">0ALJ</a>), and
+Proposition <a class="ref" href="#WB-0065.004">3.1</a> gives <span class="math inline">\((H_0)\)</span>
+and all the asserted torsion comparisons.</p>
+<p>The polynomial <span class="math inline">\(x^2(x+1)\)</span> is not a square in <span class="math inline">\(\mathbb C(x)\)</span>, since
+its valuation at <span class="math inline">\(x=-1\)</span> is odd. Thus <span class="math inline">\(f\)</span> is irreducible and <span class="math inline">\(Z\)</span> is
+integral. Henselian idempotent lifting then makes <span class="math inline">\(X\)</span> connected.
+A regular Noetherian scheme is normal; its finitely many irreducible
+components are disjoint, because each local ring is a domain.
+They are therefore clopen, and connectedness makes <span class="math inline">\(X\)</span> integral.</p>
+<p>For an integral normal Noetherian scheme <span class="math inline">\(T\)</span>, the established
+vanishing theorem <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga4/IX/#3.6">SGA 4, Exposé IX, Proposition 3.6</a>(ii), gives
+<span class="math inline">\(H^1(T,\underline{\ZZ})=0\)</span> (<a href="#bib-SGA4">Artin et al., 1973</a>); normal schemes are
+geometrically unibranch. Apply this to <span class="math inline">\(X\)</span> and to
+<span class="math inline">\(\mathbb A^1_{\mathbb C}\)</span>. The nodal mechanism also appears
+in Exposé XII, §2, pp. 80–81. We compute the normalization
+for the displayed polynomial to fix the group and its generator.</p>
+<p>The normalization of <span class="math inline">\(Z\)</span> is
+<span class="math display">\[\nu:\mathbb A^1_{\mathbb C}\longrightarrow Z,
+ \qquad z\longmapsto(z^2-1,z(z^2-1)).\]</span>
+Indeed <span class="math inline">\(z^2=x+1\)</span> proves integrality, while <span class="math inline">\(z=y/x\)</span> on <span class="math inline">\(D(x)\)</span>
+proves birationality. The target has only one singular point,
+<span class="math inline">\(o=(0,0)\)</span>, and its two preimages are <span class="math inline">\(z=1,-1\)</span>. The normalization
+is an isomorphism away from <span class="math inline">\(o\)</span>. If <span class="math inline">\(a:\{o\}\hookrightarrow Z\)</span>,
+the diagonal and the difference of the two branch values give an
+exact sequence of étale abelian sheaves
+<span class="math display">\[0\longrightarrow\underline{\ZZ}_Z
+ \longrightarrow\nu_*\underline{\ZZ}_{\mathbb A^1}
+ \longrightarrow a_*\underline{\ZZ}_{\{o\}}
+ \longrightarrow0.\]</span>
+Off <span class="math inline">\(o\)</span> the first map is an isomorphism; at a geometric point over
+<span class="math inline">\(o\)</span> the sequence is <span class="math inline">\(0\to\ZZ\to\ZZ^2\to\ZZ\to0\)</span>. This proves
+exactness on all geometric stalks. Finite direct image is exact,
+and its cohomology is the cohomology on the source
+(<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03QP">03QP</a>). The global difference map
+<span class="math inline">\(\ZZ=H^0(\mathbb A^1,\underline{\ZZ})\to
+H^0(\{o\},\underline{\ZZ})=\ZZ\)</span> is zero. The long exact sequence,
+with <span class="math inline">\(H^1(\mathbb A^1,\underline{\ZZ})=0\)</span>, gives
+<span class="math inline">\(H^1(Z,\underline{\ZZ})\cong\ZZ\)</span>. Constant sheaves pull back to
+constant sheaves, so these are precisely the two groups in the
+restriction comparison.
+The image of <span class="math inline">\(1\in H^0(\{o\},\underline{\ZZ})\)</span> under the
+connecting homomorphism is a generator of <span class="math inline">\(H^1(Z,\underline{\ZZ})\)</span>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-8.2"><span class="n">8.2</span> The inverse image of an additive structure sheaf</h3>
+<p>An earlier characteristic-zero example of structure-sheaf
+nonvanishing on an affine henselian scheme is due to
+<a href="#bib-deJong2018">de Jong (2018)</a>; its interpretation on the small étale site
+is explained by <a href="#bib-Devadas2025">Devadas (2025, Lemma 2.5, Remark 2.6 and the paragraph after
+Theorem 2.7, p. 1553)</a>.
+The next example uses the nonvanishing class of
+<a href="#bib-GongyoKatoUchiba2026">Gongyo et al. (2026, Definition 1.3 and Theorem 3.2)</a>.
+Its translation to the small étale sites requires keeping inverse
+image distinct from tensor-product pullback of modules.</p>
+<article class="stmt proposition" id="WB-0065.022"><p class="sh"><a class="num" href="#WB-0065.022">Proposition 8.3</a> <span class="ttl">(An additive coefficient obstruction)</span>. <a class="tag" href="../../t/WB-0065.022/index.html" title="permanent address of this statement">WB-0065.022</a></p><div class="st it">
+<p>Let <span class="math inline">\(R=\mathbb C[[t]]\)</span>, <span class="math inline">\(B=(R[x])^h_{(t)}\)</span>, <span class="math inline">\(X=\Spec B\)</span>, and
+<span class="math inline">\(i:Z=\Spec(B/tB)\hookrightarrow X\)</span>. Then
+<span class="math inline">\(Z\cong\mathbb A^1_{\mathbb C}\)</span> and <span class="math inline">\((X,Z)\)</span> satisfies <span class="math inline">\((H_0)\)</span>.
+For the additive étale sheaf <span class="math inline">\(\OO_X\)</span> one has
+<span class="math display">\[H^1(X,\OO_X)=0,
+ \qquad H^1(Z,i^{-1}\OO_X)\ne0.\]</span>
+Here <span class="math inline">\(i^{-1}\OO_X\)</span> is an inverse image of abelian sheaves on the
+small étale sites.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0065.004">Proposition 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 8.3 [E:VOL_III_D_SCHEMES:proposition-additive-inverse-image-counterexample]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Proposition 8.3 [E:VOL_III_D_SCHEMES:proposition-additive-inverse-image-counterexample]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Proposition 8.3 [E:VOL_III_D_SCHEMES:proposition-additive-inverse-image-counterexample]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The pair <span class="math inline">\((B,tB)\)</span> is henselian, so
+Proposition <a class="ref" href="#WB-0065.004">3.1</a> gives <span class="math inline">\((H_0)\)</span>.
+Quasi-coherent étale/Zariski comparison on the affine scheme <span class="math inline">\(X\)</span>
+gives <span class="math inline">\(H^1(X,\OO_X)=0\)</span> (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?03P2">03P2</a>).</p>
+<p>For <span class="math inline">\(g=x,x-1,x(x-1)\)</span>, set
+<span class="math display">\[E_g=(R[x,1/g])^h_{(t)},\qquad U_g=D(g)\subset Z.\]</span>
+The universal property of henselization identifies
+<span class="math inline">\(E_g\cong(B[1/g])^h_{(t)}\)</span>. Thus
+<span class="math inline">\(p_g:\Spec E_g\to X\)</span> is ind-étale, and its closed fibre is
+<span class="math inline">\(U_g\)</span>. The canonical morphism
+<span class="math inline">\(p_g^{-1}\OO_X\to\OO_{\Spec E_g}\)</span> is an isomorphism. To see this
+on a geometric stalk, write <span class="math inline">\(E_g\)</span> as a filtered colimit of étale
+<span class="math inline">\(B\)</span>-algebras. The corresponding strict localizations at each finite
+stage identify with the strict localization of <span class="math inline">\(B\)</span> at the image
+geometric point. Finite presentation of étale neighborhoods
+identifies their filtered colimit with the strict localization of
+<span class="math inline">\(E_g\)</span>. Hence the canonical morphism is an isomorphism on every
+geometric stalk.</p>
+<p>Let <span class="math inline">\(j_g:U_g\hookrightarrow\Spec E_g\)</span> be the closed immersion.
+The equality <span class="math inline">\(p_gj_g=i|_{U_g}\)</span> and degree-zero comparison for
+<span class="math inline">\((E_g,tE_g)\)</span> now give, compatibly with restriction,
+<span class="math display">\[\Gamma(U_g,i^{-1}\OO_X)
+ =\Gamma(U_g,j_g^{-1}\OO_{\Spec E_g})=E_g.\]</span>
+Since <span class="math inline">\(U_x\)</span> and <span class="math inline">\(U_{x-1}\)</span> cover <span class="math inline">\(Z\)</span>, their Mayer–Vietoris sequence
+therefore gives an injection
+<span class="math display">\[\frac{E_{x(x-1)}}{\operatorname{im}E_x+\operatorname{im}E_{x-1}}
+ \hookrightarrow H^1(Z,i^{-1}\OO_X).\]</span></p>
+<p>In <span class="math inline">\(E_{x(x-1)}\)</span>, Hensel’s lemma defines the element
+<span class="math display">\[c=1+2w,\qquad
+ w^2+w=\frac{t}{x(x-1)},\qquad w\equiv0\pmod t.\]</span>
+On the henselian affine line over <span class="math inline">\(R\)</span>, the structure sheaf has
+sections <span class="math inline">\(E_g\)</span> on these same opens. The displayed quotient is
+therefore the two-open Čech quotient in
+<a href="#bib-GongyoKatoUchiba2026">Gongyo et al. (2026, Definition 1.3)</a>. Their Theorem 3.2,
+applied to the nonzero parameter <span class="math inline">\(t\)</span> in the characteristic-zero
+henselian discrete valuation ring <span class="math inline">\(R\)</span>, says that the class of <span class="math inline">\(c\)</span>
+has nonzero image in the cohomology of that henselian scheme.
+In particular its quotient class is nonzero. The preceding
+injection gives <span class="math inline">\(H^1(Z,i^{-1}\OO_X)\ne0\)</span> as required.</p>
+<p class="qed">□</p></div>
+<h2 id="s-9"><span class="n">9</span> Punctured completion and nonabelian comparison</h2>
+<p>Closed-fibre comparison and punctured-completion comparison have
+different target schemes. The latter is the Fujiwara–Gabber theorem;
+the following form is <a href="#bib-BhattMathew2021">Bhatt and Mathew (2021, Theorem 6.11)</a>.</p>
+<article class="stmt theorem" id="WB-0065.023"><p class="sh"><a class="num" href="#WB-0065.023">Theorem 9.1</a> <span class="ttl">(Fujiwara–Gabber)</span>. <a class="tag" href="../../t/WB-0065.023/index.html" title="permanent address of this statement">WB-0065.023</a></p><div class="st it">
+<p>Let <span class="math inline">\((A,I)\)</span> be a henselian pair with <span class="math inline">\(I\)</span> finitely generated. Put
+<span class="math display">\[\widehat A=\varprojlim_r A/I^r,\quad
+ U=\Spec A\setminus V(I),\quad
+ \widehat U=\Spec\widehat A\setminus V(I\widehat A),\]</span>
+and let <span class="math inline">\(p:\widehat U\to U\)</span> be the natural map. For every torsion
+abelian étale sheaf <span class="math inline">\(\mathcal G\)</span> on <span class="math inline">\(U\)</span>, restriction gives
+<span class="math display">\[R\Gamma(U,\mathcal G)
+ \simeq R\Gamma(\widehat U,p^{-1}\mathcal G).\]</span>
+There is no Noetherian or common torsion-exponent hypothesis.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem 9.1 [E:VOL_III_D_SCHEMES:theorem-punctured-henselian-completion]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem 9.1 [E:VOL_III_D_SCHEMES:theorem-punctured-henselian-completion]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem 9.1 [E:VOL_III_D_SCHEMES:theorem-punctured-henselian-completion]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<p>The historical remark after Theorem 6.11 of
+<a href="#bib-BhattMathew2021">Bhatt and Mathew (2021)</a> attributes the Noetherian predecessor to
+Fujiwara and the extension to arbitrary rings to Gabber.</p>
+<h3 id="s-9.1"><span class="n">9.1</span> Torsion sheaves of spaces</h3>
+<p>A space is <span class="math inline">\(\pi\)</span>-finite if it has finitely many connected components,
+finite homotopy groups at every base point, and no nonzero homotopy
+groups in sufficiently high degrees. For a quasi-compact
+quasi-separated scheme, a constructible sheaf of spaces is locally
+constant with <span class="math inline">\(\pi\)</span>-finite values on the strata of a finite
+stratification by quasi-compact quasi-separated locally closed
+subschemes. A <em>torsion sheaf of spaces</em> here means a truncated
+sheaf that is a filtered colimit of such constructible sheaves,
+as in <a href="#bib-HHW2024">Haine et al. (2024, Definition 1.9)</a>.
+For an open subscheme of an affine scheme which need not be
+quasi-compact, the same term will mean a truncated sheaf whose
+restriction to each quasi-compact open satisfies this definition.</p>
+<p>The two comparison theorems have the following established
+nonabelian forms (<a href="#bib-HHW2024">Haine et al., 2024</a>, Corollaries 2.34 and 2.36).
+Write <span class="math inline">\(\widehat\Pi^{\et}_\infty(T)\)</span> for the profinite étale
+homotopy type of <span class="math inline">\(T\)</span>.</p>
+<article class="stmt theorem" id="WB-0065.024"><p class="sh"><a class="num" href="#WB-0065.024">Theorem 9.2</a> <span class="ttl">(Haine–Holzschuh–Wolf)</span>. <a class="tag" href="../../t/WB-0065.024/index.html" title="permanent address of this statement">WB-0065.024</a></p><div class="st it">
+<ol class="l-dec">
+<li><p>Let <span class="math inline">\((A,I)\)</span> be a henselian pair, let <span class="math inline">\(Y\)</span> be proper over <span class="math inline">\(A\)</span>,
+and write <span class="math inline">\(i:Y_0=Y\times_A A/I\hookrightarrow Y\)</span>. For every
+torsion sheaf of spaces <span class="math inline">\(\mathcal E\)</span> on <span class="math inline">\(Y_{\et}\)</span>, restriction is
+an equivalence of section spaces
+<span class="math display">\[\Gamma_{\et}(Y,\mathcal E)
+ \simeq\Gamma_{\et}(Y_0,i^{-1}\mathcal E).\]</span>
+Moreover,
+<span class="math inline">\(\widehat\Pi^{\et}_\infty(Y_0)\to
+\widehat\Pi^{\et}_\infty(Y)\)</span> is an equivalence.
+This includes <span class="math inline">\(Y=\Spec A\)</span>.</p></li>
+<li><p>Let <span class="math inline">\((A,I)\)</span> be a henselian pair with <span class="math inline">\(I\)</span> finitely generated,
+and let <span class="math inline">\(U\subset\Spec A\)</span> be any open containing
+<span class="math inline">\(\Spec A\setminus V(I)\)</span>. Put
+<span class="math inline">\(\widehat U=U\times_A\widehat A\)</span>, where <span class="math inline">\(\widehat A\)</span> is the
+<span class="math inline">\(I\)</span>-adic completion, and let <span class="math inline">\(p:\widehat U\to U\)</span> be the projection.
+Every torsion sheaf of spaces <span class="math inline">\(\mathcal E\)</span> on <span class="math inline">\(U_{\et}\)</span> satisfies
+<span class="math display">\[\Gamma_{\et}(U,\mathcal E)
+ \simeq\Gamma_{\et}(\widehat U,p^{-1}\mathcal E),\]</span>
+and
+<span class="math inline">\(\widehat\Pi^{\et}_\infty(\widehat U)\to
+\widehat\Pi^{\et}_\infty(U)\)</span> is an equivalence.</p></li>
+</ol>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-etale-cohomology">59 \&#x27;Etale Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem 9.2 [E:VOL_III_D_SCHEMES:theorem-known-nonabelian-henselian-comparisons]] Scope: Whole manuscript expert reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem 9.2 [E:VOL_III_D_SCHEMES:theorem-known-nonabelian-henselian-comparisons]] Scope: Whole manuscript newcomer reading at source0b57a032; targeted confirmation of subsequent changes at debddae410. The final DVR phrase was separately confirmed by root and sa23_audit; this is not another full reading. Outcome: Passed after recorded statement/notation changes. Same-model reading, not blind or formal. Record: the run&#x27;s records/ega_audit/VOL_III_D_SCHEMES_PAPER04_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem 9.2 [E:VOL_III_D_SCHEMES:theorem-known-nonabelian-henselian-comparisons]] Scope: Final nineteen paper pages visually inspected; final one-page DVR-sentence change re-inspected. Outcome: Clean final build and page review; presentation check, not a proof certificate. Record: the run&#x27;s records/VOL_III_D_SCHEMES_04_page_review.md.</li></ul></details></article>
+<p>The arbitrary-open formulation in (2) follows from the
+quasi-compact case by descent. Indeed, <span class="math inline">\(D(I)=\Spec A\setminus V(I)\)</span>
+is quasi-compact. The opens <span class="math inline">\(D(I)\cup V\)</span>, with <span class="math inline">\(V\)</span> ranging through
+quasi-compact opens contained in <span class="math inline">\(U\)</span>, cover <span class="math inline">\(U\)</span>. Every finite
+intersection of these opens is again quasi-compact, since <span class="math inline">\(\Spec A\)</span>
+is quasi-separated, and contains <span class="math inline">\(D(I)\)</span>. Apply Corollary 2.36 of
+<a href="#bib-HHW2024">Haine et al. (2024)</a> on these opens and their finite intersections;
+descent for section spaces then gives the equivalence on <span class="math inline">\(U\)</span>.
+This also specifies the meaning of the coefficient condition when
+<span class="math inline">\(U\)</span> is not quasi-compact.</p>
+<p>The profinite conclusions follow directly from the section-space
+equivalences by applying them to every constant <span class="math inline">\(\pi\)</span>-finite space. The
+resulting mapping spaces are the functors represented by the two
+profinite étale homotopy types, so they identify those pro-objects.</p>
+<h2 id="s-10"><span class="n">10</span> Scope and the remaining obstruction</h2>
+<p>The unrestricted torsion implication asked in SGA 4 is false by
+Theorem B. Theorem A establishes it for the stated separated
+finite-type schemes over Noetherian henselian bases, and identifies
+the proper horizontal part responsible for that conclusion.
+The affine, proper and completion comparisons used along the way
+are the credited theorems stated above.</p>
+<p>For a pair outside these positive classes, degree-zero comparison
+still gives full faithfulness and injectivity on <span class="math inline">\(H^1\)</span>.
+Proposition <a class="ref" href="#WB-0065.016">6.1</a>
+identifies the exact additional requirement: the vanishing of
+<span class="math inline">\(H^q(X,j_!\mathcal G)\)</span> for all torsion <span class="math inline">\(\mathcal G\)</span> and <span class="math inline">\(q\geq2\)</span>.
+Proposition <a class="ref" href="#WB-0065.017">6.2</a> isolates its first
+step by finite cyclic torsors. These reductions alone do not prove
+the vanishing. The double shows that it can fail.</p>
+<p>The counterexample is explicitly nonseparated and non-Noetherian;
+it does not decide every intermediate class obtained by imposing
+one of those two properties. The nonabelian comparisons in
+Theorem <a class="ref" href="#WB-0065.024">9.2</a>
+are statements for its affine, proper and completion situations.
+No nonabelian extension of the nonproper case of Theorem A is
+asserted here.</p>
+<h2 id="s-method-and-records">Method and records</h2>
+<p>This paper is AI-produced by GPT-6 Astra (OpenAI), ChatGPT Pro
+mode. Preserved records of a run of that model dated 19 November 2026
+contain the comparison assertion of Theorem A, the equivalence of the
+closed-point and degree-zero conditions in that finite-type class, and
+the counterexample underlying Theorem B. The paper, including its stated
+refinements, was written by another run on 29 November 2026. Each main theorem was re-proved from its
+statement alone by a separate instance of the same model
+before its earlier argument was consulted.
+These are same-model checks, not formal verification.
+Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at
+effort max read every proof and every page, followed both main proofs line by
+line, read <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga4/XII/#6.13">SGA 4, XII, 6.13</a> and the cited Stacks tags, and compared the question
+with the manuscript leaf.
+No human has checked the paper. The program <em>Henselian
+comparison identity checks</em> verifies the rational identities,
+endpoint signs and nodal substitutions by exact arithmetic;
+the geometric and cohomological arguments are proved above.
+It and the supporting records are in the workbench at
+<a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench" class="uri">https://github.com/KokunoYumeto/schemes-and-moduli-workbench</a>; their index is
+at <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. Our text is dedicated to the public
+domain under CC0 1.0. The cited works retain their authorship
+and rights. The check by GPT-6 Astra (OpenAI), ChatGPT Pro mode,
+on 1 December 2026, corrected
+two Stacks locators and supplied earlier tensor-product and
+additive-counterexample credits; Claude Opus 5.5 (Anthropic) at effort max checked
+the additions at their sources on 1 December 2026, as recorded in the records
+of this work.
+A targeted review by GPT-6 Astra (OpenAI), ChatGPT Pro mode,
+on 2 December 2026 verified the
+comparison and counterexample arguments, reran the exact identity
+checks, refined the attribution of the earlier runs, and pinned the Devadas
+reference; no mathematical statement or proof was changed.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-AHHR2024"><span class="lab">[Alper et al., 2024]</span>Alper, J., Hall, J., Halpern-Leistner, D., and Rydh, D. (2024).
+Artin algebraization for pairs with applications to the local
+structure of stacks and Ferrand pushouts.
+<em>Forum of Mathematics, Sigma</em>, 12:e20.</li><li id="bib-SGA4"><span class="lab">[Artin et al., 1973]</span>Artin, M., Grothendieck, A., and Verdier, J.-L., editors (1973).
+<em>Théorie des topos et cohomologie étale des schémas. Tome
+3</em>, volume 305 of <em>Lecture Notes in Mathematics</em>.
+Springer.</li><li id="bib-BhattMathew2021"><span class="lab">[Bhatt and Mathew, 2021]</span>Bhatt, B. and Mathew, A. (2021).
+The arc-topology.
+<em>Duke Mathematical Journal</em>, 170(9):1899–1988.</li><li id="bib-deJong2018"><span class="lab">[de Jong, 2018]</span>de Jong, A. J. (2018).
+No theorem B for henselian affine schemes.
+<em>Stacks Project Blog</em>, 2 November 2018.
+<a href="https://www.math.columbia.edu/~dejong/wordpress/?p=4262" class="uri">https://www.math.columbia.edu/~dejong/wordpress/?p=4262</a>.</li><li id="bib-Devadas2025"><span class="lab">[Devadas, 2025]</span>Devadas, S. (2025).
+GAGA for henselian schemes.
+<em>Journal of the Institute of Mathematics of Jussieu</em>,
+24(4):1547–1589.
+<a href="https://doi.org/10.1017/S147474802500009X" class="uri">https://doi.org/10.1017/S147474802500009X</a>;
+arXiv:2306.01722v4 (28 January 2025).</li><li id="bib-GongyoKatoUchiba2026"><span class="lab">[Gongyo et al., 2026]</span>Gongyo, Y., Kato, F., and Uchiba, T. (2026).
+Non-vanishing of the structure-sheaf cohomology of affine henselian
+schemes and henselian affinoids.
+arXiv:2609.30851v2.</li><li id="bib-Grothendieck66"><span class="lab">[Grothendieck, nd]</span>Grothendieck, A. (n.d.).
+Montpellier manuscripts, cote 66.
+Subject 21, scan 004, printed page 3.</li><li id="bib-HHW2024"><span class="lab">[Haine et al., 2024]</span>Haine, P. J., Holzschuh, T., and Wolf, S. (2024).
+Nonabelian basechange theorems and étale homotopy theory.
+<em>Journal of Topology</em>, 17(4):e70009.</li><li id="bib-HallRydh2023"><span class="lab">[Hall and Rydh, 2023]</span>Hall, J. and Rydh, D. (2023).
+Mayer–Vietoris squares in algebraic geometry.
+<em>Journal of the London Mathematical Society</em>, 107(5):1583–1612.</li><li id="bib-Nagata1952"><span class="lab">[Nagata, 1952]</span>Nagata, M. (1952).
+On Krull’s conjecture concerning valuation rings.
+<em>Nagoya Mathematical Journal</em>, 4:29–33.</li><li id="bib-Nagata1955"><span class="lab">[Nagata, 1955]</span>Nagata, M. (1955).
+Corrections to my paper “on Krull’s conjecture concerning
+valuation rings”.
+<em>Nagoya Mathematical Journal</em>, 9:209–212.</li><li id="bib-Pippi2017"><span class="lab">[Pippi, 2017]</span>Pippi, M. (2017).
+Proper base change over henselian pairs.
+arXiv:1710.01908v1.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors (2026).
+The Stacks project.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

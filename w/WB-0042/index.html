@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A reduced counterexample to Grothendieck&#x27;s full-faithfulness question for Dieudonné crystals | Mathematics workbenches</title><meta name="description" content="Grothendieck asked whether the ordinary crystalline Dieudonné functor might be fully faithful over arbitrary schemes of characteristic \(p\) . The classical counterexample of Berthelot and Ogus has a nonreduced base. We give a reduced base of finite type: two affine planes meeting at a point. Over i"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themainthm": "\\Alph{mainthm}", "Z": "\\mathbb Z", "Q": "\\mathbb Q", "F": "\\mathbb F", "D": "\\mathbb D", "OO": "\\mathcal O", "Hom": "\\operatorname{Hom}", "Spec": "\\operatorname{Spec}", "cris": "\\mathrm{cris}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0042</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">A reduced counterexample to Grothendieck’s full-faithfulness question for Dieudonné crystals</h1><p class="meta">WB-0042 · <a href="https://hexagonmath.org/2611.01501">hexagon:2611.01501</a> · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0042/v1">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Grothendieck asked whether the ordinary crystalline Dieudonné functor
+might be fully faithful over arbitrary schemes of characteristic <span class="math inline">\(p\)</span>.
+The classical counterexample of Berthelot and Ogus has a nonreduced
+base. We give a reduced base of finite type: two affine planes meeting
+at a point. Over it the two constant height-one <span class="math inline">\(p\)</span>-divisible groups
+have a nonzero morphism between their Dieudonné crystals in a direction
+where no group morphism exists. The construction works at every prime,
+including two, and persists after adjoining countably many variables.
+Its obstruction is an explicit horizontal crystalline scalar killed
+by both <span class="math inline">\(p\)</span> and Frobenius. A finite divided-power algebra detects this
+scalar and settles its survival under completion. Thus reducedness
+alone does not remove the integral obstruction; the morphism vanishes
+after inverting <span class="math inline">\(p\)</span>.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The question, the result and its scope</a></li><li><a href="#s-2"><span class="n">2</span> A finite divided-power detector</a></li><li><a href="#s-3"><span class="n">3</span> A horizontal scalar on the reduced base</a></li><li><a href="#s-4"><span class="n">4</span> The two height-one groups</a></li><li><a href="#s-5"><span class="n">5</span> Consequences and scope</a></li><li><a href="#s-6"><span class="n">6</span> Method and records</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0042.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 3 checks: 1 targeted proof check, 1 carried as background without fault found, 1 refuted, with the refined statement&#x27;s id</summary><ul><li><b>2026-11-30</b>, refuted, with the refined statement&#x27;s id; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/root: [the paper as a whole [E:grothendieck-cote129:scan114]] Scope: Read original tentative wording and compare ordinary target; no quotation included. Outcome: Tentative full-faithfulness possibility disproved by thm-dieu-reduced; essential-image question remains separate. Record: the run&#x27;s his_text/129/129_scan114.tex in base attachment; paper Section1 and TheoremA.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and the pages of the deposit looked at; no fault found. Hexagon searched (2,000 works): nothing on crystalline Dieudonné theory over singular bases; web search: no reduced example found.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations] Citation check against the source. Opened: Stacks tags 07JH, 07LG, 07LJ; Lau, arXiv:1811.09439v2, section 3 (contravariant functor, Lemma 3.2, Remark 3.4) and the introduction; de Jong and Messing, Bull. SMF 127, Theorem 2.1 on p. 337; Zink&#x27;s introduction (Class Field Theory volume); cote 129, scans 113-115 (text of record); the printed Nice lecture, p. 433 (the question, for an arbitrary base).</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The question, the result and its scope</h2>
+<p>This paper belongs to the series <em>Cohomology and motives, II:
+crystals, the de Rham complex and descent</em>. Its subject is an integral
+failure of fullness in ordinary crystalline Dieudonné theory.</p>
+<p>In <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c129">cote 129, scan 114</a>, item II of his manuscript, Grothendieck considers
+whether the contravariant functor from Barsotti–Tate groups to
+Dieudonné crystals could be fully faithful [<a href="#bib-Grothendieck">1</a>].
+This is a tentative question, not an assertion of a proved theorem. The
+notes are headed “Conférence à Nice”; the printed lecture of the 1970
+congress says, for an arbitrary base of characteristic <span class="math inline">\(p\)</span>, that one may
+hope that the functor is fully faithful [<a href="#bib-Nice">2</a>, §3, p. 433].
+The target there has a finite locally free crystal together with
+Frobenius and Verschiebung whose two composites are multiplication
+by <span class="math inline">\(p\)</span>.</p>
+<p>Let <span class="math inline">\(p\)</span> be a prime and let <span class="math inline">\(X\)</span> be an <span class="math inline">\(\F_p\)</span>-scheme. We use this ordinary
+contravariant functor <span class="math inline">\(\D_X\)</span>. A Dieudonné crystal is a triple
+<span class="math inline">\((\mathcal M,F,V)\)</span> with
+<span class="math display">\[F:F_X^*\mathcal M\longrightarrow\mathcal M,\qquad
+ V:\mathcal M\longrightarrow F_X^*\mathcal M,\qquad FV=VF=p.\]</span>
+Here <span class="math inline">\(F_X\)</span> is absolute Frobenius, and crystals are taken relative to
+<span class="math inline">\(\Z_p\)</span> with its canonical divided powers on <span class="math inline">\((p)\)</span>.
+These are the conventions of Lau [<a href="#bib-Lau">3</a>, §3]. In particular we do
+not include a chosen division of Frobenius on a filtration in the
+ordinary target. A functor is <em>full</em> if every morphism between its
+images is induced by a morphism between the original objects.</p>
+<article class="stmt mainthm" id="WB-0042.001"><p class="sh"><a class="num" href="#WB-0042.001">Theorem A</a> <span class="ttl">(A reduced base with extra crystalline morphisms)</span>. <a class="tag" href="../../t/WB-0042.001/index.html" title="permanent address of this statement">WB-0042.001</a></p><div class="st it">
+<p>For every prime <span class="math inline">\(p\)</span>, put
+<span class="math display">\[R=\F_p[a,b,c,d]/(ac,ad,bc,bd),\qquad X=\Spec R.\]</span>
+The ring <span class="math inline">\(R\)</span> is reduced and of finite type over <span class="math inline">\(\F_p\)</span>. There is a
+nonzero morphism of ordinary Dieudonné crystals
+<span class="math display">\[\eta:\D_X(\mu_{p^\infty})\longrightarrow
+                  \D_X(\Q_p/\Z_p),\qquad p\eta=0,\]</span>
+whereas
+<span class="math display">\[\Hom_X(\Q_p/\Z_p,\mu_{p^\infty})=0.\]</span>
+Thus <span class="math inline">\(\D_X\)</span> is not full. The same assertions hold over
+<span class="math inline">\(R_\infty=R[t_1,t_2,\ldots]\)</span>, which is reduced and nonnoetherian.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0042.004">Proposition 3.1</a>, <a href="#WB-0042.005">Lemma 4.1</a>, <a href="#WB-0042.006">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0042.008">Corollary 5.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/root: [Theorem A [E:RESEARCH_SA17:B:crystal-counterexamples]] Scope: Nonfullness of ordinary crystalline Dieudonne theory over reduced R and reduced nonnoetherian R_infinity. Outcome: Pass at exact printed scope; Grothendieck <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c129">cote129</a> scan114 itemII is the question; reduced construction is ours; classical R0 credit: Berthelot–Ogus via Lau Remark3.4. Record: the run&#x27;s papers/02_reduced_dieudonne/VOL_III_B_CRYSTALS_02_reduced_dieudonne.tex; audits/root/VOL_III_B_CRYSTALS_dieudonne_review.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/crystalline_audit: [Theorem A [E:RESEARCH_SA17:B:crystal-counterexamples]] Scope: Statement-only reconstruction of reduced-base theorem and infinite polynomial extension; no inherited proof read. Outcome: Pass. An alternative finite PD algebra proves nonvanishing independently, including p=2 and completion. Record: the run&#x27;s audits/crystalline/blind_dieudonne/VOL_III_B_CRYSTALS_blind_dieudonne_reconstruction.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, descent auditor: [Theorem A [E:RESEARCH_SA17:B:crystal-counterexamples]] Scope: Reduced four-variable union-of-planes example and nonnoetherian polynomial extension: p-torsion, horizontality, Frobenius, PD evaluation, contra F/V equations, vanishing group Hom. Outcome: Passed after source exposure; ordinary Dieudonne crystals only; not a statement-only reconstruction. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_reduced_Dieudonne_audit.md; Stacks 07LG/07LJ; Lau v2 section3 Remark3.4.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem A] Followed: R reduced, (ac,ad,bc,bd) = (a,b) cap (c,d); the crystal morphism equations; the group Hom; the polynomial extension through the section.</li></ul></details></article>
+<p>The scheme <span class="math inline">\(X\)</span> is the union of two affine planes meeting at their
+origins. The theorem supplies an integral counterexample on a reduced
+scheme; nilpotents in its coordinate ring are not needed. Its
+crystalline structure sheaf nevertheless has torsion. This distinction
+is the source of the extra morphism.</p>
+<p>The nonreduced example over
+<span class="math inline">\(\F_p[x,y]/(x,y)^2\)</span> is classical. Lau [<a href="#bib-Lau">3</a>, Remark 3.4] credits it
+to Berthelot–Ogus, and Stacks [<a href="#bib-Stacks">5</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07LJ">07LJ</a>] gives its
+horizontal torsion scalar. Our reduced construction has four variables
+and four cross relations. Substitution of two pairs of variables
+recovers the classical scalar and makes the relation to that example
+explicit. We claim no priority for the classical example or its finite
+detector.</p>
+<p>There is no conflict with the theorem of de Jong and Messing that the
+crystalline Dieudonné functor is fully faithful up to isogeny over
+schemes of finite type over a field [<a href="#bib-deJongMessing">4</a>, Theorem 2.1, p. 337]:
+the particular morphism in Theorem <a class="ref" href="#WB-0042.001">A</a> is killed by <span class="math inline">\(p\)</span>.
+Nor does the theorem give a failure of Lau’s divided Dieudonné theory.
+That theory adds information precisely when division by <span class="math inline">\(p\)</span> in a PD
+envelope is not unique [<a href="#bib-Lau">3</a>, Introduction and §3].</p>
+<h3 id="s-1.1"><span class="n">1.1</span> Proof overview</h3>
+<p>Write the reduced scheme as a closed subscheme of affine four-space
+over <span class="math inline">\(\Z_p\)</span>, and take its completed divided-power envelope. The two
+factorizations <span class="math inline">\((ac)(bd)=(ad)(bc)\)</span> produce a difference of products of
+<span class="math inline">\(p\)</span>-th divided powers. Divided-power identities show that the difference
+is killed by <span class="math inline">\(p\)</span>, has zero differential, and is killed by Frobenius.
+These are exactly the identities needed for multiplication by it to
+commute with the two operators of the constant height-one crystals.</p>
+<p>The delicate step is nonvanishing: torsion could disappear in a
+presentation or under completion. Section <a class="ref" href="#s-2">2</a>
+constructs a nine-dimensional algebra in characteristic <span class="math inline">\(p\)</span> with
+explicit divided powers in every degree. Our scalar maps to a surviving
+basis monomial. Because this algebra is killed by <span class="math inline">\(p\)</span>, the test also
+proves survival after <span class="math inline">\(p\)</span>-adic completion. Its divided square at <span class="math inline">\(p=2\)</span>
+includes a mixed term essential to the sum identity.</p>
+<p>Finally, a reduced characteristic-<span class="math inline">\(p\)</span> ring has no nontrivial <span class="math inline">\(p\)</span>-power
+roots of unity. This kills the group Hom while leaving the crystalline
+morphism. The polynomial extension uses a section, so no assertion
+about commuting crystals with infinite limits is required.</p>
+<h3 id="s-1.2"><span class="n">1.2</span> Known results and the additional construction</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Grothendieck, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c129">cote 129, scan 114</a>, II</td>
+<td style="text-align: left;">Tentative full-faithfulness question, in the ordinary target.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Berthelot–Ogus, as recorded in Lau, Remark 3.4;
+Stacks 07LJ</td>
+<td style="text-align: left;">Classical nonreduced counterexample and its torsion scalar.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stacks 07LG and 07JH</td>
+<td style="text-align: left;">Affine crystalline cohomology and the connection description;
+these allow torsion in the envelope.</td>
+</tr>
+<tr>
+<td style="text-align: left;">de Jong–Messing, Theorem 2.1</td>
+<td style="text-align: left;">Full faithfulness after isogeny; the present obstruction is integral.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theorem <a class="ref" href="#WB-0042.001">A</a></td>
+<td style="text-align: left;">A reduced finite-type base, an explicit extra morphism, and a
+reduced nonnoetherian extension.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s-2"><span class="n">2</span> A finite divided-power detector</h2>
+<p>This section proves nonvanishing by an explicit algebra, with one
+formula valid at all primes. A divided-power ideal <span class="math inline">\(K\)</span> has operations
+<span class="math inline">\(\gamma_n\)</span> satisfying the usual sum, scalar, product and composition
+identities; <span class="math inline">\(\gamma_0(z)=1\)</span> and <span class="math inline">\(\gamma_1(z)=z\)</span>.</p>
+<article class="stmt lemma" id="WB-0042.002"><p class="sh"><a class="num" href="#WB-0042.002">Lemma 2.1</a> <span class="ttl">(The finite detector)</span>. <a class="tag" href="../../t/WB-0042.002/index.html" title="permanent address of this statement">WB-0042.002</a></p><div class="st it">
+<p>Let
+<span class="math display">\[B_p=\F_p[x,y,u,v]/
+ (x^3,x^2y,xy^2,y^3,xu,yu,xv,yv,u^2,v^2)\]</span>
+and <span class="math inline">\(K=(x^2,xy,y^2,u,v)\)</span>. There are nilpotent divided powers on <span class="math inline">\(K\)</span>
+for which
+<span class="math display">\[\gamma_p(x^2)=u,\qquad \gamma_p(y^2)=v,\qquad
+ \gamma_p(xy)=0,\qquad uv\ne0.\]</span>
+More precisely, for
+<span class="math inline">\(z=\alpha x^2+\beta xy+\chi y^2+\delta u+\epsilon v+\zeta uv\)</span>
+the generating polynomial is
+<span class="anchor" id="eq-1"></span><span class="math display">\[\begin{align*}
+ \sum_{n\ge0}\gamma_n(z)T^n={}&amp;1+zT+\delta\epsilon uvT^2
+       +(\alpha^pu+\chi^pv)T^p\\
+ &amp;+(\alpha^p\epsilon+\chi^p\delta)uvT^{p+1}
+       +\alpha^p\chi^puvT^{2p}. \tag{1}\end{align*}\]</span>
+Terms at coinciding degrees are added.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0042.004">Proposition 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 computation or formal certificate, 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/root: [Lemma 2.1 [E:RESEARCH_SA17:B:finite-PD]] Scope: Explicit all-index nilpotent PD operations on the nine-dimensional finite algebra; tau maps to uv. Outcome: Pass at exact printed scope; Stacks07LJ detector; complete formula includes the missing divided-square cross term. Record: the run&#x27;s papers/02_reduced_dieudonne/VOL_III_B_CRYSTALS_02_reduced_dieudonne.tex; audits/root/VOL_III_B_CRYSTALS_dieudonne_review.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, descent auditor: [Lemma 2.1 [E:RESEARCH_SA17:B:finite-PD]] Scope: All primes: every divided-power axiom for the displayed nine-dimensional detector, including the gamma_2(u+v)=uv term at p=2. Outcome: Passed at stated scope; current Stacks 07LJ displayed p=2 operation needs the omitted cross term. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_reduced_Dieudonne_audit.md, finite detector proof; SA17 sections/B.tex:1070-1197.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 2.1] Followed at every index, with the coincidences 2 = p and p + 1 = 2p - 1 (p = 2) and p + 1 = 4 (p = 3).</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 2.1] Own program (not the run&#x27;s): the sum, scalar, product and composition identities on 150 random triples at p = 2, 3, 5, 7, 11, all indices to 4p; the scalar maps to uv each time.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The surviving monomials are exactly
+<span class="math display">\[1,x,y,x^2,xy,y^2,u,v,uv.\]</span>
+They form an <span class="math inline">\(\F_p\)</span>-basis, because the defining ideal is monomial.
+In particular <span class="math inline">\(uv\ne0\)</span>, <span class="math inline">\(xK=yK=0\)</span>, <span class="math inline">\(K^2=\F_puv\)</span>, and <span class="math inline">\(K^3=0\)</span>.
+Define the operations by <a class="ref" href="#eq-1">(1)</a>. We check all indices,
+including those where the formula is zero.</p>
+<p>For the sum identity, factor its right-hand side as
+<span class="math display">\[\begin{align*}
+ &amp;(1+\alpha x^2T+\alpha^puT^p)(1+\beta xyT)
+ (1+\chi y^2T+\chi^pvT^p)\\
+ &amp;\hspace{25mm}\cdot(1+\delta uT)(1+\epsilon vT)(1+\zeta uvT).\end{align*}\]</span>
+Each factor is multiplicative under addition of its coefficient.
+Indeed its positive coefficients multiply to zero within that factor,
+and the <span class="math inline">\(p\)</span>-th power of a sum is the sum of <span class="math inline">\(p\)</span>-th powers in <span class="math inline">\(\F_p\)</span>.
+Multiplying these six identities proves
+<span class="math inline">\(\gamma_n(z+w)=\sum_{i+j=n}\gamma_i(z)\gamma_j(w)\)</span> for every <span class="math inline">\(n\)</span>.
+Normalization is immediate.</p>
+<p>For scalar compatibility write
+<span class="math inline">\(r=r_0+r_1x+r_2y+k\)</span>, with <span class="math inline">\(k\in K\)</span>. Multiplication by <span class="math inline">\(r\)</span> scales
+the first five coordinates of <span class="math inline">\(z\)</span> by <span class="math inline">\(r_0\)</span>; only its <span class="math inline">\(uv\)</span> coordinate
+has another contribution. Every operation with index at least two
+is independent of that last coordinate. If <span class="math inline">\(p&gt;2\)</span> then <span class="math inline">\(r^p=r_0^p\)</span>.
+If <span class="math inline">\(p=2\)</span>, the difference <span class="math inline">\(r^2-r_0^2\)</span> belongs to the span of <span class="math inline">\(x^2,y^2\)</span>
+and annihilates <span class="math inline">\(u,v,uv\)</span>. Every remaining higher coefficient lies
+in <span class="math inline">\(\F_puv\)</span>, on which <span class="math inline">\(r^n\)</span> acts by <span class="math inline">\(r_0^n\)</span>. These statements prove
+<span class="math inline">\(\gamma_n(rz)=r^n\gamma_n(z)\)</span>, also at the coincident index <span class="math inline">\(n=p=2\)</span>.</p>
+<p>The only possibly nonzero products of positive divided powers, up to
+interchanging their indices, are
+<span class="math display">\[\begin{array}{c|c}
+(i,j)&amp;\gamma_i(z)\gamma_j(z)\\\hline
+(1,1)&amp;2\delta\epsilon uv\\
+(1,p)&amp;(\delta\chi^p+\epsilon\alpha^p)uv\\
+(p,p)&amp;2\alpha^p\chi^puv.
+\end{array}\]</span>
+Their required binomial coefficients reduce modulo <span class="math inline">\(p\)</span> to <span class="math inline">\(2,1,2\)</span>.
+For the other splits of a supported index, the binomial coefficient
+is zero modulo <span class="math inline">\(p\)</span>. To check this directly, take coefficients in
+<span class="math inline">\((1+T)^p=1+T^p\)</span>, <span class="math inline">\((1+T)^{p+1}=(1+T^p)(1+T)\)</span> and
+<span class="math inline">\((1+T)^{2p}=(1+T^p)^2\)</span>. Splits of indices outside the support have
+zero on both sides. This proves the product identity.</p>
+<p>For composition, indices one are automatic. For <span class="math inline">\(m,n\ge2\)</span>, the only
+possibly nonzero iterate is
+<span class="math display">\[\gamma_2(\gamma_p(z))=\alpha^p\chi^puv=\gamma_{2p}(z).\]</span>
+The required coefficient <span class="math inline">\((2p)!/(2!(p!)^2)\)</span> is <span class="math inline">\(1\)</span> modulo <span class="math inline">\(p\)</span>.
+For odd <span class="math inline">\(p\)</span> this follows from <span class="math inline">\(\binom{2p}{p}\equiv2\pmod p\)</span>;
+for <span class="math inline">\(p=2\)</span> the integer coefficient is <span class="math inline">\(3\)</span>. The reversed pair
+<span class="math inline">\((m,n)=(p,2)\)</span>, when <span class="math inline">\(p\)</span> is odd, has coefficient
+<span class="math inline">\((2p)!/(p!(2!)^p)\)</span> divisible by <span class="math inline">\(p\)</span>, and both sides vanish.
+If <span class="math inline">\(mn=p+1\)</span>, then <span class="math inline">\(m,n&lt;p\)</span> and the numerator of
+<span class="math inline">\((mn)!/(m!(n!)^m)\)</span> contains a factor <span class="math inline">\(p\)</span> while its denominator does not.
+There are no other supported products <span class="math inline">\(mn\)</span> with <span class="math inline">\(m,n\ge2\)</span>.
+Thus
+<span class="math display">\[\gamma_m(\gamma_n(z))=
+ \frac{(mn)!}{m!(n!)^m}\gamma_{mn}(z)\]</span>
+holds for every pair. All divided-power axioms have been checked.</p>
+<p>A product of three positive divided powers is zero because <span class="math inline">\(K^3=0\)</span>;
+the product list shows that every nonzero product has total weight
+at most <span class="math inline">\(2p\)</span>. The divided powers are therefore nilpotent. Substituting
+<span class="math inline">\(x^2,y^2,xy\)</span> in <a class="ref" href="#eq-1">(1)</a> proves the last assertions.</p>
+<p class="qed">□</p></div>
+<article class="stmt remark" id="WB-0042.003"><p class="sh"><a class="num" href="#WB-0042.003">Remark 2.2</a> <span class="ttl">(The divided square)</span>. <a class="tag" href="../../t/WB-0042.003/index.html" title="permanent address of this statement">WB-0042.003</a></p><div class="st">
+<p>At <span class="math inline">\(p=2\)</span>, <a class="ref" href="#eq-1">(1)</a> reads in degree two
+<span class="math display">\[\gamma_2(z)=\alpha^2u+\chi^2v+\delta\epsilon uv.\]</span>
+The mixed term is necessary: <span class="math inline">\(\gamma_2(u+v)=uv\)</span> while
+<span class="math inline">\(\gamma_2(u)=\gamma_2(v)=0\)</span>. The formula for the <span class="math inline">\(p\)</span>-th operation in
+Stacks [<a href="#bib-Stacks">5</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07LJ">07LJ</a>], as consulted, omits this term at <span class="math inline">\(p=2\)</span>.
+Lemma <a class="ref" href="#WB-0042.002">2.1</a> gives the corrected all-index
+formula. The classical example’s nonvanishing conclusion is unchanged.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/root: [Remark 2.2 [E:RESEARCH_SA17:B:finite-PD]] Scope: The mixed uv term is necessary at p=2. Outcome: Pass at exact printed scope; Correction for the edition of Stacks07LJ, not a separate novelty claim. Record: the run&#x27;s papers/02_reduced_dieudonne/VOL_III_B_CRYSTALS_02_reduced_dieudonne.tex; audits/root/VOL_III_B_CRYSTALS_dieudonne_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Remark 2.2] Recomputed: the formula printed in Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07LJ">07LJ</a> fails the sum identity at p = 2 on u + v; with the mixed term it holds.</li></ul></details></article>
+<h2 id="s-3"><span class="n">3</span> A horizontal scalar on the reduced base</h2>
+<p>This section constructs the morphism’s coefficient and checks its three
+required identities before interpreting it as a crystal morphism.</p>
+<p>Set <span class="math inline">\(P=\Z_p[a,b,c,d]\)</span>, <span class="math inline">\(J=(p,ac,ad,bc,bd)\)</span>, and let
+<span class="math display">\[D=\widehat{D_P(J)}\]</span>
+be the <span class="math inline">\(p\)</span>-adic completion of the PD envelope relative to the canonical
+PD structure on <span class="math inline">\((p)\subset\Z_p\)</span>. The hat denotes this completion.
+Write <span class="math inline">\(d:D\to\widehat\Omega^1_D\)</span> for the PD derivation relative to
+<span class="math inline">\(\Z_p\)</span>. Its rule is <span class="math inline">\(d\gamma_n(z)=\gamma_{n-1}(z)\,dz\)</span>.
+The Frobenius lift of <span class="math inline">\(P\)</span> fixes <span class="math inline">\(\Z_p\)</span> and takes each polynomial
+variable to its <span class="math inline">\(p\)</span>-th power; let <span class="math inline">\(\varphi\)</span> be its extension to <span class="math inline">\(D\)</span>.</p>
+<article class="stmt proposition" id="WB-0042.004"><p class="sh"><a class="num" href="#WB-0042.004">Proposition 3.1</a> <span class="ttl">(The scalar and its identities)</span>. <a class="tag" href="../../t/WB-0042.004/index.html" title="permanent address of this statement">WB-0042.004</a></p><div class="st it">
+<p>The element
+<span class="math display">\[\tau=\gamma_p(ac)\gamma_p(bd)-\gamma_p(ad)\gamma_p(bc)\in D\]</span>
+is nonzero and satisfies
+<span class="math display">\[p\tau=0,\qquad d\tau=0,\qquad \varphi(\tau)=0.\]</span>
+It consequently defines a nonzero element of
+<span class="math inline">\(H^0(\operatorname{Cris}(X/\Z_p),\OO_{\cris})\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0042.002">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0042.001">Theorem A</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/root: [Proposition 3.1 [E:RESEARCH_SA17:B:crystal-counterexamples]] Scope: The reduced scalar tau is nonzero, horizontal, killed by p and Frobenius. Outcome: Pass at exact printed scope; Reduced construction; Stacks07LG supplies affine cohomology comparison. Record: the run&#x27;s papers/02_reduced_dieudonne/VOL_III_B_CRYSTALS_02_reduced_dieudonne.tex; audits/root/VOL_III_B_CRYSTALS_dieudonne_review.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/crystalline_audit: [Proposition 3.1 [E:RESEARCH_SA17:B:crystal-counterexamples]] Scope: Statement-only reconstruction of reduced-base theorem and infinite polynomial extension; no inherited proof read. Outcome: Pass. An alternative finite PD algebra proves nonvanishing independently, including p=2 and completion. Record: the run&#x27;s audits/crystalline/blind_dieudonne/VOL_III_B_CRYSTALS_blind_dieudonne_reconstruction.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 3.1] Recomputed: p tau = 0, the four partial derivatives, phi(tau) = (p!)^(2p-2)(A_1^p - A_2^p), the map to the detector and its extension to the completion.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(A_1=\gamma_p(ac)\gamma_p(bd)\)</span> and
+<span class="math inline">\(A_2=\gamma_p(ad)\gamma_p(bc)\)</span>. Applying PD homogeneity to the two
+factorizations of <span class="math inline">\(abcd\)</span> gives
+<span class="math display">\[p! A_1=\gamma_p(abcd)=p! A_2.\]</span>
+Since <span class="math inline">\((p-1)!\)</span> is invertible in <span class="math inline">\(\Z_p\)</span>, this gives <span class="math inline">\(p\tau=0\)</span>.</p>
+<p>For horizontality, the coefficient of <span class="math inline">\(da\)</span> in <span class="math inline">\(d\tau\)</span> is
+<span class="math display">\[\frac{a^{p-1}}{(p-1)!}
+ \left(c^p\gamma_p(bd)-d^p\gamma_p(bc)\right)=0,\]</span>
+since both terms in parentheses are <span class="math inline">\(\gamma_p(bcd)\)</span>. The corresponding
+identities with the variables permuted give zero for the other three
+coefficients. These computations take place in the PD differential
+module, so they prove <span class="math inline">\(d\tau=0\)</span> before and after completion.</p>
+<p>For a PD element <span class="math inline">\(z\)</span>, homogeneity gives
+<span class="math display">\[\gamma_p(z^p)=z^{p(p-1)}\gamma_p(z)
+              =(p!)^{p-1}\gamma_p(z)^p.\]</span>
+It follows that
+<span class="math display">\[\varphi(\tau)=(p!)^{2p-2}(A_1^p-A_2^p).\]</span>
+The last difference is divisible by <span class="math inline">\(A_1-A_2=\tau\)</span>, while its scalar
+coefficient is divisible by <span class="math inline">\(p\)</span>, including when <span class="math inline">\(p=2\)</span>. Thus
+<span class="math inline">\(\varphi(\tau)=0\)</span>.</p>
+<p>For nonvanishing, map <span class="math inline">\(P\)</span> to <span class="math inline">\(B_p\)</span> of
+Lemma <a class="ref" href="#WB-0042.002">2.1</a> by
+<span class="math display">\[a\longmapsto x,\quad b\longmapsto y,\quad
+ c\longmapsto x,\quad d\longmapsto y.\]</span>
+Its image of <span class="math inline">\(J\)</span> lies in <span class="math inline">\(K\)</span> and its base map respects the divided
+powers of <span class="math inline">\(p\)</span>. The PD universal property gives a map from the
+uncompleted envelope to <span class="math inline">\(B_p\)</span>. Since <span class="math inline">\(pB_p=0\)</span>, this map factors
+through the reduction modulo <span class="math inline">\(p\)</span> and extends to its <span class="math inline">\(p\)</span>-adic
+completion. It takes <span class="math inline">\(\tau\)</span> to <span class="math inline">\(uv\ne0\)</span>. Hence <span class="math inline">\(\tau\ne0\)</span> in <span class="math inline">\(D\)</span>.</p>
+<p>Finally the affine crystalline de Rham comparison
+[<a href="#bib-Stacks">5</a>, Proposition 60.21.3, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07LG">07LG</a>] identifies the kernel of
+<span class="math inline">\(d:D\to\widehat\Omega^1_D\)</span> with the global crystalline scalars for
+this polynomial presentation. This comparison does not require <span class="math inline">\(D\)</span>
+to be <span class="math inline">\(p\)</span>-torsion free. Thus our horizontal nonzero element gives the
+stated global section.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> The two height-one groups</h2>
+<p>This section converts the scalar into a morphism and proves that it
+cannot come from a group homomorphism.</p>
+<article class="stmt lemma" id="WB-0042.005"><p class="sh"><a class="num" href="#WB-0042.005">Lemma 4.1</a> <span class="ttl">(The constant crystals)</span>. <a class="tag" href="../../t/WB-0042.005/index.html" title="permanent address of this statement">WB-0042.005</a></p><div class="st it">
+<p>In the ordinary contravariant convention, the two constant height-one
+crystals on any <span class="math inline">\(\F_p\)</span>-scheme are
+<span class="math display">\[\D(\mu_{p^\infty})=(\OO_{\cris},F=p,V=1),\qquad
+ \D(\Q_p/\Z_p)=(\OO_{\cris},F=1,V=p).\]</span>
+Multiplication by a global crystalline scalar <span class="math inline">\(t\)</span> is a morphism from
+the first crystal to the second precisely when
+<span class="math inline">\(F_X^*(t)=pt\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0042.001">Theorem A</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/root: [Lemma 4.1 [N:VOL_III_B_CRYSTALS:lem-dieu-constants]] Scope: Constant height-one crystals and the equation phi(t)=pt for their morphism. Outcome: Pass at exact printed scope; Classical contravariant Dieudonne convention; Lau§3 and Stacks07JH. Record: the run&#x27;s papers/02_reduced_dieudonne/VOL_III_B_CRYSTALS_02_reduced_dieudonne.tex; audits/root/VOL_III_B_CRYSTALS_dieudonne_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 4.1] Followed: the two constant crystals and the two morphism equations.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The functor is additive and compatible with base change; its
+underlying crystal has rank equal to the height, in the standard
+construction recalled in [<a href="#bib-Lau">3</a>, §3]. Over <span class="math inline">\(\F_p\)</span> a rank-one
+crystal is a free rank-one <span class="math inline">\(\Z_p\)</span>-module, by the affine connection
+description [<a href="#bib-Stacks">5</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07JH">07JH</a>] applied to <span class="math inline">\(\Z_p\)</span>.
+On <span class="math inline">\(\mu_{p^\infty}\)</span> relative Frobenius is multiplication by <span class="math inline">\(p\)</span> and
+Verschiebung is the identity. On the constant étale group these two
+roles are reversed. Applying the contravariant functor and then base
+change gives the displayed operators. The two morphism equations are
+<span class="math display">\[tF_{\mu}=F_{\rm et}F_X^*(t),\qquad
+ F_X^*(t)V_{\mu}=V_{\rm et}t;\]</span>
+both reduce to <span class="math inline">\(pt=F_X^*(t)\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0042.006"><p class="sh"><a class="num" href="#WB-0042.006">Lemma 4.2</a> <span class="ttl">(The group Hom vanishes)</span>. <a class="tag" href="../../t/WB-0042.006/index.html" title="permanent address of this statement">WB-0042.006</a></p><div class="st it">
+<p>If <span class="math inline">\(A\)</span> is a reduced <span class="math inline">\(\F_p\)</span>-algebra, then
+<span class="math display">\[\Hom_A(\Q_p/\Z_p,\mu_{p^\infty})=0.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0042.001">Theorem A</a>, <a href="#WB-0042.008">Corollary 5.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/root: [Lemma 4.2 [E:RESEARCH_SA17:B:crystal-counterexamples]] Scope: No group map from Qp/Zp to multiplicative p-divisible group over a reduced Fp-algebra. Outcome: Pass at exact printed scope; Elementary reducedness argument used in the construction. Record: the run&#x27;s papers/02_reduced_dieudonne/VOL_III_B_CRYSTALS_02_reduced_dieudonne.tex; audits/root/VOL_III_B_CRYSTALS_dieudonne_review.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/crystalline_audit: [Lemma 4.2 [E:RESEARCH_SA17:B:crystal-counterexamples]] Scope: Statement-only reconstruction of reduced-base theorem and infinite polynomial extension; no inherited proof read. Outcome: Pass. An alternative finite PD algebra proves nonvanishing independently, including p=2 and completion. Record: the run&#x27;s audits/crystalline/blind_dieudonne/VOL_III_B_CRYSTALS_blind_dieudonne_reconstruction.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 4.2] Followed.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+A section <span class="math inline">\(z\)</span> of <span class="math inline">\(\mu_{p^n}\)</span> satisfies
+<span class="math inline">\((z-1)^{p^n}=z^{p^n}-1=0\)</span>, hence <span class="math inline">\(z=1\)</span> by reducedness.
+A morphism from the constant group scheme <span class="math inline">\(\Z/p^n\)</span> to <span class="math inline">\(\mu_{p^n}\)</span>
+is determined by the image of its standard generator, so it is zero.
+The restrictions of a homomorphism of <span class="math inline">\(p\)</span>-divisible groups to every
+finite level are therefore zero, proving the assertion.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0042.001">A</a>.</em>
+In the polynomial ring over <span class="math inline">\(\F_p\)</span> one has
+<span class="math display">\[(ac,ad,bc,bd)=(a,b)\cap(c,d).\]</span>
+For example, a monomial in the intersection contains a variable from
+each of the two pairs and is divisible by one of the four cross
+products; membership follows monomial by monomial. The two ideals
+on the right are prime. Their intersection is radical, so <span class="math inline">\(R\)</span> is
+reduced. The finite presentation gives finite type.</p>
+<p>By Proposition <a class="ref" href="#WB-0042.004">3.1</a> and
+Lemma <a class="ref" href="#WB-0042.005">4.1</a>, multiplication by <span class="math inline">\(\tau\)</span> is a nonzero
+morphism <span class="math inline">\(\eta\)</span> in the indicated crystalline direction, with
+<span class="math inline">\(p\eta=0\)</span>. Lemma <a class="ref" href="#WB-0042.006">4.2</a> shows that no nonzero
+group homomorphism can induce it. Thus the functor is not full.</p>
+<p>Every polynomial in <span class="math inline">\(R_\infty\)</span> belongs to a finite-variable polynomial
+ring over <span class="math inline">\(R\)</span>, which is reduced; hence <span class="math inline">\(R_\infty\)</span> is reduced. The
+strict ascending chain <span class="math inline">\((t_1)\subset(t_1,t_2)\subset\cdots\)</span> shows
+that it is not noetherian. Pull back <span class="math inline">\(\eta\)</span> along
+<span class="math inline">\(\Spec R_\infty\to\Spec R\)</span>. Evaluation at every <span class="math inline">\(t_i=0\)</span> provides a
+section of this map. If the pulled-back morphism were zero, pulling
+it back along that section would make <span class="math inline">\(\eta\)</span> zero, a contradiction.
+The operator identities persist under base change, and
+Lemma <a class="ref" href="#WB-0042.006">4.2</a> again kills the group Hom.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0042.007"><p class="sh"><a class="num" href="#WB-0042.007">Example 4.3</a> <span class="ttl">(The classical nonreduced base)</span>. <a class="tag" href="../../t/WB-0042.007/index.html" title="permanent address of this statement">WB-0042.007</a></p><div class="st">
+<p>For <span class="math inline">\(R_0=\F_p[x,y]/(x,y)^2\)</span>, the classical scalar is
+<span class="math display">\[\tau_0=\gamma_p(x^2)\gamma_p(y^2)-\gamma_p(xy)^2.\]</span>
+It gives the same nonfullness conclusion; see
+[<a href="#bib-Lau">3</a>, Remark 3.4] and [<a href="#bib-Stacks">5</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07LJ">07LJ</a>].
+To compare the formulas exactly, the substitution
+<span class="math inline">\((a,b,c,d)=(x,y,x,y)\)</span> induces a PD map of the corresponding completed
+envelopes and sends <span class="math inline">\(\tau\)</span> to <span class="math inline">\(\tau_0\)</span>. The identities in
+Proposition <a class="ref" href="#WB-0042.004">3.1</a> descend along that map, and
+Lemma <a class="ref" href="#WB-0042.002">2.1</a> detects <span class="math inline">\(\tau_0\)</span> as <span class="math inline">\(uv\)</span>.
+Here the group Hom vanishes for a different elementary reason:
+every <span class="math inline">\(p\)</span>-power root of unity belongs to <span class="math inline">\(1+(x,y)\)</span>, a group killed by
+<span class="math inline">\(p\)</span>. A compatible system of roots <span class="math inline">\(\zeta_n=\zeta_{n+1}^p\)</span> is therefore
+identically one. This recovers the constant-group form of the known
+example with the correction at <span class="math inline">\(p=2\)</span> made explicit.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/root: [Example 4.3 [E:RESEARCH_SA17:B:crystal-counterexamples]] Scope: Classical nonreduced R0 case, with all-prime detector and constant-group direction specified. Outcome: Pass at exact printed scope; Berthelot–Ogus, as explicitly credited in Lau Remark3.4; Stacks07LJ. Record: the run&#x27;s papers/02_reduced_dieudonne/VOL_III_B_CRYSTALS_02_reduced_dieudonne.tex; audits/root/VOL_III_B_CRYSTALS_dieudonne_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Example 4.3] Followed: the substitution and the group Hom over the nonreduced base.</li></ul></details></article>
+<h2 id="s-5"><span class="n">5</span> Consequences and scope</h2>
+<p>This section records the exact boundary of the counterexample.</p>
+<article class="stmt corollary" id="WB-0042.008"><p class="sh"><a class="num" href="#WB-0042.008">Corollary 5.1</a> <span class="ttl">(Adding the admissible Hodge filtration)</span>. <a class="tag" href="../../t/WB-0042.008/index.html" title="permanent address of this statement">WB-0042.008</a></p><div class="st it">
+<p>The filtered crystalline Dieudonné functor is not full over <span class="math inline">\(X\)</span> or
+<span class="math inline">\(\Spec R_\infty\)</span> either.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0042.001">Theorem A</a>, <a href="#WB-0042.006">Lemma 4.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, VOL_III_B_CRYSTALS/root: [Corollary 5.1 [N:VOL_III_B_CRYSTALS:cor-dieu-filtered]] Scope: Adding the admissible Hodge filtration does not restore fullness on the reduced examples. Outcome: Pass at exact printed scope; TheoremA plus Lau Lemma3.2; not a statement about divided Dieudonne crystals. Record: the run&#x27;s papers/02_reduced_dieudonne/VOL_III_B_CRYSTALS_02_reduced_dieudonne.tex; audits/root/VOL_III_B_CRYSTALS_dieudonne_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 5.1] Followed, with Lau&#x27;s Lemma 3.2 for reduced schemes.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Both bases are reduced by Theorem <a class="ref" href="#WB-0042.001">A</a>. On a reduced
+<span class="math inline">\(\F_p\)</span>-scheme, forgetting the admissible filtration on a Dieudonné
+crystal is fully faithful [<a href="#bib-Lau">3</a>, Lemma 3.2]. Consequently the
+extra morphism <span class="math inline">\(\eta\)</span> preserves that filtration. It still cannot come
+from a group morphism, by Lemma <a class="ref" href="#WB-0042.006">4.2</a>.</p>
+<p class="qed">□</p></div>
+<p>This corollary concerns the admissible Hodge filtration of ordinary
+crystals, not the divided Frobenius operator of a divided Dieudonné
+crystal. The distinction matters: <span class="math inline">\(p\)</span>-torsion makes division by <span class="math inline">\(p\)</span>
+nonunique. The present construction neither refutes a classification
+using that extra operator nor supplies a criterion for fullness on
+all reduced singular schemes. It answers the unrestricted ordinary
+question negatively on an explicit reduced base, and identifies the
+extra morphism completely.</p>
+<article class="stmt remark" id="WB-0042.009"><p class="sh"><a class="num" href="#WB-0042.009">Remark 5.2</a> <span class="ttl">(Witt vectors do not see the scalar)</span>. <a class="tag" href="../../t/WB-0042.009/index.html" title="permanent address of this statement">WB-0042.009</a></p><div class="st">
+<p>Zink [<a href="#bib-Zink">6</a>, Introduction] notes that the crystalline functor is not fully
+faithful over rings with nilpotent elements, because the crystal of a display
+gives <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span> and <span class="math inline">\(F\)</span> but not <span class="math inline">\(V^{-1}\)</span>, and that over a reduced ring <span class="math inline">\(p\)</span> is a
+nonzerodivisor in the Witt vectors, so that <span class="math inline">\(V^{-1}\)</span> is recovered from
+<span class="math inline">\(pV^{-1}=F\)</span>. Theorem <a class="ref" href="#WB-0042.001">A</a> does not conflict with this.
+The ring <span class="math inline">\(W(R)\)</span> has no <span class="math inline">\(p\)</span>-torsion, so the map from <span class="math inline">\(D\)</span> to the PD thickening
+<span class="math inline">\(W(R)\to R\)</span> given by the Teichmüller lifts takes <span class="math inline">\(\tau\)</span> to <span class="math inline">\(0\)</span>: after evaluation on <span class="math inline">\(W(R)\)</span> the
+morphism <span class="math inline">\(\eta\)</span> is zero, and agrees there with the zero homomorphism of groups. It is
+nonzero as a morphism of crystals because other PD thickenings do see <span class="math inline">\(\tau\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Remark 5.2] Added by this session: W(R) has no p-torsion for R reduced of characteristic p (p = VF with F injective), and is p-adically complete, so the Teichmuller map from D kills tau.</li></ul></details></article>
+<h2 id="s-6"><span class="n">6</span> Method and records</h2>
+<p>The mathematics and text are AI-produced. GPT-6 Astra (OpenAI),
+ChatGPT Pro mode, checked all arguments and sources on 30 November
+2026. A separate instance of the same model in the same mode
+reconstructed Theorem <a class="ref" href="#WB-0042.001">A</a> from its statement,
+including an alternative finite PD detector. This is a same-model
+re-proof. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort
+max read every proof and every page, rechecked all divided-power axioms of
+Lemma <a class="ref" href="#WB-0042.002">2.1</a> with a program of its own at
+<span class="math inline">\(p=2,3,5,7,11\)</span>, opened the cited places, and added
+Remark <a class="ref" href="#WB-0042.009">5.2</a> and the printed form of the question.
+No human has checked the paper. The finite-check program
+<em>Finite PD detector</em> also rechecks all elements at <span class="math inline">\(p=2,3\)</span>;
+its finite tests supplement the all-prime proof in
+Lemma <a class="ref" href="#WB-0042.002">2.1</a>. Programs and check records are in
+the <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">workbench</a>; the index of the records is at
+<a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. All proofs of the additional claims are
+in this paper. Our text is dedicated to the public domain under
+CC0 1.0.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-Grothendieck">A. Grothendieck, manuscript on crystals and descent, cote 129,
+scan 114 (archive foliation 115), item II; the heading is on scan 113.
+Fonds Grothendieck, Université de Montpellier.</li><li id="bib-Nice">A. Grothendieck, <em>Groupes de Barsotti–Tate et cristaux</em>,
+Actes du Congrès international des mathématiciens (Nice, 1970),
+tome 1, Gauthier-Villars, Paris, 1971, 431–436.</li><li id="bib-Lau">E. Lau, <em>Divided Dieudonné crystals</em>,
+arXiv:1811.09439v2, <a href="https://arxiv.org/abs/1811.09439v2" class="uri">https://arxiv.org/abs/1811.09439v2</a>;
+J. reine angew. Math., published online 22 September 2026,
+<a href="https://doi.org/10.1515/crelle-2026-0072" class="uri">https://doi.org/10.1515/crelle-2026-0072</a>.
+The attribution to Berthelot and Ogus is taken from Remark 3.4.</li><li id="bib-deJongMessing">A. J. de Jong and W. Messing,
+<em>Crystalline Dieudonné theory over excellent schemes</em>,
+Bull. Soc. Math. France <strong>127</strong> (1999), 333–348.
+<a href="https://www.numdam.org/item/BSMF_1999__127_2_333_0/" class="uri">https://www.numdam.org/item/BSMF_1999__127_2_333_0/</a>.</li><li id="bib-Stacks">The Stacks Project Authors, <em>The Stacks Project</em>,
+source revision a04446e, consulted 30 November 2026.
+<a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>.
+Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?07JH">07JH</a> (affine crystals and connections),
+07LG (affine crystalline cohomology), and 07LJ (the classical
+nonreduced scalar and detector).</li><li id="bib-Zink">T. Zink, <em>A Dieudonné theory for <span class="math inline">\(p\)</span>-divisible groups</em>, in: Class
+Field Theory – Its Centenary and Prospect, Adv. Stud. Pure Math. <strong>30</strong>,
+Math. Soc. Japan, Tokyo, 2001, 139–160.
+<a href="https://doi.org/10.2969/aspm/03010139" class="uri">https://doi.org/10.2969/aspm/03010139</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

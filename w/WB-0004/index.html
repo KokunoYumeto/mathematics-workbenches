@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeness of integer-valued polynomials and Elliott&#x27;s local non-flatness conjectures | Mathematics workbenches</title><meta name="description" content="Elliott proposed two singular one-dimensional local domains as candidates for non-flat rings of integer-valued polynomials, and conjectured that such a counterexample could be analytically irreducible. We prove that integer-valued polynomials form a free module over every one-dimensional Noetherian "><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Int": "\\operatorname{Int}", "Frac": "\\operatorname{Frac}", "Fn": "\\mathcal F", "FF": "\\mathbf F", "NN": "\\mathbf N"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0004</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Freeness of integer-valued polynomials and
+Elliott’s local non-flatness conjectures</h1><p class="sub">Cohomology and motives IV: schemes, III</p><p class="meta">WB-0004 · <a href="https://hexagonmath.org/2611.00937">hexagon:2611.00937</a>, version 2 · <a href="https://github.com/KokunoYumeto/algebraic-groups-and-representations-workbench/tree/main/work/WB-0004/v2">source, checks and records</a> · 30 November 2026</p><p class="meta">Field: <a href="../../index.html#algebraic-groups-and-representations-workbench">Algebraic groups and representations</a></p><p class="meta">Cites, among these works: <a href="../WB-0037/index.html">Regular sequences and meromorphic functions in EGA, after Deligne, Lê Dũng Tráng and Kleiman</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing section for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Elliott proposed two singular one-dimensional local domains as candidates
+for non-flat rings of integer-valued polynomials, and conjectured that
+such a counterexample could be analytically irreducible. We prove that
+integer-valued polynomials form a free module over every one-dimensional
+Noetherian local domain whose normalization is finite and local.
+In particular, they are free whenever the completion is a domain, so
+the three conjectures fail. Elliott had already announced freeness for
+the cusp example in 2013; we make no priority claim for that case.
+The argument identifies reduction modulo a conductor ideal with functions
+on finite congruence partitions, patches two free modules, and applies
+Kaplansky’s theorem. Elliott’s tensor criterion then gives the compatible
+biring and plethory. Explicit polynomial identities settle the two proposed witnesses
+directly.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Elliott’s question and the freeness theorem</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> The conductor ring and the Newton basis</a></li><li><a href="#s-4"><span class="n">4</span> Polynomial indicators modulo the conductor</a></li><li><a href="#s-5"><span class="n">5</span> Patching arbitrary direct sums</a></li><li><a href="#s-6"><span class="n">6</span> Normalization and polynomial operations</a></li><li><a href="#s-7"><span class="n">7</span> The two proposed witnesses by hand</a></li><li><a href="#s-8"><span class="n">8</span> Several branches and the precise boundary</a></li><li><a href="#s-9"><span class="n">9</span> Scope and remaining questions</a></li><li><a href="#s-method-and-records">Method and records</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0004.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Compared with version 2 of the work: the main theorem and the analytically irreducible corollary are the same; version 2&#x27;s assertion that the number of branches decides flatness and the existence of the biring is false by Proposition 8.1.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Elliott’s question and the freeness theorem</h2>
+<p>This third paper in the volume concerns commutative algebra and polynomial
+operations. Its link with Paper II is the normalization of a local domain
+whose completion is a domain: the corrected EGA theorem discussed in
+Paper II (<a href="https://hexagonmath.org/2611.01486">hexagon:2611.01486</a>),
+Proposition 5.1, gives the unibranchness used below. The freeness
+argument itself is independent of the EGA corrections and works directly
+with a conductor square.</p>
+<p>For a domain <span class="math inline">\(D\)</span> with fraction field <span class="math inline">\(K\)</span>, write
+<span class="math display">\[\Int(D)=\{f\in K[X]:f(D)\subseteq D\}.\]</span>
+This is a <span class="math inline">\(D\)</span>-algebra containing <span class="math inline">\(D[X]\)</span>. Freeness as a module and the
+existence of a basis compatible with polynomial degree are distinct
+assertions; only the first is required here. For subrings <span class="math inline">\(R\subseteq V\)</span>
+of a field <span class="math inline">\(K\)</span>, we also write
+<span class="math display">\[\Int(R,V)=\{f\in K[X]:f(R)\subseteq V\}.\]</span></p>
+<p><a href="#bib-Elliott2011Closure">Elliott (2011a, Conjectures 2.10, 2.15 and 2.17, pp. 11–12)</a>
+conjectured non-flatness for some one-dimensional analytically irreducible
+Noetherian local domain and, more specifically, for
+<span class="math display">\[D_1=\FF_2[[t^2,t^3]],\qquad
+ D_2=\FF_2+t\FF_4[[t]].\]</span>
+For these rings, with maximal ideal <span class="math inline">\(M\)</span>, his proposed obstruction is
+<span class="math inline">\(X^2+X\notin M\Int(D)\)</span>; the relevant reductions are his
+Propositions 2.14 and 2.16. His addition of 26 December 2013 to
+<a href="#bib-ElliottMO2013">Elliott (2013)</a> announces that <span class="math inline">\(\Int(D_1)\)</span> is free.
+The theorem here explains the behavior of both rings within a general
+class and gives explicit identities contradicting the proposed obstruction.</p>
+<article class="stmt maintheorem" id="WB-0004.001"><p class="sh"><a class="num" href="#WB-0004.001">Theorem A</a> <span class="ttl">(A conductor subring of a discrete valuation ring)</span>. <a class="tag" href="../../t/WB-0004.001/index.html" title="permanent address of this statement">WB-0004.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(V\)</span> be a discrete valuation ring with uniformizer <span class="math inline">\(\pi\)</span>, fraction
+field <span class="math inline">\(K\)</span>, and finite residue field. Let <span class="math inline">\(R\subseteq V\)</span> be a subring
+with the same identity. Suppose that <span class="math inline">\(\pi^mV\subseteq R\)</span> for some
+integer <span class="math inline">\(m\geq1\)</span>. Then <span class="math inline">\(R\)</span> is a one-dimensional Noetherian local domain,
+<span class="math inline">\(\Frac(R)=K\)</span>, and <span class="math inline">\(\Int(R)\)</span> is a free <span class="math inline">\(R\)</span>-module of countably infinite rank.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>11 checks: 2 independent re-proof, 6 targeted proof check, 1 used and rechecked in this run, 2 carried as background without fault found</summary><ul><li><b>2026-11-23</b>, used and rechecked in this run; GPT-6 Astra, effort ChatGPT Pro mode: the proof read again in the run</li><li><b>2026-11-23</b>, targeted proof check; Claude Opus 5.5, effort high: every step confirmed</li><li><b>2026-11-23</b>, targeted proof check; Claude Opus 5.5, effort max: every step followed; no gap</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Theorem A [E:VOL_III_D_SCHEMES:theorem-integer-valued-free]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Theorem A [E:VOL_III_D_SCHEMES:theorem-integer-valued-free]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Theorem A [E:VOL_III_D_SCHEMES:theorem-integer-valued-free]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Theorem A [E:VOL_III_D_SCHEMES:theorem-integer-valued-free]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-integer-valued-free]] Scope: Statement-only packet: V a DVR with finite residue field; R a unital conductor subring containing pi^m V; R one-dimensional Noetherian local with the same fraction field; Int(R) free of countably infinite rank. Outcome: Independently proved by Newton V-basis, full locally constant reduction modulo conductor, explicit countable patching complement, and Kaplansky 0593. Neither Hexagon2611.00937 nor earlier SA23 proof read. Only general projective-local background looked up after proof construction. No novelty claim. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_INT_CONDUCTOR_INDEPENDENT_REPROOF.md.</li><li><b>2026-11-29</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, agent ega_audit: [Theorem A [E:hexagon-2611.00937:thm:main]] Scope: Statement-only packet: V a DVR with finite residue field; R a unital conductor subring containing pi^m V; R one-dimensional Noetherian local with the same fraction field; Int(R) free of countably infinite rank. Outcome: Independently proved by Newton V-basis, full locally constant reduction modulo conductor, explicit countable patching complement, and Kaplansky 0593. Neither Hexagon2611.00937 nor earlier SA23 proof read. Only general projective-local background looked up after proof construction. No novelty claim. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_INT_CONDUCTOR_INDEPENDENT_REPROOF.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, sa23_audit: [Theorem A [E:hexagon-2611.00937:thm:main]] Scope: work/fetched/hexagon_2611_00937v2.tex:333–349 ; Public proof read before this check; not blind. No finite-series program or formal assistant run by this worker. Previously recorded checks remain separate. Outcome: Full proof checked: conductor pullback, reduction, common countable bases, stable gluing, local projective-to-free theorem, and fraction-field rank. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_Hexagon_2611_00937_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem A] Followed: the conductor square, the Newton basis over V, the common basis of congruence functions, the patching with a free complement, Kaplansky&#x27;s theorem.</li></ul></details></article>
+<p>Here the conductor condition means that a nonzero ideal of the normalization
+already belongs to the smaller ring. The theorem does not require
+completeness or a coefficient field. Its useful geometric consequence is
+the following.</p>
+<article class="stmt corollary" id="WB-0004.005"><p class="sh"><a class="num" href="#WB-0004.005">Corollary 1.1</a> <span class="ttl">(Finite local normalization)</span>. <a class="tag" href="../../t/WB-0004.005/index.html" title="permanent address of this statement">WB-0004.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(D\)</span> be a one-dimensional Noetherian local domain. Suppose its integral
+closure in <span class="math inline">\(\Frac(D)\)</span> is finite over <span class="math inline">\(D\)</span> and is local. Then <span class="math inline">\(\Int(D)\)</span>
+is a free <span class="math inline">\(D\)</span>-module of countably infinite rank.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0004.002">Corollary 1.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 4 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Corollary 1.1 [E:VOL_III_D_SCHEMES:corollary-finite-local-normalization]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Corollary 1.1 [E:VOL_III_D_SCHEMES:corollary-finite-local-normalization]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Corollary 1.1 [E:VOL_III_D_SCHEMES:corollary-finite-local-normalization]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Corollary 1.1 [E:VOL_III_D_SCHEMES:corollary-finite-local-normalization]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, sa23_audit: [Corollary 1.1 [E:VOL_III_D_SCHEMES:corollary-finite-local-normalization]] Scope: paper/VOL_III_D_SCHEMES_03_integer_valued.tex#corollary-finite-local-normalization ; Targeted reading of the written proof; not an independent statement-only re-proof. No formalization or finite computation by this worker. Outcome: Finite local normalization gives a DVR; denominators give conductor. A finite residue field applies Theorem A; an infinite residue field gives Int(D)=D[X]. Scalar extension gives countably infinite rank. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 1.1] Followed: the infinite residue field by unit denominators; the finite one by the conductor.</li></ul></details></article>
+<article class="stmt corollary" id="WB-0004.002"><p class="sh"><a class="num" href="#WB-0004.002">Corollary 1.2</a> <span class="ttl">(Analytically irreducible local domains)</span>. <a class="tag" href="../../t/WB-0004.002/index.html" title="permanent address of this statement">WB-0004.002</a></p><div class="st it">
+<p>Let <span class="math inline">\(D\)</span> be a one-dimensional Noetherian local domain whose completion
+at its maximal ideal is a domain. Then <span class="math inline">\(\Int(D)\)</span> is a free <span class="math inline">\(D\)</span>-module.
+Consequently Elliott’s Conjectures 2.10, 2.15 and 2.17 are false.
+For both <span class="math inline">\(D_1\)</span> and <span class="math inline">\(D_2\)</span> above, <span class="math inline">\(X^2+X\in M\Int(D)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0004.005">Corollary 1.1</a>, <a href="#WB-0004.007">Lemma 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>7 checks: 4 targeted proof check, 3 carried as background without fault found</summary><ul><li><b>2026-11-23</b>, targeted proof check; Claude Opus 5.5, effort max: every step followed; Stacks Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?032Y">032Y</a> read at the source; no gap</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Corollary 1.2 [E:VOL_III_D_SCHEMES:corollary-analytically-irreducible]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Corollary 1.2 [E:VOL_III_D_SCHEMES:corollary-analytically-irreducible]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Corollary 1.2 [E:VOL_III_D_SCHEMES:corollary-analytically-irreducible]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Corollary 1.2 [E:VOL_III_D_SCHEMES:corollary-analytically-irreducible]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, sa23_audit: [Corollary 1.2 [E:hexagon-2611.00937:cor:ai]] Scope: work/fetched/hexagon_2611_00937v2.tex:353–383; witness examples 390–425 ; Public proof read before this check; not blind. No finite-series program or formal assistant run by this worker. Previously recorded checks remain separate. Outcome: Finiteness and locality of normalization, infinite-residue branch, completeness of the two examples, and witness consequences checked. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_Hexagon_2611_00937_audit.md.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 1.2] Citation check against the source. The unibranch input read in the French edition of EGA III (p. 133, the remark following Definition 4.3.6; the printed equality of fraction fields there is an inclusion by the second-part errata, as Paper II says); the text cites it as that remark. The completeness of the two rings followed.</li></ul></details></article>
+<p>For <span class="math inline">\(n\geq1\)</span>, let <span class="math inline">\(\Int(D^n)\)</span> mean the polynomials in
+<span class="math inline">\(\Frac(D)[X_1,\ldots,X_n]\)</span> taking values in <span class="math inline">\(D\)</span> on <span class="math inline">\(D^n\)</span>. The canonical
+map from a tensor product sends <span class="math inline">\(f_1\otimes\cdots\otimes f_n\)</span> to
+<span class="math inline">\(\prod_i f_i(X_i)\)</span>.</p>
+<article class="stmt corollary" id="WB-0004.006"><p class="sh"><a class="num" href="#WB-0004.006">Corollary 1.3</a> <span class="ttl">(Tensor products, biring and plethory)</span>. <a class="tag" href="../../t/WB-0004.006/index.html" title="permanent address of this statement">WB-0004.006</a></p><div class="st it">
+<p>For every <span class="math inline">\(D\)</span> in Corollary <a class="ref" href="#WB-0004.005">1.1</a>,
+the canonical maps
+<span class="math display">\[\Int(D)^{\otimes_D n}\longrightarrow\Int(D^n)\]</span>
+are isomorphisms for all <span class="math inline">\(n\geq1\)</span>. There is a unique <span class="math inline">\(D\)</span>-<span class="math inline">\(D\)</span>-biring
+structure on <span class="math inline">\(\Int(D)\)</span> for which <span class="math inline">\(D[X]\hookrightarrow\Int(D)\)</span> is a
+biring homomorphism. This extends uniquely to a <span class="math inline">\(D\)</span>-plethory with
+unit <span class="math inline">\(D[X]\hookrightarrow\Int(D)\)</span> and ordinary polynomial composition.</p>
+</div><p class="notes" data-pagefind-ignore><b>Supersedes:</b> WB-0004.003 (the same for the smaller class of domains). <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 3 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Corollary 1.3 [E:VOL_III_D_SCHEMES:corollary-integer-valued-biring]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Corollary 1.3 [E:VOL_III_D_SCHEMES:corollary-integer-valued-biring]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Corollary 1.3 [E:VOL_III_D_SCHEMES:corollary-integer-valued-biring]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Corollary 1.3 [E:VOL_III_D_SCHEMES:corollary-integer-valued-biring]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 1.3] Followed, with Elliott&#x27;s tensor and biring theorems as cited.</li></ul></details></article>
+<p>A <span class="math inline">\(D\)</span>-<span class="math inline">\(D\)</span>-biring is a <span class="math inline">\(D\)</span>-algebra whose represented functor to sets takes
+values naturally in <span class="math inline">\(D\)</span>-algebras. Its coaddition and comultiplication
+encode addition and multiplication of the represented inputs. In this
+case they are determined by <span class="math inline">\(f(X+Y)\)</span> and <span class="math inline">\(f(XY)\)</span>. A plethory further
+has associative substitution, with the polynomial <span class="math inline">\(X\)</span> as unit;
+formally it is a monoid for the composition product of birings.
+The corollary is a
+consequence of Elliott’s existing tensor and biring theorems, not a new
+general criterion for birings.</p>
+<h3 id="s-1.1"><span class="n">1.1</span> Credit and comparison</h3>
+<p>This is version 3 of hexagon:2611.00937. Versions 1 and 2 (23 and
+24 November 2026) proved the main theorem and the analytically irreducible
+consequence; they are proved in full here, and the finite local normalization
+consequence is stated explicitly. Version 3 corrects one assertion of
+versions 1 and 2, that among one-dimensional local domains with finite
+normalization the number of branches decides flatness and the existence of
+the biring: Proposition <a class="ref" href="#WB-0004.015">8.1</a> gives a domain
+with two branches over an infinite residue field whose ring of integer-valued
+polynomials is free. The question and the proposed examples are Elliott’s. Bhargava’s
+<span class="math inline">\(\pi\)</span>-ordering supplies the basis over <span class="math inline">\(V\)</span>; the patching argument uses
+the elementary matrix identity behind Whitehead’s lemma; and Kaplansky’s
+theorem turns projectivity into freeness.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Result and role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Elliott, 2011</td>
+<td style="text-align: left;">The conjectures, the two candidate rings, and the
+non-flatness criterion.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Elliott, 2013</td>
+<td style="text-align: left;">Announcement of freeness for <span class="math inline">\(\FF_2[[t^2,t^3]]\)</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bhargava</td>
+<td style="text-align: left;">The Newton basis associated to a <span class="math inline">\(\pi\)</span>-ordering.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Milnor and Whitehead</td>
+<td style="text-align: left;">Patching projective modules and the elementary
+block factorization; the arbitrary-index form needed here is written out.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kaplansky</td>
+<td style="text-align: left;">Every projective module over a local ring is free, without
+a finite-generation hypothesis.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Elliott’s biring theorems</td>
+<td style="text-align: left;">Tensor isomorphisms from freeness and the
+unique compatible biring and plethory.</td>
+</tr>
+<tr>
+<td style="text-align: left;">This paper</td>
+<td style="text-align: left;">The conductor-square argument in full, its finite local
+normalization consequence, and the two explicit witness identities.</td>
+</tr>
+</tbody>
+</table>
+<p>The recent negative examples concern a different normalization.
+<a href="#bib-Ma2026">Ma (2026, Theorem 1.1 and Proposition 4.1)</a> gives a local
+one-dimensional domain with a non-flat ring of integer-valued
+polynomials. Its normalization has two maximal ideals.
+<a href="#bib-Jiang2026">Jiang et al. (2026, Theorem 3.4)</a> use the same domain to disprove the
+general existence of a compatible biring. These examples show that the
+locality hypothesis on the finite normalization cannot simply be removed
+from a general theorem. They do not classify all domains with more than
+one branch. In particular, the number of branches by itself is not
+proved here to decide flatness or the existence of a biring.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>The module <span class="math inline">\(\Int(R)\)</span> is not finitely generated, so finite-module
+patching statements do not by themselves establish what is needed.
+Put <span class="math inline">\(J=\pi^mV\)</span>, <span class="math inline">\(T=V/J\)</span>, and <span class="math inline">\(S=R/J\)</span>. The conductor square is
+<span class="math inline">\(R=V\times_T S\)</span>. The larger module
+<span class="math inline">\(B=\Int(R,V)\)</span> is free over <span class="math inline">\(V\)</span> by the Newton basis theorem.
+Reduction of <span class="math inline">\(B\)</span> modulo <span class="math inline">\(J\)</span> is a ring of functions on finite congruence
+partitions of <span class="math inline">\(R\)</span>, with values in <span class="math inline">\(T\)</span>. Polynomial indicators prove this
+surjectivity; the finite residue field is essential in that construction.</p>
+<p>The <span class="math inline">\(R\)</span>-valued condition cuts out the functions with values in <span class="math inline">\(S\)</span>.
+Successive refinement of finite partitions produces a common basis for
+the <span class="math inline">\(S\)</span>-valued and <span class="math inline">\(T\)</span>-valued function modules. Thus <span class="math inline">\(\Int(R)\)</span> is the
+module obtained by gluing two countably generated free modules along an
+automorphism over <span class="math inline">\(T\)</span>. That automorphism need not lift to <span class="math inline">\(V\)</span>. Its block
+sum with its inverse does lift, by an explicit finite product of
+elementary block matrices. This gives a free complement and hence
+projectivity. The conductor also makes <span class="math inline">\(R\)</span> local, so Kaplansky’s theorem
+finishes the argument.</p>
+<p>For the normalization corollary, a finite local normalization in
+dimension one is a discrete valuation ring and has a nonzero conductor.
+Finite residue fields bring us back to Theorem A. Infinite residue
+fields give <span class="math inline">\(\Int(D)=D[X]\)</span> by unit-denominator interpolation.
+Finally, the known finiteness and unibranch theorems for an analytically
+irreducible local domain provide the required normalization.</p>
+<h2 id="s-3"><span class="n">3</span> The conductor ring and the Newton basis</h2>
+<p>This section establishes the ring-theoretic hypotheses and records the
+known basis theorem in the precise form used later. Throughout the proof
+of Theorem A, let <span class="math inline">\(q=|V/\pi V|\)</span>, let <span class="math inline">\(v\)</span> be the normalized valuation,
+and put
+<span class="math display">\[J=\pi^mV,\quad T=V/J,\quad S=R/J,\quad
+ A=\Int(R),\quad B=\Int(R,V).\]</span>
+Thus <span class="math inline">\(S\)</span> is a subring of the finite ring <span class="math inline">\(T\)</span>, and <span class="math inline">\(A\subseteq B\)</span>.</p>
+<article class="stmt lemma" id="WB-0004.007"><p class="sh"><a class="num" href="#WB-0004.007">Lemma 3.1</a> <span class="ttl">(The conductor ring)</span>. <a class="tag" href="../../t/WB-0004.007/index.html" title="permanent address of this statement">WB-0004.007</a></p><div class="st it">
+<p>The ring <span class="math inline">\(R\)</span> is a one-dimensional Noetherian local domain with maximal
+ideal <span class="math inline">\(R\cap\pi V\)</span> and fraction field <span class="math inline">\(K\)</span>. The <span class="math inline">\(R\)</span>-module <span class="math inline">\(V\)</span> is finite,
+<span class="math inline">\(V\)</span> is the integral closure of <span class="math inline">\(R\)</span> in <span class="math inline">\(K\)</span>, and <span class="math inline">\(R=V\times_T S\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0004.012">Lemma 5.1</a>, <a href="#WB-0004.002">Corollary 1.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 3 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-conductor-ring]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-conductor-ring]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-conductor-ring]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-conductor-ring]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 3.1] Followed: units through the finite ring S, Noetherianity through the finite quotients V/aJ.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For <span class="math inline">\(u\in V\)</span>, the quotient <span class="math inline">\((\pi^mu)/\pi^m\)</span> expresses <span class="math inline">\(u\)</span> as a fraction
+of elements of <span class="math inline">\(R\)</span>. Hence the fraction fields agree. A finite set of
+representatives of <span class="math inline">\(V/J\)</span>, together with <span class="math inline">\(1\)</span>, generates <span class="math inline">\(V\)</span> over <span class="math inline">\(R\)</span>:
+the difference between an element and its representative lies in
+<span class="math inline">\(J\subseteq R\)</span>. Multiplication by <span class="math inline">\(\pi^m\)</span> identifies <span class="math inline">\(V\)</span> with <span class="math inline">\(J\)</span> as
+an <span class="math inline">\(R\)</span>-module, so <span class="math inline">\(J\)</span> is finite as well.</p>
+<p>If <span class="math inline">\(r\in R\)</span> has valuation zero, multiplication by its image on <span class="math inline">\(S\)</span>
+is injective because that image is a unit in <span class="math inline">\(T\)</span>. Since <span class="math inline">\(S\)</span> is finite,
+there is <span class="math inline">\(s\in R\)</span> with <span class="math inline">\(1-rs\in J\)</span>. In <span class="math inline">\(V\)</span>,
+<span class="math display">\[r^{-1}=s+(1-rs)r^{-1}\in R,\]</span>
+because <span class="math inline">\(J\)</span> is an ideal of <span class="math inline">\(V\)</span>. Elements of positive valuation cannot
+be units. Thus <span class="math inline">\(R\)</span> is local with the asserted maximal ideal, which is
+nonzero since it contains <span class="math inline">\(\pi^m\)</span>.</p>
+<p>Let <span class="math inline">\(H\)</span> be a nonzero ideal of <span class="math inline">\(R\)</span>, and choose <span class="math inline">\(0\ne a\in H\)</span>.
+The submodule <span class="math inline">\(aJ\)</span> of <span class="math inline">\(H\)</span> is finite, being isomorphic to <span class="math inline">\(V\)</span>.
+Writing <span class="math inline">\(v(a)=d\)</span>, we have <span class="math inline">\(aJ=\pi^{m+d}V\)</span>, so <span class="math inline">\(R/aJ\)</span> embeds in the
+finite ring <span class="math inline">\(V/\pi^{m+d}V\)</span>. In particular <span class="math inline">\(H/aJ\)</span> is finite. Finitely
+many lifts together with generators of <span class="math inline">\(aJ\)</span> generate <span class="math inline">\(H\)</span>. This proves
+Noetherianity. Every nonzero prime contains such an <span class="math inline">\(aJ\)</span>, and its
+quotient is therefore a finite domain, hence a field. There is precisely
+one nonzero prime, the maximal ideal, and the dimension is one.</p>
+<p>The finite extension <span class="math inline">\(V/R\)</span> is integral. If an element of <span class="math inline">\(K\)</span> is integral
+over <span class="math inline">\(R\)</span>, it is integral over <span class="math inline">\(V\)</span> and belongs to <span class="math inline">\(V\)</span>, because a valuation
+ring is integrally closed. Thus <span class="math inline">\(V\)</span> is the integral closure. Finally,
+the inverse image of <span class="math inline">\(S=R/J\)</span> in <span class="math inline">\(V\)</span> is exactly <span class="math inline">\(R\)</span>, which gives the
+fiber-product identity.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0004.008"><p class="sh"><a class="num" href="#WB-0004.008">Lemma 3.2</a> <span class="ttl">(Bhargava’s Newton basis)</span>. <a class="tag" href="../../t/WB-0004.008/index.html" title="permanent address of this statement">WB-0004.008</a></p><div class="st it">
+<p>Choose <span class="math inline">\(a_0\in R\)</span> and, inductively, choose <span class="math inline">\(a_n\in R\)</span> minimizing
+<span class="math inline">\(v(\prod_{i&lt;n}(a_n-a_i))\)</span>. Then the minimum is finite, the points are
+distinct, and the polynomials
+<span class="math display">\[b_0=1,\qquad
+ b_n(X)=\frac{\prod_{i&lt;n}(X-a_i)}{\prod_{i&lt;n}(a_n-a_i)}
+ \quad(n\geq1)\]</span>
+form a <span class="math inline">\(V\)</span>-basis of <span class="math inline">\(B\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0004.012">Lemma 5.1</a>. <b>Special case of:</b> <a href="https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0490/LOG_0009.pdf">Bhargava (1997), Journal für die reine und angewandte Mathematik 490, Theorem 14 and Corollary 3; construction in Theorem 11</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 4 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-newton-basis]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-newton-basis]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-newton-basis]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Lemma 3.2 [E:VOL_III_D_SCHEMES:lemma-newton-basis]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, sa23_audit: [Lemma 3.2 [E:hexagon-2611.00937:lem:newton]] Scope: work/fetched/hexagon_2611_00937v2.tex:227–233 ; Public proof read before this check; not blind. No finite-series program or formal assistant run by this worker. Previously recorded checks remain separate. Outcome: Minimum and distinctness, valuation-valued basis elements, triangular evaluation, and exact Bhargava specialization checked. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_Hexagon_2611_00937_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 3.2] A known theorem, cited (Bhargava); its use over V only, as stated.</li></ul></details></article>
+<p>This is the <span class="math inline">\(\pi\)</span>-ordering basis theorem of
+<a href="#bib-Bhargava1997">Bhargava (1997, Theorem 14 and Corollary 3, p. 118)</a>,
+applied to the infinite subset <span class="math inline">\(R\)</span> of the discrete valuation ring <span class="math inline">\(V\)</span>.
+The infinitude follows from <span class="math inline">\(\pi^mV\subseteq R\)</span>. The theorem is used
+over <span class="math inline">\(V\)</span>: it does not assert that <span class="math inline">\(b_n\)</span> takes its values in <span class="math inline">\(R\)</span>, or
+that <span class="math inline">\(A\)</span> has a basis with one element of each degree.</p>
+<h2 id="s-4"><span class="n">4</span> Polynomial indicators modulo the conductor</h2>
+<p>This section identifies exactly which functions are reductions of
+integer-valued polynomials. For <span class="math inline">\(N\geq1\)</span>, let <span class="math inline">\(E_N\)</span> be the finite set
+of classes of <span class="math inline">\(V/\pi^NV\)</span> meeting <span class="math inline">\(R\)</span>. For any ring <span class="math inline">\(E\)</span>, define
+<span class="math inline">\(\Fn(R,E)\)</span> to be the ring of functions <span class="math inline">\(R\to E\)</span> factoring through
+some <span class="math inline">\(E_N\)</span>. Pullback along the surjections <span class="math inline">\(E_{N+1}\to E_N\)</span> makes
+this the increasing union of the finite function rings <span class="math inline">\(E^{E_N}\)</span>.</p>
+<article class="stmt lemma" id="WB-0004.009"><p class="sh"><a class="num" href="#WB-0004.009">Lemma 4.1</a> <span class="ttl">(Reduction to congruence functions)</span>. <a class="tag" href="../../t/WB-0004.009/index.html" title="permanent address of this statement">WB-0004.009</a></p><div class="st it">
+<p>The ideal <span class="math inline">\(JB=\pi^mB\)</span> is contained in <span class="math inline">\(A\)</span>, and evaluation induces
+ring isomorphisms
+<span class="math display">\[B/JB\simeq\Fn(R,T),\qquad A/JB\simeq\Fn(R,S).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0004.012">Lemma 5.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 4 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-polynomial-indicators]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-polynomial-indicators]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-polynomial-indicators]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-polynomial-indicators]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, sa23_audit: [Lemma 4.1 [E:hexagon-2611.00937:lem:indicators]] Scope: work/fetched/hexagon_2611_00937v2.tex:251–290 ; Public proof read before this check; not blind. No finite-series program or formal assistant run by this worker. Previously recorded checks remain separate. Outcome: Kernel, finite congruence level, delta separation, mixed-characteristic indicator lift, surjectivity, and R-valued preimage checked. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_Hexagon_2611_00937_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 4.1] Followed: the valuation chain of the iterates of (X^q - X)/pi, the q^m-th power of an indicator modulo pi, the two kernels.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+A polynomial in <span class="math inline">\(JB\)</span> takes its values in <span class="math inline">\(J\subseteq R\)</span>, proving the
+first assertion. If all coefficients of <span class="math inline">\(f\in B\)</span> have valuation at
+least <span class="math inline">\(-h\)</span>, with <span class="math inline">\(h\geq0\)</span>, then
+<span class="math display">\[v(f(x)-f(y))\geq v(x-y)-h\qquad(x,y\in R).\]</span>
+Indeed, <span class="math inline">\(x-y\)</span> divides <span class="math inline">\(x^j-y^j\)</span> in <span class="math inline">\(V\)</span> for every <span class="math inline">\(j\geq1\)</span>.
+Thus reduction of <span class="math inline">\(f\)</span> modulo <span class="math inline">\(J\)</span> factors through <span class="math inline">\(E_{m+h}\)</span>.
+Its kernel consists exactly of the <span class="math inline">\(f\)</span> for which <span class="math inline">\(\pi^{-m}f\in B\)</span>,
+and is <span class="math inline">\(JB\)</span>.</p>
+<p>We construct the indicators needed for surjectivity. Set
+<span class="math inline">\(\delta(X)=(X^q-X)/\pi\)</span>, also used by
+<a href="#bib-Elliott2011Bases">Elliott (2011b, Proposition 5.4, p. 15)</a>.
+This maps <span class="math inline">\(V\)</span> to <span class="math inline">\(V\)</span>. If
+<span class="math inline">\(v(x-y)=r\geq1\)</span>, then
+<span class="math display">\[\delta(x)-\delta(y)=\frac{x-y}{\pi}
+ \left(\sum_{i=0}^{q-1}x^{q-1-i}y^i-1\right).\]</span>
+The parenthesis is congruent to <span class="math inline">\(-1\)</span> modulo <span class="math inline">\(\pi\)</span>, since <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>
+have the same residue and <span class="math inline">\(q\)</span> is zero in the residue field. Hence
+<span class="math inline">\(v(\delta(x)-\delta(y))=r-1\)</span>. It follows that
+<span class="math display">\[x\equiv y\pmod{\pi^N}
+ \quad\Longleftrightarrow\quad
+ \delta^{\circ j}(x)\equiv\delta^{\circ j}(y)\pmod\pi
+ \quad(0\leq j&lt;N).\]</span>
+For the reverse implication, if <span class="math inline">\(v(x-y)=r&lt;N\)</span>, the successive differences
+have valuations <span class="math inline">\(r,r-1,\ldots,0\)</span> up to the <span class="math inline">\(r\)</span>th iterate; if <span class="math inline">\(r=0\)</span>
+the zeroth iterate already separates the residues.</p>
+<p>For <span class="math inline">\(c\in E_N\)</span>, choose <span class="math inline">\(x_c\in R\)</span> in that class and put
+<span class="math display">\[H_c(X)=\prod_{0\leq j&lt;N}
+ \left(1-(\delta^{\circ j}(X)-\delta^{\circ j}(x_c))^{q-1}\right).\]</span>
+This polynomial is <span class="math inline">\(V\)</span>-valued on <span class="math inline">\(V\)</span>. Modulo <span class="math inline">\(\pi\)</span>, its value is <span class="math inline">\(1\)</span>
+on the class <span class="math inline">\(c\)</span> and <span class="math inline">\(0\)</span> on every other class modulo <span class="math inline">\(\pi^N\)</span>.
+The polynomial <span class="math inline">\(H_c^{q^m}\)</span> has the same indicator values modulo
+<span class="math inline">\(\pi^m\)</span>. For a value in <span class="math inline">\(\pi V\)</span>, its <span class="math inline">\(q^m\)</span>th power has valuation
+at least <span class="math inline">\(q^m\geq m\)</span>. For a value <span class="math inline">\(1+w\)</span>, <span class="math inline">\(v(w)\geq1\)</span>, each successive
+<span class="math inline">\(p\)</span>th power, where <span class="math inline">\(p\)</span> is the residue characteristic, increases the
+valuation of its difference from <span class="math inline">\(1\)</span> by at least one. This follows from
+the binomial expansion: intermediate binomial coefficients are divisible
+by <span class="math inline">\(p\)</span>, and <span class="math inline">\(v(w^p)\geq v(w)+1\)</span>. Since <span class="math inline">\(q^m\)</span> involves at least <span class="math inline">\(m\)</span>
+successive <span class="math inline">\(p\)</span>th powers, the assertion follows in both equal and mixed
+characteristic.</p>
+<p>If a function to <span class="math inline">\(T\)</span> factors through <span class="math inline">\(E_N\)</span>, lift each of its values to
+<span class="math inline">\(d_c\in V\)</span>. Then <span class="math inline">\(\sum_c d_cH_c^{q^m}\in B\)</span> represents the function.
+This proves surjectivity for <span class="math inline">\(B/JB\)</span>. A polynomial in <span class="math inline">\(B\)</span> belongs to
+<span class="math inline">\(A\)</span> exactly when every reduced value belongs to <span class="math inline">\(S\)</span>, because the inverse
+image of <span class="math inline">\(S\)</span> in <span class="math inline">\(V\)</span> is <span class="math inline">\(R\)</span>. This gives the second isomorphism.</p>
+<p class="qed">□</p></div>
+<p>There is a second explicit construction of the same indicators that
+does not iterate <span class="math inline">\(\delta\)</span>. It is useful when a complete residue system
+is the natural input.</p>
+<article class="stmt proposition" id="WB-0004.010"><p class="sh"><a class="num" href="#WB-0004.010">Proposition 4.2</a> <span class="ttl">(Complete-residue interpolation)</span>. <a class="tag" href="../../t/WB-0004.010/index.html" title="permanent address of this statement">WB-0004.010</a></p><div class="st it">
+<p>Let <span class="math inline">\(A_N\subset V\)</span> be a complete set of representatives modulo <span class="math inline">\(\pi^N\)</span>,
+and for <span class="math inline">\(a\in A_N\)</span> put
+<span class="math display">\[L_a(X)=\prod_{b\in A_N\setminus\{a\}}\frac{X-b}{a-b}.\]</span>
+Then <span class="math inline">\(L_a\in\Int(V)\)</span>, and modulo <span class="math inline">\(\pi\)</span> it is the indicator of the
+class <span class="math inline">\(a+\pi^NV\)</span>. If <span class="math inline">\(e\geq m\)</span> is divisible by <span class="math inline">\(|(V/\pi^mV)^\times|\)</span>,
+then <span class="math inline">\(L_a^e\)</span> is that indicator modulo <span class="math inline">\(\pi^m\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 4 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-residue-indicator-alternative]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-residue-indicator-alternative]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-residue-indicator-alternative]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-residue-indicator-alternative]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, sa23_audit: [Proposition 4.2 [E:VOL_III_D_SCHEMES:proposition-residue-indicator-alternative]] Scope: paper/VOL_III_D_SCHEMES_03_integer_valued.tex#proposition-residue-indicator-alternative ; Targeted reading of the written proof; not an independent statement-only re-proof. No formalization or finite computation by this worker. Outcome: For a complete residue set modulo pi^N, every denominator has valuation d_N. At a different class c the numerator valuation is at least N+d_N-v(c-a)&gt;d_N; at a it is a product of 1+pi V units. The finite-unit-group exponent yields the indicator modulo pi^m. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 4.2] Recomputed: the denominator valuation, the numerator valuation for a class c different from a, the exponent e.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The denominator valuation is independent of <span class="math inline">\(a\)</span>: for <span class="math inline">\(1\leq j&lt;N\)</span>,
+the number of other representatives with <span class="math inline">\(v(a-b)\geq j\)</span> is
+<span class="math inline">\(q^{N-j}-1\)</span>. Denote its total valuation by <span class="math inline">\(d_N\)</span>.
+For <span class="math inline">\(x\equiv a\pmod{\pi^N}\)</span>, every factor
+<span class="math inline">\((x-b)/(a-b)\)</span> lies in <span class="math inline">\(1+\pi V\)</span>, so <span class="math inline">\(L_a(x)\equiv1\pmod\pi\)</span>.
+Otherwise let <span class="math inline">\(c\in A_N\)</span> represent the class of <span class="math inline">\(x\)</span>, with <span class="math inline">\(c\ne a\)</span>.
+For <span class="math inline">\(b\ne c\)</span>, <span class="math inline">\(v(x-b)=v(c-b)\)</span>, while <span class="math inline">\(v(x-c)\geq N\)</span>.
+Consequently the numerator valuation is at least
+<span class="math inline">\(N+d_N-v(c-a)\geq d_N+1\)</span>. Thus <span class="math inline">\(L_a(x)\in\pi V\)</span>.
+This proves integer-valuedness and the first indicator claim.
+In the finite ring <span class="math inline">\(V/\pi^mV\)</span>, a unit raised to <span class="math inline">\(e\)</span> is <span class="math inline">\(1\)</span>, whereas
+a multiple of <span class="math inline">\(\pi\)</span> raised to <span class="math inline">\(e\)</span> is <span class="math inline">\(0\)</span>. Apply this to the two cases.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0004.011"><p class="sh"><a class="num" href="#WB-0004.011">Lemma 4.3</a> <span class="ttl">(A common function basis)</span>. <a class="tag" href="../../t/WB-0004.011/index.html" title="permanent address of this statement">WB-0004.011</a></p><div class="st it">
+<p>The <span class="math inline">\(S\)</span>-module <span class="math inline">\(C=\Fn(R,S)\)</span> is free of countably infinite rank, and
+the natural map
+<span class="math display">\[C\otimes_S T\longrightarrow\Fn(R,T)\]</span>
+is an isomorphism. The bases over <span class="math inline">\(S\)</span> and over <span class="math inline">\(T\)</span> can be chosen from
+the same family of congruence-class indicator functions.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0004.012">Lemma 5.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 3 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 4.3 [E:VOL_III_D_SCHEMES:lemma-congruence-function-basis]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 4.3 [E:VOL_III_D_SCHEMES:lemma-congruence-function-basis]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 4.3 [E:VOL_III_D_SCHEMES:lemma-congruence-function-basis]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Lemma 4.3 [E:VOL_III_D_SCHEMES:lemma-congruence-function-basis]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 4.3] Followed: the triangular change of basis at each splitting.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Start with the one-cell partition of <span class="math inline">\(R\)</span>. Whenever a cell splits into
+<span class="math inline">\(d\)</span> nonempty cells at the next congruence level, keep its indicator and
+adjoin the indicators of <span class="math inline">\(d-1\)</span> of its children. The omitted child’s
+indicator is the parent indicator minus the sum of the other children.
+This is an invertible integral change of basis, valid over every
+coefficient ring. Induction gives a basis at each finite level, contained
+in the basis at the next level.</p>
+<p>Every function in <span class="math inline">\(\Fn(R,E)\)</span> occurs at a finite level. A finite linear
+relation among the resulting indicators can also be checked at one
+finite level and has zero coefficients. Thus their union is an
+<span class="math inline">\(E\)</span>-basis for any coefficient ring <span class="math inline">\(E\)</span>, in particular for <span class="math inline">\(S\)</span> and <span class="math inline">\(T\)</span>.
+The family is countable because there are finitely many classes at
+every level. It is infinite: for <span class="math inline">\(N\geq m\)</span>, the subset <span class="math inline">\(\pi^mV\)</span> of
+<span class="math inline">\(R\)</span> already meets <span class="math inline">\(q^{N-m}\)</span> classes modulo <span class="math inline">\(\pi^N\)</span>.
+The two bases identify the displayed tensor map with the identity on
+a direct sum indexed by this family, proving the assertion.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Patching arbitrary direct sums</h2>
+<p>This section proves the particular infinite-rank patching statement
+required by the theorem. We use algebraic direct sums throughout;
+an endomorphism therefore has a matrix with finite support in each
+column. No infinite product of matrices is involved.</p>
+<article class="stmt lemma" id="WB-0004.012"><p class="sh"><a class="num" href="#WB-0004.012">Lemma 5.1</a> <span class="ttl">(Free gluing has a free complement)</span>. <a class="tag" href="../../t/WB-0004.012/index.html" title="permanent address of this statement">WB-0004.012</a></p><div class="st it">
+<p>Let <span class="math inline">\(U\to T\)</span> be a surjective homomorphism of commutative rings, let
+<span class="math inline">\(S\to T\)</span> be another homomorphism, and set <span class="math inline">\(R=U\times_T S\)</span>.
+For a set <span class="math inline">\(I\)</span> and an automorphism <span class="math inline">\(\alpha\)</span> of <span class="math inline">\(T^{(I)}\)</span>, put
+<span class="math display">\[M_\alpha=\{(b,c)\in U^{(I)}\oplus S^{(I)}:
+                   \bar b=\alpha(\bar c)\}.\]</span>
+Then <span class="math inline">\(M_\alpha\oplus M_{\alpha^{-1}}\simeq R^{(I\sqcup I)}\)</span>.
+In particular <span class="math inline">\(M_\alpha\)</span> is projective over <span class="math inline">\(R\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0004.007">Lemma 3.1</a>, <a href="#WB-0004.008">Lemma 3.2</a>, <a href="#WB-0004.009">Lemma 4.1</a>, <a href="#WB-0004.011">Lemma 4.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-more-algebra">15 More on Algebra</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 4 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-infinite-free-patching]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-infinite-free-patching]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-infinite-free-patching]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Lemma 5.1 [E:VOL_III_D_SCHEMES:lemma-infinite-free-patching]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, sa23_audit: [Lemma 5.1 [E:hexagon-2611.00937:lem:patch]] Scope: work/fetched/hexagon_2611_00937v2.tex:316–331 ; Public proof read before this check; not blind. No finite-series program or formal assistant run by this worker. Previously recorded checks remain separate. Outcome: Block multiplication, signs, zero-preserving entry lifts, invertibility of triangular blocks, and the conjugated identity patch checked. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_Hexagon_2611_00937_audit.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 5.1] The block identity multiplied out; lifts with finite columns.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(1\)</span> for the identity endomorphism of <span class="math inline">\(T^{(I)}\)</span>. Block multiplication
+gives the elementary identity
+<span class="math display">\[\begin{pmatrix}\alpha&amp;0\\0&amp;\alpha^{-1}\end{pmatrix}
+ =\begin{pmatrix}1&amp;\alpha\\0&amp;1\end{pmatrix}
+  \begin{pmatrix}1&amp;0\\-\alpha^{-1}&amp;1\end{pmatrix}
+  \begin{pmatrix}1&amp;\alpha\\0&amp;1\end{pmatrix}
+  \begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}.\]</span>
+Lift the entries of <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\alpha^{-1}\)</span> to <span class="math inline">\(U\)</span>, lifting zero
+to zero. The resulting matrices still have finite columns and define
+endomorphisms of <span class="math inline">\(U^{(I)}\)</span>. Each lifted unipotent block is invertible:
+negating its off-diagonal block gives its inverse. The final constant
+block is invertible as well. Their product <span class="math inline">\(\Gamma\)</span> is an automorphism
+of <span class="math inline">\(U^{(I\sqcup I)}\)</span> reducing to
+<span class="math inline">\(\operatorname{diag}(\alpha,\alpha^{-1})\)</span>.</p>
+<p>The direct sum on the left is the patch with that diagonal gluing
+automorphism. The map <span class="math inline">\((b,c)\mapsto(\Gamma^{-1}b,c)\)</span> identifies it with
+the patch having identity gluing. Coordinate by coordinate the latter
+is <span class="math inline">\(R^{(I\sqcup I)}\)</span> by the definition of the fiber product.
+Finite support is preserved by all these maps. The asserted free
+complement, and hence projectivity, follow.</p>
+<p class="qed">□</p></div>
+<p>The finite-rank construction is Milnor’s patching theorem, in the form
+of <a href="#bib-Weibel2013">Weibel (2013, Theorem I.2.7(4) and Exercise I.2.8)</a>; the displayed
+Whitehead identity is Exercise I.1.11 there.
+The proof above specifies why that argument works for the algebraic
+direct sums occurring here.</p>
+<div class="proof">
+<p><em>Proof of Theorem A.</em>
+Lemma <a class="ref" href="#WB-0004.007">3.1</a> gives all the assertions about <span class="math inline">\(R\)</span>.
+Use Lemma <a class="ref" href="#WB-0004.008">3.2</a> to identify <span class="math inline">\(B\)</span> with <span class="math inline">\(V^{(I)}\)</span>,
+where <span class="math inline">\(I\)</span> is countably infinite. By
+Lemmas <a class="ref" href="#WB-0004.009">4.1</a> and
+<a class="ref" href="#WB-0004.011">4.3</a>,
+<span class="math display">\[C=\Fn(R,S)\simeq S^{(I)},\qquad
+ C\otimes_S T\simeq\Fn(R,T)\simeq B/JB.\]</span>
+In these bases the last isomorphism is represented by an automorphism
+<span class="math inline">\(\alpha\)</span> of <span class="math inline">\(T^{(I)}\)</span>. The polynomials of <span class="math inline">\(A\)</span> are exactly the
+polynomials of <span class="math inline">\(B\)</span> whose reduction belongs to <span class="math inline">\(C\)</span>. Since <span class="math inline">\(S\hookrightarrow T\)</span>
+is injective, the map sending a polynomial to itself and its reduced
+function identifies <span class="math inline">\(A\)</span> with <span class="math inline">\(M_\alpha\)</span> for the conductor square
+<span class="math inline">\(R=V\times_T S\)</span>.</p>
+<p>Lemma <a class="ref" href="#WB-0004.012">5.1</a> makes <span class="math inline">\(A\)</span> projective. A projective
+module over a local ring is free by Kaplansky’s theorem, with no
+finite-generation hypothesis (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0593">0593</a>). Finally
+<span class="math inline">\(R[X]\subseteq A\subseteq K[X]\)</span> gives
+<span class="math inline">\(K\otimes_R A=K[X]\)</span>. This vector space has countably infinite dimension.
+The free <span class="math inline">\(R\)</span>-module <span class="math inline">\(A\)</span> therefore has countably infinite rank.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Normalization and polynomial operations</h2>
+<p>This section derives the geometric and biring consequences, indicating
+exactly which classical statements supply each reduction.</p>
+<div class="proof">
+<p><em>Proof of Corollary <a class="ref" href="#WB-0004.005">1.1</a>.</em>
+Let <span class="math inline">\(M\)</span> be the maximal ideal of <span class="math inline">\(D\)</span> and let <span class="math inline">\(K=\Frac(D)\)</span>. If <span class="math inline">\(D/M\)</span>
+is infinite, <span class="math inline">\(\Int(D)=D[X]\)</span> by the infinite-residue-field criterion
+(<a href="#bib-Elliott2011Closure">Elliott, 2011a</a>, §2.1, p. 8, paragraph preceding Lemma 2.1).
+Its hypothesis is precisely that distinct residues can supply arbitrarily
+many interpolation points with unit pairwise differences. Thus this case
+is a known theorem, and its module is free.</p>
+<p>Now suppose <span class="math inline">\(D/M\)</span> is finite and let <span class="math inline">\(V\)</span> be the finite local normalization.
+It is a one-dimensional Noetherian normal local domain, hence a discrete
+valuation ring (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00PD">00PD</a>). Its residue field is finite:
+it is a quotient of the finite-dimensional <span class="math inline">\(D/M\)</span>-algebra <span class="math inline">\(V/MV\)</span>.
+Choose a finite <span class="math inline">\(D\)</span>-module generating set of <span class="math inline">\(V\)</span> and clear their
+denominators in <span class="math inline">\(K\)</span>. This gives <span class="math inline">\(0\ne s\in D\)</span> with <span class="math inline">\(sV\subseteq D\)</span>.
+The nonzero ideal <span class="math inline">\(sV\)</span> contains <span class="math inline">\(\pi^mV\)</span> for some <span class="math inline">\(m\geq1\)</span>.
+Theorem A applies to <span class="math inline">\(D\subseteq V\)</span>. Both cases have countably infinite
+rank because scalar extension to <span class="math inline">\(K\)</span> is <span class="math inline">\(K[X]\)</span>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Corollary <a class="ref" href="#WB-0004.002">1.2</a>.</em>
+Since the completion is a domain, it is reduced. Finiteness of the
+normalization follows from the analytically unramified normalization
+theorem (<a href="#bib-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?032Y">032Y</a>(4)). The normalization is local by
+the remark following <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/ega/III/4/#4.3.6">EGA III, Definition 4.3.6</a> (<a href="#bib-EGAIIIone">Grothendieck and Dieudonné, 1961</a>, p. 133); its corrected
+completion argument is discussed in Paper II, Proposition 5.1.
+Corollary <a class="ref" href="#WB-0004.005">1.1</a> now gives freeness.</p>
+<p>The two rings <span class="math inline">\(D_1\)</span> and <span class="math inline">\(D_2\)</span> are complete one-dimensional Noetherian
+local domains: they contain respectively <span class="math inline">\(t^2\FF_2[[t]]\)</span> and
+<span class="math inline">\(t\FF_4[[t]]\)</span>, so Lemma <a class="ref" href="#WB-0004.007">3.1</a> gives the ring
+properties, and their allowed coefficient conditions are closed in
+the power-series topology. The maximal-ideal topology agrees with
+that topology: in the first case <span class="math inline">\(M^n=t^{2n}\FF_2[[t]]\)</span>, and in the
+second <span class="math inline">\(M^n=t^n\FF_4[[t]]\)</span>. Thus their completions are the rings
+themselves and are domains. The claimed identities in <span class="math inline">\(M\Int(D)\)</span>
+are proved directly in the next section. These conclusions refute the
+three stated non-flatness conjectures.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Corollary <a class="ref" href="#WB-0004.006">1.3</a>.</em>
+For a domain with free <span class="math inline">\(\Int(D)\)</span>, the canonical tensor maps are
+isomorphisms by Elliott’s tensor theorem, explicitly recalled in
+<a href="#bib-Elliott2011Bases">Elliott (2011b, p. 15, paragraph preceding Proposition 5.4)</a>.
+Freeness has just been established
+for the domains in question. Elliott’s biring theorem then supplies
+the unique structure compatible with <span class="math inline">\(D[X]\)</span>;
+see <a href="#bib-Elliott2010">Elliott (2010, Theorem 4 and Corollary 5, pp. 54–55)</a>.
+The isomorphism for two variables identifies its coaddition and
+comultiplication with <span class="math inline">\(f(X+Y)\)</span> and <span class="math inline">\(f(XY)\)</span>, and evaluation at <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>
+and elements of <span class="math inline">\(D\)</span> gives the counits and scalar operations.
+All hypotheses of the cited theorem are satisfied by the tensor
+isomorphisms. Finally <a href="#bib-Elliott2010">Elliott (2010, Proposition 13, p. 57)</a>
+extends this compatible biring uniquely to a plethory, with ordinary
+polynomial substitution. This is the stated application of Elliott’s
+theorems to the domains of this paper.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> The two proposed witnesses by hand</h2>
+<p>This section gives explicit identities in the two singular rings. The
+identities themselves prove that the proposed witnesses lie in
+<span class="math inline">\(M\Int(D)\)</span>, independently of the abstract freeness theorem.</p>
+<article class="stmt example" id="WB-0004.013"><p class="sh"><a class="num" href="#WB-0004.013">Example 7.1</a> <span class="ttl">(The residue-field extension)</span>. <a class="tag" href="../../t/WB-0004.013/index.html" title="permanent address of this statement">WB-0004.013</a></p><div class="st">
+<p>Let <span class="math inline">\(V=\FF_4[[t]]\)</span>, write <span class="math inline">\(\FF_4=\FF_2(\omega)\)</span> with
+<span class="math inline">\(\omega^2=\omega+1\)</span>, and put <span class="math inline">\(D=\FF_2+tV\)</span>, <span class="math inline">\(M=tV\)</span>. Set
+<span class="math display">\[q_0(X)=\frac{X^2+X}{t},\qquad
+ h_2=q_0+q_0^2,\qquad h_1=q_0+\omega h_2.\]</span>
+Then <span class="math inline">\(h_1,h_2\in\Int(D)\)</span> and
+<span class="math display">\[X^2+X=t h_1+(\omega t)h_2\in M\Int(D),\]</span>
+although <span class="math inline">\(q_0\notin\Int(D)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Supersedes:</b> WB-0004.004 (Examples 9 and 10 of version 1 shared one tag). <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 computation or formal certificate, 3 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Example 7.1 [E:VOL_III_D_SCHEMES:example-elliott-residue-extension]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Example 7.1 [E:VOL_III_D_SCHEMES:example-elliott-residue-extension]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Example 7.1 [E:VOL_III_D_SCHEMES:example-elliott-residue-extension]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 7.1 [E:VOL_III_D_SCHEMES:example-elliott-residue-extension]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 7.1 [E:VOL_III_D_SCHEMES:example-elliott-residue-extension]] Scope: Exact Laurent-polynomial identities and 2048 finite input evaluations for this example; non-integrality witness. Final programSHA74ebffb37bd6de4e9a1e4632c4cd7cf4bc4e33f94008b63f8987dcd2d9de9417. Outcome: PASS. Algebraic proofs establish the universal membership; finite evaluations are supplemental. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_integer_witness_checks.json ; checks/code/VOL_III_D_SCHEMES_integer_witness_checks.py.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Example 7.1] Recomputed by hand: the constant coefficients of h_1 and h_2 are in F_2; t h_1 + omega t h_2 = X^2 + X.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(x=a+tu\)</span> with <span class="math inline">\(a\in\FF_2\)</span>, <span class="math inline">\(u\in V\)</span>. Then
+<span class="math inline">\(q_0(x)=u+tu^2\in V\)</span>. If its constant coefficient is
+<span class="math inline">\(\alpha+\beta\omega\)</span>, with <span class="math inline">\(\alpha,\beta\in\FF_2\)</span>, the constant
+coefficient of <span class="math inline">\(q_0(x)^2\)</span> is <span class="math inline">\(\alpha+\beta+\beta\omega\)</span>.
+Thus <span class="math inline">\(h_2(x)\)</span> has constant coefficient <span class="math inline">\(\beta\)</span>, and <span class="math inline">\(h_1(x)\)</span> has
+constant coefficient <span class="math inline">\(\alpha\)</span>. Both values belong to <span class="math inline">\(D\)</span>.
+The polynomial identity follows from <span class="math inline">\(h_1+\omega h_2=q_0\)</span> in
+characteristic two. Finally
+<span class="math inline">\(q_0(\omega t)=\omega+\omega^2t\notin D\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0004.014"><p class="sh"><a class="num" href="#WB-0004.014">Example 7.2</a> <span class="ttl">(The cusp)</span>. <a class="tag" href="../../t/WB-0004.014/index.html" title="permanent address of this statement">WB-0004.014</a></p><div class="st">
+<p>Let <span class="math inline">\(V=\FF_2[[t]]\)</span>, <span class="math inline">\(D=\FF_2[[t^2,t^3]]=\FF_2+t^2V\)</span>, and
+<span class="math inline">\(M=(t^2,t^3)=t^2V\)</span>. For <span class="math inline">\(e\in\{2,4\}\)</span>, set
+<span class="math display">\[q_0(X)=\frac{X^2+X}{t^2},\qquad
+ h_2=\left(\frac{q_0+q_0^2}{t}\right)^e,\qquad
+ h_1=q_0+t h_2.\]</span>
+For either choice, <span class="math inline">\(h_1,h_2\in\Int(D)\)</span> and
+<span class="math display">\[X^2+X=t^2h_1+t^3h_2\in M\Int(D),\]</span>
+although <span class="math inline">\(q_0\notin\Int(D)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Supersedes:</b> WB-0004.004 (Examples 9 and 10 of version 1 shared one tag). <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>7 checks: 2 computation or formal certificate, 3 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Example 7.2 [E:VOL_III_D_SCHEMES:example-elliott-cusp]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Example 7.2 [E:VOL_III_D_SCHEMES:example-elliott-cusp]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Example 7.2 [E:VOL_III_D_SCHEMES:example-elliott-cusp]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 7.2 [E:VOL_III_D_SCHEMES:example-elliott-cusp]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 7.2 [E:VOL_III_D_SCHEMES:example-elliott-cusp]] Scope: Exact Laurent-polynomial identities and 4096 finite input evaluations for this example; non-integrality witness. Final programSHA74ebffb37bd6de4e9a1e4632c4cd7cf4bc4e33f94008b63f8987dcd2d9de9417. Outcome: PASS. Algebraic proofs establish the universal membership; finite evaluations are supplemental. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_integer_witness_checks.json ; checks/code/VOL_III_D_SCHEMES_integer_witness_checks.py.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Example 7.2 [E:VOL_III_D_SCHEMES:example-elliott-cusp]] Scope: Earlier actual run: two symbolic identities,4096 finite evaluations and two non-integrality witnesses across both examples; before adding cusp e=2. Outcome: PASS. Historical current-run event preserved; superseded in scope by the expanded program, not erased. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_integer_witness_checks_v1.json ; checks/code/VOL_III_D_SCHEMES_integer_witness_checks_v1.py.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Example 7.2] Recomputed by hand for e = 2 and 4.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+For <span class="math inline">\(x=a+t^2u\)</span>, <span class="math inline">\(a\in\FF_2\)</span> and <span class="math inline">\(u\in V\)</span>, one has
+<span class="math display">\[q_0(x)=u+t^2u^2=u_0+u_1t+O(t^2).\]</span>
+Its constant coefficient equals the constant coefficient of its square.
+Consequently <span class="math inline">\(y=(q_0(x)+q_0(x)^2)/t\)</span> belongs to <span class="math inline">\(V\)</span> and has constant
+coefficient <span class="math inline">\(u_1\)</span>. Frobenius gives
+<span class="math inline">\(y^e\in\FF_2+t^eV\subseteq D\)</span> with <span class="math inline">\(y^e\equiv u_1\pmod{t^e}\)</span>.
+Therefore <span class="math inline">\(h_2(x)\in D\)</span> and
+<span class="math display">\[h_1(x)=u_0+u_1t+t u_1+O(t^2)\in\FF_2+t^2V=D.\]</span>
+The stated identity follows by substituting <span class="math inline">\(h_1=q_0+t h_2\)</span> and
+cancelling the two <span class="math inline">\(t^3h_2\)</span> terms in characteristic two.
+The value <span class="math inline">\(q_0(t^3)=t+t^4\)</span> does not lie in <span class="math inline">\(D\)</span>.</p>
+<p class="qed">□</p></div>
+<p>Exact finite-series calculations with the program
+<em>Integer-valued witness checks</em>, available through the workbench
+at <a href="https://github.com/KokunoYumeto/algebraic-groups-and-representations-workbench" class="uri">https://github.com/KokunoYumeto/algebraic-groups-and-representations-workbench</a>, verify the displayed identities and coefficient
+conditions on finite residue inputs. These calculations supplement the
+proofs above; the proofs apply to all power series and do not infer a
+universal assertion from a finite enumeration.</p>
+<h2 id="s-8"><span class="n">8</span> Several branches and the precise boundary</h2>
+<p>This section separates the sufficient one-branch theorem from a
+classification by branch count. The latter would be false even in the
+class of one-dimensional Noetherian local domains with finite normalization.</p>
+<article class="stmt proposition" id="WB-0004.015"><p class="sh"><a class="num" href="#WB-0004.015">Proposition 8.1</a> <span class="ttl">(Two branches with free integer-valued polynomials)</span>. <a class="tag" href="../../t/WB-0004.015/index.html" title="permanent address of this statement">WB-0004.015</a></p><div class="st it">
+<p>Let <span class="math inline">\(k\)</span> be an infinite field. Localize <span class="math inline">\(k[t]\)</span> away from the union of the
+prime ideals <span class="math inline">\((t)\)</span> and <span class="math inline">\((t-1)\)</span>, obtaining a semilocal principal ideal
+domain <span class="math inline">\(U\)</span>. Put <span class="math inline">\(J=t(t-1)U\)</span> and <span class="math inline">\(D=k+J\subseteq U\)</span>.
+Then <span class="math inline">\(D\)</span> is a one-dimensional Noetherian local domain whose finite
+normalization is <span class="math inline">\(U\)</span>, with two maximal ideals. Nevertheless
+<span class="math inline">\(\Int(D)=D[X]\)</span>, so <span class="math inline">\(\Int(D)\)</span> is free and has the usual compatible biring.</p>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-algebra">10 Commutative Algebra</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 4 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Proposition 8.1 [E:VOL_III_D_SCHEMES:proposition-two-branches-free]] Scope: Complete statement and proof read in the paper, then in the generated standalone unit; all standing hypotheses, notation, source clauses and cross-references checked. Outcome: No fault found in the checked current argument or conversion. Known inputs remain cited; this is not a statement-only re-proof. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_units_and_mappings.md ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Proposition 8.1 [E:VOL_III_D_SCHEMES:proposition-two-branches-free]] Scope: Complete expert reading of this result in the full paper, followed by targeted recheck of the added plethory and square-witness clauses. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit, this run: [Proposition 8.1 [E:VOL_III_D_SCHEMES:proposition-two-branches-free]] Scope: Complete explanatory reading of the paper: definitions, theorem order, scope, and motivation around this result. Outcome: No blocking issue after the recorded corrections. Same-model review; not blind or formal. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root, this run: [Proposition 8.1 [E:VOL_III_D_SCHEMES:proposition-two-branches-free]] Scope: All ten final paper pages visually inspected, including the final plethory and square-witness additions. Outcome: Presentation review passed; ten-page build has no overfull boxes or unresolved references. This is not a proof certificate. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_03_page_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, sa23_audit: [Proposition 8.1 [E:VOL_III_D_SCHEMES:proposition-two-branches-free]] Scope: paper/VOL_III_D_SCHEMES_03_integer_valued.tex#proposition-two-branches-free ; Targeted reading of the written proof; not an independent statement-only re-proof. No formalization or finite computation by this worker. Outcome: U/J=k x k, D/J diagonal k, and U=D+Dt. Inverses with nonzero diagonal residue stay in D. For every nonzero ideal H, finite aJ and finite-dimensional H/aJ give Noetherianity; nonzero primes are maximal. U is the finite normalization, with two maximal ideals; infinite residue gives Int(D)=D[X]. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper03_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 8.1] Followed: U = D + Dt, locality, Noetherianity, normalization with two maximal ideals, Int(D) = D[X] by the infinite residue field.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Evaluation at <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> identifies <span class="math inline">\(U/J\)</span> with <span class="math inline">\(k\times k\)</span> and
+identifies <span class="math inline">\(D/J\)</span> with its diagonal copy of <span class="math inline">\(k\)</span>. The classes of <span class="math inline">\(1\)</span>
+and <span class="math inline">\(t\)</span> span <span class="math inline">\(U/J\)</span> over <span class="math inline">\(k\)</span>. Lifting shows that <span class="math inline">\(U=D+Dt\)</span>, since the
+remaining difference belongs to <span class="math inline">\(J\subseteq D\)</span>. In particular <span class="math inline">\(U\)</span> is
+finite over <span class="math inline">\(D\)</span>. A nonzero element of <span class="math inline">\(J\)</span> shows that <span class="math inline">\(\Frac(D)=k(t)\)</span>:
+if <span class="math inline">\(0\ne s\in J\)</span>, then <span class="math inline">\(u=su/s\)</span> for every <span class="math inline">\(u\in U\)</span>.</p>
+<p>An element <span class="math inline">\(d=c+j\)</span> with <span class="math inline">\(c\ne0\)</span> has nonzero residue at both maximal
+ideals of <span class="math inline">\(U\)</span>, so is a unit of <span class="math inline">\(U\)</span>. Its inverse has diagonal residue
+<span class="math inline">\((c^{-1},c^{-1})\)</span>, and therefore belongs to <span class="math inline">\(D\)</span>. Conversely an element
+of <span class="math inline">\(J\)</span> is not a unit. Thus <span class="math inline">\(D\)</span> is local with maximal ideal <span class="math inline">\(J\)</span> and
+residue field <span class="math inline">\(k\)</span>.</p>
+<p>For a nonzero ideal <span class="math inline">\(H\subseteq D\)</span>, choose <span class="math inline">\(0\ne a\in H\)</span>.
+The module <span class="math inline">\(aJ\)</span> is isomorphic to the finite <span class="math inline">\(D\)</span>-module <span class="math inline">\(U\)</span>, and
+<span class="math inline">\(aJ\subseteq H\)</span>. Moreover <span class="math inline">\(U/aJ\)</span> is finite dimensional over <span class="math inline">\(k\)</span>:
+after writing <span class="math inline">\(a\)</span> as a fraction in the localization of <span class="math inline">\(k[t]\)</span>, this
+quotient is a localization of a quotient of <span class="math inline">\(k[t]\)</span> by a nonzero
+polynomial. Consequently <span class="math inline">\(H/aJ\)</span>, being a <span class="math inline">\(k\)</span>-subspace, is finite
+dimensional. A basis of that quotient together with generators of
+<span class="math inline">\(aJ\)</span> generates <span class="math inline">\(H\)</span> over <span class="math inline">\(D\)</span>. Hence <span class="math inline">\(D\)</span> is Noetherian.
+Every nonzero prime contains an <span class="math inline">\(aJ\)</span>, so its quotient is a
+finite-dimensional <span class="math inline">\(k\)</span>-domain and is a field. Since <span class="math inline">\(J\ne0\)</span>, the
+local domain <span class="math inline">\(D\)</span> has dimension one.</p>
+<p>The finite extension <span class="math inline">\(U/D\)</span> is integral and <span class="math inline">\(U\)</span> is integrally closed
+in <span class="math inline">\(k(t)\)</span>; it is therefore the normalization, with the stated two
+maximal ideals. Finally the infinite-residue-field criterion already
+cited gives <span class="math inline">\(\Int(D)=D[X]\)</span>. Polynomial rings have the usual compatible
+biring structure, with coaddition <span class="math inline">\(X\mapsto X+Y\)</span> and comultiplication
+<span class="math inline">\(X\mapsto XY\)</span>.</p>
+<p class="qed">□</p></div>
+<p>This is the same elementary two-point pullback construction as in
+Ma’s example, over an infinite residue field. Its use here is the
+short deduction needed to reject a branch-count classification.
+Together with Ma’s finite-field example, it shows why the residue-field
+hypotheses and the actual ring must be kept in the comparison.</p>
+<h2 id="s-9"><span class="n">9</span> Scope and remaining questions</h2>
+<p>Theorem A proves abstract module freeness. The Newton basis belongs to
+<span class="math inline">\(\Int(R,V)\)</span>; the basis of <span class="math inline">\(\Int(R)\)</span> is obtained after patching and
+Kaplansky’s theorem. No regular basis, with one polynomial of each
+degree, is asserted for the two singular rings.</p>
+<p>The finite local normalization hypothesis provides a nonzero conductor
+and, in the finite-residue-field case, the finite function rings used
+by the proof. The argument does not
+settle freeness or flatness for a one-dimensional local domain whose
+normalization is not finite. In the finite-normalization case with more
+than one maximal ideal upstairs, the examples of Ma and of Jiang and
+coauthors show that failure is possible. They do not give, and this
+paper does not claim, a classification of all such rings. Domains of
+higher dimension lie outside the theorem.</p>
+<h2 id="s-method-and-records">Method and records</h2>
+<p>This paper is AI-produced. GPT-6 Astra (OpenAI), ChatGPT Pro mode,
+produced the present text on 29 November 2026. A separate worker of the same
+model re-proved Theorem A from its statement before reading the earlier proof. The proofs, source
+attributions and explicit examples were also checked in targeted
+readings. These are same-model checks, not formal verification.
+Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max
+read every proof and every page, recomputed the two witness identities, and
+checked the statement cited from EGA III against the French edition of the
+EGA, FGA and SGA site <a href="https://kokunoyumeto.github.io/ega-fga-sga/" class="uri">https://kokunoyumeto.github.io/ega-fga-sga/</a>.</p>
+<p>Versions 1 and 2 of this work had the proof of Theorem A produced by
+GPT-6 Astra (OpenAI), ChatGPT Pro mode. On 23 November 2026 Claude
+Opus 5.5 (Anthropic), at effort high, checked that proof and wrote the text,
+the analytically irreducible corollary and the explicit examples of those
+versions; Claude Opus 5.5 (Anthropic), at effort max, checked the whole note
+again. Those checks are distinct from the present ones.
+No human has checked this paper. The permanent records are at
+<a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. Our text is dedicated to the public domain under
+CC0 1.0; cited works retain their authorship and rights.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-Bhargava1997"><span class="lab">[Bhargava, 1997]</span>Bhargava, M. (1997).
+P-orderings and polynomial functions on arbitrary subsets of
+Dedekind rings.
+<em>Journal für die reine und angewandte Mathematik</em>,
+490:101–127.</li><li id="bib-Elliott2010"><span class="lab">[Elliott, 2010]</span>Elliott, J. (2010).
+Birings and plethories of integer-valued polynomials.
+<em>Actes des Rencontres du CIRM</em>, 2(2):53–58.</li><li id="bib-Elliott2011Closure"><span class="lab">[Elliott, 2011a]</span>Elliott, J. (2011a).
+Integer-valued polynomial rings, <span><span class="math inline">\(t\)</span></span>-closure, and associated
+primes.
+<em>Communications in Algebra</em>, 39:4128–4147.
+Locators in the text refer to arXiv:1105.0142v1.</li><li id="bib-Elliott2011Bases"><span class="lab">[Elliott, 2011b]</span>Elliott, J. (2011b).
+Presentations and module bases of integer-valued polynomial rings.
+arXiv:1109.3921v1.</li><li id="bib-ElliottMO2013"><span class="lab">[Elliott, 2013]</span>Elliott, J. (2013).
+Polynomials mapping the twisted cubic power series ring to itself.
+MathOverflow question 75202, addition of 26 December 2013.</li><li id="bib-EGAIIIone"><span class="lab">[Grothendieck and Dieudonné, 1961]</span>Grothendieck, A. and Dieudonné, J. (1961).
+Éléments de géométrie algébrique. III:
+Étude cohomologique des faisceaux cohérents, première partie.
+<em>Publications Mathématiques de l’IHÉS</em>, 11:5–167.</li><li id="bib-Jiang2026"><span class="lab">[Jiang et al., 2026]</span>Jiang, J., Li, Y., Sun, Z., Wang, Y., Xiao, L., and Yu, J. (2026).
+On some open problems in commutative algebra resolved by Rethlas.
+arXiv:2605.25259v2.</li><li id="bib-Ma2026"><span class="lab">[Ma, 2026]</span>Ma, H. (2026).
+A counterexample to Problem 19 on integer-valued polynomial rings.
+arXiv:2604.05922v2.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors (2026).
+The Stacks Project.</li><li id="bib-Weibel2013"><span class="lab">[Weibel, 2013]</span>Weibel, C. A. (2013).
+<span><em>The K-book: An introduction to algebraic <span><span class="math inline">\(K\)</span></span>-theory</em></span>, volume
+145 of <em>Graduate Studies in Mathematics</em>.
+American Mathematical Society.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>
