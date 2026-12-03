@@ -18,6 +18,7 @@ Web edition, with every statement and its records: https://kokunoyumeto.github.i
 | Homotopy and categories | [homotopy-and-categories-workbench](https://github.com/KokunoYumeto/homotopy-and-categories-workbench) | Models for homotopy types, stacks, derivators, derived functors and homotopical algebra. |
 | Algebraic groups and representations | [algebraic-groups-and-representations-workbench](https://github.com/KokunoYumeto/algebraic-groups-and-representations-workbench) | Algebraic groups and Lie algebras, quadratic forms, lambda-rings, representation rings. |
 | Combinatorial geometry and topology | [combinatorial-geometry-and-topology-workbench](https://github.com/KokunoYumeto/combinatorial-geometry-and-topology-workbench) | Polyhedra and maps, arrangements, stratified spaces, tame topology, the geometry of forms. |
+| Number theory and combinatorics | [number-theory-and-combinatorics-workbench](https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench) | Perfect and Giuga numbers, sieves and prime factors, squarefree and b-free values, Euler products and their natural boundaries, and extremal combinatorics of set families. |
 
 Older workbenches on single problems keep their own addresses and their own numbering:
 
