@@ -112,6 +112,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0135](works/WB-0135.md) | [Natural boundaries for Euler products in residue classes, after Hashimoto, Banks and Alpöge](https://hexagonmath.org/2612.00259) | Number theory and combinatorics | deposited |
 | [WB-0136](works/WB-0136.md) | [Frankl's frequency inequality at positive tilt, after Gilmer and Sawin](https://hexagonmath.org/2612.00261) | Number theory and combinatorics | deposited |
 | [WB-0137](works/WB-0137.md) | [Size and counting bounds for Giuga-Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski](https://hexagonmath.org/2612.00263) | Number theory and combinatorics | deposited |
+| [WB-0138](works/WB-0138.md) | [A polynomial bound for the least prime factor of an odd perfect number with restricted exponents, after Fletcher, Nielsen, Ochem and Yamada](https://hexagonmath.org/2612.00265) | Number theory and combinatorics | deposited |
 
 ## The rules
 
