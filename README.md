@@ -119,6 +119,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0141](works/WB-0141.md) | [Étale reconstruction over Galois fixed fields, after Carlson, Haine, Wolf and Stix](https://hexagonmath.org/2612.00381) | K-theory and Galois groups | deposited |
 | [WB-0142](works/WB-0142.md) | [Lipschitz resolutions of definable families, after Kocel-Cynk, Pawłucki and Valette](https://hexagonmath.org/2612.00405) | Shapes and stratifications | deposited |
 | [WB-0143](works/WB-0143.md) | [Straightening definable families of concordances over a real closed field](https://hexagonmath.org/2612.00406) | Shapes and stratifications | deposited |
+| [WB-0144](works/WB-0144.md) | [Casson-Sullivan classes of concordances with a moving end, after Galvin](https://hexagonmath.org/2612.00407) | Shapes and stratifications | deposited |
 
 ## The rules
 
