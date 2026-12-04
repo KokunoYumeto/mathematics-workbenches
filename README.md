@@ -127,6 +127,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0149](works/WB-0149.md) | [The space of collars in Grothendieck's Additif, after Lashof and Armstrong](https://hexagonmath.org/2612.00413) | Shapes and stratifications | deposited |
 | [WB-0134](works/WB-0134.md) | [Abelian fourfolds with an automorphism of order three and the integral Hodge conjecture for one-cycles](https://hexagonmath.org/2612.00468) | Algebraic cycles and motives | deposited |
 | [WB-0083](works/WB-0083.md) | [Every finite Artin--Mazur height over prime fields, after Kawakami, Takamatsu and Yoshikawa](https://hexagonmath.org/2612.00470) | Algebraic cycles and motives | deposited |
+| [WB-0090](works/WB-0090.md) | [Grothendieck's convolution programme: coset gradings, torsion lifts, and sharp two-point concentration](https://hexagonmath.org/2612.00472) | Combinatorial geometry and topology | deposited |
 
 ## The rules
 
