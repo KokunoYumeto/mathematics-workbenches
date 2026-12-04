@@ -123,6 +123,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0145](works/WB-0145.md) | [Grothendieck's coarsest frontier partition with prescribed local conditions](https://hexagonmath.org/2612.00409) | Shapes and stratifications | deposited |
 | [WB-0146](works/WB-0146.md) | [A smooth Hurewicz fibration over the circle with one singular point, after Husch](https://hexagonmath.org/2612.00410) | Shapes and stratifications | deposited |
 | [WB-0147](works/WB-0147.md) | [Jenča's conjecture on interval orthogonality and Grothendieck's support lattices](https://hexagonmath.org/2612.00411) | Shapes and stratifications | deposited |
+| [WB-0148](works/WB-0148.md) | [Which diagrams of Grothendieck's tubes determine sheaves?](https://hexagonmath.org/2612.00412) | Shapes and stratifications | deposited |
 
 ## The rules
 
