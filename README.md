@@ -120,6 +120,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0142](works/WB-0142.md) | [Lipschitz resolutions of definable families, after Kocel-Cynk, Pawłucki and Valette](https://hexagonmath.org/2612.00405) | Shapes and stratifications | deposited |
 | [WB-0143](works/WB-0143.md) | [Straightening definable families of concordances over a real closed field](https://hexagonmath.org/2612.00406) | Shapes and stratifications | deposited |
 | [WB-0144](works/WB-0144.md) | [Casson-Sullivan classes of concordances with a moving end, after Galvin](https://hexagonmath.org/2612.00407) | Shapes and stratifications | deposited |
+| [WB-0145](works/WB-0145.md) | [Grothendieck's coarsest frontier partition with prescribed local conditions](https://hexagonmath.org/2612.00409) | Shapes and stratifications | deposited |
 
 ## The rules
 
