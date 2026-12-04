@@ -114,6 +114,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0137](works/WB-0137.md) | [Size and counting bounds for Giuga-Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski](https://hexagonmath.org/2612.00263) | Number theory and combinatorics | deposited |
 | [WB-0138](works/WB-0138.md) | [A polynomial bound for the least prime factor of an odd perfect number with restricted exponents, after Fletcher, Nielsen, Ochem and Yamada](https://hexagonmath.org/2612.00265) | Number theory and combinatorics | deposited |
 | [WB-0139](works/WB-0139.md) | [The zeros at small negative heat time, after Montgomery, Taylor and Dobner](https://hexagonmath.org/2612.00378) | Zeta and L-functions | deposited |
+| [WB-0140](works/WB-0140.md) | [Odd torsion on Raynaud's theta divisor of a genus-two curve, after Ozman and Pries](https://hexagonmath.org/2612.00380) | K-theory and Galois groups | deposited |
 
 ## The rules
 
