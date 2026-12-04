@@ -118,6 +118,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0140](works/WB-0140.md) | [Odd torsion on Raynaud's theta divisor of a genus-two curve, after Ozman and Pries](https://hexagonmath.org/2612.00380) | K-theory and Galois groups | deposited |
 | [WB-0141](works/WB-0141.md) | [Étale reconstruction over Galois fixed fields, after Carlson, Haine, Wolf and Stix](https://hexagonmath.org/2612.00381) | K-theory and Galois groups | deposited |
 | [WB-0142](works/WB-0142.md) | [Lipschitz resolutions of definable families, after Kocel-Cynk, Pawłucki and Valette](https://hexagonmath.org/2612.00405) | Shapes and stratifications | deposited |
+| [WB-0143](works/WB-0143.md) | [Straightening definable families of concordances over a real closed field](https://hexagonmath.org/2612.00406) | Shapes and stratifications | deposited |
 
 ## The rules
 
