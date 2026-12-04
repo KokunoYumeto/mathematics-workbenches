@@ -87,7 +87,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0098](works/WB-0098.md) | [Counterexamples and integral models for Grothendieck's regular-polyhedron axioms](https://hexagonmath.org/2612.00011) | Combinatorial geometry and topology | deposited |
 | [WB-0100](works/WB-0100.md) | [Integral and rational cohomology of Grothendieck's weak-formal site](https://hexagonmath.org/2612.00012) | Schemes and moduli | deposited |
 | [WB-0097](works/WB-0097.md) | [Grothendieck's question on integral motives and archimedean places](https://hexagonmath.org/2612.00013) | Algebraic cycles and motives | deposited |
-| [WB-0069](works/WB-0069.md) | [Empty exceptional sets for points and sections over finite fields, after Grothendieck, Saïdi and Tamagawa](https://hexagonmath.org/2612.00014) | K-theory and Galois groups | deposited |
+| [WB-0069](works/WB-0069.md) | [Counting exceptional points of hyperbolic curves over finite fields, after Grothendieck, Saïdi and Tamagawa](https://hexagonmath.org/2612.00014) | K-theory and Galois groups | deposited |
 | [WB-0075](works/WB-0075.md) | [Birational invariance and stabilization of Picard schemes, after Grothendieck](https://hexagonmath.org/2612.00016) | Schemes and moduli | deposited |
 | [WB-0076](works/WB-0076.md) | [Counterexamples to integral weak Lefschetz in Grothendieck's Cristaux, after Raynaud and Mukai](https://hexagonmath.org/2612.00022) | Schemes and moduli | deposited |
 | [WB-0074](works/WB-0074.md) | [Grothendieck's two Lubin-Tate lattices and their elementary divisors](https://hexagonmath.org/2612.00023) | Schemes and moduli | deposited |
