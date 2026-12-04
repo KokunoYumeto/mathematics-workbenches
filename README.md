@@ -19,6 +19,7 @@ Web edition, with every statement and its records: https://kokunoyumeto.github.i
 | Algebraic groups and representations | [algebraic-groups-and-representations-workbench](https://github.com/KokunoYumeto/algebraic-groups-and-representations-workbench) | Algebraic groups and Lie algebras, quadratic forms, lambda-rings, representation rings. |
 | Combinatorial geometry and topology | [combinatorial-geometry-and-topology-workbench](https://github.com/KokunoYumeto/combinatorial-geometry-and-topology-workbench) | Polyhedra and maps, arrangements, stratified spaces, tame topology, the geometry of forms. |
 | Number theory and combinatorics | [number-theory-and-combinatorics-workbench](https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench) | Perfect and Giuga numbers, sieves and prime factors, squarefree and b-free values, Euler products and their natural boundaries, and extremal combinatorics of set families. |
+| Shapes and stratifications | [shapes-and-stratifications-workbench](https://github.com/KokunoYumeto/shapes-and-stratifications-workbench) | Stratified spaces and tame topology after Grothendieck's notes: definable families and their Lipschitz resolutions, concordances over real closed fields and Casson-Sullivan classes, collars, frontier partitions, singular fibres, tubes and support lattices. |
 
 Older workbenches on single problems keep their own addresses and their own numbering:
 
