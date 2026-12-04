@@ -42,7 +42,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0006](works/WB-0006.md) | [The question of Anderson and Ihara on the pro-p Galois action on the projective line minus three points, at every prime satisfying Vandiver's conjecture](https://hexagonmath.org/2611.00939) | K-theory and Galois groups | deposited |
 | [WB-0007](works/WB-0007.md) | [Relation (IV) of Nakamura and Schneps holds on the profinite Grothendieck-Teichmüller group, with an application to the two elliptic points of the modular curve](https://hexagonmath.org/2611.00940) | K-theory and Galois groups | deposited |
 | [WB-0008](works/WB-0008.md) | [Spectrum, semimodules and projectives of the inverse semiring R_0 of Faul, Goswami, Joubert and Manuell](https://hexagonmath.org/2611.00993) | Schemes and moduli | deposited |
-| [WB-0009](works/WB-0009.md) | [A finite arithmetic test for simplicity of the Riemann zeros, after Suzuki](https://hexagonmath.org/2611.00996) | Zeta and L-functions | deposited |
+| [WB-0009](works/WB-0009.md) | [Finite tests for the simplicity of the Riemann zeros, after Suzuki and Montgomery–Taylor](https://hexagonmath.org/2611.00996) | Zeta and L-functions | deposited |
 | [WB-0010](works/WB-0010.md) | [The profinite Grothendieck-Teichmüller monoid is a group, on a question of Lochak and Schneps](https://hexagonmath.org/2611.01024) | K-theory and Galois groups | deposited |
 | [WB-0011](works/WB-0011.md) | [Exact, total and filtered small categories](https://hexagonmath.org/2611.01026) | Homotopy and categories | deposited |
 | [WB-0012](works/WB-0012.md) | [Exactness of colimits and amenability are independent for categories of finite substructures](https://hexagonmath.org/2611.01041) | Homotopy and categories | deposited |
