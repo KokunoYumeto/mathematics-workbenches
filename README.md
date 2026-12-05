@@ -131,6 +131,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0095](works/WB-0095.md) | [Contact enumeration in alternating arrangements: Boolean intervals and Grothendieck's relative-position surfaces](https://hexagonmath.org/2612.00475) | Combinatorial geometry and topology | deposited |
 | [WB-0150](works/WB-0150.md) | [Gui's equivariant log-concavity conjecture for coinvariant algebras in a growing stable range](https://hexagonmath.org/2612.00476) | Geometric complexity theory | deposited |
 | [WB-0086](works/WB-0086.md) | [Grothendieck's finite cartographic sets: normalized cells, recognition, and isotopy](https://hexagonmath.org/2612.00478) | Combinatorial geometry and topology | deposited |
+| [WB-0113](works/WB-0113.md) | [Multiplicity gaps and degree bounds in Mulmuley and Sohoni's permanent-determinant program](https://hexagonmath.org/2612.00479) | Geometric complexity theory | deposited |
 
 ## The rules
 
