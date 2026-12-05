@@ -85,7 +85,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0051](works/WB-0051.md) | [The radius domain and geodesic-gluing image in Grothendieck's conformal surgery](https://hexagonmath.org/2612.00008) | Combinatorial geometry and topology | deposited |
 | [WB-0052](works/WB-0052.md) | [Noncongruence towers of simultaneous triangulations, after Grothendieck](https://hexagonmath.org/2612.00009) | Combinatorial geometry and topology | deposited |
 | [WB-0093](works/WB-0093.md) | [Quadratic quotients separating the profinite Grothendieck--Teichmüller group from its gentle version, on Guillot's question, after Ihara](https://hexagonmath.org/2612.00010) | K-theory and Galois groups | deposited |
-| [WB-0098](works/WB-0098.md) | [Counterexamples and integral models for Grothendieck's regular-polyhedron axioms](https://hexagonmath.org/2612.00011) | Combinatorial geometry and topology | deposited |
+| [WB-0098](works/WB-0098.md) | [Grothendieck's regular affine figures over rings: faithful parameters and supporting subspaces](https://hexagonmath.org/2612.00011) | Combinatorial geometry and topology | deposited |
 | [WB-0100](works/WB-0100.md) | [Integral and rational cohomology of Grothendieck's weak-formal site](https://hexagonmath.org/2612.00012) | Schemes and moduli | deposited |
 | [WB-0097](works/WB-0097.md) | [Grothendieck's question on integral motives and archimedean places](https://hexagonmath.org/2612.00013) | Algebraic cycles and motives | deposited |
 | [WB-0069](works/WB-0069.md) | [Counting exceptional points of hyperbolic curves over finite fields, after Grothendieck, Saïdi and Tamagawa](https://hexagonmath.org/2612.00014) | K-theory and Galois groups | deposited |
