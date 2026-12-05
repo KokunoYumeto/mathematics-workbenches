@@ -62,7 +62,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0026](works/WB-0026.md) | [Full Frobenius monodromy of theta curves, after Grothendieck and Mumford](https://hexagonmath.org/2611.01461) | Schemes and moduli | deposited |
 | [WB-0027](works/WB-0027.md) | [Nonopen flat and formally smooth loci, after Hochster and Grothendieck](https://hexagonmath.org/2611.01469) | Schemes and moduli | deposited |
 | [WB-0028](works/WB-0028.md) | [Restoring Grothendieck's lifting theorem for formally smooth topological algebras, after Deligne](https://hexagonmath.org/2611.01471) | Schemes and moduli | deposited |
-| [WB-0029](works/WB-0029.md) | [Pro-Tor comparison and algebraic residue-field lifting, after Deligne](https://hexagonmath.org/2611.01474) | Schemes and moduli | deposited |
+| [WB-0029](works/WB-0029.md) | [Grothendieck's infinitesimal lifting theorem and the local algebra of Deligne's letter of 1966](https://hexagonmath.org/2611.01474) | Schemes and moduli | deposited |
 | [WB-0030](works/WB-0030.md) | [The torsion obstruction in Grothendieck's local Hurewicz question, after Hamm and Lê](https://hexagonmath.org/2611.01476) | Schemes and moduli | deposited |
 | [WB-0031](works/WB-0031.md) | [Formal smoothness of power-series rings, after Grothendieck](https://hexagonmath.org/2611.01477) | Schemes and moduli | deposited |
 | [WB-0032](works/WB-0032.md) | [Flatness and torsor descent in Grothendieck's quotient questions](https://hexagonmath.org/2611.01478) | Schemes and moduli | deposited |
