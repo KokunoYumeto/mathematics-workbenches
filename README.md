@@ -79,7 +79,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0043](works/WB-0043.md) | [Grothendieck's strong transcendence prediction: a dimension formula and elliptic counterexamples](https://hexagonmath.org/2612.00002) | Algebraic cycles and motives | deposited |
 | [WB-0044](works/WB-0044.md) | [Integral autoduality for Murre's incidence correspondence: a characteristic-five obstruction](https://hexagonmath.org/2612.00003) | Algebraic cycles and motives | deposited |
 | [WB-0045](works/WB-0045.md) | [The divisor Tate conjecture on simply connected surfaces, after Yuan](https://hexagonmath.org/2612.00004) | Algebraic cycles and motives | deposited |
-| [WB-0046](works/WB-0046.md) | [Grothendieck's conformal surgery: finite cap data and the sewing domain](https://hexagonmath.org/2612.00005) | Combinatorial geometry and topology | deposited |
+| [WB-0046](works/WB-0046.md) | [Grothendieck's conformal surgery: finite cap data and one cut of a four-punctured sphere](https://hexagonmath.org/2612.00005) | Combinatorial geometry and topology | deposited |
 | [WB-0048](works/WB-0048.md) | [Grothendieck's elementary operations: continuum index and the tetrahedral action](https://hexagonmath.org/2612.00006) | Combinatorial geometry and topology | deposited |
 | [WB-0050](works/WB-0050.md) | [Grothendieck's collar question: hyperbolic metrics need not increase](https://hexagonmath.org/2612.00007) | Combinatorial geometry and topology | deposited |
 | [WB-0051](works/WB-0051.md) | [The radius domain and geodesic-gluing image in Grothendieck's conformal surgery](https://hexagonmath.org/2612.00008) | Combinatorial geometry and topology | deposited |
@@ -134,7 +134,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0113](works/WB-0113.md) | [Multiplicity gaps and degree bounds in Mulmuley and Sohoni's permanent-determinant program](https://hexagonmath.org/2612.00479) | Geometric complexity theory | deposited |
 | [WB-0085](works/WB-0085.md) | [Grothendieck's reconstruction from basis triangles: the additive envelope and all its symmetries](https://hexagonmath.org/2612.00481) | Combinatorial geometry and topology | deposited |
 | [WB-0111](works/WB-0111.md) | [Grothendieck's linearization conjecture for weak test categories](https://hexagonmath.org/2612.00482) | Homotopy and categories | deposited |
-| [WB-0151](works/WB-0151.md) | [A lower bound for the Weil form on the conditioned space of Andrews, Connes and La Gatta](https://hexagonmath.org/2612.00505) | Zeta and L-functions | deposited |
+| [WB-0151](works/WB-0151.md) | [A lower bound for the Weil form on the conditioned space of Andrews, Connes and La Gatta](https://hexagonmath.org/2612.00483) | Zeta and L-functions | deposited |
 | [WB-0129](works/WB-0129.md) | [Grothendieck's finiteness questions on fundamental groups](https://hexagonmath.org/2611.01072) | Schemes and moduli | deposited |
 | [WB-0152](works/WB-0152.md) | [Prime fibres in the abelian covers of Connes and Consani](https://hexagonmath.org/2612.00489) | Zeta and L-functions | deposited |
 
