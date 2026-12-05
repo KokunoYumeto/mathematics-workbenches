@@ -134,7 +134,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0113](works/WB-0113.md) | [Multiplicity gaps and degree bounds in Mulmuley and Sohoni's permanent-determinant program](https://hexagonmath.org/2612.00479) | Geometric complexity theory | deposited |
 | [WB-0085](works/WB-0085.md) | [Grothendieck's reconstruction from basis triangles: the additive envelope and all its symmetries](https://hexagonmath.org/2612.00481) | Combinatorial geometry and topology | deposited |
 | [WB-0111](works/WB-0111.md) | [Grothendieck's linearization conjecture for weak test categories](https://hexagonmath.org/2612.00482) | Homotopy and categories | deposited |
-| [WB-0151](works/WB-0151.md) | [A lower bound for the Weil form on the conditioned space of Andrews, Connes and La Gatta](https://hexagonmath.org/2612.00483) | Zeta and L-functions | deposited |
+| [WB-0151](works/WB-0151.md) | [A lower bound for the Weil form on the conditioned space of Andrews, Connes and La Gatta](https://hexagonmath.org/2612.00505) | Zeta and L-functions | deposited |
 | [WB-0129](works/WB-0129.md) | [Grothendieck's finiteness questions on fundamental groups](https://hexagonmath.org/2611.01072) | Schemes and moduli | deposited |
 | [WB-0152](works/WB-0152.md) | [Prime fibres in the abelian covers of Connes and Consani](https://hexagonmath.org/2612.00489) | Zeta and L-functions | deposited |
 
