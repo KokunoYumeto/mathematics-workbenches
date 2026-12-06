@@ -66,7 +66,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0030](works/WB-0030.md) | [The torsion obstruction in Grothendieck's local Hurewicz question, after Hamm and Lê](https://hexagonmath.org/2611.01476) | Schemes and moduli | deposited |
 | [WB-0031](works/WB-0031.md) | [Formal smoothness of power-series rings, after Grothendieck](https://hexagonmath.org/2611.01477) | Schemes and moduli | deposited |
 | [WB-0032](works/WB-0032.md) | [Flatness and torsor descent in Grothendieck's quotient questions](https://hexagonmath.org/2611.01478) | Schemes and moduli | deposited |
-| [WB-0033](works/WB-0033.md) | [Regular immersions and filtered regularity, after Grothendieck and Berthelot](https://hexagonmath.org/2611.01482) | Schemes and moduli | deposited |
+| [WB-0033](works/WB-0033.md) | [Reverse transitivity fails for Koszul-regular immersions, and graded Koszul regularity lifts along complete filtrations but not separated ones](https://hexagonmath.org/2611.01482) | Schemes and moduli | deposited |
 | [WB-0034](works/WB-0034.md) | [Finite order for algebraic natural modules over an arbitrary base, after Cliff](https://hexagonmath.org/2611.01483) | Schemes and moduli | deposited |
 | [WB-0035](works/WB-0035.md) | [Flatness of graded algebras and Deligne's formal-projectivity criterion](https://hexagonmath.org/2611.01484) | Schemes and moduli | deposited |
 | [WB-0036](works/WB-0036.md) | [Cohen lifting for Noetherian adic algebras, after Grothendieck](https://hexagonmath.org/2611.01485) | Schemes and moduli | deposited |
@@ -102,7 +102,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0123](works/WB-0123.md) | [Connes's cutoff trace formula over the rationals](https://hexagonmath.org/2612.00153) | Zeta and L-functions | deposited |
 | [WB-0131](works/WB-0131.md) | [Connes's cutoff trace formula over number fields](https://hexagonmath.org/2612.00155) | Zeta and L-functions | deposited |
 | [WB-0117](works/WB-0117.md) | [Boundary K-theory of semilocal adele spaces, after Connes and Consani](https://hexagonmath.org/2612.00157) | K-theory and Galois groups | deposited |
-| [WB-0132](works/WB-0132.md) | [The cohomological dimension of small affine opens can exceed that of the function field](https://hexagonmath.org/2612.00160) | Schemes and moduli | deposited |
+| [WB-0132](works/WB-0132.md) | [Grothendieck's conjectures on the cohomological dimension of affine schemes](https://hexagonmath.org/2612.00160) | Schemes and moduli | deposited |
 | [WB-0133](works/WB-0133.md) | [The algebraic reduction and the automorphisms of a complex six-sphere](https://hexagonmath.org/2612.00161) | Schemes and moduli | deposited |
 | [WB-0128](works/WB-0128.md) | [Stable bundles of small discriminant and the fundamental group of a surface](https://hexagonmath.org/2612.00162) | Schemes and moduli | deposited |
 | [WB-0130](works/WB-0130.md) | [Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in SGA 7, Exposé IX)](https://hexagonmath.org/2612.00257) | Schemes and moduli | deposited |
