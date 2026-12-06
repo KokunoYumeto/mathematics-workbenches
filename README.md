@@ -45,7 +45,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0008](works/WB-0008.md) | [Spectrum, semimodules and projectives of the inverse semiring R_0 of Faul, Goswami, Joubert and Manuell](https://hexagonmath.org/2611.00993) | Schemes and moduli | deposited |
 | [WB-0009](works/WB-0009.md) | [Finite tests for the simplicity of the Riemann zeros, after Suzuki and Montgomery–Taylor](https://hexagonmath.org/2611.00996) | Zeta and L-functions | deposited |
 | [WB-0010](works/WB-0010.md) | [The profinite Grothendieck-Teichmüller monoid is a group, on a question of Lochak and Schneps](https://hexagonmath.org/2611.01024) | K-theory and Galois groups | deposited |
-| [WB-0011](works/WB-0011.md) | [Exact, total and filtered small categories](https://hexagonmath.org/2611.01026) | Homotopy and categories | deposited |
+| [WB-0011](works/WB-0011.md) | [Totally aspherical small categories need not be filtered or have exact colimits](https://hexagonmath.org/2611.01026) | Homotopy and categories | deposited |
 | [WB-0012](works/WB-0012.md) | [Exactness of colimits and amenability are independent for categories of finite substructures](https://hexagonmath.org/2611.01041) | Homotopy and categories | deposited |
 | [WB-0013](works/WB-0013.md) | [Classifying spaces of finite monoids with bounded homology](https://hexagonmath.org/2611.01042) | Homotopy and categories | deposited |
 | [WB-0014](works/WB-0014.md) | [The first L²-Betti number of aspherical manifolds and Poincaré duality groups of dimension at least three](https://hexagonmath.org/2611.01043) | Homotopy and categories | deposited |
