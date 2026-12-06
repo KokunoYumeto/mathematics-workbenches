@@ -74,7 +74,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0038](works/WB-0038.md) | [Lidskii's trace formula in Grothendieck's notes and the Fuglede–Kadison determinant](https://hexagonmath.org/2611.01497) | Schemes and moduli | deposited |
 | [WB-0039](works/WB-0039.md) | [Riemann's xi function as a Fredholm determinant: positive operators, arithmetic kernels and Alpöge's period identities](https://hexagonmath.org/2611.01498) | Schemes and moduli | deposited |
 | [WB-0040](works/WB-0040.md) | [Discriminants of projective hypersurfaces and plane cubics, after Demazure and Mordant](https://hexagonmath.org/2611.01499) | Schemes and moduli | deposited |
-| [WB-0041](works/WB-0041.md) | [Alpöge's period identities and Grothendieck's trace formula](https://hexagonmath.org/2611.01500) | Schemes and moduli | deposited |
+| [WB-0041](works/WB-0041.md) | [Alpöge's period identities and Grothendieck's trace formula (now part of hexagon:2611.01498)](https://hexagonmath.org/2611.01500) | Schemes and moduli | deposited |
 | [WB-0042](works/WB-0042.md) | [A reduced counterexample to Grothendieck's full-faithfulness question for Dieudonné crystals](https://hexagonmath.org/2611.01501) | Schemes and moduli | deposited |
 | [WB-0043](works/WB-0043.md) | [Grothendieck's strong transcendence prediction: a dimension formula and elliptic counterexamples](https://hexagonmath.org/2612.00002) | Algebraic cycles and motives | deposited |
 | [WB-0044](works/WB-0044.md) | [Integral autoduality for Murre's incidence correspondence: a characteristic-five obstruction](https://hexagonmath.org/2612.00003) | Algebraic cycles and motives | deposited |
