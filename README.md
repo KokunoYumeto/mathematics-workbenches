@@ -136,9 +136,9 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0111](works/WB-0111.md) | [Grothendieck's linearization conjecture for weak test categories](https://hexagonmath.org/2612.00482) | Homotopy and categories | deposited |
 | [WB-0151](works/WB-0151.md) | [A lower bound for the Weil form on the conditioned space of Andrews, Connes and La Gatta](https://hexagonmath.org/2612.00483) | Zeta and L-functions | deposited |
 | [WB-0152](works/WB-0152.md) | [Prime fibres in the abelian covers of Connes and Consani](https://hexagonmath.org/2612.00489) | Zeta and L-functions | deposited |
-| [WB-0153](works/WB-0153.md) | [Prescribed denominators in the Erdős–Straus equation](https://hexagonmath.org/2612.00536) | Number theory and combinatorics | deposited |
 | [WB-0155](works/WB-0155.md) | [Rational Frobenius lifts: Hodge numbers, Galois images and Brauer periods](https://hexagonmath.org/2612.00542) | Algebraic cycles and motives | deposited |
 | [WB-0129](works/WB-0129.md) | [Fundamental groups of punctured spectra of complete local rings are topologically finitely generated](https://hexagonmath.org/2611.01072) | Schemes and moduli | deposited |
+| [WB-0153](works/WB-0153.md) | [For every shift c, the Erdős–Straus denominator (p+c)/4 fails for ≍ X/(log X)^{3/2} primes](https://hexagonmath.org/2612.00589) | Number theory and combinatorics | deposited |
 
 ## The rules
 
