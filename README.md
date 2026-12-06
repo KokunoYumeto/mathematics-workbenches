@@ -82,7 +82,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0046](works/WB-0046.md) | [Grothendieck's conformal surgery: finite cap data and one cut of a four-punctured sphere](https://hexagonmath.org/2612.00005) | Combinatorial geometry and topology | deposited |
 | [WB-0048](works/WB-0048.md) | [Grothendieck's elementary operations: continuum index and the tetrahedral action](https://hexagonmath.org/2612.00006) | Combinatorial geometry and topology | deposited |
 | [WB-0050](works/WB-0050.md) | [Grothendieck's collar question: hyperbolic metrics need not increase](https://hexagonmath.org/2612.00007) | Combinatorial geometry and topology | deposited |
-| [WB-0051](works/WB-0051.md) | [The radius domain and geodesic-gluing image in Grothendieck's conformal surgery](https://hexagonmath.org/2612.00008) | Combinatorial geometry and topology | deposited |
+| [WB-0051](works/WB-0051.md) | [Canonical caps are determined by their conformal radii, which fill the strict support domain](https://hexagonmath.org/2612.00008) | Combinatorial geometry and topology | deposited |
 | [WB-0052](works/WB-0052.md) | [Noncongruence towers of simultaneous triangulations, after Grothendieck](https://hexagonmath.org/2612.00009) | Combinatorial geometry and topology | deposited |
 | [WB-0093](works/WB-0093.md) | [Quadratic quotients separating the profinite Grothendieck--Teichmüller group from its gentle version, on Guillot's question, after Ihara](https://hexagonmath.org/2612.00010) | K-theory and Galois groups | deposited |
 | [WB-0098](works/WB-0098.md) | [Grothendieck's regular affine figures over rings: faithful parameters and supporting subspaces](https://hexagonmath.org/2612.00011) | Combinatorial geometry and topology | deposited |
