@@ -137,6 +137,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0151](works/WB-0151.md) | [A lower bound for the Weil form on the conditioned space of Andrews, Connes and La Gatta](https://hexagonmath.org/2612.00483) | Zeta and L-functions | deposited |
 | [WB-0129](works/WB-0129.md) | [Grothendieck's finiteness questions on fundamental groups](https://hexagonmath.org/2611.01072) | Schemes and moduli | deposited |
 | [WB-0152](works/WB-0152.md) | [Prime fibres in the abelian covers of Connes and Consani](https://hexagonmath.org/2612.00489) | Zeta and L-functions | deposited |
+| [WB-0153](works/WB-0153.md) | [Prescribed denominators in the Erdős–Straus equation](https://hexagonmath.org/2612.00536) | Number theory and combinatorics | deposited |
 
 ## The rules
 
