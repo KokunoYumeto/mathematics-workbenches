@@ -122,7 +122,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0144](works/WB-0144.md) | [Casson-Sullivan classes of concordances with a moving end, after Galvin](https://hexagonmath.org/2612.00407) | Shapes and stratifications | deposited |
 | [WB-0145](works/WB-0145.md) | [Every finite family of definable sets has a unique coarsest frontier partition with prescribed local conditions](https://hexagonmath.org/2612.00409) | Shapes and stratifications | deposited |
 | [WB-0146](works/WB-0146.md) | [A smooth Hurewicz fibration over the circle with one singular point, after Husch](https://hexagonmath.org/2612.00410) | Shapes and stratifications | deposited |
-| [WB-0147](works/WB-0147.md) | [Jenča's conjecture on interval orthogonality and Grothendieck's support lattices](https://hexagonmath.org/2612.00411) | Shapes and stratifications | deposited |
+| [WB-0147](works/WB-0147.md) | [A bounded nonlattice can have orthomodular interval logic, as Jenča conjectured](https://hexagonmath.org/2612.00411) | Shapes and stratifications | deposited |
 | [WB-0148](works/WB-0148.md) | [Diagrams of open sets recover n-truncated sheaves exactly when their membership nerves are (n+1)-connected](https://hexagonmath.org/2612.00412) | Shapes and stratifications | deposited |
 | [WB-0149](works/WB-0149.md) | [The space of collars in Grothendieck's Additif, after Lashof and Armstrong](https://hexagonmath.org/2612.00413) | Shapes and stratifications | deposited |
 | [WB-0134](works/WB-0134.md) | [Abelian fourfolds with an automorphism of order three and the integral Hodge conjecture for one-cycles](https://hexagonmath.org/2612.00468) | Algebraic cycles and motives | deposited |
