@@ -123,7 +123,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0145](works/WB-0145.md) | [Grothendieck's coarsest frontier partition with prescribed local conditions](https://hexagonmath.org/2612.00409) | Shapes and stratifications | deposited |
 | [WB-0146](works/WB-0146.md) | [A smooth Hurewicz fibration over the circle with one singular point, after Husch](https://hexagonmath.org/2612.00410) | Shapes and stratifications | deposited |
 | [WB-0147](works/WB-0147.md) | [Jenča's conjecture on interval orthogonality and Grothendieck's support lattices](https://hexagonmath.org/2612.00411) | Shapes and stratifications | deposited |
-| [WB-0148](works/WB-0148.md) | [Which diagrams of Grothendieck's tubes determine sheaves?](https://hexagonmath.org/2612.00412) | Shapes and stratifications | deposited |
+| [WB-0148](works/WB-0148.md) | [Diagrams of open sets recover n-truncated sheaves exactly when their membership nerves are (n+1)-connected](https://hexagonmath.org/2612.00412) | Shapes and stratifications | deposited |
 | [WB-0149](works/WB-0149.md) | [The space of collars in Grothendieck's Additif, after Lashof and Armstrong](https://hexagonmath.org/2612.00413) | Shapes and stratifications | deposited |
 | [WB-0134](works/WB-0134.md) | [Abelian fourfolds with an automorphism of order three and the integral Hodge conjecture for one-cycles](https://hexagonmath.org/2612.00468) | Algebraic cycles and motives | deposited |
 | [WB-0083](works/WB-0083.md) | [Every finite Artin--Mazur height over prime fields, after Kawakami, Takamatsu and Yoshikawa](https://hexagonmath.org/2612.00470) | Algebraic cycles and motives | deposited |
