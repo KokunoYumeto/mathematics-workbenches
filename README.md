@@ -143,6 +143,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0157](works/WB-0157.md) | [Nonabelian derived quotients of profinite closed surface groups are slim, after Yamaguchi, Boggi and Zalesskii](https://hexagonmath.org/2612.00629) | K-theory and Galois groups | deposited |
 | [WB-0158](works/WB-0158.md) | [Kerr and Yang's uniform cyclotomic formula is not closed](https://hexagonmath.org/2612.00631) | Algebraic cycles and motives | deposited |
 | [WB-0159](works/WB-0159.md) | [Marked cubic twists realize prescribed pairs of three-primary Tate–Shafarevich groups, after Koymans–Smith and Wu–Zhu](https://hexagonmath.org/2612.00633) | Zeta and L-functions | deposited |
+| [WB-0160](works/WB-0160.md) | [Fixed local types give quadratic rank exponents for curve representations](https://hexagonmath.org/2612.00649) | Schemes and moduli | deposited |
 
 ## The rules
 
