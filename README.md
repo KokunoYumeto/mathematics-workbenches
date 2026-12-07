@@ -139,6 +139,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0155](works/WB-0155.md) | [Rational Frobenius lifts: Hodge numbers, Galois images and Brauer periods](https://hexagonmath.org/2612.00542) | Algebraic cycles and motives | deposited |
 | [WB-0129](works/WB-0129.md) | [Fundamental groups of punctured spectra of complete local rings are topologically finitely generated](https://hexagonmath.org/2611.01072) | Schemes and moduli | deposited |
 | [WB-0153](works/WB-0153.md) | [For every shift c, the Erdős–Straus denominator (p+c)/4 fails for ≍ X/(log X)^{3/2} primes](https://hexagonmath.org/2612.00589) | Number theory and combinatorics | deposited |
+| [WB-0156](works/WB-0156.md) | [All equality cases in sharp L¹ stability on the circle and interval](https://hexagonmath.org/2612.00627) | Number theory and combinatorics | deposited |
 
 ## The rules
 
