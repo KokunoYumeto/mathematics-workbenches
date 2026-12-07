@@ -145,6 +145,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0159](works/WB-0159.md) | [Marked cubic twists realize prescribed pairs of three-primary Tate–Shafarevich groups, after Koymans–Smith and Wu–Zhu](https://hexagonmath.org/2612.00633) | Zeta and L-functions | deposited |
 | [WB-0160](works/WB-0160.md) | [Fixed local types give quadratic rank exponents for curve representations](https://hexagonmath.org/2612.00649) | Schemes and moduli | deposited |
 | [WB-0161](works/WB-0161.md) | [Grothendieck's cohomological test for Albanese equivalence fails on rational sixfolds](https://hexagonmath.org/2612.00654) | Algebraic cycles and motives | deposited |
+| [WB-0162](works/WB-0162.md) | [Supersingular abelian varieties of dimension at least four are Albanese varieties of nonliftable surfaces](https://hexagonmath.org/2612.00655) | Algebraic cycles and motives | deposited |
 
 ## The rules
 
