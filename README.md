@@ -147,6 +147,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0161](works/WB-0161.md) | [Grothendieck's cohomological test for Albanese equivalence fails on rational sixfolds](https://hexagonmath.org/2612.00654) | Algebraic cycles and motives | deposited |
 | [WB-0162](works/WB-0162.md) | [Supersingular abelian varieties of dimension at least four are Albanese varieties of nonliftable surfaces](https://hexagonmath.org/2612.00655) | Algebraic cycles and motives | deposited |
 | [WB-0163](works/WB-0163.md) | [Exactly 57 Fricke twists of $X_0(17)$ with $|D|\le2000$ fail the Hasse principle](https://hexagonmath.org/2612.00656) | Zeta and L-functions | deposited |
+| [WB-0164](works/WB-0164.md) | [Rational-distance sets lie in hypersurfaces of bounded degree](https://hexagonmath.org/2612.00825) | Number theory and combinatorics | deposited |
 
 ## The rules
 
