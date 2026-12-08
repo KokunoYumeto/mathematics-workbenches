@@ -20,6 +20,7 @@ Web edition, with every statement and its records: https://kokunoyumeto.github.i
 | Combinatorial geometry and topology | [combinatorial-geometry-and-topology-workbench](https://github.com/KokunoYumeto/combinatorial-geometry-and-topology-workbench) | Polyhedra and maps, arrangements, stratified spaces, tame topology, the geometry of forms. |
 | Number theory and combinatorics | [number-theory-and-combinatorics-workbench](https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench) | Perfect and Giuga numbers, sieves and prime factors, squarefree and b-free values, Euler products and their natural boundaries, and extremal combinatorics of set families. |
 | Shapes and stratifications | [shapes-and-stratifications-workbench](https://github.com/KokunoYumeto/shapes-and-stratifications-workbench) | Stratified spaces and tame topology after Grothendieck's notes: definable families and their Lipschitz resolutions, concordances over real closed fields and Casson-Sullivan classes, collars, frontier partitions, singular fibres, tubes and support lattices. |
+| Resolution of singularities | [resolution-of-singularities-workbench](https://github.com/KokunoYumeto/resolution-of-singularities-workbench) | Resolution of singularities, local uniformization, weak factorization and semistable reduction in every characteristic: the anonymous Lean proof posted on 6 December 2026, its expositions, and human-readable proofs of the steps they leave to the Lean. |
 
 Older workbenches on single problems keep their own addresses and their own numbering:
 
@@ -148,6 +149,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0162](works/WB-0162.md) | [Supersingular abelian varieties of dimension at least four are Albanese varieties of nonliftable surfaces](https://hexagonmath.org/2612.00655) | Algebraic cycles and motives | deposited |
 | [WB-0163](works/WB-0163.md) | [Exactly 57 Fricke twists of $X_0(17)$ with $|D|\le2000$ fail the Hasse principle](https://hexagonmath.org/2612.00656) | Zeta and L-functions | deposited |
 | [WB-0164](works/WB-0164.md) | [Rational-distance sets lie in hypersurfaces of bounded degree](https://hexagonmath.org/2612.00825) | Number theory and combinatorics | deposited |
+| [WB-0165](works/WB-0165.md) | Resolution of singularities in positive and mixed characteristic, after an anonymous Lean proof: the steps its expositions leave to the Lean, and human proofs of some of them | Resolution of singularities | note; human proof in progress |
 
 ## The rules
 
