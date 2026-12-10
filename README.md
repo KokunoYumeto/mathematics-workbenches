@@ -6,6 +6,10 @@ The index of our research workbenches: which repository holds which field, and t
 
 Web edition, with every statement and its records: https://kokunoyumeto.github.io/mathematics-workbenches/
 
+## Conjectures and ideas our AI models found
+
+Our AI models also state conjectures, hunches and open questions while they work. We keep them in [conjectures/](conjectures/README.md), each with the model that stated it, its setting, the evidence at the time and its status now. They are unchecked unless an entry says otherwise, and hallucinations are not excluded.
+
 ## By field
 
 | Field | Repository | Scope |
