@@ -102,7 +102,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0074](works/WB-0074.md) | [Grothendieck's two Lubin-Tate lattices and their elementary divisors](https://hexagonmath.org/2612.00023) | Schemes and moduli | deposited |
 | [WB-0075](works/WB-0075.md) | [Birational invariance and stabilization of Picard schemes, after Grothendieck](https://hexagonmath.org/2612.00016) | Schemes and moduli | deposited |
 | [WB-0076](works/WB-0076.md) | [Counterexamples to integral weak Lefschetz in Grothendieck's Cristaux, after Raynaud and Mukai](https://hexagonmath.org/2612.00022) | Schemes and moduli | deposited |
-| [WB-0083](works/WB-0083.md) | [Every finite Artin--Mazur height over prime fields, after Kawakami, Takamatsu and Yoshikawa](https://hexagonmath.org/2612.00470) | Algebraic cycles and motives | deposited |
+| [WB-0083](works/WB-0083.md) | [Every finite Artin–Mazur height occurs on an explicit Calabi–Yau hypersurface over each prime field, after Kawakami, Takamatsu and Yoshikawa](https://hexagonmath.org/2612.00470) | Algebraic cycles and motives | deposited |
 | [WB-0085](works/WB-0085.md) | [Grothendieck's reconstruction from basis triangles: the additive envelope and all its symmetries](https://hexagonmath.org/2612.00481) | Combinatorial geometry and topology | deposited |
 | [WB-0086](works/WB-0086.md) | [Grothendieck's finite cartographic sets: normalized cells, recognition, and isotopy](https://hexagonmath.org/2612.00478) | Combinatorial geometry and topology | deposited |
 | [WB-0090](works/WB-0090.md) | [Cyclic convolution gradings of coset complements exist exactly under a quotient parity condition](https://hexagonmath.org/2612.00472) | Combinatorial geometry and topology | deposited |
