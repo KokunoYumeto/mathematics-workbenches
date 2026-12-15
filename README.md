@@ -202,6 +202,17 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0209](works/WB-0209.md) | [The inner classes of Grothendieck's quadruples for split groups form a union of cyclotomic covers](https://hexagonmath.org/2612.01514) | Algebraic groups and representations | deposited |
 | [WB-0210](works/WB-0210.md) | [Every Borel pair through Kostant's tori in apposition is opposite exactly in types A_{p-1} for prime p, B_2 and G_2](https://hexagonmath.org/2612.01515) | Algebraic groups and representations | deposited |
 | [WB-0211](works/WB-0211.md) | [Contractibility detects exactness on filtered colimits of Kan face categories](https://hexagonmath.org/2612.01544) | Homotopy and categories | deposited |
+| [WB-0212](works/WB-0212.md) | [One-cycle groups of local threefolds with finite residue field are finite, with unbounded ranks in unramified towers](https://hexagonmath.org/2612.01849) | Algebraic cycles and motives | deposited |
+| [WB-0213](works/WB-0213.md) | [Two-hub circuit bounds with a mean-width charge have optimal bridge width $\Theta(B^{3/2}/(\log B)^{1/4})$](https://hexagonmath.org/2612.01884) | Geometric complexity theory | deposited |
+| [WB-0214](works/WB-0214.md) | [Negative definite three-leg Seifert plumbings determine the Weil representation of normalized SU(2) end defects without expanding $\widehat Z$](https://hexagonmath.org/2612.01900) | Shapes and stratifications | deposited |
+| [WB-0215](works/WB-0215.md) | [Ordinary divisor restriction realizes Verschiebung and prescribed Jacobian cokernels](https://hexagonmath.org/2612.01944) | Algebraic cycles and motives | deposited |
+| [WB-0216](works/WB-0216.md) | [Kodaira-Spencer cokernels compute nonradial curve classes on strictly local cones in characteristic zero](https://hexagonmath.org/2612.01945) | Algebraic cycles and motives | deposited |
+| [WB-0217](works/WB-0217.md) | [Correspondences split plane Jacobians from the cokernel of ordinary restriction on punctured local schemes](https://hexagonmath.org/2612.01947) | Algebraic cycles and motives | deposited |
+| [WB-0218](works/WB-0218.md) | [Quartics with one completed cusp realize every divisor class rank from zero to nine](https://hexagonmath.org/2612.01949) | Algebraic cycles and motives | deposited |
+| [WB-0219](works/WB-0219.md) | [Frobenius lifts exceptional Chow classes and plane cones have unbounded divisor torsion](https://hexagonmath.org/2612.01950) | Algebraic cycles and motives | deposited |
+| [WB-0220](works/WB-0220.md) | [Verschiebung kernels of unbounded rank in ordinary Chow restriction on punctured local schemes](https://hexagonmath.org/2612.01951) | Algebraic cycles and motives | deposited |
+| [WB-0221](works/WB-0221.md) | [A rank-two elliptic curve with no new points and a relative p-primary BSD formula in 167 cyclotomic towers](https://hexagonmath.org/2612.02053) | K-theory and Galois groups | deposited |
+| [WB-0222](works/WB-0222.md) | [Uniform bounds for one-cycles on local threefolds over locally finite fields](https://hexagonmath.org/2612.02116) | Algebraic cycles and motives | deposited |
 
 ## The rules
 
