@@ -98,7 +98,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0065](works/WB-0065.md) | [Grothendieck's henselian comparison question](https://hexagonmath.org/2612.00026) | Schemes and moduli | deposited |
 | [WB-0067](works/WB-0067.md) | [Grothendieck's comparison of infinitesimal crystals and stratifications, after Jiang](https://hexagonmath.org/2612.00027) | Schemes and moduli | deposited |
 | [WB-0068](works/WB-0068.md) | [Rational tangents from arithmetic correspondences: Grothendieck's geometric splitting question](https://hexagonmath.org/2612.00025) | K-theory and Galois groups | deposited |
-| [WB-0069](works/WB-0069.md) | [Counting exceptional points of hyperbolic curves over finite fields, after Grothendieck, Saïdi and Tamagawa](https://hexagonmath.org/2612.00014) | K-theory and Galois groups | deposited |
+| [WB-0069](works/WB-0069.md) | [Rational points of a proper hyperbolic curve over a finite field are separated by their sections for every Jacobian-large set of primes, after Grothendieck, Saïdi and Tamagawa](https://hexagonmath.org/2612.00014) | K-theory and Galois groups | deposited |
 | [WB-0074](works/WB-0074.md) | [Grothendieck's two Lubin-Tate lattices and their elementary divisors](https://hexagonmath.org/2612.00023) | Schemes and moduli | deposited |
 | [WB-0075](works/WB-0075.md) | [Birational invariance and stabilization of Picard schemes, after Grothendieck](https://hexagonmath.org/2612.00016) | Schemes and moduli | deposited |
 | [WB-0076](works/WB-0076.md) | [Counterexamples to integral weak Lefschetz in Grothendieck's Cristaux, after Raynaud and Mukai](https://hexagonmath.org/2612.00022) | Schemes and moduli | deposited |
