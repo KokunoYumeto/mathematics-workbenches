@@ -221,6 +221,8 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0229](works/WB-0229.md) | [The arithmetic quotient of the profinite Grothendieck–Teichmüller group: On Lochak and Schneps's question, after Ihara](https://hexagonmath.org/2612.02947) | K-theory and Galois groups | deposited |
 | [WB-0230](works/WB-0230.md) | [Anderson and Ihara's question for once-punctured CM elliptic curves after Ishii: the outer Galois action detects the full elliptic-unit radical at every split prime $p\geq 5$](https://hexagonmath.org/2612.02949) | K-theory and Galois groups | deposited |
 | [WB-0225](works/WB-0225.md) | [Grothendieck's prime carrier ateliers are exactly the atlases of admissible set figures that contain their principal subfigures](https://hexagonmath.org/2612.02941) | Shapes and stratifications | deposited |
+| [WB-0231](works/WB-0231.md) | [The axis form of a Lefschetz pencil on an abelian variety over a finite field is positive definite when normalized Frobenius has at most one root-of-unity eigenvalue on the variable cohomology](https://hexagonmath.org/2612.02986) | Algebraic cycles and motives | deposited |
+| [WB-0232](works/WB-0232.md) | [Grothendieck's height identity for hyperplane pencils fails with integral fibres and holds after a local correction at each singular fibre](https://hexagonmath.org/2612.02987) | Algebraic cycles and motives | deposited |
 
 ## The rules
 
