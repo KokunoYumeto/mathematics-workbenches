@@ -214,6 +214,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0221](works/WB-0221.md) | [A rank-two elliptic curve with no new points and a relative p-primary BSD formula in 167 cyclotomic towers](https://hexagonmath.org/2612.02053) | K-theory and Galois groups | deposited |
 | [WB-0222](works/WB-0222.md) | [Uniform bounds for one-cycles on local threefolds over locally finite fields](https://hexagonmath.org/2612.02116) | Algebraic cycles and motives | deposited |
 | [WB-0223](works/WB-0223.md) | [Symmetric-group lattices detect regularity for local algebras of rank at most four over unramified p-adic integers](https://hexagonmath.org/2612.01940) | Algebraic groups and representations | deposited |
+| [WB-0224](works/WB-0224.md) | [A noncuspidal Selmer section of the thrice-punctured line over Q with one finitely ramified Legendre representation has the integral Tate modules, at every prime, of the Legendre curve of a unique rational parameter, after Stix](https://hexagonmath.org/2612.02645) | K-theory and Galois groups | deposited |
 
 ## The rules
 
