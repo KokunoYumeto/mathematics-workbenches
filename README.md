@@ -113,7 +113,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0128](works/WB-0128.md) | [Stable bundles on simply connected Kähler surfaces have a quadratic discriminant gap](https://hexagonmath.org/2612.00162) | Schemes and moduli | deposited |
 | [WB-0130](works/WB-0130.md) | [Descent of proper families, abelian schemes and p-divisible groups along proper morphisms (on a remark in SGA 7, Exposé IX)](https://hexagonmath.org/2612.00257) | Schemes and moduli | deposited |
 | [WB-0124](works/WB-0124.md) | [The pro-2 Grothendieck-Teichmüller group](https://hexagonmath.org/2612.00260) | K-theory and Galois groups | deposited |
-| [WB-0125](works/WB-0125.md) | [Fake and arithmetical GT-shadows](https://hexagonmath.org/2612.00262) | K-theory and Galois groups | deposited |
+| [WB-0125](works/WB-0125.md) | [GT-shadow orbits can be larger than Galois orbits, answering Dolgushev, Le and Lorenz](https://hexagonmath.org/2612.00262) | K-theory and Galois groups | deposited |
 | [WB-0126](works/WB-0126.md) | [Radical identity testing is in coRP](https://hexagonmath.org/2612.00267) | Zeta and L-functions | deposited |
 | [WB-0127](works/WB-0127.md) | [Wedge powers detect invariants nonzero on odd-degree power sums](https://hexagonmath.org/2612.00268) | Geometric complexity theory | deposited |
 | [WB-0135](works/WB-0135.md) | [Nonconstant residue weights force natural boundaries for Euler products](https://hexagonmath.org/2612.00259) | Number theory and combinatorics | deposited |
