@@ -100,7 +100,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0074](works/WB-0074.md) | [Grothendieck's two Lubin-Tate lattices and their elementary divisors](https://hexagonmath.org/2612.00023) | Schemes and moduli | deposited |
 | [WB-0068](works/WB-0068.md) | [Rational tangents from arithmetic correspondences: Grothendieck's geometric splitting question](https://hexagonmath.org/2612.00025) | K-theory and Galois groups | deposited |
 | [WB-0065](works/WB-0065.md) | [Grothendieck's henselian comparison question](https://hexagonmath.org/2612.00026) | Schemes and moduli | deposited |
-| [WB-0067](works/WB-0067.md) | [Grothendieck's comparison of infinitesimal crystals and stratifications, after Jiang](https://hexagonmath.org/2612.00027) | Schemes and moduli | deposited |
+| [WB-0067](works/WB-0067.md) | [Jiang's derived theorem gives Grothendieck's comparison of coherent crystals and stratifications for flat families over Noetherian bases](https://hexagonmath.org/2612.00027) | Schemes and moduli | deposited |
 | [WB-0053](works/WB-0053.md) | [Isotopic cuts with different canonical tangent tensors in Grothendieck's conformal surgery](https://hexagonmath.org/2612.00028) | Combinatorial geometry and topology | withdrawn: the analytic sewing and fixed-surface isotopy results are retained in the consolidated version of hexagon:2612.00005. |
 | [WB-0059](works/WB-0059.md) | [Killip–Nenciu coordinates give the sharp Mellin threshold for Haar unitary derivatives](https://hexagonmath.org/2612.00029) | Zeta and L-functions | deposited |
 | [WB-0060](works/WB-0060.md) | [Poisson limits for all early CUE heat collisions from Ben Arous and Bourgade's extreme gaps](https://hexagonmath.org/2612.00030) | Zeta and L-functions | deposited |
