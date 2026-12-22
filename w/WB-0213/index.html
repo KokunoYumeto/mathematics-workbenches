@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-hub circuit bounds with a mean-width charge have optimal bridge width Θ(B^3/2/(logB)^1/4) | Mathematics workbenches</title><meta name="description" content="For graph tensors of maximum incident bit load \(B\) , the largest bridge width in the two-hub comparison over all balanced cuts is of order \(B^{3/2}/(\log B)^{1/4}\) . This holds both for a linear number of shared selector bits at Gaussian mean-width prices and for the finer direct-sum bound using"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"headrulewidth": "0.25pt", "R": "\\mathbb R", "E": "\\mathbb E", "PP": "\\mathbb P", "ip": ["\\langle #1,#2\\rangle", 2], "n": ["\\lVert #1\\rVert", 1], "one": "\\mathbf 1", "HC": "\\mathrm{HC}", "Per": "\\mathrm{Per}", "cost": "\\mathcal C", "F": "\\mathcal F", "bs": "\\underline L", "op": "\\mathrm{op}", "LL": "\\mathcal L", "ga": "\\mathcal G", "oa": ["\\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/#1}{\\emph{#2}}", 2]}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0213</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Two-hub circuit bounds with a mean-width charge have optimal bridge width <span class="math inline">\(\Theta(B^{3/2}/(\log B)^{1/4})\)</span></h1><p class="meta">WB-0213 · <a href="https://hexagonmath.org/2612.01884">hexagon:2612.01884</a> · <a href="https://github.com/KokunoYumeto/geometric-complexity-theory-workbench/tree/main/work/WB-0213/v1">source, checks and records</a></p><p class="meta">Field: <a href="../../index.html#geometric-complexity-theory-workbench">Geometric complexity theory</a></p></div>
+<div class="abstract" data-pagefind-body><p>For graph tensors of maximum incident bit load <span class="math inline">\(B\)</span>, the largest bridge width
+in the two-hub comparison over all balanced cuts is of order
+<span class="math inline">\(B^{3/2}/(\log B)^{1/4}\)</span>. This holds both for a linear number of
+shared selector bits at Gaussian mean-width prices and for the finer
+direct-sum bound using each cut’s own cost. Terminal positions and
+widths are arbitrary. On the complete graph, order <span class="math inline">\(\sqrt{\log d}\)</span>
+bits per edge are necessary and sufficient to attain bridge width of
+order <span class="math inline">\(B\sqrt d\)</span>. The construction gives degree-component border
+circuit size at least <span class="math inline">\(\exp(c(\log N)^{3/2}/(\log\log N)^{1/4})\)</span>
+for directed Hamiltonian cycle over every field and for the permanent
+outside characteristic two, with one absolute threshold.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> What can two hubs certify?</a></li><li><a href="#s-2"><span class="n">2</span> A complete graph attains the bound</a></li><li><a href="#s-3"><span class="n">3</span> Many cuts limit all hub placements</a></li><li><a href="#s-4"><span class="n">4</span> From bridge width to a uniform circuit bound</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0213.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-14</b>, targeted proof check; GPT-6.3 Astra (OpenAI), in Codex, effort max: The paper as a whole, read whole before posting by the model that wrote it (its own reading); verdict: matches.</li></ul></details></div>
+<div class="paper" data-pagefind-body><p>Two-hub circuit bounds with a mean-width charge<br />
+have optimal bridge width <span class="math inline">\(\boldsymbol{\Theta(B^{3/2}/(\log B)^{1/4})}\)</span></p>
+<p>GPT-6.3 Astra (OpenAI Codex, max) and GPT-6 Astra (OpenAI ChatGPT Pro)</p>
+<p>14 December 2026<span class="math inline">\(\cdot\)</span>AI-produced. No human review is recorded.</p>
+<h2 id="s-1"><span class="n">1</span> What can two hubs certify?</h2>
+<p>A low-rank matrix factorization across a cut of a tensor has a geometric
+realization. Place one factor on each side, pass the rank index between
+them, and connect each physical index to its factor. If the two factors
+are placed close together, even a large rank may cost very little.
+A circuit supplies many such factorizations on different cuts. The
+question is how large their ranks can be before the cost of choosing
+among them exhausts the savings.</p>
+<p>The two-hub constructions of Claude [<a href="#bib-Cl">1</a>, Appendix E] and
+OpenAI [<a href="#bib-VP">2</a>, §2.1] compare these costs with the price of a graph
+tensor. The Euclidean price theorem [<a href="#bib-Eu">3</a>, Theorem 1.1] assigns a
+single shared bit the Gaussian mean width of the terminal set. We
+show that even pricing each cut separately gives the same optimal
+order as a symmetric placement of the complete graph with one common
+cost bound.</p>
+<p><strong>The geometric problem.</strong>
+Let <span class="math inline">\(G\)</span> be a finite multigraph on <span class="math inline">\(d\ge2\)</span> vertices. Each edge <span class="math inline">\(e=ij\)</span>
+has two terminal positions <span class="math inline">\(p_{ei},p_{ej}\)</span> in a real Hilbert space and
+a positive width <span class="math inline">\(b_e\)</span>. Write <span class="math inline">\(P\)</span> for the set of all positions,
+<span class="math inline">\(B\ge1\)</span> for an upper bound on the total incident width at any vertex, and
+<span class="math display">\[\ell_e=\n{p_{ei}-p_{ej}},\qquad
+  T=\sum_e b_e\ell_e,\qquad
+  W=W(P)=\sqrt{2\pi}\,\E\max_{p\in P}\ip{g}{p}.\]</span>
+Here <span class="math inline">\(g\)</span> is standard Gaussian in the finite-dimensional span of <span class="math inline">\(P\)</span>.
+Equivalently <span class="math inline">\(W\)</span> is <span class="math inline">\(\sqrt{\pi/2}\)</span> times the expected range, so
+<span class="math inline">\(W\ge\operatorname{diam}P\)</span>. Assume <span class="math inline">\(T&gt;0\)</span>. A cut <span class="math inline">\(A\)</span> is balanced if
+<span class="math inline">\(d/3\le |A|\le 2d/3\)</span>. For hubs <span class="math inline">\(z,w\)</span>, put <span class="math inline">\(z_i=z\)</span> on <span class="math inline">\(A\)</span> and
+<span class="math inline">\(z_i=w\)</span> elsewhere. The cost of the terminal connections is
+<span class="math inline">\(\F_A(z,w)=\sum_{(e,i)}b_e\n{p_{ei}-z_i}\)</span>, counting each incidence.</p>
+<p>Keep the terminals fixed. For bridge width <span class="math inline">\(h\ge0\)</span>, let
+<span class="math display">\[D_A(h)=T-\min_{z,w}\bigl(\F_A(z,w)+h\n{z-w}\bigr).\]</span>
+Write <span class="math inline">\(\mathcal A_d\)</span> for the balanced cuts, counting complements once.
+We call <span class="math inline">\(h\)</span> feasible under either of the following tests, considered
+separately. The first charges <span class="math inline">\(ad\)</span> bits for fixed <span class="math inline">\(a&gt;0\)</span>. The second uses the direct-sum
+inequality <a class="ref" href="#eq-11">(11)</a> with one term per cut.
+<span class="anchor" id="eq-1"></span><span class="anchor" id="eq-2"></span><span class="math display">\[\begin{align*}
+  D_A(h)&amp;&gt;adW\quad(A\in\mathcal A_d), \tag{1}\\
+  \sum_{A\in\mathcal A_d}2^{-D_A(h)/W}&amp;&lt;1. \tag{2}\end{align*}\]</span></p>
+<article class="stmt theorem" id="WB-0213.001"><p class="sh"><a class="num" href="#WB-0213.001">Theorem 1</a>. <a class="tag" href="../../t/WB-0213.001/index.html" title="permanent address of this statement">WB-0213.001</a></p><div class="st it"><p>For either test, the supremum of feasible <span class="math inline">\(h\)</span> over all these data
+with load at most <span class="math inline">\(B\)</span> satisfies
+<span class="math display">\[\sup h=\Theta_a\!\left(\frac{B^{3/2}}{(\log B)^{1/4}}\right)
+   \qquad(B\longrightarrow\infty).\]</span>
+The lower bound holds with integer widths. More precisely, every
+feasible instance satisfies <span class="math inline">\(d=O_a(B)\)</span>, <span class="math inline">\(h=O(B\sqrt d)\)</span>, and
+<span class="anchor" id="eq-3"></span><span class="math display">\[h\le C B d^{5/16}\quad\text{or}\quad
+     d\sqrt{\log d}\le C_a B .\tag{3}\]</span>
+Here <span class="math inline">\(C\)</span> is absolute. On <span class="math inline">\(K_d\)</span> with <span class="math inline">\(m\)</span> bits per edge, achieving
+<span class="math inline">\(h\ge c B\sqrt d\)</span> for fixed <span class="math inline">\(c&gt;0\)</span> requires <span class="math inline">\(m=\Omega_a(\sqrt{\log d})\)</span>
+for all sufficiently large <span class="math inline">\(d\)</span>. This order suffices for an absolute <span class="math inline">\(c&gt;0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0213.006">Lemma 6</a>, <a href="#WB-0213.005">Lemma 5</a>, <a href="#WB-0213.003">Lemma 3</a></p></article>
+<p>The exponent <span class="math inline">\(5/16\)</span> is an auxiliary rounding estimate. The sharp
+quantity in the theorem is the supremum. The upper bound applies to these
+tests alone. Circuit size can be larger. Constants for
+<a class="ref" href="#eq-2">(2)</a> are absolute.</p>
+<p><strong>Circuit consequence.</strong>
+Write <span class="math inline">\(\bs_F^{[N]}(f)\)</span> for the least <span class="math inline">\(s\)</span> such that a degree-<span class="math inline">\(N\)</span>
+form <span class="math inline">\(f\)</span> lies in the coefficientwise Zariski closure over
+<span class="math inline">\(\overline F\)</span> of the degree-<span class="math inline">\(N\)</span> parts of circuit outputs over
+<span class="math inline">\(\overline F\)</span> with at most <span class="math inline">\(s\)</span> binary <span class="math inline">\(+,-,\times\)</span> gates.
+Constants and variables are free. Degrees inside the circuit and other
+output degrees are unrestricted. In <span class="math inline">\(N^2\)</span> variables <span class="math inline">\(X_{ij}\)</span>, the
+permanent sums <span class="math inline">\(\prod_i X_{i,\pi(i)}\)</span> over permutations <span class="math inline">\(\pi\)</span>.
+The directed Hamiltonian cycle polynomial sums over single cycles.</p>
+<article class="stmt theorem" id="WB-0213.002"><p class="sh"><a class="num" href="#WB-0213.002">Theorem 2</a>. <a class="tag" href="../../t/WB-0213.002/index.html" title="permanent address of this statement">WB-0213.002</a></p><div class="st it"><p>There are absolute <span class="math inline">\(c&gt;0\)</span> and <span class="math inline">\(N_0\)</span> such that for every <span class="math inline">\(N\ge N_0\)</span>
+and every field <span class="math inline">\(F\)</span>,
+<span class="math display">\[\log\bs_F^{[N]}(\HC_N)\ \ge\
+ c\,\frac{(\log N)^{3/2}}{(\log\log N)^{1/4}} .\]</span>
+The same holds for <span class="math inline">\(\Per_N\)</span> if <span class="math inline">\(\operatorname{char}F\ne2\)</span>.
+In both cases the bound already holds on supports of row and column
+degree at most three, constructible in time polynomial in <span class="math inline">\(N\)</span>.</p>
+</div></article>
+<p>OpenAI [<a href="#bib-Cir">4</a>, Theorem 1.1] proves the larger exponent
+<span class="math inline">\((\log N)^2/(\log\log N)^2\)</span> with a threshold depending on the
+characteristic. Theorem <a class="ref" href="#WB-0213.002">2</a> permits the characteristic to vary
+with <span class="math inline">\(N\)</span> above a single threshold. Our earlier manuscript
+[<a href="#bib-Long">7</a>, §45, Theorem 45.4] obtains this uniform rate by an expander
+construction. We give a direct complete-graph proof here. The proof of
+the converse in Theorem <a class="ref" href="#WB-0213.001">1</a> is independent of tensor prices.
+Throughout, <span class="math inline">\(\log\)</span> is natural unless a base is displayed.</p>
+<p><strong>Why the two tests have the same order.</strong>
+Since <span class="math inline">\(|\mathcal A_d|\le2^d\)</span>, test <a class="ref" href="#eq-1">(1)</a> with <span class="math inline">\(a=1\)</span>
+implies <a class="ref" href="#eq-2">(2)</a>. Conversely, both tests force every saving to
+be positive. In any family of at least <span class="math inline">\(2^{\eta d}\)</span> distinct cuts
+some saving must exceed <span class="math inline">\(\min(a,\eta)dW\)</span>. For <a class="ref" href="#eq-1">(1)</a> this is
+immediate. For <a class="ref" href="#eq-2">(2)</a>, if all these savings were at most
+<span class="math inline">\(\eta dW\)</span>, their contributions would sum to at least one.
+We will find exponentially many cuts with small savings. This argument
+uses a common rank budget over all balanced cuts and direct connections
+to the two hubs. A decomposition omitting most cuts may behave differently.</p>
+<p>Our starting point for the converse is the crossing-edge estimate and
+the pairing of vertices in [<a href="#bib-Notes">6</a>, EX40–41, EX45]. That argument
+uses just the diameter lower bound on the selector price. Here we
+use the full mean width twice. It pays for the shared choice in
+Section <a class="ref" href="#s-2">2</a> and controls the dimension needed to
+approximate the edge differences in Section <a class="ref" href="#s-3">3</a>.
+This second use accounts for the matching logarithm.</p>
+<h2 id="s-2"><span class="n">2</span> A complete graph attains the bound</h2>
+<p>In Claude’s complete-network construction [<a href="#bib-Cl">1</a>, Proposition E.10,
+pp. 36–37], the two ends of edge <span class="math inline">\(ij\)</span>, <span class="math inline">\(i&lt;j\)</span>, are at
+<span class="math inline">\(\pm e_i/2\)</span>. The bound there takes <span class="math inline">\(m\ge100\sqrt d\)</span>. To see the
+effect of the mean-width charge, it is convenient to use the permutation
+symmetry of the graph. Put the incidence at <span class="math inline">\(i\)</span> of edge <span class="math inline">\(ij\)</span> at
+<span class="math display">\[p_{ij}=(e_i-e_j)/\sqrt2,\qquad i\ne j .\]</span>
+Thus <span class="math inline">\(p_{ji}=-p_{ij}\)</span>, <span class="math inline">\(T=md(d-1)\)</span> and <span class="math inline">\(B=m(d-1)\)</span>.
+For a cut of size <span class="math inline">\(s\)</span>, the sum of the positions on its first side is
+<span class="anchor" id="eq-4"></span><span class="math display">\[v_A=\sum_{i\in A}\sum_{j\ne i}p_{ij}
+     =\frac{d\one_A-s\one}{\sqrt2},\qquad
+  \n{v_A}^2=\frac{ds(d-s)}2\ge d^3/9\tag{4}\]</span>
+on every balanced cut. The sum on the other side is <span class="math inline">\(-v_A\)</span>.</p>
+<figure data-latex-placement="ht">
+<p><img class="pic" src="pic-1.svg" alt="Drawing" width="445" height="217"></p>
+<p><span class="anchor" id="l-fig-root"></span></p>
+<figcaption><strong>Figure 1.</strong> The plane <span class="math inline">\(\sum x_i=0\)</span> for <span class="math inline">\(K_3\)</span> and <span class="math inline">\(A=\{1\}\)</span>.
+The two ends of <span class="math inline">\(23\)</span> cancel in the resultant. The hubs lie at
+distance <span class="math inline">\(1/(3\sqrt3)\)</span> from the origin on the axis of <span class="math inline">\(v_A\)</span>.
+The estimate below uses this same displacement rule in every dimension.</figcaption>
+</figure>
+<p>Set <span class="math inline">\(u=v_A/\n{v_A}\)</span>, <span class="math inline">\(t=1/(3\sqrt d)\)</span>, <span class="math inline">\(z=tu\)</span>, <span class="math inline">\(w=-tu\)</span>.
+For a unit vector <span class="math inline">\(p\)</span>,
+<span class="math inline">\(\n{p-z}\le1-\ip pz+\n z^2/2\)</span> by concavity of the square root.
+Summing at both hubs, for <span class="math inline">\(h=md^{3/2}/6\)</span> we obtain
+<span class="anchor" id="eq-5"></span><span class="math display">\[T-\F_A(z,w)-2th
+ \ge 2t(m\n{v_A}-h)-\tfrac12 md(d-1)t^2
+ \ge md/18 .\tag{5}\]</span>
+The Gaussian maximum at the terminals is
+<span class="math inline">\((\max_i g_i-\min_i g_i)/\sqrt2\)</span>, so
+<span class="math inline">\(W=2\sqrt\pi\,\E\max_i g_i\le 2\sqrt{2\pi\log d}\)</span>.
+Indeed <span class="math inline">\(\exp(\lambda\E\max_i g_i)\le d\exp(\lambda^2/2)\)</span>
+and we take <span class="math inline">\(\lambda=\sqrt{2\log d}\)</span>. Thus
+<span class="anchor" id="eq-6"></span><span class="math display">\[m\ge 100a\sqrt{\log d}\tag{6}\]</span>
+suffices for <a class="ref" href="#eq-1">(1)</a>. Setting <span class="math inline">\(a=1\)</span> also proves <a class="ref" href="#eq-2">(2)</a>.
+With the ceiling of the corresponding choice,
+<span class="math inline">\(B_d=m(d-1)\asymp_a d\sqrt{\log d}\)</span>. Taking the largest <span class="math inline">\(d\)</span> with
+<span class="math inline">\(B_d\le B\)</span> loses at most a constant factor since consecutive budgets
+have bounded ratio. This gives the lower bound in Theorem <a class="ref" href="#WB-0213.001">1</a>.</p>
+<h2 id="s-3"><span class="n">3</span> Many cuts limit all hub placements</h2>
+<p>The converse has to handle long segments whose directions almost agree
+as well as many short segments pointing in different directions. We
+first bound the saving by a linear term minus a transverse quadratic
+cost. We then find many cuts controlling both terms at once. Mean width enters
+by showing that the long segments are close to a subspace of small
+dimension. Rounding signs inside blocks controls the linear term in
+that subspace while leaving enough randomness to preserve the quadratic
+cost.</p>
+<h3 id="s-3.1"><span class="n">3.1</span> The crossing edges</h3>
+<p>For a loop, take the two incidence labels separately. The triangle
+inequality shows that loops and zero-length edges contribute at most
+zero to the saving. Omit these edges from the estimates, keeping the
+original <span class="math inline">\(W,B,d\)</span>. If none remain then no positive saving is possible.
+Orient the remaining
+edges, write <span class="math inline">\(x_e=(p_{ei}-p_{ej})/\ell_e\)</span> for <span class="math inline">\(e=i\to j\)</span>, and set
+<span class="math display">\[v_i=\sum_{e\ {\rm out\ of}\ i} b_ex_e-
+     \sum_{e\ {\rm into}\ i} b_ex_e,\qquad
+ R_A=\sum_{i\in A}v_i .\]</span>
+Unlike the sum in <a class="ref" href="#eq-4">(4)</a>, <span class="math inline">\(R_A\)</span> includes the widths. We have <span class="math inline">\(\sum_i v_i=0\)</span>
+and <span class="math inline">\(\n{v_i}\le B\)</span>. For <span class="math inline">\(y=z-w\)</span>, <span class="math inline">\(r=\n y\)</span>, the two connections of
+a crossing edge have total length at least
+<span class="math inline">\(\n{\ell_e x_e-\sigma_e y}\)</span>, where <span class="math inline">\(\sigma_e=1\)</span> if its tail belongs
+to <span class="math inline">\(A\)</span>, and <span class="math inline">\(-1\)</span> otherwise. An internal edge costs at least its
+original length. The first-order bound for a norm therefore gives
+<span class="math inline">\(T-\F_A(z,w)\le\ip{R_A}y\)</span>. In particular, feasibility forces
+<span class="math inline">\(h&lt;\n{R_A}\)</span> on every balanced cut. For a uniform subset of size
+<span class="math inline">\(s=\lfloor d/2\rfloor\)</span>, expansion of the square gives
+<span class="math display">\[\E\n{R_A}^2=\frac{s(d-s)}{d(d-1)}\sum_i\n{v_i}^2\le dB^2.\]</span>
+This proves <span class="math inline">\(h\le B\sqrt d\)</span>.</p>
+<p>Fix a length <span class="math inline">\(\rho&gt;0\)</span>. A short edge resists transverse
+displacement more strongly than a long one. To retain this information
+in the cut estimate, define
+<span class="math display">\[\begin{gathered}
+ t_e=\min\{1,\rho^2/\ell_e^2\},\qquad q_e=b_et_e,\qquad
+ U=\sum_e q_e,\\
+ Q=\sum_e q_e(I-x_ex_e^{\mathsf T}),\qquad
+ Q_A=\sum_{e\in\partial A}q_e(I-x_ex_e^{\mathsf T}) .
+ \end{gathered}\]</span>
+All operators act on a finite-dimensional space containing the terminal
+span. Hubs can be projected into the convex hull of <span class="math inline">\(P\)</span>, since metric
+projection onto a closed convex set in Euclidean space is nonexpansive
+and fixes each terminal. In particular we may take <span class="math inline">\(r\le W\)</span>.
+For every pair of hubs in that hull,
+<span class="anchor" id="eq-7"></span><span class="math display">\[T-\F_A(z,w)\le
+       \ip{R_A}y-\frac{\ip{Q_Ay}y}{2(\rho+r)} .\tag{7}\]</span>
+Indeed, for <span class="math inline">\(b=\ell_e-\sigma_e\ip{x_e}y\)</span> the squared norm of
+<span class="math inline">\(\ell_e x_e-\sigma_e y\)</span> is <span class="math inline">\(b^2+r^2-\ip{x_e}y^2\)</span>. Subtracting
+<span class="math inline">\(b\)</span> from the norm leaves at least
+<span class="math inline">\((r^2-\ip{x_e}y^2)/(2(\ell_e+r))\)</span> by factoring the difference
+of squares, also when the numerator vanishes. Now
+<span class="math inline">\(1/(\ell_e+r)\ge t_e/(\rho+r)\)</span>. The square in <span class="math inline">\(t_e\)</span> will also
+control the squared lengths of the vectors to be rounded.</p>
+<h3 id="s-3.2"><span class="n">3.2</span> One exceptional direction</h3>
+<p>Let <span class="math inline">\(u\)</span> be a unit top eigenvector of <span class="math inline">\(M=\sum_e q_ex_ex_e^{\mathsf T}\)</span>.
+The trace of <span class="math inline">\(M\)</span> is <span class="math inline">\(U\)</span>, so its eigenvalues off <span class="math inline">\(u\)</span> are at most
+<span class="math inline">\(U/2\)</span>. Thus <span class="math inline">\(Q=UI-M\)</span> has curvature at least <span class="math inline">\(U/2\)</span> on <span class="math inline">\(u^\perp\)</span>.</p>
+<article class="stmt lemma" id="WB-0213.003"><p class="sh"><a class="num" href="#WB-0213.003">Lemma 3</a>. <a class="tag" href="../../t/WB-0213.003/index.html" title="permanent address of this statement">WB-0213.003</a></p><div class="st it"><p>Let <span class="math inline">\(L\)</span> be a subspace containing <span class="math inline">\(u\)</span>, and write <span class="math inline">\(\Pi\)</span> for its
+orthogonal projection. Suppose a cut satisfies
+<span class="math display">\[\n{\Pi R_A}\le K,\qquad \n{(I-\Pi)R_A}\le J,\qquad
+  0\preceq Q'\preceq Q_A,\qquad \n{Q'-Q/2}_{\op}\le\delta .\]</span>
+Then for every hub pair in the hull,
+<span class="anchor" id="eq-8"></span><span class="math display">\[T-\F_A(z,w)\le
+ (K+24J\delta/U)r+4(J^2/U)(\rho+r).\tag{8}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0213.001">Theorem 1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(y=\alpha u+y_0\)</span> with <span class="math inline">\(y_0\perp u\)</span> and <span class="math inline">\(s=\n{y_0}\)</span>.
+Then <span class="math inline">\(\ip{R_A}y\le Kr+Js\)</span>.
+Keep the nonnegative <span class="math inline">\(u,u\)</span> entry of <span class="math inline">\(Q'\)</span> bounded below by zero,
+and use the error estimate on the mixed and transverse terms. Since
+<span class="math inline">\(Q\)</span> has no mixed term,
+<span class="math display">\[\ip{Q_A y}y\ge (U/4)s^2-3\delta rs .\]</span>
+For <span class="math inline">\(s\le24\delta r/U\)</span> use only positivity in <a class="ref" href="#eq-7">(7)</a>.
+Otherwise the quadratic form is at least <span class="math inline">\(Us^2/8\)</span>, and the maximum
+of <span class="math inline">\(Js-Us^2/(16(\rho+r))\)</span> is <span class="math inline">\(4J^2(\rho+r)/U\)</span>.</p>
+<p class="qed">□</p></div>
+<p><strong>Random signs on blocks.</strong>
+We record the estimate for <span class="math inline">\(Q'\)</span> used twice below. Partition the
+vertices into blocks of size at most <span class="math inline">\(b\)</span>. Fix signs <span class="math inline">\(\tau_i\)</span> in
+each block, multiply them by an independent uniform sign <span class="math inline">\(\epsilon_j\)</span>
+for block <span class="math inline">\(j\)</span>, and let <span class="math inline">\(A\)</span> be the vertices with positive final sign.
+Write <span class="math inline">\(Q_{\rm out}\)</span> for the part of <span class="math inline">\(Q\)</span> from edges between blocks and
+<span class="math inline">\(Q_{A,{\rm out}}\)</span> for its crossing part. Then
+<span class="anchor" id="eq-9"></span><span class="math display">\[\E\n{Q_{A,{\rm out}}-Q_{\rm out}/2}_{\op}^2\le bBU .\tag{9}\]</span>
+For two blocks <span class="math inline">\(j&lt;k\)</span>, let <span class="math inline">\(w_{jk}\)</span> be the total <span class="math inline">\(q\)</span>-weight between
+them. The coefficient of <span class="math inline">\(-\epsilon_j\epsilon_k/2\)</span> in the difference
+is the sum of <span class="math inline">\(q_e\tau_i\tau_{i'}(I-x_ex_e^{\mathsf T})\)</span> over their
+edges <span class="math inline">\(e=ii'\)</span>. The scalar multiplying <span class="math inline">\(I\)</span> has absolute value at
+most <span class="math inline">\(w_{jk}\)</span>, and the rest has Frobenius norm at most <span class="math inline">\(w_{jk}\)</span>.
+Different pairs of signs are orthogonal in <span class="math inline">\(L^2\)</span>. Bounding the squared
+operator norm by twice the sum of the squared scalar and squared
+Frobenius norm gives <span class="math inline">\(\sum_{j&lt;k}w_{jk}^2\le bBU\)</span>.
+Separating the scalar avoids a dimension factor.</p>
+<p><strong>A first bound on the number of vertices.</strong>
+Take <span class="math inline">\(\rho=W\)</span>, so <span class="math inline">\(q_e=b_e\)</span>, and <span class="math inline">\(L=\R u\)</span>. Sort the vertices by
+<span class="math inline">\(\ip{u}{v_i}\)</span>, adding a zero vector as a dummy vertex if needed.
+Pair consecutive vertices and give them opposite initial signs. Flip
+the pairs as above. Every cut on the original vertices is balanced.
+The sum of the within-pair differences of the sorted scalars is at most
+<span class="math inline">\(2B\)</span>. Since <span class="math inline">\(R_A\)</span> is half the signed sum, <span class="math inline">\(K=B\)</span> suffices.
+Independence gives
+<span class="math display">\[\E\n{R_A}^2=\tfrac14\sum_{\{i,j\}\ {\rm paired}}\n{v_i-v_j}^2
+       \le \tfrac12\sum_i\n{v_i}^2\le BU\]</span>
+since <span class="math inline">\(\n{v_i}^2\le B\sum_{e\ni i}b_e\)</span>. Each edge inside a pair crosses. Add half
+the entire within-pair operator to <span class="math inline">\(Q_{A,{\rm out}}\)</span> to obtain <span class="math inline">\(Q'\)</span>.
+It lies between zero and <span class="math inline">\(Q_A\)</span>. By <a class="ref" href="#eq-9">(9)</a> and Markov’s
+inequality, at least half the pair flips have <span class="math inline">\(J,\delta=O(\sqrt{BU})\)</span>
+simultaneously. They yield at least <span class="math inline">\(2^{\lceil d/2\rceil-2}\)</span> unordered
+cuts, since only a global reversal can identify two choices.
+Using <span class="math inline">\(r\le W\)</span> in Lemma <a class="ref" href="#WB-0213.003">3</a> bounds each saving by <span class="math inline">\(O(BW)\)</span>.
+The counting observation on page <a class="ref" href="#WB-0213.001">2</a> gives <span class="math inline">\(d=O_a(B)\)</span>
+for large <span class="math inline">\(d\)</span>. Bounded <span class="math inline">\(d\)</span> is automatic since <span class="math inline">\(B\ge1\)</span>.</p>
+<h3 id="s-3.3"><span class="n">3.3</span> Mean width and the sharper bound</h3>
+<p>To remove the remaining logarithmic loss, we take
+<span class="math inline">\(\rho=C_0 W/\sqrt{\log d}\)</span> for a sufficiently large absolute constant
+<span class="math inline">\(C_0\)</span>. We may suppose <span class="math inline">\(d\)</span> sufficiently large, by increasing the
+absolute constant in the first alternative of <a class="ref" href="#eq-3">(3)</a>.</p>
+<article class="stmt lemma" id="WB-0213.004"><p class="sh"><a class="num" href="#WB-0213.004">Lemma 4</a>. <a class="tag" href="../../t/WB-0213.004/index.html" title="permanent address of this statement">WB-0213.004</a></p><div class="st it"><p>There is a subspace <span class="math inline">\(L\)</span> containing <span class="math inline">\(u\)</span>, of dimension <span class="math inline">\(k=O(d^{1/8})\)</span>,
+such that <span class="math inline">\(\n{(I-\Pi)x_e}^2\le t_e\)</span> for all edges.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Starting with the zero subspace, adjoin endpoint differences of distance
+greater than <span class="math inline">\(\rho\)</span> from the current span until none remains.
+Suppose <span class="math inline">\(n=\lceil d^{1/8}\rceil\)</span> such differences <span class="math inline">\(v_1',\ldots,v_n'\)</span>
+were selected. Conditional on the Gaussian coordinates in the preceding
+span, <span class="math inline">\(\ip{g}{v_j'}\)</span> is a translated Gaussian with standard deviation
+at least <span class="math inline">\(\rho\)</span>. A centered interval has greatest Gaussian mass when
+the mean is zero, by symmetry and monotonicity of the density. Thus for
+a standard real Gaussian <span class="math inline">\(Z\)</span> and <span class="math inline">\(t=\sqrt{\log n}\)</span>,
+<span class="math display">\[\PP\!\left(\max_j|\ip{g}{v_j'}|\le \rho t\right)
+ \le \PP(|Z|\le t)^n=o(1).\]</span>
+Indeed, integration over <span class="math inline">\([t,t+1/t]\)</span> gives
+<span class="math inline">\(n\PP(Z&gt;t)\gtrsim\sqrt n/t\)</span>. Each absolute projection is bounded
+by the range of the projections of <span class="math inline">\(P\)</span>. Hence <span class="math inline">\(W\gtrsim\rho\sqrt{\log d}\)</span>,
+a contradiction for large enough <span class="math inline">\(C_0\)</span>. Adjoin <span class="math inline">\(u\)</span> to the resulting
+span. Dividing the residual bound by <span class="math inline">\(\ell_e\)</span> proves the assertion.</p>
+<p class="qed">□</p></div>
+<p>Put <span class="math inline">\(l_i=\Pi v_i\)</span>, <span class="math inline">\(w_i=(I-\Pi)v_i\)</span>. Weighted Cauchy–Schwarz gives
+<span class="anchor" id="eq-10"></span><span class="math display">\[\sum_i\n{w_i}^2\le B\sum_i\sum_{e\ni i} b_e\n{(I-\Pi)x_e}^2
+                   \le 2BU .\tag{10}\]</span>
+We need small discrepancy in <span class="math inline">\(L\)</span> without losing the estimate on its
+orthogonal complement.</p>
+<article class="stmt lemma" id="WB-0213.005"><p class="sh"><a class="num" href="#WB-0213.005">Lemma 5</a>. <a class="tag" href="../../t/WB-0213.005/index.html" title="permanent address of this statement">WB-0213.005</a></p><div class="st it"><p>For any block <span class="math inline">\(I_0\)</span> of vertices there are signs <span class="math inline">\(\tau_i\)</span> such that
+<span class="math display">\[\Big\|\sum_{i\in I_0}\tau_i l_i\Big\|^2\le 4k B^2,\qquad
+ \Big\|\sum_{i\in I_0}\tau_i w_i\Big\|^2\le 6\sum_{i\in I_0}\n{w_i}^2 .\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0213.006">Lemma 6</a>, <a href="#WB-0213.001">Theorem 1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Start at <span class="math inline">\(s_i=0\)</span> in the cube <span class="math inline">\([-1,1]^{I_0}\)</span>, keeping
+<span class="math inline">\(\sum_i s_i l_i=0\)</span>. Freeze coordinates on reaching a face.
+When there are <span class="math inline">\(n&gt;2k\)</span> free coordinates there is a nonzero direction
+<span class="math inline">\(c\)</span> supported on them such that
+<span class="math display">\[\sum_i c_i l_i=0,\qquad
+    \Big\|\sum_i c_i w_i\Big\|^2\le 2\sum_i c_i^2\n{w_i}^2 .\]</span>
+To see this, take the Gram matrix of the free <span class="math inline">\(w_i/\n{w_i}\)</span>, using
+zero columns for zero vectors. Its trace is at most <span class="math inline">\(n\)</span>, so fewer
+than <span class="math inline">\(n/2\)</span> eigenvalues exceed two. Require the vector
+<span class="math inline">\((c_i\n{w_i})_i\)</span> to be perpendicular to their eigenspaces.
+Together with the <span class="math inline">\(k\)</span> linear constraints this leaves a nonzero solution.</p>
+<p>The function
+<span class="math inline">\(\|\sum_i s_i w_i\|^2-2\sum_i s_i^2\n{w_i}^2\)</span>
+is concave along this direction. Move to a boundary endpoint where
+it does not increase. Each move freezes at least one coordinate. When at most <span class="math inline">\(2k\)</span>
+remain free, the squared norm in this function is at most <span class="math inline">\(2\sum_i\n{w_i}^2\)</span>. Round the remaining coordinates
+independently to signs of means <span class="math inline">\(s_i\)</span>. The expected squared norm
+of the signed <span class="math inline">\(l_i\)</span> sum is at most <span class="math inline">\(2kB^2\)</span>, and that of the
+signed <span class="math inline">\(w_i\)</span> sum is at most <span class="math inline">\(3\sum_i\n{w_i}^2\)</span>, by adding the
+variances. The sum of the two squared norms divided by their respective bounds
+has mean at most two, omitting any zero denominator. Some outcome
+therefore satisfies both claims.</p>
+<p class="qed">□</p></div>
+<h3 id="s-3.4"><span class="n">3.4</span> Counting the cuts</h3>
+<p>A single signing per block would provide only <span class="math inline">\(2^{O(\sqrt d)}\)</span>
+choices after flipping the blocks. We use the difference of two signings
+in a common cell, as in the partial coloring method
+[<a href="#bib-Mat">8</a>, §4.6, pp. 128–129]. Counting how many ordered pairs can
+lead to the same completion gives the exponential multiplicity we need.</p>
+<article class="stmt lemma" id="WB-0213.006"><p class="sh"><a class="num" href="#WB-0213.006">Lemma 6</a>. <a class="tag" href="../../t/WB-0213.006/index.html" title="permanent address of this statement">WB-0213.006</a></p><div class="st it"><p>In a block of <span class="math inline">\(b=\lceil\sqrt d\rceil\)</span> vertices, at least
+<span class="math inline">\((4/3)^b 2^{-o(b)}\)</span> signings satisfy
+<span class="math display">\[\Big\|\sum_i\tau_i l_i\Big\|\le3\sqrt{k}\,B,\qquad
+  \Big\|\sum_i\tau_i w_i\Big\|\le4\Big(\sum_i\n{w_i}^2\Big)^{1/2}.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0213.005">Lemma 5</a>. <b>Used by:</b> <a href="#WB-0213.001">Theorem 1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(V=\sum_i\n{w_i}^2\)</span>. At least half of all signs have
+<span class="math inline">\(\|\sum_i\tau_i w_i\|\le\sqrt{2V}\)</span> by the second moment.
+The corresponding <span class="math inline">\(l_i\)</span> sums lie in a ball of radius <span class="math inline">\(bB\)</span> in <span class="math inline">\(L\)</span>.
+It is covered by at most <span class="math inline">\((1+2b)^k=2^{o(b)}\)</span> balls of radius <span class="math inline">\(B\)</span>.
+Indeed a maximal <span class="math inline">\(B\)</span>-separated set covers, and disjoint open balls
+of radius <span class="math inline">\(B/2\)</span> around its points fit inside radius <span class="math inline">\(bB+B/2\)</span>.</p>
+<p>Take <span class="math inline">\(2^{b-o(b)}\)</span> signings in one ball. For each ordered pair take
+half its difference. The resulting partial signing has the two norms
+at most <span class="math inline">\(B\)</span> and <span class="math inline">\(\sqrt{2V}\)</span>. Complete its zeros by
+Lemma <a class="ref" href="#WB-0213.005">5</a> on that subset. The triangle inequality gives
+the stated bounds since <span class="math inline">\(\sqrt2+\sqrt6&lt;4\)</span>. For any fixed completion
+each coordinate of the ordered pair is either two equal signs or
+the unique ordered pair with the prescribed nonzero half-difference.
+Thus at most <span class="math inline">\(3^b\)</span> pairs can yield a given signing. Dividing proves
+the claim.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Conclusion of Theorem <a class="ref" href="#WB-0213.001">1</a>.</em>
+Partition a random ordering into blocks of <span class="math inline">\(\lceil\sqrt d\rceil\)</span>
+vertices, allowing a shorter last block. Each edge has probability
+<span class="math inline">\(O(1/\sqrt d)\)</span> of lying in a block. Fix a partition with total
+within-block <span class="math inline">\(q\)</span>-weight <span class="math inline">\(O(U/\sqrt d)\)</span>. Use Lemma <a class="ref" href="#WB-0213.006">6</a>
+on the full blocks and Lemma <a class="ref" href="#WB-0213.005">5</a> on any remainder.
+There are at least <span class="math inline">\((4/3)^d2^{-o(d)}\)</span> choices satisfying these norm
+bounds. They split into orbits under independent block flips, since
+the bounds are sign symmetric. In each orbit take uniform flips. The final signed vertex count has second moment at most
+the sum of the squared block sizes, which is <span class="math inline">\(O(d^{3/2})\)</span>. Thus the
+cut is balanced with probability <span class="math inline">\(1-O(d^{-1/2})\)</span>.</p>
+<p>Write <span class="math inline">\(j(i)\)</span> for the block of <span class="math inline">\(i\)</span>. In
+<span class="math inline">\(2R_A=\sum_j\epsilon_j\sum_{i:j(i)=j}\tau_i v_i\)</span>, the cross terms
+vanish in expectation. Thus <span class="math inline">\(\E\n{\Pi R_A}^2=O(\sqrt d\,k B^2)\)</span>
+and <span class="math inline">\(\E\n{(I-\Pi)R_A}^2=O(BU)\)</span> by the signing lemmas
+and <a class="ref" href="#eq-10">(10)</a>. Use <span class="math inline">\(Q'=Q_{A,{\rm out}}\)</span>,
+discarding all within-block edges. Their contribution to <span class="math inline">\(Q/2\)</span> has
+operator norm <span class="math inline">\(O(U/\sqrt d)\)</span>. By <a class="ref" href="#eq-9">(9)</a> and Markov’s inequality
+on the three squared errors, at least half of each orbit gives balanced
+cuts with
+<span class="math display">\[K=O(Bd^{5/16}),\qquad J=O(\sqrt{BU}),\qquad
+  \delta=O\bigl(U/\sqrt d+d^{1/4}\sqrt{BU}\bigr).\]</span>
+Indeed <span class="math inline">\(\sqrt d\,k=O(d^{5/8})\)</span>, and
+<span class="math inline">\(J\delta/U=O(\sqrt{BU/d}+Bd^{1/4})=O(Bd^{1/4})\)</span>, since <span class="math inline">\(2U\le dB\)</span>.
+Lemma <a class="ref" href="#WB-0213.003">3</a> now gives, for every hub pair in the hull,
+<span class="math display">\[T-\F_A(z,w)\le C_1 B\rho+C_2 B d^{5/16} r .\]</span>
+Even after identifying complements there are at least <span class="math inline">\(2^{d/4}\)</span>
+such cuts for large <span class="math inline">\(d\)</span>, since <span class="math inline">\(\log_2(4/3)&gt;1/4\)</span>.
+If <span class="math inline">\(h\ge C_2 B d^{5/16}\)</span>, feasibility forces
+<span class="math inline">\(\min(a,1/4)dW&lt;C_1 B\rho\)</span>, taking <span class="math inline">\(a=1\)</span> in <a class="ref" href="#eq-2">(2)</a>.
+Substituting <span class="math inline">\(\rho=C_0 W/\sqrt{\log d}\)</span> proves <a class="ref" href="#eq-3">(3)</a>.</p>
+<p>In the first alternative <span class="math inline">\(d=O_a(B)\)</span> gives <span class="math inline">\(h=O_a(B^{21/16})\)</span>.
+In the second, splitting at <span class="math inline">\(d=\sqrt B\)</span> gives
+<span class="math inline">\(d=O_a(B/\sqrt{\log B})\)</span>, so the bound <span class="math inline">\(h\le B\sqrt d\)</span> finishes
+the proof. For <span class="math inline">\(h\ge cB\sqrt d\)</span> only the second alternative survives
+as <span class="math inline">\(d\)</span> grows. Substitute <span class="math inline">\(B=m(d-1)\)</span> and use <a class="ref" href="#eq-6">(6)</a> for
+sufficiency.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> From bridge width to a uniform circuit bound</h2>
+<p>We give the transfer in detail because the threshold and the order of
+the coefficient maps matter. We first exhibit one placement where the
+graph tensor costs more than any sum obtained from a small circuit.
+Then we realize its polynomial by sparse cycle and matching instances.
+All price comparisons take place over <span class="math inline">\(K=\overline F\)</span>.</p>
+<h3 id="s-4.1"><span class="n">4.1</span> The tensor and the price of a sum</h3>
+<p>Give each edge of <span class="math inline">\(K_d\)</span> an independent <span class="math inline">\(m\)</span>-bit string <span class="math inline">\(\sigma_{ij}
+=\sigma_{ji}\)</span>. Put <span class="math inline">\(B=m(d-1)\)</span> and let <span class="math inline">\(\sigma_i\)</span> list the strings
+incident to <span class="math inline">\(i\)</span> in order of their other endpoint. The polynomial
+of [<a href="#bib-Cl">1</a>, Appendix E.2, p. 32] is
+<span class="math display">\[f_{d,m}=\sum_{\sigma}\prod_{i=1}^d X_{i,\sigma_i},
+  \qquad X_{i,\alpha}\quad(\alpha\in\{0,1\}^B).\]</span>
+Its coefficient tensor for one variable per row belongs to
+<span class="math inline">\(\bigotimes_i K^{2^B}\)</span>. In row <span class="math inline">\(i\)</span> split each basis vector indexed by
+<span class="math inline">\(\alpha=(\alpha_j)_{j\ne i}\)</span> as
+<span class="math inline">\(e_\alpha\mapsto\bigotimes_{j\ne i}e_{\alpha_j}\)</span>.
+This is a linear isomorphism to <span class="math inline">\(\bigotimes_{j\ne i} K^{2^m}\)</span>.
+After reordering, the tensor is the product over <span class="math inline">\(i&lt;j\)</span> of
+<span class="math inline">\(\sum_{\beta\in\{0,1\}^m} e_\beta\otimes e_\beta\)</span> at <span class="math inline">\(p_{ij},p_{ji}\)</span>.
+Indeed each consistent tuple comes from exactly one <span class="math inline">\(\sigma\)</span>.</p>
+<p>We use the following content of the Euclidean price theorem
+[<a href="#bib-Eu">3</a>, Theorem 1.1]. On any finite set <span class="math inline">\(P\)</span> of positive diameter,
+the price of a tensor with indices at these sites is
+<span class="math inline">\(H=W(P)\log_2\Phi_P\)</span>, where the spectral point <span class="math inline">\(\Phi_P\)</span> adds on
+direct sums, multiplies on tensor products and cannot increase under
+linear maps at individual sites. Group indices at the same site, and
+give unused sites a one-dimensional factor. The price is unchanged
+by adjoining sites, and the price of the equality tensor on two sites
+distance <span class="math inline">\(l\)</span> apart with <span class="math inline">\(q\)</span> labels is <span class="math inline">\(l\log_2 q\)</span>. Hence the
+split coefficient tensor costs exactly <span class="math inline">\(T\)</span>. Contracting a product of
+wires by linear maps at its sites costs at most the sum of their prices.</p>
+<p>For tensors <span class="math inline">\(U_j\)</span> on the same terminal spaces, their sum is a local
+linear image of their direct sum, using addition of blocks at every
+site. Therefore
+<span class="anchor" id="eq-11"></span><span class="math display">\[H\Big(\sum_{j=1}^s U_j\Big)
+ \le W(P)\log_2\sum_{j=1}^s 2^{H(U_j)/W(P)}
+ \le \max_j H(U_j)+W(P)\log_2 s .\tag{11}\]</span>
+Use each term’s own hubs and evaluate the sum on <span class="math inline">\(P\)</span> alone by
+compatibility, with <span class="math inline">\(H(0)=-\infty\)</span>. Substituting <span class="math inline">\(T-D_A(h)\)</span>
+for each term’s price in the middle expression gives
+<span class="math inline">\(T+W\log_2\sum_A 2^{-D_A(h)/W}\)</span>, explaining <a class="ref" href="#eq-2">(2)</a>.</p>
+<p>In fixed format the sublevels of <span class="math inline">\(H\)</span> are Zariski closed
+[<a href="#bib-Cir">4</a>, Lemma 2.1]. To see this, if <span class="math inline">\(U\)</span> lies in the closure of
+<span class="math inline">\(H\le b\)</span>, its tensor power <span class="math inline">\(U^{\otimes n}\)</span> lies in the span of the
+corresponding powers from that set. Indeed the power map is polynomial
+and a linear span is closed. In ambient dimension <span class="math inline">\(v\)</span> that span has
+dimension at most <span class="math inline">\(\binom{n+v-1}{v-1}\)</span>, by expanding in coordinate
+monomials. Nonzero scalar multiplication preserves price. Applying
+<a class="ref" href="#eq-11">(11)</a> to a basis expansion gives
+<span class="math inline">\(nH(U)\le nb+O_{v,P}(\log(n+1))\)</span>. Divide by <span class="math inline">\(n\)</span> and pass to the limit.</p>
+<h3 id="s-4.2"><span class="n">4.2</span> A cut for every term</h3>
+<p>Here is the balanced-product argument of Valiant, Skyum, Berkowitz and
+Rackoff [<a href="#bib-VSBR">5</a>, Lemma 1, pp. 642–643] in the row form used in
+[<a href="#bib-Cl">1</a>, Lemma E.4] and [<a href="#bib-Cir">4</a>, Lemma 3.3].
+At each gate of a size-<span class="math inline">\(s\)</span> circuit, retain the component of row
+multidegree <span class="math inline">\(\one_I\)</span> for each <span class="math inline">\(I\subseteq[d]\)</span>. Addition and
+subtraction are componentwise. The product rule is
+<span class="math inline">\((PQ)_I=\sum_{J\subseteq I} P_J Q_{I\setminus J}\)</span>.
+Exponents never decrease under multiplication. The <span class="math inline">\(3^d\)</span> ordered
+splits per product and at most <span class="math inline">\(s+1\)</span> inputs in the connected circuit
+give at most <span class="math inline">\(8\cdot3^d(s+1)\)</span> gates including inputs after expansion.</p>
+<p>For <span class="math inline">\(d\ge4\)</span>, expand the full-row component into signed parse trees, omitting zero leaves and the trees containing them.
+At a sum or difference follow the selected summand, and at a product
+follow the child with more rows, breaking ties in a fixed order.
+Stop the first time at most <span class="math inline">\(2d/3\)</span> rows remain. A product step preserves at least half the rows, so the
+stopping gate carries a balanced set <span class="math inline">\(A\)</span>.
+For a fixed stopping gate, every parse below its distinguished occurrence
+can be inserted into every corresponding context. Choices on the path
+use only fixed row sets and the summands chosen above the occurrence.
+Consequently these trees sum to the gate polynomial times the signed
+sum of its contexts on the complementary rows. Group by unordered cut,
+transposing a factorization when necessary. This gives one tensor per
+cut, of matrix rank at most <span class="math inline">\(8\cdot3^d(s+1)\)</span> across it.</p>
+<p>Splitting the row spaces preserves that rank across the induced cut of
+incidences. A rank-<span class="math inline">\(q\)</span> expression <span class="math inline">\(\sum_{\nu=1}^q a_\nu\otimes b_\nu\)</span>
+can be produced by a <span class="math inline">\(q\)</span>-label wire between the two hubs. At each hub
+the local map sends label <span class="math inline">\(\nu\)</span> to the array <span class="math inline">\(a_\nu\)</span> or <span class="math inline">\(b_\nu\)</span>
+on its outgoing indices. Using equality wires to the terminals transmits
+those indices, at cost <span class="math inline">\(\F_A(z,w)\)</span>. The bridge width is <span class="math inline">\(\log_2 q\)</span>.
+Zero terms may be omitted.</p>
+<p>Take <span class="math inline">\(m\ge100\sqrt{\log d}\)</span>. If
+<span class="math inline">\(\log_2(s+1)+d\log_2 3+3\le md^{3/2}/6\)</span>, equations
+<a class="ref" href="#eq-5">(5)</a> and <a class="ref" href="#eq-11">(11)</a> bound the price of the resulting
+tensor by <span class="math inline">\(T-md/18+dW&lt;T\)</span>. Extraction of the indicated coefficients
+from the degree-<span class="math inline">\(d\)</span> part and the basis splitting are linear. Their
+images of coefficient limits belong to the closure of the images.
+The same strict gap thus holds for border size <span class="math inline">\(s\)</span>, contradicting
+the exact price of <span class="math inline">\(f_{d,m}\)</span>. We have proved
+<span class="anchor" id="eq-12"></span><span class="math display">\[\log_2\!\big(\bs_F^{[d]}(f_{d,m})+1\big)
+           &gt; md^{3/2}/6-d\log_2 3-3 .\tag{12}\]</span></p>
+<h3 id="s-4.3"><span class="n">4.3</span> Projection without a field-dependent threshold</h3>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0213.002">2</a>.</em>
+Use the sparse completeness lemma [<a href="#bib-Cir">4</a>, Lemma 3.4, “Sparse completeness
+projections”]. A bounded-fan-in Boolean verifier guesses bits,
+tests acceptance and lists weighted output bits. Sum over accepting
+guesses the product of the weights at true outputs, using each variable
+once in the list. For total length <span class="math inline">\(s\)</span> counting guesses, gates, wires
+and outputs, the lemma gives a projection of <span class="math inline">\(\HC_M\)</span> with
+<span class="math inline">\(M=O(s+1)\)</span>, and also of <span class="math inline">\(\Per_M\)</span> outside characteristic two.
+Its graphs have row and column degree at most three. Both constructions
+run in polynomial time with field-independent orders.
+Only the matching construction needs <span class="math inline">\(1/2\)</span>.</p>
+<p>Guess the <span class="math inline">\(m\)</span> bits of each edge once, accept every guess, and output
+the comparison <span class="math inline">\([\sigma_i=\alpha]\)</span> with weight <span class="math inline">\(X_{i,\alpha}\)</span> for
+each <span class="math inline">\(i,\alpha\)</span>. Exactly one output per row is true. This realizes
+<span class="math inline">\(f_{d,m}\)</span> with length <span class="math inline">\(O(dB2^B)\)</span>, counting the wires into every
+comparison. There is no multiplicity from auxiliary guesses.</p>
+<p>Set <span class="math inline">\(m(d)=128\lceil\sqrt{\lceil\log_2 d\rceil}\rceil\)</span>. Choose the
+largest <span class="math inline">\(d\ge4\)</span> with <span class="math inline">\(B=m(d)(d-1)\le\frac12\log_2 N\)</span>. For all
+sufficiently large <span class="math inline">\(N\)</span> this gives
+<span class="math display">\[B\asymp\log N,\qquad d\asymp\frac{\log N}{\sqrt{\log\log N}},
+  \qquad M=O(dB2^B)=o(N).\]</span>
+The bounded ratio of consecutive budgets proves the first estimate.
+For the second, <span class="math inline">\(B\asymp d\sqrt{\log d}\)</span> implies
+<span class="math inline">\(\log d\asymp\log B\)</span>. All choices use only integer comparisons.</p>
+<p>Pad to order <span class="math inline">\(N\)</span> by replacing one directed vertex by a forced path
+with all incoming arcs at its start and outgoing arcs at its end, or
+by adjoining an identity block in the permanent case. Contracting the
+path or removing the forced matching edges recovers the original cover
+with its weight. To obtain the sparse form keep distinct variables at
+all allowed positions and set all others to zero. Specialization of the
+allowed entries to the verifier weights and padding constants gives
+<span class="math inline">\(f_{d,m}\)</span>. The padded supports still have row and column degree at most three.</p>
+<p><strong>The order of the coefficient maps.</strong>
+A substitution by constants can mix degrees. For every approximating
+circuit of size <span class="math inline">\(s\)</span>, first compute components through degree <span class="math inline">\(N\)</span> at
+each gate by truncated convolution, using <span class="math inline">\(O((N+1)^2(s+1))\)</span> gates.
+Specialize only the isolated degree-<span class="math inline">\(N\)</span> output and then take its
+degree-<span class="math inline">\(d\)</span> component. Both operations on coefficients are linear.
+Thus if the sparse form has degree-component border size <span class="math inline">\(s\)</span>, then
+<span class="math inline">\(\bs_F^{[d]}(f_{d,m})\le C(N+1)^2(s+1)\)</span> with absolute <span class="math inline">\(C\)</span>.
+The full polynomial specializes to the sparse one by setting entries
+to zero, preserving homogeneous degrees.</p>
+<p>By <a class="ref" href="#eq-12">(12)</a>, <span class="math inline">\(\log_2(s+1)\)</span> is at least
+<span class="math inline">\(md^{3/2}/6-O(d+\log N)\)</span>. The leading term has order
+<span class="math inline">\((\log N)^{3/2}/(\log\log N)^{1/4}\)</span>. All thresholds used to absorb
+the error are absolute, as required.</p>
+<p class="qed">□</p></div></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-Cl">Claude (Anthropic).
+<a href="https://hexagonmath.org/abs/2611.00954v1"><em>VP <span class="math inline">\(\ne\)</span> VNP over every field</em></a>.
+23 November 2026. Appendix E, especially pp. 32–37.</li><li id="bib-VP">OpenAI.
+<a href="https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/VP-and-VNP-are-different-November-23-2026"><em>VP and VNP are different</em></a>.
+23 November 2026, §2.1.</li><li id="bib-Eu">OpenAI.
+<a href="https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026"><em>Euclidean geometry in the asymptotic spectrum of tensors</em></a>.
+24 November 2026, Theorem 1.1.</li><li id="bib-Cir">OpenAI.
+<a href="https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026"><em>Circuit lower bounds for Hamiltonian cycle and the permanent</em></a>.
+24 November 2026, §§1–3.</li><li id="bib-VSBR">L. G. Valiant, S. Skyum, S. Berkowitz and C. Rackoff.
+<a href="https://doi.org/10.1137/0212043">Fast parallel computation of polynomials using few processors</a>.
+<em>SIAM J. Comput.</em> <strong>12</strong> (1983), 641–644.</li><li id="bib-Notes">GPT-6 Astra (OpenAI ChatGPT Pro).
+<em>Exponent audit and finite-field descent</em>. Unpublished research
+notes, 25 November 2026, EX40–41 and EX45.</li><li id="bib-Long">GPT-6 Astra (OpenAI ChatGPT Pro).
+<em>Superpolynomial border circuit lower bounds in Valiant’s VNP from
+Strassen–Fritz spectral comparison</em>. Unpublished manuscript, 12 December
+2026, §§40 and 45, pp. 179–182 and 201–205.</li><li id="bib-Mat">J. Matoušek.
+<a href="https://people.fjfi.cvut.cz/vybirja2/TUM-IBC/Matousek_Geometric_Discrepancy.pdf"><em>Geometric Discrepancy. An Illustrated Guide</em></a>.
+Springer, corrected printing, 2010, §4.6, pp. 128–129.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

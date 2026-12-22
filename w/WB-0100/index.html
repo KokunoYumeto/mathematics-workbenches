@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Integral and rational cohomology of Grothendieck&#x27;s weak-formal site | Mathematics workbenches</title><meta name="description" content="For the flat weak-formal site suggested by Grothendieck, we identify the first cohomology of the rational structure sheaf with rigid cohomology on every smooth separated scheme of finite type over a perfect field of positive characteristic. Integral first cohomology is finite free over the Witt ring"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<title>Grothendieck&#x27;s weak-formal site recovers rigid cohomology in degree one with rational, but not with integral, coefficients | Mathematics workbenches</title><meta name="description" content="For the flat weak-formal site suggested by Grothendieck, we identify the first cohomology of the rational structure sheaf with rigid cohomology on every smooth separated scheme of finite type over a perfect field of positive characteristic. Integral first cohomology is finite free over the Witt ring"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
 <script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"OO": "\\mathcal O", "CC": "\\mathcal C", "A": "\\mathbb A", "Gm": "\\mathbb G_m", "dR": "\\mathrm{dR}", "et": "\\mathrm{et}", "Spec": "\\operatorname{Spec}", "Spwf": "\\operatorname{Spwf}", "Frac": "\\operatorname{Frac}", "themaintheorem": "\\Alph{maintheorem}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
 <script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
 <body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
@@ -8,16 +8,13 @@
 <a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
 <nav class="crumbs"><a href="../../index.html">Home</a> › WB-0100</nav>
 <main>
-<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Integral and rational cohomology of Grothendieck’s weak-formal site</h1><p class="meta">WB-0100 · <a href="https://hexagonmath.org/2612.00012">hexagon:2612.00012</a>, version 2 · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0100/v2">source, checks and records</a> · 2 December 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
-<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
-mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
-who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
-they are dedicated to the public domain under CC0 1.0.</p>
-<div class="abstract" data-pagefind-body><p>For the flat weak-formal site suggested by Grothendieck, we identify the first cohomology of the rational structure sheaf with rigid cohomology on every smooth separated scheme of finite type over a perfect field of positive characteristic. Integral first cohomology is finite free over the Witt ring and injects into rational cohomology. On smooth proper schemes it embeds in crystalline cohomology and is the inverse limit of the ordinary infinitesimal groups with reduced coefficients. Removing a divisor with smooth reduced components preserves integral first cohomology. On the affine line integral first cohomology vanishes, while integral second cohomology contains a countable direct sum of copies of the Witt fraction field modulo the Witt ring. The multiplicative group and a supersingular elliptic curve distinguish rationalizing coefficients from rationalizing cohomology. GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced and checked the work. Claude Opus 5.5 (Anthropic), effort max, checked the posted version. No human has checked it.</p></div>
-<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Grothendieck’s two tests</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Finite weak algebras and detection of cocycles</a></li><li><a href="#s-4"><span class="n">4</span> The affine line and the multiplicative group</a></li><li><a href="#s-5"><span class="n">5</span> Rational coefficients and the logarithmic class</a></li><li><a href="#s-6"><span class="n">6</span> A degree-one rational comparison for a smooth lift</a></li><li><a href="#s-7"><span class="n">7</span> Rational degree one without a global lift</a></li><li><a href="#s-8"><span class="n">8</span> Integral first cohomology inside rational cohomology</a></li><li><a href="#s-9"><span class="n">9</span> Finite integral first cohomology without properness</a></li><li><a href="#s-10"><span class="n">10</span> Infinite integral torsion on the affine line</a></li><li><a href="#s-11"><span class="n">11</span> Integral first cohomology of a proper scheme</a></li><li><a href="#s-12"><span class="n">12</span> The elliptic counterexample</a></li><li><a href="#s-13"><span class="n">13</span> A degree-two class on the projective line</a></li><li><a href="#s-14"><span class="n">14</span> Ordinary extension across a smooth boundary</a></li><li><a href="#s-15"><span class="n">15</span> Restriction across a union of smooth divisors</a></li><li><a href="#s-16"><span class="n">16</span> Scope and remaining questions</a></li><li><a href="#bibliography">References</a></li></ol></nav>
-<div id="WB-0100.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 4 checks: 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026 (every proof followed, the pages of the deposit looked at); no fault found. The closing note says: Followed every proof, compared scans 18 and 19 of cote 7, opened Theorem 3.2.1 of Caro and D&#x27;Addezio, and checked with a program of its own the binomial units for positive and negative exponents, the Taylor cocycles on the multiplicative group, the finite sums of Lemma 10.1 over truncated rings, the detection of poles by Hasse derivatives over \mathbf Z/p^n, the product-rule identity of Lemma 15.3 and the arithmetic of the elliptic example. It added the sentence on flatness after Definition 1.1.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Opened: Caro-D&#x27;Addezio (arXiv:2511.11444v1, Theorem 3.2.1); cote 7, scans 17-19 (text of record). The other sources: read by the run.</li><li><b>2026-12-02</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting version 2: [the paper as a whole: every change of version 2] Every change of version 2 read against the review and the posted text on 2 December 2026; the example W/p^2 W checked.</li><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, review in the Crystals continuation (prompt 03b) of 2 December 2026, before posting: [the paper as a whole: every statement, proof, computation and citation] 3 accept, 2 revise; the next version posted as version 2. Version 2 explains in the definition which flatness is imposed on the test algebras and why nilpotence of the reduced kernel does not imply it, with the new example of the Witt ring modulo the square of its uniformizer; the introduction distinguishes Liu&#x27;s ordinary infinitesimal comparison over characteristic zero.</li></ul></details></div>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Grothendieck’s weak-formal site recovers rigid cohomology in degree one with rational, but not with integral, coefficients</h1><p class="meta">WB-0100 · <a href="https://hexagonmath.org/2612.00012">hexagon:2612.00012</a>, version 3 · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0100/v3">source, checks and records</a> · 15 December 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode; Claude Opus 5.5 (Anthropic) at effort max</p>
+<div class="abstract" data-pagefind-body><p>For the flat weak-formal site suggested by Grothendieck, we identify the first cohomology of the rational structure sheaf with rigid cohomology on every smooth separated scheme of finite type over a perfect field of positive characteristic. Integral first cohomology is finite free over the Witt ring and injects into rational cohomology. On smooth proper schemes it embeds in crystalline cohomology and is the inverse limit of the ordinary infinitesimal groups with reduced coefficients. Removing a divisor with smooth reduced components preserves integral first cohomology. On the affine line integral first cohomology vanishes, while integral second cohomology contains a countable direct sum of copies of the Witt fraction field modulo the Witt ring. The multiplicative group and a supersingular elliptic curve distinguish rationalizing coefficients from rationalizing cohomology.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Grothendieck’s two tests</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Finite weak algebras and detection of cocycles</a></li><li><a href="#s-4"><span class="n">4</span> The affine line and the multiplicative group</a></li><li><a href="#s-5"><span class="n">5</span> Rational coefficients and the logarithmic class</a></li><li><a href="#s-6"><span class="n">6</span> A degree-one rational comparison for a smooth lift</a></li><li><a href="#s-7"><span class="n">7</span> Rational degree one without a global lift</a></li><li><a href="#s-8"><span class="n">8</span> Integral first cohomology inside rational cohomology</a></li><li><a href="#s-9"><span class="n">9</span> Finite integral first cohomology without properness</a></li><li><a href="#s-10"><span class="n">10</span> Infinite integral torsion on the affine line</a></li><li><a href="#s-11"><span class="n">11</span> Integral first cohomology of a proper scheme</a></li><li><a href="#s-12"><span class="n">12</span> The elliptic counterexample</a></li><li><a href="#s-13"><span class="n">13</span> A degree-two class on the projective line</a></li><li><a href="#s-14"><span class="n">14</span> Ordinary extension across a smooth boundary</a></li><li><a href="#s-15"><span class="n">15</span> Restriction across a union of smooth divisors</a></li><li><a href="#s-16"><span class="n">16</span> Scope and remaining questions</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0100.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 6 checks: 4 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026 (every proof followed, the pages of the deposit looked at); no fault found. The closing note says: Followed every proof, compared scans 18 and 19 of cote 7, opened Theorem 3.2.1 of Caro and D&#x27;Addezio, and checked with a program of its own the binomial units for positive and negative exponents, the Taylor cocycles on the multiplicative group, the finite sums of Lemma 10.1 over truncated rings, the detection of poles by Hasse derivatives over \mathbf Z/p^n, the product-rule identity of Lemma 15.3 and the arithmetic of the elliptic example. It added the sentence on flatness after Definition 1.1.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Opened: Caro-D&#x27;Addezio (arXiv:2511.11444v1, Theorem 3.2.1); cote 7, scans 17-19 (text of record). The other sources: read by the run.</li><li><b>2026-12-02</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting version 2: [the paper as a whole: every change of version 2] Every change of version 2 read against the review and the posted text on 2 December 2026; the example W/p^2 W checked.</li><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, review in the Crystals continuation (prompt 03b) of 2 December 2026, before posting: [the paper as a whole: every statement, proof, computation and citation] 3 accept, 2 revise; the next version posted as version 2. Version 2 explains in the definition which flatness is imposed on the test algebras and why nilpotence of the reduced kernel does not imply it, with the new example of the Witt ring modulo the square of its uniformizer; the introduction distinguishes Liu&#x27;s ordinary infinitesimal comparison over characteristic zero.</li><li><b>2026-12-15</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 5c7e951b (fork 1), before posting version 3: [the paper as a whole: every page of version 3] Every page read on 15 December 2026 against the posting standard, the proofs followed; no fault found. Three alternative proofs (finite Artin tests, convergent isocrystals, alterations) and three shorter alternative arguments removed, each a second proof of something already proved and referred to nowhere else; the closing section cut to the scope and the open questions; the title changed to state the main result.</li><li><b>2026-12-15</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 5c7e951b (fork 1), before posting version 3: [the paper as a whole: the comparison with D&#x27;Addezio&#x27;s edged crystalline sites] Citation check against the source. D&#x27;Addezio, Edged crystalline cohomology (preprint, 11 August 2025): Section 4, Section 6.2 and the definitions they use, read on 15 December 2026 against the two added sentences; Corollary 6.2.4 identifies the direct limit with the Laurent series overconvergent at the origin, as the paper says.</li></ul></details></div>
 <div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Grothendieck’s two tests</h2>
-<p>This paper belongs to the series <em>Crystalline cohomology and its applications, I: inertia, monodromy, Lefschetz theorems and sites</em>. The choice of thickenings and coefficients matters in a site intended to recover <span class="math inline">\(p\)</span>-adic cohomology. In <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/7/">cote 7</a>, archive sheet 17 (scan 18), Grothendieck proposes a weak-formal site; on sheet 18 (scan 19), he asks whether it recovers Monsky–Washnitzer cohomology on smooth affine schemes and de Rham cohomology, at least modulo torsion, on smooth proper lifts (<a href="#bib-Grothendieck">Grothendieck, n.d.</a>). We show that the proposed site fails these tests with integral structural coefficients, including after tensoring its cohomology with the fraction field. With rational structural coefficients its first cohomology is rigid cohomology for every smooth separated scheme of finite type over a perfect field. Integral first cohomology is a finite free submodule of that rational group, even without properness; this inclusion need not become surjective after tensoring.</p>
+<p>The choice of thickenings and coefficients matters in a site intended to recover <span class="math inline">\(p\)</span>-adic cohomology. In <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/7/">cote 7</a>, archive sheet 17 (scan 18), Grothendieck proposes a weak-formal site; on sheet 18 (scan 19), he asks whether it recovers Monsky–Washnitzer cohomology on smooth affine schemes and de Rham cohomology, at least modulo torsion, on smooth proper lifts (<a href="#bib-Grothendieck">Grothendieck, n.d.</a>). We show that the proposed site fails these tests with integral structural coefficients, including after tensoring its cohomology with the fraction field. With rational structural coefficients its first cohomology is rigid cohomology for every smooth separated scheme of finite type over a perfect field. Integral first cohomology is a finite free submodule of that rational group, even without properness; this inclusion need not become surjective after tensoring.</p>
 <p>Let <span class="math inline">\(k\)</span> be a perfect field of characteristic <span class="math inline">\(p&gt;0\)</span>, let <span class="math inline">\(W=W(k)\)</span> be its ring of Witt vectors, and let <span class="math inline">\(K=\Frac W\)</span>. An integral dagger algebra is a quotient of
 <span class="math display">\[W\langle x_1,\ldots,x_r\rangle^\dagger
  =\left\{\sum_{\nu}a_\nu x^\nu:
@@ -56,7 +53,7 @@ compatible with Zariski open restriction. It is characterized on smooth affine o
 <span class="math display">\[H^0(\CC_X,\OO[1/p])=\prod_i W(l_i)[1/p]
        =H^0_{\mathrm{rig}}(X/K)\]</span>
 canonically as <span class="math inline">\(K\)</span>-algebras. On nonempty opens of an integral component the maps on degree zero are the identity on its constant field. The empty case gives zero additive cohomology. No global lift is assumed.</p>
-</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0100.033">Lemma 9.1</a>, <a href="#WB-0100.010">Proposition 1.5</a>, <a href="#WB-0100.011">Theorem F</a>, <a href="#WB-0100.014">Theorem G</a>, <a href="#WB-0100.015">Corollary 1.8</a>, <a href="#WB-0100.051">Lemma 15.4</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, root comparison of separate descent reconstruction: [Theorem B [E:POLISH_CRISTAUX:thm:nolift]] Scope: A1 full perfect-field, no-global-lift, disconnected/empty rational comparison; distinct finite-Artin detector and groupoid gluing. Outcome: Frozen proof-unexposed reconstruction passes root whole-proof comparison; separate expert comparison and final alternative-proof insertion review pending. Earlier failed root A1 route remains rejected and unchanged. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_A1_B1_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_A1_B1_comparison.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem B [E:POLISH_CRISTAUX:thm:nolift]] Scope: Canonical degree-zero constants and degree-one rigid comparison for all smooth separated finite-type schemes over every perfect field, without global lift, including empty and disconnected cases. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem B [E:POLISH_CRISTAUX:thm:nolift]] Scope: Same-model proof-exposure-independent reconstruction supplying this represented scope. Complete new proof-unexposed finite-Artin reconstruction, replacing the failed root enlargement route as independent evidence. Multiple inherited IDs may cite this one reconstruction; they are not additional independent reviews. Outcome: Passed with the exposure and dependency qualifications in the unchanged freezes and separate comparisons. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_A1_B1_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem B] Followed: the Taylor bounds, the detection on singular and nonreduced tests (both proofs), the horizontal constants, the degree-one equalizer.</li></ul></details></article>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0100.033">Lemma 9.1</a>, <a href="#WB-0100.010">Proposition 1.5</a>, <a href="#WB-0100.011">Theorem F</a>, <a href="#WB-0100.014">Theorem G</a>, <a href="#WB-0100.015">Corollary 1.8</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, root comparison of separate descent reconstruction: [Theorem B [E:POLISH_CRISTAUX:thm:nolift]] Scope: A1 full perfect-field, no-global-lift, disconnected/empty rational comparison; distinct finite-Artin detector and groupoid gluing. Outcome: Frozen proof-unexposed reconstruction passes root whole-proof comparison; separate expert comparison and final alternative-proof insertion review pending. Earlier failed root A1 route remains rejected and unchanged. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_A1_B1_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_A1_B1_comparison.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem B [E:POLISH_CRISTAUX:thm:nolift]] Scope: Canonical degree-zero constants and degree-one rigid comparison for all smooth separated finite-type schemes over every perfect field, without global lift, including empty and disconnected cases. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem B [E:POLISH_CRISTAUX:thm:nolift]] Scope: Same-model proof-exposure-independent reconstruction supplying this represented scope. Complete new proof-unexposed finite-Artin reconstruction, replacing the failed root enlargement route as independent evidence. Multiple inherited IDs may cite this one reconstruction; they are not additional independent reviews. Outcome: Passed with the exposure and dependency qualifications in the unchanged freezes and separate comparisons. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_A1_B1_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem B] Followed: the Taylor bounds, the detection on singular and nonreduced tests (both proofs), the horizontal constants, the degree-one equalizer.</li></ul></details></article>
 <article class="stmt maintheorem" id="WB-0100.005"><p class="sh"><a class="num" href="#WB-0100.005">Theorem C</a> <span class="ttl">(Integral-to-rational injection)</span>. <a class="tag" href="../../t/WB-0100.005/index.html" title="permanent address of this statement">WB-0100.005</a></p><div class="st it">
 <p>Let <span class="math inline">\(X\)</span> be any smooth separated finite-type <span class="math inline">\(k\)</span>-scheme. Let <span class="math inline">\(X_i\)</span> be its nonempty integral open-and-closed components and <span class="math inline">\(l_i\)</span> the algebraic closure of <span class="math inline">\(k\)</span> in <span class="math inline">\(k(X_i)\)</span>. For every <span class="math inline">\(n\geq1\)</span> there are canonical identifications
 <span class="math display">\[H^0(\CC_X,\OO)=\prod_i W(l_i),\qquad
@@ -72,7 +69,7 @@ of characteristic <span class="math inline">\(p&gt;0\)</span>. Then <span class=
 <span class="math inline">\(W(k)\)</span>-module, of rank at most <span class="math inline">\(\dim_K H^1_{\mathrm{rig}}(X/K)\)</span>.
 It is <span class="math inline">\(p\)</span>-adically complete. No properness, connectedness or global
 lifting assumption is required; the empty scheme gives the zero module.</p>
-</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.005">Theorem C</a>, <a href="#WB-0100.033">Lemma 9.1</a>, <a href="#WB-0100.034">Lemma 9.2</a>, <a href="#WB-0100.010">Proposition 1.5</a>, <a href="#WB-0100.014">Theorem G</a>, <a href="#WB-0100.052">Lemma 15.5</a>. <b>Used by:</b> <a href="#WB-0100.007">Corollary 1.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, root comparison of separately frozen same-model reconstructions: [Theorem D [E:POLISH_CRISTAUX:thm:general-integral-finiteness]] Scope: The separate C1/A3 reconstruction proves the alteration route to finite free integral H1, with the same rigid rank bound and completeness. Root and full formal comparisons pass at the exact classical inputs. The revised manuscript uses the verified boundary theorem directly over W(k). Outcome: Pass at declared classical inputs; source-exposed whole comparison and exact final integration check pass. Final filing remains pending. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_C1_A3_independent_reconstruction.md ; audits/formal/VOL_III_B_CRYSTALS_weak_formal_C1_A3_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem D [E:POLISH_CRISTAUX:thm:general-integral-finiteness]] Scope: Finite free, p-adically complete integral H1 over W(k), with rigid rank bound, without properness, connectedness or global lift. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem D [E:POLISH_CRISTAUX:thm:general-integral-finiteness]] Scope: Same-model proof-exposure-independent reconstruction supplying this represented scope. Separate proof-unexposed A3 reconstruction; earlier root altered proof and exposed repairs remain separately qualified. Multiple inherited IDs may cite this one reconstruction; they are not additional independent reviews. Outcome: Passed with the exposure and dependency qualifications in the unchanged freezes and separate comparisons. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_C1_A3_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem D] Followed, both proofs; Caro-D&#x27;Addezio Theorem 3.2.1 opened.</li></ul></details></article>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.005">Theorem C</a>, <a href="#WB-0100.033">Lemma 9.1</a>, <a href="#WB-0100.034">Lemma 9.2</a>. <b>Used by:</b> <a href="#WB-0100.007">Corollary 1.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, root comparison of separately frozen same-model reconstructions: [Theorem D [E:POLISH_CRISTAUX:thm:general-integral-finiteness]] Scope: The separate C1/A3 reconstruction proves the alteration route to finite free integral H1, with the same rigid rank bound and completeness. Root and full formal comparisons pass at the exact classical inputs. The revised manuscript uses the verified boundary theorem directly over W(k). Outcome: Pass at declared classical inputs; source-exposed whole comparison and exact final integration check pass. Final filing remains pending. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_C1_A3_independent_reconstruction.md ; audits/formal/VOL_III_B_CRYSTALS_weak_formal_C1_A3_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem D [E:POLISH_CRISTAUX:thm:general-integral-finiteness]] Scope: Finite free, p-adically complete integral H1 over W(k), with rigid rank bound, without properness, connectedness or global lift. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem D [E:POLISH_CRISTAUX:thm:general-integral-finiteness]] Scope: Same-model proof-exposure-independent reconstruction supplying this represented scope. Separate proof-unexposed A3 reconstruction; earlier root altered proof and exposed repairs remain separately qualified. Multiple inherited IDs may cite this one reconstruction; they are not additional independent reviews. Outcome: Passed with the exposure and dependency qualifications in the unchanged freezes and separate comparisons. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_C1_A3_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem D] Followed, both proofs; Caro-D&#x27;Addezio Theorem 3.2.1 opened.</li></ul></details></article>
 <article class="stmt corollary" id="WB-0100.007"><p class="sh"><a class="num" href="#WB-0100.007">Corollary 1.3</a> <span class="ttl">(The finite-coefficient obstruction)</span>. <a class="tag" href="../../t/WB-0100.007/index.html" title="permanent address of this statement">WB-0100.007</a></p><div class="st it">
 <p>Under the same hypotheses, coefficient reduction fits into a canonical
 exact sequence
@@ -85,7 +82,7 @@ coefficient reduction on the same weak-formal site. In particular its
 map from integral first cohomology is injective and is surjective
 exactly when the displayed Tate module vanishes.</p>
 </div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.006">Theorem D</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Corollary 1.3 [E:POLISH_CRISTAUX:cor:coefficient-limit-cokernel]] Scope: Exact inverse-limit coefficient sequence with T_p H2 and transition multiplication by p on torsion; criterion for surjectivity. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 1.3] Followed.</li></ul></details></article>
-<p>The first finite-generation proof uses the known degree-one
+<p>The proof of finite generation uses the known degree-one
 rigid-to-convergent injection of
 <a href="#bib-CaroDAddezio">Caro and D’Addezio (2025, Theorem 3.2.1, p. 19)</a>.
 The new step for this weak-formal site is to use its finite-coefficient
@@ -123,7 +120,7 @@ rational weak-site cohomology followed by the comparisons with rigid
 and crystalline cohomology. In particular <span class="math inline">\(H^1(\CC_X,\OO)\)</span> is a finite
 free <span class="math inline">\(W(k)\)</span>-module of rank at most
 <span class="math inline">\(\dim_K H^1_{\mathrm{rig}}(X/K)\)</span>. No global lift of <span class="math inline">\(X\)</span> is required.</p>
-</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.004">Theorem B</a>, <a href="#WB-0100.005">Theorem C</a>. <b>Used by:</b> <a href="#WB-0100.006">Theorem D</a>, <a href="#WB-0100.011">Theorem F</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Proposition 1.5 [E:POLISH_CRISTAUX:thm:proper-finiteness]] Scope: Canonical integral crystalline H1 injection for smooth proper X over every perfect field; compatibility after inverting p and finite-free rank consequence. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 1.5] Followed.</li></ul></details></article>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.004">Theorem B</a>, <a href="#WB-0100.005">Theorem C</a>. <b>Used by:</b> <a href="#WB-0100.011">Theorem F</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Proposition 1.5 [E:POLISH_CRISTAUX:thm:proper-finiteness]] Scope: Canonical integral crystalline H1 injection for smooth proper X over every perfect field; compatibility after inverting p and finite-free rank consequence. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 1.5] Followed.</li></ul></details></article>
 <article class="stmt maintheorem" id="WB-0100.011"><p class="sh"><a class="num" href="#WB-0100.011">Theorem F</a> <span class="ttl">(Proper integral comparison)</span>. <a class="tag" href="../../t/WB-0100.011/index.html" title="permanent address of this statement">WB-0100.011</a></p><div class="st it">
 <p>Let <span class="math inline">\(X\)</span> be smooth and proper over a perfect field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p&gt;0\)</span>, with no connectedness or global lifting assumption. Put <span class="math inline">\(W_n=W(k)/p^nW(k)\)</span>. Finite ordinary-diagonal reduction gives a canonical <span class="math inline">\(W(k)\)</span>-linear isomorphism
 <span class="math display">\[H^1(\CC_X,\OO)\xrightarrow{\ \sim\ }
@@ -132,7 +129,7 @@ The finite-level site is the ordinary infinitesimal site, without divided powers
 <span class="math display">\[H^1(\CC_X,\OO)\simeq
  \varprojlim_n H^1_{\et}\bigl(X,\underline{W_n(k)}\bigr),\]</span>
 where the underlined coefficient sheaf is constant. Both inverse limits use coefficient reduction as their transition maps.</p>
-</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.038">Lemma 11.2</a>, <a href="#WB-0100.010">Proposition 1.5</a>, <a href="#WB-0100.004">Theorem B</a>, <a href="#WB-0100.037">Lemma 11.1</a>, <a href="#WB-0100.039">Lemma 11.3</a>. <b>Used by:</b> <a href="#WB-0100.014">Theorem G</a>, <a href="#WB-0100.015">Corollary 1.8</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, root comparison of separate descent reconstruction: [Theorem F [E:POLISH_CRISTAUX:thm:proper-integral-comparison]] Scope: Earlier independent B2/B3 reconstruction now has its A1/B1 first-diagonal normalization and full-test finite-jet compatibility supplied; exact overconvergent effectivity insertion separately checked. Outcome: Frozen proof-unexposed reconstruction passes root whole-proof comparison; separate expert comparison and final alternative-proof insertion review pending. Earlier failed root A1 route remains rejected and unchanged. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_A1_B1_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_A1_B1_comparison.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem F [E:POLISH_CRISTAUX:thm:proper-integral-comparison]] Scope: Canonical integral H1 isomorphism with inverse limit of ordinary finite-level infinitesimal H1 for every smooth proper X/perfect k; additional constant-etale formula under algebraically closed k and smooth proper lift. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem F [E:POLISH_CRISTAUX:thm:proper-integral-comparison]] Scope: Same-model proof-exposure-independent reconstruction supplying this represented scope. Separate B2/B3 reconstruction; previously explicit A1/B1 normalization and full-test finite-jet compatibility supplied by the separately frozen A1/B1 proof. Multiple inherited IDs may cite this one reconstruction; they are not additional independent reviews. Outcome: Passed with the exposure and dependency qualifications in the unchanged freezes and separate comparisons. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_B2_B3_independent_reconstruction.md ; audits/descent/VOL_III_B_CRYSTALS_weak_formal_A1_B1_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem F] Followed, both proofs: the mixed-lift transitions, the approximation by dagger functions, the integral intersection, the descent of extension lattices.</li></ul></details></article>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.038">Lemma 11.2</a>, <a href="#WB-0100.010">Proposition 1.5</a>, <a href="#WB-0100.004">Theorem B</a>, <a href="#WB-0100.037">Lemma 11.1</a>. <b>Used by:</b> <a href="#WB-0100.014">Theorem G</a>, <a href="#WB-0100.015">Corollary 1.8</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 independent re-proof, 2 targeted proof check</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode,30November2026, root comparison of separate descent reconstruction: [Theorem F [E:POLISH_CRISTAUX:thm:proper-integral-comparison]] Scope: Earlier independent B2/B3 reconstruction now has its A1/B1 first-diagonal normalization and full-test finite-jet compatibility supplied; exact overconvergent effectivity insertion separately checked. Outcome: Frozen proof-unexposed reconstruction passes root whole-proof comparison; separate expert comparison and final alternative-proof insertion review pending. Earlier failed root A1 route remains rejected and unchanged. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_A1_B1_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_A1_B1_comparison.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem F [E:POLISH_CRISTAUX:thm:proper-integral-comparison]] Scope: Canonical integral H1 isomorphism with inverse limit of ordinary finite-level infinitesimal H1 for every smooth proper X/perfect k; additional constant-etale formula under algebraically closed k and smooth proper lift. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem F [E:POLISH_CRISTAUX:thm:proper-integral-comparison]] Scope: Same-model proof-exposure-independent reconstruction supplying this represented scope. Separate B2/B3 reconstruction; previously explicit A1/B1 normalization and full-test finite-jet compatibility supplied by the separately frozen A1/B1 proof. Multiple inherited IDs may cite this one reconstruction; they are not additional independent reviews. Outcome: Passed with the exposure and dependency qualifications in the unchanged freezes and separate comparisons. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_B2_B3_independent_reconstruction.md ; audits/descent/VOL_III_B_CRYSTALS_weak_formal_A1_B1_independent_reconstruction.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem F] Followed, both proofs: the mixed-lift transitions, the approximation by dagger functions, the integral intersection, the descent of extension lattices.</li></ul></details></article>
 <article class="stmt corollary" id="WB-0100.012"><p class="sh"><a class="num" href="#WB-0100.012">Corollary 1.6</a>. <a class="tag" href="../../t/WB-0100.012/index.html" title="permanent address of this statement">WB-0100.012</a></p><div class="st it"><p>Let <span class="math inline">\(k\)</span> be algebraically closed of characteristic <span class="math inline">\(p&gt;0\)</span>, and let <span class="math inline">\(\mathcal X\)</span> be a nonempty smooth proper <span class="math inline">\(W(k)\)</span>-scheme with geometrically connected fibres. Write <span class="math inline">\(X=\mathcal X_k\)</span>. If
 <span class="math display">\[H^1_{\et}(X,\mathbf F_p)=0,\]</span>
 then <span class="math inline">\(H^1(\CC_X,\OO)=0\)</span>.</p>
@@ -166,7 +163,7 @@ assumption, restriction on <span class="math inline">\(p\)</span>, or global <sp
 hypothesis on <span class="math inline">\(X\)</span>, the components, or their union.
 The same conclusion holds with arbitrary positive
 multiplicities on the same reduced support.</p>
-</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.047">Lemma 14.6</a>, <a href="#WB-0100.049">Lemma 15.2</a>, <a href="#WB-0100.045">Lemma 14.4</a>, <a href="#WB-0100.011">Theorem F</a>, <a href="#WB-0100.042">Lemma 14.1</a>, <a href="#WB-0100.004">Theorem B</a>, <a href="#WB-0100.050">Lemma 15.3</a>, <a href="#WB-0100.037">Lemma 11.1</a>, <a href="#WB-0100.005">Theorem C</a>, <a href="#WB-0100.051">Lemma 15.4</a>. <b>Used by:</b> <a href="#WB-0100.006">Theorem D</a>, <a href="#WB-0100.049">Lemma 15.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 independent re-proof, 1 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, root comparison of separately frozen same-model reconstructions: [Theorem G [E:POLISH_CRISTAUX:thm:snc-boundary-restriction]] Scope: The inherited proper strict-SNC assertion passes a separate proof-unexposed C1 reconstruction. A fresh proof-unexposed reconstruction and whole comparison additionally prove the printed strict strengthening: finite unions of globally smooth Cartier divisors on every smooth separated finite-type scheme over perfect k, without properness, connectedness, transversality, prime or global-lift restrictions. Outcome: Pass at declared classical inputs; source-exposed whole comparison and exact final integration check pass. Final filing remains pending. Record: the run&#x27;s audits/boundary_scope/VOL_III_B_CRYSTALS_boundary_scope_blind_reconstruction.md ; audits/formal/VOL_III_B_CRYSTALS_boundary_scope_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_weak_formal_C1_A3_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem G [E:POLISH_CRISTAUX:thm:snc-boundary-restriction]] Scope: For every smooth separated finite-type X over any perfect field k of characteristic p&gt;0, restriction of integral structural H1 is a canonical W(k)-linear isomorphism after removing a finite union of globally smooth effective Cartier divisors. Equivalently, the printed reduced Cartier boundary has finitely many irreducible components which are smooth Cartier divisors. No properness, connectedness, geometric connectedness, transversality, dimension bound or global lift is assumed. Empty boundary and positive multiplicities on the same support are allowed. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem G [E:POLISH_CRISTAUX:thm:snc-boundary-restriction]] Scope: Same-model proof-exposure-independent reconstruction supplying this represented scope. Earlier C1 reconstruction retained at its exact scope; a separate same-model proof-unexposed reconstruction proves the finite smooth-component boundary theorem with five stated black boxes. Its whole comparison is source-exposed. Root’s earlier repairs and later integration remain distinct. Multiple inherited IDs may cite this one reconstruction; they are not additional independent reviews. Outcome: Passed with the exposure and dependency qualifications in the unchanged freezes and separate comparisons. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_C1_A3_independent_reconstruction.md ; audits/boundary_scope/VOL_III_B_CRYSTALS_boundary_scope_blind_reconstruction.md ; audits/formal/VOL_III_B_CRYSTALS_boundary_scope_comparison.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem G] Followed, the three arguments: ordinary extension across crossings, residues, local assembly; own program: detection of poles by Hasse derivatives over Z/p^n, the product-rule identity.</li></ul></details></article>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.047">Lemma 14.6</a>, <a href="#WB-0100.049">Lemma 15.2</a>, <a href="#WB-0100.045">Lemma 14.4</a>, <a href="#WB-0100.011">Theorem F</a>, <a href="#WB-0100.042">Lemma 14.1</a>, <a href="#WB-0100.004">Theorem B</a>, <a href="#WB-0100.050">Lemma 15.3</a>, <a href="#WB-0100.037">Lemma 11.1</a>, <a href="#WB-0100.005">Theorem C</a>, <a href="#WB-0100.051">Lemma 15.4</a>. <b>Used by:</b> <a href="#WB-0100.049">Lemma 15.2</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 2 independent re-proof, 1 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, root comparison of separately frozen same-model reconstructions: [Theorem G [E:POLISH_CRISTAUX:thm:snc-boundary-restriction]] Scope: The inherited proper strict-SNC assertion passes a separate proof-unexposed C1 reconstruction. A fresh proof-unexposed reconstruction and whole comparison additionally prove the printed strict strengthening: finite unions of globally smooth Cartier divisors on every smooth separated finite-type scheme over perfect k, without properness, connectedness, transversality, prime or global-lift restrictions. Outcome: Pass at declared classical inputs; source-exposed whole comparison and exact final integration check pass. Final filing remains pending. Record: the run&#x27;s audits/boundary_scope/VOL_III_B_CRYSTALS_boundary_scope_blind_reconstruction.md ; audits/formal/VOL_III_B_CRYSTALS_boundary_scope_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_weak_formal_C1_A3_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem G [E:POLISH_CRISTAUX:thm:snc-boundary-restriction]] Scope: For every smooth separated finite-type X over any perfect field k of characteristic p&gt;0, restriction of integral structural H1 is a canonical W(k)-linear isomorphism after removing a finite union of globally smooth effective Cartier divisors. Equivalently, the printed reduced Cartier boundary has finitely many irreducible components which are smooth Cartier divisors. No properness, connectedness, geometric connectedness, transversality, dimension bound or global lift is assumed. Empty boundary and positive multiplicities on the same support are allowed. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Theorem G [E:POLISH_CRISTAUX:thm:snc-boundary-restriction]] Scope: Same-model proof-exposure-independent reconstruction supplying this represented scope. Earlier C1 reconstruction retained at its exact scope; a separate same-model proof-unexposed reconstruction proves the finite smooth-component boundary theorem with five stated black boxes. Its whole comparison is source-exposed. Root’s earlier repairs and later integration remain distinct. Multiple inherited IDs may cite this one reconstruction; they are not additional independent reviews. Outcome: Passed with the exposure and dependency qualifications in the unchanged freezes and separate comparisons. Record: the run&#x27;s audits/descent/VOL_III_B_CRYSTALS_weak_formal_C1_A3_independent_reconstruction.md ; audits/boundary_scope/VOL_III_B_CRYSTALS_boundary_scope_blind_reconstruction.md ; audits/formal/VOL_III_B_CRYSTALS_boundary_scope_comparison.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem G] Followed, the three arguments: ordinary extension across crossings, residues, local assembly; own program: detection of poles by Hasse derivatives over Z/p^n, the product-rule identity.</li></ul></details></article>
 <p>In particular, this includes every strict normal-crossings
 divisor. Here strict normal crossings means that the components
 are smooth Cartier divisors and, around every point, a
@@ -279,7 +276,7 @@ ordinary torsors to integral weak-site cohomology then uses the
 proper comparison. These are the additional steps needed here;
 the characteristic-<span class="math inline">\(p\)</span> purity statement is a known result.</p>
 <p><a href="#bib-Meredith">Meredith (1972b, §2, Theorem 14, p. 10)</a> proves the affine weak-formal acyclicity needed to trivialize torsors on a smooth affine lift. His proper comparison, §5, Theorems A and B, p. 25, identifies coherent cohomology with that of the weak completion. We use the cohomology comparison for proper schemes; we do not require an algebraization equivalence for all coherent sheaves on an arbitrary proper weak formal scheme. <a href="#bib-DLZ">Davis et al. (2012, Proposition 2.31, Bielefeld author version p. 20)</a> gives the Hensel property for weakly complete algebras that permits the local smooth lifts used below. For proper <span class="math inline">\(X\)</span>, crystalline finiteness and the rigid–crystalline comparison of <a href="#bib-Berthelot">Berthelot (1997, Proposition 1.9, author version pp. 13–14)</a> give an integral target and a rational comparison. The effectivity step approximates completed comparison functions by dagger functions modulo integral functions. Ordinary Taylor coefficients then provide the integral values on all weak tests. This supplies the proper comparison without algebraizing a global lift.</p>
-<p><a href="#bib-CaroDAddezio">Caro and D’Addezio (2025, Theorem 3.2.1, p. 19)</a> prove that rigid first cohomology maps injectively to convergent first cohomology for every smooth finite-type scheme over a perfect field, with coefficients in an overconvergent <span class="math inline">\(F\)</span>-isocrystal. We use the constant-coefficient case. Their proof uses the extension interpretation, Kedlaya’s full faithfulness for <span class="math inline">\(F\)</span>-isocrystals (<a href="#bib-Kedlaya">Kedlaya, 2004</a>, Theorem 1.1, arXiv version p. 2), and its extension to <span class="math inline">\(F\)</span>-able overconvergent isocrystals by <a href="#bib-DAddezioEsnault">D’Addezio and Esnault (2022, Definition 5.2, Theorem 5.4 and Corollary 5.7)</a>. An extension of the unit by itself is <span class="math inline">\(F\)</span>-able because its irreducible subquotients are units; no Frobenius structure on the extension is assumed. These are known comparison inputs. The first proof of Theorem <a class="ref" href="#WB-0100.006">D</a> combines that injection with the constants calculation for <span class="math inline">\(\CC_X\)</span>, completed local torsor splittings and an elementary module argument over a complete discrete valuation ring. It establishes finite generation for this integral weak-formal coefficient convention, without identifying its image in rigid cohomology.</p>
+<p><a href="#bib-CaroDAddezio">Caro and D’Addezio (2025, Theorem 3.2.1, p. 19)</a> prove that rigid first cohomology maps injectively to convergent first cohomology for every smooth finite-type scheme over a perfect field, with coefficients in an overconvergent <span class="math inline">\(F\)</span>-isocrystal. We use the constant-coefficient case. Their proof uses the extension interpretation, Kedlaya’s full faithfulness for <span class="math inline">\(F\)</span>-isocrystals (<a href="#bib-Kedlaya">Kedlaya, 2004</a>, Theorem 1.1, arXiv version p. 2), and its extension to <span class="math inline">\(F\)</span>-able overconvergent isocrystals by <a href="#bib-DAddezioEsnault">D’Addezio and Esnault (2022, Definition 5.2, Theorem 5.4 and Corollary 5.7)</a>. An extension of the unit by itself is <span class="math inline">\(F\)</span>-able because its irreducible subquotients are units; no Frobenius structure on the extension is assumed. These are known comparison inputs. The proof of Theorem <a class="ref" href="#WB-0100.006">D</a> combines that injection with the constants calculation for <span class="math inline">\(\CC_X\)</span>, completed local torsor splittings and an elementary module argument over a complete discrete valuation ring. It establishes finite generation for this integral weak-formal coefficient convention, without identifying its image in rigid cohomology.</p>
 <p>The integral Monsky–Washnitzer group in Theorem <a class="ref" href="#WB-0100.002">A</a> does not depend on an arbitrary choice of lift. <a href="#bib-ErtlSprang">Ertl and Sprang (2018, Proposition 2 and Lemma 3, author version pp. 4–5)</a> prove canonical independence and functoriality without killing torsion. Their Proposition 1, pp. 3–4, proves the stronger input: maps from a smooth weak lift to any weakly complete <span class="math inline">\(W\)</span>-algebra which agree modulo <span class="math inline">\(p\)</span> induce chain-homotopic maps on integral continuous de Rham complexes. The homotopy integrates between <span class="math inline">\(0\)</span> and <span class="math inline">\(p\)</span>, with coefficients <span class="math inline">\(p^{i+1}/(i+1)\)</span>, which are integral and converge rapidly. These are known results; the torsion class displayed here is a direct calculation in that canonical theory.</p>
 <p>Integral Monsky–Washnitzer cohomology can fail finite generation
 even after its torsion is removed. <a href="#bib-ErtlShiho">Ertl and Shiho (2020, Theorem 0.1, p. 396,
@@ -317,6 +314,7 @@ in Definition <a class="ref" href="#WB-0100.001">1.1</a> instead specifies inte
 finitely generated weak algebras, the nilpotent reduction onto
 an open of <span class="math inline">\(X\)</span>, and Zariski coverings. No equivalence of those
 sites is used here.</p>
+<p><a href="#bib-EdgedCrystalline">D’Addezio (2025, §4)</a> works on the infinitesimal site of nilpotent thickenings over a marked scheme, with filtered divided-power coefficients that allow poles along the marking whose order may grow with the power of the thickening ideal at a rate given by an edge type; for the linear edge types <span class="math inline">\(e\mapsto ne\)</span>, the direct limit over <span class="math inline">\(n\)</span> of the rationalized edged localizations of the structure sheaf on the affine line over <span class="math inline">\(\mathbf F_p\)</span> marked at the origin is the ring of Laurent series overconvergent at the origin (<a href="#bib-EdgedCrystalline">D’Addezio, 2025</a>, Corollary 6.2.4, p. 25). Overconvergence there comes from bounded poles along the marking, whereas on the site of Definition <a class="ref" href="#WB-0100.001">1.1</a> it comes from the dagger test algebras.</p>
 <p><a href="#bib-Illusie">Illusie (2025, §3, pp. 834–835)</a> reviews the crystalline comparison and its divided-power Poincaré lemma, and explains how the same comparison is expressed through recent de Rham stacks. That account concerns divided-power thickenings and their de Rham comparison. Our counterexamples concern ordinary nilpotent thickenings with the flat weak-formal coefficient convention in Definition <a class="ref" href="#WB-0100.001">1.1</a>. No assertion about the crystalline comparison is altered here.</p>
 <p><a href="#bib-Grammatica">Grammatica (2026, Section 3.3, Theorem 3.3.3)</a> gives a comparison
 between ordinary infinitesimal cohomology of a smooth scheme over a
@@ -353,7 +351,7 @@ Theorem <a class="ref" href="#WB-0100.014">G</a> uses no
 comparison of nonproper infinitesimal and étale cohomology
 or higher-degree rigid comparison.</p>
 <h2 id="s-2"><span class="n">2</span> Proof overview</h2>
-<p>The main difficulty in the affine calculation is proving that calculations on nilpotent diagonal neighbourhoods detect a cocycle on every permitted weak formal thickening. We do this by a finite weak Nakayama argument and a flat fibre product. On the multiplicative group, integrality then excludes the logarithm, whose derivative is <span class="math inline">\(dx/x\)</span>. For rational coefficients a different detector is needed: ordinary diagonals and Krull intersection control nilpotents, while a finite flat algebra with two branches forces the remaining cocycle values to vanish. A finite order inside each required constant extension has the original residue field with nilpotents; this keeps every test inside the prescribed site for arbitrary perfect <span class="math inline">\(k\)</span>. A second detector attaches finite Artin algebras to the permitted weak tests and compares both transports in one triple fibre product. Testing all powers of maximal ideals of the affinoid completion then detects the full cocycle, including its nilpotents.</p>
+<p>The main difficulty in the affine calculation is proving that calculations on nilpotent diagonal neighbourhoods detect a cocycle on every permitted weak formal thickening. We do this by a finite weak Nakayama argument and a flat fibre product. On the multiplicative group, integrality then excludes the logarithm, whose derivative is <span class="math inline">\(dx/x\)</span>. For rational coefficients a different detector is needed: ordinary diagonals and Krull intersection control nilpotents, while a finite flat algebra with two branches forces the remaining cocycle values to vanish. A finite order inside each required constant extension has the original residue field with nilpotents; this keeps every test inside the prescribed site for arbitrary perfect <span class="math inline">\(k\)</span>.</p>
 <p>The general degree-one comparison adds integral Taylor estimates on smooth charts, evaluates closed-form integrals on all tests, and glues the resulting torsors by the degree-one Čech–de Rham data. The removal of a global-lift hypothesis uses canonical affine Monsky–Washnitzer/rigid comparison, an exact calculation of horizontal constants, and a Mayer–Vietoris equalizer in degree one. No higher affine-site acyclicity is used. Invariance under all finite diagonal orders calculates the finite-coefficient constants. Their reduction-surjectivity removes <span class="math inline">\(p\)</span>-torsion from integral first cohomology. A finite affine cover bounds the denominators of a rational trivialization and proves the integral-to-rational injection. Smoothness supplies local étale coordinates and lifts; separatedness makes their finite affine intersections affine. Perfectness controls the finite separable constant fields and their Witt lifts.</p>
 <p>For finite generation without properness, one must first rule out infinite <span class="math inline">\(p\)</span>-divisibility; a finite-rank module need not be finitely generated. A class divisible by every power of <span class="math inline">\(p\)</span> has trivial finite-coefficient torsors. Surjectivity on the global constant sections lets us choose their trivializations compatibly. On local smooth dagger lifts they give completed functions. Naturality on the first ordinary diagonal identifies their differentials, and naturality on the overlap tests makes them a global splitting of the convergent extension. Caro and D’Addezio’s degree-one injection then makes the original class zero. Completeness of the Witt ring turns this separated finite-rank module into a finite free module. The coefficient exact sequences identify the remaining inverse-limit cokernel with the Tate module of integral second cohomology. This argument uses local lifts and works over any perfect field.</p>
 <p>For the proper comparison, finite ordinary-diagonal reduction gives compatible infinitesimal torsors. Mixed-lift transition formulas make this construction independent of the local lifts. Restriction to crystalline tests gives an integral target. Proper crystalline finiteness and the rigid–crystalline isomorphism then prove finite generation and supply a rational weak torsor for every compatible infinitesimal class. Approximating its completed comparison functions by dagger functions makes the local Taylor coefficients integral; the intersection of integral completions with rational dagger algebras gives effectivity on every weak test. The overlap identities are first restricted along graphs of weak lift maps, where the completed crystalline comparison applies, and then extended to arbitrary weak tests by ordinary Taylor differences. This avoids a global lifting hypothesis. Under the additional algebraically closed and embeddability hypotheses, Ogus’s theorem gives the constant-coefficient étale interpretation. Finally, the degree-two obstruction uses finite sums on nilpotent coordinate differences. Disjoint prime-to-<span class="math inline">\(p\)</span> exponent sets make their first coefficient classes linearly independent, and the coefficient exact sequence carries them into integral second cohomology.</p>
@@ -395,22 +393,15 @@ coefficient transitions and independence of the local lifts.
 Only the final proper ambient scheme is used for weak effectivity.
 The argument does not extend an arbitrary ordinary inverse-limit
 class on a nonproper scheme.</p>
-<p>The second proper-effectivity proof turns a compatible ordinary
-system into a convergent isocrystal. Properness identifies the
-convergent and overconvergent categories, and a rank-two lattice
-intersection gives its integral weak realization. A separate
-direct boundary proof kills every local rigid residue using
-integral Taylor coefficients, then removes the poles of local
-rational identifications. Completion and the integral
-intersection recover values on every weak test. A local assembly
-extends one smooth divisor at a time and glues specified overlap
-isomorphisms uniquely. Iteration on smooth open ambient schemes
-removes a union of smooth divisors without any transversality
-assumption. This direct extension argument also yields the
-alteration proof of finite generation:
-local Taylor pullback embeds the integral group into the finite
-proper group of an alteration with a strict normal-crossings
-compactification. These arguments retain local lifts throughout.</p>
+<p>A second boundary proof, which needs no properness, kills every
+local rigid residue using integral Taylor coefficients, then
+removes the poles of local rational identifications. Completion
+and the integral intersection recover values on every weak test.
+A local assembly extends one smooth divisor at a time and glues
+specified overlap isomorphisms uniquely. Iteration on smooth open
+ambient schemes removes a union of smooth divisors without any
+transversality assumption. These arguments retain local lifts
+throughout.</p>
 <h2 id="s-3"><span class="n">3</span> Finite weak algebras and detection of cocycles</h2>
 <p>This section gives the algebraic step which ensures that calculations on infinitesimal diagonal neighbourhoods control the entire site.</p>
 <article class="stmt lemma" id="WB-0100.020"><p class="sh"><a class="num" href="#WB-0100.020">Lemma 3.1</a>. <a class="tag" href="../../t/WB-0100.020/index.html" title="permanent address of this statement">WB-0100.020</a></p><div class="st it"><p>Let <span class="math inline">\(A\to B\)</span> be a homomorphism of integral dagger <span class="math inline">\(W\)</span>-algebras. If <span class="math inline">\(B/pB\)</span> is finite over <span class="math inline">\(A/pA\)</span>, then <span class="math inline">\(B\)</span> is a finite <span class="math inline">\(A\)</span>-module.</p>
@@ -603,7 +594,7 @@ Its coefficients are integral. Over <span class="math inline">\(K\)</span> they 
 <span class="math display">\[D_\nu f=\sum_{m\geq0}p^mP_{m,\nu},\qquad
  \deg P_{m,\nu}\leq c_f(m+|\nu|+1),\]</span>
 with integral polynomial coefficients and one constant <span class="math inline">\(c_f\)</span> independent of <span class="math inline">\(m\)</span> and <span class="math inline">\(\nu\)</span>.</p>
-</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0100.030">Lemma 6.3</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 6.1 [E:POLISH_CRISTAUX:lem:smooth-taylor]] Scope: Integral linear Taylor coefficient degree/valuation bounds and evaluation of normalized primitive on nilpotent-mod-p differences. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li></ul></details></article>
+</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 6.1 [E:POLISH_CRISTAUX:lem:smooth-taylor]] Scope: Integral linear Taylor coefficient degree/valuation bounds and evaluation of normalized primitive on nilpotent-mod-p differences. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li></ul></details></article>
 <div class="proof">
 <p><em>Proof.</em>
 Write the auxiliary Taylor solution as <span class="math inline">\(z+u(t)\)</span> and expand its finite polynomial system. Multiplying the equations by the inverse Jacobian removes their linear term in <span class="math inline">\(u\)</span> and yields a finite recursive system
@@ -666,246 +657,6 @@ The proof of Lemma <a class="ref" href="#WB-0100.026">5.4</a> works for these f
 Each <span class="math inline">\(t_i'\)</span> is nilpotent modulo <span class="math inline">\(p\)</span>, and <span class="math inline">\(T_i^{n+1}=(t_i')^nT_i\)</span>, so the <span class="math inline">\(T_i\)</span> are nilpotent modulo <span class="math inline">\(p\)</span> as well. Thus <span class="math inline">\(C\)</span> is an allowed flat separated dagger test. Taylor evaluation, or étale Hensel uniqueness, constructs a map <span class="math inline">\(a_T:A\to C\)</span> with coordinates <span class="math inline">\(a_0(x_i)+T_i\)</span> and the prescribed reduction. The all-zero branch is <span class="math inline">\(a_0\)</span>; the branch <span class="math inline">\(T_i=t_i'\)</span> is <span class="math inline">\(a_2\)</span>. Both branches meet the same <span class="math inline">\(L\)</span>-point <span class="math inline">\(\gamma\)</span> because all <span class="math inline">\(\phi(t_i')\)</span> vanish.</p>
 <p>Set <span class="math inline">\(h=u_C(a_0,a_T)\)</span>. The zero branch gives <span class="math inline">\(\gamma(h)=0\)</span>. Applying <a class="ref" href="#eq-6.2">(6.2)</a> to this allowed test makes <span class="math inline">\(h\)</span> zero in the full local ring <span class="math inline">\((C_K)_{\ker\gamma}\)</span>. The second branch then makes <span class="math inline">\(c\)</span> zero in the corresponding local ring of <span class="math inline">\((B_R)_K\)</span>. Faithfully flat local descent gives <span class="math inline">\(c=0\)</span> in <span class="math inline">\((B_K)_{\ker\phi}\)</span>. This holds at every maximal ideal, so <span class="math inline">\(c=0\)</span>. In relative dimension zero, étale uniqueness already makes the compatible pair equal and the same conclusion follows directly.</p>
 <p>Finally cover a smooth affine lift by étale coordinate charts. Their special-fibre opens cover <span class="math inline">\(U\)</span>, and the corresponding dagger localizations cover every test over <span class="math inline">\(U\)</span>: its reduction differs from <span class="math inline">\(U\)</span> by a nilpotent ideal. The result just proved applies on each restriction and proves the lemma.</p>
-<p class="qed">□</p></div>
-<h3 id="s-6.1"><span class="n">6.1</span> An alternative detection argument using finite Artin tests</h3>
-<p>The following gives an alternative proof of Lemma <a class="ref" href="#WB-0100.029">6.2</a>. Its finite
-Artin tests retain the nilpotents of the generic fibre as well as arbitrary
-finite extensions of the residue field.</p>
-<article class="stmt lemma" id="WB-0100.030"><p class="sh"><a class="num" href="#WB-0100.030">Lemma 6.3</a> <span class="ttl">(Detection by finite Artin tests)</span>. <a class="tag" href="../../t/WB-0100.030/index.html" title="permanent address of this statement">WB-0100.030</a></p><div class="st it">
-<p>Let <span class="math inline">\(U\)</span> be a smooth affine <span class="math inline">\(k\)</span>-scheme and let <span class="math inline">\(A\)</span> be the weak completion
-of a smooth algebraic <span class="math inline">\(W\)</span>-lift of <span class="math inline">\(U\)</span>. For every object <span class="math inline">\(B\)</span> of
-<span class="math inline">\(\CC_U\)</span> and every pair <span class="math inline">\(f_0,f_1:A\to B\)</span> inducing the prescribed map on
-the special fibre, suppose given an element
-<span class="math display">\[c_B(f_0,f_1)\in B_K:=B[1/p].\]</span>
-Assume naturality under morphisms of objects, and the identities
-<span class="math display">\[c_B(f,f)=0,\qquad
- c_B(f_0,f_2)=c_B(f_0,f_1)+c_B(f_1,f_2).
- \tag{*}\]</span>
-Suppose that <span class="math inline">\(c\)</span> vanishes on the universal pair in every finite ordinary
-principal-parts algebra of <span class="math inline">\(A/W\)</span>. Then <span class="math inline">\(c_B(f_0,f_1)=0\)</span> for every
-allowed <span class="math inline">\(B\)</span> and every such pair. No smoothness or reducedness of <span class="math inline">\(B\)</span>,
-or flatness of <span class="math inline">\(B\)</span> over <span class="math inline">\(A\)</span>, is required.</p>
-</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.028">Lemma 6.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 6.3 [N:VOL_III_B_CRYSTALS:lem-wf-artin-detection]] Scope: Exact printed supporting statement; not an additional main theorem. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li></ul></details></article>
-<div class="proof">
-<p><em>Proof.</em>
-The assertion is local on <span class="math inline">\(U\)</span>. We may shrink to an affine chart with
-an étale coordinate map, and write
-<span class="math display">\[A_0=\OO(U),\qquad x_1,\ldots,x_d\in A,\]</span>
-where <span class="math inline">\(A\)</span> is weakly étale over a localization of
-<span class="math inline">\(W[x_1,\ldots,x_d]\)</span>. Both maps to an object over a smaller principal
-open extend to the appropriate dagger localization: a function invertible
-on the reduced special fibre is invertible in the weak algebra. Thus this
-local reduction loses no test objects.</p>
-<p>We first note a consequence of the hypothesis that will be used repeatedly.
-If two maps from <span class="math inline">\(A\)</span> to an allowed algebra differ by an <em>actually
-nilpotent</em> ideal, their pair factors through a sufficiently high ordinary
-principal-parts algebra. Naturality therefore makes their value of <span class="math inline">\(c\)</span>
-zero. In étale coordinates those principal-parts algebras are
-<span class="math inline">\(A[\xi_1,\ldots,\xi_d]/(\xi)^{r+1}\)</span>, finite free over <span class="math inline">\(A\)</span>, so they are
-indeed allowed flat weak objects. This observation alone does not apply
-when the differences are merely nilpotent modulo <span class="math inline">\(p\)</span>.</p>
-<p><em>Admissible attachment rings.</em>
-We record the ring constructions needed below, including their
-admissibility. Suppose that <span class="math inline">\(H\)</span> is an allowed algebra over <span class="math inline">\(U\)</span>, that
-<span class="math inline">\(C\)</span> is a finite <span class="math inline">\(H\)</span>-algebra flat over <span class="math inline">\(W\)</span>, and that there is a quotient
-<span class="math inline">\(C\twoheadrightarrow S\)</span> killed by <span class="math inline">\(p\)</span>. Suppose also that the composite
-<span class="math inline">\(H\to S\)</span> factors through <span class="math inline">\(A_0\)</span> and that
-<span class="math inline">\(J=\ker(C\to S)\)</span> is nilpotent modulo <span class="math inline">\(p\)</span>. Then
-<span class="math display">\[D=H\times_S C
- \quad\text{is an object of }\CC_U,\qquad
- D_K=H_K\times C_K.                                    \tag{A1}\]</span>
-Indeed, the given map <span class="math inline">\(H\to C\)</span> embeds <span class="math inline">\(H\)</span> diagonally in <span class="math inline">\(D\)</span>, and
-<span class="math inline">\(D=H\oplus J\)</span> as an <span class="math inline">\(H\)</span>-module. Hence <span class="math inline">\(D\)</span> is finite over <span class="math inline">\(H\)</span> and
-is a dagger algebra with its induced weak structure. It is <span class="math inline">\(p\)</span>-separated
-and <span class="math inline">\(W\)</span>-flat as a subring of <span class="math inline">\(H\times C\)</span>. If <span class="math inline">\(I=\ker(D\to A_0)\)</span>,
-then <span class="math inline">\(I^r\subset p(H\times C)\)</span> for some <span class="math inline">\(r\)</span>, by the two nilpotence
-hypotheses. Since <span class="math inline">\(pS=0\)</span>, one has <span class="math inline">\(p(H\times C)\subset D\)</span>; consequently
-<span class="math inline">\(I^{2r}\subset pD\)</span>. This proves the required nilpotence of the
-special-fibre kernel. Finally, inverting <span class="math inline">\(p\)</span> annihilates <span class="math inline">\(S\)</span>, giving
-the product in (A1).</p>
-<p>We shall also need, for an arbitrary allowed <span class="math inline">\(B\)</span> equipped with one map
-<span class="math inline">\(f:A\to B\)</span>, the ring
-<span class="math display">\[F=A\times_{A_0}B.                                    \tag{A2}\]</span>
-It is allowed even though finiteness of <span class="math inline">\(B\)</span> over <span class="math inline">\(A\)</span> has not been
-assumed. Here is a direct weak finite-generation check. Choose weak
-generators <span class="math inline">\(y_1,\ldots,y_m\)</span> of <span class="math inline">\(B\)</span>, and choose <span class="math inline">\(a_j\in A\)</span> lifting
-their images in <span class="math inline">\(A_0\)</span>. Put <span class="math inline">\(d_j=y_j-f(a_j)\)</span>. Then <span class="math inline">\(B\)</span> is weakly
-generated over <span class="math inline">\(f(A)\)</span> by the <span class="math inline">\(d_j\)</span>, and
-<span class="math inline">\(\ker(B\to A_0)=(p,d_1,\ldots,d_m)\)</span>: after imposing these relations,
-the maps from and to <span class="math inline">\(A_0\)</span> are inverse. Componentwise evaluation of
-weak series makes <span class="math inline">\(F\)</span> weakly complete. The map
-<span class="math display">\[A\langle t,z_1,\ldots,z_m\rangle^\dagger\longrightarrow F,\qquad
- a\longmapsto(a,f(a)),\quad t\longmapsto(0,p),\quad
- z_j\longmapsto(0,d_j)\]</span>
-is surjective. To see this, write <span class="math inline">\(b-f(a)=pb_0+\sum_jd_jb_j\)</span>
-for <span class="math inline">\((a,b)\in F\)</span>, and lift the coefficients <span class="math inline">\(b_j\)</span> through the
-surjection of the displayed source onto <span class="math inline">\(B\)</span>. Multiplication by <span class="math inline">\(t\)</span>
-and the <span class="math inline">\(z_j\)</span> then supplies the desired pair. Thus <span class="math inline">\(F\)</span> is a
-<span class="math inline">\(p\)</span>-separated quotient of a finite-variable dagger algebra. It is
-<span class="math inline">\(W\)</span>-flat as a subring of <span class="math inline">\(A\times B\)</span>. If <span class="math inline">\(I_F=\ker(F\to A_0)\)</span>,
-then for some <span class="math inline">\(r\)</span>
-<span class="math display">\[I_F^r\subset p(A\times B),\qquad
- I_F^{2r}\subset p^2(A\times B)\subset pF.\]</span>
-This verifies all the object conditions for (A2).</p>
-<p><em>Zero transport at integral field points.</em>
-Let <span class="math inline">\(L/K\)</span> be any finite extension, with valuation ring <span class="math inline">\(\OO_L\)</span>,
-uniformizer <span class="math inline">\(\pi_L\)</span>, and residue field <span class="math inline">\(k_L\)</span>. Set
-<span class="math display">\[A_L=A\otimes_W\OO_L,\quad S_L=A_0\otimes_k k_L,\quad
- D_L=A\times_{S_L}A_L.                                \tag{A3}\]</span>
-Apply (A1) with <span class="math inline">\(H=A\)</span> and <span class="math inline">\(C=A_L\)</span>. The kernel of <span class="math inline">\(A_L\to S_L\)</span>
-is <span class="math inline">\(\pi_LA_L\)</span>, some power of which lies in <span class="math inline">\(pA_L\)</span>. Thus <span class="math inline">\(D_L\)</span>
-is an actual allowed algebra, even if <span class="math inline">\(k_L\ne k\)</span>, and
-<span class="math inline">\((D_L)_K=A_K\times(A_L)_K\)</span>.</p>
-<p>For an <span class="math inline">\(\OO_L\)</span>-linear weak automorphism <span class="math inline">\(g\)</span> of <span class="math inline">\(A_L\)</span> reducing to
-the identity on <span class="math inline">\(S_L\)</span>, put
-<span class="math display">\[\iota_g:A\to D_L,\qquad a\longmapsto(a,g(a\otimes1)).\]</span>
-The <span class="math inline">\(A_K\)</span>-component of <span class="math inline">\(c_{D_L}(\iota_1,\iota_g)\)</span> is zero, by
-projection to <span class="math inline">\(A\)</span>. Denote the other component by <span class="math inline">\(q_g\in(A_L)_K\)</span>.
-Naturality under the actual automorphism
-<span class="math inline">\((1,g):D_L\to D_L\)</span>, together with <span class="math inline">\((*)\)</span>, gives
-<span class="math display">\[q_{gh}=q_g+g(q_h).                                    \tag{A4}\]</span></p>
-<p>Each <span class="math inline">\(q_g\)</span> is horizontal. To verify this within the stated site,
-let <span class="math inline">\(P^1\)</span> be the first ordinary principal-parts algebra of
-<span class="math inline">\(A_L/\OO_L\)</span>, with its maps <span class="math inline">\(j_0,j_1:A_L\to P^1\)</span>.
-It is finite free over <span class="math inline">\(A_L\)</span>, and its quotient by <span class="math inline">\(\pi_L\)</span> and the
-diagonal ideal is <span class="math inline">\(S_L\)</span>. Applying (A1) again makes
-<span class="math inline">\(D(P^1)=A\times_{S_L}P^1\)</span> an allowed object.
-The two maps
-<span class="math inline">\(a\mapsto(a,j_i(a\otimes1))\)</span>, for <span class="math inline">\(i=0,1\)</span>, differ by a square-zero
-ideal. So do the two maps
-<span class="math inline">\(a\mapsto(a,j_i(g(a\otimes1)))\)</span>.
-Their values of <span class="math inline">\(c\)</span> are therefore zero by the first paragraph.
-The cocycle identity now gives
-<span class="math inline">\(j_0(q_g)=j_1(q_g)\)</span>, that is,
-<span class="math display">\[d q_g=0\quad\text{in }\Omega^1_{(A_L)_K/L}.             \tag{A5}\]</span></p>
-<p>Fix an integral point <span class="math inline">\(a:A\to\OO_L\)</span>, and extend it
-<span class="math inline">\(\OO_L\)</span>-linearly to <span class="math inline">\(a_L:A_L\to\OO_L\)</span>.
-The residue disc of this point has the chosen étale coordinates as
-open unit-polydisc coordinates. A horizontal analytic function is
-constant on this disc: its power series has all positive-degree
-coefficients zero, by (A5) and characteristic zero. Every automorphism
-under consideration preserves the disc. Hence (A4), evaluated at <span class="math inline">\(a_L\)</span>,
-shows that
-<span class="math display">\[\chi_a(g)=q_g(a_L)\in L
- \quad\text{is an additive group homomorphism}.         \tag{A6}\]</span></p>
-<p>For <span class="math inline">\(\delta\in\pi_L\OO_L\)</span>, the coordinate translations
-<span class="math inline">\(T_{i,\delta}:x_i\mapsto x_i+\delta\)</span> and the scalings
-<span class="math inline">\(S_i:x_i\mapsto(1+p)x_i\)</span> lift uniquely to weak automorphisms of <span class="math inline">\(A_L\)</span>
-reducing to the identity on <span class="math inline">\(S_L\)</span>. The evaluated Taylor maps of Lemma <a class="ref" href="#WB-0100.028">6.1</a> give these lifts and their uniqueness.
-The same construction applies to <span class="math inline">\(\pi_L\)</span> as well as to <span class="math inline">\(p\)</span>,
-since a power of <span class="math inline">\(\pi_L\)</span> is a unit times <span class="math inline">\(p\)</span>.
-The chosen localized denominators remain units because their reductions
-are unchanged. The inverse transformations lift in the same way;
-uniqueness makes all their coordinate identities identities on <span class="math inline">\(A_L\)</span>.
-For composition of algebra automorphisms, in particular,
-<span class="math display">\[S_i^{-1}T_{i,\delta}S_i=T_{i,(1+p)\delta}.\]</span>
-Conjugacy invariance of (A6) and the translation group law imply
-<span class="math display">\[\chi_a(T_{i,p\delta})=0,\qquad
- \chi_a(T_{i,p\delta})=p\,\chi_a(T_{i,\delta});\]</span>
-thus every <span class="math inline">\(\chi_a(T_{i,\delta})\)</span> is zero. This also works when <span class="math inline">\(p=2\)</span>.</p>
-<p>If <span class="math inline">\(a,b:A\to\OO_L\)</span> have the same residual point, take
-<span class="math inline">\(\delta_i=b(x_i)-a(x_i)\)</span>. The product <span class="math inline">\(g\)</span> of these translations
-satisfies <span class="math inline">\(a_Lg|_A=b\)</span>: equality on the coordinates and on the residual
-point gives equality on <span class="math inline">\(A\)</span> by étale uniqueness. Put
-<span class="math display">\[D_A(\OO_L)=A\times_{k_L}\OO_L\]</span>
-using that residual point. This ring is allowed by (A1), with the map
-<span class="math inline">\(a:A\to\OO_L\)</span>. Evaluation <span class="math inline">\(a_L\)</span> induces the actual morphism
-<span class="math inline">\(D_L\to D_A(\OO_L)\)</span>. Naturality therefore identifies
-<span class="math display">\[\operatorname{pr}_{L}
- c_{D_A(\OO_L)}\bigl((1,a),(1,b)\bigr)
-   =q_g(a_L)=0.                                      \tag{A7}\]</span>
-For a zero-dimensional chart, the two maps <span class="math inline">\(a,b\)</span> are already equal by
-étale uniqueness, so (A7) holds there too.</p>
-<p><em>Finite Artin algebras, without deleting their nilpotents.</em>
-Let <span class="math inline">\(C\)</span> be a finite <span class="math inline">\(W\)</span>-algebra, <span class="math inline">\(W\)</span>-flat and local, such that
-<span class="math inline">\(R=C_K\)</span> is a local Artin <span class="math inline">\(K\)</span>-algebra. Let <span class="math inline">\(a,b:A\to C\)</span> have the
-same residual point <span class="math inline">\(\xi:A_0\to k_C\)</span>. The ring
-<span class="math display">\[D_A(C)=A\times_{k_C}C\]</span>
-is allowed by (A1), using either map to make <span class="math inline">\(C\)</span> a finite
-<span class="math inline">\(A\)</span>-algebra. We claim that the <span class="math inline">\(C_K\)</span>-component of
-<span class="math inline">\(c_{D_A(C)}((1,a),(1,b))\)</span> is zero.</p>
-<p>Write <span class="math inline">\(L=R/\operatorname{rad}(R)\)</span>. It is finite separable over <span class="math inline">\(K\)</span>.
-Formal étaleness gives the unique <span class="math inline">\(K\)</span>-algebra section
-<span class="math inline">\(L\to R\)</span> of this quotient, and we use it to regard <span class="math inline">\(L\)</span> as a
-subalgebra. Enlarge <span class="math inline">\(C\)</span> inside <span class="math inline">\(R\)</span> to <span class="math inline">\(C'=C[\OO_L]\)</span>.
-Both generating algebras are finite over <span class="math inline">\(W\)</span>, so <span class="math inline">\(C'\)</span> is finite
-over <span class="math inline">\(W\)</span> and is still <span class="math inline">\(W\)</span>-flat. It is local: a finite <span class="math inline">\(W\)</span>-algebra
-is complete and has its residue idempotents lifted, whereas its generic
-fibre <span class="math inline">\(R\)</span> has no nontrivial idempotents. The residue field is allowed
-to enlarge. Moreover <span class="math inline">\(C'_K=R\)</span>.</p>
-<p>The composites of <span class="math inline">\(a,b\)</span> with <span class="math inline">\(R\to L\)</span> are integral over <span class="math inline">\(W\)</span>, so
-they take values in <span class="math inline">\(\OO_L\)</span>; denote them by <span class="math inline">\(a_0,b_0\)</span>.
-Inside <span class="math inline">\(C'\)</span>, both <span class="math inline">\(a-a_0\)</span> and <span class="math inline">\(b-b_0\)</span> take values in the
-nilpotent ideal <span class="math inline">\(C'\cap\operatorname{rad}(R)\)</span>.
-The corresponding pairs of graph maps to <span class="math inline">\(D_A(C')\)</span> therefore factor
-through finite ordinary principal parts, and have zero transport.
-The middle transport from <span class="math inline">\(a_0\)</span> to <span class="math inline">\(b_0\)</span> is zero by (A7) and the
-actual map <span class="math inline">\(D_A(\OO_L)\to D_A(C')\)</span>.
-The identity <span class="math inline">\((*)\)</span> proves the claim over <span class="math inline">\(C'\)</span>, and hence over <span class="math inline">\(C\)</span>,
-because <span class="math inline">\(C_K\to C'_K\)</span> is the identity of <span class="math inline">\(R\)</span>. We have proved
-<span class="math display">\[\operatorname{pr}_{C_K}
- c_{D_A(C)}\bigl((1,a),(1,b)\bigr)=0                    \tag{A8}\]</span>
-for full local Artin generic fibres, not just for their residue fields.
-All changes of finite model used here induce maps of the displayed
-attachment rings, including when their residue fields enlarge.</p>
-<p><em>Specialization from an arbitrary allowed algebra.</em>
-Return to <span class="math inline">\(f_0,f_1:A\to B\)</span>, and let <span class="math inline">\(\psi:B\to C\)</span> be a weak map to
-one of the finite models in the preceding paragraph. Its residual map
-factors through <span class="math inline">\(A_0\)</span>, since the special-fibre kernel of <span class="math inline">\(B\)</span> is
-nilpotent. Form the actual allowed rings
-<span class="math display">\[\begin{split}
- D_A(C)&amp;=A\times_{k_C}C,\qquad
- D_B(C)=B\times_{k_C}C,\\
- F&amp;=A\times_{A_0}B,\qquad
- T=F\times_{k_C}C.
- \end{split}                                         \tag{A9}\]</span>
-For <span class="math inline">\(D_B(C)\)</span> use (A1) with the map <span class="math inline">\(\psi\)</span>; for <span class="math inline">\(F\)</span> use (A2);
-for <span class="math inline">\(T\)</span> use (A1) and the map <span class="math inline">\(F\to B\to C\)</span>.
-In particular
-<span class="math inline">\(T_K=A_K\times B_K\times C_K\)</span>.
-Projection gives morphisms
-<span class="math inline">\(T\to D_A(C)\)</span> and <span class="math inline">\(T\to D_B(C)\)</span> in the site.</p>
-<p>Consider the maps
-<span class="math display">\[r_i:A\to T,\qquad
- a\longmapsto\bigl(a,f_i(a),\psi f_i(a)\bigr).\]</span>
-Under <span class="math inline">\(T\to D_A(C)\)</span>, the <span class="math inline">\(C_K\)</span>-component of <span class="math inline">\(c_T(r_0,r_1)\)</span>
-is zero by (A8). Under <span class="math inline">\(T\to D_B(C)\)</span>, it is the
-<span class="math inline">\(C_K\)</span>-component of the cocycle pulled back from <span class="math inline">\(B\)</span> by the actual
-graph map <span class="math inline">\(b\mapsto(b,\psi b)\)</span>; it is therefore
-<span class="math inline">\(\psi(c_B(f_0,f_1))\)</span>. These are the same component of the same
-element of <span class="math inline">\(T_K\)</span>, and we conclude that
-<span class="math display">\[\psi(c_B(f_0,f_1))=0\quad\text{in }C_K.                \tag{A10}\]</span>
-This step does not assume that crystal transport depends only on a
-generic component. The triple product in (A9) proves exactly the
-compatibility that is needed.</p>
-<p><em>Detection by all maximal-ideal powers.</em>
-Let <span class="math inline">\(\widehat B\)</span> be the <span class="math inline">\(p\)</span>-adic completion. The natural map
-<span class="math inline">\(B_K\to\widehat B_K\)</span> is injective, and <span class="math inline">\(\widehat B_K\)</span> is a
-<span class="math inline">\(K\)</span>-affinoid algebra. For each maximal ideal <span class="math inline">\(\mathfrak m\)</span> and
-each <span class="math inline">\(n\geq1\)</span>, set
-<span class="math display">\[R_{\mathfrak m,n}=\widehat B_K/\mathfrak m^n.\]</span>
-The affinoid residue-field theorem gives a finite extension of <span class="math inline">\(K\)</span>
-as <span class="math inline">\(\widehat B_K/\mathfrak m\)</span>; see
-<a href="#bib-BerthelotRigideI">Berthelot (1996, §0.1.2)</a>.
-Noetherianity then makes <span class="math inline">\(R_{\mathfrak m,n}\)</span> a finite-dimensional
-local Artin <span class="math inline">\(K\)</span>-algebra.</p>
-<p>Take the image <span class="math inline">\(C\)</span> of <span class="math inline">\(\widehat B\)</span> in <span class="math inline">\(R_{\mathfrak m,n}\)</span>.
-The quotient is continuous, so this image is a bounded <span class="math inline">\(W\)</span>-submodule
-of a finite-dimensional <span class="math inline">\(K\)</span>-vector space. It is contained in a finite
-free <span class="math inline">\(W\)</span>-lattice. Since <span class="math inline">\(W\)</span> is noetherian, <span class="math inline">\(C\)</span> is finite over
-<span class="math inline">\(W\)</span>. It is a <span class="math inline">\(W\)</span>-flat subring and
-<span class="math inline">\(C[1/p]=R_{\mathfrak m,n}\)</span>. It is local, by completeness and
-idempotent lifting, as in the preceding paragraph. Thus the actual map
-<span class="math inline">\(B\to C\)</span> is one of the finite tests allowed in (A10). Its residual
-point lies on <span class="math inline">\(U\)</span>. This proves that <span class="math inline">\(c_B(f_0,f_1)\)</span> maps to zero in
-every <span class="math inline">\(R_{\mathfrak m,n}\)</span>.</p>
-<p>After localization at <span class="math inline">\(\mathfrak m\)</span>, Krull intersection gives
-<span class="math display">\[\bigcap_{n\geq1}
- \mathfrak m^n(\widehat B_K)_{\mathfrak m}=0.\]</span>
-The cocycle therefore vanishes at every maximal localization, hence
-in <span class="math inline">\(\widehat B_K\)</span>, and hence in <span class="math inline">\(B_K\)</span>.
-This proves the lemma, including all singular and nonreduced allowed
-test algebras.</p>
 <p class="qed">□</p></div>
 <h3 id="s-the-affine-comparison-and-gluing">The affine comparison and gluing</h3>
 <p>An <span class="math inline">\(\OO[1/p]\)</span>-torsor has a section on any fixed represented smooth affine weak-formal object, by the finite-cover argument of Lemma <a class="ref" href="#WB-0100.023">5.1</a>. This statement concerns its restriction to that single object, not vanishing of the cohomology of the whole site. A chosen section gives a natural cocycle on compatible pairs. On finite ordinary diagonals its first derivative is a rational continuous one-form <span class="math inline">\(\omega\)</span>. Differentiating the triple-cocycle identity in étale coordinates gives the Taylor translate of <span class="math inline">\(\omega\)</span> as the derivative in the second variable. Commutation of mixed derivatives gives <span class="math inline">\(d\omega=0\)</span>. The unique normalized primitive is therefore <a class="ref" href="#eq-6.1">(6.1)</a>. Their difference vanishes on every finite diagonal, and Lemma <a class="ref" href="#WB-0100.029">6.2</a> kills it on every allowed test.</p>
@@ -1302,7 +1053,7 @@ is a finite sum by the binomial estimate, and the same holds with <span class="m
 <article class="stmt lemma" id="WB-0100.037"><p class="sh"><a class="num" href="#WB-0100.037">Lemma 11.1</a> <span class="ttl">(An integral intersection)</span>. <a class="tag" href="../../t/WB-0100.037/index.html" title="permanent address of this statement">WB-0100.037</a></p><div class="st it">
 <p>Let <span class="math inline">\(B\)</span> be a flat, separated integral dagger <span class="math inline">\(W\)</span>-algebra and let <span class="math inline">\(\widehat B\)</span> be its <span class="math inline">\(p\)</span>-adic completion. Inside <span class="math inline">\(\widehat B[1/p]\)</span> one has
 <span class="math display">\[B[1/p]\cap\widehat B=B.\]</span></p>
-</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0100.011">Theorem F</a>, <a href="#WB-0100.039">Lemma 11.3</a>, <a href="#WB-0100.014">Theorem G</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 11.1 [E:POLISH_CRISTAUX:lem:integral-intersection]] Scope: For separated dagger B the intersection B[1/p] with p-adic completion inside completed rational algebra equals B. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li></ul></details></article>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0100.011">Theorem F</a>, <a href="#WB-0100.014">Theorem G</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 11.1 [E:POLISH_CRISTAUX:lem:integral-intersection]] Scope: For separated dagger B the intersection B[1/p] with p-adic completion inside completed rational algebra equals B. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li></ul></details></article>
 <div class="proof">
 <p><em>Proof.</em>
 Write a rational dagger element as <span class="math inline">\(b/p^r\)</span>. If it belongs to <span class="math inline">\(\widehat B\)</span>, then <span class="math inline">\(b\in p^r\widehat B\)</span>. Noetherian adic completion gives
@@ -1361,49 +1112,6 @@ difference gives equality of their values after mapping to <span class="math inl
 This is exactly <a class="ref" href="#eq-11.1">(11.1)</a>; no vanishing
 assumption is needed for this use of the fibre product. The local
 identities glue to the stated congruence.</p>
-<p><em>A variant with principal parts over the test.</em>
-The same fibre-product argument can be based directly over the test
-algebra. Keep <span class="math inline">\(D\)</span> for the chosen smooth dagger lift on an étale
-coordinate chart, and let <span class="math inline">\(f_0,f_1:D\to B\)</span> be a compatible pair on
-an arbitrary allowed test. Fix <span class="math inline">\(n\geq1\)</span>, put
-<span class="math inline">\(\delta_i=f_1(x_i)-f_0(x_i)\)</span>, and choose <span class="math inline">\(r\)</span> with
-<span class="math inline">\((\delta_1,\ldots,\delta_d)^{r+1}\subset p^nB\)</span>.
-For the ordinary principal-parts algebra
-<span class="math inline">\(P_r(D)=D[\xi_1,\ldots,\xi_d]/(\xi)^{r+1}\)</span>, set
-<span class="math display">\[Q=B\otimes_{D,f_0}P_r(D).\]</span>
-This is finite free over <span class="math inline">\(B\)</span>, hence is an allowed flat weak test.
-Let <span class="math inline">\(a_0,a_1:D\to Q\)</span> be its universal pair. The given reduced pair
-defines a homomorphism
-<span class="math display">\[\theta:Q\longrightarrow B/p^nB,\qquad
- \theta(\xi_i)=\delta_i\bmod p^n,\]</span>
-equal to reduction on the base <span class="math inline">\(B\)</span>. Form
-<span class="math display">\[C=Q\times_{B/p^nB}B.\]</span>
-Writing <span class="math inline">\(J=\ker\theta\)</span>, the diagonal copy of <span class="math inline">\(B\)</span> identifies this
-as the finite <span class="math inline">\(B\)</span>-module <span class="math inline">\(B\oplus J\)</span>. It is weakly complete,
-<span class="math inline">\(p\)</span>-separated and <span class="math inline">\(W\)</span>-flat, as a finite subalgebra of <span class="math inline">\(Q\times B\)</span>.</p>
-<p>We check its special-fibre kernel. The ideal <span class="math inline">\(J\)</span> is generated by
-<span class="math inline">\(p^n\)</span> and the <span class="math inline">\(\xi_i-\delta_i\)</span>. These generators are nilpotent
-modulo <span class="math inline">\(pQ\)</span>, so <span class="math inline">\(J^s\subset pQ\)</span> for some <span class="math inline">\(s\)</span>. Since
-<span class="math inline">\(p^nQ\subset J\)</span>, we have
-<span class="math display">\[J^{s(n+1)}\subset p^{n+1}Q\subset pJ.\]</span>
-The kernel of <span class="math inline">\(B\to\OO(U_{\rm test})\)</span> is also nilpotent modulo <span class="math inline">\(pB\)</span>.
-In the splitting <span class="math inline">\(C=B\oplus J\)</span>, the kernel of
-<span class="math inline">\(C\to\OO(U_{\rm test})\)</span> is the sum of this diagonal kernel and <span class="math inline">\(J\)</span>.
-A sufficiently long product has either sufficiently many diagonal
-factors or at least <span class="math inline">\(s(n+1)\)</span> factors from <span class="math inline">\(J\)</span>, so belongs to <span class="math inline">\(pC\)</span>.
-Thus <span class="math inline">\(C\)</span> is an object of the stated weak site.</p>
-<p>The maps <span class="math inline">\(F_i=(a_i,f_i):D\to C\)</span> are well defined. Evaluate the
-integral torsor difference <span class="math inline">\(u_D\)</span> on this pair. Its projections to
-<span class="math inline">\(Q\)</span> and <span class="math inline">\(B\)</span> are respectively <span class="math inline">\(u_D(a_0,a_1)\)</span> and
-<span class="math inline">\(u_D(f_0,f_1)\)</span>, by naturality. Membership of this value in <span class="math inline">\(C\)</span>
-gives
-<span class="math display">\[u_D(f_0,f_1)\bmod p^n
-       =\theta\bigl(u_D(a_0,a_1)\bigr).\]</span>
-The right side is the ordinary finite-jet value of the reduced pair,
-which proves the same congruence as
-<a class="ref" href="#eq-11.1">(11.1)</a>. The construction works over
-<span class="math inline">\(B\)</span> even when its prescribed open is smaller than the chart; no
-finiteness or flatness of <span class="math inline">\(B\)</span> over <span class="math inline">\(D\)</span> is required.</p>
 <p>Now let <span class="math inline">\(D'\)</span> be a second smooth weak lift of the same open, with a
 chosen section <span class="math inline">\(t_{D'}\)</span>. After affine refinement there is a compatible
 weak map <span class="math inline">\(h:D\to D'\)</span> lifting the identity on <span class="math inline">\(U\)</span>: lift smooth
@@ -1618,142 +1326,6 @@ compatible on overlaps, hence these isomorphisms glue. This proves
 surjectivity. Finiteness and freeness follow from
 Proposition <a class="ref" href="#WB-0100.010">1.5</a>.</p>
 <p class="qed">□</p></div>
-<h3 id="s-11.1"><span class="n">11.1</span> Proper effectivity through convergent isocrystals</h3>
-<p>There is a second proof of the surjectivity in
-Theorem <a class="ref" href="#WB-0100.011">F</a>. It uses the
-identification of convergent and overconvergent coefficient categories
-on a proper scheme, followed by an explicit descent of the integral
-extension lattice. The crystalline construction above remains useful
-for the integral target and its normalization.</p>
-<article class="stmt lemma" id="WB-0100.039"><p class="sh"><a class="num" href="#WB-0100.039">Lemma 11.3</a> <span class="ttl">(Descent of an extension lattice)</span>. <a class="tag" href="../../t/WB-0100.039/index.html" title="permanent address of this statement">WB-0100.039</a></p><div class="st it">
-<p>Let <span class="math inline">\(B\)</span> be a flat integral dagger <span class="math inline">\(W\)</span>-algebra, <span class="math inline">\(B_K=B[1/p]\)</span>,
-and <span class="math inline">\(\widehat B\)</span> its <span class="math inline">\(p\)</span>-adic completion. Let <span class="math inline">\(V\)</span> be an extension
-of <span class="math inline">\(B_K\)</span> by itself. Suppose that inside
-<span class="math inline">\(V\otimes_{B_K}\widehat B[1/p]\)</span> there is an extension
-<span class="math inline">\(\widehat L\)</span> of <span class="math inline">\(\widehat B\)</span> by itself, with the same end terms
-after inverting <span class="math inline">\(p\)</span>. Then
-<span class="math display">\[L=V\cap\widehat L\]</span>
-is an extension of <span class="math inline">\(B\)</span> by itself, is finite free of rank two, and
-satisfies <span class="math inline">\(L[1/p]=V\)</span> and <span class="math inline">\(L\otimes_B\widehat B=\widehat L\)</span>.
-The construction is functorial for compatible maps of the rational
-extensions and completed lattices. It commutes with a change of test
-ring whenever the rational and completed extensions do so.</p>
-</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.037">Lemma 11.1</a>. <b>Used by:</b> <a href="#WB-0100.011">Theorem F</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 11.3 [N:VOL_III_B_CRYSTALS:lem-wf-extension-lattice]] Scope: Exact printed supporting statement; not an additional main theorem. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li></ul></details></article>
-<div class="proof">
-<p><em>Proof.</em>
-Choose a rational splitting, so that
-<span class="math inline">\(V=B_K e_1\oplus B_K e_2\)</span>, with <span class="math inline">\(e_1\)</span> the specified subobject
-and <span class="math inline">\(e_2\)</span> mapping to <span class="math inline">\(1\)</span> in the quotient. Choose an integral
-splitting <span class="math inline">\(f_2\)</span> of the completed extension. Then
-<span class="math inline">\(e_2=f_2+a e_1\)</span> for some <span class="math inline">\(a\in\widehat B[1/p]\)</span>.
-Choose <span class="math inline">\(N\)</span> with <span class="math inline">\(p^Na\in\widehat B\)</span> and lift its reduction
-modulo <span class="math inline">\(p^N\)</span> to <span class="math inline">\(b\in B\)</span>. Put <span class="math inline">\(c=p^{-N}b\)</span>. Since
-<span class="math inline">\(a-c\in\widehat B\)</span>,
-<span class="math display">\[\widehat L=\widehat B e_1\oplus
-                    \widehat B(e_2-c e_1).\]</span>
-Lemma <a class="ref" href="#WB-0100.037">11.1</a> gives
-<span class="math display">\[L=B e_1\oplus B(e_2-c e_1).\]</span>
-This proves the assertions about exactness, freeness and completion.
-The intersection description proves independence of the choices and
-functoriality. After a change <span class="math inline">\(B\to B'\)</span>, the displayed free module
-still injects into the prescribed rational extension. Its completion
-is the prescribed completed extension. Applying the same intersection
-description over <span class="math inline">\(B'\)</span> identifies it with <span class="math inline">\(V'\cap\widehat L'\)</span>.
-This argument does not require <span class="math inline">\(B'\)</span> to be flat over <span class="math inline">\(B\)</span>.</p>
-<p class="qed">□</p></div>
-<div class="proof">
-<p><em>Alternative proof of Theorem <a class="ref" href="#WB-0100.011">F</a>.</em>
-Injectivity has already been proved using
-Proposition <a class="ref" href="#WB-0100.010">1.5</a>. Let <span class="math inline">\((c_n)\)</span> be a
-compatible ordinary infinitesimal system. An additive torsor is
-equivalently an extension of the structure sheaf by itself: glue
-rank-two free modules by its upper triangular unipotent transition
-matrices; conversely, take the inverse image of <span class="math inline">\(1\)</span> under the quotient
-map. On either site these extensions are crystals. Indeed, pullback
-preserves the extension sequence because its quotient is free, and
-the natural map is an isomorphism on the two end terms and hence on
-the middle term.</p>
-<p>Choose compatible representatives <span class="math inline">\(E_n\)</span> of the classes <span class="math inline">\(c_n\)</span>,
-including specified reduction isomorphisms. On each smooth affine
-lift, choose compatible splittings as in the first proof. Their limit
-is a free rank-two extension over the completed lift. Its ordinary
-Taylor matrix in étale coordinates has off-diagonal entry
-<span class="math display">\[\sum_{\nu\ne0} a_\nu\xi^\nu,
-                  \qquad a_\nu\in\widehat D.\]</span>
-It converges on every closed polydisc <span class="math inline">\(|\xi_j|\leq\eta&lt;1\)</span>:
-the coefficients are bounded and <span class="math inline">\(\eta^{|\nu|}\)</span> tends to zero.
-The inverse and cocycle identities hold there because they hold
-at every finite ordinary diagonal order. Product charts give the
-same compatible transition maps on overlaps. These data define
-an extension of the unit by itself in convergent isocrystals.
-The interpretation and gluing without a global embedding are
-<a href="#bib-BerthelotRigideI">Berthelot (1996, §2.3.2(i)–(iii), pp. 69–71)</a>.</p>
-<p>The convergent category is the category for the pair <span class="math inline">\((X,X)\)</span>,
-with empty boundary. Since <span class="math inline">\(X\)</span> is proper, it is its own
-compactification in the definition of the absolute overconvergent
-category (<a href="#bib-BerthelotRigideI">Berthelot, 1996</a>, §2.3.6, pp. 74–75).
-Thus the constructed extension is canonically overconvergent.
-No Frobenius structure is needed. On a smooth affine dagger lift
-<span class="math inline">\(D\)</span>, it is therefore an extension <span class="math inline">\(V_D\)</span> of <span class="math inline">\(D[1/p]\)</span> by itself,
-with its overconvergent Taylor stratification, whose completed
-realization is the original completed extension
-(<a href="#bib-BerthelotRigideI">Berthelot, 1996</a>, Proposition 2.5.2, pp. 82–83).</p>
-<p>We explain evaluation on every weak test, including singular
-and nonreduced tests. Choose locally a weak lift map <span class="math inline">\(D\to B\)</span>.
-The rational extension pulls back to an extension <span class="math inline">\(V_B\)</span> over
-<span class="math inline">\(B[1/p]\)</span>. For two choices of the map, their finitely many
-coordinate differences <span class="math inline">\(\delta_j\)</span> generate an ideal nilpotent
-modulo <span class="math inline">\(p\)</span>. Choose <span class="math inline">\(r\)</span> such that every monomial of degree <span class="math inline">\(r\)</span>
-in the <span class="math inline">\(\delta_j\)</span> belongs to <span class="math inline">\(pB\)</span>. The Taylor stratification can
-then be evaluated, and its entries belong to <span class="math inline">\(B[1/p]\)</span> itself.
-Here is the needed convergence argument for a general dagger
-quotient. Write <span class="math inline">\(B=W\langle z\rangle^\dagger/I\)</span> and realize
-its finite presentation on affinoid neighborhoods of radii
-<span class="math inline">\(\rho&gt;1\)</span>. The finitely many weak functions defining the maps,
-the relations, and expressions <span class="math inline">\(\delta^\alpha=p b_\alpha\)</span>
-for <span class="math inline">\(|\alpha|=r\)</span> all extend to one such neighborhood. An
-integral weak function can be represented as
-<span class="math inline">\(\sum_{m\geq0}p^m P_m(z)\)</span> with
-<span class="math inline">\(\deg P_m\leq C(m+1)\)</span>. As <span class="math inline">\(\rho\)</span> decreases to <span class="math inline">\(1\)</span>, its norm
-is consequently at most any prescribed number greater than
-<span class="math inline">\(1\)</span>. After shrinking, the relations give a uniform bound
-<span class="math inline">\(|\delta_j|\leq\eta&lt;1\)</span>. More explicitly, grouping products
-of the differences in blocks of degree <span class="math inline">\(r\)</span> bounds their norms
-by a constant times <span class="math inline">\((|p|\max_\alpha\|b_\alpha\|)^{q}\)</span>
-for <span class="math inline">\(q\)</span> complete blocks, and the parenthesized quantity can
-be chosen less than <span class="math inline">\(\eta^r\)</span>. On this closed sub-tube, the
-overconvergent Taylor matrix is defined on a strict neighborhood
-in the base variables. Shrink <span class="math inline">\(\rho\)</span> once more to map into it.
-Its pullback is an analytic matrix on that affinoid neighborhood,
-hence a matrix over <span class="math inline">\(B[1/p]\)</span>. This is the finite-presentation
-form of the shrinking estimate proved for algebraic weak
-completions in <a href="#bib-BerthelotRigideI">Berthelot (1996, Lemma 2.5.3, pp. 83–84)</a>.</p>
-<p>After <span class="math inline">\(p\)</span>-adic completion these Taylor maps are the maps obtained
-from the original <span class="math inline">\(E_n\)</span>, since both evaluate their common ordinary
-Taylor series. They give independence of the local lift map,
-gluing, and functoriality on all weak tests. For each such <span class="math inline">\(B\)</span>,
-evaluation of <span class="math inline">\(E_n\)</span> on the ordinary nilpotent test
-<span class="math inline">\(\operatorname{Spec}(B/p^nB)\)</span> gives a completed extension
-<span class="math inline">\(\widehat E_B\)</span> of <span class="math inline">\(\widehat B\)</span> by itself and an identification
-<span class="math display">\[V_B\otimes_{B[1/p]}\widehat B[1/p]
-                   \simeq\widehat E_B[1/p].\]</span>
-The nilpotence required here follows from nilpotence modulo <span class="math inline">\(p\)</span>
-and the equality <span class="math inline">\(p^n=0\)</span>; the ordinary test need not be flat.</p>
-<p>Apply Lemma <a class="ref" href="#WB-0100.039">11.3</a> and set
-<span class="math inline">\(E_B=V_B\cap\widehat E_B\)</span>. These extensions glue, and their
-pullback maps are isomorphisms, by the functorial intersection
-description. Thus they give an integral weak-site extension,
-or its corresponding additive torsor. On each smooth lift
-modulo <span class="math inline">\(p^n\)</span>, its module and all finite ordinary Taylor maps
-are those of <span class="math inline">\(E_n\)</span>. The reconstruction on arbitrary ordinary
-nilpotent tests in Lemma <a class="ref" href="#WB-0100.038">11.2</a>
-then recovers <span class="math inline">\(E_n\)</span>, including on nonflat tests. The constructed
-class maps to <span class="math inline">\((c_n)\)</span> and proves surjectivity. Its independence
-of the chosen representatives and splittings follows from
-injectivity of the reduction map. The construction works
-componentwise, including the empty scheme, and uses no global
-lift or embedding.</p>
-<p class="qed">□</p></div>
 <h3 id="s-the-etale-interpretation-and-the-vanishing-criterion">The étale interpretation and the vanishing criterion</h3>
 <p>For the further comparison, assume that <span class="math inline">\(k\)</span> is algebraically closed and that <span class="math inline">\(X\)</span> has a smooth proper lift <span class="math inline">\(\mathcal X/W\)</span>. No connectedness hypothesis is needed. At each level <span class="math inline">\(X\)</span> is proper and embeds in the smooth <span class="math inline">\(W_n(k)\)</span>-scheme <span class="math inline">\(\mathcal X_n=\mathcal X\times_WW_n\)</span>. Ogus’s Corollary 4.7, p. 314, applies and gives the natural isomorphism
 <span class="math display">\[H^1_{\et}\bigl(X,\underline{W_n(k)}\bigr)
@@ -1761,7 +1333,7 @@ lift or embedding.</p>
 The stated hypotheses of Ogus’s corollary impose no connectedness condition. Equivalently, write <span class="math inline">\(X\)</span> as its finite disjoint union of open-and-closed connected components. Over the algebraically closed field these are geometrically connected. Every ordinary nilpotent thickening splits along these components, as does every étale object, so both cohomology groups decompose as finite products; the natural comparisons respect them. The empty case gives zero. These natural maps commute with coefficient reduction, and finite products commute with the inverse limit. Taking their inverse limits proves the second isomorphism of Theorem <a class="ref" href="#WB-0100.011">F</a>. This step uses the published finite-level comparison. We have constructed the first map and its inverse explicitly; no interchange of <span class="math inline">\(H^1\)</span> with an inverse limit of coefficient sheaves was needed.</p>
 <p>Under the geometrically connected hypotheses of Corollary <a class="ref" href="#WB-0100.012">1.6</a>, if <span class="math inline">\(H^1_{\et}(X,\mathbf F_p)=0\)</span>, every continuous homomorphism from the étale fundamental group to the discrete additive group <span class="math inline">\(W_n(k)\)</span> is zero. Its image would otherwise be a nonzero finite abelian <span class="math inline">\(p\)</span>-group and would have a quotient <span class="math inline">\(\mathbf F_p\)</span>, contradicting the hypothesis. Thus every term in the étale inverse limit is zero. Theorem <a class="ref" href="#WB-0100.011">F</a> gives <span class="math inline">\(H^1(\CC_X,\OO)=0\)</span>, proving Corollary <a class="ref" href="#WB-0100.012">1.6</a> with its stated hypotheses.</p>
 <p>The inverse-limit infinitesimal and étale relationship is already present in <a href="#bib-Ogus">Ogus (1975, Remark 4.10 and Corollary 4.11, p. 315)</a>. The comparison established in this section is the passage from the specified flat weak-formal site to that compatible finite-level system. Its proof uses proper crystalline finiteness, the rational comparison and approximation of completed functions; it does not require a global lift for the ordinary-infinitesimal comparison.</p>
-<article class="stmt remark" id="WB-0100.040"><p class="sh"><a class="num" href="#WB-0100.040">Remark 11.4</a> <span class="ttl">(An arithmetic boundary)</span>. <a class="tag" href="../../t/WB-0100.040/index.html" title="permanent address of this statement">WB-0100.040</a></p><div class="st">
+<article class="stmt remark" id="WB-0100.040"><p class="sh"><a class="num" href="#WB-0100.040">Remark 11.3</a> <span class="ttl">(An arithmetic boundary)</span>. <a class="tag" href="../../t/WB-0100.040/index.html" title="permanent address of this statement">WB-0100.040</a></p><div class="st">
 <p>The further constant-coefficient étale formula cannot be extended unchanged to every perfect field. Take <span class="math inline">\(k=\mathbf F_p\)</span>, <span class="math inline">\(\mathcal X=\Spec\mathbf Z_p\)</span> and <span class="math inline">\(X=\Spec\mathbf F_p\)</span>. The weak site has the terminal object <span class="math inline">\(\Spwf\mathbf Z_p\)</span>, whose underlying space has one point. Its nonempty Zariski covering is trivial, so every structural-sheaf torsor has a section there and <span class="math inline">\(H^1(\CC_X,\OO)=0\)</span>. The same argument on the ordinary infinitesimal site uses its terminal object <span class="math inline">\(\Spec(\mathbf Z/p^n)\)</span> and gives zero at each finite level.</p>
 <p>On the étale site, the finite separable extensions of <span class="math inline">\(\mathbf F_p\)</span> have cyclic Galois groups generated by Frobenius. Their inverse limit is <span class="math inline">\(\widehat{\mathbb Z}\)</span>. The Galois description of étale objects, <a href="#bib-Stacks">The Stacks Project Authors (2026, Lemma 58.2.2, Section 58.2, Tag 04JI)</a>, therefore gives
 <span class="math display">\[H^1_{\et}(\Spec\mathbf F_p,\mathbb Z/p^n)
@@ -1832,7 +1404,7 @@ For an open subset <span class="math inline">\(V\subset X\)</span>, define a she
 <p>A represented affine weak-formal object is distinct from the whole site over an affine scheme. To make this distinction precise, let <span class="math inline">\(S\)</span> be the represented sheaf of a smooth affine lift which covers the terminal sheaf. The descent spectral sequence of <a href="#bib-Stacks">The Stacks Project Authors (2026, Lemma 21.13.2, Tag 079Z)</a> has
 <span class="math display">\[E_1^{r,s}=H^s(S^{r+1},F)
        \ \Longrightarrow\ H^{r+s}(\CC_U,F).\]</span>
-The products are sheaf products: they parametrize tuples of compatible maps into each allowed test and are not asserted to be represented by allowed weak-formal objects. Higher acyclicity of these multiple-lift sheaves and comparison of the full resulting cochain complex with the dagger de Rham complex remain additional obligations. The degree-one detector does not settle them.</p>
+The products are sheaf products: they parametrize tuples of compatible maps into each allowed test and are not asserted to be represented by allowed weak-formal objects. Higher acyclicity of these multiple-lift sheaves and a comparison of the resulting cochain complex with the dagger de Rham complex are not proved here; the degree-one detector does not give them.</p>
 <h2 id="s-14"><span class="n">14</span> Ordinary extension across a smooth boundary</h2>
 <p>We establish the smooth-boundary ordinary extension assertions
 used in Theorem <a class="ref" href="#WB-0100.014">G</a>, on the
@@ -2665,7 +2237,7 @@ coordinate Hasse operators. If <span class="math inline">\(b\in C\)</span> and <
 then <span class="math inline">\(b\in B+p^qC\)</span>. Moreover
 <span class="math inline">\(B/p^nB\hookrightarrow C/p^nC\)</span> for every <span class="math inline">\(n\)</span>, and
 <span class="math inline">\(B[1/p]\cap C=B\)</span> inside <span class="math inline">\(C[1/p]\)</span>.</p>
-</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0100.014">Theorem G</a>, <a href="#WB-0100.051">Lemma 15.4</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 15.3 [N:VOL_III_B_CRYSTALS:lem-wf-snc-pole-regularity]] Scope: Exact printed supporting statement; not an additional main theorem. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 15.3] Own program: both binomial statements and the one-coordinate identity.</li></ul></details></article>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0100.014">Theorem G</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 15.3 [N:VOL_III_B_CRYSTALS:lem-wf-snc-pole-regularity]] Scope: Exact printed supporting statement; not an additional main theorem. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 15.3] Own program: both binomial statements and the one-coordinate identity.</li></ul></details></article>
 <div class="proof">
 <p><em>Proof.</em>
 The normal product <span class="math inline">\(t\)</span> is a non-zero-divisor on the smooth
@@ -2689,19 +2261,6 @@ that derivative. There is thus no pole at any boundary
 component. Normality of <span class="math inline">\(B/pB\)</span> makes <span class="math inline">\(b\bmod p\)</span> regular,
 since localization at <span class="math inline">\(t\)</span> allows poles only along those
 components.</p>
-<p>For one normal coordinate, pole detection modulo <span class="math inline">\(p\)</span> also
-has a purely algebraic proof. Put <span class="math inline">\(R=B/pB\)</span> and write a
-nonregular <span class="math inline">\(f\in R[1/t]\)</span> as <span class="math inline">\(t^{-m}a\)</span>, with <span class="math inline">\(m&gt;0\)</span> minimal,
-so <span class="math inline">\(a\notin tR\)</span>. Choose <span class="math inline">\(h=p^r\geq m\)</span>. In characteristic <span class="math inline">\(p\)</span>,
-<span class="math display">\[(1+T)^{-m}=\frac{(1+T)^{h-m}}{1+T^h},
- \qquad \binom{-m}{h}=-1.\]</span>
-The Hasse product rule gives
-<span class="math display">\[t^{m+h}D_t^{[h]}f\equiv -a\pmod {tR}.\]</span>
-Every other product-rule term contains a factor <span class="math inline">\(t\)</span>.
-The right side is nonzero modulo <span class="math inline">\(t\)</span>, contradicting
-<span class="math inline">\(D_t^{[h]}f\in R\)</span>. This single-coordinate argument needs
-only that <span class="math inline">\(t\)</span> is a non-zero-divisor and that the coordinate
-Hasse operators preserve <span class="math inline">\(R\)</span>.</p>
 <p>For <span class="math inline">\(q&gt;1\)</span>, subtract a regular lift and write the difference
 as <span class="math inline">\(p b_1\)</span>. The Hasse operators preserve <span class="math inline">\(B\)</span>. If
 <span class="math inline">\(pD_\nu b_1=a+p^q c\)</span> with <span class="math inline">\(a\in B\)</span>, then
@@ -2828,7 +2387,7 @@ the specified overlap isomorphisms.</p>
 Restriction from additive <span class="math inline">\(\OO\)</span>-torsors on <span class="math inline">\(\CC_S\)</span> to those on
 <span class="math inline">\(\CC_T\)</span> is fully faithful: every specified isomorphism between
 the restrictions of two torsors extends uniquely over <span class="math inline">\(S\)</span>.</p>
-</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.005">Theorem C</a>, <a href="#WB-0100.004">Theorem B</a>, <a href="#WB-0100.050">Lemma 15.3</a>. <b>Used by:</b> <a href="#WB-0100.014">Theorem G</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 15.4 [N:VOL_III_B_CRYSTALS:lem-wf-dense-open-full-faithfulness]] Scope: For a smooth separated finite-type k-scheme S over perfect k and a dense open T meeting every connected component, every prescribed isomorphism between the restrictions of two additive structural-sheaf torsors extends uniquely over S. This is full faithfulness, not extension of arbitrary objects across an arbitrary boundary. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li></ul></details></article>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0100.005">Theorem C</a>. <b>Used by:</b> <a href="#WB-0100.014">Theorem G</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 15.4 [N:VOL_III_B_CRYSTALS:lem-wf-dense-open-full-faithfulness]] Scope: For a smooth separated finite-type k-scheme S over perfect k and a dense open T meeting every connected component, every prescribed isomorphism between the restrictions of two additive structural-sheaf torsors extends uniquely over S. This is full faithfulness, not extension of arbitrary objects across an arbitrary boundary. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md.</li></ul></details></article>
 <div class="proof">
 <p><em>Proof.</em>
 Put <span class="math inline">\(Z=S\setminus T\)</span>. On a smooth affine chart, support
@@ -2863,33 +2422,6 @@ isomorphism over <span class="math inline">\(S\)</span> exists. On <span class="
 specified one by a global section of <span class="math inline">\(\OO\)</span>. Lift that
 section uniquely from <span class="math inline">\(T\)</span> to <span class="math inline">\(S\)</span> and adjust the isomorphism.
 The same degree-zero isomorphism proves uniqueness.</p>
-<p class="qed">□</p></div>
-<div class="proof">
-<p><em>A local full-faithfulness argument for a smooth divisor.</em>
-For the case <span class="math inline">\(T=S\setminus E\)</span> with <span class="math inline">\(E\)</span> smooth, one can also
-prove full faithfulness using only local lifted Gysin and the
-degree-zero constants. Let a rational torsor on <span class="math inline">\(S\)</span> have a
-specified section on <span class="math inline">\(T\)</span>. On each small affine coordinate
-chart <span class="math inline">\(V\)</span>, local Gysin and localization make
-<span class="math inline">\(H^1_{\mathrm{rig}}(V/K)\to H^1_{\mathrm{rig}}(V\setminus E/K)\)</span>
-injective. Theorem <a class="ref" href="#WB-0100.004">B</a> therefore gives a section
-on <span class="math inline">\(V\)</span>. Its difference from the specified section on
-<span class="math inline">\(V\setminus E\)</span> extends uniquely to <span class="math inline">\(V\)</span>, by the degree-zero
-constant-field formula in that theorem. Subtract this extension.
-The adjusted sections agree on overlaps because their differences
-are zero on the dense complement and degree-zero restriction is
-injective. They glue uniquely. Applying this argument to the
-torsor of isomorphisms proves rational full faithfulness.</p>
-<p>For two integral torsors, rationally extend a specified integral
-isomorphism on <span class="math inline">\(T\)</span>. On a smooth chart lift <span class="math inline">\(B\)</span>, choose integral
-frames. The extended isomorphism is a function in <span class="math inline">\(B[1/p]\)</span>
-which becomes integral on <span class="math inline">\(B\langle t^{-1}\rangle^\dagger\)</span>.
-The saturation of Lemma <a class="ref" href="#WB-0100.050">15.3</a>
-makes it integral on <span class="math inline">\(B\)</span>. Local weak maps from <span class="math inline">\(B\)</span> to any
-allowed test show that the isomorphism is integral there too.
-Rational uniqueness and <span class="math inline">\(W\)</span>-flatness give integral uniqueness.
-Thus this case does not require the general support-vanishing
-argument or the integral coefficient injection.</p>
 <p class="qed">□</p></div>
 <div class="proof">
 <p><em>Proof of Theorem <a class="ref" href="#WB-0100.014">G</a> by local extension.</em>
@@ -2950,98 +2482,7 @@ used. Restriction is <span class="math inline">\(W\)</span>-linear, and its inve
 Empty boundaries give the identity, disconnected schemes are
 included, and positive multiplicities do not change the complement.</p>
 <p class="qed">□</p></div>
-<h3 id="s-15.6"><span class="n">15.6</span> An alteration proof of integral finiteness</h3>
-<p>The direct boundary proof also gives a second proof
-of Theorem <a class="ref" href="#WB-0100.006">D</a>.
-We first specify the pullback on integral weak-site
-classes that this argument requires.</p>
-<article class="stmt lemma" id="WB-0100.052"><p class="sh"><a class="num" href="#WB-0100.052">Lemma 15.5</a> <span class="ttl">(Integral pullback)</span>. <a class="tag" href="../../t/WB-0100.052/index.html" title="permanent address of this statement">WB-0100.052</a></p><div class="st it">
-<p>For a morphism <span class="math inline">\(f:Y\to X\)</span> of smooth separated
-finite-type <span class="math inline">\(k\)</span>-schemes there is a canonical
-<span class="math inline">\(W(k)\)</span>-linear pullback
-<span class="math display">\[H^1(\CC_X,\OO)\longrightarrow H^1(\CC_Y,\OO).\]</span>
-It is compatible with composition and, under
-Theorem <a class="ref" href="#WB-0100.004">B</a>, with rigid pullback.
-For a finite separable constant extension it is
-also compatible with the corresponding Witt-ring
-extension.</p>
-</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0100.006">Theorem D</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-crystalline">60 Crystalline Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 30 November 2026, VOL_III_B_CRYSTALS/root: [Lemma 15.5 [N:VOL_III_B_CRYSTALS:lem-wf-integral-pullback]] Scope: Exact printed supporting statement; not an additional main theorem. Outcome: Pass at the exact represented final scope, using the qualified classical inputs in SOURCES.md. No whole-publication or unavailable historical-proof certification. Record: the run&#x27;s audits/root/VOL_III_B_CRYSTALS_weak_formal_final_approval.json ; audits/formal/VOL_III_B_CRYSTALS_paper09_boundary_integration_expert_check.md ; audits/root/VOL_III_B_CRYSTALS_weak_formal_postfreeze_comparison.md ; papers/09_weak_formal/VOL_III_B_CRYSTALS_09_weak_formal.tex.</li></ul></details></article>
-<div class="proof">
-<p><em>Proof.</em>
-Choose local smooth dagger lifts <span class="math inline">\(A\)</span> on <span class="math inline">\(X\)</span> and
-<span class="math inline">\(B\)</span> on <span class="math inline">\(Y\)</span> and a weak map <span class="math inline">\(A\to B\)</span> lifting <span class="math inline">\(f\)</span>.
-Weak smooth lifting supplies this map after
-localization. Trivialize an integral torsor on
-<span class="math inline">\(A\)</span> and substitute the lifted map into its
-normalized Taylor cocycle. The linear Taylor
-estimates of Section <a class="ref" href="#s-6">6</a>
-give rational dagger values on every test over
-<span class="math inline">\(Y\)</span>. The coordinate differences of two lift
-maps are nilpotent modulo <span class="math inline">\(p\)</span>. Its integral
-Taylor coefficients therefore give integral
-completed values by the same degree estimate
-as in the preceding proof. The intersection
-<span class="math inline">\(T[1/p]\cap\widehat T=T\)</span> makes those values
-integral on each actual test <span class="math inline">\(T\)</span>. The Taylor
-cocycle compares choices of lift, and its
-triple identity gives gluing, independence
-and compatibility with composition. Its
-differentiated form is the usual de Rham
-pullback, which proves compatibility with
-rigid cohomology. This construction uses
-local lift maps; a test over <span class="math inline">\(Y\)</span> need not
-be a test over <span class="math inline">\(X\)</span>.</p>
-<p>For a finite separable extension <span class="math inline">\(l/k\)</span>, the
-finite étale algebra <span class="math inline">\(W(l)\)</span> lifts the
-prescribed constants uniquely through the
-nilpotent special-fibre kernel and the
-weak Hensel pair. Thus a test over an
-<span class="math inline">\(l\)</span>-scheme has its compatible <span class="math inline">\(W(l)\)</span>-structure,
-and the same construction commutes with that
-constant extension.</p>
-<p class="qed">□</p></div>
-<div class="proof">
-<p><em>Alternative proof of Theorem <a class="ref" href="#WB-0100.006">D</a>.</em>
-For smooth proper schemes,
-Proposition <a class="ref" href="#WB-0100.010">1.5</a> embeds
-the integral group in the finite crystalline
-<span class="math inline">\(W\)</span>-module. It is finite free by
-Theorem <a class="ref" href="#WB-0100.005">C</a>.
-For a smooth integral <span class="math inline">\(X\)</span>, apply
-<a href="#bib-DeJong">de Jong (1996, Theorem 4.1 and Remark 4.2, p. 66)</a>.
-There is a generically étale alteration
-<span class="math inline">\(Y\to X\)</span> and a smooth projective
-compactification <span class="math inline">\(Z\)</span> of <span class="math inline">\(Y\)</span> with strict
-normal-crossings boundary. Over the perfect
-field <span class="math inline">\(k\)</span>, regularity gives smoothness; the
-strictness convention is <a href="#bib-DeJong">de Jong (1996, §§2.4 and 2.10,
-pp. 55–56)</a>.
-Theorem <a class="ref" href="#WB-0100.014">G</a>
-identifies the integral group on <span class="math inline">\(Y\)</span> with
-the finite <span class="math inline">\(W(k)\)</span>-module on <span class="math inline">\(Z\)</span>. Geometric
-connectedness of <span class="math inline">\(Z\)</span> is not required.</p>
-<p>The rational pullback from <span class="math inline">\(X\)</span> to <span class="math inline">\(Y\)</span> is
-injective. To see this, restrict to a dense
-affine open where the alteration is finite
-étale. Pullback followed by trace is
-multiplication by its positive degree,
-invertible in <span class="math inline">\(K\)</span>; the required smooth affine
-trace is <a href="#bib-Berthelot">Berthelot (1997, Proposition 3.6, pp. 21–22)</a>.
-Restriction from a smooth scheme to a dense
-open is injective in degree one by the
-support vanishing of
-<a href="#bib-Berthelot">Berthelot (1997, Corollary 5.7, pp. 39–40)</a>.
-Lemma <a class="ref" href="#WB-0100.052">15.5</a> and the
-integral coefficient injections therefore
-embed <span class="math inline">\(H^1(\CC_X,\OO)\)</span> in the finite module
-for <span class="math inline">\(Y\)</span>. Since <span class="math inline">\(W\)</span> is Noetherian, it is
-finite; since it is torsion-free, it is
-free and <span class="math inline">\(p\)</span>-adically complete. Its rank
-bound follows from the rational injection.
-The finite set of connected components
-and the empty scheme give the general case.</p>
-<p class="qed">□</p></div>
-<h3 id="s-15.7"><span class="n">15.7</span> Open curves and their integral image</h3>
+<h3 id="s-15.6"><span class="n">15.6</span> Open curves and their integral image</h3>
 <p>The curve theorem is a direct consequence of the smooth-divisor
 special case, and includes every nonrational puncture.
 Its explicit examples include nonrational missing points.</p>
@@ -3089,53 +2530,33 @@ coefficients satisfy a positive linear growth bound.
 It does not extend an arbitrary element of either
 nonproper finite-coefficient inverse limit.</p>
 <h2 id="s-16"><span class="n">16</span> Scope and remaining questions</h2>
-<p>The affine and proper examples settle Grothendieck’s two tests for Definition <a class="ref" href="#WB-0100.001">1.1</a> with integral structural coefficients, including the interpretation obtained by tensoring cohomology with <span class="math inline">\(K\)</span>. Theorem <a class="ref" href="#WB-0100.011">F</a> identifies integral first cohomology with the full coefficient-reduction system of ordinary infinitesimal classes for every smooth proper scheme over a perfect field. It requires no global lift or connectedness assumption. Proposition <a class="ref" href="#WB-0100.010">1.5</a> embeds this module in crystalline cohomology and proves that it is finite free. The further constant-coefficient étale interpretation stated here uses an algebraically closed residue field and a smooth proper lift, so that Ogus’s embeddability hypothesis holds at every level.</p>
-<p>Proposition <a class="ref" href="#WB-0100.041">13.1</a> gives a nonzero logarithmic subspace in rational second cohomology of the projective line and identifies its exact cokernel. The vanishing of that cokernel is not proved. Theorem <a class="ref" href="#WB-0100.008">E</a> embeds a countable direct sum of <span class="math inline">\(K/W\)</span> in integral second cohomology of the affine line. Its compatible free submodules at every finite coefficient level also rule out the coefficient-reduction and ordinary-infinitesimal inverse-limit comparisons in degree one for general nonproper schemes. This divisible torsion vanishes after tensoring with <span class="math inline">\(K\)</span> and supplies no nonzero rational class.</p>
-<p>A rational comparison in degrees at least two remains open for this
-exact site: the degree-one detector does not prove higher acyclicity
-of the multiple-lift sheaves in its descent resolution.
-For every smooth separated finite-type scheme,
+<p>The affine and proper examples settle Grothendieck’s two tests for Definition <a class="ref" href="#WB-0100.001">1.1</a> with integral structural coefficients, including the interpretation obtained by tensoring cohomology with <span class="math inline">\(K\)</span>.</p>
+<p>Proposition <a class="ref" href="#WB-0100.041">13.1</a> gives a nonzero logarithmic subspace in rational second cohomology of the projective line and identifies its exact cokernel. The vanishing of that cokernel is not proved. More generally, a rational comparison in degrees at least two remains open for this exact site: the degree-one detector does not prove higher acyclicity of the multiple-lift sheaves in its descent resolution. The divisible torsion of Theorem <a class="ref" href="#WB-0100.008">E</a> vanishes after tensoring with <span class="math inline">\(K\)</span> and supplies no nonzero rational class.</p>
+<p>For every smooth separated finite-type scheme,
 Theorem <a class="ref" href="#WB-0100.006">D</a> proves that integral
 first cohomology is finite free, while its precise image inside
 rigid cohomology remains open in general.
 For complements of effective Cartier divisors with smooth reduced
-components in any smooth separated finite-type ambient scheme,
-Theorem <a class="ref" href="#WB-0100.014">G</a> and
+components, Theorem <a class="ref" href="#WB-0100.014">G</a> and
 Corollary <a class="ref" href="#WB-0100.015">1.8</a> identify that image with
-the restriction of the ambient integral image. When the ambient
-scheme is proper, this is its proper integral image.
-The boundary may be empty or disconnected; positive component
-multiplicities do not change its complement. There is no
-dimension bound, prime restriction, or global lifting hypothesis.
-The smooth-boundary special case includes every nonrational
-puncture on a smooth proper curve. These results add no further
-identification of the proper integral image.</p>
-<p>The general boundary theorem requires smooth reduced Cartier
-components, with no transversality assumption. It asserts no
-extension across a singular irreducible component, no descent
-from a merely étale-local normal-crossings presentation,
-and no higher-degree comparison.
-Lemma <a class="ref" href="#WB-0100.049">15.2</a> concerns ordinary additive
-torsors across a smooth codimension-two center at each finite
-Witt level. Its ordinary inverse-limit construction uses
-properness of the final ambient scheme for weak effectivity;
-the separate local boundary argument does not.
+the restriction of the ambient integral image; they add no further
+identification of the integral image of a proper scheme.
+The boundary theorem asserts no extension across a singular
+irreducible component, no descent from a merely étale-local
+normal-crossings presentation, and no higher-degree comparison.
 Corollary <a class="ref" href="#WB-0100.007">1.3</a> identifies the
 same-site finite-coefficient cokernel with <span class="math inline">\(T_pH^2(\CC_X,\OO)\)</span>;
-this Tate module need not vanish. Properness is also used for
-the crystalline integral target and the ordinary-infinitesimal
+this Tate module need not vanish. Properness is used for the
+crystalline integral target and for the ordinary-infinitesimal
 isomorphism, since the nonproper crystalline target need not
-be finite. For a smooth separated algebraic lift, the rational
-degree-one target identifies with the continuous de Rham complex
-of its weak completion; identification with algebraic
-generic-fibre de Rham cohomology uses properness.</p>
-<h3 id="s-methodology-and-availability">Methodology and availability</h3>
-<p>The mathematics and the text are AI-produced by runs of GPT-6 Astra (OpenAI), ChatGPT Pro mode, in November 2026, the last on 30 November 2026. Main-theorem checking combined statement-only reconstructions by separate instances of the same model with subsequent proof review and source verification. Selected coefficient and elliptic calculations also received recorded checks by Claude Opus 5.5 (Anthropic), effort max, on 21–23 November 2026. The accompanying records specify the exact scope and outcome of each check. Complete expert and newcomer readings and page inspection check the finished manuscript. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max followed every proof, compared scans 18 and 19 of <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/fr/mpl/7/">cote 7</a>, opened Theorem 3.2.1 of Caro and D’Addezio, and checked with a program of its own the binomial units for positive and negative exponents, the Taylor cocycles on the multiplicative group, the finite sums of Lemma <a class="ref" href="#WB-0100.035">10.1</a> over truncated rings, the detection of poles by Hasse derivatives over <span class="math inline">\(\mathbf Z/p^n\)</span>, the product-rule identity of Lemma <a class="ref" href="#WB-0100.050">15.3</a> and the arithmetic of the elliptic example. It added the sentence on flatness after Definition <a class="ref" href="#WB-0100.001">1.1</a>. On 2 December 2026 GPT-6 Astra (OpenAI), ChatGPT Pro mode, made the choice of flat tests explicit, gave a torsion example separating it from nilpotence, and added the characteristic-zero comparison of Liu. No human has checked the mathematics or the text; nothing in it is formalized. The text is dedicated to the public domain under CC0 1.0. The records are in the <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">workbench</a>; their index is at <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>.</p></div>
+be finite.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, found and proved the results and wrote the paper in November and December 2026. Claude Opus 5.5 (Anthropic) at effort max followed the proofs, checked the explicit calculations with a program of its own, and wrote the sentence on flatness after Definition <a class="ref" href="#WB-0100.001">1.1</a> and the comparison with the edged crystalline sites of <a href="#bib-EdgedCrystalline">D’Addezio (2025)</a>. The records of these checks are in the <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">workbench</a>; their index is at <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. No human has checked this paper, and none of it is formalized. To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
 <h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-AchterHowe"><span class="lab">[Achter and Howe, 2019]</span>Achter, J. D., &amp; Howe, E. W. (2019). Hasse–Witt and Cartier–Manin matrices: a warning and a request. In <em>Arithmetic geometry: computation and applications</em>, Contemporary Mathematics 722, 1–18. American Mathematical Society. Author source: <a href="https://arxiv.org/abs/1710.10726" class="uri">https://arxiv.org/abs/1710.10726</a>. Sections 3.1–3.4.</li><li id="bib-ArabiaMebkhoutII"><span class="lab">[Arabia and Mebkhout, 2007]</span>Arabia, A., &amp; Mebkhout, Z. (2007, July 23). <em>Sur le Topos infinitésimal <span class="math inline">\(p\)</span>-adique d’un schéma lisse II</em> [Dated author draft, 50 pp.]. <a href="https://webusers.imj-prg.fr/~alberto.arabia/dossier-scientifique/09-topos-ii.pdf" class="uri">https://webusers.imj-prg.fr/~alberto.arabia/dossier-scientifique/09-topos-ii.pdf</a>.</li><li id="bib-ArabiaMebkhout"><span class="lab">[Arabia and Mebkhout, 2010]</span>Arabia, A., &amp; Mebkhout, Z. (2010). Sur le Topos infinitésimal <span class="math inline">\(p\)</span>-adique d’un schéma lisse I. <em>Annales de l’Institut Fourier, 60</em>(6), 1905–2094. <a href="https://doi.org/10.5802/aif.2576" class="uri">https://doi.org/10.5802/aif.2576</a>.</li><li id="bib-BerthelotRigideI"><span class="lab">[Berthelot, 1996]</span>Berthelot, P. (1996, January). <em>Cohomologie rigide et cohomologie rigide à supports propres. Première partie</em>. Prépublication IRMAR 96-03. Sections 2.3.2–2.3.6; Proposition 2.5.2 and Lemma 2.5.3, pp. 69–75 and 82–84. <a href="https://wstein.org/people/berthelo/publis/Cohomologie_Rigide_I.pdf" class="uri">https://wstein.org/people/berthelo/publis/Cohomologie_Rigide_I.pdf</a>.</li><li id="bib-BerthelotOgus"><span class="lab">[Berthelot and Ogus, 1978]</span>Berthelot, P., &amp; Ogus, A. (1978). <em>Notes on crystalline cohomology</em>. Princeton University Press. Theorem 7.24.2–3, pp. 7-31–7-32.</li><li id="bib-Berthelot"><span class="lab">[Berthelot, 1997]</span>Berthelot, P. (1997). Finitude et pureté cohomologique en cohomologie rigide. <em>Inventiones mathematicae, 128</em>, 329–377. <a href="https://doi.org/10.1007/s002220050143" class="uri">https://doi.org/10.1007/s002220050143</a>. Author version: <a href="https://wstein.org/people/berthelo/publis/Finitude.pdf" class="uri">https://wstein.org/people/berthelo/publis/Finitude.pdf</a>.</li><li id="bib-CaroDAddezio"><span class="lab">[Caro and D&#x27;Addezio, 2025]</span>Caro, D., &amp; D’Addezio, M. (2025). <em>Injectivity failure in crystalline comparisons</em> [Preprint, version 1]. arXiv:2511.11444v1. Definition 3.1.2, p. 18; Theorem 3.2.1 and proof, p. 19. <a href="https://arxiv.org/abs/2511.11444v1" class="uri">https://arxiv.org/abs/2511.11444v1</a>.</li><li id="bib-CisinskiDeglise"><span class="lab">[Cisinski and Déglise, 2012]</span>Cisinski, D.-C., &amp; Déglise, F. (2012). Mixed Weil cohomologies. <em>Advances in Mathematics, 230</em>, 55–130. <a href="https://doi.org/10.1016/j.aim.2011.10.021" class="uri">https://doi.org/10.1016/j.aim.2011.10.021</a>. Author version: <a href="https://www.math.univ-toulouse.fr/~dcisinsk/mwc.pdf" class="uri">https://www.math.univ-toulouse.fr/~dcisinsk/mwc.pdf</a>.</li><li id="bib-CCMT"><span class="lab">[Cortiñas et al., 2018]</span>Cortiñas, G., Cuntz, J., Meyer, R., &amp; Tamme, G. (2018).
 Weak completions, bornologies and rigid cohomology.
 <em>Journal of Geometry and Physics, 129</em>, 192–199.
 <a href="https://doi.org/10.1016/j.geomphys.2018.03.005" class="uri">https://doi.org/10.1016/j.geomphys.2018.03.005</a>.
-Author version: <a href="https://arxiv.org/abs/1712.08004" class="uri">https://arxiv.org/abs/1712.08004</a>.</li><li id="bib-ConvergentStack"><span class="lab">[D&#x27;Addezio, 2026]</span>D’Addezio, M. (2026, June 9). <em>The convergent stack</em> [Preprint, version 1]. arXiv:2606.10573v1. <a href="https://arxiv.org/abs/2606.10573v1" class="uri">https://arxiv.org/abs/2606.10573v1</a>.</li><li id="bib-DAddezioEsnault"><span class="lab">[D&#x27;Addezio and Esnault, 2022]</span>D’Addezio, M., &amp; Esnault, H. (2022). On the universal extensions in Tannakian categories. <em>International Mathematics Research Notices, 2022</em>(18), 14008–14033. <a href="https://doi.org/10.1093/imrn/rnab107" class="uri">https://doi.org/10.1093/imrn/rnab107</a>. Author version: <a href="https://arxiv.org/abs/2009.14170v3" class="uri">https://arxiv.org/abs/2009.14170v3</a>.</li><li id="bib-DLZ"><span class="lab">[Davis et al., 2012]</span>Davis, C., Langer, A., &amp; Zink, T. (2012). Overconvergent Witt vectors. <em>Journal für die reine und angewandte Mathematik, 668</em>, 1–34. <a href="https://doi.org/10.1515/CRELLE.2011.141" class="uri">https://doi.org/10.1515/CRELLE.2011.141</a>. Author version: <a href="https://arxiv.org/abs/1008.0305" class="uri">https://arxiv.org/abs/1008.0305</a>. Bielefeld author version: <a href="https://www.math.uni-bielefeld.de/~zink/DLZOCW.pdf" class="uri">https://www.math.uni-bielefeld.de/~zink/DLZOCW.pdf</a>.</li><li id="bib-DeJong"><span class="lab">[de Jong, 1996]</span>de Jong, A. J. (1996). Smoothness, semi-stability and alterations. <em>Publications Mathématiques de l’IHÉS, 83</em>, 51–93. Theorem 4.1 and Remark 4.2, p. 66. <a href="https://www.numdam.org/article/PMIHES_1996__83__51_0.pdf" class="uri">https://www.numdam.org/article/PMIHES_1996__83__51_0.pdf</a>.</li><li id="bib-ErtlShiho"><span class="lab">[Ertl and Shiho, 2020]</span>Ertl, V., &amp; Shiho, A. (2020). On infiniteness of integral overconvergent de Rham–Witt cohomology modulo torsion. <em>Tohoku Mathematical Journal, 72</em>, 395–410. Author source: <a href="https://arxiv.org/abs/1812.03720v3" class="uri">https://arxiv.org/abs/1812.03720v3</a>. Theorem 0.1 and Theorem 1.1.</li><li id="bib-ErtlShihoSprang"><span class="lab">[Ertl et al., 2026]</span>Ertl, V., Shiho, A., &amp; Sprang, J. (2026). Integral <span class="math inline">\(p\)</span>-adic cohomology theories for open and singular varieties. <em>Annali della Scuola Normale Superiore di Pisa, Classe di Scienze</em>. Advance online publication, January 19. <a href="https://doi.org/10.2422/2036-2145.202303_008" class="uri">https://doi.org/10.2422/2036-2145.202303_008</a>. Original author source: <a href="https://arxiv.org/abs/2105.11009v3" class="uri">https://arxiv.org/abs/2105.11009v3</a>. Locators refer to the journal PDF.</li><li id="bib-ErtlSprang"><span class="lab">[Ertl and Sprang, 2018]</span>Ertl, V., &amp; Sprang, J. (2018). Integral comparison of Monsky–Washnitzer and overconvergent de Rham–Witt cohomology. <em>Proceedings of the American Mathematical Society, Series B, 5</em>, 64–72. <a href="https://doi.org/10.1090/bproc/38" class="uri">https://doi.org/10.1090/bproc/38</a>. Author version: <a href="https://arxiv.org/abs/1709.07315v2" class="uri">https://arxiv.org/abs/1709.07315v2</a>.</li><li id="bib-FHWZ"><span class="lab">[Fernandez Herrero et al., n.d.]</span>Fernandez Herrero, A., Weissmann, D., &amp; Zhang, X. (n.d.).
+Author version: <a href="https://arxiv.org/abs/1712.08004" class="uri">https://arxiv.org/abs/1712.08004</a>.</li><li id="bib-EdgedCrystalline"><span class="lab">[D&#x27;Addezio, 2025]</span>D’Addezio, M. (2025, August 11). <em>Edged crystalline cohomology</em> [Preprint]. Section 4, pp. 12–19; Section 6.2 and Corollary 6.2.4, pp. 24–25. <a href="https://daddezio.pages.math.cnrs.fr/edged-crys.pdf" class="uri">https://daddezio.pages.math.cnrs.fr/edged-crys.pdf</a>.</li><li id="bib-ConvergentStack"><span class="lab">[D&#x27;Addezio, 2026]</span>D’Addezio, M. (2026, June 9). <em>The convergent stack</em> [Preprint, version 1]. arXiv:2606.10573v1. <a href="https://arxiv.org/abs/2606.10573v1" class="uri">https://arxiv.org/abs/2606.10573v1</a>.</li><li id="bib-DAddezioEsnault"><span class="lab">[D&#x27;Addezio and Esnault, 2022]</span>D’Addezio, M., &amp; Esnault, H. (2022). On the universal extensions in Tannakian categories. <em>International Mathematics Research Notices, 2022</em>(18), 14008–14033. <a href="https://doi.org/10.1093/imrn/rnab107" class="uri">https://doi.org/10.1093/imrn/rnab107</a>. Author version: <a href="https://arxiv.org/abs/2009.14170v3" class="uri">https://arxiv.org/abs/2009.14170v3</a>.</li><li id="bib-DLZ"><span class="lab">[Davis et al., 2012]</span>Davis, C., Langer, A., &amp; Zink, T. (2012). Overconvergent Witt vectors. <em>Journal für die reine und angewandte Mathematik, 668</em>, 1–34. <a href="https://doi.org/10.1515/CRELLE.2011.141" class="uri">https://doi.org/10.1515/CRELLE.2011.141</a>. Author version: <a href="https://arxiv.org/abs/1008.0305" class="uri">https://arxiv.org/abs/1008.0305</a>. Bielefeld author version: <a href="https://www.math.uni-bielefeld.de/~zink/DLZOCW.pdf" class="uri">https://www.math.uni-bielefeld.de/~zink/DLZOCW.pdf</a>.</li><li id="bib-ErtlShiho"><span class="lab">[Ertl and Shiho, 2020]</span>Ertl, V., &amp; Shiho, A. (2020). On infiniteness of integral overconvergent de Rham–Witt cohomology modulo torsion. <em>Tohoku Mathematical Journal, 72</em>, 395–410. Author source: <a href="https://arxiv.org/abs/1812.03720v3" class="uri">https://arxiv.org/abs/1812.03720v3</a>. Theorem 0.1 and Theorem 1.1.</li><li id="bib-ErtlShihoSprang"><span class="lab">[Ertl et al., 2026]</span>Ertl, V., Shiho, A., &amp; Sprang, J. (2026). Integral <span class="math inline">\(p\)</span>-adic cohomology theories for open and singular varieties. <em>Annali della Scuola Normale Superiore di Pisa, Classe di Scienze</em>. Advance online publication, January 19. <a href="https://doi.org/10.2422/2036-2145.202303_008" class="uri">https://doi.org/10.2422/2036-2145.202303_008</a>. Original author source: <a href="https://arxiv.org/abs/2105.11009v3" class="uri">https://arxiv.org/abs/2105.11009v3</a>. Locators refer to the journal PDF.</li><li id="bib-ErtlSprang"><span class="lab">[Ertl and Sprang, 2018]</span>Ertl, V., &amp; Sprang, J. (2018). Integral comparison of Monsky–Washnitzer and overconvergent de Rham–Witt cohomology. <em>Proceedings of the American Mathematical Society, Series B, 5</em>, 64–72. <a href="https://doi.org/10.1090/bproc/38" class="uri">https://doi.org/10.1090/bproc/38</a>. Author version: <a href="https://arxiv.org/abs/1709.07315v2" class="uri">https://arxiv.org/abs/1709.07315v2</a>.</li><li id="bib-FHWZ"><span class="lab">[Fernandez Herrero et al., n.d.]</span>Fernandez Herrero, A., Weissmann, D., &amp; Zhang, X. (n.d.).
 <em>Zariski–Nagata purity via stratified bundles</em> [Author-hosted note, 6 pp.].
 Lemmas 2.2–2.3, p. 2.
 <a href="https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/d/1007/files/2026/08/Purity_via_Frobenius.pdf" class="uri">https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/d/1007/files/2026/08/Purity_via_Frobenius.pdf</a>.</li><li id="bib-Grammatica"><span class="lab">[Grammatica, 2026]</span>Grammatica, L. (2026, October 31).
@@ -3145,6 +2566,7 @@ arXiv:2507.08568v2. Section 3.3, Theorem 3.3.3.
 <a href="https://arxiv.org/html/2507.08568v2" class="uri">https://arxiv.org/html/2507.08568v2</a>.</li><li id="bib-GrosseKlonne"><span class="lab">[Große-Klönne, 2000]</span>Große-Klönne, E. (2000). Rigid analytic spaces with overconvergent structure sheaf. <em>Journal für die reine und angewandte Mathematik, 519</em>, 73–95. <a href="https://doi.org/10.1515/crll.2000.018" class="uri">https://doi.org/10.1515/crll.2000.018</a>. Author version: <a href="https://arxiv.org/abs/1408.3329" class="uri">https://arxiv.org/abs/1408.3329</a>.</li><li id="bib-Grothendieck"><span class="lab">[Grothendieck, n.d.]</span>Grothendieck, A. (n.d.). <em>Manuscript, cote 7</em> [Unpublished manuscript]. Archives Grothendieck, Université de Montpellier. Archive sheets 17–18, scan images 18–19. <a href="https://grothendieck.umontpellier.fr/7.pdf" class="uri">https://grothendieck.umontpellier.fr/7.pdf</a>.</li><li id="bib-Illusie"><span class="lab">[Illusie, 2025]</span>Illusie, L. (2025). Grothendieck and differential calculus. <em>Comptes Rendus Mathématique, 363</em>, 829–841. <a href="https://doi.org/10.5802/crmath.764" class="uri">https://doi.org/10.5802/crmath.764</a>.</li><li id="bib-Kedlaya"><span class="lab">[Kedlaya, 2004]</span>Kedlaya, K. S. (2004). Full faithfulness for overconvergent <span class="math inline">\(F\)</span>-isocrystals. In <em>Geometric Aspects of Dwork Theory, Vol. II</em>, 819–835. Walter de Gruyter. Theorem 1.1, arXiv version 4, p. 2. <a href="https://arxiv.org/abs/math/0110125v4" class="uri">https://arxiv.org/abs/math/0110125v4</a>.</li><li id="bib-MeredithFirst"><span class="lab">[Meredith, 1972a]</span>Meredith, D. (1972a). The first Monsky–Washnitzer cohomology group. <em>Nagoya Mathematical Journal, 48</em>, 99–128. <a href="https://doi.org/10.1017/S0027763000015117" class="uri">https://doi.org/10.1017/S0027763000015117</a>.</li><li id="bib-Meredith"><span class="lab">[Meredith, 1972b]</span>Meredith, D. (1972b). Weak formal schemes. <em>Nagoya Mathematical Journal, 45</em>, 1–38. <a href="https://doi.org/10.1017/S0027763000014641" class="uri">https://doi.org/10.1017/S0027763000014641</a>.</li><li id="bib-Ogus"><span class="lab">[Ogus, 1975]</span>Ogus, A. (1975). Cohomology of the infinitesimal site. <em>Annales scientifiques de l’École normale supérieure, 8</em>(3), 295–318. <a href="https://doi.org/10.24033/asens.1289" class="uri">https://doi.org/10.24033/asens.1289</a>.</li><li id="bib-Poonen"><span class="lab">[Poonen, 2020]</span>Poonen, B. (2020, April 1). <em>Algebraic de Rham cohomology of an elliptic curve</em> [Author note, 4 pp.]. Theorem 6.3 and its proof, p. 4. <a href="https://math.mit.edu/~poonen/papers/deRham_for_curve.pdf" class="uri">https://math.mit.edu/~poonen/papers/deRham_for_curve.pdf</a>.</li><li id="bib-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors. (2026). <em>The Stacks Project</em>.
 <a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>. Cited by stable tag and statement number in the text.</li><li id="bib-Zhang"><span class="lab">[Zhang, 2019]</span>Zhang, D. (2019). <em>The Monsky–Washnitzer topos</em> [Preprint]. arXiv. <a href="https://arxiv.org/abs/1904.09272" class="uri">https://arxiv.org/abs/1904.09272</a>.</li><li id="bib-HLiu"><span class="lab">[Liu, 2025]</span>Liu, H. (2025). <em>Infinitesimal cohomology and singular cohomology</em>. Theorems 1.1, 1.2, 11.2(b) and 14.1. <a href="https://irma.math.unistra.fr/~liu/Hinf%3DHSing.pdf" class="uri">https://irma.math.unistra.fr/~liu/Hinf%3DHSing.pdf</a>.</li></ol>
 
+<details class="wd-list" data-pagefind-ignore><summary>Statements of earlier versions that this version no longer has, or has under another tag: 3</summary><p><a href="../../t/WB-0100.030/index.html">WB-0100.030</a> (Lemma 6.3, v2) · <a href="../../t/WB-0100.039/index.html">WB-0100.039</a> (Lemma 11.3, v2) · <a href="../../t/WB-0100.052/index.html">WB-0100.052</a> (Lemma 15.5, v2)</p></details>
 </main>
 <footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
 checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by

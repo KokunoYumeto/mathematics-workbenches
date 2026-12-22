@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lipschitz resolutions of definable families, after Kocel-Cynk, Pawłucki and Valette | Mathematics workbenches</title><meta name="description" content="Kocel-Cynk, Pawłucki and Valette resolved bounded definable families of compact real sets by Lipschitz changes of parameter. We give a finite closed-cube resolution over every o-minimal real closed field, with standard integer bounds uniform in any prescribed formula family, and prove a relative ver"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"cl": "\\operatorname{cl}", "QQ": "Q^{+}", "CalC": "\\mathcal C"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0142</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Lipschitz resolutions of definable families after Kocel-Cynk, Pawłucki and Valette</h1><p class="meta">WB-0142 · <a href="https://hexagonmath.org/2612.00405">hexagon:2612.00405</a> · <a href="https://github.com/KokunoYumeto/shapes-and-stratifications-workbench/tree/main/work/WB-0142/v1">source, checks and records</a> · 3 December 2026</p><p class="meta">Field: <a href="../../index.html#shapes-and-stratifications-workbench">Shapes and stratifications</a></p><p class="meta">Cited by: <a href="../WB-0143/index.html">Definable and PL concordance groups of compact PL manifolds are weakly equivalent over real closed fields</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>Kocel-Cynk, Pawłucki and Valette resolved bounded definable families of compact real sets by Lipschitz changes of parameter. We give a finite closed-cube resolution over every o-minimal real closed field, with standard integer bounds uniform in any prescribed formula family, and prove a relative version for arbitrary finite polyhedral parameter pairs. On an interval an increasing homeomorphism can fix any finite prescribed set of parameters. On a square there is a nullhomotopic semialgebraic family of uniformly bi-Lipschitz homeomorphisms whose graphs defeat every homeomorphic Lipschitz reparameterization. Its radial power changes have sharp Hölder exponents tending to one. GPT-6 Astra (OpenAI), ChatGPT Pro mode produced and checked this paper on 3 December 2026. No human has checked it.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Lipschitz control of a family</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Variation and spatial parameters</a></li><li><a href="#s-4"><span class="n">4</span> Joining the fibres of a compact surjection</a></li><li><a href="#s-5"><span class="n">5</span> Bounded witnesses for all spatial points</a></li><li><a href="#s-6"><span class="n">6</span> Polyhedral pairs and increasing parameters</a></li><li><a href="#s-7"><span class="n">7</span> A punctured parameter square</a></li><li><a href="#s-8"><span class="n">8</span> Fixed formula families of homeomorphisms</a></li><li><a href="#s-9"><span class="n">9</span> Scope and verification</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0142.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-04</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), 4 December 2026, before posting: [the paper as a whole: every page read] the whole paper read in the TeX of the IV.A final (main_check/metric.md): every theorem&#x27;s argument followed and found coherent; rechecked: the mixed estimate of the spatial factorization, the slot estimate of the finite-join resolution, the constants of the punctured-square obstruction (the slopes in [7/8, 9/8], the spatial constants 5 sqrt 2/4 and 9 sqrt 2/7, the angular bound and the winding contradiction), the sharp Hoelder exponent m/(m+1) and the approximation bound E &gt;= 1/(8m^2).</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Lipschitz control of a family</h2>
+<p>Kocel-Cynk, Pawłucki and Valette proved that a bounded definable family of nonempty compact real sets admits a bounded parameter set with a definable Lipschitz bijection to the original parameter set, on which the fibres vary Lipschitzly in Hausdorff distance [<a href="#bib-KocelCynkPawluckiValette2014">4</a>, Main Theorem, author manuscript p. 1]. A bijection from a bounded parameter set need not have a continuous inverse. Requiring a compact source, keeping prescribed parameters fixed, or keeping the whole parameter space up to homeomorphism changes the question. We give positive results for compact sources and exact boundary control, and separate homeomorphic reparameterization in dimensions one and two.</p>
+<p>Throughout, <span class="math inline">\(I=[0,1]\)</span> and <span class="math inline">\(M\)</span> is an o-minimal expansion of a real closed field. Parameters are allowed in definitions. Compact means closed, bounded and definable in an affine realization. A finite integer is a usual integer independent of the elements of <span class="math inline">\(M\)</span>. We use the maximum norm unless another is specified. For nonempty compact sets <span class="math inline">\(A,B\)</span>, <span class="math inline">\(d_H(A,B)\)</span> is the maximum of the two directed distances <span class="math inline">\(\max_{x\in A}\min_{y\in B}\|x-y\|\)</span> and its reverse. A family is definable if its incidence set is definable.</p>
+<article class="stmt theorem" id="WB-0142.001"><p class="sh"><a class="num" href="#WB-0142.001">Theorem 1.1</a> <span class="ttl">(A uniform spatial family has a finite compact Lipschitz parameter resolution)</span>. <a class="tag" href="../../t/WB-0142.001/index.html" title="permanent address of this statement">WB-0142.001</a></p><div class="st it">
+<p>Let <span class="math inline">\(M\)</span> be an arbitrary o-minimal expansion of a real closed field, let
+<span class="math inline">\(P\subset[0,1]^k\)</span> be a nonempty compact definable set, and let
+<span class="math display">\[F:P\times[0,1]^n\longrightarrow[0,1]^r\]</span>
+be continuous and definable. Use maximum norms. Suppose
+<span class="anchor" id="eq-1"></span><span class="math display">\[\|F(p,x)-F(p,x')\|_\infty\le K_0\|x-x'\|_\infty
+ \quad(p\in P,\ x,x'\in[0,1]^n)\tag{1}\]</span>
+for some <span class="math inline">\(K_0\in M_{\ge0}\)</span>. There are standard integers
+<span class="math inline">\(J,D,C_\phi,C\)</span>, a compact set
+<span class="math display">\[K=\{1,\ldots,J\}\times[0,1]^D,\]</span>
+and a continuous definable surjection <span class="math inline">\(\phi:K\to P\)</span>, such that
+<span class="math inline">\(\phi\)</span> is <span class="math inline">\(C_\phi\)</span>-Lipschitz and
+<span class="anchor" id="eq-2"></span><span class="math display">\[(z,x)\longmapsto F(\phi(z),x)
+ \quad\text{is }C(1+K_0)\text{-Lipschitz}.\tag{2}\]</span>
+One may take <span class="math inline">\(D=\dim P\)</span>. The other standard integers may depend on the definable family.</p>
+<p>Consequently every Hausdorff-continuous definable family of nonempty
+compact subsets <span class="math inline">\(C_p\subset[0,1]^n\)</span>, with compact definable parameter
+set <span class="math inline">\(P\subset[0,1]^k\)</span>, has a compact Lipschitz resolution with standard
+integer projection and Hausdorff constants. Combined with Theorem <a class="ref" href="#WB-0142.007">4.1</a>, this
+gives relative Hausdorff-Lipschitz regularization on a parameter cube
+over every o-minimal real closed field: if the boundary family is
+Hausdorff-Lipschitz, there is a definable Lipschitz <span class="math inline">\(g:[0,1]^k\to[0,1]^k\)</span>,
+equal to the identity on the boundary, such that <span class="math inline">\(C_{g(p)}\)</span> is
+Hausdorff-Lipschitz. The convex homotopy from the identity to <span class="math inline">\(g\)</span> fixes
+the boundary.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0142.006">Theorem 3.1</a>, <a href="#WB-0142.007">Theorem 4.1</a>. <b>Used by:</b> <a href="#WB-0142.002">Theorem 1.2</a>, <a href="#WB-0142.003">Theorem 1.3</a>, <a href="#WB-0142.008">Corollary 6.1</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 1 independent re-proof, 3 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.1 [thm-metric-resolution]] Outcome: Kocel-Cynk–Pawłucki–Valette 2014, Main Theorem (over the reals); their 2019 paper, Lemma 2.4, generic boundary extension. The manuscript proof with all-field standard constants, including finite-dimensional spatial functions; from Polish A158.</li><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.1 [thm-metric-resolution]] Outcome: partial independent re-proof. Partial independent derivation of determinant witnesses and chart method; separate proof reading of the generic bound.</li><li><b>2026-12-03</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, independent statement-only reader: [Theorem 1.1 [thm-metric-resolution]] Outcome: Full absolute compact-cube and Hausdorff block resolution over every o-minimal real closed field; proves D=dim P. Independent elementary one-variable selection and uniform finiteness argument, determinant witnesses and Pila–Wilkie charts. The relative clause uses the separately proved join theorem. See blind_positive_final.md.</li><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate referee: [Theorem 1.1 [thm-metric-resolution]] Outcome: Read both the independent proof and the new generic-boundedness argument in manuscript equations 41–42, including rank-deficient charts, field-valued bounds, Hausdorff corollary and relative scope. See review_new_metric.md.</li></ul></details></article>
+<article class="stmt theorem" id="WB-0142.002"><p class="sh"><a class="num" href="#WB-0142.002">Theorem 1.2</a> <span class="ttl">(Uniformity for a prescribed formula family)</span>. <a class="tag" href="../../t/WB-0142.002/index.html" title="permanent address of this statement">WB-0142.002</a></p><div class="st it">
+<p>Fix a complete theory all of whose models are o-minimal expansions of real closed fields. Fix formulas, with coefficient tuple <span class="math inline">\(a\)</span>, for the parameter set <span class="math inline">\(P_a\)</span>, the graph of <span class="math inline">\(F_a\)</span>, and a spatial constant <span class="math inline">\(K_a\)</span> (which may itself be a coordinate of <span class="math inline">\(a\)</span>). Assume the inputs satisfy Theorem <a class="ref" href="#WB-0142.001">1.1</a>. One can choose the ordinary integers <span class="math inline">\(J,D,C_\phi,C\)</span> independently of <span class="math inline">\(a\)</span> and of the model. There is a finite list of formulas for the necessary chart graphs, allowing additional coefficient tuples selected in the given model. In each model the resulting charts can be chosen as one definable family in <span class="math inline">\(a\)</span>, continuous on each chart for every fixed <span class="math inline">\(a\)</span>. The same uniform conclusion holds for compact-set families in a unit box, including their normalized Hausdorff constants.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0142.001">Theorem 1.1</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 independent re-proof, 1 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.2 [thm-metric-uniform]] Outcome: Checked first-order expressibility of chart-graph conditions, fixed theory, choice, padding and normalized distances.</li><li><b>2026-12-03</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.2 [thm-metric-uniform]] Outcome: Coordinating and strata workers independently recovered compactness and finite alternatives from statement alone.</li></ul></details></article>
+<article class="stmt theorem" id="WB-0142.003"><p class="sh"><a class="num" href="#WB-0142.003">Theorem 1.3</a> <span class="ttl">(Relative polyhedral regularization)</span>. <a class="tag" href="../../t/WB-0142.003/index.html" title="permanent address of this statement">WB-0142.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(X\)</span> be a compact finite PL polyhedron over <span class="math inline">\(M\)</span>, <span class="math inline">\(A\subset X\)</span> a subpolyhedron and <span class="math inline">\((C_p)_{p\in X}\)</span> a Hausdorff-continuous definable family of nonempty compact subsets of a bounded box. Suppose the restricted family on <span class="math inline">\(A\)</span> is Hausdorff-Lipschitz. There is a definable Lipschitz map <span class="math inline">\(g:X\to X\)</span> fixing <span class="math inline">\(A\)</span> pointwise, definably homotopic to the identity relative to <span class="math inline">\(A\)</span>, such that <span class="math inline">\((C_{g(p)})_{p\in X}\)</span> is Hausdorff-Lipschitz. If <span class="math inline">\(X=I\)</span> and <span class="math inline">\(A\)</span> is finite, <span class="math inline">\(g\)</span> can be chosen to be an increasing homeomorphism. These relative Lipschitz constants belong to <span class="math inline">\(M\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0142.001">Theorem 1.1</a>. <b>Used by:</b> <a href="#WB-0142.008">Corollary 6.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 1 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.3 [thm-metric-poly]] Outcome: Original based-sphere and relative cube regularizations; arbitrary finite polyhedron and marked subpolyhedron here. The manuscript proof extends cube and based sphere cases to arbitrary compact PL pairs and uses exact pasting in a common cubical model.</li><li><b>2026-12-03</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.3 [thm-metric-poly]] Outcome: Full independent simplex-by-simplex construction by strata worker.</li><li><b>2026-12-03</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.3 [thm-metric-poly]] Outcome: Exact finite rational tests in check_metric.py; supplementary checks of the named inequalities, not infinite assertions.</li></ul></details></article>
+<p>A family of homeomorphisms can be treated by applying this statement to its graphs. Precomposition preserves every condition satisfied by each spatial map. The following obstruction is over the real numbers and applies even if no definability condition is imposed on the parameter homeomorphism.</p>
+<article class="stmt theorem" id="WB-0142.004"><p class="sh"><a class="num" href="#WB-0142.004">Theorem 1.4</a> <span class="ttl">(A based semialgebraic family with no homeomorphic Hausdorff-Lipschitz reparameterization)</span>. <a class="tag" href="../../t/WB-0142.004/index.html" title="permanent address of this statement">WB-0142.004</a></p><div class="st it">
+<p>Work over the real field. Put
+<span class="math display">\[C=\partial[-1,1]^2,\quad B=C^d\ (d\ge1),\quad
+ X=B\times[-1,1],\quad P=[-1,1]^2.\]</span>
+There is an explicit jointly continuous semialgebraic family
+<span class="math inline">\(U_p:X\to X\)</span> with the following properties.</p>
+<ol class="l-dec">
+<li><p>Every <span class="math inline">\(U_p\)</span> and its inverse are spatially Lipschitz with one
+uniform Euclidean constant strictly less than <span class="math inline">\(2\)</span>. They are the
+identity on both outer half-interval collars in the last coordinate.</p></li>
+<li><p>The family is the identity at <span class="math inline">\(p=0\)</span> and on <span class="math inline">\(\partial P\)</span>, and
+has an explicit semialgebraic nullhomotopy relative to those parameters
+and the spatial boundary.</p></li>
+<li><p>No homeomorphism <span class="math inline">\(h:P\to P\)</span>, even a nondefinable TOP
+homeomorphism, makes <span class="math inline">\(p\mapsto\Gamma U_{h(p)}\)</span> Lipschitz in the
+Euclidean Hausdorff metric.</p></li>
+<li><p>For no such <span class="math inline">\(h\)</span> can one write <span class="math inline">\(U_{h(p)}=s_pr_p^{-1}\)</span> with
+two families of homeomorphisms of <span class="math inline">\(X\)</span> that are both uniformly
+forward parameter-Lipschitz. This impossibility does not require
+the factors to be definable or to preserve any marks.</p></li>
+<li><p>There is a noninjective Lipschitz semialgebraic
+<span class="math inline">\(g:P\to P\)</span>, equal to the identity on <span class="math inline">\(\partial P\)</span> and at <span class="math inline">\(0\)</span>,
+such that <span class="math inline">\(U\circ g\)</span> is uniformly forward parameter-Lipschitz.
+The straight homotopy from the identity to <span class="math inline">\(g\)</span> gives the allowed
+based homotopy from <span class="math inline">\(U\)</span> to this representative.</p></li>
+</ol>
+<p>In particular the example is available on the PL six-torus
+<span class="math inline">\(B=C^6\)</span>. It obstructs a homeomorphic reparameterization or an exact
+factorization of the given representative; it is not an obstruction
+to the homotopy regularization established later.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 1 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.4 [thm-metric-tent]] Outcome: Real moving-tent example in Polish 02, result 16. The manuscript proof exposes the distinction between a homeomorphic parameter resolution and a nullhomotopy relative to prescribed parameters.</li><li><b>2026-12-03</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.4 [thm-metric-tent]] Outcome: Full independent moving-tent and shrinking wavelength derivation by concordance worker.</li><li><b>2026-12-03</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 1.4 [thm-metric-tent]] Outcome: Exact finite rational tests in check_metric.py; supplementary checks of the named inequalities, not infinite assertions.</li></ul></details></article>
+<article class="stmt proposition" id="WB-0142.005"><p class="sh"><a class="num" href="#WB-0142.005">Proposition 1.5</a>. <a class="tag" href="../../t/WB-0142.005/index.html" title="permanent address of this statement">WB-0142.005</a></p><div class="st it"><p>In the family of Theorem <a class="ref" href="#WB-0142.004">1.4</a> constructed below, put <span class="math inline">\(h_m(r\theta)=r^m\theta\)</span>, where <span class="math inline">\(r=\|p\|_\infty\)</span>, <span class="math inline">\(\theta=p/r\)</span> for <span class="math inline">\(p\ne0\)</span>, <span class="math inline">\(h_m(0)=0\)</span>, and <span class="math inline">\(m\ge1\)</span> is an integer. The graph family after <span class="math inline">\(h_m\)</span> is Hölder continuous with exponent <span class="math inline">\(m/(m+1)\)</span> and fails every larger exponent. Thus each exponent below one is attainable by a semialgebraic parameter homeomorphism.</p>
+</div><details class="checks" data-pagefind-ignore><summary>3 checks: 1 independent re-proof, 1 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Proposition 1.5 [prop-metric-power]] Outcome: Same earlier moving tent, with no computed exponent. The manuscript proof derives every exponent below one by semialgebraic homeomorphisms and gives optimality for every radial power.</li><li><b>2026-12-03</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Proposition 1.5 [prop-metric-power]] Outcome: Full independent two-regime bound and equal-radius sharpness pair by coordinating worker.</li><li><b>2026-12-03</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Proposition 1.5 [prop-metric-power]] Outcome: Exact finite rational tests in check_metric.py; supplementary checks of the named inequalities, not infinite assertions.</li></ul></details></article>
+<p>Valette’s generic Lipschitz theorem gives joint bounds over compact subsets of finitely many parameter strata when the spatial slices are Lipschitz [<a href="#bib-Valette2022RegularVectors">7</a>, Prop. 5.7 and introduction to §5]. Our compact charts cover the limiting parameters as well. Kocel-Cynk, Pawłucki and Valette obtain generic boundary extension in every o-minimal real closed field [<a href="#bib-KocelCynkPawluckiValette2019">5</a>, proof of Lemma 2.4, pp. 102–103]. For the derivative bound needed here, definable choice on a line and the mean value theorem suffice. The topological input for prescribed boundary values is the definable cofibration theory of Barton and Commelin [<a href="#bib-BartonCommelin2021">2</a>]. Here the relative construction applies to every finite polyhedral pair, and the Hölder exponent of the square example is computed exactly. The metric statements concern families of representatives. A metric obstruction to reparameterizing one representative persists even when it can be contracted through the same class of homeomorphisms.</p>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>A bounded definable curve has a bounded number of monotone pieces in each coordinate. Its total coordinate variation depends Lipschitzly on the values of the curve in the uniform norm, with a constant controlled by this number. Taking its parameter to be cumulative variation plus the original parameter, one coordinate at a time, makes finite collections of functions Lipschitz and preserves faces. For a family of spatial functions there are infinitely many values to control. At a generic parameter we select finitely many spatial gradients that control all the parameter derivatives, and retain the moving evaluation points as additional coordinates. The resulting bounded finite-dimensional graphs admit finite cube charts.</p>
+<p>To attach these charts with prescribed boundary values, we resolve a compact surjection by a finite fibrewise join. At a positive join weight, both the projection and the family are controlled by the weighted coordinates. This produces a selfmap of a cube which fixes the boundary exactly and can be applied successively to cells of a polyhedron. On an interval one can extract increasing paths from charts. On the square the centre of a narrow bump winds around a circle even as its height tends to zero. Each small winding loop has image length bounded below; power changes quantify the resulting failure of Lipschitz continuity.</p>
+<h2 id="s-3"><span class="n">3</span> Variation and spatial parameters</h2>
+<p>We first control finite-dimensional maps by ordinary finite operations in the ordered field. The same construction factors a marked family of homeomorphisms into two spatially Lipschitz families. Here a spatial bound holds with the parameter fixed, and a parameter bound holds with the spatial point fixed.</p>
+<article class="stmt theorem" id="WB-0142.006"><p class="sh"><a class="num" href="#WB-0142.006">Theorem 3.1</a> <span class="ttl">(Finite spatial regularization with fixed marks)</span>. <a class="tag" href="../../t/WB-0142.006/index.html" title="permanent address of this statement">WB-0142.006</a></p><div class="st it">
+<p>Let <span class="math inline">\(M\)</span> be an o-minimal real closed field, let <span class="math inline">\(X\)</span> be a compact
+finite PL polyhedron, and fix finitely many marked subpolyhedra.
+Let <span class="math inline">\(P=[0,1]^k\)</span> and let <span class="math inline">\(U_p:X\to X\)</span> be a jointly continuous
+definable family of homeomorphisms preserving the marks and
+equal to the identity for <span class="math inline">\(p\in\partial P\)</span>. There are jointly
+continuous definable families of homeomorphisms <span class="math inline">\(r_p,s_p\)</span>,
+preserving the marks and equal to the identity on <span class="math inline">\(\partial P\)</span>,
+such that
+<span class="anchor" id="eq-3"></span><span class="math display">\[U_p=s_pr_p^{-1},\tag{3}\]</span>
+and both families have one common uniform spatial Lipschitz
+bound. If <span class="math inline">\(U\)</span> fixes a marked subpolyhedron pointwise, both factors
+fix it pointwise. The construction uses any fixed finite
+target dimension.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0142.007">Theorem 4.1</a>, <a href="#WB-0142.001">Theorem 1.1</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 1 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 3.1 [thm-metric-spatial]] Outcome: Coordinate-wise total variation in the original marked factorization. The manuscript proof retains quantitative bound for cube charts, and the two factors preserve pointwise marked sets.</li><li><b>2026-12-03</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 3.1 [thm-metric-spatial]] Outcome: Exact finite rational tests in check_metric.py; supplementary checks of the named inequalities, not infinite assertions.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Use maximum norms.</p>
+<p><strong>Finite variation and its stability.</strong>
+For a definable family of continuous scalar functions on
+<span class="math inline">\([0,1]\)</span>, o-minimal monotonicity gives an ordinary finite
+uniform bound <span class="math inline">\(N\)</span> for the number of monotonicity intervals.
+For each member <span class="math inline">\(f\)</span> and <span class="math inline">\(0\le t\le1\)</span> its variation is exactly
+<span class="anchor" id="eq-4"></span><span class="math display">\[V_f(t)=
+ \max_{0=t_0\le t_1\le\cdots\le t_N=t}
+       \sum_{\nu=1}^N|f(t_\nu)-f(t_{\nu-1})|.\tag{4}\]</span>
+Repeated partition points are allowed. A partition by the
+monotonicity intervals realizes the ordinary variation, so
+the displayed finite maximum is exact. It is definable,
+and its maximum exists by definable compactness. Comparison
+on the same partition gives
+<span class="anchor" id="eq-5"></span><span class="math display">\[|V_f(t)-V_g(t)|\le2N\|f-g\|_\infty.\tag{5}\]</span>
+For a finite vector of <span class="math inline">\(d\)</span> scalar functions, sum their
+variations; the comparison constant is then <span class="math inline">\(2dN\)</span>.
+Variation is additive on adjacent intervals, and hence
+<span class="anchor" id="eq-6"></span><span class="math display">\[\|f(v)-f(u)\|_\infty\le V_f(v)-V_f(u)
+ \quad(0\le u\le v\le1).\tag{6}\]</span>
+The variation depends jointly continuously on the parameters
+and on <span class="math inline">\(t\)</span>. To check the endpoint variable, apply <a class="ref" href="#eq-5">(5)</a>
+to the rescaled lines <span class="math inline">\(z\mapsto f(tz)\)</span> on the fixed unit
+interval. Definable uniform continuity on a compact product
+gives the required uniform convergence of these lines.
+These arguments work over every o-minimal real closed field.</p>
+<p><strong>The mixed coordinate-clock induction.</strong>
+Let <span class="math inline">\(C=[0,1]^n\)</span>, and let
+<span class="math inline">\(E:C\times P\to[0,1]^a\)</span> be any continuous definable vector
+map. Begin with
+<span class="math display">\[\chi^0_p=\mathrm{id}_C,\qquad
+ F^0(x,p)=(x,E(x,p)).\]</span>
+At stage <span class="math inline">\(i\)</span>, suppose the vector
+<span class="math inline">\(F^{i-1}=(\chi^{i-1},E\chi^{i-1})\)</span> is uniformly Lipschitz
+in every already processed coordinate <span class="math inline">\(x_j\)</span>, <span class="math inline">\(j&lt;i\)</span>.
+Fix the other coordinates and <span class="math inline">\(p\)</span> as a profile <span class="math inline">\(b\)</span>, and
+write <span class="math inline">\(f_b(t)\)</span> for its <span class="math inline">\(i\)</span>th coordinate line. Define
+<span class="anchor" id="eq-7"></span><span class="math display">\[A_b(t)=t+V_{f_b}(t),\qquad
+ D_b=A_b(1),\qquad
+ \xi_b(u)=A_b^{-1}(D_bu).\tag{7}\]</span>
+The function <span class="math inline">\(A_b\)</span> is continuous and strictly increasing;
+<span class="math inline">\(A_b(v)-A_b(u)\ge v-u\)</span>. Its inverse exists and depends
+jointly continuously on the profile. Replace <span class="math inline">\(x_i\)</span> by
+<span class="math inline">\(\xi_b(x_i)\)</span>, leaving all other coordinates and <span class="math inline">\(p\)</span> fixed,
+to obtain a parameter-preserving homeomorphism <span class="math inline">\(\Psi_i\)</span>.
+Its inverse changes that coordinate to <span class="math inline">\(A_b(x_i)/D_b\)</span>.
+Both maps preserve each coordinate face. Set
+<span class="math display">\[\chi^i=\chi^{i-1}\Psi_i,\qquad
+ F^i=F^{i-1}\Psi_i.\]</span></p>
+<p>Here is the needed mixed estimate. Let two profiles <span class="math inline">\(b,c\)</span>
+differ in a previously processed coordinate by <span class="math inline">\(\delta\)</span>,
+with old Lipschitz bound <span class="math inline">\(K\)</span>. If the vector has <span class="math inline">\(d\)</span>
+components and its line monotonicity bound is <span class="math inline">\(N\)</span>, put
+<span class="math inline">\(C_0=2dN\)</span>. Formula <a class="ref" href="#eq-5">(5)</a> gives
+<span class="math display">\[\sup_t|A_b(t)-A_c(t)|\le C_0K\delta,\qquad
+ |D_b-D_c|\le C_0K\delta.\]</span>
+For <span class="math inline">\(h=\xi_b(u)\)</span> and <span class="math inline">\(h'=\xi_c(u)\)</span>,
+<span class="math display">\[|A_c(h)-A_c(h')|\le2C_0K\delta.\]</span>
+Using <a class="ref" href="#eq-6">(6)</a> to control the change along the old line,
+rather than assuming that line was Lipschitz, yields
+<span class="anchor" id="eq-8"></span><span class="math display">\[\|f_b(h)-f_c(h')\|_\infty
+       \le(1+2C_0)K\delta.\tag{8}\]</span>
+For a change in the new coordinate <span class="math inline">\(u\)</span>,
+<span class="anchor" id="eq-9"></span><span class="math display">\[\|f_b(\xi_b(u))-f_b(\xi_b(u'))\|_\infty
+       \le D_b|u-u'|.\tag{9}\]</span>
+The heights <span class="math inline">\(D_b\)</span> have a uniform bound by finite variation
+and bounded coordinate ranges. Thus the induction preserves
+all earlier coordinate estimates and adds the new one.
+After <span class="math inline">\(n\)</span> stages, changing coordinates one at a time proves
+uniform global spatial Lipschitz bounds for both <span class="math inline">\(\chi\)</span>
+and <span class="math inline">\(E\chi\)</span>. The evolving domain map is included in the
+vector throughout; omitting it would not prove a bound
+for the first factor.</p>
+<p>If all vector components have standard bounded ranges,
+these final constants have standard integer bounds.
+Each line variation is bounded by its range times the
+ordinary finite monotonicity count. Equations <a class="ref" href="#eq-8">(8)</a>–<a class="ref" href="#eq-9">(9)</a>
+then involve only finitely many ordinary numerical operations.
+In particular this conclusion holds on a fixed standard
+unit-cube model. No integer is chosen larger than an
+arbitrary infinite field element.</p>
+<p>If <span class="math inline">\(E_p=\mathrm{id}_C\)</span> for <span class="math inline">\(p\in\partial P\)</span> and <span class="math inline">\(a=n\)</span>,
+then on this boundary the evolving vector is <span class="math inline">\((x,x)\)</span>.
+Each processed line has variation <span class="math inline">\(2t\)</span>, so <span class="math inline">\(A_b(t)=3t\)</span>,
+<span class="math inline">\(D_b=3\)</span>, and <span class="math inline">\(\xi_b(u)=u\)</span>. Hence every clock fixes the
+parameter boundary pointwise.</p>
+<p><strong>A PL cubical model with all marks.</strong>
+Triangulate <span class="math inline">\(X\)</span> compatibly with the finite marks and number
+the vertices by <span class="math inline">\(1,\ldots,v\)</span>. For the standard realization
+of the abstract complex <span class="math inline">\(K\)</span>, set
+<span class="anchor" id="eq-10"></span><span class="math display">\[Q=\{z\in[0,1]^v:
+       \operatorname{supp}(z)\in K,\ \max_i z_i=1\}.\tag{10}\]</span>
+It is the finite union of the coordinate faces
+<span class="math inline">\(z_i=1\)</span>, <span class="math inline">\(z_j=0\)</span> for <span class="math inline">\(j\notin\sigma\)</span>, where
+<span class="math inline">\(\sigma\in K\)</span> and <span class="math inline">\(i\in\sigma\)</span>. A marked subcomplex is
+the corresponding union of such faces.</p>
+<p>There is a PL homeomorphism <span class="math inline">\(b:X\to Q\)</span> preserving these
+marks. On the barycentric subdivision of the standard
+realization, send the barycentre of <span class="math inline">\(\sigma\)</span> to its
+characteristic vector <span class="math inline">\(\mathbf1_\sigma\)</span> and extend
+affinely over chains. These chains give the usual
+monotone-coordinate triangulations of the displayed
+coordinate faces, and agree on their intersections.
+They triangulate all of <span class="math inline">\(Q\)</span>. Thus this is a finite
+PL homeomorphism. One may check the underlying topology
+also by <span class="math inline">\(z\mapsto z/\sum z_i\)</span> and
+<span class="math inline">\(\lambda\mapsto\lambda/\max\lambda_i\)</span>, but those rational
+maps are not the conjugacy used here. The map <span class="math inline">\(b\)</span>
+and its inverse are Lipschitz on their finite polyhedra.</p>
+<p><strong>Extending a vector map, not homeomorphisms.</strong>
+Conjugate <span class="math inline">\(U\)</span> to <span class="math inline">\(U^Q\)</span> on <span class="math inline">\(Q\)</span>. On the closed polyhedral
+subcomplex
+<span class="math display">\[Z=(Q\times P)\cup(C\times\partial P),
+ \qquad C=[0,1]^v,\]</span>
+prescribe <span class="math inline">\(U^Q\)</span> on the first piece and the identity on the
+second. The prescriptions agree and define a continuous
+definable map <span class="math inline">\(E_0:Z\to C\)</span>.</p>
+<p>Take a finite compatible triangulation of <span class="math inline">\(C\times P\)</span> and
+barycentrically subdivide so that <span class="math inline">\(Z\)</span> is full. On a simplex,
+let <span class="math inline">\(\alpha(w)\)</span> be the sum of its barycentric weights at
+vertices lying in <span class="math inline">\(Z\)</span>. If <span class="math inline">\(\alpha&gt;0\)</span>, let <span class="math inline">\(q(w)\)</span> be the
+normalized barycentric sum of those vertices. Fullness
+ensures <span class="math inline">\(q(w)\in Z\)</span>. For a fixed <span class="math inline">\(c\in C\)</span>, put
+<span class="anchor" id="eq-11"></span><span class="math display">\[E(w)=\alpha(w)E_0(q(w))+(1-\alpha(w))c
+      \quad(\alpha(w)&gt;0),\qquad E(w)=c\quad(\alpha(w)=0).\tag{11}\]</span>
+The formulas agree on shared faces and extend <span class="math inline">\(E_0\)</span>.
+They are continuous at <span class="math inline">\(\alpha=0\)</span> because <span class="math inline">\(E_0\)</span> is bounded;
+their values lie in the convex cube <span class="math inline">\(C\)</span>.</p>
+<p>Apply the coordinate clocks to this vector map. They
+preserve every coordinate face, hence <span class="math inline">\(Q\)</span> and every mark.
+Their restrictions to <span class="math inline">\(Q\)</span> are homeomorphisms. Define
+<span class="anchor" id="eq-12"></span><span class="math display">\[r_p=b^{-1}\chi_pb,\qquad s_p=U_pr_p.\tag{12}\]</span>
+Since <span class="math inline">\(E=U^Q\)</span> on <span class="math inline">\(Q\)</span>, the spatial bounds for <span class="math inline">\(\chi\)</span> and
+<span class="math inline">\(E\chi\)</span> give the required bounds for <span class="math inline">\(r,s\)</span> after fixed
+PL conjugation. They satisfy <a class="ref" href="#eq-3">(3)</a>, preserve all marks,
+and are identity on the parameter boundary. If <span class="math inline">\(U\)</span> fixes a mark pointwise, then on every coordinate face of
+that mark the extension <span class="math inline">\(E\)</span> is the identity. Inductively, the evolving
+vector on the face is <span class="math inline">\((\mathrm{id},\mathrm{id})\)</span>. Along any coordinate
+free on that face its variation is <span class="math inline">\(2t\)</span>, hence its normalized clock is
+<span class="math inline">\((t+2t)/3=t\)</span>. A coordinate fixed by the face stays at its endpoint.
+Every clock therefore fixes the face pointwise. Thus <span class="math inline">\(r=s=\mathrm{id}\)</span>
+on every pointwise fixed mark.
+The total maps and their inverses are jointly continuous;
+this also follows from the continuous bijection of compact
+definable products. This proves the factorization.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Joining the fibres of a compact surjection</h2>
+<p>A resolution by a union of cubes may have no continuous sections along a prescribed boundary. A finite labelled join supplies an extension up to a parameter selfmap.</p>
+<article class="stmt theorem" id="WB-0142.007"><p class="sh"><a class="num" href="#WB-0142.007">Theorem 4.1</a> <span class="ttl">(A universal finite-join resolution and a relative metric consequence)</span>. <a class="tag" href="../../t/WB-0142.007/index.html" title="permanent address of this statement">WB-0142.007</a></p><div class="st it">
+<p>Let <span class="math inline">\(M\)</span> be any o-minimal expansion of a real closed field. All sets, maps, homotopies, compactness assertions, and products below are definable over <span class="math inline">\(M\)</span>. Here compact means definably compact. Let <span class="math inline">\(f:K\to Y\)</span> be a continuous surjection between compact definable sets. If <span class="math inline">\(Y\ne\varnothing\)</span> and <span class="math inline">\(d=\dim Y\)</span>, there are a compact definable set <span class="math inline">\(R\)</span>, a continuous surjection <span class="math inline">\(q:R\to Y\)</span>, an integer <span class="math inline">\(1\le m\le d+1\)</span>, and a continuous map
+<span class="anchor" id="eq-13"></span><span class="math display">\[\ell:R\longrightarrow J_m(f),\qquad \pi\ell=q,\tag{13}\]</span>
+where <span class="math inline">\(J_m(f)\)</span> is the labelled <span class="math inline">\(m\)</span>-fold fibrewise join of <span class="math inline">\(f\)</span>. The map <span class="math inline">\(q\)</span> is universally a definable homotopy equivalence: for every continuous map <span class="math inline">\(T\to Y\)</span> from a compact definable set, <span class="math inline">\(R\times_YT\to T\)</span> is a definable homotopy equivalence.</p>
+<p>If <span class="math inline">\(Z\subset Y\)</span> is closed and <span class="math inline">\(b:Z\to J_a(f)\)</span> is a continuous section of its join projection, the resolution can be enlarged to a compact <span class="math inline">\(R'\)</span> containing <span class="math inline">\(Z\)</span> as a closed subspace, with <span class="math inline">\(q'|_Z=\operatorname{id}_Z\)</span>, a universal homotopy equivalence <span class="math inline">\(q':R'\to Y\)</span>, and a map
+<span class="anchor" id="eq-14"></span><span class="math display">\[\ell':R'\longrightarrow J_{m+a}(f),\qquad
+ \pi\ell'=q',\qquad \ell'|_Z=b\tag{14}\]</span>
+(the last equality uses the last <span class="math inline">\(a\)</span> slots). In particular, for <span class="math inline">\(Y=P=[0,1]^k\)</span>, <span class="math inline">\(Z=\partial P\)</span>, there is a continuous definable <span class="math inline">\(w:P\to J_{m+a}(f)\)</span> with <span class="math inline">\(w|_{\partial P}=b\)</span>, and <span class="math inline">\(\pi w\)</span> is definably homotopic to <span class="math inline">\(\operatorname{id}_P\)</span> relative to <span class="math inline">\(\partial P\)</span>.</p>
+<p>For the following metric consequence impose an additional hypothesis, which is not supplied by the topological assertion. Suppose <span class="math inline">\(C_p\)</span>, <span class="math inline">\(p\in P\)</span>, is a bounded Hausdorff-continuous definable family of nonempty compact subsets of a fixed <span class="math inline">\(M^n\)</span>. Suppose there is a compact definable <span class="math inline">\(K\)</span> and a Lipschitz surjection <span class="math inline">\(\phi:K\to P\)</span> such that <span class="math inline">\(s\mapsto C_{\phi(s)}\)</span> is Hausdorff-Lipschitz. If the boundary family <span class="math inline">\(C|_{\partial P}\)</span> is Hausdorff-Lipschitz, there is a definable Lipschitz map <span class="math inline">\(g:P\to P\)</span>, equal to the identity on <span class="math inline">\(\partial P\)</span>, such that <span class="math inline">\(p\mapsto C_{g(p)}\)</span> is Hausdorff-Lipschitz. The convex homotopy from <span class="math inline">\(\operatorname{id}_P\)</span> to <span class="math inline">\(g\)</span> fixes <span class="math inline">\(\partial P\)</span>. This consequence holds over every <span class="math inline">\(M\)</span> as above, conditional on the displayed Lipschitz-resolution hypothesis; the topological resolution alone does not supply that metric hypothesis.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0142.006">Theorem 3.1</a>. <b>Used by:</b> <a href="#WB-0142.001">Theorem 1.1</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 4.1 [thm-metric-join]] Outcome: Barton–Commelin 6.17, 8.5–6, 9.28 and 9.31. The manuscript proof uses pullback-stable double mapping cylinders, then a positive join weight and a relative clock for metric forcing.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+We use only finite constructions. The required all-field topology is provided by Barton–Commelin [<a href="#bib-BartonCommelin2021">2</a>]: Proposition 6.17, printed p. 29, gives existence and pullback stability of closed-by-proper pushouts; Propositions 8.5–8.6, pp. 47–48, give the homotopy extension property for closed embeddings of compact definable sets and the resulting cofibration category, whose weak equivalences are definable homotopy equivalences; Proposition 9.28, p. 60, gives a finite closed splitting filtration for every surjective definable map; Proposition 9.31, p. 63, identifies the proper pushout square used below. No ordinary finite subcover or subdivision by an infinitesimal mesh is invoked.</p>
+<p><strong>Finite mapping-cylinder facts.</strong>
+For maps <span class="math inline">\(A\xrightarrow{a}E\)</span> and <span class="math inline">\(A\xrightarrow{b}F\)</span> between compact definable sets, write
+<span class="anchor" id="eq-15"></span><span class="math display">\[D(E\leftarrow A\to F)=
+ E\ \cup_a\ (A\times[0,1])\ \cup_b\ F\tag{15}\]</span>
+for their double mapping cylinder. It is a compact definable space and can be realized as a closed bounded definable set. For completeness, after embedding the three sets in finite coordinate spaces, map the cylinder point <span class="math inline">\((x,t)\)</span> to
+<span class="anchor" id="eq-16"></span><span class="math display">\[((1-t)a(x),\,t b(x),\,t(1-t)x,\,t).\tag{16}\]</span>
+Include the endpoint copies <span class="math inline">\((e,0,0,0)\)</span>, <span class="math inline">\(e\in E\)</span>, and <span class="math inline">\((0,z,0,1)\)</span>, <span class="math inline">\(z\in F\)</span>. For <span class="math inline">\(0&lt;t&lt;1\)</span>, the third coordinate recovers <span class="math inline">\(x\)</span>; at the two ends exactly the identifications in <a class="ref" href="#eq-15">(15)</a> occur. The image is compact and definable, and the induced proper quotient is the required realization. Equivalently, <a class="ref" href="#eq-15">(15)</a> is formed by two closed-by-proper pushouts.</p>
+<p>We use two finite homotopy-pushout facts. An objectwise homotopy equivalence between two spans induces a homotopy equivalence of their double mapping cylinders. Also, if <span class="math inline">\(A\to E\)</span> is a closed embedding, the canonical map from <a class="ref" href="#eq-15">(15)</a> to the ordinary pushout <span class="math inline">\(E\cup_AF\)</span> is a homotopy equivalence. These are the gluing consequences of the cofibration category in Proposition 8.6: replace a leg by its mapping cylinder, whose free endpoint is a closed cofibration, and apply the gluing lemma for cofibrations. Thus these facts concern finite definable mapping cylinders, not ordinary topological realizations. They also apply after any compact definable base change. Indeed, each of the two endpoint pushouts in <a class="ref" href="#eq-15">(15)</a> is pullback-stable by Proposition 6.17, and a closed embedding remains a closed embedding after base change.</p>
+<p><strong>The labelled join.</strong>
+Embed <span class="math inline">\(K\)</span> in some <span class="math inline">\(M^N\)</span>. Define <span class="math inline">\(J_m(f)\)</span> as the image of
+<span class="anchor" id="eq-17"></span><span class="math display">\[\{(s_1,\ldots,s_m)\in K^m:f(s_1)=\cdots=f(s_m)\}
+          \times\Delta^{m-1}
+ \longrightarrow M^{m(N+1)},\qquad
+ (s,t)\longmapsto(t_i,t_i s_i)_{i=1}^m.\tag{17}\]</span>
+It is compact and definable. A zero-weight slot forgets its <span class="math inline">\(s_i\)</span>. Conversely, any such inactive slots can be completed using one active slot, so this model is exactly the labelled fibrewise join. Its projection <span class="math inline">\(\pi\)</span> takes the common value <span class="math inline">\(f(s_i)\)</span> of an active slot. The quotient construction makes <span class="math inline">\(\pi\)</span> continuous. Adding zero-weight slots gives the usual inclusions among the joins.</p>
+<p><strong>Induction constructing a universal resolution.</strong>
+If <span class="math inline">\(Y=\varnothing\)</span>, then <span class="math inline">\(K=\varnothing\)</span>; use <span class="math inline">\(R=\varnothing\)</span> and the unique maps. If <span class="math inline">\(Y\)</span> is nonempty of dimension zero, it is finite; choose one point of each fibre and take <span class="math inline">\(R=Y\)</span>, <span class="math inline">\(q=\operatorname{id}\)</span>, <span class="math inline">\(m=1\)</span>. This case is universal under every base change.</p>
+<p>For the induction step, a definable choice section of <span class="math inline">\(f\)</span> is continuous on a relatively open set <span class="math inline">\(U\subset Y\)</span> whose closed complement <span class="math inline">\(C\)</span> has dimension less than <span class="math inline">\(\dim Y\)</span>. This is precisely the dimension-dropping step in Proposition 9.28. Set <span class="math inline">\(K_C=f^{-1}(C)\)</span> and
+<span class="anchor" id="eq-18"></span><span class="math display">\[E=\overline{s(U)}^{\,K}\cup K_C,\qquad
+ A=E\cap K_C=K_C.\tag{18}\]</span>
+The addition of <span class="math inline">\(K_C\)</span> avoids needing a separate density assertion. The restriction <span class="math inline">\(E\to Y\)</span> is proper and onto, and is a homeomorphism over <span class="math inline">\(U\)</span>: the graph of the continuous section is closed over the relatively open set <span class="math inline">\(U\)</span>. Thus the square
+<span class="anchor" id="eq-19"></span><span class="math display">\[\begin{matrix}
+ A&amp;\longrightarrow&amp;E\\
+ \downarrow&amp;&amp;\downarrow\\
+ C&amp;\longrightarrow&amp;Y
+ \end{matrix}\tag{19}\]</span>
+is a pullback and a pushout by Proposition 9.31. The upper arrow is a closed embedding.</p>
+<p>If <span class="math inline">\(C=\varnothing\)</span>, simply take <span class="math inline">\(R=E\)</span>, <span class="math inline">\(q=f|_E\)</span>, <span class="math inline">\(m=1\)</span>. Otherwise apply the induction hypothesis to <span class="math inline">\(K_C\to C\)</span>, obtaining
+<span class="math display">\[q_C:R_C\to C,\qquad
+ \ell_C:R_C\to J_{m_C}(K_C\to C),\qquad
+ m_C\le\dim C+1.\]</span>
+Put <span class="math inline">\(A'=A\times_CR_C\)</span>, and form
+<span class="anchor" id="eq-20"></span><span class="math display">\[R=D(E\leftarrow A'\to R_C).\tag{20}\]</span>
+All three pieces map to <span class="math inline">\(Y\)</span>, with a common value on each cylinder line; hence they define <span class="math inline">\(q:R\to Y\)</span>. The projection <span class="math inline">\(A'\to A\)</span> is a homotopy equivalence by the <em>universal</em> induction hypothesis. Therefore the map of spans from <a class="ref" href="#eq-20">(20)</a> to <span class="math inline">\(E\leftarrow A\to C\)</span> is an objectwise homotopy equivalence. The first mapping-cylinder fact compares their double mapping cylinders, and the second compares the latter with <a class="ref" href="#eq-19">(19)</a>. It follows that <span class="math inline">\(q\)</span> is a homotopy equivalence.</p>
+<p>Here is the full universality check. Given compact <span class="math inline">\(T\to Y\)</span>, append a subscript <span class="math inline">\(T\)</span> to each base change. Pullback stability of the two endpoint pushouts identifies <span class="math inline">\(R\times_YT\)</span>, as a definable space, with
+<span class="math display">\[D(E_T\leftarrow A'_T\to (R_C)_T).\]</span>
+The maps <span class="math inline">\(A'_T\to A_T\)</span> and <span class="math inline">\((R_C)_T\to C_T\)</span> are base changes of <span class="math inline">\(q_C\)</span>, so are homotopy equivalences. The map <span class="math inline">\(A_T\to E_T\)</span> is still a closed embedding, and <a class="ref" href="#eq-19">(19)</a> remains a pushout with lower-right corner <span class="math inline">\(T\)</span>. The same two finite mapping-cylinder facts therefore show <span class="math inline">\(R\times_YT\to T\)</span> is a homotopy equivalence. No density or section assertion about <span class="math inline">\(U_T\)</span> is required.</p>
+<p>To define <span class="math inline">\(\ell\)</span>, use the point <span class="math inline">\(e\in E\subset K\)</span> in the first slot on the <span class="math inline">\(E\)</span>-piece, and use <span class="math inline">\(\ell_C(r)\)</span> in the remaining <span class="math inline">\(m_C\)</span> slots on the <span class="math inline">\(R_C\)</span>-piece. On a cylinder point <span class="math inline">\((a,r,t)\)</span>, with <span class="math inline">\(f(a)=q_C(r)\)</span>, give the first slot weight <span class="math inline">\(1-t\)</span>, and multiply every weight of <span class="math inline">\(\ell_C(r)\)</span> by <span class="math inline">\(t\)</span>. These points lie in one common fibre. The formula agrees with the endpoint values, so descends to a continuous definable map <span class="math inline">\(R\to J_{m_C+1}(f)\)</span> over <span class="math inline">\(Y\)</span>. Since <span class="math inline">\(m_C+1\le d+1\)</span>, this completes the induction.</p>
+<p><strong>A prescribed section on a closed boundary.</strong>
+Given <span class="math inline">\(Z\subset Y\)</span> and <span class="math inline">\(b\)</span> as in <a class="ref" href="#eq-14">(14)</a>, set <span class="math inline">\(R_Z=R\times_YZ\)</span>. It is closed in <span class="math inline">\(R\)</span>, and <span class="math inline">\(R_Z\to Z\)</span> is a homotopy equivalence by universality. Form
+<span class="anchor" id="eq-21"></span><span class="math display">\[R'=D(R\leftarrow R_Z\to Z).\tag{21}\]</span>
+The inclusion <span class="math inline">\(R\to R'\)</span> is a homotopy equivalence: compare <a class="ref" href="#eq-21">(21)</a> to the double mapping cylinder <span class="math inline">\(D(R\leftarrow R_Z\to R_Z)\)</span>, which retracts onto <span class="math inline">\(R\)</span>, using the homotopy equivalence <span class="math inline">\(R_Z\to Z\)</span>. Thus <span class="math inline">\(q':R'\to Y\)</span> is a homotopy equivalence by two-out-of-three. The identical argument after compact base change shows it is universal. The endpoint copy <span class="math inline">\(Z\subset R'\)</span> is a closed embedding and <span class="math inline">\(q'|_Z=\operatorname{id}\)</span>.</p>
+<p>Map <span class="math inline">\(R\)</span> to the first <span class="math inline">\(m\)</span> join slots by <span class="math inline">\(\ell\)</span>, and <span class="math inline">\(Z\)</span> to the last <span class="math inline">\(a\)</span> slots by <span class="math inline">\(b\)</span>. On <span class="math inline">\(R_Z\times I\)</span>, multiply the first weights by <span class="math inline">\(1-t\)</span> and the last weights by <span class="math inline">\(t\)</span>. Again all active slots have the same base value, so this defines <span class="math inline">\(\ell'\)</span> over <span class="math inline">\(Y\)</span>.</p>
+<p>When <span class="math inline">\(Y=P\)</span> and <span class="math inline">\(Z=\partial P\)</span>, choose a definable homotopy inverse <span class="math inline">\(v:P\to R'\)</span>, together with a homotopy <span class="math inline">\(v q'\simeq\operatorname{id}_{R'}\)</span>. Its restriction to the endpoint copy of <span class="math inline">\(\partial P\)</span> is a homotopy from <span class="math inline">\(v|_{\partial P}\)</span> to that inclusion. Apply the definable homotopy extension property of <span class="math inline">\(\partial P\subset P\)</span> to change <span class="math inline">\(v\)</span> to <span class="math inline">\(u:P\to R'\)</span> with <span class="math inline">\(u|_{\partial P}\)</span> exactly the endpoint inclusion. Set <span class="math inline">\(w=\ell'u\)</span>. Then <span class="math inline">\(w|_{\partial P}=b\)</span>, while <span class="math inline">\(\pi w=q'u\)</span> fixes <span class="math inline">\(\partial P\)</span>. Because <span class="math inline">\(P\)</span> is convex, the straight homotopy from <span class="math inline">\(\operatorname{id}_P\)</span> to <span class="math inline">\(q'u\)</span> remains in <span class="math inline">\(P\)</span> and fixes <span class="math inline">\(\partial P\)</span>. We do not assert that <span class="math inline">\(w\)</span> is a strict interior lift of <span class="math inline">\(\operatorname{id}_P\)</span>.</p>
+<p><strong>The conditional metric assertion.</strong>
+Use maximum norms. Add to <span class="math inline">\(K\)</span> a positively separated tagged copy of <span class="math inline">\(\partial P\)</span>; map that copy to <span class="math inline">\(\partial P\)</span> by the identity and assign its original family <span class="math inline">\(C_p\)</span>. Boundedness, positive separation, and the assumed boundary Lipschitz estimate make both the resulting projection <span class="math inline">\(\phi^+:K^+\to P\)</span> and its pulled-back compact-set family globally Lipschitz. The boundary section into one join slot is affine in <span class="math inline">\(p\)</span> in the coordinates <a class="ref" href="#eq-17">(17)</a>.</p>
+<p>For any finite <span class="math inline">\(m\)</span>, both the projection and the pulled-back family on <span class="math inline">\(J_m(\phi^+)\)</span> are Lipschitz in its actual Euclidean coordinates. Here is the estimate. Let <span class="math inline">\(M_0=\max_{s\in K^+}\|s\|_\infty\)</span>. For two join points <span class="math inline">\(z=(t_i,v_i)\)</span>, <span class="math inline">\(z'=(t_i',v_i')\)</span>, put <span class="math inline">\(\delta=\|z-z'\|_\infty\)</span>. If <span class="math inline">\(\delta&lt;1/(2m)\)</span>, choose <span class="math inline">\(t_i\ge1/m\)</span>. Then <span class="math inline">\(t_i'&gt;0\)</span>, and
+<span class="anchor" id="eq-22"></span><span class="math display">\[\left\|\frac{v_i}{t_i}-\frac{v_i'}{t_i'}\right\|_\infty
+ \le m(1+M_0)\delta.\tag{22}\]</span>
+Evaluate the projection or the compact-set family on this active slot. For <span class="math inline">\(\delta\ge1/(2m)\)</span>, use the bounded diameter of <span class="math inline">\(P\)</span>, respectively a bound for all Hausdorff distances of the family. This proves a global Lipschitz estimate without selecting slots continuously.</p>
+<p>The preceding relative construction supplies a continuous definable <span class="math inline">\(w:P\to J_m(\phi^+)\)</span> with the literal affine boundary value <span class="math inline">\(b\)</span>, for some finite <span class="math inline">\(m\le k+2\)</span>. We now make <span class="math inline">\(w\)</span> Lipschitz without any subdivision argument. Apply the total-variation coordinate-clock construction of Theorem <a class="ref" href="#WB-0142.006">3.1</a> to the finite-dimensional vector map <span class="math inline">\((\operatorname{id}_P,w)\)</span>. That construction applies to any finite target dimension: its proof uses only a finite maximum formula for variation, uniform o-minimal monotonicity, and the estimate
+<span class="math display">\[|\operatorname{Var}(h)-\operatorname{Var}(h')|
+       \le 2N\|h-h'\|_\infty\]</span>
+for scalar line functions with at most <span class="math inline">\(N\)</span> monotonicity intervals. It gives a definable homeomorphism <span class="math inline">\(\chi:P\to P\)</span> preserving every coordinate face such that <span class="math inline">\(w\chi\)</span> is globally Lipschitz.</p>
+<p>In this application <span class="math inline">\(\chi\)</span> fixes the boundary pointwise. At each stage, a processed coordinate line contained in a boundary face has <span class="math inline">\(w=b\)</span>, which is affine. Its summed coordinate variation is therefore <span class="math inline">\(ct\)</span> for a constant <span class="math inline">\(c\)</span> on that line, and the normalized clock <span class="math inline">\((t+ct)/(1+c)\)</span> is exactly <span class="math inline">\(t\)</span>. A boundary face which fixes the processed coordinate is fixed because the interval clock fixes its two endpoints. Induction preserves the affine boundary values at every stage. This argument is valid over every real closed field.</p>
+<p>Finally put <span class="math inline">\(g=\pi w\chi\)</span>. The join estimates make <span class="math inline">\(g\)</span> Lipschitz and make <span class="math inline">\(C_g\)</span> Hausdorff-Lipschitz. Its boundary value is the identity. The convex relative homotopy completes the proof. If the parameter cube has dimension zero the assertion is immediate, and empty spatial families, when separately allowed, have their unique trivial regularization.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Bounded witnesses for all spatial points</h2>
+<p>A finite collection of moving spatial evaluation points controls every parameter derivative. We first establish the required bound at generic parameters, where the original function need only be smooth on a dense open part of the product.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0142.001">1.1</a>.</em>
+<strong>Generic bounded parameter gradients.</strong>
+Let <span class="math inline">\(U\subset M^d\)</span> be open and definable, and let
+<span class="math inline">\(H:U\times[0,1]^n\to[0,1]^r\)</span> be continuous and definable with the
+uniform spatial bound <a class="ref" href="#eq-1">(1)</a>. Choose an open dense definable subset
+<span class="math inline">\(\mathcal D\subset U\times(0,1)^n\)</span> on which all components of <span class="math inline">\(H\)</span>
+are <span class="math inline">\(\mathcal C^1\)</span>. By dimension of fibres, after removing a closed
+nowhere dense subset of <span class="math inline">\(U\)</span>, each fibre
+<span class="math inline">\(\mathcal D_t\)</span> is dense in <span class="math inline">\((0,1)^n\)</span>.
+We claim that, after deleting a further closed nowhere dense subset,
+all the sets
+<span class="anchor" id="eq-23"></span><span class="math display">\[\left\{\frac{\partial H_j}{\partial t_i}(t,x):
+                   x\in\mathcal D_t\right\}
+ \quad(1\le i\le d,\ 1\le j\le r)\tag{23}\]</span>
+are bounded.</p>
+<p>Suppose a fixed pair <span class="math inline">\(i,j\)</span> has unbounded derivatives on the
+fibres over an open parameter box. Hold the other coordinates fixed
+and let <span class="math inline">\(s=t_i\)</span> run over a bounded interval <span class="math inline">\(I\)</span> of length
+<span class="math inline">\(\ell&gt;0\)</span> inside the box. Write <span class="math inline">\(t(s)\)</span> for this parameter. For
+<span class="math inline">\(b&gt;0\)</span>, definable choice supplies <span class="math inline">\(\xi(s,b)\in\mathcal D_{t(s)}\)</span>
+with <span class="math inline">\(|\partial_{t_i}H_j(t(s),\xi(s,b))|&gt;b\)</span>.
+Put <span class="math inline">\(h(s,b)=H_j(t(s),\xi(s,b))\)</span>.
+For each <span class="math inline">\(b\)</span> the functions of <span class="math inline">\(s\)</span> just chosen are differentiable
+away from a finite set. There the chain rule gives
+<span class="anchor" id="eq-24"></span><span class="math display">\[b&lt;|\partial_s h|+nK_0\max_\nu|\partial_s\xi_\nu|.\tag{24}\]</span>
+Write <span class="math inline">\(A=1+nK_0\)</span>. Away from that finite set, some derivative of
+<span class="math inline">\(h,\xi_1,\ldots,\xi_n\)</span> is greater than <span class="math inline">\(b/A\)</span> or less than
+<span class="math inline">\(-b/A\)</span>. These are finitely many definable families of subsets of
+the line indexed by <span class="math inline">\(b\)</span>. Uniform finiteness gives an ordinary
+integer <span class="math inline">\(N\ge1\)</span> bounding the total number of their interval
+components for each <span class="math inline">\(b\)</span>. The intervals cover <span class="math inline">\(I\)</span> up to finitely
+many points, so one has length at least <span class="math inline">\(\ell/N\)</span>. On this
+interval a single coordinate has derivative of constant sign and
+absolute value greater than <span class="math inline">\(b/A\)</span>. Take two interior points
+separated by <span class="math inline">\(\ell/(2N)\)</span>. The definable mean value theorem
+forces a change greater than <span class="math inline">\(b\ell/(2AN)\)</span>, although every
+chosen coordinate takes values in <span class="math inline">\([0,1]\)</span>. Taking
+<span class="math inline">\(b&gt;2AN/\ell\)</span> is impossible. The bad-parameter set is definable
+and has empty interior, so its closure is nowhere dense. For <span class="math inline">\(n=0\)</span>
+there is no spatial supremum, and generic <span class="math inline">\(\mathcal C^1\)</span>
+regularity suffices.</p>
+<p><strong>A finite norming collection of parameter gradients.</strong>
+On a good open parameter set, define
+<span class="math display">\[\mathcal G_t=
+ \{e_1,\ldots,e_d\}
+ \ \cup
+ \{\nabla_tH_j(t,x):x\in\mathcal D_t,\ 1\le j\le r\}.\]</span>
+For each <span class="math inline">\(t\)</span>, this is a bounded definable subset of <span class="math inline">\(M^d\)</span>.
+The number
+<span class="math display">\[A(t)=\sup\{|\det(g_1,\ldots,g_d)|:g_i\in\mathcal G_t\}\]</span>
+is finite and at least <span class="math inline">\(1\)</span>. Definable choice supplies an ordered
+tuple <span class="math inline">\(g_1(t),\ldots,g_d(t)\in\mathcal G_t\)</span> with
+<span class="anchor" id="eq-25"></span><span class="math display">\[|\det(g_1(t),\ldots,g_d(t))|&gt;\tfrac12 A(t).\tag{25}\]</span>
+For every <span class="math inline">\(g\in\mathcal G_t\)</span>, Cramer’s rule then gives
+<span class="anchor" id="eq-26"></span><span class="math display">\[g=\sum_{i=1}^d c_i g_i(t),\qquad |c_i|\le2.\tag{26}\]</span>
+Indeed, each numerator determinant replaces one selected vector
+by another member of <span class="math inline">\(\mathcal G_t\)</span>, so is at most <span class="math inline">\(A(t)\)</span>.</p>
+<p>Choose witnesses for the selected gradients. After a finite
+parameter refinement, each selected vector is either a fixed
+basis vector <span class="math inline">\(e_l\)</span>, or
+<span class="math inline">\(\nabla_tH_{j_i}(t,\lambda_i(t))\)</span>, where
+<span class="math inline">\((t,\lambda_i(t))\in\mathcal D\)</span>. Off a lower-dimensional
+parameter set the <span class="math inline">\(\lambda_i\)</span> are <span class="math inline">\(\mathcal C^1\)</span>, and the
+finite labels <span class="math inline">\(j_i,l\)</span> are fixed. In the second case put
+<span class="math inline">\(h_i(t)=H_{j_i}(t,\lambda_i(t))\)</span>. In the basis-vector case put
+<span class="math inline">\(\lambda_i(t)=0\)</span> and <span class="math inline">\(h_i(t)=t_l\)</span>.
+For a differentiable parameter curve <span class="math inline">\(t=t(u)\)</span>, these choices
+give the exact formulas
+<span class="anchor" id="eq-27"></span><span class="math display">\[\begin{aligned}
+ g_i(t)\cdot\partial_{u_\nu}t
+ &amp;=\partial_{u_\nu}h_i
+   -\nabla_xH_{j_i}(t,\lambda_i(t))
+                  \cdot\partial_{u_\nu}\lambda_i
+      &amp;&amp;\text{for a function witness},\\
+ g_i(t)\cdot\partial_{u_\nu}t
+ &amp;=\partial_{u_\nu}t_l
+      &amp;&amp;\text{for a basis witness}.
+ \end{aligned}\tag{27}\]</span>
+Thus it suffices to control the finitely many bounded coordinate
+functions <span class="math inline">\(t,\lambda_i,h_i\)</span>; no bound on the size of the original
+parameter gradients is required.</p>
+<p><strong>Standard bounds from the finite coordinate clocks.</strong>
+We record the quantitative part of Theorem <a class="ref" href="#WB-0142.006">3.1</a> that is used here.
+If <span class="math inline">\(q_0:[0,1]^e\to[0,1]^a\)</span> is continuous and definable, there is
+a definable homeomorphism <span class="math inline">\(\chi\)</span> of the source cube, preserving
+every coordinate face, for which <span class="math inline">\(q=q_0\chi\)</span> is Lipschitz with
+a standard integer constant <span class="math inline">\(L_q\)</span>. Apply the coordinate clocks
+to <span class="math inline">\((\operatorname{id},q_0)\)</span>. Every component stays in <span class="math inline">\([0,1]\)</span>.
+At a stage with <span class="math inline">\(N\)</span> monotonicity pieces and <span class="math inline">\(a+e\)</span> components,
+the total variation is at most <span class="math inline">\((a+e)N\)</span>, so the new coordinate
+bound is at most <span class="math inline">\(1+(a+e)N\)</span>. Previously obtained bounds are
+multiplied by at most <span class="math inline">\(1+4(a+e)N\)</span>, by the variation comparison
+in Theorem <a class="ref" href="#WB-0142.006">3.1</a>. The number of stages and all monotonicity counts are
+ordinary finite integers. Starting from the first coordinate
+bound therefore gives a standard integer bound. This assertion
+does not rely on the field being Archimedean and does not claim
+that a field-valued Lipschitz constant can always be rounded to
+a standard integer.</p>
+<p><strong>Resolving one parameter stratum.</strong>
+We prove by induction on dimension a slightly stronger statement:
+for every definable <span class="math inline">\(S\subset P\)</span>, finitely many compact cube
+charts have images in <span class="math inline">\(\overline S\)</span>, cover <span class="math inline">\(S\)</span>, have standard
+Lipschitz projection constants, and have pulled <span class="math inline">\(F\)</span> satisfying
+<a class="ref" href="#eq-2">(2)</a>. Zero-dimensional sets are finite; constant charts work,
+with spatial bound <span class="math inline">\(K_0\)</span>. The empty set needs no charts.</p>
+<p>Decompose a positive-dimensional <span class="math inline">\(S\)</span> into finitely many
+<span class="math inline">\(\mathcal C^1\)</span> cells. Lower-dimensional cells are covered by
+induction. A cell of dimension <span class="math inline">\(d\)</span> has a definable
+<span class="math inline">\(\mathcal C^1\)</span> parametrization
+<span class="math display">\[p:(0,1)^d\longrightarrow S_0\]</span>
+which is a diffeomorphism onto that cell. Its image is bounded
+in <span class="math inline">\([0,1]^k\)</span>, although its derivatives need not be bounded.
+Apply the preceding arguments to <span class="math inline">\(H(t,x)=F(p(t),x)\)</span>.
+Remove the lower-dimensional exceptional parameter set and
+refine so all selected witnesses and their finite labels have
+the stated regularity. The images under <span class="math inline">\(p\)</span> of the removed
+sets have dimension less than <span class="math inline">\(d\)</span>, so induction will cover
+them.</p>
+<p>On each remaining open parameter piece <span class="math inline">\(W\)</span>, form the bounded
+graph
+<span class="anchor" id="eq-28"></span><span class="math display">\[\Gamma_\Phi=
+ \{(t,p(t),\lambda_1(t),\ldots,\lambda_d(t),
+                    h_1(t),\ldots,h_d(t)):t\in W\}.\tag{28}\]</span>
+All its coordinates belong to unit cubes. Triangulate the compact
+closure <span class="math inline">\(\overline{\Gamma_\Phi}\)</span> compatibly with
+<span class="math inline">\(\Gamma_\Phi\)</span>. Take the closures of all simplices whose relative
+interiors are mapped into <span class="math inline">\(\Gamma_\Phi\)</span>. These finitely many
+closed simplices cover <span class="math inline">\(\overline{\Gamma_\Phi}\)</span>: a compatible
+finite triangulation represents the graph by a union of open
+simplices, and its closure is the union of their closed
+simplices. Parametrize each such closed <span class="math inline">\(e\)</span>-simplex by a fixed
+PL homeomorphism from <span class="math inline">\([0,1]^e\)</span>, and compose with the definable
+triangulation map. Apply the preceding coordinate-clock
+construction to this finite vector map. The resulting chart
+<span class="math display">\[q:[0,1]^e\longrightarrow\overline{\Gamma_\Phi}\]</span>
+is Lipschitz with a standard integer constant <span class="math inline">\(L_q\)</span>, has the
+same image as before, and maps its cube interior into
+<span class="math inline">\(\Gamma_\Phi\)</span>. Let <span class="math inline">\(\phi_q\)</span> be its <span class="math inline">\(p\)</span>-coordinate.
+Its image lies in <span class="math inline">\(\overline{S_0}\subset P\)</span>, and it is
+<span class="math inline">\(L_q\)</span>-Lipschitz.</p>
+<p>Alternatively one can apply Pila and Wilkie’s finite-dimensional parameterization theorem to the bounded witness graph before taking the closures of the charts [<a href="#bib-PilaWilkie2006">8</a>, Theorem 2.3, pp. 598–599]. The coordinate clocks above also give the direct construction needed here.</p>
+<p><strong>Controlling the entire pulled spatial family.</strong>
+Set <span class="math inline">\(\widetilde F(u,x)=F(\phi_q(u),x)\)</span>. This is continuous on
+the compact product cube. On the cube interior the coordinate
+relations <a class="ref" href="#eq-28">(28)</a> hold. The chart <span class="math inline">\(q\)</span> is <span class="math inline">\(\mathcal C^1\)</span> on
+a dense open subset. Moreover, for every good <span class="math inline">\(t\)</span>, the spatial
+exceptional fibre <span class="math inline">\((0,1)^n\setminus\mathcal D_t\)</span> has dimension
+less than <span class="math inline">\(n\)</span>. Thus its pullback under <span class="math inline">\(u\mapsto t(u)\)</span> has
+dimension less than <span class="math inline">\(e+n\)</span>, by dimension of fibres. On a dense
+open subset of the product cube the chart and the composed
+function are therefore <span class="math inline">\(\mathcal C^1\)</span>, and all formulas
+<a class="ref" href="#eq-26">(26)</a>–<a class="ref" href="#eq-27">(27)</a> apply.</p>
+<p>Each coordinate derivative of <span class="math inline">\(q\)</span> is bounded by <span class="math inline">\(L_q\)</span>.
+For a selected function witness, <a class="ref" href="#eq-27">(27)</a> gives
+<span class="math display">\[|g_i(t(u))\cdot\partial_{u_\nu}t|
+       \le L_q(1+nK_0);\]</span>
+for a basis witness the bound <span class="math inline">\(L_q\)</span> suffices. Hence, for every
+scalar component of the pulled family,
+<span class="anchor" id="eq-29"></span><span class="math display">\[\left|\frac{\partial\widetilde F_j}{\partial u_\nu}\right|
+ \le 2d L_q(1+nK_0),\qquad
+ \left|\frac{\partial\widetilde F_j}{\partial x_\mu}\right|
+ \le K_0\tag{29}\]</span>
+on that dense open subset. This remains valid for a chart
+simplex of dimension <span class="math inline">\(e&lt;d\)</span>; the spatial exceptional-fibre
+bound was imposed for every parameter of <span class="math inline">\(W\)</span>, not merely
+for generic parameters of the ambient <span class="math inline">\(d\)</span>-space.</p>
+<p>For clarity, bounded derivatives on such a dense open set imply
+the required global Lipschitz bound here. A continuous definable
+scalar function on a convex cube, with all coordinate derivatives
+bounded on a dense open subset, is Lipschitz with the sum of
+those bounds. Given an interior segment direction, project the
+lower-dimensional bad set along that direction. Outside a
+lower-dimensional set of parallel offsets, a parallel segment
+meets the bad set in finitely many points, by dimension of
+fibres. Split at those finitely many points, apply the Mean
+Value Theorem on the good open intervals, and use continuity
+at the splitting points. Arbitrarily small such parallel
+translations exist. Pass to the given segment by continuity,
+and then to boundary endpoints by interior approximation.
+Every partition in this argument is finite and definable;
+neither integration nor an ordinary finite mesh is used.
+Applying this argument componentwise to <a class="ref" href="#eq-29">(29)</a> proves a
+Lipschitz bound
+<span class="math display">\[C_q(1+K_0)\]</span>
+with a standard integer <span class="math inline">\(C_q\)</span>, for example any standard
+integer at least <span class="math inline">\(2edL_q(n+1)+n+1\)</span>.</p>
+<p>This produces the required charts over <span class="math inline">\(W\)</span>, and the
+lower-dimensional induction covers all removed parameter
+sets. All resulting images remain in <span class="math inline">\(\overline S\)</span>.
+For <span class="math inline">\(S=P\)</span>, their union is therefore exactly <span class="math inline">\(P\)</span>.
+Each witness graph has dimension at most <span class="math inline">\(\dim P\)</span>, so every chart simplex has dimension at most <span class="math inline">\(\dim P\)</span>. Pad its source by unused coordinates to <span class="math inline">\(D=\dim P\)</span>, and put the finitely many charts
+on the distinct integer tags <span class="math inline">\(1,\ldots,J\)</span>. Between different
+tags the source distance is at least <span class="math inline">\(1\)</span>, whereas all
+projection and function values lie in unit cubes. The
+within-chart constants thus give global standard constants
+<span class="math inline">\(C_\phi,C\)</span> as in <a class="ref" href="#eq-2">(2)</a>. This proves the first assertion.</p>
+<p><strong>Compact-set families and the relative consequence.</strong>
+For <span class="math inline">\(C_p\subset[0,1]^n\)</span>, define
+<span class="math display">\[F(p,x)=\operatorname{dist}_\infty(x,C_p),
+ \qquad x\in[0,1]^n.\]</span>
+The distance is a definable minimum, belongs to <span class="math inline">\([0,1]\)</span>, is
+<span class="math inline">\(1\)</span>-Lipschitz in <span class="math inline">\(x\)</span>, and is jointly continuous by Hausdorff
+continuity of the original family. For nonempty compact
+<span class="math inline">\(A,B\subset[0,1]^n\)</span>,
+<span class="anchor" id="eq-30"></span><span class="math display">\[d_H(A,B)=
+ \sup_{x\in[0,1]^n}
+ |\operatorname{dist}_\infty(x,A)
+             -\operatorname{dist}_\infty(x,B)|.\tag{30}\]</span>
+The upper inequality is the triangle inequality; the reverse
+inequality is obtained by evaluating at a point of <span class="math inline">\(A\)</span> or
+<span class="math inline">\(B\)</span> attaining the directed Hausdorff distance. These
+maxima exist by definable compactness. Applying <a class="ref" href="#eq-2">(2)</a> with
+<span class="math inline">\(K_0=1\)</span> and then <a class="ref" href="#eq-30">(30)</a> gives a compact resolution with
+standard Hausdorff and projection constants.</p>
+<p>The initial metric hypothesis of Theorem <a class="ref" href="#WB-0142.007">4.1</a> is now fulfilled over
+every o-minimal real closed field. Apply its relative
+construction, including the affine tagged boundary section
+and the normalized finite coordinate clocks. This supplies
+the stated <span class="math inline">\(g\)</span> and its relative convex homotopy. The empty
+parameter set has the unique empty resolution; zero-dimensional
+parameter cubes and separately allowed empty spatial families
+have their immediate trivial versions.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0142.002">1.2</a>.</em>
+The valid inputs form a definable set. Continuity, the spatial Lipschitz bound, closedness and surjectivity all have first-order expressions over ordered fields. For a finite proposed list of graph formulas and ordinary bounds <span class="math inline">\(J,D,C_\phi,C\)</span>, let <span class="math inline">\(E(a)\)</span> assert that further coefficients for these formulas exist for which they are graphs of a covering family of maps with precisely the domains and estimates of Theorem <a class="ref" href="#WB-0142.001">1.1</a>. This too is first order: graphs are single-valued and total on each cube, and the two metric inequalities quantify only over field tuples. Range in <span class="math inline">\(P_a\)</span> and coverage of every <span class="math inline">\(p\in P_a\)</span> are expressible in the same language. Fixed parameters in the input can be named or placed in <span class="math inline">\(a\)</span>.</p>
+<p>In every model each valid <span class="math inline">\(a\)</span> satisfies some such <span class="math inline">\(E\)</span>, because the pointwise theorem uses finitely many definable maps with finitely many field parameters. Add a constant for <span class="math inline">\(a\)</span>, the input condition, and the negations of all candidate <span class="math inline">\(E\)</span> to the fixed theory. A model would contradict that theorem. First-order compactness therefore gives a finite list of candidates which covers every valid input in every model. Take maxima of the constants and dimensions. Unused coordinates pad a cube and repeating a chart pads the list of nonempty images. Across separate integer tags the images lie in unit boxes and the tag distance is at least one. Partition the coefficient space by the first valid candidate and use definable choice for its extra coefficients. The union of the resulting finitely many graphs is one definable family over the coefficient space; its continuity assertion is slicewise. For compact sets use their distance functions as in <a class="ref" href="#eq-30">(30)</a>. This argument gives no effective bound uniform over unprescribed formulas or theories.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Polyhedral pairs and increasing parameters</h2>
+<p>We impose the relative condition one cell at a time. The section ends by selecting increasing paths when the parameter space is an interval.</p>
+<div class="proof">
+<p><em>Proof of the polyhedral assertion of Theorem <a class="ref" href="#WB-0142.003">1.3</a>.</em>
+Use the cubical realization <span class="math inline">\(Q\)</span> in <a class="ref" href="#eq-10">(10)</a> of a finite triangulation of <span class="math inline">\((X,A)\)</span>. The conjugating map and its inverse are finite PL and Lipschitz: extend each coordinate linearly to a finite triangulation of an enclosing box, extending the given triangulation after subdivision. A subdivision of the domain cells may be used for this extension. A bound on each affine linear part bounds the whole extension by splitting a segment at the finitely many simplices. The image of <span class="math inline">\(A\)</span> is a cubical subcomplex. We henceforth work on <span class="math inline">\(Q\)</span>.</p>
+<p>Leave each cell of <span class="math inline">\(A\)</span> and every vertex fixed. Inductively construct a map taking every other cell into itself, with the map and its pulled-back family Lipschitz on each cell. On the boundary of a cell the map and the family are Lipschitz for its ambient metric. Indeed in a standard <span class="math inline">\(j\)</span>-cube with <span class="math inline">\(j\ge2\)</span>, two boundary points in different, nonopposite facets can be joined by two facet segments, each of length at most their maximum-norm separation, by first setting the coordinate fixed on the second facet. For opposite facets, a third facet supplies three segments, each of length at most the separation. Points on a common facet require only one. The endpoints of a one-cell have positive separation.</p>
+<p>On a cell identified affinely with <span class="math inline">\([-1,1]^j\)</span>, extend its previously constructed boundary map <span class="math inline">\(a\)</span> by <span class="math inline">\(E(0)=0\)</span>, <span class="math inline">\(E(x)=r\,a(x/r)\)</span> for <span class="math inline">\(r=\|x\|_\infty&gt;0\)</span>. If <span class="math inline">\(r\ge s=\|y\|_\infty&gt;0\)</span>, then <span class="math inline">\(s\|x/r-y/s\|_\infty\le 2\|x-y\|_\infty\)</span>. This gives <span class="math inline">\(\operatorname{Lip}(E)\le1+2\operatorname{Lip}(a)\)</span> and also handles <span class="math inline">\(y=0\)</span>. Apply the relative cube conclusion of Theorem <a class="ref" href="#WB-0142.001">1.1</a> to <span class="math inline">\(x\mapsto C_{E(x)}\)</span>. If <span class="math inline">\(h\)</span> is its boundary-fixed selfmap, take <span class="math inline">\(E h\)</span> on this cell. It agrees with the boundary construction and has both Lipschitz properties. The induction terminates after finitely many cells.</p>
+<p>For the global bound, two coordinate faces with compatible endpoint requirements meet in a face. Given <span class="math inline">\(p,q\)</span> in the two faces, choose <span class="math inline">\(z\)</span> in their common face by applying all its fixed-coordinate requirements and taking <span class="math inline">\(p\)</span> in the remaining coordinates. Both <span class="math inline">\(\|p-z\|_\infty\)</span> and <span class="math inline">\(\|q-z\|_\infty\)</span> are at most <span class="math inline">\(\|p-q\|_\infty\)</span>. Incompatible requirements force <span class="math inline">\(\|p-q\|_\infty=1\)</span>, and the target diameters are bounded. Taking maxima over the finite cells gives global bounds. Since <span class="math inline">\(p\)</span> and <span class="math inline">\(g(p)\)</span> lie in the same convex cell, straight interpolation defines a global definable homotopy relative to <span class="math inline">\(A\)</span>. This proves the polyhedral assertion, including a based polyhedral sphere after inserting its basepoint as a vertex. For a definable homeomorphism family on a compact spatial set, taking graphs gives the assertion for graphs. The total homeomorphism and its jointly continuous inverse can both be precomposed with the same parameter homotopy; they still define inverse families.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0142.008"><p class="sh"><a class="num" href="#WB-0142.008">Corollary 6.1</a> <span class="ttl">(An increasing definable clock)</span>. <a class="tag" href="../../t/WB-0142.008/index.html" title="permanent address of this statement">WB-0142.008</a></p><div class="st it">
+<p>Let <span class="math inline">\(M\)</span> be an o-minimal expansion of a real closed field, let
+<span class="math inline">\(Z\subset M^n\)</span> be closed, bounded and definable, and let
+<span class="math inline">\(F:[0,1]\times Z\to M\)</span> be continuous and definable. Suppose
+<span class="math display">\[|F(t,z)-F(t,z')|\le L\|z-z'\|_2
+ \qquad(t\in[0,1],\ z,z'\in Z)\]</span>
+for some <span class="math inline">\(L\in M_{\ge0}\)</span>. For every finite set <span class="math inline">\(E\subset[0,1]\)</span>
+there is an increasing definable Lipschitz homeomorphism
+<span class="math inline">\(h:[0,1]\to[0,1]\)</span>, fixing <span class="math inline">\(E\)</span>, and <span class="math inline">\(K\in M_{\ge0}\)</span> such that
+<span class="math display">\[|F(h(s),z)-F(h(s'),z')|
+ \le K|s-s'|+L\|z-z'\|_2.\]</span>
+If <span class="math inline">\((A_t)_{t\in[0,1]}\)</span> is a Hausdorff-continuous definable family
+of nonempty closed bounded sets contained in one bounded box, such
+an <span class="math inline">\(h\)</span> also satisfies
+<span class="math display">\[d_H(A_{h(s)},A_{h(s')})\le K|s-s'|.\]</span>
+The constants <span class="math inline">\(L,K\)</span> may be arbitrary elements of <span class="math inline">\(M\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0142.001">Theorem 1.1</a>, <a href="#WB-0142.003">Theorem 1.3</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Corollary 6.1 [cor-metric-clock]] Outcome: Scalar clock and unchanged spatial coefficient from the archived scalar/sphere supplement. The manuscript proof deduces one increasing clock from finitely many cube charts; an infinitesimal forced gap explains field-valued relative constants.</li><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Corollary 6.1 [cor-metric-clock]] Outcome: partial independent re-proof. Separate cumulative-variation approach proposed by strata reader, dependent on chart boundedness.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+We first extract an increasing clock from the finite cube resolution.
+Suppose <span class="math inline">\(\phi:K\to[0,1]\)</span> is a continuous definable surjection from
+a finite disjoint union of closed cubes, and that a metric-valued
+family <span class="math inline">\(G_t\)</span> has a Lipschitz pullback <span class="math inline">\(G_\phi\)</span>. In each cube on
+which <span class="math inline">\(\phi\)</span> is nonconstant, choose a point of minimum and a point
+of maximum, and join them by an affine segment <span class="math inline">\(\alpha:[0,1]\to K\)</span>.
+The continuous definable function <span class="math inline">\(\phi\alpha\)</span> has image the full
+interval between that cube’s minimum and maximum. Partition its
+domain into finitely many closed intervals on each of which it is
+constant or strictly monotone.</p>
+<p>The nondegenerate image intervals of these monotone pieces cover
+<span class="math inline">\([0,1]\)</span>. Indeed, their union is closed. Every value omitted from
+the union belongs to the finite set consisting of constant-piece
+values and images of constant cubes. A nonempty relatively open
+subset of <span class="math inline">\([0,1]\)</span> cannot be a finite set, so nothing is omitted.
+This argument includes zero-dimensional cubes.</p>
+<p>Partition <span class="math inline">\([0,1]\)</span> at all endpoints of these image intervals and all
+points of <span class="math inline">\(E\cup\{0,1\}\)</span>. Each successive interval <span class="math inline">\([a_i,a_{i+1}]\)</span>
+lies in the image of one strict monotonicity piece: take an image
+interval containing its midpoint, and use the fact that every
+endpoint of every image interval is a partition point. Let
+<span class="math inline">\(u_i,v_i\)</span> be the preimages of <span class="math inline">\(a_i,a_{i+1}\)</span> in that piece, and put
+<span class="math display">\[h(s)=\phi\alpha_i\left(
+ u_i+\frac{v_i-u_i}{a_{i+1}-a_i}(s-a_i)\right)
+ \qquad(a_i\le s\le a_{i+1}).\]</span>
+If the piece is decreasing, then <span class="math inline">\(u_i&gt;v_i\)</span>, so the displayed
+composition still increases. Its endpoint values are <span class="math inline">\(a_i\)</span> and
+<span class="math inline">\(a_{i+1}\)</span>. The formulas therefore join to a continuous strictly
+increasing definable bijection of <span class="math inline">\([0,1]\)</span>, hence a homeomorphism,
+fixing every partition point.</p>
+<p>The argument of <span class="math inline">\(\phi\)</span> on each such interval is an affine path in
+one cube with a finite field-valued Lipschitz constant. The
+Lipschitz bound for <span class="math inline">\(G_\phi\)</span> gives a bound for <span class="math inline">\(G_h\)</span> on that interval.
+Take the maximum of the finitely many bounds. For parameters in
+different intervals, split the interval between them at the
+partition points and apply the triangle inequality. The lengths
+of the pieces add to the original parameter distance, so this
+maximum is a global bound. The same reasoning shows that <span class="math inline">\(h\)</span> is
+Lipschitz whenever <span class="math inline">\(\phi\)</span> is Lipschitz. Only finite monotonicity,
+definable extrema and the definable intermediate value theorem
+have been used; all are valid over <span class="math inline">\(M\)</span>.</p>
+<p>If <span class="math inline">\(Z\)</span> is empty, the function assertion is vacuous and <span class="math inline">\(h\)</span> may be
+the identity. Otherwise place <span class="math inline">\(Z\)</span> in a closed bounded coordinate
+box <span class="math inline">\(Q\)</span>, and extend the function to this box by
+<span class="math display">\[\widetilde F(t,x)=
+ \min_{z\in Z}\bigl(F(t,z)+L\|x-z\|_2\bigr).\]</span>
+Definable compactness gives the minimum. The given spatial
+inequality proves equality with <span class="math inline">\(F\)</span> on <span class="math inline">\(Z\)</span>, and the triangle
+inequality gives the same spatial constant <span class="math inline">\(L\)</span> on <span class="math inline">\(Q\)</span>. Moreover,
+<span class="math display">\[|\widetilde F(t,x)-\widetilde F(t',x')|
+ \le \sup_{z\in Z}|F(t,z)-F(t',z)|+L\|x-x'\|_2.\]</span>
+Definable uniform continuity on the closed bounded domain proves
+joint continuity. Normalize the box and the bounded range by
+affine changes of coordinates and apply Theorem <a class="ref" href="#WB-0142.001">1.1</a>.
+Norm equivalence changes only the bound used for that theorem.
+It gives a finite cube resolution for which the pullback is
+jointly Lipschitz.</p>
+<p>Apply the preceding clock construction to <span class="math inline">\(G_t=F(t,-)\)</span> with the
+supremum metric. The resulting parameter estimate is uniform
+in <span class="math inline">\(z\)</span>. Combining it with the original spatial estimate gives
+the asserted inequality with the original coefficient <span class="math inline">\(L\)</span>.
+For the compact-set assertion, apply the Hausdorff consequence of
+Theorem <a class="ref" href="#WB-0142.001">1.1</a> and the same construction with <span class="math inline">\(G_t=A_t\)</span>.
+No point matching between different compact sets is required.
+The Hausdorff assertion proves the interval clause of Theorem <a class="ref" href="#WB-0142.003">1.3</a>.</p>
+<p class="qed">□</p></div>
+<p>For an explicit example with a fixed intermediate time, let
+<span class="math inline">\(F(t,z)=\sqrt t+Lz\)</span> on <span class="math inline">\([0,1]^2\)</span> and require <span class="math inline">\(h(1/2)=1/2\)</span>.
+Writing <span class="math inline">\(a=1/\sqrt2\)</span>, the clock
+<span class="math display">\[h(s)=
+ \begin{cases}
+  2s^2,&amp;0\le s\le1/2,\\
+  \bigl(a+2(1-a)(s-1/2)\bigr)^2,&amp;1/2\le s\le1
+ \end{cases}\]</span>
+is increasing and fixes <span class="math inline">\(0,1/2,1\)</span>. The function <span class="math inline">\(\sqrt{h(s)}\)</span>
+is affine on each half, with slopes <span class="math inline">\(\sqrt2\)</span> and <span class="math inline">\(2-\sqrt2\)</span>.
+Thus the parameter constant may be taken to be <span class="math inline">\(\sqrt2\)</span>, while
+the spatial constant stays <span class="math inline">\(L\)</span>.</p>
+<h2 id="s-7"><span class="n">7</span> A punctured parameter square</h2>
+<p>We now construct the moving tent and use the winding number of a small parameter circle to rule out a homeomorphic change of variables.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0142.004">1.4</a>.</em>
+<strong>The tent and the homeomorphisms.</strong>
+For <span class="math inline">\(p\ne0\)</span> define
+<span class="anchor" id="eq-31"></span><span class="math display">\[r=\|p\|_\infty,\qquad \theta=p/r\in C,\qquad
+ a=r(1-r),\qquad
+ f_p(z)=\max\{0,a-\|z-\theta\|_\infty\}\quad(z\in C),\tag{31}\]</span>
+and put <span class="math inline">\(f_0=0\)</span>. These are rational semialgebraic formulas, using
+division only on <span class="math inline">\(r&gt;0\)</span>. The identity
+<span class="anchor" id="eq-32"></span><span class="math display">\[\frac14-r(1-r)=(r-\tfrac12)^2\tag{32}\]</span>
+shows <span class="math inline">\(0\le f_p\le a\le1/4\)</span>. The bound by <span class="math inline">\(a\)</span> proves continuity
+at <span class="math inline">\(p=0\)</span> and at <span class="math inline">\(\partial P\)</span>, where <span class="math inline">\(a=0\)</span>. Elsewhere continuity
+follows directly from the formula. Every spatial slice <span class="math inline">\(f_p\)</span> is
+<span class="math inline">\(1\)</span>-Lipschitz in the maximum norm and hence also in the Euclidean
+norm of the ambient plane.</p>
+<p>Write <span class="math inline">\(b=(z_1,\ldots,z_d)\in B\)</span>, and set
+<span class="anchor" id="eq-33"></span><span class="math display">\[\eta(y)=\max\{0,1-2|y|\},\qquad \varepsilon=\tfrac14,\qquad
+ U_p(b,y)=\bigl(b,y+\varepsilon f_p(z_1)\eta(y)\bigr).\tag{33}\]</span>
+For fixed <span class="math inline">\(b,p\)</span>, put <span class="math inline">\(c=\varepsilon f_p(z_1)\)</span>, so
+<span class="math inline">\(0\le c\le1/16\)</span>. The last-coordinate map is
+<span class="anchor" id="eq-34"></span><span class="math display">\[T_c(y)=
+ \begin{cases}
+ y,&amp;-1\le y\le-\tfrac12,\\
+ (1+2c)y+c,&amp;-\tfrac12\le y\le0,\\
+ (1-2c)y+c,&amp;0\le y\le\tfrac12,\\
+ y,&amp;\tfrac12\le y\le1.
+ \end{cases}\tag{34}\]</span>
+The common join values are <span class="math inline">\(-1/2,c,1/2\)</span>, and all slopes belong to
+<span class="math inline">\([7/8,9/8]\)</span>. Therefore <span class="math inline">\(T_c\)</span> is an increasing homeomorphism.
+Its inverse is the identity outside <span class="math inline">\([-1/2,1/2]\)</span>, and on the
+two remaining intervals it is
+<span class="anchor" id="eq-35"></span><span class="math display">\[T_c^{-1}(Y)=
+ \begin{cases}
+ (Y-c)/(1+2c),&amp;-\tfrac12\le Y\le c,\\
+ (Y-c)/(1-2c),&amp;c\le Y\le\tfrac12.
+ \end{cases}\tag{35}\]</span>
+Positive denominators and the matching join values show that
+this inverse is jointly continuous and semialgebraic. Thus
+<a class="ref" href="#eq-33">(33)</a> is a genuine joint family of homeomorphisms.</p>
+<p>We give uniform spatial estimates, independent of <span class="math inline">\(d\)</span>.
+For two input points let <span class="math inline">\(D=\|b-b'\|_2\)</span> and <span class="math inline">\(E=|y-y'|\)</span>.
+The last-coordinate difference is at most
+<span class="math inline">\(D/4+9E/8\)</span>. Consequently
+<span class="anchor" id="eq-36"></span><span class="math display">\[\|U_p(b,y)-U_p(b',y')\|_2
+ \le \tfrac54D+\tfrac98E
+ \le\tfrac{5\sqrt2}{4}\sqrt{D^2+E^2}&lt;2\sqrt{D^2+E^2}.\tag{36}\]</span>
+For the inverse, monotonicity with slope at least <span class="math inline">\(7/8\)</span> gives
+<span class="math display">\[|y-y'|\le\tfrac87|Y-Y'|+\tfrac27\|b-b'\|_2.\]</span>
+The inverse Euclidean Lipschitz constant is therefore at most
+<span class="math inline">\(9\sqrt2/7&lt;2\)</span>. The strict inequalities follow from
+<span class="math inline">\(25/8&lt;4\)</span> and <span class="math inline">\(162/49&lt;4\)</span>.</p>
+<p><strong>The local angular lower bound.</strong>
+Let <span class="math inline">\(p,q\)</span> be nonzero interior parameters. Write their amplitudes as
+<span class="math inline">\(a,a'\)</span> and their directions as <span class="math inline">\(\theta,\theta'\)</span>. If
+<span class="math display">\[\delta=\|\theta-\theta'\|_\infty
+                            \le\min\{a,a'\},\]</span>
+evaluation of the two tents at <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\theta'\)</span> gives
+<span class="anchor" id="eq-37"></span><span class="math display">\[\|f_p-f_q\|_\infty
+       \ge\max\{|a-a'+\delta|,\ |a-a'-\delta|\}
+       =|a-a'|+\delta\ge\delta.\tag{37}\]</span>
+The condition on <span class="math inline">\(\delta\)</span> ensures that both subtracted tent values
+are on their nonzero affine branches. The equality is the elementary
+two-sign identity for real numbers and <span class="math inline">\(\delta\ge0\)</span>.</p>
+<p>For maps of <span class="math inline">\(X\)</span> define
+<span class="math inline">\(d_\infty(V,W)=\sup_{x\in X}\|V(x)-W(x)\|_2\)</span>.
+Since <span class="math inline">\(\eta(0)=1\)</span> and every <span class="math inline">\(z_1\in C\)</span> occurs in <span class="math inline">\(B\)</span>, we have
+the exact equality
+<span class="anchor" id="eq-38"></span><span class="math display">\[d_\infty(U_p,U_q)
+                     =\varepsilon\|f_p-f_q\|_\infty.\tag{38}\]</span>
+Write <span class="math inline">\(d_H\)</span> for the Euclidean Hausdorff distance between their
+compact graphs in <span class="math inline">\(X\times X\)</span>. Matching the same input point gives
+<span class="math inline">\(d_H(\Gamma U_p,\Gamma U_q)\le d_\infty(U_p,U_q)\)</span>.
+In the other direction, for any <span class="math inline">\(x\)</span> choose a closest point
+<span class="math inline">\((x',U_q(x'))\)</span> in the other graph. The spatial Lipschitz bound <span class="math inline">\(2\)</span>
+gives
+<span class="anchor" id="eq-39"></span><span class="math display">\[\begin{split}
+ \|U_p(x)-U_q(x)\|_2
+ &amp;\le\|U_p(x)-U_q(x')\|_2+
+                         2\|x'-x\|_2\\
+ &amp;\le3d_H(\Gamma U_p,\Gamma U_q).
+ \end{split}\tag{39}\]</span>
+Thus <a class="ref" href="#eq-37">(37)</a>–<a class="ref" href="#eq-39">(39)</a> imply
+<span class="anchor" id="eq-40"></span><span class="math display">\[\|\theta-\theta'\|_\infty
+       \le12d_H(\Gamma U_p,\Gamma U_q)
+ \quad\text{if }\|\theta-\theta'\|_\infty\le\min\{a,a'\}.\tag{40}\]</span>
+The graph metric and the forward supremum metric have been kept
+distinct; <a class="ref" href="#eq-39">(39)</a> uses the uniform spatial bound.</p>
+<p><strong>An arbitrary parameter homeomorphism cannot repair the metric.</strong>
+Suppose, towards a contradiction, that
+<span class="math inline">\(p\mapsto\Gamma U_{h(p)}\)</span> is <span class="math inline">\(L\)</span>-Lipschitz for a homeomorphism
+<span class="math inline">\(h:P\to P\)</span>. Put <span class="math inline">\(q=h^{-1}(0)\)</span>. A homeomorphism of the closed square
+preserves its boundary: invariance of domain applied to the
+restrictions of <span class="math inline">\(h\)</span> and <span class="math inline">\(h^{-1}\)</span> to interiors proves that both
+send interior points to interior points. Thus <span class="math inline">\(q\in\operatorname{int}P\)</span>.</p>
+<p>Choose <span class="math inline">\(\rho&gt;0\)</span> so that
+<span class="anchor" id="eq-41"></span><span class="math display">\[Q_\rho=q+[-\rho,\rho]^2\subset\operatorname{int}P,\qquad
+                    \rho&lt;\frac{1}{100(1+L)}.\tag{41}\]</span>
+On the boundary loop of this small square define
+<span class="math inline">\(\alpha(v)=\theta(h(v))\)</span>. The image <span class="math inline">\(h(\partial Q_\rho)\)</span> avoids both <span class="math inline">\(0\)</span> and
+<span class="math inline">\(\partial P\)</span>. Therefore the continuous amplitude on that loop
+has a positive minimum <span class="math inline">\(\nu\)</span>. Uniform continuity of <span class="math inline">\(\alpha\)</span>
+allows every boundary arc to be partitioned into finitely many
+successive pieces whose angular endpoint distance is at most
+<span class="math inline">\(\nu\)</span>. Retain the four corners in such a partition.
+For every successive pair <a class="ref" href="#eq-40">(40)</a> applies, and the hypothesized
+Hausdorff estimate bounds its angular distance by
+<span class="math inline">\(12L\)</span> times the Euclidean distance between the domain points.
+Summing along an arc, whose length is at most the square perimeter
+<span class="math inline">\(8\rho\)</span>, gives
+<span class="anchor" id="eq-42"></span><span class="math display">\[\operatorname{diam}_\infty\alpha(\partial Q_\rho)
+                                      \le96L\rho.\tag{42}\]</span>
+No regularity of <span class="math inline">\(h\)</span> and no length theorem for its image is used:
+only finite subdivision of the original square loop is involved.</p>
+<p>On the other hand this angular image is all of <span class="math inline">\(C\)</span>.
+Indeed <span class="math inline">\(K=h(Q_\rho)\)</span> is compact and contains <span class="math inline">\(0\)</span> in its interior,
+and <span class="math inline">\(\partial K=h(\partial Q_\rho)\)</span>. For each <span class="math inline">\(u\in C\)</span>, the ray
+<span class="math inline">\(\{tu:t\ge0\}\)</span> has a last point <span class="math inline">\(t_*u\)</span> in <span class="math inline">\(K\)</span>; here <span class="math inline">\(t_*&gt;0\)</span>.
+The last point belongs to <span class="math inline">\(\partial K\)</span>, and its maximum-norm
+direction is <span class="math inline">\(u\)</span>. This proves <span class="math inline">\(\alpha(\partial Q_\rho)=C\)</span>.
+Its maximum-norm diameter is <span class="math inline">\(2\)</span>, contradicting
+<span class="anchor" id="eq-43"></span><span class="math display">\[2\le96L\rho&lt;
+             \frac{96L}{100(1+L)}&lt;\frac{24}{25}&lt;2.\tag{43}\]</span>
+For <span class="math inline">\(L=0\)</span> the contradiction is already immediate from <a class="ref" href="#eq-42">(42)</a>.
+This proves the assertion for every TOP parameter homeomorphism.</p>
+<p><strong>Exact factorization would give the forbidden graph bound.</strong>
+Suppose <span class="math inline">\(U_{h(p)}=s_pr_p^{-1}\)</span>, with forward parameter bounds
+<span class="math inline">\(L_r,L_s\)</span> for two families of homeomorphisms. Its graph is
+<span class="math display">\[\Gamma U_{h(p)}
+            =\{(r_p(x),s_p(x)):x\in X\}.\]</span>
+Match the same <span class="math inline">\(x\)</span> at two parameter values, in both directions.
+This gives
+<span class="anchor" id="eq-44"></span><span class="math display">\[d_H(\Gamma U_{h(p)},\Gamma U_{h(q)})
+                 \le\sqrt{L_r^2+L_s^2}\,\|p-q\|_2,\tag{44}\]</span>
+which has just been excluded. The reasoning does not use
+definability or any marking conditions on the factors.</p>
+<p><strong>The family nevertheless has an explicit relative nullhomotopy.</strong>
+For <span class="math inline">\(0\le\lambda\le1\)</span> replace <span class="math inline">\(\varepsilon\)</span> in <a class="ref" href="#eq-33">(33)</a> by
+<span class="math inline">\((1-\lambda)\varepsilon\)</span>. The same four slopes still lie in
+<span class="math inline">\([7/8,9/8]\)</span>. This is a semialgebraic homotopy through
+homeomorphisms from <span class="math inline">\(U\)</span> to the identity, fixed at <span class="math inline">\(p=0\)</span>,
+on all of <span class="math inline">\(\partial P\)</span>, and on the spatial outer collars.
+Rescaling <span class="math inline">\([-1,1]\)</span> affinely to <span class="math inline">\(I\)</span> makes it a based
+family fixing the bottom end pointwise.</p>
+<p><strong>A noninjective radial clock gives a Lipschitz representative.</strong>
+Fix <span class="math inline">\(0&lt;r_0&lt;1\)</span>, for example <span class="math inline">\(r_0=1/2\)</span>. Define
+<span class="anchor" id="eq-45"></span><span class="math display">\[R(r)=\max\{0,(r-r_0)/(1-r_0)\},\qquad
+ g(p)=
+ \begin{cases}
+ 0,&amp;\|p\|_\infty\le r_0,\\
+ R(\|p\|_\infty)\,p/\|p\|_\infty,
+                         &amp;\|p\|_\infty\ge r_0 .
+ \end{cases}\tag{45}\]</span>
+The two formulas agree at the interface. This is a continuous
+semialgebraic map, collapses the central square to <span class="math inline">\(0\)</span>, and fixes
+<span class="math inline">\(\partial P\)</span> and <span class="math inline">\(0\)</span>.</p>
+<p>Here is a uniform estimate that also verifies its Lipschitz property.
+For parameters of radii at least <span class="math inline">\(r_0\)</span>, put
+<span class="math inline">\(\Delta=\|p-q\|_\infty\)</span>. Then
+<span class="anchor" id="eq-46"></span><span class="math display">\[|R(r)-R(r')|\le\Delta/(1-r_0),\qquad
+       \|\theta(p)-\theta(q)\|_\infty\le2\Delta/r_0.\tag{46}\]</span>
+The second inequality follows by subtracting <span class="math inline">\(p/r-q/r'\)</span> and
+using <span class="math inline">\(|r-r'|\le\Delta\)</span>. Since <span class="math inline">\(0\le R\le1\)</span>, these inequalities
+make <span class="math inline">\(g\)</span> Lipschitz with constant
+<span class="math inline">\(K_0=(1-r_0)^{-1}+2/r_0\)</span> in the maximum norm.
+If one radius is below <span class="math inline">\(r_0\)</span>, its image is zero and
+<span class="math inline">\(R(r)\le|r-r'|/(1-r_0)\)</span> gives the same bound.</p>
+<p>The amplitude function <span class="math inline">\(a(u)=u(1-u)\)</span> is <span class="math inline">\(1\)</span>-Lipschitz on <span class="math inline">\(I\)</span>,
+since <span class="math inline">\(|a(u)-a(v)|=|u-v|\,|1-u-v|\le|u-v|\)</span>.
+Directions in the noncollapsed region are unchanged by <span class="math inline">\(g\)</span>.
+The tent formula therefore gives
+<span class="anchor" id="eq-47"></span><span class="math display">\[\|f_{g(p)}-f_{g(q)}\|_\infty
+                                     \le K_0\|p-q\|_\infty.\tag{47}\]</span>
+For a pair straddling the collapsed region use
+<span class="math inline">\(0\le f_{g(p)}\le R(r)\le
+ \|p-q\|_\infty/(1-r_0)\)</span>; inside it both functions vanish.
+Combining with <a class="ref" href="#eq-38">(38)</a>, the forward parameter bound of
+<span class="math inline">\(U\circ g\)</span> is <span class="math inline">\(\varepsilon K_0\)</span>.
+For <span class="math inline">\(r_0=1/2\)</span> this is <span class="math inline">\(3/2\)</span>, also a valid Euclidean
+parameter bound. The homotopy
+<span class="math inline">\(g_t(p)=(1-t)p+tg(p)\)</span> stays in <span class="math inline">\(P\)</span>, fixes <span class="math inline">\(\partial P\)</span> and <span class="math inline">\(0\)</span>,
+and yields the required based homotopy <span class="math inline">\(U\circ g_t\)</span>.
+For every <span class="math inline">\(t&lt;1\)</span> this parameter map is itself a homeomorphism:
+its radial function <span class="math inline">\((1-t)r+tR(r)\)</span> is strictly increasing from
+<span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span>. Only the final map collapses the central square.
+The factors <span class="math inline">\(\operatorname{id}\)</span> and <span class="math inline">\(U\circ g\)</span> now satisfy
+the forward parameter condition. Thus this example separates
+homeomorphic exact reparameterization from the permitted homotopy
+regularization.</p>
+<p><strong>Relation to round circles.</strong>
+For a round-circle model use the maps
+<span class="anchor" id="eq-48"></span><span class="math display">\[R_1:S^1\to C,\quad R_1(z)=z/\|z\|_\infty,\qquad
+ R_1^{-1}(u)=u/\|u\|_2\tag{48}\]</span>
+are mutually inverse semialgebraic bi-Lipschitz homeomorphisms.
+Their constants can be bounded by <span class="math inline">\(\sqrt2+2&lt;4\)</span> and <span class="math inline">\(2\)</span>,
+respectively, using denominators <span class="math inline">\(\|z\|_\infty\ge1/\sqrt2\)</span>
+and <span class="math inline">\(\|u\|_2\ge1\)</span>. Their finite products, times the interval
+identity, remain bi-Lipschitz. For any such spatial conjugacy <span class="math inline">\(J\)</span>,
+<span class="math display">\[\Gamma(JVJ^{-1})=(J\times J)(\Gamma V).\]</span>
+Both Lipschitz constants compare the two graph Hausdorff metrics,
+so the impossibility of a parameter homeomorphism is preserved.
+No equality between a Euclidean-distance tent and the conjugate
+of the maximum-norm tent is asserted.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Proposition <a class="ref" href="#WB-0142.005">1.5</a>.</em>
+Write <span class="math inline">\(d=\|p-q\|_\infty\)</span>, <span class="math inline">\(R=\max(\|p\|_\infty,\|q\|_\infty)\)</span>. A constant multiple of the forward supremum distance bounds graph distance above and below by <a class="ref" href="#eq-38">(38)</a>–<a class="ref" href="#eq-39">(39)</a>. Thus we may work with the supremum distance between tents. For <span class="math inline">\(d\ge R/2\)</span> this distance is at most <span class="math inline">\(R^m\)</span>, since both heights are at most <span class="math inline">\(R^m\)</span>. Otherwise both radii are comparable to <span class="math inline">\(R\)</span> and both directions are defined. Their difference is at most <span class="math inline">\(2d/R\)</span> by subtracting the normalized vectors with denominator <span class="math inline">\(R\)</span> first. The difference of the amplitudes <span class="math inline">\(r^m(1-r^m)\)</span> is at most <span class="math inline">\(m d\)</span> by the mean value theorem. The positive part and distance functions are <span class="math inline">\(1\)</span>-Lipschitz, so the uniform difference is at most <span class="math inline">\(md+2d/R\)</span> as well as at most <span class="math inline">\(R^m\)</span>. For <span class="math inline">\(d\le1\)</span>, split at <span class="math inline">\(R=d^{1/(m+1)}\)</span>. The smaller <span class="math inline">\(R\)</span> uses the height estimate and the larger uses the directional estimate, giving <span class="math inline">\(O_m(d^{m/(m+1)})\)</span>. Diameter bounds handle <span class="math inline">\(d\ge1\)</span>.</p>
+<p>For necessity let <span class="math inline">\(R\)</span> tend to zero and put <span class="math inline">\(w=R^m(1-R^m)\)</span>. At equal radius <span class="math inline">\(R\)</span>, take directions <span class="math inline">\((1,0)\)</span> and <span class="math inline">\((1,w)\)</span>. The two parameters have distance <span class="math inline">\(Rw\)</span>. The two powers give tents of height <span class="math inline">\(w\)</span> centred a distance <span class="math inline">\(w\)</span> apart, so their values at the first centre differ by <span class="math inline">\(w\)</span>. By <a class="ref" href="#eq-38">(38)</a>–<a class="ref" href="#eq-39">(39)</a> graph distance is at least <span class="math inline">\(w/12\)</span>. For <span class="math inline">\(\beta&gt;m/(m+1)\)</span>, the quotient <span class="math inline">\(w/(Rw)^\beta\)</span> tends to infinity. This excludes the larger exponent.</p>
+<p class="qed">□</p></div>
+<h2 id="s-8"><span class="n">8</span> Fixed formula families of homeomorphisms</h2>
+<p>We describe the local topology of a finite definable family of
+homeomorphisms and the separate limitation of finite PL approximation.</p>
+<p>Let <span class="math inline">\(R\)</span> be a real closed field with a fixed o-minimal expansion,
+and let <span class="math inline">\(K\subseteq R^n\)</span> be closed, bounded, and definable.
+Fix finitely many formulas for graphs of maps <span class="math inline">\(K\to K\)</span>, with
+finite parameter tuples. Retain the parameters whose graphs are
+homeomorphisms satisfying a prescribed finite list of definable
+marked-set or boundary conditions. Identify parameters that define
+the same whole map, also across different formulas, and write
+<span class="math inline">\(\mathcal H\)</span> for the resulting definable quotient. No closure under
+composition or inversion within the chosen formats is assumed.
+For nonempty <span class="math inline">\(K\)</span>, give it the metric
+<span class="anchor" id="eq-49"></span><span class="math display">\[d(h,g)=\max_{x\in K}\|h(x)-g(x)\|
+          +\max_{x\in K}\|h^{-1}(x)-g^{-1}(x)\|.\tag{49}\]</span>
+All topologies and inequalities here are over <span class="math inline">\(R\)</span>, including when
+<span class="math inline">\(R\)</span> is non-Archimedean. The following application uses Walsberg’s
+affineness theorem for definable metric spaces
+[<a href="#bib-Walsberg2015">9</a>, Theorem 7.1, p. 16].</p>
+<article class="stmt theorem" id="WB-0142.009"><p class="sh"><a class="num" href="#WB-0142.009">Theorem 8.1</a>. <a class="tag" href="../../t/WB-0142.009/index.html" title="permanent address of this statement">WB-0142.009</a></p><div class="st it"><p>The metric space <span class="math inline">\((\mathcal H,d)\)</span> is definably homeomorphic to a
+definable subset of some <span class="math inline">\(R^N\)</span> with its Euclidean topology.
+For every <span class="math inline">\(h_0\in\mathcal H\)</span> and every <span class="math inline">\(\epsilon&gt;0\)</span>, there are a
+definable <span class="math inline">\(d\)</span>-open neighborhood <span class="math inline">\(U\)</span> of <span class="math inline">\(h_0\)</span>, a <span class="math inline">\(\delta&gt;0\)</span>, and a
+definable continuous contraction <span class="math inline">\(C:U\times I\to U\)</span> satisfying
+<span class="math display">\[B_d(h_0,\delta)\subseteq U\subseteq B_d(h_0,\epsilon),\qquad
+ C(h,0)=h,\quad C(h,1)=h_0,\quad C(h_0,s)=h_0.\]</span>
+Both <span class="math inline">\((h,s,x)\mapsto C(h,s)(x)\)</span> and
+<span class="math inline">\((h,s,x)\mapsto C(h,s)^{-1}(x)\)</span> are jointly definable and continuous.
+Thus the contraction consists of actual homeomorphisms in the same
+finite family of formats satisfying the prescribed marks. If <span class="math inline">\(K\)</span>
+is empty, the quotient is empty or a singleton and the assertion is
+interpreted accordingly.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0142.011">Corollary 8.3</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Theorem 8.1 [thm-metric-formats]] Outcome: Walsberg’s Theorem 7.1 for definable metric spaces; Hardt triviality and compact graphs. The manuscript proof retains each actual family and its inverse during its contraction.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Admissibility of a parameter tuple is definable: graph uniqueness,
+bijectivity, continuity, inverse continuity, and the finite marked
+requirements are first-order conditions. A finite label combines
+the different formats into a single definable parameter space.
+Equality of their whole graphs is a definable equivalence relation.
+Elimination of imaginaries for o-minimal expansions of fields
+realizes its quotient as a definable set; this is also the quotient
+convention in [<a href="#bib-Walsberg2015">9</a>, p. 1]. Evaluation and inverse
+evaluation are definable on that quotient. Definable compactness
+of <span class="math inline">\(K\)</span> gives the two maxima in
+<a class="ref" href="#eq-49">(49)</a>; their sum is a definable
+metric.</p>
+<p>We verify the hypothesis of Walsberg’s theorem over the given
+field: every definable <span class="math inline">\(d\)</span>-discrete subset is finite. Suppose
+instead that <span class="math inline">\(D\subseteq\mathcal H\)</span> is an infinite definable
+<span class="math inline">\(d\)</span>-discrete subset. Apply definable Hardt triviality to the
+family of its compact graphs and refine the parameter partition
+into cells [<a href="#bib-Coste1999">3</a>, Theorem 5.22, pp. 62–63]. One cell
+<span class="math inline">\(A\subseteq D\)</span> has positive dimension, and over it there is a
+definable graph trivialization
+<span class="math display">\[\theta:A\times G\longrightarrow
+ \{(a,x,h_a(x)):a\in A,\ x\in K\},\]</span>
+where <span class="math inline">\(G\)</span> is one closed bounded graph fibre. Projection after
+<span class="math inline">\(\theta\)</span> to <span class="math inline">\((a,x)\)</span> is a continuous definable bijection
+<span class="math inline">\(A\times G\to A\times K\)</span>.</p>
+<p>This bijection is locally a homeomorphism on the parameter cell.
+Indeed, a cell is locally closed, and each of its points has a
+closed bounded definable neighborhood <span class="math inline">\(L\)</span> within the cell
+[<a href="#bib-Coste1999">3</a>, Proposition 3.7 and Exercise 3.8, pp. 27–28].
+On <span class="math inline">\(L\times G\)</span> the projection is a continuous definable bijection
+between closed bounded definable sets, so its inverse is continuous.
+One can check this without ordinary compactness: the image of
+every closed definable subset is closed by definable compactness,
+which proves inverse continuity on definable basic neighborhoods.
+Projection to <span class="math inline">\((a,y)\)</span> gives the same conclusion for the inverse
+graphs. Consequently both <span class="math inline">\((a,x)\mapsto h_a(x)\)</span> and
+<span class="math inline">\((a,y)\mapsto h_a^{-1}(y)\)</span> are jointly continuous on <span class="math inline">\(A\times K\)</span>.</p>
+<p>On each <span class="math inline">\(L\times K\)</span> these maps are uniformly continuous, by
+definable compactness. For example, for a continuous definable
+map on a closed bounded set, the pairs of points whose images
+differ by at least <span class="math inline">\(\epsilon\)</span> form a closed bounded set disjoint
+from the diagonal. If nonempty, the distance of its points from
+the diagonal has a positive minimum. This supplies a uniform
+modulus at <span class="math inline">\(\epsilon\)</span>; the empty case is immediate. Applied to
+the two evaluation maps, it shows that
+<span class="math inline">\(a\mapsto h_a\)</span> is continuous from the Euclidean cell <span class="math inline">\(A\)</span> to
+<span class="math inline">\((\mathcal H,d)\)</span>. A sufficiently small <span class="math inline">\(d\)</span>-ball about any <span class="math inline">\(a\in A\)</span>
+meets <span class="math inline">\(D\)</span> only in <span class="math inline">\(a\)</span>. Its inverse image would make <span class="math inline">\(\{a\}\)</span> open
+in the positive-dimensional cell, which is impossible. This
+contradiction proves definable separability in the exact sense
+used by Walsberg. Theorem 7.1 therefore gives a definable
+homeomorphism <span class="math inline">\(\varphi:(\mathcal H,d)\to X\subseteq R^N\)</span>.
+No ordinary separability or Archimedean hypothesis has been used.</p>
+<p>We spell out the strong local contraction, including the possibility
+that <span class="math inline">\(X\)</span> is not locally closed. Replace the ambient Euclidean
+space by a bounded definably homeomorphic copy if necessary.
+Put <span class="math inline">\(x_0=\varphi(h_0)\)</span> and
+<span class="math inline">\(V=\varphi(B_d(h_0,\epsilon))\)</span>. Triangulate the closed bounded
+set <span class="math inline">\(\overline X\)</span> compatibly with <span class="math inline">\(X\)</span>, <span class="math inline">\(V\)</span>, and <span class="math inline">\(\{x_0\}\)</span>
+[<a href="#bib-Coste1999">3</a>, Theorem 4.4, pp. 42–44]. The inverse image of
+<span class="math inline">\(x_0\)</span> is a vertex <span class="math inline">\(v\)</span>. In the triangulation, intersect the open
+star of <span class="math inline">\(v\)</span> with the inverse image of <span class="math inline">\(X\)</span>. This is an open
+neighborhood of <span class="math inline">\(v\)</span> in that inverse image. It is contained in the
+inverse image of <span class="math inline">\(V\)</span>: otherwise a compatible open simplex lying
+in <span class="math inline">\(X\setminus V\)</span> would have <span class="math inline">\(v\)</span> as a face, contrary to the
+relative openness of <span class="math inline">\(V\)</span> at <span class="math inline">\(x_0\)</span>.</p>
+<p>Straight contraction to <span class="math inline">\(v\)</span> preserves this neighborhood. For a
+point in an open simplex containing <span class="math inline">\(v\)</span> as a face, its segment to
+<span class="math inline">\(v\)</span> remains in that open simplex until the endpoint. Thus no
+missing faces of <span class="math inline">\(X\)</span> are introduced. Transport the contraction
+back through the triangulation and <span class="math inline">\(\varphi\)</span>. This gives <span class="math inline">\(C\)</span> and
+<span class="math inline">\(U\)</span> with the stated endpoint identities and with <span class="math inline">\(U\)</span> invariant
+throughout the contraction. As <span class="math inline">\(U\)</span> is <span class="math inline">\(d\)</span>-open at <span class="math inline">\(h_0\)</span>, it contains
+a ball of some positive radius <span class="math inline">\(\delta\)</span>.</p>
+<p>Finally, evaluation is continuous for the metric topology directly:
+at <span class="math inline">\((g,y)\)</span>,
+<span class="math display">\[\|h(x)-g(y)\|
+ \leq\max_{z\in K}\|h(z)-g(z)\|+\|g(x)-g(y)\|.\]</span>
+The first term is controlled by <span class="math inline">\(d(h,g)\)</span> and the second by
+continuity of <span class="math inline">\(g\)</span>. Applying the same argument to inverses proves
+joint inverse evaluation. Composition with <span class="math inline">\(C\)</span> proves both
+family assertions. No continuous choice of coefficient tuples
+is needed.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0142.010"><p class="sh"><a class="num" href="#WB-0142.010">Proposition 8.2</a>. <a class="tag" href="../../t/WB-0142.010/index.html" title="permanent address of this statement">WB-0142.010</a></p><div class="st it"><p>If <span class="math inline">\(p:[0,1]\to R\)</span> is continuous and affine on at most <span class="math inline">\(m\)</span> intervals,
+where <span class="math inline">\(m\geq1\)</span> is an ordinary finite integer, then
+<span class="anchor" id="eq-50"></span><span class="math display">\[\max_{x\in[0,1]}|x^2-p(x)|\geq\frac{1}{8m^2}.\tag{50}\]</span>
+The coefficients and breakpoints may be arbitrary elements of <span class="math inline">\(R\)</span>.
+Hence no finite PL map approximates <span class="math inline">\(x\mapsto x^2\)</span> to a positive
+infinitesimal uniform tolerance over a non-Archimedean real closed
+field. Nevertheless <span class="math inline">\(x\mapsto x^2\)</span> is semialgebraically isotopic
+to the identity relative to the endpoints.</p>
+</div><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Proposition 8.2 [prop-metric-approximation]] Outcome: Midpoint second-difference bound. The manuscript proof finite approximants cannot reach a positive infinitesimal although an explicit isotopy is possible.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+One affine interval <span class="math inline">\([a,b]\)</span> has length at least <span class="math inline">\(1/m\)</span>. Put
+<span class="math inline">\(c=(a+b)/2\)</span> and <span class="math inline">\(e(x)=x^2-p(x)\)</span>. Affineness gives
+<span class="math display">\[e(a)+e(b)-2e(c)=\frac{(b-a)^2}{2}.\]</span>
+If <span class="math inline">\(E\)</span> is the uniform error, the left-hand side has absolute value
+at most <span class="math inline">\(4E\)</span>. Thus <span class="math inline">\(E\geq(b-a)^2/8\geq1/(8m^2)\)</span>.
+The argument is ordered-field arithmetic, so allowing nonstandard
+coefficients or breakpoints does not change it. A positive
+infinitesimal is smaller than each of these positive rational bounds
+as <span class="math inline">\(m\)</span> ranges over ordinary finite integers.</p>
+<p>The semialgebraic family
+<span class="math display">\[H_s(x)=(1-s)x^2+sx,\qquad 0\leq s\leq1,\]</span>
+fixes both endpoints. If <span class="math inline">\(x&lt;y\)</span> in <span class="math inline">\([0,1]\)</span>, then
+<span class="math display">\[H_s(y)-H_s(x)=(y-x)\bigl((1-s)(x+y)+s\bigr)&gt;0.\]</span>
+Each slice is therefore an increasing semialgebraic homeomorphism
+of the interval. The total map <span class="math inline">\((x,s)\mapsto(H_s(x),s)\)</span> is a
+continuous definable bijection of the closed bounded square, so
+definable compactness makes its inverse continuous. It is the
+required genuine semialgebraic isotopy.</p>
+<p class="qed">□</p></div>
+<p>The contraction neighborhood depends on the finite formula family.
+No contraction on the union of all formats is asserted. The
+infinitesimal approximation obstruction concerns finite PL
+approximation and does not contradict the displayed isotopy or
+establish a failure of a higher concordance comparison.
+Baro and Otero proved elementary-extension invariance for the o-minimal homotopy groups of a definable set [<a href="#bib-BO">1</a>, §4, elementary-extension corollary]. A full homeomorphism group permits every finite formula, so a family and its filling can belong to different definable sets. The following argument keeps track of the formulas for these two stages separately.</p>
+<article class="stmt corollary" id="WB-0142.011"><p class="sh"><a class="num" href="#WB-0142.011">Corollary 8.3</a>. <a class="tag" href="../../t/WB-0142.011/index.html" title="permanent address of this statement">WB-0142.011</a></p><div class="st it"><p>Let <span class="math inline">\(M\preccurlyeq N\)</span> be an elementary extension in the same o-minimal language of real closed fields. For a compact definable set <span class="math inline">\(Z\)</span> over <span class="math inline">\(M\)</span> fix finitely many definable subsets, each marked either setwise or pointwise. Write <span class="math inline">\(G_M\)</span> for the simplicial group whose <span class="math inline">\(q\)</span>-simplices are definable homeomorphisms of <span class="math inline">\(Z\times\Delta^q_M\)</span> over the standard simplex preserving the marks fibrewise, with face and degeneracy maps given by affine pullback. Define <span class="math inline">\(G_N\)</span> by extending the data and allowing all parameters in <span class="math inline">\(N\)</span>. Coefficient extension <span class="math inline">\(G_M\to G_N\)</span> is a weak equivalence, including for the subgroup specified by the markings. If the language is countable, <span class="math inline">\(G_M\)</span> has a countable simplicial group as a weak model.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0142.009">Theorem 8.1</a></p><details class="checks" data-pagefind-ignore><summary>1 check: 1 targeted proof check</summary><ul><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, 3 December 2026: [Corollary 8.3 [cor-metric-field]] Outcome: Baro–Otero for single finite-dimensional targets; here the full simplicial group permits changing formulas between a representative and a filling. The manuscript proof uses fixed-format affine topology to move the coefficients of each representative, and elementary transfer for a single Moore filler.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+A graph formula for a simplex defines a simplex after extension: functionality, bijectivity, total continuity in both directions, parameter preservation, face prescriptions and the marks are first-order requirements. Equality of graphs also transfers. We use the Moore description of the homotopy groups of a simplicial group [<a href="#bib-May">6</a>, Theorem 17.1 and Propositions 17.2–17.4]. With the order of the simplex vertices reversed if necessary, representatives in degree <span class="math inline">\(q&gt;0\)</span> have all faces equal to the identity. A representative <span class="math inline">\(h\)</span> in degree <span class="math inline">\(q\ge0\)</span> is null precisely when there is a <span class="math inline">\((q+1)\)</span>-simplex with zeroth face <span class="math inline">\(h\)</span> and all other faces identity. In degree zero every vertex is a representative.</p>
+<p>For surjectivity choose a representative in <span class="math inline">\(N\)</span>, retain its graph formula and replace its additional parameters by one variable tuple. Over <span class="math inline">\(M\)</span> form its parameter set and its quotient by equality of graphs on <span class="math inline">\(Z\times\Delta^q\)</span> as in Theorem <a class="ref" href="#WB-0142.009">8.1</a>, including the face prescriptions for <span class="math inline">\(q&gt;0\)</span>. The quotient is definably homeomorphic over <span class="math inline">\(M\)</span> to a definable Euclidean set, with jointly continuous evaluation and inverse evaluation. This can be read directly from that theorem and its evaluation estimate. After scalar extension the formulas for the quotient, homeomorphism, metric and evaluations retain those properties by elementarity. Choose a finite decomposition of the affine model over <span class="math inline">\(M\)</span> into cells. The point representing the chosen simplex belongs to <span class="math inline">\(C(N)\)</span> for one of them. The nonempty cell <span class="math inline">\(C\)</span> has an <span class="math inline">\(M\)</span>-point and a definable chart over <span class="math inline">\(M\)</span> from a Euclidean open cube of its own dimension [<a href="#bib-Coste1999">3</a>, Prop. 2.5]. Joining the two coordinate points by a segment gives a path in <span class="math inline">\(C(N)\)</span> connecting the representative to an <span class="math inline">\(M\)</span>-defined one. Joint evaluation and inverse evaluation along that path are a homotopy through actual homeomorphisms, constant on the prescribed faces. Triangulate the simplex prism by its standard rational simplices and restrict both evaluations along their parameterizations. This gives the required based simplicial homotopy class equality. If <span class="math inline">\(q=0\)</span> the path gives an ordinary edge after parametrization. If <span class="math inline">\(Z\)</span> is empty all groups are trivial.</p>
+<p>For injectivity use the single Moore filling simplex over <span class="math inline">\(N\)</span>. For its fixed graph formula the existence of parameters encoding a total homeomorphism with exactly the prescribed faces is an existential first-order assertion with parameters in <span class="math inline">\(M\)</span>. It holds already in <span class="math inline">\(M\)</span>. Translation handles the other components. Finally start with the finite parameters of the data, close a countable set under the functions of the language and adjoin witnesses for all true existential formulas over it. Repeat countably many times. The union is a countable elementary substructure by the Tarski–Vaught criterion, and has countably many formulas with parameters in each degree. Its simplicial group gives the claim. This model asserts countability without any effectivity assumption.</p>
+<p class="qed">□</p></div>
+<p>The application to <span class="math inline">\(Z=B\times I\)</span> with the bottom fixed pointwise and the top preserved setwise identifies the marked definable concordance groups under every elementary extension. For rational polyhedral models, extending the coefficients of a PL family and extending its definable graph agree. Thus whenever the PL coefficient extension is also a weak equivalence, the two comparison maps agree on injectivity, surjectivity and bijectivity in each degree. Two models of a fixed complete theory embed elementarily into a common model by compactness applied to their separate elementary diagrams: every pair of finite fragments is simultaneously realizable, since the constants of the two diagrams are separate. This gives the same definable homotopy groups for rationally marked models over that theory. The assertion only refers to a real model if the theory has one. An infinite constant named in an ordered-field language illustrates the necessity of this qualification.</p>
+<h2 id="s-9"><span class="n">9</span> Scope and verification</h2>
+<p>The obstruction concerns a specific two-parameter representative with spatially Lipschitz inverses. It remains open here whether analogous obstructions can be recognized intrinsically from the Hausdorff metric on a general parameter image. The relative polyhedral theorem permits folds, whereas the one-parameter theorem fixes the order of the parameter. Across all fields a finite marked parameter set can have infinitesimally small gaps, so the scalar theorem gives field-valued relative constants. For example a scalar function changing from zero to one on an interval <span class="math inline">\([0,\epsilon]\)</span> forces the constant to be at least <span class="math inline">\(1/\epsilon\)</span> for any clock fixing both endpoints. The normalized resolution has standard bounds because it may give such a gap an entire chart.</p>
+<p>The earlier arguments were produced by GPT-6 Astra (OpenAI, ChatGPT Pro mode, November 2026). GPT-6 Astra (OpenAI), ChatGPT Pro mode prepared the present text on 3 December 2026. Separate instances derived the sharp power exponent and the relative polyhedral construction from their statements and checked the square obstruction. The computations in the version records test the finite variation bound and the sharpness pairs. No human has checked the paper. This text is dedicated to the public domain under CC0 1.0. <a href="https://github.com/KokunoYumeto/shapes-and-stratifications-workbench">Workbench</a> and <a href="https://github.com/KokunoYumeto/mathematics-workbenches">version records</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-BO">E. Baro and M. Otero, On o-minimal homotopy groups, <em>Q. J. Math.</em> <strong>61</strong> (2010), 275–289, <a href="https://arxiv.org/abs/0810.0365">arXiv:0810.0365</a>.</li><li id="bib-BartonCommelin2021">R. Barton and J. Commelin, Model categories for o-minimal geometry, (2021), <a href="https://arxiv.org/abs/2108.11952">arXiv:2108.11952</a>. Locators refer to the preprint.</li><li id="bib-Coste1999">M. Coste, <em>An Introduction to O-minimal Geometry</em>, Pisa notes (1999), Chapters 2–5, <a href="https://arxiv.org/abs/2611.32426">arXiv:2611.32426</a>.</li><li id="bib-KocelCynkPawluckiValette2014">B. Kocel-Cynk, W. Pawłucki and A. Valette, A short geometric proof that Hausdorff limits are definable in any o-minimal structure, <em>Adv. Geom.</em> <strong>14</strong> (2014), 49–58. <a href="https://doi.org/10.1515/advgeom-2013-0028">doi:10.1515/advgeom-2013-0028</a>.</li><li id="bib-KocelCynkPawluckiValette2019">B. Kocel-Cynk, W. Pawłucki and A. Valette, <span class="math inline">\(C^p\)</span>-parametrization in o-minimal structures, <em>Canad. Math. Bull.</em> <strong>62</strong> (2019), 99–108. <a href="https://doi.org/10.4153/CMB-2018-030-x">doi:10.4153/CMB-2018-030-x</a>.</li><li id="bib-May">J. P. May, <em>Simplicial Objects in Algebraic Topology</em>, Van Nostrand, 1967, §17.</li><li id="bib-Valette2022RegularVectors">G. Valette, Regular vectors and bi-Lipschitz trivial stratifications in o-minimal structures, in <em>Handbook of Geometry and Topology of Singularities IV</em> (2023), 411–448, <a href="https://arxiv.org/abs/2110.05759">arXiv:2110.05759v7</a>.</li><li id="bib-PilaWilkie2006">J. Pila and A. J. Wilkie, The rational points of a definable set, <em>Duke Math. J.</em> <strong>133</strong> (2006), 591–616, <a href="https://doi.org/10.1215/S0012-7094-06-13336-7">doi:10.1215/S0012-7094-06-13336-7</a>.</li><li id="bib-Walsberg2015">E. Walsberg, On the topology of metric spaces definable in o-minimal expansions of fields, <a href="https://arxiv.org/abs/1510.07291">arXiv:1510.07291v2</a>, Theorem 7.1.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

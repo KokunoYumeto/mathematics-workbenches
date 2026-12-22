@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embeddings into quasi-filtered mono-categories need uniform bounds: sharp cycle lengths for the theorem of Adámek, Koubek and Reiterman | Mathematics workbenches</title><meta name="description" content="A small category of monomorphisms embeds fully in a quasi-filtered category of monomorphisms exactly when each fixed cyclic zigzag has bounded moving walks uniformly over the sources. Separate bounds, as in the Embedding Theorem of Adámek, Koubek and Reiterman, do not suffice even for a countable ca"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0201</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Embeddings into quasi-filtered mono-categories need uniform bounds: sharp cycle lengths for the theorem of Adámek, Koubek and Reiterman</h1><p class="meta">WB-0201 · <a href="https://hexagonmath.org/2612.01504">hexagon:2612.01504</a> · <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench/tree/main/work/WB-0201/v1">source, checks and records</a> · 10 December 2026</p><p class="meta">Field: <a href="../../index.html#homotopy-and-categories-workbench">Homotopy and categories</a></p><p class="meta">Cites, among these works: <a href="../WB-0011/index.html">Grothendieck's totally aspherical categories need not have exact colimits</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra</p>
+<div class="abstract" data-pagefind-body><p>A small category of monomorphisms embeds fully in a quasi-filtered
+category of monomorphisms exactly when each fixed cyclic zigzag
+has bounded moving walks uniformly over the sources. Separate
+bounds, as in the Embedding Theorem of Adámek, Koubek and
+Reiterman, do not suffice even for a countable category with finite
+morphism sets. For a parallel pair with maximum moving length
+<span class="math inline">\(L\geq1\)</span>, the shortest quasi-filter attainable in an embedding
+has length between <span class="math inline">\(2L+1\)</span> and <span class="math inline">\(4L-1\)</span>. Both bounds are sharp for
+every <span class="math inline">\(L\)</span>, even among finite categories. Three objects suffice
+for the upper extreme. The lower bound holds for every faithful
+functor to such a target. A single full embedding provides the
+upper bounds for all pairs simultaneously and can preserve
+finiteness of the individual morphism sets.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Uniformity and the length of a witness</a></li><li><a href="#s-2"><span class="n">2</span> Which mono-categories admit the embedding?</a></li><li><a href="#s-3"><span class="n">3</span> The cost of a quasi-filter</a></li><li><a href="#s-4"><span class="n">4</span> Adjoining the cycles</a></li><li><a href="#s-5"><span class="n">5</span> Finite examples attaining both bounds</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0201.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-11</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand (main, 05:35 UTC): Proposition 2.2 (f_1 p_i = r_i, f_2 p_i = r_(i+1); walks of every length, each fixed source bounded); Lemma 3.2 (e_i, d_i, steps a_(i+1) - b_i summing to 1, range at most D after rotation, e_q = -1, so q &gt;= 2L+1); necessity through the shortening of zigzags (one square serves every source); Lemma 4.1 (2L and 2L-1 windows, single displacement); sufficiency by adjoining sinks in rounds; Section 5.1 (2L+1 in finite orders); Lemma 5.1 (L+1 &lt;= M &lt;= D+1 &lt;= 2L-1); Proposition 5.2; minimality.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Uniformity and the length of a witness</h2>
+<p>A bound on each individual relation in the embedding criterion
+of Adámek, Koubek and Reiterman is insufficient. The same bound
+must work for every source of a walk with the specified zigzag.
+The difference already appears in a category with no composite of
+three nonidentity arrows. With the uniform bound the embedding
+exists, and for each pair we can ask how long a cycle is needed
+to witness quasi-filteredness in the enlarged category.</p>
+<p>There are two sharp answers. A moving walk of length <span class="math inline">\(L\geq1\)</span>
+forces a cycle of length at least <span class="math inline">\(2L+1\)</span>. If this walk is
+longest, <span class="math inline">\(4L-1\)</span> always suffices. Both extremes occur for finite
+categories. A third arrow, alongside the pair under study, can
+force the longer cycle. The target must also provide witnesses
+for pairs involving that arrow.</p>
+<p><strong>Method and sources.</strong>
+The criterion and its obstruction are stated on
+p. <a class="ref" href="#WB-0201.001">2</a>. The proof of necessity in
+<a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, B.2, pp. 373–375)</a> already gives uniformity. Rotating
+the starting link sharpens the bound (p. <a class="ref" href="#WB-0201.004">3</a>).
+Two lists of overlapping windows then give a shorter construction
+for the extension method of B.7–B.9
+(p. <a class="ref" href="#WB-0201.005">4</a>). The point is to prescribe one
+displacement for each intersection of two windows. The final
+argument shows that sufficiently short cycles force two distinct
+displacements between the same two maps
+(p. <a class="ref" href="#WB-0201.006">6</a>). The original proof uses window
+formulas on pp. 377–378. In B.5(c),(d) the two mixed differences
+<span class="math inline">\(x-y\)</span> obtained from (5)–(6) are <span class="math inline">\(4k-i-j\)</span> and <span class="math inline">\(4k+1-i-j\)</span>,
+respectively. We work directly with positions in the two lists.</p>
+<h2 id="s-2"><span class="n">2</span> Which mono-categories admit the embedding?</h2>
+<p>A <em>mono-category</em> is a category in which every morphism is monic.
+We use the cycle formulation of Adámek and Reiterman’s definition
+(<a href="#bib-AR75">Adámek and Reiterman, 1975</a>) given in <a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, A.2, pp. 368–369)</a>.
+A <em>quasi-filter</em> of length <span class="math inline">\(q\geq1\)</span>
+for <span class="math inline">\(f_1,f_2:E\to X\)</span> consists of <span class="math inline">\(\alpha_i:X\to Z\)</span> and
+<span class="math inline">\(a_i,b_i\in\{1,2\}\)</span>, indexed cyclically modulo <span class="math inline">\(q\)</span>, with
+<span class="anchor" id="eq-1"></span><span class="math display">\[\alpha_i f_{a_i}=\alpha_{i+1}f_{b_i},
+ \qquad \sum_{i=0}^{q-1}(a_i-b_i)=1 .\tag{1}\]</span>
+Reversing a cycle changes the sign, so this allows the same witnesses
+as the convention with either sign. Repetitions count towards <span class="math inline">\(q\)</span>.
+A nonempty category is <em>quasi-filtered</em> if any two objects have a
+common successor and every parallel pair has a quasi-filter.
+In the presence of commuting squares this cycle condition is equivalent
+to requiring that each parallel pair can be equalized by a morphism in
+the integral affinization.
+<a href="#bib-IM76">Isbell and Mitchell (1976, §2, conditions I, IV and V and Lemma 2.1, pp. 291–293)</a>
+prove the equivalence by using squares to concatenate cycles, as recalled
+in <a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, A.4, p. 370)</a>. A later proof appears in
+<a href="#bib-TotalAI">Totally aspherical categories (2026, Appendix A.1, p. 20)</a>.</p>
+<p>A cyclic zigzag <span class="math inline">\(\Delta\)</span> at <span class="math inline">\(X=X_0=X_m\)</span> consists of spans
+<span class="math display">\[X_i\xleftarrow{u_i} Y_i\xrightarrow{v_i} X_{i+1}
+ \qquad(0\leq i&lt;m).\]</span>
+For a source <span class="math inline">\(A\)</span>, each span transports arrows <span class="math inline">\(A\to X_i\)</span> to
+arrows <span class="math inline">\(A\to X_{i+1}\)</span> by <span class="math inline">\(u_ip\mapsto v_ip\)</span> wherever defined.
+Monicity makes this a partial bijection. Compose the transports
+<em>before</em> removing the diagonal. Write <span class="math inline">\(R_\Delta(A,X)\)</span> for the
+graph of the composite with all fixed points removed, as in
+<a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, B.1, p. 372)</a>. Thus one edge is one complete circuit
+that changes its input. Walk length counts edges and allows repetitions.</p>
+<article class="stmt theorem" id="WB-0201.001"><p class="sh"><a class="num" href="#WB-0201.001">Theorem 2.1</a> <span class="ttl">(Uniform embedding criterion)</span>. <a class="tag" href="../../t/WB-0201.001/index.html" title="permanent address of this statement">WB-0201.001</a></p><div class="st it">
+<p>For a small mono-category <span class="math inline">\(D\)</span> the following are equivalent.</p>
+<ol class="l-dec">
+<li><p><span class="math inline">\(D\)</span> embeds fully in a quasi-filtered mono-category.</p></li>
+<li><p><span class="math inline">\(D\)</span> admits a faithful functor to a quasi-filtered mono-category.</p></li>
+<li><p>For each fixed cyclic zigzag <span class="math inline">\(\Delta\)</span> at <span class="math inline">\(X\)</span> there is a finite
+bound on walk lengths in <span class="math inline">\(R_\Delta(A,X)\)</span> valid for all <span class="math inline">\(A\)</span> at once.</p></li>
+</ol>
+<p>The target in the first assertion can be taken small. If <span class="math inline">\(D\)</span> has finite
+morphism sets between each two objects, the target can retain this property.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0201.004">Lemma 3.2</a>, <a href="#WB-0201.005">Lemma 4.1</a></p></article>
+<p>The bound in the Embedding Theorem of <a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, B.1, pp. 372–373)</a>
+is stated for each relation separately. The issue occurs in B.3, p. 375,
+where the sum of representables replaces that family of relations by its
+disjoint union. This quantifier correction leaves their examples on p. 384
+intact. The category of A.5 and the starting category of C.1 have only
+three and two objects, respectively, so separate bounds are already
+uniform there. C.1 then iterates the concrete construction of B.9.
+We require monicity of the target throughout, as in their
+Embedding Theorem and B.2. Without this requirement even adjoining a
+terminal object gives a full embedding in a filtered category.</p>
+<article class="stmt proposition" id="WB-0201.002"><p class="sh"><a class="num" href="#WB-0201.002">Proposition 2.2</a> <span class="ttl">(Failure of separate bounds)</span>. <a class="tag" href="../../t/WB-0201.002/index.html" title="permanent address of this statement">WB-0201.002</a></p><div class="st it">
+<p>There is a countable mono-category with finite morphism sets between
+each two objects in which every source-specific relation is bounded,
+yet one parallel pair violates the uniform criterion.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Take <span class="math inline">\(X,Y,A_n\)</span> for <span class="math inline">\(n\geq1\)</span>, and precisely the nonidentity arrows
+<span class="math display">\[f_1,f_2:Y\to X,\qquad
+ p_i^n:A_n\to Y\ (0\leq i&lt;n),\qquad
+ r_i^n:A_n\to X\ (0\leq i\leq n).\]</span>
+Set <span class="math inline">\(f_1p_i^n=r_i^n\)</span> and <span class="math inline">\(f_2p_i^n=r_{i+1}^n\)</span>.
+No three nonidentity arrows compose. Postcomposition by each <span class="math inline">\(f_j\)</span>
+is injective on each morphism set, and only an identity enters <span class="math inline">\(A_n\)</span>.</p>
+<p>Any zigzag through some <span class="math inline">\(A_m\)</span> transports through a set of size at
+most one. After removing the diagonal there is at most one edge and
+no walk of length two. For the remaining zigzags and source <span class="math inline">\(A_n\)</span>,
+the indices identify <span class="math inline">\(f_1,f_2\)</span> with translations by <span class="math inline">\(0,1\)</span>
+from <span class="math inline">\(\{0,\ldots,n-1\}\)</span> into <span class="math inline">\(\{0,\ldots,n\}\)</span>.
+Any composite of these maps and partial inverses is a partial
+translation. Its moving walks are strictly monotone in a finite interval.
+The source <span class="math inline">\(Y\)</span> gives the same description with <span class="math inline">\(n=1\)</span>, and <span class="math inline">\(X\)</span>
+gives sets of size at most one. Yet <span class="math inline">\(r_0^n,\ldots,r_n^n\)</span> is a walk
+of length <span class="math inline">\(n\)</span> for the same pair <span class="math inline">\((f_1,f_2)\)</span> for every <span class="math inline">\(n\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> The cost of a quasi-filter</h2>
+<p>For a parallel pair <span class="math inline">\(f=(f_1,f_2)\)</span> in <span class="math inline">\(D\)</span>, let <span class="math inline">\(L(f)\)</span> be the
+supremum, over all sources, of the lengths of the moving walks for
+the single span <span class="math inline">\(X\xleftarrow{f_1}E\xrightarrow{f_2}X\)</span>.
+In particular <span class="math inline">\(L(f)=0\)</span> precisely when <span class="math inline">\(f_1=f_2\)</span>, by testing
+the identity of <span class="math inline">\(E\)</span>. Then a quasi-filter of length one suffices.</p>
+<article class="stmt theorem" id="WB-0201.003"><p class="sh"><a class="num" href="#WB-0201.003">Theorem 3.1</a> <span class="ttl">(Sharp lengths)</span>. <a class="tag" href="../../t/WB-0201.003/index.html" title="permanent address of this statement">WB-0201.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(D\)</span> satisfy the uniform criterion. For <span class="math inline">\(1\leq L=L(f)&lt;\infty\)</span>,
+the minimum length of a quasi-filter for the image of <span class="math inline">\(f\)</span>, over
+all faithful functors into quasi-filtered mono-categories, lies in
+<span class="math display">\[[\,2L+1,\ 4L-1\,].\]</span>
+The same bounds hold if only full embeddings are allowed.
+Both endpoints are attained for each <span class="math inline">\(L\)</span> by finite categories,
+for both choices of functor. Three objects suffice for the upper
+endpoint, and this number is minimal for <span class="math inline">\(L\geq2\)</span>. A single full embedding realizes the upper bounds
+simultaneously, in the sense of providing for every pair a
+quasi-filter of length at most the indicated bound.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0201.007">Proposition 5.2</a></p></article>
+<p>The lower bound counts how far one can move along a walk and still
+return through the cycle. For the upper bound we construct two lists
+whose consecutive windows have controlled intersections. Section <a class="ref" href="#s-5">5</a>
+shows why a short cycle can work for an isolated pair but can fail in
+the presence of another pair.</p>
+<article class="stmt lemma" id="WB-0201.004"><p class="sh"><a class="num" href="#WB-0201.004">Lemma 3.2</a> <span class="ttl">(One turn of a cycle)</span>. <a class="tag" href="../../t/WB-0201.004/index.html" title="permanent address of this statement">WB-0201.004</a></p><div class="st it">
+<p>If the image of <span class="math inline">\(f\)</span> under a faithful functor to a mono-category has
+a quasi-filter of length <span class="math inline">\(q\)</span>, then every moving walk of length <span class="math inline">\(L\)</span>
+for <span class="math inline">\(f\)</span> satisfies <span class="math inline">\(q\geq2L+1\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0201.001">Theorem 2.1</a>, <a href="#WB-0201.006">Lemma 5.1</a>, <a href="#WB-0201.007">Proposition 5.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The argument of <a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, B.2, pp. 373–374)</a> starts sufficiently
+far from either end of the walk and gives <span class="math inline">\(L&lt;2q\)</span>.
+We choose where to start reading the cycle as well.</p>
+<p>Work in the target, where the walk is still moving by faithfulness.
+Write <span class="math inline">\(r_t=f_1p_t,\ r_{t+1}=f_2p_t\)</span> for <span class="math inline">\(0\leq t&lt;L\)</span>, omitting
+the functor from the notation. Assume <span class="math inline">\(L\geq1\)</span>. Starting at any link,
+put
+<span class="math display">\[e_0=0,\qquad e_{i+1}=e_i+b_i-a_i,\qquad d_i=a_i-1-e_i.\]</span>
+Extend <span class="math inline">\(a_i,b_i\)</span> periodically. For an integer <span class="math inline">\(s\)</span> the <span class="math inline">\(i\)</span>th
+equality in <a class="ref" href="#eq-1">(1)</a>, evaluated on <span class="math inline">\(p_{s-d_i}\)</span>, gives
+<span class="anchor" id="eq-2"></span><span class="math display">\[\alpha_i r_{s+e_i}=\alpha_{i+1}r_{s+e_{i+1}}
+ \qquad\text{if } d_i\leq s\leq d_i+L-1 .\tag{2}\]</span>
+Thus a block of consecutive links can be followed whenever their
+<span class="math inline">\(d_i\)</span>’s have range at most <span class="math inline">\(L-1\)</span>. The differences
+<span class="math display">\[d_{i+1}-d_i=a_{i+1}-b_i\in\{-1,0,1\}\]</span>
+sum to <span class="math inline">\(1\)</span> in one turn. If there are <span class="math inline">\(D\)</span> negative steps, there
+are <span class="math inline">\(D+1\)</span> positive ones. Rotate the cycle so that a positive step
+lies between the last and first links. The list <span class="math inline">\(d_0,\ldots,d_{q-1}\)</span>
+now has only <span class="math inline">\(D\)</span> rises and <span class="math inline">\(D\)</span> falls, so its range is at most <span class="math inline">\(D\)</span>.
+If <span class="math inline">\(D&lt;L\)</span>, a common integer <span class="math inline">\(s\)</span> exists for all links.
+Since <span class="math inline">\(e_q=-1\)</span>, this gives <span class="math inline">\(\alpha_0 r_s=\alpha_0r_{s-1}\)</span>,
+contradicting monicity. Hence <span class="math inline">\(q\geq2D+1\geq2L+1\)</span>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Necessity in Theorem <a class="ref" href="#WB-0201.001">2.1</a>.</em>
+A full embedding is faithful. Under any faithful functor as in the
+second assertion, we can work in its target. Each span has a
+commuting square there. Indeed, send its two upper objects to a
+common successor and apply <a class="ref" href="#eq-1">(1)</a> to the composites.
+At least one link has <span class="math inline">\(a_i\ne b_i\)</span>, giving the square.</p>
+<p>For a single span use Lemma <a class="ref" href="#WB-0201.004">3.2</a>. For <span class="math inline">\(m&gt;1\)</span>,
+follow the shortening of <a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, B.2, pp. 374–375)</a>.
+Choose <span class="math inline">\(a:X_{m-1}\to Z,\ b:X\to Z\)</span> with
+<span class="math inline">\(au_{m-1}=bv_{m-1}\)</span>. Delete the last span, replace <span class="math inline">\(u_0\)</span> by
+<span class="math inline">\(bu_0\)</span> and <span class="math inline">\(v_{m-2}\)</span> by <span class="math inline">\(av_{m-2}\)</span>. The shortened zigzag is
+cyclic at <span class="math inline">\(Z\)</span>. Every moving edge <span class="math inline">\(r\mapsto r'\)</span> gives the moving
+edge <span class="math inline">\(br\mapsto br'\)</span>, since <span class="math inline">\(b\)</span> is monic. This works for every
+source with the same square. Induction gives the required bound.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Adjoining the cycles</h2>
+<p>For a category of sets and injections we use the analogous
+<em>point</em> transport, applying <span class="math inline">\(u_i(y)\mapsto v_i(y)\)</span> to
+points and again deleting fixed points only after composition.
+Call the point condition boundedness of the moving walks for each
+fixed cyclic zigzag. This is the off-diagonal reading of
+<a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, B.3, condition (4), p. 375)</a>, consistent with their
+categorical relation on p. 372. Keeping the diagonal here would make
+even the identity into a loop.</p>
+<article class="stmt lemma" id="WB-0201.005"><p class="sh"><a class="num" href="#WB-0201.005">Lemma 4.1</a> <span class="ttl">(Two lists)</span>. <a class="tag" href="../../t/WB-0201.005/index.html" title="permanent address of this statement">WB-0201.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(f_1,f_2:E\to X\)</span> be injections whose longest moving point walk
+has length <span class="math inline">\(L\geq1\)</span>. Put <span class="math inline">\(t=f_2 f_1^{-1}\)</span> as a partial bijection,
+including its fixed points. There is a quasi-filter by injections
+<span class="math inline">\(\alpha_i:X\to Z\)</span> of length <span class="math inline">\(4L-1\)</span> such that for each <span class="math inline">\(i,j\)</span>
+there is an integer <span class="math inline">\(z_{ij}\)</span> with
+<span class="anchor" id="eq-3"></span><span class="math display">\[\alpha_i(x)=\alpha_j(y)\ \Longrightarrow\ y=t^{z_{ij}}(x).\tag{3}\]</span>
+This includes definedness of the power. We take <span class="math inline">\(t^0\)</span> on all of
+<span class="math inline">\(X\)</span> and use the partial inverse for negative powers.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0201.001">Theorem 2.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+We use the path decomposition of <a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, B.4, pp. 375–377)</a>
+and seek their single-displacement property (9) on p. 379.
+Each moving component of <span class="math inline">\(t\)</span> is a finite path, since in-degree
+and out-degree are at most one and walks are bounded. Label its
+vertices <span class="math inline">\(0,\ldots,m\)</span>, in the direction of <span class="math inline">\(t\)</span>, with <span class="math inline">\(m\leq L\)</span>.
+The remaining points are fixed images or unused points.</p>
+<p>Take two common lists <span class="math inline">\(P,Q\)</span>, each of length <span class="math inline">\(L\)</span>, and private
+lists <span class="math inline">\(U,V\)</span> of lengths <span class="math inline">\(L,L-1\)</span>, respectively. All symbols in
+these four lists are distinct. Use the two concatenations
+<span class="math display">\[P\,U\,Q,\qquad P\,V\,Q .\]</span>
+Read all consecutive windows of length <span class="math inline">\(L+1\)</span> in the first list
+from left to right and then all such windows in the second from
+right to left. There are <span class="math inline">\(2L\)</span> windows followed by <span class="math inline">\(2L-1\)</span>.
+For each path take its own copy of the symbols. On that path the map
+<span class="math inline">\(\alpha_i\)</span> sends vertex <span class="math inline">\(a\)</span> to the symbol in position <span class="math inline">\(a\)</span>
+of window <span class="math inline">\(i\)</span>, numbering from zero. Map fixed images to themselves
+and unused points to separate copies indexed by <span class="math inline">\(i\)</span>, taking the
+disjoint union of these sets as target.</p>
+<p>All the maps are injective. A forward step identifies positions
+<span class="math inline">\(1,\ldots,L\)</span> with the next <span class="math inline">\(0,\ldots,L-1\)</span>, giving
+<span class="math inline">\(\alpha_i f_2=\alpha_{i+1}f_1\)</span>. A backward step gives the reverse
+choice of indices. At the final block <span class="math inline">\(Q\)</span> use <span class="math inline">\(f_2\)</span> on both
+sides, and at <span class="math inline">\(P\)</span> use <span class="math inline">\(f_1\)</span> on both sides. These identities
+also hold on the shorter paths. The sum in <a class="ref" href="#eq-1">(1)</a> is
+<span class="math inline">\((2L-1)-(2L-2)=1\)</span>.</p>
+<p>Within either list, common symbols differ in position by a fixed
+translation. Between lists, a common symbol must belong to <span class="math inline">\(P\)</span>
+or <span class="math inline">\(Q\)</span>. A window of the first list cannot meet both blocks,
+since <span class="math inline">\(L\)</span> private symbols separate them. Thus the position
+difference is again constant, independently of the path. The two
+positions lie on that path, so all intervening steps exist.
+Every power fixes a fixed image. Unused points overlap only when
+<span class="math inline">\(i=j\)</span>, when we take <span class="math inline">\(z_{ii}=0\)</span>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Sufficiency in Theorem <a class="ref" href="#WB-0201.001">2.1</a> and the upper bound in Theorem <a class="ref" href="#WB-0201.003">3.1</a>.</em>
+For empty <span class="math inline">\(D\)</span> take a one-object category with just its identity.
+Otherwise use the sum of the covariant representables
+<span class="math display">\[U(X)=\coprod_{A\in\operatorname{Ob}D} D(A,X).\]</span>
+Keep distinct object tags. Monicity makes all maps injections, and
+evaluation at identities detects arrows. The point relation for any
+cyclic zigzag is exactly the disjoint union of the <span class="math inline">\(R_\Delta(A,X)\)</span>.
+Consequently the uniform hypothesis gives the point condition, with
+exactly the original moving lengths. We use only the arrows of <span class="math inline">\(D\)</span>
+in this concrete representation.</p>
+<p>We apply the extension method of <a href="#bib-AKR">Adámek, Koubek and Reiterman (1981, B.7–B.9, pp. 380–384)</a>
+with Lemma <a class="ref" href="#WB-0201.005">4.1</a> in place of their formulas in B.5.
+Here is the transport argument for adjoining all the targets in
+one round. For each unequal parallel pair take its own fresh tagged
+target and the arrows of the lemma. For each pair of objects take a
+fresh tagged disjoint union with the two inclusions. Close under
+composition. All new objects are sinks, with no outgoing arrows
+except identities. A nonidentity into a new object is one of the
+specified injections preceded by an old arrow.</p>
+<p>Consider a cycle based at an old object. Write all legs as composites
+of the indicated arrows, using partial inverses on backward legs.
+Each visit to a new target, ignoring identities, enters by an injection
+and leaves by the partial inverse of another. For a disjoint union
+the resulting transport is empty or the identity. For a quasi-filter
+it is a restriction of the old transport <span class="math inline">\(t^{z_{ij}}\)</span> by
+<a class="ref" href="#eq-3">(3)</a>. Replacing all visits this way expresses
+the cycle’s transport as a restriction of a fixed old cyclic
+transport, unless it is empty. A sequence of arrows and formal
+backward arrows can always be written as spans by inserting identities.
+Thus moving walks are bounded.</p>
+<p>If based at a new object, a nonconstant cycle visits an old object.
+Split it there, with transports <span class="math inline">\(u\)</span> out and <span class="math inline">\(v\)</span> back. A walk
+of length <span class="math inline">\(h\geq1\)</span> for <span class="math inline">\(vu\)</span> gives a walk of length <span class="math inline">\(h-1\)</span>
+for <span class="math inline">\(uv\)</span> by applying <span class="math inline">\(u\)</span> to the first <span class="math inline">\(h\)</span> vertices.
+Injectivity preserves each change. This proves the point condition
+after the round.</p>
+<p>Repeat for countably many rounds and take the union. Every required
+pair occurs at some finite stage, so the union is quasi-filtered.
+Equal arrows already have a one-link cycle. No step adds an arrow
+between old objects. This gives a full embedding, with the asserted
+simultaneous bounds already in the first round. Each round adds a
+set of arrows. Moreover, each new target has finitely many specified
+injections, so finite morphism sets between any two objects stay
+finite, also in the union.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Finite examples attaining both bounds</h2>
+<h3 id="s-5.1"><span class="n">5.1</span> The shorter cycle</h3>
+<p>Write <span class="math inline">\([a]=\{1,\ldots,a\}\)</span>. Take the full subcategory of finite
+linear orders and increasing injections on <span class="math inline">\([1],[L],[L+1],[2L+1]\)</span>,
+ignoring duplicates. Every point transport is an increasing partial
+bijection on a finite order. These satisfy the point condition,
+since a moving walk is strictly monotone. For the categorical
+criterion, evaluate any walk on a coordinate where its first arrow
+changes. That coordinate continues moving by strict monotonicity.
+This gives a uniform bound by the size of the target order.</p>
+<p>Take <span class="math inline">\(f_1,f_2:[L]\to[L+1]\)</span>, <span class="math inline">\(f_1(t)=t,\ f_2(t)=t+1\)</span>.
+Source <span class="math inline">\([1]\)</span> realizes length <span class="math inline">\(L\)</span>, and evaluation on any coordinate
+bounds every walk by <span class="math inline">\(L\)</span>. Read the length-<span class="math inline">\((L+1)\)</span> windows of
+<span class="math inline">\([2L+1]\)</span> forwards and then those of the list omitting <span class="math inline">\(L+1\)</span>
+backwards. As in Lemma <a class="ref" href="#WB-0201.005">4.1</a>, their first and last
+<span class="math inline">\(L\)</span>-blocks agree, giving a signed cycle of <span class="math inline">\((L+1)+L=2L+1\)</span>
+arrows already in this category. It survives the full embedding of
+Theorem <a class="ref" href="#WB-0201.001">2.1</a>. The lower endpoint follows from
+Lemma <a class="ref" href="#WB-0201.004">3.2</a>.</p>
+<p>Here the <span class="math inline">\(L\)</span>-tuples at the ends of the windows are vertices of
+the classical shift graph of Erdős and Hajnal
+(<a href="#bib-EH64">Erdős and Hajnal, 1964</a>, Theorems 6–7, pp. 117–119). Their odd-circuit
+bound concerns that graph. The one-turn argument applies to
+arbitrary monic targets, where there need be no order on the images.</p>
+<h3 id="s-5.2"><span class="n">5.2</span> Why the longer cycle can be necessary</h3>
+<p>A short cycle forces two overlaps at fixed positions on every path
+of maximum length. We first locate these positions using only
+the choice of indices in the cycle.</p>
+<article class="stmt lemma" id="WB-0201.006"><p class="sh"><a class="num" href="#WB-0201.006">Lemma 5.1</a> <span class="ttl">(Two forced overlaps)</span>. <a class="tag" href="../../t/WB-0201.006/index.html" title="permanent address of this statement">WB-0201.006</a></p><div class="st it">
+<p>Suppose <a class="ref" href="#eq-1">(1)</a> holds in a mono-category, the pair
+has a moving walk of length <span class="math inline">\(L\geq1\)</span>, and <span class="math inline">\(q&lt;4L-1\)</span>.
+There are two cycle arrows <span class="math inline">\(\alpha,\beta\)</span> such that
+<span class="math display">\[\alpha r_0=\beta r_0,\qquad
+                  \alpha r_{L-1}=\beta r_L\]</span>
+for <em>every</em> moving walk <span class="math inline">\(r_0,\ldots,r_L\)</span> for this pair,
+regardless of its source.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0201.004">Lemma 3.2</a>. <b>Used by:</b> <a href="#WB-0201.007">Proposition 5.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+We will cut one turn into a low block and a high block,
+each narrow enough for <a class="ref" href="#eq-2">(2)</a>. The two cuts
+will prescribe the endpoint indices.</p>
+<p>Put <span class="math inline">\(z_i=-e_i\)</span> with <span class="math inline">\(e_i,d_i\)</span> as in the proof of
+Lemma <a class="ref" href="#WB-0201.004">3.2</a>. Extend the sequences in both directions.
+We may translate <span class="math inline">\(z_i,d_i\)</span> by the same integer, translating the
+parameter <span class="math inline">\(s\)</span> by that integer as well. Thus
+<span class="math display">\[d_i=z_i+a_i-1,\qquad z_i=d_{i-1}+1-b_{i-1},\qquad
+ z_{i+q}=z_i+1,\qquad d_{i+q}=d_i+1 .\]</span>
+At a nonzero step from <span class="math inline">\(d_{i-1}\)</span> to <span class="math inline">\(d_i\)</span> we have
+<span class="math inline">\(z_i=\min(d_{i-1},d_i)\)</span>. On a block of links <span class="math inline">\(i=u,\ldots,v-1\)</span>,
+formula <a class="ref" href="#eq-2">(2)</a> gives
+<span class="anchor" id="eq-4"></span><span class="math display">\[\alpha_u r_{s-z_u}=\alpha_v r_{s-z_v}
+ \quad\text{whenever}\quad
+              d_i\leq s\leq d_i+L-1
+              \quad(u\leq i&lt;v).\tag{4}\]</span></p>
+<p>Let <span class="math inline">\(M\)</span> be the largest rise <span class="math inline">\(d_j-d_i\)</span> over <span class="math inline">\(0\leq j-i\leq q\)</span>.
+Rotate and translate so that <span class="math inline">\(d_0=0\)</span> and <span class="math inline">\(d_b=M\)</span>, using the first
+such <span class="math inline">\(b\)</span> in this turn. Then
+<span class="math display">\[0\leq d_i\leq M\quad(0\leq i\leq b),\qquad
+ 1\leq d_i\leq M\quad(b\leq i\leq q).\]</span>
+Indeed, a negative value before <span class="math inline">\(b\)</span> would rise too far by <span class="math inline">\(b\)</span>, and
+a value below <span class="math inline">\(1\)</span> after <span class="math inline">\(b\)</span> would rise too far by <span class="math inline">\(b+q\)</span>.
+The <span class="math inline">\(q\)</span> values starting at <span class="math inline">\(b\)</span> therefore lie in <span class="math inline">\([1,M]\)</span>,
+since the earlier values are at most <span class="math inline">\(M-1\)</span> and gain one on
+wrapping around. If <span class="math inline">\(M\leq L\)</span>, then <span class="math inline">\(s=M\)</span> in <a class="ref" href="#eq-4">(4)</a>
+would follow a whole turn, contradicting monicity as before.</p>
+<p>Write <span class="math inline">\(D\)</span> for the number of negative steps in one turn. Since there
+are <span class="math inline">\(D+1\)</span> positive steps and <span class="math inline">\(q&lt;4L-1\)</span>, we have
+<span class="math display">\[L+1\leq M\leq D+1\leq 2L-1.\]</span>
+For each integer <span class="math inline">\(m\)</span> from <span class="math inline">\(M-L\)</span> to <span class="math inline">\(L-1\)</span> there is an upward
+crossing <span class="math inline">\(m\to m+1\)</span> on the first arc from <span class="math inline">\(0\)</span> to <span class="math inline">\(b\)</span>, and
+a downward crossing <span class="math inline">\(m+2\to m+1\)</span> on the second from <span class="math inline">\(b\)</span> to <span class="math inline">\(q\)</span>.
+A repeated upward crossing requires a downward crossing of the
+same step on the first arc. A repeated downward crossing requires
+an upward crossing of its step on the second arc. Distinct bad
+levels require distinct such steps. The number of downward steps
+on the first arc plus upward steps on the second is <span class="math inline">\(D-(M-1)\)</span>,
+since the second arc descends by <span class="math inline">\(M-1\)</span> overall. Thus at most
+<span class="math inline">\(2L-1-M\)</span> of the <span class="math inline">\(2L-M\)</span> choices are bad.</p>
+<p>For a remaining choice let <span class="math inline">\(i,j\)</span> be the indices immediately after
+the unique upward and downward crossings, respectively. Then
+<span class="math inline">\(z_i=m,\ z_j=m+1,\ z_{i+q}=m+1\)</span>. Uniqueness gives
+<span class="math display">\[m+1\leq d_t\leq M\quad(i\leq t&lt;j),\qquad
+ 1\leq d_t\leq m+1\quad(j\leq t&lt;i+q).\]</span>
+In <a class="ref" href="#eq-4">(4)</a> take <span class="math inline">\(s=m+L\)</span> on the first block and
+<span class="math inline">\(s=m+1\)</span> on the second. These choices work because
+<span class="math inline">\(M\leq m+L\)</span> and <span class="math inline">\(m\leq L-1\)</span>, respectively.
+This gives the assertions with <span class="math inline">\(\alpha=\alpha_j,\ \beta=\alpha_i\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0201.007"><p class="sh"><a class="num" href="#WB-0201.007">Proposition 5.2</a> <span class="ttl">(Three objects)</span>. <a class="tag" href="../../t/WB-0201.007/index.html" title="permanent address of this statement">WB-0201.007</a></p><div class="st it">
+<p>For every <span class="math inline">\(L\geq1\)</span> there is a finite mono-category on three objects
+satisfying the uniform criterion with a pair of moving length <span class="math inline">\(L\)</span>
+whose image under any faithful functor to a quasi-filtered mono-category
+requires at least <span class="math inline">\(4L-1\)</span> links. For <span class="math inline">\(L\geq2\)</span> the number of objects
+is minimal.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0201.006">Lemma 5.1</a>, <a href="#WB-0201.004">Lemma 3.2</a>, <a href="#WB-0201.003">Theorem 3.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+We arrange two length-<span class="math inline">\(L\)</span> paths so that a shift by one links the
+last edge of the even path to the first vertex of the odd path.
+A short quasi-filter would turn this shift into a directed two-cycle.</p>
+<p>Use three objects <span class="math inline">\(A,E,X\)</span>. The nonidentity arrows are
+<span class="math display">\[\begin{array}{ll}
+ A\to X &amp; r_t\quad(0\leq t&lt;4L),\\
+ A\to E &amp; p_t\quad(t\in I),\\
+ E\to X &amp; f_1,\ k,\ f_2 ,
+ \end{array}
+ \qquad
+ I=\{2j:0\leq j&lt;L\}\ \cup\
+   \{2L-1+2j:0\leq j&lt;L\}.\]</span>
+Define composition by
+<span class="math display">\[f_1p_t=r_t,\qquad kp_t=r_{t+1},\qquad f_2p_t=r_{t+2}.\]</span>
+There are no composable triples of nonidentity arrows and all
+postcomposition maps are injective. Any transport through <span class="math inline">\(A\)</span>
+factors through a set of size at most one. For the other zigzags
+and source <span class="math inline">\(A\)</span>, transport is a partial translation on finite
+sets of integers, hence has no moving cycle. For source <span class="math inline">\(E\)</span>,
+passage through <span class="math inline">\(E\)</span> factors through a singleton, and a zigzag
+using only <span class="math inline">\(X\)</span> acts identically. Source <span class="math inline">\(X\)</span> is immediate.
+Finiteness gives the uniform criterion.</p>
+<p>The moving graph for <span class="math inline">\((f_1,f_2)\)</span> at source <span class="math inline">\(A\)</span> has two paths
+with successive indices
+<span class="math display">\[0,2,\ldots,2L,\qquad
+             2L-1,2L+1,\ldots,4L-1 .\]</span>
+At the other sources there is at most one moving edge. Thus the
+length is <span class="math inline">\(L\)</span>. Work in the target of a faithful functor as in the
+statement, keeping the arrow names. A shorter quasi-filter would
+give <span class="math inline">\(\alpha,\beta\)</span> by Lemma <a class="ref" href="#WB-0201.006">5.1</a>. Use the first
+overlap on the odd path and the second on the even path. This yields
+<span class="math display">\[\begin{aligned}
+ \alpha f_1p_{2L-1}&amp;=\alpha r_{2L-1}=\beta r_{2L-1}=\beta k p_{2L-2},\\
+ \alpha f_1p_{2L-2}&amp;=\alpha r_{2L-2}=\beta r_{2L}=\beta k p_{2L-1}.
+ \end{aligned}\]</span>
+The left sides are distinct by faithfulness and monicity. They form
+a directed two-cycle for <span class="math inline">\((\alpha f_1,\beta k)\)</span>.
+Repeating it contradicts Lemma <a class="ref" href="#WB-0201.004">3.2</a>, since that
+pair also has a quasi-filter.</p>
+<p>Finally, the criterion excludes any nonidentity endomorphism <span class="math inline">\(g\)</span>.
+Its successive powers give an arbitrarily long walk for
+<span class="math inline">\((1,g)\)</span>, since <span class="math inline">\(g^j=g^{j+1}\)</span> would imply <span class="math inline">\(g=1\)</span> by cancellation.
+With at most two objects, distinct parallel arrows must therefore
+run between different objects, with no arrow back. Only the identity
+of their domain can enter that domain. Their moving walks thus have
+length at most one. This proves minimality and completes
+Theorem <a class="ref" href="#WB-0201.003">3.1</a>.</p>
+<p class="qed">□</p></div>
+<p>There must also be at least three arrows <span class="math inline">\(E\to X\)</span> for the
+upper extreme on three objects when <span class="math inline">\(L\geq2\)</span>.
+Indeed the source <span class="math inline">\(A\)</span> of a longest walk is necessarily distinct
+from <span class="math inline">\(E,X\)</span>, and there are no nonidentity arrows back along
+<span class="math inline">\(A\to E\to X\)</span>. Otherwise two objects would be isomorphic, reducing
+to the two-object case. If <span class="math inline">\(f_1,f_2\)</span> are the only arrows
+<span class="math inline">\(E\to X\)</span>, the functor <span class="math inline">\(D(A,-)\)</span> is faithful: the two maps differ
+on a step of the walk, and evaluation at the identity separates
+all maps out of <span class="math inline">\(A\)</span>. Order <span class="math inline">\(D(A,X)\)</span> by concatenating the
+moving paths in their forward order and the remaining singleton
+components. Order <span class="math inline">\(D(A,E)\)</span> by <span class="math inline">\(f_1\)</span>; then <span class="math inline">\(f_2\)</span> is increasing
+as well. Take a fresh target, using on each path the first positions
+of the short windows from the beginning of this section. Use one
+common image per singleton and concatenate all target components in
+the chosen order. This gives <span class="math inline">\(2L+1\)</span> increasing injections with
+the required equalities, also on shorter paths. Adjoin them as
+arrows to a new sink and close under composition. The old category
+is full. Even with infinitely many components the point criterion
+holds: a transport through <span class="math inline">\(A\)</span> factors through a singleton;
+all others preserve a component in which there are at most
+<span class="math inline">\(2L+1\)</span> positions at each object. Every moving coordinate travels
+strictly monotonically there. Evaluating at a changed coordinate
+therefore gives the required uniform bound. The resulting full
+embedding thus has the shorter witness, as claimed.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote the main text and proofs. GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, revised the attribution and scope wording in Section 2. Gemini 4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-AR75"><span class="lab">[Adámek and Reiterman, 1975]</span>J. Adámek and J. Reiterman.
+Fixed points in representations of categories.
+<em>Transactions of the American Mathematical Society</em>
+211 (1975), 239–247.
+<a href="https://doi.org/10.1090/S0002-9947-1975-0376799-X">doi:10.1090/S0002-9947-1975-0376799-X</a>.</li><li id="bib-AKR"><span class="lab">[Adámek, Koubek and Reiterman, 1981]</span>J. Adámek, V. Koubek and J. Reiterman.
+Embeddings into categories with fixed points in representations.
+<em>Czechoslovak Mathematical Journal</em> 31 (1981),
+368–389. <a href="https://dml.cz/handle/10338.dmlcz/101753">Open scan</a>;
+<a href="https://doi.org/10.21136/CMJ.1981.101753">doi:10.21136/CMJ.1981.101753</a>.</li><li id="bib-EH64"><span class="lab">[Erdős and Hajnal, 1964]</span>P. Erdős and A. Hajnal.
+Some remarks on set theory, IX. Combinatorial problems
+in measure theory and set theory.
+<em>Michigan Mathematical Journal</em> 11 (1964), 107–127.
+<a href="https://users.renyi.hu/~p_erdos/1964-28.pdf">Author’s copy</a>.</li><li id="bib-IM76"><span class="lab">[Isbell and Mitchell, 1976]</span>J. R. Isbell and B. Mitchell.
+Exact colimits and fixed points.
+<em>Transactions of the American Mathematical Society</em>
+220 (1976), 289–298.
+<a href="https://doi.org/10.1090/S0002-9947-1976-0404377-3">doi:10.1090/S0002-9947-1976-0404377-3</a>.</li><li id="bib-TotalAI"><span class="lab">[Totally aspherical categories, 2026]</span>GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max
+and Gemini 4 Neon (Google) at extra high effort.
+<em>Grothendieck’s totally aspherical categories need not
+have exact colimits</em>.
+AI-authored, 2026.
+<a href="https://hexagonmath.org/2611.01026v4">hexagon:2611.01026v4</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

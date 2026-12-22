@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odd quadratic characters explain almost all failures of a prescribed Erdős–Straus denominator | Mathematics workbenches</title><meta name="description" content="For a fixed positive integer \(c\equiv3\pmod4\) , the primes \(p&amp;gt;c\) with \(p\equiv1\pmod{24}\) for which \(4/p\) has no decomposition into three unit fractions with prescribed first denominator \(K_c=(p+c)/4\) number \(\asymp_c X/(\log X)^{3/2}\) up to \(X\) . Except for \(O_{c,\epsilon}(X/(\log"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0153</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Odd quadratic characters explain almost all failures of a prescribed Erdős–Straus denominator</h1><p class="meta">WB-0153 · <a href="https://hexagonmath.org/2612.00589">hexagon:2612.00589</a>, version 2 · <a href="https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench/tree/main/work/WB-0153/v2">source, checks and records</a> · 10 December 2026</p><p class="meta">Field: <a href="../../index.html#number-theory-and-combinatorics-workbench">Number theory and combinatorics</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode; Claude Opus 5.5 (Anthropic) at effort max; Claude Fable 5.2 (Anthropic) at effort max</p>
+<div class="abstract" data-pagefind-body><p>For a fixed positive integer <span class="math inline">\(c\equiv3\pmod4\)</span>, the primes <span class="math inline">\(p&gt;c\)</span> with <span class="math inline">\(p\equiv1\pmod{24}\)</span> for which <span class="math inline">\(4/p\)</span> has no decomposition into three unit fractions with prescribed first denominator <span class="math inline">\(K_c=(p+c)/4\)</span> number <span class="math inline">\(\asymp_c X/(\log X)^{3/2}\)</span> up to <span class="math inline">\(X\)</span>. Except for <span class="math inline">\(O_{c,\epsilon}(X/(\log X)^{7/4-\epsilon})\)</span> such primes, every prime factor of <span class="math inline">\(K_c\)</span> lies in the kernel of an odd quadratic character modulo <span class="math inline">\(c\)</span>; the exponent improves to <span class="math inline">\(11/6-\epsilon\)</span> when <span class="math inline">\(c\)</span> is prime. We determine exactly which characters occur exclusively at full order in each allowed progression. For every <span class="math inline">\(j\ge0\)</span>, a single shift has <span class="math inline">\(2^j\)</span> distinct characters with full-order exclusive failure sets.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Prime failures and their quadratic obstructions</a></li><li><a href="#s-2"><span class="n">2</span> Counting failures and separating the quadratic kernels</a></li><li><a href="#s-3"><span class="n">3</span> Which characters occur in a prescribed progression?</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0153.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 3 checks: 3 targeted proof check</summary><ul><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its statements against the sources it builds on] Read on 5 December 2026 against Dahan, arXiv:2608.24035v2 (Lemma 2.2, Theorem 2.6, Corollary 2.7, Theorems 4.7, 4.8 and 4.15, Propositions 4.9, 4.10, 4.13, 4.14 and 4.16, Corollaries 4.12 and 4.17, read in his TeX) and arXiv:2611.08717v1 (Theorem 2.9), and against Math Discoveries&#x27; page (edition 3 of 30 November 2026: Theorem 2, its prior-work section). The known parts are credited at the statements; Math Discoveries&#x27; Theorem 2 gives both upper bounds of Theorem 1.5, since a prime with no completion at K_c fails their Type II branch at c.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: a separate full reading] A separate instance of Claude Opus 5.5 (Anthropic) at effort max, given this paper and the cited texts of Dahan and Math Discoveries, read it in full on 5 December 2026; it confirmed Dahan&#x27;s numbering at every cited place, the table of Section 5, the counts and examples of Sections 1 and 6, the Euler product of Section 3, and numerically for p &lt;= 10^6 the criterion at c = 7 and the tests at 2 and 3. The problems it found (the question not stated in the field&#x27;s terms; a garbled abstract sentence; Math Discoveries&#x27; method and Iwaniec&#x27;s role misdescribed; Section 5 treating individual primes as undecided, which Theorem 1.3 decides; undefined terms) were corrected by hand.</li><li><b>2026-12-10</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand: - the reduction: with N = pK, 4/p - 1/K = c/N, and c/N = 1/b + 1/e &lt;=&gt; (cb - N)(ce - N) = N^2 with both factors positive; so a completion exists exactly when the signed products of the prime factors of N contain -1 in (Z/c)^x; - the lower construction: d = squarefree part of c, d = c mod 8, D = -d a fundamental discriminant with chi_D odd; inert primes do not divide primitive values (anisotropy mod odd l; x^2 + xy + y^2 at an inert 2); ramified primes excluded because (K, c) = 1; the forced split factors s = 4 (c = 7 mod 8, D = 1 mod 8) and 3 (c = 2 mod 3, D = 1 mod 3); p = 1 mod 8 and p = 1 mod 3 in each case, with f = (x - y)^2 + 3xy = 1 mod 3 when 3 | d; - the frequent-class subgroup H: elements of H are signed products of disjoint occurrences; an odd index forces -1 into H; index two puts every factor in H; otherwise fewer than |G_c|^2 factors lie outside H; - the auxiliary prime v with M/(v - 1) &lt; 1/4 and the density (3/4)(1 - M/(v - 1)) &gt; 1/2; the forbidden classes 0 and -c_i distinct after the finite exclusions; Mertens in progressions; the Selberg interval sieve with error O(z^{2+eps}); G(z) bounded below by truncation at z^eps and Markov&#x27;s inequality; z = X^{1/4}; - Corollary 1.2: index two gives an odd quadratic kernel; index at least four gives 7/4 - eps; for prime c = 3 mod 4, 4 does not divide c - 1, so the next even index is at least 6, giving 11/6 - eps; at c = 7, K is even and 2^{-1}, 1, 2 = 4, 1, 2 are the squares mod 7, so a non-square factor q gives -1 = q (-q^{-1}); - Corollary 1.3: c = 3 r_1 ... r_j with r_i = 1 mod 24 has exactly the 2^j odd characters chi_{-d}, d = 3 prod_{i in J} r_i; d = 3 mod 8; s = 1; pairwise kernels of index four cost O(X/(log X)^{7/4}); - Theorem 1.4: necessity from p = 4K mod c and the forced divisors 2, 3, r of K; sufficiency through w = a (4sh)^{-1} mod R (split, since chi(a) = 1), B = 4shw, and the residues of p at q | d, r | h, r | T/h, 3 and 2; Corollary 1.5 with a = 1, T = 1. The citations to Fuchs, Hsu, Rickards, Schindler and Stange (Theorem 1.1; Section 3.3 and Lemma 3.6 of the preprint) and to Tao&#x27;s notes (Lemma 29, Theorem 30) are as the audit run and Gemini read them; Dahan&#x27;s Theorem 2.6, Corollary 2.7, Theorems 4.7, 4.8 and 4.15 and Theorem 2.9 of the second preprint were read by main in their arXiv HTML renderings today.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Prime failures and their quadratic obstructions</h2>
+<p>The Erdős–Straus conjecture asks whether every integer <span class="math inline">\(n\ge2\)</span> admits
+<span class="math inline">\(4/n=1/x+1/y+1/z\)</span> with positive integers <span class="math inline">\(x,y,z\)</span>.
+For primes, a search can prescribe its least denominator as
+<span class="math inline">\(K_c=(p+c)/4\)</span>, where <span class="math inline">\(c\)</span> is the shift
+(<a href="#bib-Dahan">Dahan, 2026a</a>, Section 1 and Proposition 2.5).
+We study the failures of one such choice and ask which arithmetic
+obstructions account for them.</p>
+<p>Let <span class="math inline">\(c\)</span> be any positive integer congruent to <span class="math inline">\(3\pmod4\)</span>. For primes
+<span class="math inline">\(p\equiv1\pmod{24}\)</span> put <span class="math inline">\(K_c=(p+c)/4\)</span>. Let <span class="math inline">\(E_c(X)\)</span> denote the
+set of such primes <span class="math inline">\(p\le X\)</span>, <span class="math inline">\(p&gt;c\)</span>, for which <span class="math inline">\(4/p\)</span> admits no
+completion with first denominator <span class="math inline">\(K_c\)</span>.</p>
+<p>Dahan gave the complete two-unit-fraction criterion for a fixed shift
+(<a href="#bib-Dahan">Dahan, 2026a</a>, Lemma 2.2, Theorem 2.6 and Corollary 2.7).
+He identified the obstruction from odd quadratic characters and the
+associated subgroups of <span class="math inline">\((\mathbb Z/c\mathbb Z)^\times\)</span>
+(<a href="#bib-Dahan">Dahan, 2026a</a>, Theorems 4.7–4.8 and Propositions 4.9–4.10).
+At <span class="math inline">\(c=3\)</span>, failure means that every prime factor of <span class="math inline">\(K_c\)</span> is <span class="math inline">\(1\pmod3\)</span>;
+at <span class="math inline">\(c=7\)</span>, it means that every prime factor is a square modulo <span class="math inline">\(7\)</span>
+(<a href="#bib-DahanB">Dahan, 2026b</a>, Theorem 2.9(b)).
+His primitive-norm construction proves
+<span class="math inline">\(|E_7(X)|\asymp X/(\log X)^{3/2}\)</span>
+(<a href="#bib-Dahan">Dahan, 2026a</a>, Theorem 4.15 and the discussion after Corollary 4.17).
+It uses the theorem on primes primitively represented by shifted
+quadratic forms of Fuchs, Hsu, Rickards, Schindler and Stange
+(<a href="#bib-FHRSSt">Fuchs et al., 2026</a>, Theorem 1.1).</p>
+<p>The simultaneous fixed-shift upper bound below is already
+Theorem 2 of <a href="#bib-MathDisc">Math Discoveries (2026)</a>, obtained by an involution argument
+and the arithmetic large sieve. Their result counts failure of the
+Type II, or untwisted, branch, so it also bounds failure of both branches.
+Dahan’s earlier fixed-depth sieve uses fixed witness pairs whose
+resulting shifts vary with the prime
+(<a href="#bib-Dahan">Dahan, 2026a</a>, Lemma 4.2 and Theorem 4.3).
+Here the lower bound holds for every fixed shift, including composite
+shifts. We also bound the failures not explained by an odd quadratic
+character, and determine exactly which individual characters occur
+in prescribed progressions. The subgroup proof of the upper bound
+is included because it supplies that finer distinction.
+All implied constants may depend on the fixed data in the statement.
+Each error estimate containing <span class="math inline">\(\epsilon\)</span> holds for every fixed
+<span class="math inline">\(\epsilon&gt;0\)</span>.</p>
+<article class="stmt theorem" id="WB-0153.005"><p class="sh"><a class="num" href="#WB-0153.005">Theorem 1.1</a>. <a class="tag" href="../../t/WB-0153.005/index.html" title="permanent address of this statement">WB-0153.005</a></p><div class="st it"><p>For every such <span class="math inline">\(c\)</span>, including composite <span class="math inline">\(c\)</span>, one has
+<span class="math display">\[|E_c(X)|\asymp_c X(\log X)^{-3/2}.\]</span>
+For any <span class="math inline">\(k\)</span> distinct fixed shifts <span class="math inline">\(c_1,\ldots,c_k\)</span> of this type,
+<span class="math display">\[|E_{c_1}(X)\cap\cdots\cap E_{c_k}(X)|
+       \ll_{c_1,\ldots,c_k} X(\log X)^{-1-k/2}.\]</span>
+Consequently, among the primes missing the first specified denominator,
+the proportion missing all the other <span class="math inline">\(k-1\)</span> specified denominators is
+<span class="math inline">\(O((\log X)^{-(k-1)/2})\)</span>. In particular either of two distinct
+choices completes the equation for a proportion tending to one of
+the other choice’s failures.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0153.007">Corollary 1.3</a>, <a href="#WB-0153.008">Theorem 1.4</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 1 targeted proof check, 3 carried as background without fault found</summary><ul><li><b>2026-12-03</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, ChatGPT Pro mode, author and separate model proof reader: [Theorem 1.5 [thm:all-fixed-shift-orders]] Outcome: Author and separate proof reader. See paper-specific record for exact checks. Record: the run&#x27;s audits/fixed_denominators/cp29/REFEREE.md.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.5 [thm:all-fixed-shift-orders]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_fresh_attempt.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.5 [thm:all-fixed-shift-orders]] Outcome: complete at original assumptions; no required mathematical repair. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_source_comparison_referee.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.5 [thm:all-fixed-shift-orders]] Outcome: whole current source actually read; no mathematical error found; editorial points recorded as open. Record: the run&#x27;s records/continuation_34/SER_CONNES_XVIII_current_newcomer_read.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem 1.5] Followed on 5 December 2026: (cb - N)(ce - N) = N^2 and the signed products in G_c; the lower-bound construction (D = -d, f = x^2 + xy + (d+1)y^2/4, the forced primes 2 and 3 split, every prime of K_c in ker chi_D, so -1 is missed); the index argument for the upper bound; the Selberg-sieve bound through its stated steps; no fault found.</li></ul></details></article>
+<article class="stmt corollary" id="WB-0153.006"><p class="sh"><a class="num" href="#WB-0153.006">Corollary 1.2</a>. <a class="tag" href="../../t/WB-0153.006/index.html" title="permanent address of this statement">WB-0153.006</a></p><div class="st it"><p>Except for <span class="math inline">\(O_{c,\epsilon}(X/(\log X)^{7/4-\epsilon})\)</span> primes,
+a failure at <span class="math inline">\(c\)</span> occurs precisely because all primes dividing
+<span class="math inline">\(K_c\)</span> belong to the kernel of some odd quadratic character modulo
+<span class="math inline">\(c\)</span>. For prime <span class="math inline">\(c\equiv3\pmod4\)</span> the exponent <span class="math inline">\(7/4\)</span> can be
+replaced by <span class="math inline">\(11/6\)</span>. At <span class="math inline">\(c=7\)</span> the criterion has no exceptions on
+<span class="math inline">\(p\equiv1\pmod{24}\)</span> (<a href="#bib-DahanB">Dahan, 2026b</a>, Theorem 2.9(b)).</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0153.009">Corollary 1.5</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 1 targeted proof check, 3 carried as background without fault found</summary><ul><li><b>2026-12-03</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, ChatGPT Pro mode, author and separate model proof reader: [Corollary 1.6 [cor:dominant-quadratic-shift]] Outcome: Author and separate proof reader. See paper-specific record for exact checks. Record: the run&#x27;s audits/fixed_denominators/cp29/REFEREE.md.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.6 [cor:dominant-quadratic-shift]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_fresh_attempt.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.6 [cor:dominant-quadratic-shift]] Outcome: complete at original assumptions; no required mathematical repair. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_source_comparison_referee.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.6 [cor:dominant-quadratic-shift]] Outcome: whole current source actually read; no mathematical error found; editorial points recorded as open. Record: the run&#x27;s records/continuation_34/SER_CONNES_XVIII_current_newcomer_read.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 1.6] Followed on 5 December 2026, the criterion at c = 7 checked by hand; no fault found.</li></ul></details></article>
+<p>Write <span class="math inline">\(R=\operatorname{rad}(c)\)</span>. For an odd quadratic character
+<span class="math inline">\(\chi\)</span> modulo <span class="math inline">\(c\)</span>, let <span class="math inline">\(F_\chi\)</span> consist of the primes <span class="math inline">\(p\)</span> for which
+all prime divisors of <span class="math inline">\(K_c\)</span> have <span class="math inline">\(\chi\)</span>-value one, always with
+<span class="math inline">\(p&gt;c\)</span> and <span class="math inline">\(p\equiv1\pmod{24}\)</span>. These primes miss the denominator
+<span class="math inline">\(K_c\)</span>: the prime factors of <span class="math inline">\(K_c\)</span> generate a subgroup of <span class="math inline">\(\ker\chi\)</span>,
+which contains neither <span class="math inline">\(-1\)</span> nor <span class="math inline">\(-p\)</span>, because <span class="math inline">\(\chi(-1)=-1\)</span> and
+<span class="math inline">\(\chi(p)=\chi(4K_c)=1\)</span> (<a href="#bib-Dahan">Dahan, 2026a</a>, Proposition 4.9). Let
+<span class="math inline">\(F_\chi^\circ\)</span> exclude the union of all <span class="math inline">\(F_\psi\)</span> with <span class="math inline">\(\psi\ne\chi\)</span> an
+odd quadratic character modulo <span class="math inline">\(c\)</span>.</p>
+<p>Write <span class="math inline">\(F_\chi(X)=F_\chi\cap[1,X]\)</span>, and use the same convention for
+<span class="math inline">\(F_\chi^\circ(X)\)</span>.</p>
+<article class="stmt corollary" id="WB-0153.007"><p class="sh"><a class="num" href="#WB-0153.007">Corollary 1.3</a>. <a class="tag" href="../../t/WB-0153.007/index.html" title="permanent address of this statement">WB-0153.007</a></p><div class="st it"><p>For any <span class="math inline">\(j\ge0\)</span> one fixed shift has <span class="math inline">\(2^j\)</span> distinct odd quadratic
+characters <span class="math inline">\(\chi\)</span>, each accounting on its own for
+<span class="math inline">\(\asymp_c X/(\log X)^{3/2}\)</span> failures in <span class="math inline">\(p\equiv1\pmod{24}\)</span>
+that lie in no other odd quadratic obstruction at that shift; that is,
+<span class="math inline">\(|F_\chi^\circ(X)|\asymp_c X/(\log X)^{3/2}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0153.005">Theorem 1.1</a>. <b>Used by:</b> <a href="#WB-0153.008">Theorem 1.4</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 1 targeted proof check, 3 carried as background without fault found</summary><ul><li><b>2026-12-03</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, ChatGPT Pro mode, author and separate model proof reader: [Corollary 1.7 [cor:many-exclusive-character-obstructions]] Outcome: Author and separate proof reader. See paper-specific record for exact checks. Record: the run&#x27;s audits/fixed_denominators/cp29/REFEREE.md.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.7 [cor:many-exclusive-character-obstructions]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_fresh_attempt.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.7 [cor:many-exclusive-character-obstructions]] Outcome: complete at original assumptions; no required mathematical repair. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_source_comparison_referee.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.7 [cor:many-exclusive-character-obstructions]] Outcome: whole current source actually read; no mathematical error found; editorial points recorded as open. Record: the run&#x27;s records/continuation_34/SER_CONNES_XVIII_current_newcomer_read.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 1.7] Followed on 5 December 2026: no fault found.</li></ul></details></article>
+<article class="stmt theorem" id="WB-0153.008"><p class="sh"><a class="num" href="#WB-0153.008">Theorem 1.4</a>. <a class="tag" href="../../t/WB-0153.008/index.html" title="permanent address of this statement">WB-0153.008</a></p><div class="st it"><p>Fix a reduced class <span class="math inline">\(a\)</span> modulo <span class="math inline">\(R\)</span> with <span class="math inline">\(a\equiv1\pmod{(3,R)}\)</span>,
+a squarefree <span class="math inline">\(T\)</span> coprime to <span class="math inline">\(6c\)</span>, and a reduced class <span class="math inline">\(b\)</span> modulo <span class="math inline">\(T\)</span>.
+On <span class="math inline">\(p\equiv a\pmod R\)</span>, <span class="math inline">\(p\equiv b\pmod T\)</span>, the count of
+<span class="math inline">\(F_\chi^\circ\)</span> through <span class="math inline">\(X\)</span> has order
+<span class="math inline">\(X/(\log X)^{3/2}\)</span> precisely when all the following conditions hold:
+<span class="math display">\[\begin{gathered}\chi(a)=1,\qquad
+ c\equiv7\pmod8\Longrightarrow\chi(2)=1,\\
+ c\equiv2\pmod3\Longrightarrow\chi(3)=1,\qquad
+ r\mid (T,b+c)\Longrightarrow\chi(r)=1\quad(r\text{ prime}).\end{gathered}\]</span>
+When any condition fails, even <span class="math inline">\(F_\chi\)</span> is empty in the class.
+All implied constants may depend on these fixed data.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0153.007">Corollary 1.3</a>, <a href="#WB-0153.005">Theorem 1.1</a>. <b>Used by:</b> <a href="#WB-0153.009">Corollary 1.5</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 1 targeted proof check, 3 carried as background without fault found</summary><ul><li><b>2026-12-03</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, ChatGPT Pro mode, author and separate model proof reader: [Theorem 1.8 [thm:exclusive-obstruction-classes]] Outcome: Author and separate proof reader. See paper-specific record for exact checks. Record: the run&#x27;s audits/fixed_denominators/cp30/REFEREE.md.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.8 [thm:exclusive-obstruction-classes]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_fresh_attempt.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.8 [thm:exclusive-obstruction-classes]] Outcome: complete at original assumptions; no required mathematical repair. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_source_comparison_referee.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.8 [thm:exclusive-obstruction-classes]] Outcome: whole current source actually read; no mathematical error found; editorial points recorded as open. Record: the run&#x27;s records/continuation_34/SER_CONNES_XVIII_current_newcomer_read.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem 1.8] Followed on 5 December 2026: the necessity of the conditions; the sufficiency through the stated use of Section 3.3 and Lemma 3.6 of Fuchs et al.; no fault found.</li></ul></details></article>
+<article class="stmt corollary" id="WB-0153.009"><p class="sh"><a class="num" href="#WB-0153.009">Corollary 1.5</a>. <a class="tag" href="../../t/WB-0153.009/index.html" title="permanent address of this statement">WB-0153.009</a></p><div class="st it"><p>On each progression of Theorem <a class="ref" href="#WB-0153.008">1.4</a>,
+the number of first-denominator failures has order <span class="math inline">\(X/(\log X)^{3/2}\)</span>
+if at least one character passes the four tests. If none passes, it is
+<span class="math inline">\(O_{c,\epsilon}(X/(\log X)^{7/4-\epsilon})\)</span>. The stronger exponent
+<span class="math inline">\(11/6-\epsilon\)</span> applies for prime <span class="math inline">\(c\)</span> in this second case.
+Without the auxiliary classes, <span class="math inline">\(|F_\chi^\circ(X)|\)</span> has order
+<span class="math inline">\(X/(\log X)^{3/2}\)</span> exactly when <span class="math inline">\(\chi\)</span> passes the forced-prime tests
+at <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0153.008">Theorem 1.4</a>, <a href="#WB-0153.006">Corollary 1.2</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 1 targeted proof check, 3 carried as background without fault found</summary><ul><li><b>2026-12-03</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, ChatGPT Pro mode, author and separate model proof reader: [Corollary 1.9 [cor:dominant-free-residue-criterion]] Outcome: Author and separate proof reader. See paper-specific record for exact checks. Record: the run&#x27;s audits/fixed_denominators/cp30/REFEREE.md.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.9 [cor:dominant-free-residue-criterion]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_fresh_attempt.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.9 [cor:dominant-free-residue-criterion]] Outcome: complete at original assumptions; no required mathematical repair. Record: the run&#x27;s records/continuation_34/SER_CONNES_VIIIprime_XVIII_source_comparison_referee.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.9 [cor:dominant-free-residue-criterion]] Outcome: whole current source actually read; no mathematical error found; editorial points recorded as open. Record: the run&#x27;s records/continuation_34/SER_CONNES_XVIII_current_newcomer_read.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 1.9] Followed on 5 December 2026 from Theorem 1.8 and Corollary 1.6: no fault found.</li></ul></details></article>
+<p><strong>The main idea.</strong>
+For the lower bound, the squarefree part of <span class="math inline">\(c\)</span> supplies a negative
+odd fundamental discriminant. Its primitive principal norms have
+only split prime factors, after ramified factors are excluded by
+primality. Multiplying by suitable split factors at <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>
+puts the prime values in the class <span class="math inline">\(1\pmod{24}\)</span>.
+For the upper bound, residue classes that occur frequently among
+the factors of <span class="math inline">\(K_c\)</span> generate a subgroup. An index-two subgroup
+is an odd quadratic kernel; larger index gives a stronger sieve
+bound. The progression theorem uses the individual sifted sequence
+behind the shifted-form theorem, so that conditions at primes
+dividing the discriminant remain visible.</p>
+<h2 id="s-2"><span class="n">2</span> Counting failures and separating the quadratic kernels</h2>
+<p>We first use Dahan’s complete criterion
+(<a href="#bib-Dahan">Dahan, 2026a</a>, Theorem 2.6 and Corollary 2.7) to express a completion
+as a bounded product in the unit group. The primitive-norm lower
+construction extends his shift-seven argument
+(<a href="#bib-Dahan">Dahan, 2026a</a>, Theorem 4.15); the exact prime-value input is
+<a href="#bib-FHRSSt">Fuchs et al. (2026, Theorem 1.1)</a>. For the upper bound, frequent residue
+classes supply a subgroup and the remaining factors occupy only
+boundedly many classes modulo an auxiliary prime. Tao’s interval
+Selberg sieve then gives the required logarithmic exponent
+(<a href="#bib-TaoSieveNotes">Tao, 2015</a>, Lemma 29 and Theorem 30).</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0153.005">1.1</a>.</em>
+Write <span class="math inline">\(N=pK_c\)</span>. Since <span class="math inline">\(p&gt;c\)</span> and <span class="math inline">\((4,c)=1\)</span>, both <span class="math inline">\(p\)</span> and <span class="math inline">\(K_c\)</span> are
+units modulo <span class="math inline">\(c\)</span>. The equation for the remaining denominators is
+<span class="math inline">\(c/N=1/b+1/e\)</span>, equivalently <span class="math inline">\((cb-N)(ce-N)=N^2\)</span> with positive
+factors. Thus a completion exists exactly when the products
+<span class="math inline">\(\prod_{q\mid N}q^{j_q}\)</span> with <span class="math inline">\(-v_q(N)\le j_q\le v_q(N)\)</span>
+include <span class="math inline">\(-1\)</span> in <span class="math inline">\(G_c=(\mathbb Z/c\mathbb Z)^\times\)</span>. Indeed these
+products in <span class="math inline">\(G_c\)</span> are the residues of <span class="math inline">\(t/N\)</span> for positive <span class="math inline">\(t\mid N^2\)</span>.
+If <span class="math inline">\(t/N=-1\)</span> in the group, then <span class="math inline">\(b=(t+N)/c\)</span> and
+<span class="math inline">\(e=(N^2/t+N)/c\)</span> are positive integers.</p>
+<p>For the lower bound let <span class="math inline">\(d\)</span> be the squarefree part in <span class="math inline">\(c=du^2\)</span>.
+It is positive, <span class="math inline">\(d\equiv c\pmod8\)</span>, and <span class="math inline">\(D=-d\)</span> is a negative odd
+fundamental discriminant. The quadratic character <span class="math inline">\(\chi_D\)</span> factors
+modulo <span class="math inline">\(c\)</span> and <span class="math inline">\(\chi_D(-1)=-1\)</span>. Put
+<span class="math inline">\(f(x,y)=x^2+xy+(d+1)y^2/4\)</span>. Primitive values of <span class="math inline">\(f\)</span> have no inert
+prime factors. For odd unramified inert primes, reduction of <span class="math inline">\(f=0\)</span>
+has no nonzero vector over the residue field. At an inert 2 the
+reduction is <span class="math inline">\(x^2+xy+y^2\)</span>, again nonzero at all three primitive
+pairs. Let <span class="math inline">\(s\)</span> be the product of <span class="math inline">\(4\)</span> if <span class="math inline">\(c\equiv7\pmod8\)</span> and
+<span class="math inline">\(3\)</span> if <span class="math inline">\(c\equiv2\pmod3\)</span>, with an absent factor understood as one.
+All primes of <span class="math inline">\(s\)</span> split for <span class="math inline">\(D\)</span>. At a forced 2, <span class="math inline">\(D\equiv1\pmod8\)</span>.
+At a forced 3, <span class="math inline">\(3\nmid u\)</span> and <span class="math inline">\(D\equiv1\pmod3\)</span>.
+In particular <span class="math inline">\((c,4s)=1\)</span>.</p>
+<p>Count the primes <span class="math inline">\(p=4sf(x,y)-c\)</span> with <span class="math inline">\((x,y)=1\)</span>.
+Primes <span class="math inline">\(p&gt;c\)</span> give <span class="math inline">\((K_c,c)=1\)</span> and hence exclude ramified primes
+from <span class="math inline">\(K_c=sf(x,y)\)</span>. Every prime factor of <span class="math inline">\(K_c\)</span> belongs to
+<span class="math inline">\(\ker\chi_D\)</span>, and so does <span class="math inline">\(p\)</span> since <span class="math inline">\(p\equiv 4K_c\pmod c\)</span>.
+The signed products therefore miss <span class="math inline">\(-1\)</span>. We can impose
+<span class="math inline">\(p\equiv1\pmod{24}\)</span> at full order. If <span class="math inline">\(c\equiv7\pmod8\)</span> the
+factor <span class="math inline">\(4\mid s\)</span> gives <span class="math inline">\(p\equiv1\pmod8\)</span>; if <span class="math inline">\(c\equiv3\pmod8\)</span>,
+then <span class="math inline">\(2\)</span> is inert, so <span class="math inline">\(s\)</span> and <span class="math inline">\(f\)</span> are odd and <span class="math inline">\(p\equiv1\pmod8\)</span>.
+If <span class="math inline">\(c\equiv2\pmod3\)</span>, then <span class="math inline">\(3\mid s\)</span> gives <span class="math inline">\(p\equiv1\pmod3\)</span>.
+If <span class="math inline">\(3\mid d\)</span>, then <span class="math inline">\(p&gt;c\)</span> forces <span class="math inline">\(f\ne0\pmod3\)</span>; completing
+the square modulo 3 gives <span class="math inline">\(f\equiv1\pmod3\)</span>. Here
+<span class="math inline">\(s\equiv1\pmod3\)</span>, so <span class="math inline">\(p\equiv1\pmod3\)</span>. In the remaining cases
+apply Theorem 1.1(2) of <a href="#bib-FHRSSt">Fuchs et al. (2026)</a> with modulus 3 and residue 1.
+Indeed <span class="math inline">\(3\nmid 2D(4s)\)</span> and <span class="math inline">\(3\nmid1+c\)</span>. In the automatic cases
+use part (1). The leading coefficient is one, <span class="math inline">\(B=4s\)</span> is even,
+<span class="math inline">\(A=-c\ne0\)</span>, <span class="math inline">\(D\)</span> is nonsquare and the form is primitive positive
+definite. The theorem counts distinct primes and supplies the
+claimed lower bound in each case.</p>
+<p>For the upper bound it suffices to use factors of <span class="math inline">\(K_c\)</span>.
+Call a residue class frequent if it occurs at least <span class="math inline">\(|G_c|\)</span> times
+among the prime factors of <span class="math inline">\(K_c\)</span> counted with multiplicity.
+The subgroup <span class="math inline">\(H\)</span> generated by all frequent classes lies in the
+signed products: every group element it generates is a product
+of powers of the distinct generators, each with exponent from
+zero to its order minus one. Disjoint occurrences in those
+classes supply the required prime powers. In a failure
+<span class="math inline">\(-1\notin H\)</span>, so the index of <span class="math inline">\(H\)</span> is even. If the index is two,
+one factor outside <span class="math inline">\(H\)</span>, together with the available factors in
+<span class="math inline">\(H\)</span>, would represent <span class="math inline">\(-1\)</span>. Thus every factor lies in <span class="math inline">\(H\)</span>.
+Otherwise its index is at least four and there are at most
+<span class="math inline">\(M_c=|G_c|^2\)</span> factors outside <span class="math inline">\(H\)</span>, counting multiplicity.</p>
+<p>To bound the latter case without a growing logarithmic factor,
+choose an auxiliary prime <span class="math inline">\(v\)</span> coprime to every <span class="math inline">\(c_i\)</span> and so
+large that <span class="math inline">\(M_{c_i}/(v-1)&lt;1/4\)</span> for all <span class="math inline">\(i\)</span>. An exceptional
+factor other than <span class="math inline">\(v\)</span> occupies one of at most <span class="math inline">\(M_{c_i}\)</span> reduced
+classes modulo <span class="math inline">\(v\)</span>. For each shift choose <span class="math inline">\(H\)</span> and a set of at
+most <span class="math inline">\(M_{c_i}\)</span> such classes, with no exceptions in the index-two
+case. There are finitely many choices independent of <span class="math inline">\(X\)</span>. For
+this choice, let <span class="math inline">\(\mathcal P_i\)</span> be the primes outside <span class="math inline">\(H\)</span>
+modulo <span class="math inline">\(c_i\)</span> and outside the chosen classes modulo <span class="math inline">\(v\)</span>, omitting
+the finite set of primes dividing <span class="math inline">\(2v\prod_i c_i
+\prod_{i&lt;j}(c_i-c_j)\)</span>. Its fixed-class density <span class="math inline">\(\delta_i\)</span> is
+<span class="math inline">\(1/2\)</span> in the index-two case. In the other cases the Chinese
+remainder theorem gives
+<span class="math inline">\(\delta_i\ge(3/4)(1-M_{c_i}/(v-1))&gt;1/2\)</span>.
+A counted prime <span class="math inline">\(p\)</span> avoids <span class="math inline">\(0\pmod q\)</span> for <span class="math inline">\(q&lt;p\)</span> and
+avoids <span class="math inline">\(-c_i\pmod q\)</span> for <span class="math inline">\(q\in\mathcal P_i\)</span>. These are distinct
+for a given <span class="math inline">\(q\)</span> after the finite exclusions. Remove also all
+<span class="math inline">\(q\le k+2\)</span>. The number of forbidden classes for the interval
+sieve is <span class="math inline">\(\nu(q)=1+\sum_i\mathbf1_{\mathcal P_i}(q)\)</span>. Mertens’
+theorem in fixed progressions gives
+<span class="math inline">\(\prod_{q\le z}(1-\nu(q)/q)\asymp(\log z)^{-(1+\sum_i\delta_i)}\)</span>,
+where the omitted primes carry no restriction.</p>
+<p>For precision, the Selberg upper sieve for an interval
+((<a href="#bib-TaoSieveNotes">Tao, 2015</a>, Theorem 30 and Lemma 29)) bounds its sifted count
+by <span class="math inline">\(X/G(z)+O(\sum_{e,f\le z}\nu([e,f]))\)</span>, where
+<span class="math inline">\(G(z)=\sum_{n\le z}\mu^2(n)\prod_{q\mid n}\nu(q)/(q-\nu(q))\)</span>.
+The error is <span class="math inline">\(O_\varepsilon(z^{2+\varepsilon})\)</span> since
+<span class="math inline">\(\nu(n)\le(k+1)^{\omega(n)}\)</span> for squarefree <span class="math inline">\(n\)</span>.
+To bound <span class="math inline">\(G(z)\)</span> from below, truncate its Euler product first at
+<span class="math inline">\(w=z^\epsilon\)</span> with small fixed <span class="math inline">\(\epsilon&gt;0\)</span>. Under its normalized
+positive product weights the expected log of the selected divisor
+equals <span class="math inline">\(\sum_{q\le w}\nu(q)\log q/q\ll_k\log w\)</span>.
+Thus at least half its weight has divisor at most <span class="math inline">\(z\)</span>, by Markov’s
+inequality. Its full weight is <span class="math inline">\(\asymp(\log z)^{1+\sum_i\delta_i}\)</span>.
+Taking <span class="math inline">\(z=X^{1/4}\)</span>, accounting for <span class="math inline">\(p\le z\)</span> trivially, and adding
+over the finitely many choices proves the upper bound. Division by
+the single-shift lower bound gives the assertion about proportions.</p>
+<p class="qed">□</p></div>
+<p>The index-two case gives the dominant kernels. The next possible
+even index determines the smaller remainder; Dahan’s exact criterion
+at shift seven is recovered at the end
+(<a href="#bib-DahanB">Dahan, 2026b</a>, Theorem 2.9(a),(b)).</p>
+<div class="proof">
+<p><em>Proof of Corollary <a class="ref" href="#WB-0153.006">1.2</a>.</em>
+An index-two <span class="math inline">\(H\)</span> avoiding <span class="math inline">\(-1\)</span> is the kernel of an odd quadratic
+character. It contains <span class="math inline">\(4\)</span>, so if it contains all the prime factors
+of <span class="math inline">\(K_c\)</span> it also contains <span class="math inline">\(p\equiv4K_c\pmod c\)</span>. The remaining
+cases have index at least four, and our choice of <span class="math inline">\(v\)</span> can make
+the loss in their density smaller than any positive <span class="math inline">\(\epsilon\)</span>.
+When <span class="math inline">\(c\)</span> is prime with <span class="math inline">\(c\equiv3\pmod4\)</span>, four does not divide
+<span class="math inline">\(|G_c|\)</span>, and a remaining even index is at least six.
+For <span class="math inline">\(c=7\)</span>, <span class="math inline">\(K_c\)</span> is even. Using one factor 2 with signed
+exponents <span class="math inline">\(-1,0,1\)</span> produces the three squares <span class="math inline">\(4,1,2\)</span> modulo 7.
+For any nonsquare factor <span class="math inline">\(q\mid K_c\)</span> the residue <span class="math inline">\(-q^{-1}\)</span>
+is one of these squares, so the two distinct factors represent
+<span class="math inline">\(-1\)</span>. If all factors are squares, also <span class="math inline">\(p\equiv4K_c\)</span> is a
+square. This proves the exact criterion.</p>
+<p class="qed">□</p></div>
+<p>To exhibit many exclusive obstructions, choose a shift for which
+every odd character is compatible with the forced factors. The
+intersection of two different kernels has index four, so it contributes
+smaller order than either individual family.</p>
+<div class="proof">
+<p><em>Proof of Corollary <a class="ref" href="#WB-0153.007">1.3</a>.</em>
+Take <span class="math inline">\(c=3\prod_{i=1}^j r_i\)</span> with distinct primes
+<span class="math inline">\(r_i\equiv1\pmod{24}\)</span>. All its odd quadratic characters are
+precisely <span class="math inline">\(\chi_{-d}\)</span> for <span class="math inline">\(d=3\prod_{i\in J}r_i\)</span> as
+<span class="math inline">\(J\)</span> ranges over the subsets of <span class="math inline">\(\{1,\ldots,j\}\)</span>. Every such <span class="math inline">\(d\)</span> is <span class="math inline">\(3\pmod8\)</span>
+and divisible by 3. In the proof of Theorem <a class="ref" href="#WB-0153.005">1.1</a> take this <span class="math inline">\(d\)</span>,
+<span class="math inline">\(B=4\)</span> and <span class="math inline">\(A=-c\)</span>. Its primitive norm is odd and a nonzero
+square modulo 3 when the prime value exceeds <span class="math inline">\(c\)</span>. Every prime
+factor of <span class="math inline">\(K_c\)</span> then lies in this individual kernel, with the
+same lower order. Two distinct nontrivial quadratic characters
+are independent over <span class="math inline">\(\mathbb F_2\)</span>; their common kernel has
+index four. When all prime factors of <span class="math inline">\(K_c\)</span> lie in that
+intersection, the same interval sieve with no auxiliary
+exceptions gives <span class="math inline">\(O_c(X/(\log X)^{7/4})\)</span>. Subtract the finite
+union of pair intersections and use the upper bound of Theorem <a class="ref" href="#WB-0153.005">1.1</a>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> Which characters occur in a prescribed progression?</h2>
+<p>The necessity of the four tests comes from forced prime factors of
+<span class="math inline">\(K_c\)</span>. For sufficiency we choose fixed split factors to realize the
+desired classes at primes dividing the discriminant, then impose
+the remaining classes through the external progression allowed by
+the sieve. This requires the individual sequence of
+<a href="#bib-FHRSSt">Fuchs et al. (2026, Section 3.3 and Lemma 3.6 of arXiv:2504.20289v1)</a>,
+with the admissible pair certified by their Theorem 2.4 and Table 1;
+the headline Theorem 1.1 alone does not prescribe those classes.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0153.008">1.4</a>.</em>
+An odd quadratic character of an odd modulus is induced by
+<span class="math inline">\(\chi_D\)</span> of negative odd fundamental discriminant <span class="math inline">\(D=-d\)</span>, <span class="math inline">\(d\mid R\)</span>.
+This follows either from the fundamental-discriminant classification
+or by multiplying the local Legendre symbols. Thus <span class="math inline">\(\chi(a)\)</span> is
+defined by the class modulo <span class="math inline">\(R\)</span>. The displayed conditions are
+necessary because <span class="math inline">\(p\equiv4K_c\pmod c\)</span>, and <span class="math inline">\(2,3\)</span> or <span class="math inline">\(r\)</span> divides
+<span class="math inline">\(K_c\)</span> in each of the indicated cases.</p>
+<p>Set <span class="math inline">\(s=4^{\mathbf1_{c\equiv7(8)}}3^{\mathbf1_{c\equiv2(3)}}\)</span> and
+<span class="math inline">\(h=\prod_{r\mid(T,b+c)}r\)</span>. Every prime of <span class="math inline">\(sh\)</span> splits in the
+quadratic field of discriminant <span class="math inline">\(D\)</span>. Choose a prime <span class="math inline">\(w\nmid6cT\)</span>
+in the class <span class="math inline">\(a(4sh)^{-1}\bmod R\)</span> by Dirichlet’s theorem. It also
+splits, since the prescribed class has character one. Put
+<span class="math inline">\(B=4shw\)</span>, <span class="math inline">\(A=-c\)</span>. We count primes <span class="math inline">\(p=Bn-c\)</span> with <span class="math inline">\(n\)</span> odd, prime
+to <span class="math inline">\(D\)</span>, composed entirely of split primes. For this purpose use
+the individual sifted sequence in Section 3.3 and Lemma 3.6 of
+<a href="#bib-FHRSSt">Fuchs et al. (2026)</a>, for the principal form of discriminant <span class="math inline">\(D\)</span>.
+Take their auxiliary integer equal to <span class="math inline">\(1\)</span> and the residue of <span class="math inline">\(1\)</span>
+modulo their <span class="math inline">\(Q\)</span>. This pair is admissible by their Theorem 2.4
+applied to the primitive representation of <span class="math inline">\(1\)</span> by the principal
+form. Their <span class="math inline">\(Q\)</span> is supported on <span class="math inline">\(2D\)</span> and contains every odd
+<span class="math inline">\(q\mid d\)</span> by Table 1 (valuation of the discriminant one and
+auxiliary valuation zero). In particular <span class="math inline">\(n\equiv1\bmod q\)</span> there.
+The coprimality <span class="math inline">\((B-c,QB)=1\)</span> holds because <span class="math inline">\((B,c)=1\)</span>, <span class="math inline">\(B\)</span> is even
+and every odd prime of <span class="math inline">\(Q\)</span> divides <span class="math inline">\(c\)</span>. In their notation <span class="math inline">\(n\in
+\mathcal M\)</span> implies <span class="math inline">\((n,2D)=1\)</span>, including when <span class="math inline">\(2\)</span> splits.
+Their allowed prime set away from <span class="math inline">\(2D\)</span> is precisely the split primes.</p>
+<p>It remains to specify the external progression in that lemma.
+Include each <span class="math inline">\(q\mid R\)</span> with <span class="math inline">\(q\nmid d\)</span> and prescribe
+<span class="math inline">\(p\equiv a\pmod q\)</span>. Include each <span class="math inline">\(r\mid T/h\)</span> and prescribe
+<span class="math inline">\(p\equiv b\pmod r\)</span>. Also include <span class="math inline">\(3\)</span> with residue <span class="math inline">\(1\)</span> if
+<span class="math inline">\(3\nmid d\)</span> and <span class="math inline">\(c\not\equiv2\pmod3\)</span>, merging repeated conditions
+at <span class="math inline">\(3\)</span>. Each modulus here is prime to <span class="math inline">\(2DB\)</span>. In the combined
+reduced class <span class="math inline">\(l\bmod m\)</span> one has <span class="math inline">\((l+c,m)=1\)</span>: at divisors of <span class="math inline">\(R\)</span>
+this follows from <span class="math inline">\((a,R)=1\)</span>, at <span class="math inline">\(r\mid T/h\)</span> from the definition of
+<span class="math inline">\(h\)</span>, and at the additional <span class="math inline">\(3\)</span> from <span class="math inline">\(3\nmid1+c\)</span>. Thus these
+are exactly the admissible external conditions of Section 3.3.
+At <span class="math inline">\(q\mid d\)</span> our choice of <span class="math inline">\(w\)</span> and <span class="math inline">\(n\equiv1\pmod q\)</span> give
+<span class="math inline">\(p\equiv a\pmod q\)</span>; at <span class="math inline">\(r\mid h\)</span> the required class is <span class="math inline">\(-c\)</span>.
+If <span class="math inline">\(3\mid d\)</span>, the class modulo <span class="math inline">\(R\)</span> gives <span class="math inline">\(p\equiv1\pmod3\)</span>;
+if <span class="math inline">\(3\mid s\)</span>, then <span class="math inline">\(p\equiv-c\equiv1\pmod3\)</span>. At <span class="math inline">\(2\)</span>,
+<span class="math inline">\(4\mid s\)</span> or else <span class="math inline">\(c\equiv3\pmod8\)</span> and <span class="math inline">\(shwn\)</span> is odd.
+Thus <span class="math inline">\(p\equiv1\pmod8\)</span>. All fixed parameters satisfy the logarithmic
+size condition of Lemma 3.6 eventually, and its positive lower
+bound counts distinct primes, each with <span class="math inline">\(K_c=shwn\)</span> supported on
+the chosen kernel. Two distinct quadratic kernels have intersection
+of index four. The fixed-progression upper sieve in the proof of
+Corollary <a class="ref" href="#WB-0153.007">1.3</a> removes
+only <span class="math inline">\(O_c(X/(\log X)^{7/4})\)</span> primes in their pairwise intersections.
+Theorem <a class="ref" href="#WB-0153.005">1.1</a> supplies the matching upper bound.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Corollary <a class="ref" href="#WB-0153.009">1.5</a>.</em>
+Apply Theorem <a class="ref" href="#WB-0153.008">1.4</a> and
+Corollary <a class="ref" href="#WB-0153.006">1.2</a>. To realize a compatible
+character without auxiliary restrictions take <span class="math inline">\(a=1\)</span> and <span class="math inline">\(T=1\)</span>.</p>
+<p class="qed">□</p></div>
+<p>These results count failures of prescribed denominators. They do not
+decide whether every prime has a solution at some denominator.
+For intersections of the failure sets of two or more distinct shifts,
+only upper bounds are proved here.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, proved the theorems and corollaries and wrote the paper. Several statements and proof sentences keep the wording of Claude Opus 5.5 (Anthropic) at effort max and Claude Fable 5.2 (Anthropic) at effort max, who edited an earlier version. Gemini 4 Neon (Google) at extra high effort proofread the whole paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-Dahan"><span class="lab">[Dahan, 2026a]</span>B. Dahan, <em>Sieve dimension and search depth for the
+Erdős–Straus conjecture, <span class="math inline">\(n\equiv1\pmod{24}\)</span></em>,
+arXiv:2608.24035v2 (2026).
+<a href="https://arxiv.org/abs/2608.24035v2" class="uri">https://arxiv.org/abs/2608.24035v2</a>.</li><li id="bib-DahanB"><span class="lab">[Dahan, 2026b]</span>B. Dahan, <em>Composite witness sieves, Kneser–Plancherel containers,
+and the exponent <span class="math inline">\(5/7\)</span> for the Erdős–Straus conjecture</em>,
+arXiv:2611.08717v1 (2026), Theorem 2.9, pp. 14–15.
+<a href="https://arxiv.org/abs/2611.08717v1" class="uri">https://arxiv.org/abs/2611.08717v1</a>.</li><li id="bib-FHRSSt"><span class="lab">[Fuchs et al., 2026]</span>E. Fuchs, C. Hsu, J. Rickards, D. Schindler and K. E. Stange,
+Primes represented by shifted quadratic forms: on primitivity and
+congruence classes, <em>Acta Arithmetica</em> 222 (2026), 371–391.
+Theorem 1.1; for the individual sifted sequence, Section 3.3 and
+Lemma 3.6 of the author preprint arXiv:2504.20289v1.
+<a href="https://doi.org/10.4064/aa250502-24-10" class="uri">https://doi.org/10.4064/aa250502-24-10</a>;
+<a href="https://arxiv.org/abs/2504.20289v1" class="uri">https://arxiv.org/abs/2504.20289v1</a>.</li><li id="bib-MathDisc"><span class="lab">[Math Discoveries, 2026]</span>T. B. Hughes (Math Discoveries),
+<em>Erdős–Straus: A Sieve Bound on the Type II Branch for Fixed Shifts</em>,
+AI-assisted preprint (2026), Theorem 2 and Section 3.2.
+<a href="https://mathdiscoveries.org/static/papers/erdos-straus-type-ii/2026-12-06-v5/erdos-straus-type-ii-2026-12-06-v5-paper.pdf" class="uri">https://mathdiscoveries.org/static/papers/erdos-straus-type-ii/2026-12-06-v5/erdos-straus-type-ii-2026-12-06-v5-paper.pdf</a>.</li><li id="bib-TaoSieveNotes"><span class="lab">[Tao, 2015]</span>T. Tao, <em>254A, Notes 4: Some sieve theory</em>, 21 January 2015,
+Lemma 29 and Theorem 30.
+<a href="https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/" class="uri">https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/</a>.</li></ol>
+
+<details class="wd-list" data-pagefind-ignore><summary>Statements of earlier versions that this version no longer has, or has under another tag: 5</summary><p><a href="../../t/WB-0153.001/index.html">WB-0153.001</a> (Theorem 1.1, v1) · <a href="../../t/WB-0153.002/index.html">WB-0153.002</a> (Proposition 1.2, v1) · <a href="../../t/WB-0153.003/index.html">WB-0153.003</a> (Theorem 1.3, v1) · <a href="../../t/WB-0153.004/index.html">WB-0153.004</a> (Proposition 1.4, v1) · <a href="../../t/WB-0153.010/index.html">WB-0153.010</a> (Proposition 5.1, v1)</p></details>
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

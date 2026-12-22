@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arithmetic classes exhaust the spherical and elliptic Lie normalizer quotients through degrees six and twelve | Mathematics workbenches</title><meta name="description" content="Arithmetic classes exhaust the spherical point-pushing normalizer quotient through degree six and the full geometric elliptic normalizer quotient through ordinary derivation degree twelve. The spherical quotient has one dimension in degrees three and five; the elliptic quotient has one dimension in "><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Z": "\\mathbb Z", "Q": "\\mathbb Q", "gp": "\\mathfrak p", "gs": "\\mathfrak s", "gell": "\\mathfrak e", "gu": "\\mathfrak u", "grt": "\\mathfrak{grt}_1", "Der": "\\operatorname{Der}", "ad": "\\operatorname{ad}", "SL": "\\operatorname{SL}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0194</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Arithmetic classes exhaust the spherical and elliptic Lie normalizer quotients through degrees six and twelve</h1><p class="meta">WB-0194 · <a href="https://hexagonmath.org/2612.01497">hexagon:2612.01497</a> · <a href="https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench/tree/main/work/WB-0194/v1">source, checks and records</a> · 10 December 2026</p><p class="meta">Field: <a href="../../index.html#k-theory-and-galois-groups-workbench">K-theory and Galois groups</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode</p>
+<div class="abstract" data-pagefind-body><p>Arithmetic classes exhaust the spherical point-pushing normalizer quotient
+through degree six and the full geometric elliptic normalizer quotient
+through ordinary derivation degree twelve. The spherical quotient has one
+dimension in degrees three and five; the elliptic quotient has one dimension
+in degrees six and ten. Every other piece in the respective ranges is zero.
+The arithmetic comparison identifies both with the corresponding truncation
+of Drinfeld’s Grothendieck–Teichmüller Lie algebra, with degrees doubled
+on the elliptic side. The spherical construction follows Ihara’s special
+outer derivations, and Brown’s faithful mixed-Tate action supplies its
+nonzero arithmetic classes. Hain–Matsumoto identify the geometric elliptic
+image, while their arithmetic action and the homogeneous representatives
+of Dorigoni, Doroudiani, Drewitt, Hidding, Kleinschmidt, Schlotterer,
+Schneps and Verbeek supply the elliptic lower bounds. We prove the matching
+upper bounds by exact rational matrices; a rank-two obstruction in degree
+fourteen removes two of the three degree-ten invariant candidates.
+We also determine the minimal generators of the spherical filling kernel
+as an ambient Lie ideal through degree six: their dimensions are
+<span class="math inline">\(2,0,3,0,13,0\)</span>.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Finite normalizer exhaustion</a></li><li><a href="#s-2"><span class="n">2</span> Conventions and elementary Lie facts</a></li><li><a href="#s-3"><span class="n">3</span> Spherical filling and the point-pushing normalizer</a></li><li><a href="#s-4"><span class="n">4</span> The elliptic geometric image and its normalizer</a></li><li><a href="#s-5"><span class="n">5</span> Limits of the finite classification</a></li><li><a href="#s-A"><span class="n">A</span> Exact finite certificates and verification</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0194.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-11</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand: Lemma 2.1 (left-normed spanning; least-word argument and primitivity for the centralizer of a primitive generator in characteristic zero); Proposition 3.1 (dim s_{r,1} = (r+1)(r-2)/2 and dim s_{r,n} = r l_n(r) - l_{n+1}(r); every entry of the s_3, s_2, k, p, ker T table from l_n(3) = 3,3,8,18,48,116,312 and l_n(2); the S_3 table consistent with dim s_{2,n} for n = 3..12); Proposition 3.2 (the splitting, the based filling map, T(u) = -ad y, T(v) = -ad z, zero centre, the degree-one relation u + v + w = ad(x+y+z)); Corollary 3.3 (E(x) + E(y) = 0 by Jacobi, the coefficient one at xxyyz); Proposition 3.4 (the normalizer and ideal rows from the stated ranks); Proposition 3.5 (the semidirect product for t_4, rho(t_12) = -u and rho(t_13) = -v, the normalizing chord derivation and the filling-injectivity argument; Drinfeld&#x27;s coherence and Brown&#x27;s classes as quoted); Proposition 4.1 (the kernel of (A,B) -&gt; [A,b] + [a,B], the centralizer Q omega by least words and primitivity, every entry of the e_n row from l_n(2)); Proposition 4.2 (the u_n row against the weight table; u_14 = 109 consistent with one Sym^10 of Pollack-type relations among 120 bracket dimensions); Theorem 4.3 (the invariant bound, the decompositions of e_6, e_10, u_6, u_10, the parity argument, the lower bounds as quoted from Hain-Matsumoto and Dorigoni et al.); the degree-ten certificate (R to M = [[-1,8,55],[0,15,73]], minor -15, kernel (241,-73,15)). The ranks of the large matrices rest on the program: main reran it on 11 Dec (04:18-04:19 UTC, PASS in 61 s, output identical to output.json).</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Finite normalizer exhaustion</h2>
+<p>The arithmetic classes in degrees three and five account for every
+spherical point-pushing normalizer class through degree six. Their elliptic
+counterparts account for every class normalizing the full geometric relative
+Lie algebra through ordinary degree twelve. The word “full” in the latter
+statement includes the degree-zero <span class="math inline">\(\mathfrak{sl}_2\)</span>-action and every
+positive geometric generator.</p>
+<p>More precisely, let <span class="math inline">\(\gs_3\)</span> be the positive special outer derivation
+algebra of the free Lie algebra on <span class="math inline">\(x,y,z\)</span>, with fourth peripheral
+direction <span class="math inline">\(-x-y-z\)</span>. Let <span class="math inline">\(\gp\)</span> be the free point-pushing subalgebra
+generated by
+<span class="math display">\[u=([y,x],[x,y],0),\qquad v=([z,x],0,[x,z]).\]</span>
+Proposition <a class="ref" href="#WB-0194.006">3.5</a> identifies
+<span class="math inline">\(N_{\gs_3}(\gp)/\gp\)</span> with <span class="math inline">\(\grt\)</span> through degree six.
+For the free Lie algebra on <span class="math inline">\(a,b\)</span>, let <span class="math inline">\(\gell\)</span> be its positive outer
+boundary derivation algebra, and let
+<span class="math inline">\(\mathfrak g=\mathfrak{sl}_2\ltimes\gu\)</span> be the full geometric relative
+image. Theorem <a class="ref" href="#WB-0194.009">4.3</a> determines
+<span class="math inline">\(N^+_{\gell}(\mathfrak g)/\gu\)</span> through degree twelve and identifies it
+with the same arithmetic truncation, after doubling degrees.</p>
+<p>The decisive elliptic step is an upper bound. Degree-zero symmetry leaves
+three invariant candidates in degree ten. Their brackets with
+<span class="math inline">\(\epsilon_4\)</span>, reduced modulo the geometric degree-fourteen space, have
+rank two. The explicit matrix in
+Appendix <a class="ref" href="#s-A">A</a> exhibits that obstruction.
+The known arithmetic class supplies the remaining line and normalizes
+every geometric degree. On the spherical side, testing brackets with the
+two free point-pushing generators gives the complete normalizer condition.</p>
+<p>Filling <span class="math inline">\(x\)</span> defines an ideal
+<span class="math inline">\(\mathfrak k=\ker(\gs_3\to\gs_2)\)</span>.
+Proposition <a class="ref" href="#WB-0194.005">3.4</a> also gives
+<span class="math display">\[\dim\bigl(\mathfrak k/[\gs_{3,+},\mathfrak k]\bigr)_n
+ =2,0,3,0,13,0\qquad(1\le n\le6).\]</span>
+Thus the two point-pushing directions and the first three additional
+generators do not generate this ambient ideal: thirteen more generators
+are needed in degree five. We give a short explicit witness that point
+pushing itself is not an ideal.</p>
+<h3 id="s-inputs-and-nearby-characterizations">Inputs and nearby characterizations</h3>
+<p>The arithmetic inclusions are established inputs. Drinfeld’s coherent
+chord action and Ihara’s special outer derivations supply the spherical
+framework <a href="#bib-Drinfeld1991">Drinfeld (1991, §5, pp. 851–853; §6, p. 856)</a>
+<a href="#bib-Ihara1992">Ihara (1992, §1.2, pp. 137–138)</a>.
+Brown’s faithful mixed-Tate action supplies the nonzero odd arithmetic
+generators <a href="#bib-Brown2012">Brown (2012, Theorem 1.1 and §1.1, arXiv pp. 1–3)</a>.
+Hain–Matsumoto determine the geometric elliptic image and its arithmetic
+extension (<a href="#bib-HainMatsumoto2020">Hain and Matsumoto, 2020</a>, Theorem 10.7, Corollary 23.3 and Remark 29.3).
+Dorigoni, Doroudiani, Drewitt, Hidding, Kleinschmidt,
+Schlotterer, Schneps and Verbeek construct the homogeneous arithmetic
+representatives used below (<a href="#bib-Dorigoni2026">Dorigoni et al., 2026</a>, Theorem 5.4.1 and Proposition 6.3.3).
+The results here give finite upper bounds
+matching those inclusions. Darné’s classical tangential rank formula
+and the standard Lyndon basis are credited where they enter the proofs.</p>
+<p>Enriquez and Furusho characterize membership in <span class="math inline">\(\grt\)</span> by the existence
+of a compatible derivation for two strand maps
+<a href="#bib-EnriquezFurusho2026">Enriquez and Furusho (2026, Theorem 13, pp. 8–10)</a>.
+Their criterion starts with an element <span class="math inline">\(C\)</span> of their inertia-preserving
+subalgebra and its associated derivation <span class="math inline">\(D_C\)</span> of <span class="math inline">\(\mathfrak t_3\)</span>.
+One derivation of <span class="math inline">\(\mathfrak t_4\)</span> must intertwine <span class="math inline">\(D_C\)</span> along both
+<span class="math inline">\(\mu_{123},\mu_{124}:\mathfrak t_3\to\mathfrak t_4\)</span>, with an inner
+correction allowed for the second map. Here the defining test is
+<span class="math inline">\([D,u],[D,v]\in\gp\)</span> for one point-pushing image in the special outer
+derivations of a free fibre. An equivalence between these conditions is
+not proved here; the finite spherical statement is obtained directly
+from its own complete normalizer matrices.</p>
+<h3 id="s-proof-organization-and-certificates">Proof organization and certificates</h3>
+<p>Section <a class="ref" href="#s-2">2</a> fixes the grading and elementary
+normalizations. Section <a class="ref" href="#s-3">3</a> proves
+the rational filling statements, computes the two spherical matrices,
+and compares the normalizer quotient with the arithmetic action.
+Section <a class="ref" href="#s-4">4</a> first constructs the entire
+geometric piece recursively, then combines symmetry, the positive
+obstruction and the arithmetic lower bounds.
+Appendix <a class="ref" href="#s-A">A</a> gives the precise basis order,
+the elimination and rank proofs, and the explicit degree-ten elliptic
+obstruction certificate. Only exact integers and rational numbers are used.</p>
+<h2 id="s-2"><span class="n">2</span> Conventions and elementary Lie facts</h2>
+<p>All Lie algebras in the main calculations are over <span class="math inline">\(\Q\)</span>, and are graded
+by ordinary bracket length. A derivation has degree <span class="math inline">\(n\)</span> when it raises
+bracket length by <span class="math inline">\(n\)</span>. Put
+<span class="math display">\[L_r=L_\Q(X_1,\ldots,X_r),\qquad
+ \ell_n(r)=\dim L_{r,n}=\frac1n\sum_{d\mid n}\mu(d)r^{n/d}.\]</span>
+An inner derivation is <span class="math inline">\(\ad(c):x\mapsto[c,x]\)</span>. A special derivation
+satisfies
+<span class="math display">\[D(X_i)=[a_i,X_i],\qquad D(S)=[a_0,S],\qquad S=\sum_iX_i.\]</span>
+The positive quotient by inner derivations is denoted <span class="math inline">\(\gs_r\)</span>.
+Subtracting <span class="math inline">\(\ad(a_0)\)</span> gives a representative killing <span class="math inline">\(S\)</span>.</p>
+<article class="stmt lemma" id="WB-0194.001"><p class="sh"><a class="num" href="#WB-0194.001">Lemma 2.1</a>. <a class="tag" href="../../t/WB-0194.001/index.html" title="permanent address of this statement">WB-0194.001</a></p><div class="st it"><p>For a free Lie algebra over <span class="math inline">\(\Z\)</span>, <span class="math inline">\(\Z_p\)</span> or <span class="math inline">\(\Q\)</span>, and <span class="math inline">\(m\ge2\)</span>,
+<span class="math display">\[L_m=\sum_i[L_{m-1},X_i].\]</span>
+Over <span class="math inline">\(\Q\)</span> or <span class="math inline">\(\Z_p\)</span>, the centralizer of a primitive degree-one
+generator in the free Lie algebra is its scalar span.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0194.002">Proposition 3.1</a>, <a href="#WB-0194.007">Proposition 4.1</a></p></article>
+<p>The integral facts are recalled in Darné’s rank calculation
+<a href="#bib-Darne2025">Darné (2025, Appendix A, p. 216)</a>.</p>
+<div class="proof">
+<p><em>Proof.</em>
+The identity
+<span class="math inline">\([u,[v,w]]=[[u,v],w]-[[u,w],v]\)</span>
+expresses every Lie monomial as an integral sum of left-normed monomials;
+each ends in a generator. For the centralizer assertion, make an invertible
+linear change of generators so that the primitive vector is <span class="math inline">\(X_1\)</span>.
+In the tensor algebra a homogeneous polynomial commuting with <span class="math inline">\(X_1\)</span>
+has least word a power of <span class="math inline">\(X_1\)</span>; subtracting that power and repeating
+shows it lies in the polynomial algebra on <span class="math inline">\(X_1\)</span>.
+A Lie element is primitive for the tensor coproduct, and in these
+characteristic-zero coefficient rings only the degree-one powers are
+primitive. This proves the assertion.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> Spherical filling and the point-pushing normalizer</h2>
+<p>For the algebraic integral versions, use <span class="math inline">\(\Z_p\)</span> and the same ordinary grading.
+The rank calculation for sum-preserving tangential derivations is
+classical; we use <a href="#bib-Darne2025">Darné (2025, Appendix A, equation (A.3), p. 216)</a>.
+His Propositions A.1–A.3 also compare the braid subalgebra with this
+larger algebra. The outer quotient and the <span class="math inline">\(S_3\)</span> character needed
+for filling are specified below.</p>
+<article class="stmt proposition" id="WB-0194.002"><p class="sh"><a class="num" href="#WB-0194.002">Proposition 3.1</a>. <a class="tag" href="../../t/WB-0194.002/index.html" title="permanent address of this statement">WB-0194.002</a></p><div class="st it"><p>For <span class="math inline">\(r\ge2\)</span>,
+<span class="math display">\[\dim\gs_{r,1}=\frac{(r+1)(r-2)}2,\qquad
+ \dim\gs_{r,n}=r\ell_n(r)-\ell_{n+1}(r)\quad(n\ge2).\]</span>
+The corresponding integral module is free over <span class="math inline">\(\Z_p\)</span>.
+If <span class="math inline">\(V\)</span> is the standard two-dimensional representation of <span class="math inline">\(S_3\)</span>, then
+<span class="anchor" id="eq-1"></span><span class="math display">\[[\gs_{2,n}]=[V\otimes L_n(V)]-[L_{n+1}(V)]\qquad(n\ge2).\tag{1}\]</span>
+The multiplicities of its trivial, sign and standard constituents are
+<span class="math display">\[\begin{array}{c|rrrrrrrrrrrr}
+ n&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8&amp;9&amp;10&amp;11&amp;12\\\hline
+ \mathbf1&amp;0&amp;0&amp;1&amp;0&amp;1&amp;0&amp;2&amp;1&amp;4&amp;2&amp;9&amp;7\\
+ \mathrm{sgn}&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;1&amp;2&amp;4&amp;7\\
+ V&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;2&amp;1&amp;4&amp;4&amp;12&amp;13
+\end{array}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0194.001">Lemma 2.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Subtracting <span class="math inline">\(\ad(a_0)\)</span> gives a representative killing <span class="math inline">\(S=\sum_iX_i\)</span>.
+In degree at least two it is unique: a homogeneous element of that
+degree centralizing the primitive vector <span class="math inline">\(S\)</span> is zero. Consequently
+the rank in degree at least two is exactly the classical
+sum-preserving tangential rank in <a href="#bib-Darne2025">Darné (2025, (A.3), p. 216)</a>.
+In degree one that source gives rank <span class="math inline">\(r(r-1)/2\)</span>, and the outer
+quotient removes the single inner direction <span class="math inline">\(\ad(S)\)</span>.
+In the symmetric pair-coordinate basis of that space this direction
+is the all-ones vector, hence primitive. This gives the stated
+rank and a free integral quotient. In higher degrees the unique
+sum-preserving representatives form a kernel in <span class="math inline">\(L_n^{\oplus r}\)</span>,
+which is free over <span class="math inline">\(\Z_p\)</span>.</p>
+<p>For the tripod use <span class="math inline">\(X,Y,-X-Y\)</span>, permuted by <span class="math inline">\(S_3\)</span>. Record their three
+degree-<span class="math inline">\(n\)</span> conjugators and quotient by simultaneous addition of an
+inner conjugator. The permutation module modulo its diagonal is <span class="math inline">\(V\)</span>.
+For <span class="math inline">\(n\ge2\)</span>, each conjugator is unique because its generator has no
+degree-<span class="math inline">\(n\)</span> centralizer. The boundary map sends the three conjugators
+to the sum of their brackets with <span class="math inline">\(X,Y,-X-Y\)</span>. It kills the diagonal,
+and it is onto by Lemma <a class="ref" href="#WB-0194.001">2.1</a>.
+It therefore gives the equivariant exact sequence
+<span class="math display">\[0\longrightarrow\gs_{2,n}\longrightarrow
+ V\otimes L_n(V)\longrightarrow L_{n+1}(V)\longrightarrow0.\]</span>
+To evaluate its character, use the Witt identity
+<span class="math display">\[t_n(g):=\operatorname{tr}(g\mid L_n(V))
+ =\frac1n\sum_{d\mid n}\mu(d)\operatorname{tr}(g^d\mid V)^{n/d}.\]</span>
+This trace form follows directly from the
+Poincaré–Birkhoff–Witt theorem and the tensor-algebra description
+of the enveloping algebra <a href="#bib-LalondeRam1995">Lalonde and Ram (1995, §1, (1.6)–(1.7))</a>.
+If the eigenvalues of <span class="math inline">\(g\)</span> on <span class="math inline">\(L_j(V)\)</span> are <span class="math inline">\(\lambda_{j,k}\)</span>, their
+graded character identity is
+<span class="math display">\[\frac{1}{1-\operatorname{tr}(g\mid V)t}
+ =\prod_{j,k}(1-\lambda_{j,k}t^j)^{-1}.\]</span>
+Taking logarithms, comparing the coefficient of <span class="math inline">\(t^n\)</span>, and applying
+Möbius inversion gives the displayed formula.
+The traces on <span class="math inline">\(V\)</span> at the identity, transposition and three-cycle are
+<span class="math inline">\(2,0,-1\)</span>. If <span class="math inline">\(c_1,c_2,c_3\)</span> are the resulting characters of <span class="math inline">\(\gs_{2,n}\)</span>,
+the three multiplicities are respectively
+<span class="math display">\[\frac{c_1+3c_2+2c_3}{6},\qquad
+ \frac{c_1-3c_2+2c_3}{6},\qquad
+ \frac{c_1-c_3}{3}.\]</span>
+Substitution proves every table entry. Degree one was computed separately.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0194.003"><p class="sh"><a class="num" href="#WB-0194.003">Proposition 3.2</a>. <a class="tag" href="../../t/WB-0194.003/index.html" title="permanent address of this statement">WB-0194.003</a></p><div class="st it"><p>Killing <span class="math inline">\(x\)</span> gives a split graded Lie surjection <span class="math inline">\(\gs_3\to\gs_2\)</span>.
+Put <span class="math inline">\(\mathfrak k=\ker(\gs_3\to\gs_2)\)</span>. The point-pushing algebra
+<span class="math inline">\(\gp\)</span> is the free Lie algebra on
+<span class="math display">\[u=([y,x],[x,y],0),\qquad v=([z,x],0,[x,z]).\]</span>
+There is a based graded filling map <span class="math inline">\(T:\gs_3\to\Der L(y,z)\)</span> whose
+restriction to <span class="math inline">\(\gp\)</span> is an isomorphism onto <span class="math inline">\(\ad L(y,z)\)</span>.
+The dimensions in degrees one through six are
+<span class="math display">\[\begin{array}{c|rrrrrr}
+ n&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6\\\hline
+ \gs_{3,n}&amp;2&amp;1&amp;6&amp;6&amp;28&amp;36\\
+ \gs_{2,n}&amp;0&amp;0&amp;1&amp;0&amp;3&amp;0\\
+ \mathfrak k_n&amp;2&amp;1&amp;5&amp;6&amp;25&amp;36\\
+ \gp_n&amp;2&amp;1&amp;2&amp;3&amp;6&amp;9\\
+ (\ker T)_n&amp;0&amp;0&amp;3&amp;3&amp;19&amp;27
+\end{array}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0194.005">Proposition 3.4</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+A special derivation on <span class="math inline">\(y,z\)</span> in degree at least two has a unique
+representative killing <span class="math inline">\(y+z\)</span>. Extend it by <span class="math inline">\(D(x)=0\)</span>. This gives a
+special derivation killing <span class="math inline">\(x+y+z\)</span>, and extension commutes with
+brackets. The degree-one target is zero, proving the splitting.</p>
+<p>For a sum-preserving representative with <span class="math inline">\(D(x)=[a_x,x]\)</span>, put
+<span class="anchor" id="eq-2"></span><span class="math display">\[T(D)=\overline D-\ad(\overline{a_x})\quad\text{on }L(y,z),\tag{2}\]</span>
+where bars kill <span class="math inline">\(x\)</span>. Subtracting <span class="math inline">\(\ad(a_x)\)</span> makes the representative
+fix <span class="math inline">\(x\)</span>, so it descends to this derivation. An inner change adds the
+same term to the two summands. The ambiguity in <span class="math inline">\(a_x\)</span> is a scalar
+multiple of <span class="math inline">\(x\)</span> in degree one and zero otherwise, so it disappears
+under filling. The bracket of two representatives fixing <span class="math inline">\(x\)</span> again
+fixes <span class="math inline">\(x\)</span> and descends to the bracket of their induced derivations.
+Any change of such a representative by an inner derivation fixing
+<span class="math inline">\(x\)</span> also vanishes after filling. Thus <span class="math inline">\(T\)</span> is a well-defined Lie map.</p>
+<p>Direct substitution gives
+<span class="math display">\[T(u)=-\ad(y),\qquad T(v)=-\ad(z).\]</span>
+The free Lie algebra on <span class="math inline">\(y,z\)</span> has zero centre, since an element
+commuting with both generators belongs to both scalar lines.
+Consequently the Lie algebra generated by <span class="math inline">\(u,v\)</span> is free and maps
+isomorphically to <span class="math inline">\(\ad L(y,z)\)</span>.</p>
+<p>In degree one the sum-preserving tangential representatives are
+spanned by <span class="math inline">\(u,v,w=(0,[z,y],[y,z])\)</span>, with sole inner relation
+<span class="math inline">\(u+v+w=\ad(x+y+z)\)</span>. Thus <span class="math inline">\(\gs_{3,1}=\gp_1\)</span> and the based kernel
+has zero degree-one part. For <span class="math inline">\(n\ge2\)</span>, a normalized derivation
+with zero filled outer class fills to <span class="math inline">\(\ad(c)\)</span> and kills <span class="math inline">\(y+z\)</span>.
+The centralizer lemma forces <span class="math inline">\(c=0\)</span>. Hence the filling-kernel matrix
+can test actual zero after filling, without a further inner quotient.</p>
+<p>The kernel of <span class="math inline">\(T\)</span> is contained in <span class="math inline">\(\mathfrak k\)</span>, and <span class="math inline">\(T\)</span> maps
+<span class="math inline">\(\mathfrak k\)</span> onto <span class="math inline">\(\ad L(y,z)\)</span> because it already does so on <span class="math inline">\(\gp\)</span>.
+Therefore
+<span class="math display">\[\dim\mathfrak k_n=\dim\gs_{3,n}-\dim\gs_{2,n},\qquad
+ \dim(\ker T)_n=\dim\mathfrak k_n-\ell_n(2).\]</span>
+The preceding dimension formula gives every entry of the table.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0194.004"><p class="sh"><a class="num" href="#WB-0194.004">Corollary 3.3</a>. <a class="tag" href="../../t/WB-0194.004/index.html" title="permanent address of this statement">WB-0194.004</a></p><div class="st it"><p>The point-pushing algebra <span class="math inline">\(\gp\)</span> is not an ideal in <span class="math inline">\(\gs_3\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Set
+<span class="math display">\[E(x)=[[y,[x,y]],x],\qquad E(y)=-[[x,[x,y]],y],\qquad E(z)=0.\]</span>
+Jacobi gives <span class="math inline">\(E(x)+E(y)=0\)</span>, so <span class="math inline">\(E\)</span> is special. Its conjugator at
+<span class="math inline">\(x\)</span> and all its values vanish after killing <span class="math inline">\(x\)</span>, hence <span class="math inline">\(T(E)=0\)</span>.
+In the tensor algebra,
+<span class="math display">\[E(x)=xxyy-2xyxy+2yxyx-yyxx.\]</span>
+The <span class="math inline">\(z\)</span>-value of <span class="math inline">\([E,v]\)</span> is <span class="math inline">\([E(x),z]\)</span>, whose coefficient at
+<span class="math inline">\(xxyyz\)</span> is one. Thus <span class="math inline">\([E,v]\ne0\)</span>. But
+<span class="math inline">\(T([E,v])=[T(E),T(v)]=0\)</span>, whereas <span class="math inline">\(T\)</span> is injective on <span class="math inline">\(\gp\)</span>.
+It follows that <span class="math inline">\([E,v]\notin\gp\)</span>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-3.1"><span class="n">3.1</span> Finite normalizer and ideal calculations</h3>
+<p>The matrices below have rational entries determined by bracket
+expansion. Order the alphabet <span class="math inline">\(x&lt;y&lt;z\)</span>, or <span class="math inline">\(a&lt;b\)</span>. A word <span class="math inline">\(w\)</span> is
+Lyndon if it is lexicographically smaller than every proper nonempty
+suffix. For a letter put <span class="math inline">\(b(w)=w\)</span>. For a longer Lyndon word let <span class="math inline">\(v\)</span>
+be its longest proper Lyndon suffix, write <span class="math inline">\(w=uv\)</span>, and set
+<span class="math inline">\(b(w)=[b(u),b(v)]\)</span>. These brackets form an integral basis, and the
+least associative word in <span class="math inline">\(b(w)\)</span> is <span class="math inline">\(w\)</span>, with coefficient one
+<a href="#bib-LalondeRam1995">Lalonde and Ram (1995, §1, (1.1)–(1.3))</a>.
+Thus Lie coordinates are found successively by subtracting the
+least word coefficient times its corresponding <span class="math inline">\(b(w)\)</span>.</p>
+<p>Write a derivation as the tuple of its generator values. Its bracket
+is determined by
+<span class="anchor" id="eq-3"></span><span class="math display">\[[D,E](X_i)=D(E(X_i))-E(D(X_i)),\qquad D(uv)=D(u)v+uD(v).\tag{3}\]</span>
+For an independent column matrix <span class="math inline">\(C\)</span>, eliminate its columns from left
+to right, each time choosing the least nonzero residual coordinate.
+Let <span class="math inline">\(I\)</span> be the resulting insertion-ordered pivot coordinates. Then
+<span class="anchor" id="eq-4"></span><span class="math display">\[R_C(v)=v-C(C_I)^{-1}v_I\tag{4}\]</span>
+vanishes exactly when <span class="math inline">\(v\)</span> belongs to the column span of <span class="math inline">\(C\)</span>.</p>
+<article class="stmt proposition" id="WB-0194.005"><p class="sh"><a class="num" href="#WB-0194.005">Proposition 3.4</a>. <a class="tag" href="../../t/WB-0194.005/index.html" title="permanent address of this statement">WB-0194.005</a></p><div class="st it"><p>Through degree six the point-pushing normalizer and the minimal
+generators of the filling kernel as an ambient Lie ideal have dimensions
+<span class="math display">\[\begin{array}{c|rrrrrr}
+ n&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6\\\hline
+ N_{\gs_3}(\gp)_n&amp;2&amp;1&amp;3&amp;3&amp;7&amp;9\\
+ (N_{\gs_3}(\gp)/\gp)_n&amp;0&amp;0&amp;1&amp;0&amp;1&amp;0\\
+ {}[\gs_{3,+},\mathfrak k]_n&amp;0&amp;1&amp;2&amp;6&amp;12&amp;36\\
+ (\mathfrak k/[\gs_{3,+},\mathfrak k])_n&amp;2&amp;0&amp;3&amp;0&amp;13&amp;0
+\end{array}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0194.003">Proposition 3.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Take the kernel of the bracket matrix
+<span class="math inline">\((a_x,a_y,a_z)\mapsto[a_x,x]+[a_y,y]+[a_z,z]\)</span> to form a basis
+<span class="math inline">\(S_n\)</span> of sum-preserving derivations. In degree one discard the
+own-generator zero directions and the one inner direction;
+in higher degrees there is no further quotient.
+Evaluating Lyndon brackets on <span class="math inline">\(u,v\)</span> gives an independent column
+matrix <span class="math inline">\(P_n\)</span> for <span class="math inline">\(\gp_n\)</span> by Proposition <a class="ref" href="#WB-0194.003">3.2</a>.
+For each column <span class="math inline">\(D\)</span> of <span class="math inline">\(S_n\)</span> form
+<span class="math display">\[B_n(D)=\bigl(R_{P_{n+1}}([D,u]),R_{P_{n+1}}([D,v])\bigr).\]</span>
+The kernel is exactly the normalizer: the two conditions are
+necessary, and the derivation rule extends them from <span class="math inline">\(u,v\)</span> to all
+their Lie words. Exact elimination gives
+<span class="math display">\[\operatorname{rank}B_n=0,0,3,3,21,27\quad(1\le n\le6).\]</span>
+Subtracting these ranks from <span class="math inline">\(\dim S_n\)</span> gives the first two rows.</p>
+<p>To compute the ideal quotient, set <span class="math inline">\(x=0\)</span> in <span class="math inline">\(S_n\)</span> and take the
+kernel, obtaining a basis <span class="math inline">\(K_n\)</span> of <span class="math inline">\(\mathfrak k_n\)</span>. In degree one
+the outer target is zero; in higher degrees the normalization
+makes zero outer image equivalent to zero image.
+Form the matrix with columns
+<span class="math display">\[[D,E],\qquad D\in S_i,\quad E\in K_{n-i},\quad1\le i&lt;n.\]</span>
+Its ranks are <span class="math inline">\(0,1,2,6,12,36\)</span>, giving the third row, and subtraction
+from <span class="math inline">\(\dim\mathfrak k_n\)</span> gives the fourth. The elimination
+certificates and complete recurrence for these matrices are in
+Appendix <a class="ref" href="#s-A">A</a>.
+The quotient by <span class="math inline">\([\gs_{3,+},\mathfrak k]\)</span> records minimal homogeneous
+generators: induction on degree expresses every kernel element
+using chosen lifts of a quotient basis and lower-degree brackets,
+while any generating family must span the quotient.</p>
+<p class="qed">□</p></div>
+<p>We use Drinfeld’s positive graded Grothendieck–Teichmüller Lie
+algebra <span class="math inline">\(\grt\)</span> over <span class="math inline">\(\Q\)</span>: its homogeneous elements are Lie polynomials
+in two variables satisfying antisymmetry, the infinitesimal
+three-cycle relation and the infinitesimal pentagon, with the
+Ihara bracket <a href="#bib-Drinfeld1991">Drinfeld (1991, §5, equations (5.17)–(5.21), p. 851)</a>.</p>
+<article class="stmt proposition" id="WB-0194.006"><p class="sh"><a class="num" href="#WB-0194.006">Proposition 3.5</a>. <a class="tag" href="../../t/WB-0194.006/index.html" title="permanent address of this statement">WB-0194.006</a></p><div class="st it"><p>The infinitesimal configuration action defines an injective graded Lie map
+<span class="math display">\[\grt\longrightarrow N_{\gs_3}(\gp)/\gp.\]</span>
+It is an isomorphism through degree six, including all brackets
+whose total degree is at most six.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0194.009">Theorem 4.3</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+We first identify point pushing as the outer action of the three-strand
+base on a free configuration fibre. The coherent chord action then gives
+a normalizing class. Filling detects its injectivity, and the two finite
+upper bounds, together with Brown’s classes, finish the comparison.</p>
+<p>Write <span class="math inline">\(\mathfrak t_m\)</span> for the Lie algebra of infinitesimal pure braids
+(<a href="#bib-Kohno1985">Kohno, 1985</a>; <a href="#bib-Drinfeld1991">Drinfeld, 1991</a>), on generators <span class="math inline">\(t_{ij}=t_{ji}\)</span> with
+<span class="math display">\[[t_{ij},t_{kl}]=0\quad(i,j,k,l\text{ distinct}),\qquad
+ [t_{ij},t_{ik}+t_{jk}]=0.\]</span>
+In <span class="math inline">\(\mathfrak t_3\)</span>, <span class="math inline">\(c=t_{12}+t_{13}+t_{23}\)</span> is central.
+Substituting <span class="math inline">\(t_{23}=c-t_{12}-t_{13}\)</span> shows directly that
+<span class="math inline">\(\mathfrak t_3=L(t_{12},t_{13})\oplus\Q c\)</span>.
+Set <span class="math inline">\(x=t_{14}\)</span>, <span class="math inline">\(y=t_{24}\)</span> and <span class="math inline">\(z=t_{34}\)</span>. Forgetting the fourth
+strand gives
+<span class="math display">\[0\longrightarrow L(x,y,z)\longrightarrow\mathfrak t_4
+ \longrightarrow\mathfrak t_3\longrightarrow0.\]</span>
+To verify this sequence from the presentation, let <span class="math inline">\(t_{ij}\)</span> act on
+the free Lie algebra on <span class="math inline">\(x_1=x,x_2=y,x_3=z\)</span> by
+<span class="math display">\[\rho(t_{ij})(x_i)=[x_i,x_j],\qquad
+ \rho(t_{ij})(x_j)=[x_j,x_i],\qquad
+ \rho(t_{ij})(x_k)=0\quad(k\ne i,j).\]</span>
+These derivations kill <span class="math inline">\(S=x+y+z\)</span>, and their sum is <span class="math inline">\(-\ad S\)</span>.
+The Jacobi identity verifies the <span class="math inline">\(\mathfrak t_3\)</span> relations.
+The semidirect product so defined satisfies every relation for
+<span class="math inline">\(\mathfrak t_4\)</span>, and the two maps on the named generators are inverse.
+This proves the sequence and the freeness of its kernel.
+In outer special derivations,
+<span class="math inline">\(\rho(t_{12})=-u\)</span>, <span class="math inline">\(\rho(t_{13})=-v\)</span>, and <span class="math inline">\(\rho(c)\)</span> is inner.
+Thus the outer image is precisely <span class="math inline">\(\gp\)</span>.</p>
+<p>For <span class="math inline">\(\psi\in\grt\)</span>, the infinitesimal parenthesized chord action fixes
+elementary two-strand chords and changes an associativity map on
+three blocks by <span class="math inline">\(1+\varepsilon\psi(t_{AB},t_{BC})\)</span>, where
+<span class="math inline">\(\varepsilon^2=0\)</span>. Drinfeld’s antisymmetry, three-term and pentagon
+equations give its coherence; Proposition 5.7 gives the special
+identity, and equation (5.21) gives the Ihara bracket
+<a href="#bib-Drinfeld1991">Drinfeld (1991, §5, equations (5.17)–(5.21), p. 851; Proposition 5.7, p. 853)</a>.
+Deletion substitutes zero for a deleted chord, and cabling substitutes
+the corresponding sum. Both operations commute with evaluating
+<span class="math inline">\(\psi\)</span>. If a block is empty, the correction is
+<span class="math inline">\(\psi(T,0)=\psi(0,T)=0\)</span>, since the relevant degree exceeds one.
+The action therefore preserves the displayed extension.</p>
+<p>Let <span class="math inline">\(D_\psi\)</span> be its fibre derivation. Bringing <span class="math inline">\(t_{i4}\)</span> to an elementary
+two-strand chord by a change of parenthesization shows that
+<span class="math inline">\(D_\psi(x_i)=[A_i,x_i]\)</span>. Cabling the first three strands gives
+<span class="math inline">\(D_\psi(S)=[A_0,S]\)</span>. Its outer class belongs to <span class="math inline">\(\gs_3\)</span>.
+If <span class="math inline">\(\delta_\psi\)</span> is the quotient derivation and <span class="math inline">\(T\)</span> lies in the
+chosen copy of <span class="math inline">\(\mathfrak t_3\)</span>, its derivative differs from a lift
+of <span class="math inline">\(\delta_\psi(T)\)</span> by <span class="math inline">\(C_T\in L_3\)</span>. The derivation identity gives
+<span class="math display">\[[D_\psi,\rho(T)]
+ =\rho(\delta_\psi(T))+\ad(C_T).\]</span>
+Modulo inner derivations this lies in <span class="math inline">\(\gp\)</span>. Thus <span class="math inline">\(D_\psi\)</span>
+normalizes the entire point-pushing algebra.
+Changing a base parenthesization changes the derivation by an inner
+derivation of <span class="math inline">\(\mathfrak t_4\)</span>. Its fibre component is inner on <span class="math inline">\(L_3\)</span>,
+and its quotient component acts through <span class="math inline">\(\gp\)</span>. Consequently the
+class modulo <span class="math inline">\(\gp\)</span> is independent of this choice. Differentiating
+composition shows that the resulting map respects the Ihara bracket.</p>
+<p>Filling <span class="math inline">\(x\)</span> is deletion of the corresponding strand. Its induced
+tripod derivation is, with compatible ordered labels,
+<span class="math display">\[d_\psi(y)=0,\qquad d_\psi(z)=[\psi(y,z),z],\]</span>
+the faithful special action of <a href="#bib-Drinfeld1991">Drinfeld (1991, §6, p. 856)</a>.
+Here is the faithfulness argument. In homogeneous degree <span class="math inline">\(n&gt;1\)</span>,
+if <span class="math inline">\(d_\psi=\ad A\)</span>, then <span class="math inline">\([A,y]=0\)</span>. The centralizer of <span class="math inline">\(y\)</span> in
+the free Lie algebra is <span class="math inline">\(\Q y\)</span>, whose degree-<span class="math inline">\(n\)</span> part is zero.
+Thus <span class="math inline">\(A=0\)</span>, and <span class="math inline">\([\psi(y,z),z]=0\)</span> similarly forces <span class="math inline">\(\psi=0\)</span>.
+There is no degree-one exception: antisymmetry makes a candidate
+a multiple of <span class="math inline">\(y-z\)</span>, and substituting zero for every chord except
+<span class="math inline">\(t_{12}\)</span> in the pentagon forces that multiple to vanish.
+Both <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> have zero filled outer action. If the class of
+<span class="math inline">\(D_\psi\)</span> were in <span class="math inline">\(\gp\)</span>, the filled tripod class would therefore
+vanish, forcing <span class="math inline">\(\psi=0\)</span>. This proves injectivity.</p>
+<p>The normalizer quotient dimensions in degrees one through six are
+<span class="math inline">\(0,0,1,0,1,0\)</span>. Brown’s faithful mixed-Tate action supplies nonzero
+classes in <span class="math inline">\(\grt\)</span> in degrees three and five
+<a href="#bib-Brown2012">Brown (2012, Theorem 1.1 and §1.1, arXiv pp. 1–3)</a>. Their injective images span
+the two one-dimensional target pieces; every other target piece
+in this range is zero. This proves equality through degree six.
+Since the map is a Lie map, the equality includes all brackets
+whose total degree lies in that range.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> The elliptic geometric image and its normalizer</h2>
+<p>Put <span class="math inline">\(H=\Q a\oplus\Q b\)</span>, <span class="math inline">\(L=L(H)\)</span> and <span class="math inline">\(\omega=[a,b]\)</span>. Let <span class="math inline">\(\gell_n\)</span>
+be the degree-<span class="math inline">\(n\)</span> derivations killing <span class="math inline">\(\omega\)</span>, modulo the inner
+derivations that kill <span class="math inline">\(\omega\)</span>. This is equivalently the outer algebra
+preserving the boundary conjugacy class. All degrees below are ordinary
+derivation degrees. For Hain–Matsumoto’s filtration <span class="math inline">\(W\)</span> (<a href="#bib-HainMatsumoto2020">Hain and Matsumoto, 2020</a>), degree <span class="math inline">\(n\)</span>
+corresponds to <span class="math inline">\(W\)</span>-degree <span class="math inline">\(-n\)</span>; their relative filtration <span class="math inline">\(M\)</span> is different.</p>
+<article class="stmt proposition" id="WB-0194.007"><p class="sh"><a class="num" href="#WB-0194.007">Proposition 4.1</a>. <a class="tag" href="../../t/WB-0194.007/index.html" title="permanent address of this statement">WB-0194.007</a></p><div class="st it"><p>For positive degrees,
+<span class="math display">\[[\gell_n]=[H\otimes L_{n+1}(H)]-[L_{n+2}(H)]-\delta_{n,2}[\Q],\]</span>
+and hence
+<span class="math display">\[\dim\gell_n=2\ell_{n+1}(2)-\ell_{n+2}(2)-\delta_{n,2}.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0194.001">Lemma 2.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+A derivation is specified by <span class="math inline">\(D(a),D(b)\in L_{n+1}\)</span>. Killing <span class="math inline">\(\omega\)</span>
+is the kernel equation for the surjection
+<span class="math display">\[L_{n+1}^{\oplus2}\longrightarrow L_{n+2},\qquad
+ (A,B)\longmapsto[A,b]+[a,B].\]</span>
+Surjectivity is Lemma <a class="ref" href="#WB-0194.001">2.1</a>.
+The symplectic identification <span class="math inline">\(H^*\simeq H\)</span> makes this map
+<span class="math inline">\(\SL_2\)</span>-equivariant, giving the first two character terms.</p>
+<p>The centralizer of <span class="math inline">\(\omega\)</span> in the free Lie algebra is <span class="math inline">\(\Q\omega\)</span>.
+Here is a direct proof in the tensor algebra. Order <span class="math inline">\(a&lt;b\)</span>.
+If a nonzero homogeneous tensor <span class="math inline">\(P\)</span> commutes with <span class="math inline">\(ab-ba\)</span> and
+has least word <span class="math inline">\(v\)</span>, comparison of least words gives
+<span class="math inline">\(vab=abv\)</span>. Since <span class="math inline">\(ab\)</span> is a primitive word, <span class="math inline">\(v=(ab)^m\)</span>.
+Subtract the matching multiple of <span class="math inline">\((ab-ba)^m\)</span> from <span class="math inline">\(P\)</span>.
+Any nonzero remainder still commutes and would again have least
+word <span class="math inline">\((ab)^m\)</span>, although that coefficient has been removed.
+Hence <span class="math inline">\(P\)</span> is a multiple of <span class="math inline">\((ab-ba)^m\)</span>.
+If <span class="math inline">\(P\)</span> is a Lie element it is primitive for the tensor coproduct.
+For <span class="math inline">\(m&gt;1\)</span>, the binomial coproduct of <span class="math inline">\(\omega^m\)</span> has nonzero
+mixed terms over <span class="math inline">\(\Q\)</span>. Thus <span class="math inline">\(m=1\)</span>. Consequently the inner
+boundary derivations remove exactly one trivial representation
+in degree two, the inner-boundary line identified by Hain–Matsumoto
+<a href="#bib-HainMatsumoto2020">Hain and Matsumoto (2020, Remark 22.2, p. 64)</a>.
+Taking dimensions proves the formula.</p>
+<p class="qed">□</p></div>
+<h3 id="s-4.1"><span class="n">4.1</span> The geometric generators</h3>
+<p>Set <span class="math inline">\(B_j=\ad_a^j(b)\)</span>. For every even <span class="math inline">\(k\ge4\)</span> define
+<span class="anchor" id="eq-5"></span><span class="math display">\[\begin{align*}
+ \epsilon_k(a)&amp;=-B_k,\\
+ \epsilon_k(b)&amp;=[B_{k-1},b]
+ -\sum_{\substack{j+h=k-1\\j&gt;h&gt;0}}(-1)^j[B_j,B_h]. \tag{5}\end{align*}\]</span>
+Let <span class="math inline">\(\gu\)</span> be generated by their full <span class="math inline">\(\mathfrak{sl}_2\)</span>-orbits,
+and put <span class="math inline">\(\mathfrak g=\mathfrak{sl}_2\ltimes\gu\)</span>.
+The algebra <span class="math inline">\(\gu\)</span> is the positive-degree part of the outer image,
+and <span class="math inline">\(\mathfrak g\)</span> is the full image of the geometric relative completion
+of <span class="math inline">\(\SL_2(\Z)\)</span>, by <a href="#bib-HainMatsumoto2020">Hain and Matsumoto (2020, Theorem 10.7, pp. 36–37; Proposition 20.1 and Corollary 20.2,
+pp. 58–59; Theorem 22.3, p. 65; Corollary 23.3, p. 67)</a>.
+Formula <a class="ref" href="#eq-5">(5)</a> is their equation (22.3), p. 64,
+up to nonzero rational normalization; the derivations <span class="math inline">\(\epsilon_k\)</span> go back
+to <a href="#bib-Tsunogai1995">Tsunogai (1995)</a>.
+The tangent-vector generator <span class="math inline">\(\epsilon_2=\ad(\omega)\)</span> is inner and
+disappears in the outer algebra <a href="#bib-HainMatsumoto2020">Hain and Matsumoto (2020, Remark 22.2, p. 64)</a>.</p>
+<article class="stmt proposition" id="WB-0194.008"><p class="sh"><a class="num" href="#WB-0194.008">Proposition 4.2</a>. <a class="tag" href="../../t/WB-0194.008/index.html" title="permanent address of this statement">WB-0194.008</a></p><div class="st it"><p>The ambient and geometric dimensions through degree twelve are
+<span class="math display">\[\begin{array}{c|rrrrrrrrrrrr}
+ n&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8&amp;9&amp;10&amp;11&amp;12\\\hline
+ \gell_n&amp;0&amp;0&amp;0&amp;3&amp;0&amp;6&amp;4&amp;13&amp;12&amp;37&amp;40&amp;99\\
+ \gu_n&amp;0&amp;0&amp;0&amp;3&amp;0&amp;5&amp;0&amp;10&amp;0&amp;24&amp;0&amp;50
+\end{array}\]</span>
+Moreover <span class="math inline">\(\dim\gu_{14}=109\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+The ambient formula has just been proved. Let <span class="math inline">\(f\)</span> be the degree-zero
+derivation <span class="math inline">\(f(a)=b\)</span>, <span class="math inline">\(f(b)=0\)</span>. For even <span class="math inline">\(n\ge4\)</span> take
+<span class="math display">\[E_n=\{(\ad f)^j\epsilon_n:0\le j\le n-2\}.\]</span>
+These are the <span class="math inline">\(n-1\)</span> weight vectors of the <span class="math inline">\(\operatorname{Sym}^{n-2}H\)</span>
+orbit. Applying the raising operator <span class="math inline">\(e(a)=0\)</span>, <span class="math inline">\(e(b)=a\)</span> verifies
+this description and independence. The boundary equation for
+<a class="ref" href="#eq-5">(5)</a> follows by telescoping
+<span class="math inline">\([a,[B_j,B_h]]=[B_{j+1},B_h]+[B_j,B_{h+1}]\)</span>.
+Put <span class="math inline">\(E_n=\varnothing\)</span> in every other degree. Starting with zero
+spaces below four, compute
+<span class="anchor" id="eq-6"></span><span class="math display">\[U_n=\operatorname{span}\left(E_n\ \cup\
+ \{[D,E]:D\in U_i,\ E\in U_{n-i},\ 1\le i&lt;n\}\right).\tag{6}\]</span>
+All generators are included. Induction on the number of brackets in
+a Lie word proves <span class="math inline">\(U_n=\gu_n\)</span>. Thus the recursion is complete without
+a presentation of generator relations.
+Expanding by <a class="ref" href="#eq-3">(3)</a>, reducing in the
+two-letter Lyndon basis and retaining successive independent columns
+gives ranks <span class="math inline">\(3,5,10,24,50,109\)</span> in degrees <span class="math inline">\(4,6,8,10,12,14\)</span>.
+All odd spaces vanish since the generators have even degree.
+The elimination certificates are in
+Appendix <a class="ref" href="#s-A">A</a>. These ranks and the
+ambient formula prove the table.</p>
+<p class="qed">□</p></div>
+<article class="stmt theorem" id="WB-0194.009"><p class="sh"><a class="num" href="#WB-0194.009">Theorem 4.3</a>. <a class="tag" href="../../t/WB-0194.009/index.html" title="permanent address of this statement">WB-0194.009</a></p><div class="st it"><p>Let
+<span class="math display">\[N^+_{\gell}(\mathfrak g)
+ =\{D\in\gell_+:[D,\mathfrak g]\subseteq\mathfrak g\}.\]</span>
+This normalizes the entire geometric relative Lie algebra, including
+degree-zero <span class="math inline">\(\mathfrak{sl}_2\)</span>. Through degree twelve its dimensions are
+<span class="math display">\[\begin{array}{c|rrrrrrrrrrrr}
+ n&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8&amp;9&amp;10&amp;11&amp;12\\\hline
+ N^+_{\gell}(\mathfrak g)_n&amp;0&amp;0&amp;0&amp;3&amp;0&amp;6&amp;0&amp;10&amp;0&amp;25&amp;0&amp;50\\
+ (N^+_{\gell}(\mathfrak g)/\gu)_n&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0&amp;0&amp;1&amp;0&amp;0
+\end{array}\]</span>
+With a rational fibre functor and compatible splittings fixed, the
+common arithmetic mixed-Tate Lie algebra identifies this quotient
+with <span class="math inline">\(\grt\)</span> through degree twelve after doubling the degrees on
+<span class="math inline">\(\grt\)</span>. Every odd-degree normalizer quotient vanishes in all degrees.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0194.006">Proposition 3.5</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The proof has three steps. First, degree-zero symmetry restricts the
+quotient to its trivial <span class="math inline">\(\mathfrak{sl}_2\)</span> constituents. Second, the bracket
+with <span class="math inline">\(\epsilon_4\)</span> removes two degree-ten candidates. Finally, the known
+arithmetic representatives give lower bounds for the full normalizer,
+including all positive geometric generators.</p>
+<p>Normalizing <span class="math inline">\(\mathfrak{sl}_2\)</span> requires
+<span class="math display">\[(N^+_{\gell}(\mathfrak g)/\gu)_n
+ \subseteq(\gell_n/\gu_n)^{\mathfrak{sl}_2}.\]</span>
+Finite-dimensional rational <span class="math inline">\(\mathfrak{sl}_2\)</span>-modules are semisimple.
+If <span class="math inline">\(m_j\)</span> is weight-<span class="math inline">\(j\)</span> multiplicity, the trivial multiplicity is
+<span class="math inline">\(m_0-m_2\)</span>. The ambient character formula and the weight vectors
+in <a class="ref" href="#eq-6">(6)</a> give upper bound zero in
+degrees one through twelve except for one in degree six and three
+in degree ten. The exceptional decompositions are
+<span class="math display">\[\gell_6=\operatorname{Sym}^4H\oplus\Q,\qquad
+ \gu_6=\operatorname{Sym}^4H,\]</span>
+<span class="math display">\[\begin{align*}
+ \gell_{10}&amp;=\operatorname{Sym}^8H\oplus\operatorname{Sym}^6H
+ \oplus3\operatorname{Sym}^4H\oplus\operatorname{Sym}^2H\oplus3\Q,\\
+ \gu_{10}&amp;=\operatorname{Sym}^8H\oplus\operatorname{Sym}^6H
+ \oplus\operatorname{Sym}^4H\oplus\operatorname{Sym}^2H.\end{align*}\]</span>
+For every odd <span class="math inline">\(n\)</span>, the central matrix <span class="math inline">\(-I\)</span> acts on degree-<span class="math inline">\(n\)</span>
+derivations as <span class="math inline">\((-1)^n=-1\)</span>, so there are no invariants.</p>
+<p>In degree ten take the common kernel of the raising and lowering
+operators on <span class="math inline">\(\gell_{10}\)</span>, a three-dimensional space. A normalizing
+invariant <span class="math inline">\(D\)</span> must satisfy <span class="math inline">\([D,\epsilon_4]\in\gu_{14}\)</span>.
+Adjoining these three brackets to a basis of the <span class="math inline">\(109\)</span>-dimensional
+<span class="math inline">\(\gu_{14}\)</span> raises the rank to <span class="math inline">\(111\)</span>. Thus this necessary condition
+has rank two, giving a degree-ten quotient upper bound of one.
+The exact two-row quotient certificate in
+Appendix <a class="ref" href="#s-A">A</a> proves this rank.</p>
+<p>For matching lower bounds, the arithmetic mixed-Tate Lie algebra
+injects into the geometric normalizer quotient by
+<a href="#bib-HainMatsumoto2020">Hain and Matsumoto (2020, Remark 29.3, p. 84)</a>.
+Their Proposition 29.1, p. 83, puts the nonzero classes of <span class="math inline">\(\sigma_3,\sigma_5\)</span>
+in ordinary degrees six and ten. Passing to outer derivations removes
+only the degree-two boundary line, so both classes survive.
+Their homogeneous <span class="math inline">\(\mathfrak{sl}_2\)</span>-invariant representatives
+<span class="math inline">\(z_3,z_5\)</span> normalize the entire geometric algebra, as stated and
+proved in <a href="#bib-Dorigoni2026">Dorigoni et al. (2026, Theorem 5.4.1(v)–(vi), pp. 54–55; Proposition 6.3.3, pp. 72–73,
+in arXiv version 3)</a>.
+These lower bounds prove the table.</p>
+<p>The same arithmetic Lie algebra maps faithfully to <span class="math inline">\(\grt\)</span> by Brown’s
+theorem (<a href="#bib-Brown2012">Brown, 2012</a>, Theorem 1.1). The invariant tripod dimensions and the arithmetic generators
+make that map an isomorphism through degree six, as in
+Proposition <a class="ref" href="#WB-0194.006">3.5</a>. Its elliptic
+normalizer map is an isomorphism through degree twelve after doubling
+degrees, by the table above. These two maps give the stated comparison.
+The only possible bracket of positive quotient degrees with total at
+most twelve is the bracket of the degree-six line with itself, which
+is zero. Hence the comparison includes all brackets in this range.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Limits of the finite classification</h2>
+<p>The canonical injection
+<span class="math display">\[\grt\longrightarrow N_{\gs_3}(\gp)/\gp\]</span>
+is proved to be an isomorphism through degree six. Equality in every
+degree would require an additional argument about the entire
+point-pushing normalizer. In particular, extending a derivation to one
+configuration extension does not by itself verify the two strand-map
+compatibilities in Enriquez–Furusho’s characterization
+(<a href="#bib-EnriquezFurusho2026">Enriquez and Furusho, 2026</a>, Theorem 13, pp. 8–10).</p>
+<p>The filling-ideal calculation determines all minimal homogeneous
+generator counts through degree six. It leaves both the generators
+in higher degrees and the relations among iterated brackets undetermined.
+The finite matrix construction terminates in any prescribed degree,
+but that fact alone supplies no uniform presentation.</p>
+<p>On the elliptic side, all odd-degree quotient pieces vanish by the
+<span class="math inline">\(\SL_2\)</span> parity argument. The computed even-degree quotient and its
+arithmetic comparison stop at degree twelve. The arithmetic existence
+theorems provide further normalizing classes, but the present calculation
+does not exhaust the higher even-degree normalizer. The normalizer
+classification here concerns graded rational Lie algebras; no group-level boundary-lifting
+assertion is used to infer a full profinite normality statement.</p>
+<h2 id="s-A"><span class="n">A</span> Exact finite certificates and verification</h2>
+<p>This appendix fixes every finite matrix, its exact elimination rule,
+and the explicit degree-ten elliptic obstruction using exact integer
+and rational arithmetic. The program that carries out this procedure, with its input and its
+complete output, is archived at
+<a href="https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench/tree/main/code/lie-normalizer-exhaustion" class="uri">https://github.com/KokunoYumeto/k-theory-and-galois-groups-workbench/tree/main/code/lie-normalizer-exhaustion</a>.</p>
+<h3 id="s-A.1"><span class="n">A.1</span> Basis order and the elimination rule</h3>
+<p>For each degree, list standard Lyndon words lexicographically, using
+<span class="math inline">\(x&lt;y&lt;z\)</span>, <span class="math inline">\(a&lt;b\)</span> or <span class="math inline">\(u&lt;v\)</span> as appropriate. A derivation coordinate
+<span class="math inline">\(i:w\)</span> is the coefficient of <span class="math inline">\(b(w)\)</span> in <span class="math inline">\(D(i)\)</span>; order these coordinates
+lexicographically. All finite indices in this appendix start at zero.</p>
+<p>Process columns in their stated order. Subtract the previously stored
+normalized pivot columns in insertion order. For a nonzero residual,
+choose its least nonzero coordinate and divide by that coefficient.
+For a zero residual, the same operations on the domain coordinate
+vector give a kernel relation. List those relations in the order
+in which the zero residuals occur. This rule fixes the signs and
+normalizations of every kernel basis below. Primitive normalization,
+where specified, clears denominators, divides by their integer
+greatest common divisor and makes the least nonzero coordinate positive.</p>
+<p>For <span class="math inline">\(n&gt;1\)</span>, order the spherical boundary columns first by generator
+<span class="math inline">\(x,y,z\)</span> and then by Lyndon word <span class="math inline">\(w\)</span> of length <span class="math inline">\(n\)</span>; the column is
+<span class="math inline">\([b(w),x_i]\)</span>. Turn the ordered kernel relations into conjugator
+triples, then into derivation triples. This gives <span class="math inline">\(S_n\)</span>; set
+<span class="math inline">\(S_1=(u,v)\)</span>. The point-pushing columns are the lexicographically
+ordered Lyndon brackets on <span class="math inline">\(u,v\)</span>. For the normalizer, concatenate
+the residuals of <span class="math inline">\([D,u]\)</span> and <span class="math inline">\([D,v]\)</span>, in that order. For filling,
+set <span class="math inline">\(x=0\)</span> in the <span class="math inline">\(y,z\)</span> values. Its ordered kernel gives <span class="math inline">\(K_n\)</span>;
+set <span class="math inline">\(K_1=S_1\)</span>. The ideal columns are <span class="math inline">\([A,B]\)</span>, ordered first by
+<span class="math inline">\(i=1,\ldots,n-1\)</span>, then by <span class="math inline">\(A\in S_i\)</span>, then by <span class="math inline">\(B\in K_{n-i}\)</span>.
+Zero columns keep their positions. Appending <span class="math inline">\(K_n\)</span> to the ideal
+columns and retaining the columns which increase the rank gives
+the minimal representatives.</p>
+<p>For the elliptic geometric columns in even degree <span class="math inline">\(n\)</span>, start with
+<span class="math inline">\(e_n^{(j)}=(\ad f)^j\epsilon_n\)</span>, <span class="math inline">\(0\le j\le n-2\)</span>.
+Append all brackets of the previously selected degree-<span class="math inline">\(i\)</span> and
+degree-<span class="math inline">\((n-i)\)</span> bases, with <span class="math inline">\(4\le i\le n-i\)</span> even; for equal degrees
+keep only pairs with first index smaller than the second.
+Eliminate separately by weight. Retained basis vectors keep their
+original global column order, rather than being grouped by weight.</p>
+<p>For an even degree <span class="math inline">\(n\)</span>, the weight-zero boundary matrix has first
+the <span class="math inline">\(a:w\)</span> domain columns with <span class="math inline">\(w\)</span> of length <span class="math inline">\(n+1\)</span> and weight <span class="math inline">\(1\)</span>,
+then the <span class="math inline">\(b:w\)</span> columns of weight <span class="math inline">\(-1\)</span>. Their images are respectively
+<span class="math inline">\([b(w),b]\)</span> and <span class="math inline">\([a,b(w)]\)</span>. Its ordered kernel gives the ambient
+weight-zero basis. Applying the raising and lowering operators
+gives the raw invariant kernel. Reducing the two blocks first
+against the corresponding geometric weight spaces gives the
+quotient-invariant kernel. These rules determine every matrix and kernel basis uniquely over <span class="math inline">\(\Q\)</span>.</p>
+<article class="stmt lemma" id="WB-0194.010"><p class="sh"><a class="num" href="#WB-0194.010">Lemma A.1</a>. <a class="tag" href="../../t/WB-0194.010/index.html" title="permanent address of this statement">WB-0194.010</a></p><div class="st it"><p>The finite procedure in this appendix gives the dimensions in
+Propositions <a class="ref" href="#WB-0194.005">3.4</a>
+and <a class="ref" href="#WB-0194.008">4.2</a>, and the upper
+bounds used in Theorem <a class="ref" href="#WB-0194.009">4.3</a>.
+Its selected columns and insertion-ordered pivot coordinates
+give nonsingular minors; its zero residuals give all remaining
+column relations.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+The Lyndon triangularity theorem
+<a href="#bib-LalondeRam1995">Lalonde and Ram (1995, §1, (1.1)–(1.3))</a> identifies each Lie
+polynomial with its coordinate vector over the integers.
+Inserting a column preserves the span of all processed columns.
+Every stored pivot column is zero at all earlier pivot coordinates.
+The selected minor becomes triangular after the recorded column
+operations, so its determinant is the product of the recorded
+nonzero pivot values. Every rejected column has an explicit
+relation with earlier selected columns. Induction on the number
+of columns proves both rank bounds and the kernel-basis assertion.</p>
+<p>The spherical boundary, filling, bracket and normalizer matrices
+are exactly the matrices defined in their proofs. For the geometric
+elliptic piece, induction on a bracket word shows that every word
+is either an epsilon orbit vector or a bracket of two shorter
+words, so the recursive column list exhausts the whole piece.
+The weight-zero constraints impose both raising and lowering
+conditions; the separate positive constraint uses
+<span class="math inline">\([D,\epsilon_4]\)</span>. Enumerating these finite lists and performing the preceding exact
+rational operations yields the displayed ranks. Comparison with the
+lower bounds of <a href="#bib-HainMatsumoto2020">Hain and Matsumoto (2020, Remark 29.3)</a> and
+<a href="#bib-Dorigoni2026">Dorigoni et al. (2026, Theorem 5.4.1(v)–(vi))</a> supplies the matching
+full-normalizer lower bounds; the finite matrix calculation itself
+proves the upper bounds.</p>
+<p class="qed">□</p></div>
+<h3 id="s-A.2"><span class="n">A.2</span> The minimal ideal representatives</h3>
+<p>The selection rule above gives eighteen primitive integral triples:
+two in degree one, three in degree three and thirteen in degree five.
+Each representative is uniquely determined by its kernel-basis index
+and the Lyndon coordinates of its three values. The degree-one pair is <span class="math inline">\(-u,-v\)</span>; the first degree-three
+representative is the derivation <span class="math inline">\(E\)</span> in
+Corollary <a class="ref" href="#WB-0194.004">3.3</a>.
+There are no representatives in degrees two, four or six. Since the
+quotient by <span class="math inline">\([\gs_{3,+},\mathfrak k]\)</span> measures minimal ambient-ideal
+generators, these data give explicit lifts of every class counted in
+Proposition <a class="ref" href="#WB-0194.005">3.4</a>.</p>
+<h3 id="s-A.3"><span class="n">A.3</span> Elliptic geometric weight multiplicities</h3>
+<p>The recursion gives the following weight multiplicities.
+Negative weights have the same multiplicities as positive weights;
+a dash denotes zero.
+<span class="math display">\[\begin{array}{c|rrrrrrr|r}
+n&amp;0&amp;2&amp;4&amp;6&amp;8&amp;10&amp;12&amp;\dim\gu_n\\\hline
+
+4&amp;1&amp;1&amp;-&amp;-&amp;-&amp;-&amp;-&amp;3\\
+6&amp;1&amp;1&amp;1&amp;-&amp;-&amp;-&amp;-&amp;5\\
+8&amp;2&amp;2&amp;1&amp;1&amp;-&amp;-&amp;-&amp;10\\
+10&amp;4&amp;4&amp;3&amp;2&amp;1&amp;-&amp;-&amp;24\\
+12&amp;8&amp;8&amp;6&amp;4&amp;2&amp;1&amp;-&amp;50\\
+14&amp;17&amp;16&amp;13&amp;9&amp;5&amp;2&amp;1&amp;109\\
+\end{array}\]</span></p>
+<h3 id="s-A.4"><span class="n">A.4</span> The degree-ten elliptic quotient certificate</h3>
+<p>Write <span class="math inline">\(L_w=b(w)\)</span>. Let <span class="math inline">\(I_1,I_2,I_3\)</span> denote the primitive integral raw invariant
+derivations in degree ten, in the order specified above.
+The following table gives their <span class="math inline">\(a\)</span>-values. Their <span class="math inline">\(b\)</span>-values are
+uniquely determined by
+<span class="math inline">\([I_i(a),b]+[a,I_i(b)]=0\)</span>: a homogeneous Lie element of length
+eleven commuting with <span class="math inline">\(a\)</span> is zero. Existence and all three linear
+invariance equations follow directly by substitution or from the
+ordered weight-zero kernel elimination above. Every omitted coefficient is zero.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(w\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([L_w]I_1(a)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([L_w]I_2(a)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\([L_w]I_3(a)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaababbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaabbbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaabaabbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaabababbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaababbabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaababbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-20\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaabbaabbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaabbababb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-40\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaabbabbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaabbbaabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaabbbabab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaabbbbaab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabaababbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabaabbabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabaabbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-20\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaababaabbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaababababb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabababbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaababbaabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaababbabab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaababbbaab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabbaababb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabbaabbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-35\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabbabaabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabbababab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabbabbaab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabbbaabab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaabbbabaab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aabaabaabbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aabaabababb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aabaababbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aabaabbaabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aabaabbabab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aababaababb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aababaabbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aabababaabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aababababab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Define two linear functionals <span class="math inline">\(\lambda_1,\lambda_2\)</span> by the
+following coefficients on the Lyndon coordinates of the <span class="math inline">\(a\)</span>-value.
+Coordinates not printed have coefficient zero.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(w\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaaaabbbbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(292913\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24464491\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaaababbbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-53574\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4457778\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaaabbabbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20050\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1680212\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaabaabbbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14862\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1252374\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaabababbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3742\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(315782\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaababbabbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-15110\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1278382\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaababbbabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2710\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(228374\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaababbbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2674\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-223850\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaabbababbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3054\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(257430\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabaababbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(360\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(31668\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabaabbbabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-444\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-39240\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabaabbbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(372\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34524\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaababababbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(144\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11100\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabababbabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4428\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabababbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4140\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaababbababb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaabaababbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-576\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaabababababb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(288\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Both functionals vanish on the entire geometric
+degree-fourteen space. Only weight two contributes to these
+coordinates. Its twenty raw columns are listed next, using
+<span class="math inline">\(e_k^{(j)}=(\ad f)^j\epsilon_k\)</span>.
+The subscripts are their zero-based global raw indices.</p>
+<p><span class="math display">\[\begin{array}{c|l}
+C_{5}&amp;e_{14}^{(5)}\\
+C_{17}&amp;[e_{4}^{(0)},e_{10}^{(4)}]\\
+C_{25}&amp;[e_{4}^{(0)},[e_{4}^{(0)},e_{6}^{(3)}]]\\
+C_{29}&amp;[e_{4}^{(0)},[e_{4}^{(1)},e_{6}^{(2)}]]\\
+C_{33}&amp;[e_{4}^{(0)},[e_{4}^{(2)},e_{6}^{(1)}]]\\
+C_{40}&amp;[e_{4}^{(1)},e_{10}^{(3)}]\\
+C_{48}&amp;[e_{4}^{(1)},[e_{4}^{(0)},e_{6}^{(2)}]]\\
+C_{52}&amp;[e_{4}^{(1)},[e_{4}^{(1)},e_{6}^{(1)}]]\\
+C_{56}&amp;[e_{4}^{(1)},[e_{4}^{(2)},e_{6}^{(0)}]]\\
+C_{63}&amp;[e_{4}^{(2)},e_{10}^{(2)}]\\
+C_{71}&amp;[e_{4}^{(2)},[e_{4}^{(0)},e_{6}^{(1)}]]\\
+C_{75}&amp;[e_{4}^{(2)},[e_{4}^{(1)},e_{6}^{(0)}]]\\
+C_{89}&amp;[e_{6}^{(0)},e_{8}^{(4)}]\\
+C_{94}&amp;[e_{6}^{(0)},[e_{4}^{(1)},e_{4}^{(2)}]]\\
+C_{98}&amp;[e_{6}^{(1)},e_{8}^{(3)}]\\
+C_{103}&amp;[e_{6}^{(1)},[e_{4}^{(0)},e_{4}^{(2)}]]\\
+C_{107}&amp;[e_{6}^{(2)},e_{8}^{(2)}]\\
+C_{112}&amp;[e_{6}^{(2)},[e_{4}^{(0)},e_{4}^{(1)}]]\\
+C_{116}&amp;[e_{6}^{(3)},e_{8}^{(1)}]\\
+C_{125}&amp;[e_{6}^{(4)},e_{8}^{(0)}]\\
+\end{array}\]</span>
+Four relations, verified by bracket expansion, give the upper rank bound sixteen:
+<span class="math display">\[\begin{align*}
+ C_{56}-C_{75}+C_{94}&amp;=0,\\
+ C_{33}-C_{71}+C_{103}&amp;=0,\\
+ C_{29}-C_{48}+C_{112}&amp;=0,\\
+ -C_{17}-4C_{40}-6C_{63}
+ +3C_{89}+12C_{98}+18C_{107}
+ +12C_{116}+3C_{125}&amp;=0.\end{align*}\]</span>
+For the matching lower bound, the selected columns below have
+the insertion-ordered pivots shown. All coordinates refer to
+the <span class="math inline">\(a\)</span>-value. The determinant of the selected minor is
+<span class="math display">\[2395089256661247111102829323878400000\ne0.\]</span></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Column</th>
+<th style="text-align: left;">Pivot word</th>
+<th style="text-align: right;">Pivot value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaaaabbbbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(95040\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{17}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaaababbbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1680\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{25}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaabababbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{29}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaababbabbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{33}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabababbabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-84\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{40}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaaabbabbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(672\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{48}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaababbbabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-24\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{52}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabaabbbabb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{56}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaabaababbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(42\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{63}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabaababbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1056\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{71}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabaabbbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{75}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaababababbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-63/5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{89}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaabaabbbbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-720\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{98}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaababbbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1440\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{107}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaaabbababbb}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(720\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(C_{116}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathtt{aaaaaabababbbab}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(360\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Substitution into the two functionals gives
+<span class="math display">\[R=\bigl(\lambda_j([I_i,\epsilon_4])\bigr)_{j,i}
+ =\begin{pmatrix}-60&amp;480&amp;3300\\-3852&amp;52416&amp;316980\end{pmatrix}.\]</span>
+Divide the first row by <span class="math inline">\(60\)</span> and replace the second by
+<span class="math inline">\((R_2/36-107R_1/60)/40\)</span>. The resulting matrix is
+<span class="math display">\[M=\begin{pmatrix}-1&amp;8&amp;55\\0&amp;15&amp;73\end{pmatrix}.\]</span>
+Its first two columns have determinant <span class="math inline">\(-15\)</span>, and its kernel
+is spanned by <span class="math inline">\((241,-73,15)\)</span>. The complete quotient residual also vanishes on this vector.
+Thus the positive-degree obstruction has rank exactly two.
+These are upper bounds for the full normalizer. The arithmetic
+classes in the proof of Theorem <a class="ref" href="#WB-0194.009">4.3</a>
+supply the separate full-normalizer lower bounds.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote the mathematics, the text and the program for Appendix <a class="ref" href="#s-A">A</a>. Gemini 4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-Brown2012"><span class="lab">[Brown, 2012]</span>F. Brown, Mixed Tate motives over <span class="math inline">\(\mathbb Z\)</span>,
+<em>Ann. of Math.</em> 175 (2012), 949–976.
+<a href="https://doi.org/10.4007/annals.2012.175.2.10">doi:10.4007/annals.2012.175.2.10</a>.
+<a href="https://arxiv.org/abs/1102.1312">arXiv:1102.1312</a>.</li><li id="bib-Darne2025"><span class="lab">[Darné, 2025]</span>J. Darné, Braids, inner automorphisms and the Andreadakis problem,
+<em>Ann. Inst. Fourier (Grenoble)</em> 75 (2025), no. 1, 185–227.
+<a href="https://doi.org/10.5802/aif.3662">doi:10.5802/aif.3662</a>.
+<a href="https://arxiv.org/abs/2006.04398">arXiv:2006.04398</a>.</li><li id="bib-Dorigoni2026"><span class="lab">[Dorigoni et al., 2026]</span>D. Dorigoni, M. Doroudiani, J. Drewitt, M. Hidding, A. Kleinschmidt,
+O. Schlotterer, L. Schneps and B. Verbeek,
+Canonicalizing zeta generators: genus zero and genus one,
+<em>Comm. Math. Phys.</em> 407 (2026), article 12;
+published online 8 December 2025.
+<a href="https://doi.org/10.1007/s00220-025-05489-x">doi:10.1007/s00220-025-05489-x</a>.
+<a href="https://arxiv.org/abs/2406.05099v3">arXiv:2406.05099v3</a>, 13 November 2025; the page locators above refer to this author version.</li><li id="bib-Drinfeld1991"><span class="lab">[Drinfeld, 1991]</span>V. G. Drinfeld, On quasitriangular quasi-Hopf algebras and on a group that is closely connected with <span class="math inline">\(\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\)</span>,
+<em>Leningrad Math. J.</em> 2 (1991), no. 4, 829–860;
+Russian original, <em>Algebra i Analiz</em> 2 (1990), no. 4.
+<a href="https://www.lamfa.u-picardie.fr/marin/docs/drinfeld.pdf" class="uri">https://www.lamfa.u-picardie.fr/marin/docs/drinfeld.pdf</a>.</li><li id="bib-EnriquezFurusho2026"><span class="lab">[Enriquez and Furusho, 2026]</span>B. Enriquez and H. Furusho,
+<em>A stabilizer interpretation of the Grothendieck–Teichmüller group
+<span class="math inline">\(\mathsf{GRT}_1(\mathbf k)\)</span></em>, arXiv:2607.09231v1, 10 July 2026.
+<a href="https://arxiv.org/abs/2607.09231v1" class="uri">https://arxiv.org/abs/2607.09231v1</a>.</li><li id="bib-HainMatsumoto2020"><span class="lab">[Hain and Matsumoto, 2020]</span>R. Hain and M. Matsumoto, Universal mixed elliptic motives,
+<em>J. Inst. Math. Jussieu</em> 19 (2020), no. 3, 663–766.
+<a href="https://doi.org/10.1017/S1474748018000130">doi:10.1017/S1474748018000130</a>.
+<a href="https://arxiv.org/abs/1512.03975">arXiv:1512.03975</a>, version 4, 22 December 2017. All page locators refer to that author version.</li><li id="bib-Ihara1992"><span class="lab">[Ihara, 1992]</span>Y. Ihara, On the stable derivation algebra associated with some braid groups,
+<em>Israel J. Math.</em> 80 (1992), 135–153.
+<a href="https://www.maths.dur.ac.uk/users/herbert.gangl/Ihara_stable_derivation.pdf" class="uri">https://www.maths.dur.ac.uk/users/herbert.gangl/Ihara_stable_derivation.pdf</a>.</li><li id="bib-Kohno1985"><span class="lab">[Kohno, 1985]</span>T. Kohno, Série de Poincaré-Koszul associée aux groupes de tresses pures,
+<em>Invent. Math.</em> 82 (1985), no. 1, 57–75.
+<a href="https://doi.org/10.1007/BF01394779">doi:10.1007/BF01394779</a>.</li><li id="bib-LalondeRam1995"><span class="lab">[Lalonde and Ram, 1995]</span>P. Lalonde and A. Ram, Standard Lyndon bases of Lie algebras and enveloping algebras,
+<em>Trans. Amer. Math. Soc.</em> 347 (1995), no. 5, 1821–1830.
+Author’s machine-readable edition of §1:
+<a href="https://soimeme.org/~arunram/Preprints/SLBOLAAEALyndonWordsAndTheFreeLieAlgebra.html" class="uri">https://soimeme.org/~arunram/Preprints/SLBOLAAEALyndonWordsAndTheFreeLieAlgebra.html</a>.</li><li id="bib-Tsunogai1995"><span class="lab">[Tsunogai, 1995]</span>H. Tsunogai, On some derivations of Lie algebras related to Galois representations,
+<em>Publ. Res. Inst. Math. Sci.</em> 31 (1995), no. 1, 113–134.
+<a href="https://doi.org/10.2977/prims/1195164794">doi:10.2977/prims/1195164794</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

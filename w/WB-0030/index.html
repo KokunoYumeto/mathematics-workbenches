@@ -1,554 +1,107 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grothendieck&#x27;s SGA 2 questions on local cohomology and homotopical depth | Mathematics workbenches</title><meta name="description" content="Grothendieck’s SGA 2 proposed that integral local cohomology and local simple connectivity determine homotopical depth. The original conjecture is false, as Hamm and Lê later observed. We give a completely specified finite polyhedral counterexample and prove the exact repair for finite conical links"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
-<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themaintheorem": "\\Alph{maintheorem}", "Spec": "\\operatorname{Spec}", "Frac": "\\operatorname{Frac}", "Clop": "\\operatorname{Clop}", "et": "\\mathrm{\\acute et}", "ZZ": "\\mathbf Z", "QQ": "\\mathbf Q", "OO": "\\mathcal O", "hd": "\\operatorname{hd}", "Ext": "\\operatorname{Ext}", "Hom": "\\operatorname{Hom}", "Pic": "\\operatorname{Pic}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<title>Torsion of local cohomology is the exact obstruction in Grothendieck&#x27;s local Hurewicz criterion | Mathematics workbenches</title><meta name="description" content="For a combinatorially locally finite polyhedral pair \((X,Y)\) and \(n\ge3\) , the homotopical depth of \(X\) along \(Y\) is at least \(n\) if and only if, at every point of \(Y\) , the local complements are simply connected, the integral local cohomology stalks vanish below degree \(n\) , and the s"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themain": "\\Alph{main}", "Z": "\\mathbf Z", "Q": "\\mathbf Q", "Tor": "\\operatorname{tors}", "Hom": "\\operatorname{Hom}", "Ext": "\\operatorname{Ext}", "hd": "\\operatorname{hd}", "HH": "\\mathcal H"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
 <script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
 <body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
 <nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
 <a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
 <nav class="crumbs"><a href="../../index.html">Home</a> › WB-0030</nav>
 <main>
-<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Grothendieck’s SGA 2 questions
-on local cohomology and homotopical depth</h1><p class="sub">Cohomology and motives IV: schemes, V</p><p class="meta">WB-0030 · <a href="https://hexagonmath.org/2611.01476">hexagon:2611.01476</a>, version 2 · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0030/v2">source, checks and records</a> · 30 November 2026; version~2, 2 December 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p></div>
-<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
-mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing paragraph for
-who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
-they are dedicated to the public domain under CC0 1.0.</p>
-<div class="abstract" data-pagefind-body><p>Grothendieck’s SGA 2 proposed that integral local cohomology and local
-simple connectivity determine homotopical depth. The original conjecture
-is false, as Hamm and Lê later observed. We give a completely specified
-finite polyhedral counterexample and prove the exact repair for finite
-conical links: the next integral cohomology group must also be
-torsion-free. A suspension turns a two-torsion homology class into the
-first nonzero homotopy group, while integral cohomology detects it one
-degree later. We place this calculation beside Eyral’s established
-local-to-global depth theorem, a polynomial form of Hartshorne’s
-counterexample to the local-cohomology finiteness conjecture, and
-Grothendieck’s parafactoriality theorem. These statements concern
-distinct questions in the seminar.</p></div>
-<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The local Hurewicz question</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Conical local invariants</a></li><li><a href="#s-4"><span class="n">4</span> The finite torsion example</a></li><li><a href="#s-5"><span class="n">5</span> The missing torsion condition</a></li><li><a href="#s-6"><span class="n">6</span> Eyral’s local-to-global theorem</a></li><li><a href="#s-7"><span class="n">7</span> Hartshorne’s local-cohomology obstruction</a></li><li><a href="#s-8"><span class="n">8</span> The positive parafactoriality theorem and scope</a></li><li><a href="#s-method-and-records">Method and records</a></li><li><a href="#bibliography">References</a></li></ol></nav>
-<div id="WB-0030.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 4 checks: 1 independent re-proof, 1 targeted proof check, 1 used and rechecked in this run, 1 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA22_run2:B:PM9; earlier records of a run of ours, unpublished: the research run&#x27;s statement of Eyral&#x27;s local-to-global theorem, compared clause by clause with the paper&#x27;s statement of it]] Scope: Full available source statement and all clauses compared. Missing original files and fragment-only records are identified explicitly; no new certification of an unread historical proof. Outcome: All hypotheses agree: Hausdorff pair homeomorphic to a combinatorially locally finite complex and a subcomplex, hence Y closed; X second countable; n&gt;=1; a cofinal neighborhood system of (n-1)-connected relative pairs at every point of Y; global (n-1)-connectivity and the stated analytic application. Its historical reference to the Hurewicz counterexample is contextual, not a mathematical dependency. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (1,978 works): nothing on homotopical depth, the local Hurewicz conjecture, local-cohomology finiteness or parafactoriality.</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting version 2: [the paper as a whole: the statements] Citation check against the source. The statements of version 2 compared with those of version 1 by program: the same eight statements and the same proofs, word for word. Hamm and Lê&#x27;s paper was not opened.</li><li><b>2026-12-01</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, run HEXAGON_SELF_CORRECTION, paper 09, checkpoint 11: [the paper as a whole] Both main theorems reconstructed before their proofs were read; the original computation rerun and fresh exact certificates; every citation looked up; no error in a statement or proof (its records: CHECK_EVENTS.tsv, REVIEW.md of that run).</li></ul></details></div>
-<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The local Hurewicz question</h2>
-<p>This fifth paper treats two SGA 2 questions adjacent to the comparison
-theorems of the preceding paper: whether cohomology detects local
-homotopical depth, and whether the <span class="math inline">\(I\)</span>-annihilator of a local
-cohomology module is finitely generated. The first is topological even though its
-motivation is the Lefschetz theory of singular algebraic and analytic
-spaces. The second is a commutative-algebra finiteness assertion.</p>
-<p>Grothendieck’s reminder “Questions dans SGA 1962” appears in
-his Montpellier notes, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c66">cote 66, scan 004</a>, printed page 3
-(<a href="#bib-Grothendieck66">Grothendieck, nd</a>). It names no individual conjecture.
-The two questions treated here are the explicit statements in
-Exposé XIII identified below.</p>
-<p>Grothendieck’s original local Hurewicz conjecture is <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XIII/#6">SGA 2,
-Exposé XIII, §6</a>, Conjecture A (<a href="#bib-SGA2">Grothendieck, 2005</a>).
-For a topological space <span class="math inline">\(X\)</span>, a locally closed subset <span class="math inline">\(Y\)</span> and <span class="math inline">\(n\geq3\)</span>,
-subject where needed to smoothness conditions such as local triangulability
-of the pair <span class="math inline">\((X,Y)\)</span>, it asserts that homotopical depth at least <span class="math inline">\(n\)</span> is equivalent to vanishing
-of the integral local cohomology sheaves in degrees below <span class="math inline">\(n\)</span>, together
-with vanishing of the local fundamental groups of the complement.
-The latter hypothesis is essential to the question: a
-nonsimply-connected homology sphere alone would not refute it.</p>
-<p>Write <span class="math inline">\(\mathcal H^i_Y(\ZZ_X)\)</span> for the local cohomology sheaf with
-support in <span class="math inline">\(Y\)</span> and constant integral coefficients. For <span class="math inline">\(x\in Y\)</span>,
-the local homotopy group in the convention of SGA 2 is
-<span class="math display">\[\pi_i^Y(X,x)=\varprojlim_{U\ni x}\pi_{i-1}(U\setminus Y)
- \qquad(i\geq2),\]</span>
-with compatible basepoints along a germ of path in the complement.
-Our pairs have a conical neighbourhood basis whose transition maps
-are homotopy equivalences; the vanishing assertions are independent
-of these choices. We write <span class="math inline">\(\hd_Y(X)\geq n\)</span> when each
-point of <span class="math inline">\(Y\)</span> has arbitrarily small neighbourhoods <span class="math inline">\(U\)</span> for which
-<span class="math inline">\((U,U\setminus Y)\)</span> is <span class="math inline">\((n-1)\)</span>-connected. In the polyhedral setting
-this is the homotopical depth of SGA 2; see
-<a href="#bib-Eyral2000">Eyral (2000, Definition 2.1 and Proposition 2.2, p. 828)</a>.
-For a connected link, the additional degree-zero and degree-one
-conditions in the original convention vanish automatically.
-For <span class="math inline">\(q\geq1\)</span>, a pair <span class="math inline">\((T,S)\)</span> is <span class="math inline">\(q\)</span>-connected when every path component
-of <span class="math inline">\(T\)</span> meets <span class="math inline">\(S\)</span> and its relative homotopy vanishes in degrees one through
-degree <span class="math inline">\(q\)</span>, for every basepoint in <span class="math inline">\(S\)</span>; zero-connectivity means
-that every path component of <span class="math inline">\(T\)</span> meets <span class="math inline">\(S\)</span>.</p>
-<article class="stmt maintheorem" id="WB-0030.001"><p class="sh"><a class="num" href="#WB-0030.001">Theorem A</a> <span class="ttl">(A finite counterexample)</span>. <a class="tag" href="../../t/WB-0030.001/index.html" title="permanent address of this statement">WB-0030.001</a></p><div class="st it">
-<p>There is a finite four-dimensional polyhedron <span class="math inline">\(X\)</span> with a vertex <span class="math inline">\(v\)</span>
-such that, for <span class="math inline">\(Y=\{v\}\)</span>,
-<span class="math display">\[\mathcal H^i_Y(\ZZ_X)=0\quad(i&lt;4),\qquad
- \pi_2^Y(X,v)=0,\qquad
- \pi_3^Y(X,v)\cong\ZZ/2.\]</span>
-Moreover <span class="math inline">\(\mathcal H^4_Y(\ZZ_X)_v\cong\ZZ/2\)</span>.
-Thus the integral local-cohomology and local-fundamental-group
-conditions of SGA 2’s Conjecture A do not imply <span class="math inline">\(\hd_Y(X)\geq4\)</span>,
-even for a finite polyhedral pair and a one-point closed subset.</p>
-</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-topology">5 Topology</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 4 targeted proof check, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-finite-local-hurewicz-counterexample]] Scope: Full generated statement and complete proof read; source-aware notation, hypothesis, dependency, credit and extraction check. Final extraction corrections separately reread; not a blind re-proof. Outcome: No blocking fault in this scope; source SHA256 0426599b221e06b4ae87d6efb0355f4f9b321bdabcd353a3141bcde8ad00ade0; unit SHA256 5f494f965788f1f5ac8f5ba04ffcffbbe254ba9eeabade2794c3e3d4bee295c2. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-finite-local-hurewicz-counterexample]] Scope: Complete Paper V expert reading, covering all eight labels. Expert source0a554d39, newcomer source33be852a; targeted edit confirmation at final0426599b. Not a third full reading and not a blind re-proof. Outcome: Passed after the precise changes recorded in the two-pass report; final mathematical and credit gate passed. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER05_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/ega_audit: [Theorem A [E:VOL_III_D_SCHEMES:theorem-finite-local-hurewicz-counterexample]] Scope: Complete Paper V newcomer reading, covering all eight labels. Expert source0a554d39, newcomer source33be852a; targeted edit confirmation at final0426599b. Not a third full reading and not a blind re-proof. Outcome: Passed after the precise changes recorded in the two-pass report; final mathematical and credit gate passed. Record: the run&#x27;s checks/records/ega_audit/VOL_III_D_SCHEMES_PAPER05_TWO_PASS_REVIEW.md.</li><li><b>2026-11-29</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Theorem A [E:VOL_III_D_SCHEMES:theorem-finite-local-hurewicz-counterexample]] Scope: All nine final paper pages viewed; final page2 definition edit re-viewed, remaining pages pixel-identical. Scope is the whole paper, all eight labels. Outcome: Final build has zero overfull boxes and no unresolved references/citations; presentation check only. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_05_page_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem A] Followed: the suspension of the six-vertex complex is simply connected (van Kampen), its reduced homology is Z/2 in degree two only (Mayer-Vietoris), Hurewicz gives the second homotopy group Z/2 and universal coefficients put the first nonzero integral cohomology, Z/2, in degree three; the cone lemma turns these into the local groups. The complex is the six-vertex real projective plane (every edge in two faces, every vertex link a 5-cycle, Euler characteristic 1), consistent with the computed homology.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Theorem A] Checked against the author TeX of the annotated French edition of SGA 2 (Laszlo; arXiv math/0511279v1), Exposé XIII, section 6: Conjecture A is stated for a space X and a locally closed Y, subject where needed to smoothness conditions such as local triangulability, with n &gt;= 3, the constant integral sheaf Z_X and the local fundamental groups pi_2^Y(X,x) = lim pi_1(U - U meet Y); the convention pi_i^Y = lim pi_(i-1) for i &gt;= 2 is in the same section, and Definition 6.1 sets the homotopical depth. The editor&#x27;s note attached to Conjecture A cites Hamm and Lê&#x27;s Example 3.1.3 and their Theorem 3.1.4, as the paper says. The paper&#x27;s account of the hypotheses was made exact after this check.</li></ul></details></article>
-<p>The point is a degree shift. A first nonzero finite torsion homology
-group has zero integral dual. Its contribution to integral cohomology
-appears through <span class="math inline">\(\Ext^1\)</span> one degree later. This discrepancy is exactly
-what the next theorem measures.</p>
-<p>For a nonempty finite polyhedron <span class="math inline">\(L\)</span>, let
-<span class="math inline">\(cL=(L\times[0,1])/(L\times\{0\})\)</span> be its cone and let <span class="math inline">\(v\)</span> be its
-vertex. Reduced cohomology is written <span class="math inline">\(\widetilde H^j\)</span>.</p>
-<article class="stmt maintheorem" id="WB-0030.002"><p class="sh"><a class="num" href="#WB-0030.002">Theorem B</a> <span class="ttl">(The exact finite-cone criterion)</span>. <a class="tag" href="../../t/WB-0030.002/index.html" title="permanent address of this statement">WB-0030.002</a></p><div class="st it">
-<p>Let <span class="math inline">\(L\)</span> be a nonempty connected finite polyhedron, let <span class="math inline">\(X=cL\)</span>,
-let <span class="math inline">\(Y=\{v\}\)</span>, and let <span class="math inline">\(n\geq3\)</span>. Then
-<span class="math display">\[\hd_Y(X)\geq n
- \quad\Longleftrightarrow\quad
- \begin{cases}
-  \pi_1(L)=0,\\
-  \widetilde H^j(L;\ZZ)=0&amp;\text{for }j&lt;n-1,\\
-  H^{n-1}(L;\ZZ)\text{ is torsion-free}.
- \end{cases}\]</span>
-Equivalently, the conditions on the right are local simple
-connectivity, <span class="math inline">\(\mathcal H^i_Y(\ZZ_X)=0\)</span> for <span class="math inline">\(i&lt;n\)</span>, and
-torsion-freeness of <span class="math inline">\(\mathcal H^n_Y(\ZZ_X)_v\)</span>.</p>
-</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-topology">5 Topology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem B [E:VOL_III_D_SCHEMES:theorem-finite-conical-depth-criterion]] Scope: Full generated statement and complete proof read; source-aware notation, hypothesis, dependency, credit and extraction check. Final extraction corrections separately reread; not a blind re-proof. Outcome: No blocking fault in this scope; source SHA256 0426599b221e06b4ae87d6efb0355f4f9b321bdabcd353a3141bcde8ad00ade0; unit SHA256 4cf9f1b42cc05889df92ce40b1e98da368b7d483e1744fedecab957449af33bd. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem B] Followed both directions: Hurewicz and universal coefficients for the forward one; for the converse, finite generation turns the vanishing of Hom and Ext into vanishing homology below degree n-2, the vanishing in degree n-2 leaves a finite group whose Ext^1 dual is the torsion of H^{n-1}, and successive Hurewicz steps give (n-2)-connectivity; the case n = 3 checked separately.</li></ul></details></article>
-<p>For <span class="math inline">\(n=3\)</span>, simple connectivity already gives the conclusion and the
-two cohomological conditions follow automatically. Finiteness of <span class="math inline">\(L\)</span>
-in higher degrees ensures that vanishing of <span class="math inline">\(\Hom(-,\ZZ)\)</span> leaves
-only finite torsion, which the next <span class="math inline">\(\Ext^1\)</span> term detects.
-No criterion for arbitrary nonconical pairs is asserted here.</p>
-<h3 id="s-1.1"><span class="n">1.1</span> Credit and scope</h3>
-<p>Hamm and Lê previously refuted the original conjecture (<a href="#bib-HammLe1990">Hamm and Lê, 1990</a>).
-The editorial note attached to Conjecture A in <a href="#bib-SGA2">Grothendieck (2005)</a>
-credits their Example 3.1.3 and identifies their corrected
-Theorem 3.1.4. The finite construction and the criterion
-below are proved directly from classical integral topology. They
-make the torsion obstruction explicit in the finite-cone category;
-they do not replace the analytic Lefschetz theorems of Hamm and Lê.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Statement</th>
-<th style="text-align: left;">Established source</th>
-<th style="text-align: left;">Form developed here</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Local Hurewicz conjecture</td>
-<td style="text-align: left;">Grothendieck, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XIII/#6">SGA 2 XIII§6</a>; its editorial
-note credits Hamm–Lê’s refutation and correction</td>
-<td style="text-align: left;">An explicit
-finite complex and the exact finite-cone torsion test</td>
-</tr>
-<tr>
-<td style="text-align: left;">Local-to-global homotopical depth</td>
-<td style="text-align: left;">Eyral, Theorem 2.4, p. 828</td>
-<td style="text-align: left;">The
-same theorem, with all topological hypotheses stated</td>
-</tr>
-<tr>
-<td style="text-align: left;">Integral homology and cohomology comparison</td>
-<td style="text-align: left;">Universal coefficients
-and Hurewicz; Hatcher, Theorems 3.2 and 4.32</td>
-<td style="text-align: left;">Their short combined
-consequence in Theorem B</td>
-</tr>
-<tr>
-<td style="text-align: left;">Failure of local-cohomology finiteness</td>
-<td style="text-align: left;">Hartshorne, §3,
-pp. 149–151</td>
-<td style="text-align: left;">A polynomial-ring version with an explicit infinite
-socle calculation</td>
-</tr>
-<tr>
-<td style="text-align: left;">Complete-intersection parafactoriality</td>
-<td style="text-align: left;">Grothendieck, SGA 2
-XI3.13(ii), XI3.14</td>
-<td style="text-align: left;">The existing positive theorem and its factoriality
-consequence, cited in their exact scope</td>
-</tr>
-</tbody>
-</table>
-<p>The cone in Theorem A is a topological example. No complex analytic
-realization is required by the original conjecture, and none is
-claimed. Eyral’s local-to-global theorem remains valid: it begins with
-local homotopy connectivity, not the insufficient integral-cohomology
-criterion. Likewise, the failure of the finiteness conjecture below
-does not affect the parafactoriality theorem already proved in SGA 2.</p>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Torsion of local cohomology is the exact obstruction in Grothendieck’s local Hurewicz criterion</h1><p class="meta">WB-0030 · <a href="https://hexagonmath.org/2611.01476">hexagon:2611.01476</a>, version 4 · <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench/tree/main/work/WB-0030/v4">source, checks and records</a> · 5 December 2026</p><p class="meta">Field: <a href="../../index.html#schemes-and-moduli-workbench">Schemes and moduli</a></p><p class="withdrawn"><b>Withdrawn from Hexagon.</b> After Hamm and Lê's correction of the conjecture, its statements follow in a few lines from the universal coefficient theorem, Milnor (1968) and Eyral (2000).</p></div>
+<p class="ai">AI-produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode; abstract, opening and closing note rewritten by Claude Fable 5.2 (Anthropic) at effort max. The closing note identifies the dated mathematical and editorial checks. No human has checked this text. To the extent that any rights exist in our text, they are dedicated to the public domain under CC0 1.0. Version 4 (7 December 2026) changes the credit to Michel Hua and the title, which now states the main theorem; version 3 was titled “The torsion obstruction in Grothendieck’s local Hurewicz question, after Hamm and Lê”.</p>
+<div class="abstract" data-pagefind-body><p>For a combinatorially locally finite polyhedral pair <span class="math inline">\((X,Y)\)</span> and <span class="math inline">\(n\ge3\)</span>, the homotopical depth of <span class="math inline">\(X\)</span> along <span class="math inline">\(Y\)</span> is at least <span class="math inline">\(n\)</span> if and only if, at every point of <span class="math inline">\(Y\)</span>, the local complements are simply connected, the integral local cohomology stalks vanish below degree <span class="math inline">\(n\)</span>, and the stalk in degree <span class="math inline">\(n\)</span> is torsion-free. For <span class="math inline">\(n\ge4\)</span> the first two conditions leave one local homotopy group, which is finite and whose character dual is the torsion of that stalk. This is the obstruction in Grothendieck’s integral local Hurewicz criterion of SGA 2, which Hamm and Lê Dũng Tráng refuted and corrected. The test depends only on the open simplex of the support and gives, by Eyral’s theorem, a global connectivity bound. For the Brieskorn family <span class="math inline">\(z_1^2+z_2^3+\cdots+z_N^3=0\)</span>, <span class="math inline">\(N\ge4\)</span>, of the annotated SGA 2 the group is <span class="math inline">\((\Z/2)^{a_N}\)</span>, <span class="math inline">\(a_N=(2^{N-1}+2(-1)^{N-1})/3\)</span>; a nine-vertex cone also exhibits it. A final algebraic remark gives a fractional-module realization of Grothendieck’s example concerning cofiniteness. GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced the mathematics and text and checked them in separate instances; Claude Opus 5.5 (Anthropic) at effort max checked an earlier version; Claude Fable 5.2 (Anthropic) at effort max rewrote the abstract and opening. No human has checked the paper.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Depth along a subpolyhedron</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> The local complement</a></li><li><a href="#s-4"><span class="n">4</span> Two computations of the obstruction</a></li><li><a href="#s-5"><span class="n">5</span> The finiteness question in the same exposé</a></li><li><a href="#s-scope-and-checks">Scope and checks</a></li><li><a href="#s-method">Method</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0030.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 12 checks: 2 independent re-proof, 7 targeted proof check, 1 used and rechecked in this run, 2 carried as background without fault found</summary><ul><li><b>2026-11-29</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [the paper as a whole [E:RESEARCH_SA22_run2:B:PM9; earlier records of a run of ours, unpublished: the research run&#x27;s statement of Eyral&#x27;s local-to-global theorem, compared clause by clause with the paper&#x27;s statement of it]] Scope: Full available source statement and all clauses compared. Missing original files and fragment-only records are identified explicitly; no new certification of an unread historical proof. Outcome: All hypotheses agree: Hausdorff pair homeomorphic to a combinatorially locally finite complex and a subcomplex, hence Y closed; X second countable; n&gt;=1; a cofinal neighborhood system of (n-1)-connected relative pairs at every point of Y; global (n-1)-connectivity and the stated analytic application. Its historical reference to the Hurewicz counterexample is contextual, not a mathematical dependency. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_identity_map.tsv ; checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026: every proof followed and every page of the deposit looked at; no fault found. Hexagon searched (1,978 works): nothing on homotopical depth, the local Hurewicz conjecture, local-cohomology finiteness or parafactoriality.</li><li><b>2026-12-01</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting version 2: [the paper as a whole: the statements] Citation check against the source. The statements of version 2 compared with those of version 1 by program: the same eight statements and the same proofs, word for word. Hamm and Lê&#x27;s paper was not opened.</li><li><b>2026-12-01</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, run HEXAGON_SELF_CORRECTION, paper 09, checkpoint 11: [the paper as a whole] Both main theorems reconstructed before their proofs were read; the original computation rerun and fresh exact certificates; every citation looked up; no error in a statement or proof (its records: CHECK_EVENTS.tsv, REVIEW.md of that run).</li><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, geometry reader: [the paper as a whole [V3D:rem-vsd-epi; earlier records of a run of ours, unpublished]] Outcome: Current complete statement and proof read. Local conical stability, universal-coefficient/Hurewicz indices, analytic degree shifts and regular-pair presentation checked in their stated scopes. Exact source openings and remaining original-source limits are separately recorded. Record: the run&#x27;s research/stage2/geometry/DEPTH_PROOF_READING.md; research/stage2/geometry/SOURCE_READINGS.tsv.</li><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, geometry reader: [the paper as a whole [V3D:rem-vsd-regularpair; earlier records of a run of ours, unpublished]] Outcome: Current complete statement and proof read. Local conical stability, universal-coefficient/Hurewicz indices, analytic degree shifts and regular-pair presentation checked in their stated scopes. Exact source openings and remaining original-source limits are separately recorded. Record: the run&#x27;s research/stage2/geometry/DEPTH_PROOF_READING.md; research/stage2/geometry/SOURCE_READINGS.tsv.</li><li><b>2026-12-02</b>, targeted proof check; Claude Opus 5.5 (Anthropic), effort max, reading reported in the attached 2 December supplement: [the paper as a whole [V3D:rem-vsd-epi; earlier records of a run of ours, unpublished]] Outcome: The supplement reports the depth paper right, including the Brieskorn groups N=4 through8 and the projective-plane example. This is an attributed incoming report, not a check performed by this Stage 2 worker. Record: the run&#x27;s Attached supplement 2026-12-02_1733UTC, SUPPLEMENT_README.md, Read and found right.</li><li><b>2026-12-02</b>, targeted proof check; Claude Opus 5.5 (Anthropic), effort max, reading reported in the attached 2 December supplement: [the paper as a whole [V3D:rem-vsd-regularpair; earlier records of a run of ours, unpublished]] Outcome: The supplement reports the depth paper right, including the Brieskorn groups N=4 through8 and the projective-plane example. This is an attributed incoming report, not a check performed by this Stage 2 worker. Record: the run&#x27;s Attached supplement 2026-12-02_1733UTC, SUPPLEMENT_README.md, Read and found right.</li><li><b>2026-12-03</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, additional_clean statement-only reconstructor: [the paper as a whole [V3D:rem-vsd-regularpair; earlier records of a run of ours, unpublished]] Outcome: PASS in all presentation, annihilator, quotient, Hom/Ext, transition, support and coefficient-basis assertions. Original worker completed Section 5 before target exposure, frozen 2026-12-03 01:01:38 UTC. Re-proof by the same model; not a different-model or human check. Declared earlier-result inputs and ordinary background remain explicit. This later record attributes the frozen event to its original worker. Record: the run&#x27;s research/stage2/additional_clean/INDEPENDENT_RECONSTRUCTION.md#Section 5 ; research/stage2/additional_clean/FREEZE.md ; frozen proof SHA256 5f009a256ea12d08d3a9a82e4800abc521aa116febda2d2e567eacb388971fe0 ; packet SHA256 f7e3c8d6461e1caa964d85d319ca520115bdf8aa59417455cc9cd4b7de50e9f8.</li><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, additional_comparison_finish source-aware checker: [the paper as a whole [V3D:rem-vsd-regularpair; earlier records of a run of ours, unpublished]] Outcome: PASS in all presentation, annihilator, quotient, Hom/Ext, transition, support and coefficient-basis assertions. Complete frozen derivation and corresponding printed proof read and compared after source exposure. Target source hashes and proof differences are recorded. No mathematical correction required. Record: the run&#x27;s research/stage2/additional_clean/TARGET_COMPARISON.md ; research/stage2/additional_clean/POST_FREEZE_CLARIFICATIONS.md ; research/stage2/additional_clean/SOURCE_CHECKS.tsv.</li><li><b>2026-12-05</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 84594201 (main), before posting: [the paper as a whole: the review of the posted version and the change note] Main read the stage-2 change note (CHANGES.md) and the stage-2 review of the posted version on 5 December 2026; the proofs were not re-derived by main.</li><li><b>2026-12-05</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, the III.D run&#x27;s second stage (checkpoint of 3 December 2026): review of the posted version, statement-first reconstructions of the main theorems, whole-paper referee: [the paper as a whole: every statement, proof and citation] Version 3 (5 December 2026), written by GPT-6 Astra (OpenAI), ChatGPT Pro mode, in the second stage of the run that wrote the earlier versions (checkpoint of 3 December 2026), after a review of the posted version, with separate statement-first reconstructions of the main theorems and a whole-paper referee.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Depth along a subpolyhedron</h2>
+<p>In <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XIII/#6">SGA 2, XIII, §6</a>, Conjecture A, Grothendieck asked whether homotopical depth along a closed subset is detected by two conditions: simple connectivity of the local complements, and vanishing of the integral local cohomology stalks below the given degree. Hamm and Lê refuted this and corrected it [<a href="#bib-HL">6</a>]. For polyhedral pairs, Theorem <a class="ref" href="#WB-0030.009">A</a> says exactly what the two conditions miss: the torsion of the local cohomology stalk in the first remaining degree, which, for <span class="math inline">\(n\ge4\)</span>, is the character dual of the one local homotopy group that is left. Theorem <a class="ref" href="#WB-0030.010">B</a> computes this group for a family of Brieskorn singularities.</p>
+<p>Let <span class="math inline">\(K\)</span> be a combinatorially locally finite simplicial complex, <span class="math inline">\(J\)</span> a subcomplex, <span class="math inline">\(X=|K|\)</span>, and <span class="math inline">\(Y=|J|\)</span>. The question is how much of a map of a disk into <span class="math inline">\(X\)</span> can be moved off <span class="math inline">\(Y\)</span> while its boundary stays in the complement. For an integer <span class="math inline">\(n\ge3\)</span>, write <span class="math inline">\(\hd_Y(X)\ge n\)</span> if each <span class="math inline">\(x\in Y\)</span> has a neighbourhood basis of sets <span class="math inline">\(U\)</span> for which <span class="math inline">\((U,U\setminus Y)\)</span> is <span class="math inline">\((n-1)\)</span>-connected. This means that every component meets the complement and that the relative homotopy sets or groups through degree <span class="math inline">\(n-1\)</span> vanish at every basepoint in the complement. In this setting Eyral’s Definition 2.1 and Proposition 2.2 identify this condition with Grothendieck’s definition by local homotopy groups [<a href="#bib-Eyral">3</a>, <a href="#bib-SGA">4</a>].</p>
+<p>Write <span class="math inline">\(A^i_x=\HH^i_Y(\Z_X)_x\)</span> for the stalk of integral local cohomology with support in <span class="math inline">\(Y\)</span>. For <span class="math inline">\(i\ge2\)</span> write <span class="math inline">\(P^i_x=\pi_i^Y(X,x)\)</span> for the inverse limit of <span class="math inline">\(\pi_{i-1}(U\setminus Y)\)</span> over shrinking neighbourhoods, with a basepoint moving along a radial path. Lemma <a class="ref" href="#WB-0030.011">3.1</a> identifies this system with a constant system up to homotopy. Vanishing of <span class="math inline">\(P^2_x\)</span> is required for all choices of local component and basepoint. For an abelian group <span class="math inline">\(G\)</span> write <span class="math inline">\(G^\vee=\Hom(G,\Q/\Z)\)</span> and <span class="math inline">\(\Tor G\)</span> for its torsion subgroup.</p>
+<article class="stmt main" id="WB-0030.009"><p class="sh"><a class="num" href="#WB-0030.009">Theorem A</a>. <a class="tag" href="../../t/WB-0030.009/index.html" title="permanent address of this statement">WB-0030.009</a></p><div class="st it"><p>Let <span class="math inline">\((X,Y)\)</span> be as above and <span class="math inline">\(n\ge3\)</span>. Then <span class="math inline">\(\hd_Y(X)\ge n\)</span> if and only if, for every <span class="math inline">\(x\in Y\)</span>,
+<span class="math display">\[P_x^2=0,\qquad A_x^i=0\ \ (0\le i&lt;n),\qquad \Tor A_x^n=0 .\]</span>
+If <span class="math inline">\(n\ge4\)</span> and the first two conditions hold at <span class="math inline">\(x\)</span>, then <span class="math inline">\(P^i_x=0\)</span> for <span class="math inline">\(2\le i&lt;n-1\)</span>. The remaining group <span class="math inline">\(P_x^{n-1}\)</span> is finite abelian, and there is a natural identification
+<span class="math display">\[(P_x^{n-1})^\vee \simeq \Tor A_x^n .\]</span>
+Each test depends only on the open simplex containing <span class="math inline">\(x\)</span>. The three conditions also imply that <span class="math inline">\((X,X\setminus Y)\)</span> is <span class="math inline">\((n-1)\)</span>-connected.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0030.011">Lemma 3.1</a></p></article>
+<p>Grothendieck asked for the equivalence with the first two conditions in <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XIII/#6">SGA 2, XIII, §6</a>, Conjecture A. The earlier refutation and correction are due to Hamm and Lê [<a href="#bib-HL">6</a>]; the annotated SGA 2 identifies their Example 3.1.3 and Theorem 3.1.4 [<a href="#bib-SGA">4</a>, XIII, §6, p. 155, note 23]. Theorem <a class="ref" href="#WB-0030.009">A</a> gives the obstruction in integral stalks for arbitrary locally finite polyhedral pairs. No priority claim is made for correcting the local Hurewicz criterion. Its global conclusion is Eyral’s theorem applied to the computed depth.</p>
+<article class="stmt main" id="WB-0030.010"><p class="sh"><a class="num" href="#WB-0030.010">Theorem B</a>. <a class="tag" href="../../t/WB-0030.010/index.html" title="permanent address of this statement">WB-0030.010</a></p><div class="st it"><p>For <span class="math inline">\(N\ge4\)</span> let <span class="math inline">\(X_N\subset\mathbf C^N\)</span> have equation
+<span class="math display">\[z_1^2+z_2^3+\cdots+z_N^3=0\]</span>
+and take support at <span class="math inline">\(0\)</span>. Put <span class="math inline">\(a_N=(2^{N-1}+2(-1)^{N-1})/3\)</span>. Then <span class="math inline">\(A^i_0=0\)</span> for <span class="math inline">\(i&lt;N\)</span>, and
+<span class="math display">\[A^N_0\simeq (\Z/2)^{a_N},\qquad
+            P^{N-1}_0\simeq (\Z/2)^{a_N}.\]</span>
+The local complement is simply connected and the homotopical depth is exactly <span class="math inline">\(N-1\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0030.011">Lemma 3.1</a></p></article>
+<p>Theorem <a class="ref" href="#WB-0030.010">B</a> computes the obstruction for the family in SGA 2’s editorial note from the classical Brieskorn–Pham calculation of monodromy. General Brieskorn–Pham link homology is computable by Randell’s algorithm, as described by Boyer and Galicki [<a href="#bib-BG">2</a>, Example 71 and the passage following Proposition 72]. Their example treats the order for equal exponents when their number equals their common value, including three cubes and a fourth coprime exponent. Here one quadratic exponent is fixed and the number of cubic exponents varies. We specialize the monodromy to obtain a closed group formula and relate it to depth. The smallest member has a group of order four. Example <a class="ref" href="#WB-0030.012">4.1</a> realizes a group of order two on a finite four-dimensional polyhedron. This paper is version 3 of hexagon:2611.01476, following version 2 of 2 December 2026. It takes in the finite-cone criterion and polyhedral example of [<a href="#bib-Earlier">13</a>, Theorems A and B]. It extends the test to subcomplexes, identifies its obstruction group, and gives the calculation for the analytic example. Section <a class="ref" href="#s-5">5</a> takes in both the regular-pair construction and the coefficient models from the prepared paper <em>Failure of quotient stability for Hom-cofinite modules, after Grothendieck</em> by realizing Grothendieck’s construction in one localization.</p>
 <h2 id="s-2"><span class="n">2</span> Proof overview</h2>
-<p>The proof of Theorem A begins with a six-vertex simplicial complex.
-A spanning tree reduces its integral one-cycle lattice to ten chord
-coordinates. The ten triangle boundaries leave exactly one generator
-of order two and no two-cycle. Suspending this connected complex kills
-its fundamental group and shifts the torsion class into degree two.
-Hurewicz identifies that class with the first nonzero homotopy group.
-Universal coefficients place the corresponding integral cohomology
-class in degree three. Passing to the cone shifts local cohomology
-once more and gives the stated failure in local homotopy degree three.</p>
-<p>The same calculation explains the repair. Vanishing integral
-cohomology below degree <span class="math inline">\(n-1\)</span> eliminates the free parts of the relevant
-homology groups, but can leave a finite torsion group in degree <span class="math inline">\(n-2\)</span>.
-The torsion in the next cohomology group is exactly its <span class="math inline">\(\Ext^1\)</span> dual.
-Once it vanishes, successive applications of Hurewicz yield the required
-connectivity. Finite generation is used precisely in this conversion
-from dual vanishing to finite torsion.</p>
-<p>The local-cohomology example has a different mechanism. In a
-hypersurface quotient of a polynomial ring, a two-element Čech
-complex contains infinitely many independent classes killed by the
-maximal ideal. A monomial embedding makes their independence visible.
-This is the polynomial version of Hartshorne’s obstruction, so its
-short calculation is separated from the existing parafactoriality
-and local-to-global theorems.</p>
-<h2 id="s-3"><span class="n">3</span> Conical local invariants</h2>
-<p>This section fixes the degree shifts relating a link to its cone.
-Ordinary homology and cohomology below are singular theories with
-integral coefficients. Simplicial and singular homology agree by
-<a href="#bib-Hatcher2002">Hatcher (2002, Theorem 2.27, pp. 128–130)</a>; constant-sheaf and
-singular cohomology agree on locally contractible spaces by
-<a href="#bib-Petersen2022">Petersen (2022, Theorem 1.2)</a>.</p>
-<article class="stmt lemma" id="WB-0030.003"><p class="sh"><a class="num" href="#WB-0030.003">Lemma 3.1</a> <span class="ttl">(The cone and its link)</span>. <a class="tag" href="../../t/WB-0030.003/index.html" title="permanent address of this statement">WB-0030.003</a></p><div class="st it">
-<p>Let <span class="math inline">\(L\)</span> be a nonempty connected finite polyhedron, <span class="math inline">\(X=cL\)</span>, and
-<span class="math inline">\(Y=\{v\}\)</span>. Then
-<span class="math display">\[\mathcal H^0_Y(\ZZ_X)=0,\qquad
- \mathcal H^i_Y(\ZZ_X)_v\cong\widetilde H^{i-1}(L;\ZZ)
- \quad(i\geq1),\]</span>
-and these sheaves vanish away from <span class="math inline">\(v\)</span>. For <span class="math inline">\(i\geq2\)</span>,
-<span class="math display">\[\pi_i^Y(X,v)\cong\pi_{i-1}(L).\]</span>
-Consequently <span class="math inline">\(\hd_Y(X)\geq n\)</span>, for <span class="math inline">\(n\geq3\)</span>, if and only if
-<span class="math inline">\(L\)</span> is <span class="math inline">\((n-2)\)</span>-connected.</p>
-</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0030.004">Lemma 4.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-topology">5 Topology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 3.1 [E:VOL_III_D_SCHEMES:lemma-cone-local-invariants]] Scope: Full generated statement and complete proof read; source-aware notation, hypothesis, dependency, credit and extraction check. Final extraction corrections separately reread; not a blind re-proof. Outcome: No blocking fault in this scope; source SHA256 0426599b221e06b4ae87d6efb0355f4f9b321bdabcd353a3141bcde8ad00ade0; unit SHA256 8edbd3484d342b3585c7e4d25ffe5cfd3b2c0daafc11cfe690cb2530099e182e. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 3.1] Followed: the open cones form a neighbourhood basis by compactness; the support sequence with the contractible cone gives the shifted reduced cohomology of the link, and the relative homotopy sequence the shifted homotopy groups. The converse also holds for arbitrary small neighbourhoods: if (U, U - v) is (n-1)-connected and cones U_delta in U in U_epsilon, the isomorphism from pi_j(U_delta - v) to pi_j(U_epsilon - v) factors through pi_j(U - v), which injects into pi_j(U) for j &lt;= n-2; the image of pi_j(U_delta - v) in pi_j(U) passes through the contractible U_delta, so pi_j(L) = 0.</li></ul></details></article>
+<p>In the interior of a simplex of <span class="math inline">\(Y\)</span>, a small complement is the product of an open ball, an interval, and the complement of one link in another. That last space need not itself be compact. Deleting the barycentric coordinates belonging to the smaller link retracts it onto a finite complex. Finite generation allows universal coefficients to recover both the free and torsion parts of its homology. Ordinary integral cohomology misses the first finite homology group by one degree. In the next degree it pairs with the first possible homotopy group by Hurewicz.</p>
+<p>For the analytic example, homogeneous scaling with positive weights cuts the punctured hypersurface into a link times a radius. On the middle homology of its Milnor fibre the third power of monodromy is minus the identity. This forces the group in question to have exponent two. The determinant of identity minus monodromy gives its order.</p>
+<h2 id="s-3"><span class="n">3</span> The local complement</h2>
+<article class="stmt lemma" id="WB-0030.011"><p class="sh"><a class="num" href="#WB-0030.011">Lemma 3.1</a>. <a class="tag" href="../../t/WB-0030.011/index.html" title="permanent address of this statement">WB-0030.011</a></p><div class="st it"><p>Let <span class="math inline">\(x\)</span> lie in the interior of a simplex <span class="math inline">\(\sigma\)</span> of <span class="math inline">\(J\)</span>. Form the finite poset of nonempty simplices of <span class="math inline">\(\operatorname{lk}_K\sigma\)</span> that do not belong to <span class="math inline">\(\operatorname{lk}_J\sigma\)</span>. Let <span class="math inline">\(L_\sigma\)</span> be its order complex, whose simplices are strictly increasing chains. The local complements at <span class="math inline">\(x\)</span> have stable homotopy type <span class="math inline">\(|L_\sigma|\)</span>. If this space is empty, <span class="math inline">\(A_x^0=\Z\)</span>. Otherwise <span class="math inline">\(A_x^0=0\)</span> and
+<span class="math display">\[A_x^i\simeq\widetilde H^{i-1}(|L_\sigma|;\Z)\quad(i\ge1),
+ \qquad P_x^i\simeq\pi_{i-1}(|L_\sigma|)\quad(i\ge2).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0030.009">Theorem A</a>, <a href="#WB-0030.010">Theorem B</a>, <a href="#WB-0030.012">Example 4.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 computation or formal certificate, 2 targeted proof check</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, geometry reader: [Lemma 3.1 [V3D:lem-vsd-transverse]] Outcome: Current complete statement and proof read. Local conical stability, universal-coefficient/Hurewicz indices, analytic degree shifts and regular-pair presentation checked in their stated scopes. Exact source openings and remaining original-source limits are separately recorded. Record: the run&#x27;s research/stage2/geometry/DEPTH_PROOF_READING.md; research/stage2/geometry/SOURCE_READINGS.tsv.</li><li><b>2026-12-02</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, geometry reader: [Lemma 3.1 [V3D:lem-vsd-transverse]] Outcome: Existing program rerun successfully on its recorded finite cases, including negative controls; no independent implementation or formal theorem certificate claimed. Record: the run&#x27;s research/stage2/geometry/controls/depth.txt.</li><li><b>2026-12-02</b>, targeted proof check; Claude Opus 5.5 (Anthropic), effort max, reading reported in the attached 2 December supplement: [Lemma 3.1 [V3D:lem-vsd-transverse]] Outcome: The supplement reports the depth paper right, including the Brieskorn groups N=4 through8 and the projective-plane example. This is an attributed incoming report, not a check performed by this Stage 2 worker. Record: the run&#x27;s Attached supplement 2026-12-02_1733UTC, SUPPLEMENT_README.md, Read and found right.</li></ul></details></article>
 <div class="proof">
 <p><em>Proof.</em>
-For <span class="math inline">\(0&lt;\epsilon&lt;1\)</span>, let <span class="math inline">\(U_\epsilon\)</span> be the image of
-<span class="math inline">\(L\times[0,\epsilon)\)</span> in <span class="math inline">\(cL\)</span>. Compactness of <span class="math inline">\(L\)</span> shows that these
-open cones form a neighbourhood basis at <span class="math inline">\(v\)</span>: the preimage of an
-open neighbourhood of <span class="math inline">\(v\)</span> contains a product neighbourhood of each
-point of <span class="math inline">\(L\times\{0\}\)</span>, and a finite subcover gives a uniform
-positive <span class="math inline">\(\epsilon\)</span>.</p>
-<p>Each <span class="math inline">\(U_\epsilon\)</span> is contractible, and
-<span class="math inline">\(U_\epsilon\setminus\{v\}=L\times(0,\epsilon)\)</span> retracts onto <span class="math inline">\(L\)</span>.
-Restriction between two such punctured cones is a homotopy
-equivalence. Their constant-sheaf cohomology is singular cohomology
-by the cited comparison theorem. The long exact cohomology sequence
-with support in <span class="math inline">\(\{v\}\)</span> therefore gives
-<span class="math display">\[H^i_{\{v\}}(U_\epsilon,\ZZ)
-       \cong \widetilde H^{i-1}(L;\ZZ)\quad(i\geq1).\]</span>
-The degree-zero support group is zero: a locally constant function on
-the connected cone which vanishes off the vertex is zero. Taking
-the direct limit over <span class="math inline">\(\epsilon\)</span> gives the claimed stalks, and an
-open set disjoint from <span class="math inline">\(Y\)</span> has no supported cohomology.</p>
-<p>Fix a point of <span class="math inline">\(L\)</span> and use its radial segment to make compatible
-basepoint choices. All punctured-neighbourhood transition maps
-induce isomorphisms on homotopy groups, giving the displayed inverse
-limit. Equivalently, the homotopy sequence of
-<span class="math inline">\((U_\epsilon,U_\epsilon\setminus\{v\})\)</span> identifies its relative
-homotopy in degree <span class="math inline">\(i\geq2\)</span> with <span class="math inline">\(\pi_{i-1}(L)\)</span>.
-The pair is one-connected because both spaces are path connected
-and the cone is simply connected. Its relative groups below degree
-<span class="math inline">\(n\)</span> vanish exactly when <span class="math inline">\(\pi_j(L)=0\)</span> for <span class="math inline">\(1\leq j\leq n-2\)</span>.</p>
+In the open star of <span class="math inline">\(\sigma\)</span>, the barycentric coordinates on <span class="math inline">\(\sigma\)</span> have positive sum <span class="math inline">\(1-r\)</span>. Normalize these coordinates to sum to one. The resulting point lies in the interior of <span class="math inline">\(\sigma\)</span>. For <span class="math inline">\(r&gt;0\)</span>, normalize the remaining coordinates by <span class="math inline">\(r\)</span>. Their support lies in a simplex of <span class="math inline">\(K'=\operatorname{lk}_K\sigma\)</span>. These operations give product coordinates with a cone on <span class="math inline">\(|K'|\)</span>, with all directions identified at <span class="math inline">\(r=0\)</span>. They identify <span class="math inline">\(Y\)</span> with the product using the subcone for <span class="math inline">\(J'=\operatorname{lk}_J\sigma\)</span>. The cone includes its vertex even when the link is empty. A small open ball in the simplex times <span class="math inline">\(0\le r&lt;\epsilon\)</span> gives a cofinal family of contractible neighbourhoods. This follows from the finitely many incident simplices. Their complements of <span class="math inline">\(Y\)</span> have constant homotopy type <span class="math inline">\(|K'|\setminus|J'|\)</span>, with identity transition maps on this factor.</p>
+<p>In the barycentric subdivision of <span class="math inline">\(K'\)</span>, the vertices with positive coordinates at a point form a chain of faces. For a point outside <span class="math inline">\(|J'|\)</span> the sum <span class="math inline">\(s\)</span> of coordinates at faces outside <span class="math inline">\(J'\)</span> is positive. Set the other coordinates to zero and divide the remaining ones by <span class="math inline">\(s\)</span>. Straight-line homotopy within the original simplex gives a strong deformation retraction onto <span class="math inline">\(|L_\sigma|\)</span>. In particular its homology is finitely generated in every degree.</p>
+<p>On these locally contractible spaces constant-sheaf cohomology agrees naturally with singular cohomology [<a href="#bib-Petersen">11</a>, Theorem 1.2]. The long exact cohomology sequence with supports computes the asserted stalks on taking the direct limit. When the complement is empty, all constants on the contractible neighbourhood are supported on <span class="math inline">\(Y\)</span>. When it is nonempty, restriction of constants is injective and its cokernel is the reduced degree-zero cohomology. Higher degrees follow by the same exact sequence. The inverse system of based homotopy groups identifies with the group of the fixed link complement by the product coordinates.</p>
 <p class="qed">□</p></div>
-<h2 id="s-4"><span class="n">4</span> The finite torsion example</h2>
-<p>Here the obstruction is calculated from a list of triangles, without
-using a classification of compact surfaces. The complex is the classical
-six-vertex triangulation of <span class="math inline">\(\mathbf{RP}^2\)</span>; the identical facet list
-appears in <a href="#bib-Balagopalan2018">Balagopalan (2018, slides 3 and 6)</a>.</p>
-<article class="stmt lemma" id="WB-0030.004"><p class="sh"><a class="num" href="#WB-0030.004">Lemma 4.1</a> <span class="ttl">(The six-vertex complex)</span>. <a class="tag" href="../../t/WB-0030.004/index.html" title="permanent address of this statement">WB-0030.004</a></p><div class="st it">
-<p>Let <span class="math inline">\(P\)</span> be the simplicial complex on vertices <span class="math inline">\(1,\ldots,6\)</span> with
-maximal faces
-<span class="math display">\[123,\ 124,\ 135,\ 146,\ 156,\
- 236,\ 245,\ 256,\ 345,\ 346.\]</span>
-Then <span class="math inline">\(P\)</span> is connected, <span class="math inline">\(H_1(P;\ZZ)\cong\ZZ/2\)</span>, and
-<span class="math inline">\(\widetilde H_q(P;\ZZ)=0\)</span> for <span class="math inline">\(q\ne1\)</span>.</p>
-</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0030.003">Lemma 3.1</a>. <b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-topology">5 Topology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 1 computation or formal certificate, 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-six-vertex-torsion-complex]] Scope: Full generated statement and complete proof read; source-aware notation, hypothesis, dependency, credit and extraction check. Final extraction corrections separately reread; not a blind re-proof. Outcome: No blocking fault in this scope; source SHA256 0426599b221e06b4ae87d6efb0355f4f9b321bdabcd353a3141bcde8ad00ade0; unit SHA256 7e3089d6978143a86263f6f1c01f149c1c2c94d0408c87251dc54f4e91cbdf86. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-29</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root: [Lemma 4.1 [E:VOL_III_D_SCHEMES:lemma-six-vertex-torsion-complex]] Scope: Actual exact integral chain/Smith computation for the specified six-vertex complex, suspension and cone. This integration reads the saved output; it does not claim another run. Outcome: PASS. Program SHA256 1de6ff789840d47b1fc26f8015b711e3ad43e52ee08294b1ba68dce496eb80c1. Base has reduced H1=Z/2, suspension reduced H2=Z/2, cone acyclic. Topological and sheaf identifications are proved separately. Record: the run&#x27;s checks/records/VOL_III_D_SCHEMES_local_hurewicz_check.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Lemma 4.1] Checked by hand: the ten oriented face boundaries in the chord coordinates of the spanning tree 12, 13, 14, 15, 16; the elimination leaves one generator of order two (an explicit homomorphism to Z/2 shows it is nonzero); the 10 x 10 relation matrix has finite cokernel, so H_2 = 0.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0030.009">A</a>.</em>
+Fix <span class="math inline">\(x\)</span> and set <span class="math inline">\(L=|L_\sigma|\)</span>. Local depth at least <span class="math inline">\(n\)</span> means precisely that <span class="math inline">\(L\)</span> is nonempty and <span class="math inline">\((n-2)\)</span>-connected. Indeed the neighbourhoods in Lemma <a class="ref" href="#WB-0030.011">3.1</a> are contractible with homotopy-equivalent inclusions on complements. Their relative homotopy is the shifted homotopy of <span class="math inline">\(L\)</span>, with connectedness tested by the low degrees of the relative sequence. If a different basis of <span class="math inline">\((n-1)\)</span>-connected pairs exists, an inclusion between standard neighbourhoods which factors through such a pair induces zero in relative homotopy through degree <span class="math inline">\(n-1\)</span>. As every standard neighbourhood contains such an intermediate pair and it contains a smaller standard neighbourhood, the stable relative groups vanish. The same factorization tests components. This agrees with [<a href="#bib-Eyral">3</a>, Proposition 2.2].</p>
+<p>Now <span class="math inline">\(A_x^0=A_x^1=0\)</span> detects that <span class="math inline">\(L\)</span> is nonempty and connected. Put <span class="math inline">\(H_j=H_j(L;\Z)\)</span>. For <span class="math inline">\(j&gt;0\)</span> the universal coefficient sequence is
+<span class="math display">\[0\longrightarrow\Ext^1(H_{j-1},\Z)\longrightarrow H^j(L;\Z)
+ \longrightarrow\Hom(H_j,\Z)\longrightarrow0\]</span>
+[<a href="#bib-Hatcher">8</a>, Theorem 3.2]. If depth is at least <span class="math inline">\(n\)</span>, Hurewicz gives <span class="math inline">\(\widetilde H_j=0\)</span> through degree <span class="math inline">\(n-2\)</span>, and then <span class="math inline">\(H^{n-1}(L;\Z)=\Hom(H_{n-1},\Z)\)</span> is torsion-free. Lemma <a class="ref" href="#WB-0030.011">3.1</a> gives the required local assertions.</p>
+<p>Conversely assume <span class="math inline">\(P^2_x=0\)</span> and <span class="math inline">\(A^i_x=0\)</span> for <span class="math inline">\(i&lt;n\)</span>. The space <span class="math inline">\(L\)</span> is simply connected. When <span class="math inline">\(n=3\)</span> this suffices, and <span class="math inline">\(H^2(L;\Z)\)</span> is torsion-free since <span class="math inline">\(H_1=0\)</span>. Suppose <span class="math inline">\(n\ge4\)</span>. For <span class="math inline">\(1\le j\le n-3\)</span> the vanishings of <span class="math inline">\(H^j\)</span> and <span class="math inline">\(H^{j+1}\)</span> kill, respectively, the dual of <span class="math inline">\(H_j\)</span> and <span class="math inline">\(\Ext^1(H_j,\Z)\)</span>. The structure theorem for finitely generated abelian groups gives <span class="math inline">\(H_j=0\)</span>. The vanishing of <span class="math inline">\(H^{n-2}\)</span> leaves <span class="math inline">\(H_{n-2}\)</span> finite. Starting in degree two, apply Hurewicz successively until degree <span class="math inline">\(n-2\)</span> [<a href="#bib-Hatcher">8</a>, Theorem 4.32]. The first possible homotopy group is <span class="math inline">\(\pi_{n-2}(L)=H_{n-2}\)</span>.</p>
+<p>In degree <span class="math inline">\(n-1\)</span> the right term of universal coefficients is torsion-free, and the left term is finite. The left term therefore equals <span class="math inline">\(\Tor H^{n-1}(L;\Z)\)</span>. Since <span class="math inline">\(H_{n-2}\)</span> is finite, the exact sequence <span class="math inline">\(0\to\Z\to\Q\to\Q/\Z\to0\)</span> identifies this left term naturally with <span class="math inline">\(H_{n-2}^\vee\)</span>. This proves the displayed identification and the criterion since the character dual of a nonzero finite group is nonzero. Lemma <a class="ref" href="#WB-0030.011">3.1</a> also proves constancy on open simplices. Each component of <span class="math inline">\(X\)</span> is an open subcomplex with countably many vertices. Indeed the vertices reachable from one vertex by at most <span class="math inline">\(k\)</span> edges form a finite set for every <span class="math inline">\(k\)</span>, by local finiteness, and every path component is generated by edge paths. Such a component is second countable, since open stars in all its iterated barycentric subdivisions give a countable basis. Eyral’s Theorem 2.4 [<a href="#bib-Eyral">3</a>, p. 828] applies on each component and yields the global bound.</p>
+<p class="qed">□</p></div>
+<article class="stmt remark" id="remark-3.2"><p class="sh"><a class="num" href="#remark-3.2">Remark 3.2</a>.</p><div class="st"><p>The endpoint in <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XIII/#6">SGA 2, XIII, §6</a>, immediately after Definition 1 [<a href="#bib-SGA">4</a>, p. 155], needs a correction. For a pair of connectivity <span class="math inline">\(n-1\)</span> the map from the homotopy of the complement to the homotopy of the ambient space is surjective in degree <span class="math inline">\(n-1\)</span> and an isomorphism in lower degrees. This follows from the relative homotopy sequence. The injectivity printed there fails already for <span class="math inline">\(X=\mathbf R^n\)</span>, <span class="math inline">\(Y=\{0\}\)</span>, <span class="math inline">\(n\ge3\)</span>. The sphere link gives depth <span class="math inline">\(n\)</span> and the endpoint map is <span class="math inline">\(\Z\to0\)</span>.</p>
+</div></article>
+<h2 id="s-4"><span class="n">4</span> Two computations of the obstruction</h2>
+<p>We compute first the analytic example in the note on Conjecture A and then a smaller simplicial model.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0030.010">B</a>.</em>
+Write <span class="math inline">\(m=N-1\)</span> and let <span class="math inline">\(L\)</span> be the link of the origin. The singularity is isolated since its partial derivatives have only the origin as a common zero. Scaling the coordinates by <span class="math inline">\((r^3,r^2,\ldots,r^2)\)</span> for <span class="math inline">\(r&gt;0\)</span> multiplies the defining polynomial by <span class="math inline">\(r^6\)</span>. Every orbit in the punctured hypersurface meets a fixed sphere exactly once, since its norm increases strictly from zero to infinity. The intersection point varies continuously by strict monotonicity, or the implicit function theorem. This identifies the local pair with the cone pair on <span class="math inline">\(L\)</span>. Milnor’s Theorem 5.2 [<a href="#bib-Milnor">10</a>, p. 45] gives <span class="math inline">\((m-2)\)</span>-connectivity of <span class="math inline">\(L\)</span>.</p>
+<p>Let <span class="math inline">\(h\)</span> be monodromy acting on the integral middle homology of the Milnor fibre. The Wang sequence, Alexander duality in the ambient sphere and Poincaré duality on the oriented link identify
+<span class="math display">\[H_{m-1}(L;\Z)\simeq H^m(L;\Z)\simeq\operatorname{coker}(1-h)\]</span>
+as in [<a href="#bib-Milnor">10</a>, Lemma 8.4 and proof of Theorem 8.5, pp. 67–68]. By the Brieskorn–Pham description [<a href="#bib-Milnor">10</a>, Theorem 9.1, Lemma 9.2 and its sequel, pp. 72–75], the lattice of <span class="math inline">\(h\)</span> is the tensor product of reduced degree-zero homology of one two-point set and <span class="math inline">\(m\)</span> three-point sets. The action rotates each of the sets. Thus <span class="math inline">\(h^3=-1\)</span>, because the two-point rotation acts as <span class="math inline">\(-1\)</span> and every three-point rotation has cube one. The cokernel of <span class="math inline">\(1-h\)</span> is consequently killed by two.</p>
+<p>Let <span class="math inline">\(\zeta\)</span> be a primitive complex cube root of unity. On the complexified lattice the eigenvalues are <span class="math inline">\(-\zeta^{\epsilon_1+\cdots+\epsilon_m}\)</span> for <span class="math inline">\(\epsilon_j\in\{1,2\}\)</span>. The number of tuples of sum zero modulo three is
+<span class="math display">\[\frac13\sum_{j=0}^2(\zeta^j+\zeta^{2j})^m
+      =\frac{2^m+2(-1)^m}{3}=a_N .\]</span>
+Each such tuple contributes a factor two to <span class="math inline">\(\det(1-h)\)</span>. The other tuples occur in conjugate pairs, each contributing <span class="math inline">\((1+\zeta)(1+\zeta^2)=1\)</span>. The determinant is <span class="math inline">\(2^{a_N}\)</span>, so the finite cokernel is <span class="math inline">\((\Z/2)^{a_N}\)</span>. Hurewicz identifies <span class="math inline">\(\pi_{m-1}(L)\)</span> with <span class="math inline">\(H_{m-1}(L;\Z)\)</span>, and universal coefficients give <span class="math inline">\(\widetilde H^j(L;\Z)=0\)</span> for <span class="math inline">\(j\le m-1\)</span>, including degree <span class="math inline">\(m-1\)</span> because its homology is finite. Contractibility of the cone and the deformation retraction of the puncture onto <span class="math inline">\(L\)</span> shift cohomology and homotopy as in Lemma <a class="ref" href="#WB-0030.011">3.1</a>. In particular <span class="math inline">\(a_N&gt;0\)</span> since <span class="math inline">\(m\ge3\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0030.012"><p class="sh"><a class="num" href="#WB-0030.012">Example 4.1</a>. <a class="tag" href="../../t/WB-0030.012/index.html" title="permanent address of this statement">WB-0030.012</a></p><div class="st"><p>There is a nine-vertex four-dimensional cone <span class="math inline">\(X\)</span> with vertex <span class="math inline">\(v\)</span> such that <span class="math inline">\(A_v^i=0\)</span> for <span class="math inline">\(i&lt;4\)</span>, <span class="math inline">\(A_v^4=\Z/2\)</span>, <span class="math inline">\(P_v^2=0\)</span>, and <span class="math inline">\(P_v^3=\Z/2\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0030.011">Lemma 3.1</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 2 computation or formal certificate, 3 targeted proof check</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, geometry reader: [Example 4.1 [V3D:ex-vsd-six]] Outcome: Current complete statement and proof read. Local conical stability, universal-coefficient/Hurewicz indices, analytic degree shifts and regular-pair presentation checked in their stated scopes. Exact source openings and remaining original-source limits are separately recorded. Record: the run&#x27;s research/stage2/geometry/DEPTH_PROOF_READING.md; research/stage2/geometry/SOURCE_READINGS.tsv.</li><li><b>2026-12-02</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, geometry reader: [Example 4.1 [V3D:ex-vsd-six]] Outcome: Existing program rerun successfully on its recorded finite cases, including negative controls; no independent implementation or formal theorem certificate claimed. Record: the run&#x27;s research/stage2/geometry/controls/depth.txt.</li><li><b>2026-12-02</b>, targeted proof check; Claude Opus 5.5 (Anthropic), effort max, reading reported in the attached 2 December supplement: [Example 4.1 [V3D:ex-vsd-six]] Outcome: The supplement reports the depth paper right, including the Brieskorn groups N=4 through8 and the projective-plane example. This is an attributed incoming report, not a check performed by this Stage 2 worker. Record: the run&#x27;s Attached supplement 2026-12-02_1733UTC, SUPPLEMENT_README.md, Read and found right.</li><li><b>2026-12-03</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, original separate census_clean reconstructor: [Example 4.1 [V3D:ex-vsd-six]] Outcome: Reconstructed complete literal scope before target-proof access. Record: the run&#x27;s research/stage2/census_clean/INDEPENDENT_RECONSTRUCTION.md; frozen 2026-12-03T01:38:54.386976Z; SHA256 f7787ff20af11c6e65ca359c977aebd8f0595b2e9de3bd49d39c625164f9a52c; Section 1; exposure Section 5 ; Raw type independent proof; immutable source fragment: research/stage2/census_clean/CHECK_EVENTS.tsv.</li><li><b>2026-12-03</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, source-aware comparator additional_comparison_finish: [Example 4.1 [V3D:ex-vsd-six]] Outcome: Full hypothesis/conclusion and proof comparison passed; no new independent derivation claimed. Record: the run&#x27;s research/stage2/census_clean/TARGET_COMPARISON.md; statement SHA256 546f6f322ade6e302021375a0af928ea6b4fb3e2f312157f04d16b9d0da93861; target SHA256 703b0e67f43a78b952ce781636c690883b5d59cc6aeabe24f2df5bb95fea0cfc.</li><li><b>2026-12-03</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, additional_comparison_finish: [Example 4.1 [V3D:ex-vsd-six]] Outcome: Exact boundary and Smith computation rerun; frozen output reproduced. Record: the run&#x27;s research/stage2/census_clean/CONE_CONTROL_COMPARISON_RERUN.json; SHA256 d826589b32c71f0526f22ba93ca56bf0202a735581a785c315600f43b76b070b; counts in TARGET_COMPARISON Section 5.</li></ul></details></article>
 <div class="proof">
 <p><em>Proof.</em>
-Every pair of vertices is an edge, so the one-skeleton is connected.
-Orient each simplex by increasing vertex order. The five edges
-<span class="math inline">\(12,13,14,15,16\)</span> form a spanning tree. Projection of a one-cycle onto
-the ten remaining edge coordinates is an isomorphism of its integral
-cycle lattice with <span class="math inline">\(\ZZ^{10}\)</span>. Indeed, each chord can be completed
-uniquely by a chain in the tree to a cycle: existence follows from
-the unique tree path between its endpoints, and a tree has no
-nonzero one-cycle.</p>
-<p>Write the chord coordinates as
-<span class="math display">\[(a,b,c,d,e,f,g,h,i,j)=(23,24,25,26,34,35,36,45,46,56).\]</span>
-The oriented boundaries of the ten faces, in the order displayed,
-are
-<span class="math display">\[a,\ b,\ f,\ i,\ j,\ a-d+g,\ b-c+h,\ c-d+j,\ e-f+h,\ e-g+i.\]</span>
-The first five relations set <span class="math inline">\(a,b,f,i,j\)</span> equal to zero. The remaining
-ones give
-<span class="math display">\[g=d,\qquad h=c,\qquad c=d,\qquad e=-h=-d,
- \qquad e=g=d.\]</span>
-Thus the quotient is generated by <span class="math inline">\(d\)</span> with the single relation
-<span class="math inline">\(2d=0\)</span>. It is exactly <span class="math inline">\(\ZZ/2\)</span>, since assigning <span class="math inline">\(d,c,g,h,e\)</span> the value
-<span class="math inline">\(1\)</span> modulo two and the other coordinates zero respects every
-relation.</p>
-<p>The map from the free group on the ten oriented faces to the
-rank-ten cycle lattice has finite cokernel. Tensoring with <span class="math inline">\(\QQ\)</span>
-makes it surjective between vector spaces of equal dimension, hence
-injective. Its integral kernel is zero, since a subgroup of a free
-abelian group injects into its rationalization. Therefore <span class="math inline">\(H_2(P;\ZZ)=0\)</span>.
-There are no simplices in higher dimensions. Connectivity handles
-reduced degree zero and proves the lemma.</p>
+Use the six-vertex triangulation <span class="math inline">\(P\)</span> of <span class="math inline">\(\mathbf{RP}^2\)</span> with triangles
+<span class="math display">\[123,124,135,146,156,236,245,256,345,346\]</span>
+[<a href="#bib-Balagopalan">1</a>, slides 3 and 6]. Take its suspension <span class="math inline">\(L\)</span> and cone off <span class="math inline">\(L\)</span> with <span class="math inline">\(v\)</span>. The cellular computation for <span class="math inline">\(\mathbf{RP}^2\)</span> gives <span class="math inline">\(\widetilde H_1(P;\Z)=\Z/2\)</span> and all its other reduced homology vanishes [<a href="#bib-Hatcher">8</a>, Example 2.42]. The suspension is covered by two contractible open sets with path-connected intersection homotopy equivalent to <span class="math inline">\(P\)</span>. Van Kampen gives simple connectivity, and Mayer–Vietoris shifts the homology up one degree [<a href="#bib-Hatcher">8</a>, Theorem 1.20 and §2.2]. Hurewicz in degree two and universal coefficients in degrees two and three give the assertion by Lemma <a class="ref" href="#WB-0030.011">3.1</a>.</p>
 <p class="qed">□</p></div>
-<div class="proof">
-<p><em>Proof of Theorem A.</em>
-Take <span class="math inline">\(L=\Sigma P\)</span>, the simplicial suspension of <span class="math inline">\(P\)</span>, and <span class="math inline">\(X=cL\)</span>.
-The suspension has the twenty tetrahedra obtained by adjoining to
-each displayed triangle one of two new vertices. The cone adjoins
-a further vertex, so <span class="math inline">\(X\)</span> is a finite four-dimensional polyhedron.</p>
-<p>Two open thickened cones cover <span class="math inline">\(L\)</span>. They are contractible and their
-intersection retracts onto the connected complex <span class="math inline">\(P\)</span>. Van Kampen’s
-theorem (<a href="#bib-Hatcher2002">Hatcher, 2002</a>, Theorem 1.20, p. 43) gives <span class="math inline">\(\pi_1(L)=0\)</span>.
-The reduced Mayer–Vietoris sequence
-(<a href="#bib-Hatcher2002">Hatcher, 2002</a>, §2.2, pp. 149–150) gives
-<span class="math display">\[\widetilde H_q(L;\ZZ)\cong\widetilde H_{q-1}(P;\ZZ)
- =\begin{cases}\ZZ/2&amp;q=2,\\0&amp;q\ne2.\end{cases}\]</span>
-Hurewicz (<a href="#bib-Hatcher2002">Hatcher, 2002</a>, Theorem 4.32, pp. 366–367) now gives
-<span class="math inline">\(\pi_2(L)\cong H_2(L;\ZZ)\cong\ZZ/2\)</span>.
-Integral universal coefficients
-(<a href="#bib-Hatcher2002">Hatcher, 2002</a>, Theorem 3.2 and Corollary 3.3, pp. 195–196)
-give
-<span class="math display">\[\widetilde H^j(L;\ZZ)=0\quad(j\leq2),\qquad
- H^3(L;\ZZ)\cong\Ext^1_{\ZZ}(\ZZ/2,\ZZ)\cong\ZZ/2.\]</span>
-Lemma <a class="ref" href="#WB-0030.003">3.1</a> translates these calculations
-into all the asserted local groups. In particular, the local
-fundamental group is zero, so the example meets that hypothesis of
-Conjecture A as well as its integral-cohomology vanishing hypothesis.</p>
-<p class="qed">□</p></div>
-<p>The program <em>Finite local Hurewicz calculation</em>, available
-through the workbench, reconstructs the integral boundary matrices
-from these facets. It finds determinant <span class="math inline">\(-2\)</span> and Smith invariant
-factors <span class="math inline">\(1,\ldots,1,2\)</span> for the ten-by-ten cycle-coordinate boundary
-matrix, and verifies the suspension and cone chain calculations.
-The integral elimination above is the proof of the homology claim.</p>
-<h2 id="s-5"><span class="n">5</span> The missing torsion condition</h2>
-<p>This section proves that the obstruction in the example is the only
-one for finite conical links with the stated low-degree vanishings.</p>
-<div class="proof">
-<p><em>Proof of Theorem B.</em>
-By Lemma <a class="ref" href="#WB-0030.003">3.1</a>, the left side is equivalent
-to <span class="math inline">\((n-2)\)</span>-connectivity of <span class="math inline">\(L\)</span>. Put <span class="math inline">\(H_q=H_q(L;\ZZ)\)</span>.
-For every positive degree <span class="math inline">\(j\)</span>, integral universal coefficients give
-<span class="anchor" id="eq-1"></span><span class="math display">\[0\longrightarrow\Ext^1_{\ZZ}(H_{j-1},\ZZ)
- \longrightarrow H^j(L;\ZZ)
- \longrightarrow\Hom_{\ZZ}(H_j,\ZZ)\longrightarrow0.\tag{1}\]</span>
-Each <span class="math inline">\(H_q\)</span> is finitely generated. Thus <span class="math inline">\(\Hom(H_q,\ZZ)\)</span> is its free
-dual and <span class="math inline">\(\Ext^1(H_q,\ZZ)\)</span> is a finite group isomorphic to its
-torsion subgroup. These are the precise algebraic consequences of
-universal coefficients used below.</p>
-<p>Suppose first that <span class="math inline">\(L\)</span> is <span class="math inline">\((n-2)\)</span>-connected. Hurewicz gives
-<span class="math inline">\(\widetilde H_q(L;\ZZ)=0\)</span> for <span class="math inline">\(q\leq n-2\)</span>.
-Equation <a class="ref" href="#eq-1">(1)</a> gives the required
-vanishings for <span class="math inline">\(j&lt;n-1\)</span> and identifies
-<span class="math display">\[H^{n-1}(L;\ZZ)\cong\Hom(H_{n-1},\ZZ),\]</span>
-which is torsion-free. Simple connectivity is part of the assumed
-connectivity.</p>
-<p>Conversely, assume the three conditions on the right. If <span class="math inline">\(n=3\)</span>,
-<span class="math inline">\(L\)</span> is already <span class="math inline">\((n-2)\)</span>-connected, and there is nothing further to
-prove. This also explains the automatic nature of the additional
-conditions in that case: <span class="math inline">\(H_1=0\)</span>, <span class="math inline">\(\widetilde H^0=H^1=0\)</span>, and
-<span class="math inline">\(H^2\cong\Hom(H_2,\ZZ)\)</span>.</p>
-<p>Let <span class="math inline">\(n\geq4\)</span>. For <span class="math inline">\(1\leq q\leq n-3\)</span>, vanishing of <span class="math inline">\(H^q(L;\ZZ)\)</span>
-forces <span class="math inline">\(\Hom(H_q,\ZZ)=0\)</span>, while vanishing of <span class="math inline">\(H^{q+1}(L;\ZZ)\)</span>
-forces <span class="math inline">\(\Ext^1(H_q,\ZZ)=0\)</span>. Finite generation then gives <span class="math inline">\(H_q=0\)</span>.
-The vanishing in degree <span class="math inline">\(n-2\)</span> shows that <span class="math inline">\(H_{n-2}\)</span> is finite torsion.
-In degree <span class="math inline">\(n-1\)</span>, the exact sequence identifies
-<span class="math inline">\(\Ext^1(H_{n-2},\ZZ)\)</span> with the torsion subgroup of
-<span class="math inline">\(H^{n-1}(L;\ZZ)\)</span>: its quotient is the free abelian group
-<span class="math inline">\(\Hom(H_{n-1},\ZZ)\)</span>, and the kernel is finite.
-Torsion-freeness of <span class="math inline">\(H^{n-1}\)</span> therefore gives <span class="math inline">\(H_{n-2}=0\)</span>.</p>
-<p>Starting from <span class="math inline">\(\pi_1(L)=0\)</span>, apply Hurewicz successively in degrees
-<span class="math inline">\(2,3,\ldots,n-2\)</span>. At each step the lower homotopy groups are zero
-and the corresponding homology group is zero, so the next homotopy
-group is zero. Hence <span class="math inline">\(L\)</span> is <span class="math inline">\((n-2)\)</span>-connected, as required. The final
-local-cohomology reformulation follows from the cone lemma.</p>
-<p class="qed">□</p></div>
-<h2 id="s-6"><span class="n">6</span> Eyral’s local-to-global theorem</h2>
-<p>This section separates the valid passage from local homotopy to global
-homotopy from the invalid replacement of the local hypothesis by
-integral cohomology alone. A <em>polyhedral pair</em> here means a pair
-homeomorphic to a combinatorially locally finite simplicial complex
-and one of its subcomplexes. In particular the subspace is closed.</p>
-<article class="stmt theorem" id="WB-0030.005"><p class="sh"><a class="num" href="#WB-0030.005">Theorem 6.1</a> <span class="ttl">(Eyral)</span>. <a class="tag" href="../../t/WB-0030.005/index.html" title="permanent address of this statement">WB-0030.005</a></p><div class="st it">
-<p>Let <span class="math inline">\((X,Y)\)</span> be a Hausdorff polyhedral pair and suppose that <span class="math inline">\(X\)</span> has a
-countable base of open sets. Let <span class="math inline">\(n\geq1\)</span>. If every <span class="math inline">\(y\in Y\)</span> has a
-fundamental system of neighbourhoods <span class="math inline">\(U\)</span> such that
-<span class="math inline">\((U,U\setminus Y)\)</span> is <span class="math inline">\((n-1)\)</span>-connected, then
-<span class="math inline">\((X,X\setminus Y)\)</span> is <span class="math inline">\((n-1)\)</span>-connected.
-The assertion applies in particular to a second-countable Hausdorff
-finite-dimensional complex analytic space and a closed analytic
-subspace whenever that local connectivity bound holds.</p>
-</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-topology">5 Topology</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem 6.1 [E:VOL_III_D_SCHEMES:theorem-known-eyral-local-global]] Scope: Full generated statement and complete proof read; source-aware notation, hypothesis, dependency, credit and extraction check. Final extraction corrections separately reread; not a blind re-proof. Outcome: No blocking fault in this scope; source SHA256 0426599b221e06b4ae87d6efb0355f4f9b321bdabcd353a3141bcde8ad00ade0; unit SHA256 638717a067515f624145222ae50661e9c3844086e33361a3bc220599764d2019. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 6.1] Checked against the printed text of Eyral (2000), p. 828 (Numdam&#x27;s file, the same bytes as the run&#x27;s): Definition 2.1 (homotopical depth of a polyhedral pair by fundamental systems of (n-1)-connected neighbourhood pairs) and Theorem 2.4 (a polyhedral pair whose X has a countable base of open sets, hd_Y(X) &gt;= n implies (X, X - Y) is (n-1)-connected); the paper&#x27;s statement carries exactly these hypotheses (n &gt;= 1 is a special case).</li></ul></details></article>
-<p>This is <a href="#bib-Eyral2000">Eyral (2000, Theorem 2.4, p. 828)</a>, with the conventions
-on pp. 824–825 and the depth identification in Proposition 2.2.
-The analytic application uses the compatible triangulation in
-Proposition 1.9 and the application in Theorem 3.11.
-Eyral’s proof constructs a countable union of open stars and applies
-homotopical excision to its finite subunions. Compactness of a
-relative sphere or disk then passes the connectivity conclusion to
-the union. The theorem is used in its published form.</p>
-<p>The distinction from Theorem A is exact: in that example the local
-pair fails to be three-connected. There is therefore no missing
-gluing step in Eyral’s theorem. The failure occurs earlier, when
-integral local cohomology is proposed as a complete test for local
-homotopy connectivity.</p>
-<h2 id="s-7"><span class="n">7</span> Hartshorne’s local-cohomology obstruction</h2>
-<p>This section gives a polynomial form of the failure of the finiteness
-conjecture in <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XIII/#1.1">SGA 2, Exposé XIII, Conjecture 1.1</a>.
-That conjecture asks, for a finite module <span class="math inline">\(M\)</span> over a Noetherian
-ring <span class="math inline">\(A\)</span> and an ideal <span class="math inline">\(I\)</span>, whether one always has finite generation of
-<span class="math inline">\(\Hom_A(A/I,H^q_I(M))\)</span>. Grothendieck also allows the proposed restriction that <span class="math inline">\(A\)</span> be a
-quotient of a regular ring. The example below already has a regular
-base ring. Hartshorne’s original counterexample uses
-<span class="math inline">\(A_0=k[x,y][[u,v]]\)</span>, <span class="math inline">\(J=(u,v)\)</span> and <span class="math inline">\(M=A_0/(xu+yv)\)</span>
-(<a href="#bib-Hartshorne1970">Hartshorne, 1970</a>, §3, pp. 149–151).
-The following variant has polynomial coefficients, and its monomial
-calculation proves the required form directly. A related monomial and
-Čech socle calculation for the complete local version appears in
-<a href="#bib-HochsterYao2013">Hochster and Yao (2013, Example 5.1, pp. 8–9 of the author version)</a>.</p>
-<article class="stmt proposition" id="WB-0030.006"><p class="sh"><a class="num" href="#WB-0030.006">Proposition 7.1</a> <span class="ttl">(A polynomial form of Hartshorne’s example)</span>. <a class="tag" href="../../t/WB-0030.006/index.html" title="permanent address of this statement">WB-0030.006</a></p><div class="st it">
-<p>Let <span class="math inline">\(k\)</span> be any field,
-<span class="math display">\[A=k[u,v,x,y],\qquad R=A/(ux-vy),\qquad I=(u,v)\subset A.\]</span>
-Then <span class="math inline">\(\Hom_A(A/I,H^2_I(R))\)</span> is not finitely generated.
-More precisely, in
-<span class="math display">\[H^2_I(R)=R_{uv}/(R_u+R_v),\]</span>
-the classes
-<span class="math display">\[e_n=\left[\frac{x^n}{uv^{n+1}}\right]\qquad(n\geq0)\]</span>
-are linearly independent over <span class="math inline">\(k\)</span> and are annihilated by
-<span class="math inline">\(\mathfrak m=(u,v,x,y)\)</span>.</p>
-</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-local-cohomology">51 Local Cohomology</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 7.1 [E:VOL_III_D_SCHEMES:proposition-polynomial-hartshorne-obstruction]] Scope: Full generated statement and complete proof read; source-aware notation, hypothesis, dependency, credit and extraction check. Final extraction corrections separately reread; not a blind re-proof. Outcome: No blocking fault in this scope; source SHA256 0426599b221e06b4ae87d6efb0355f4f9b321bdabcd353a3141bcde8ad00ade0; unit SHA256 64468f2c076c0bcfe0ddd6aeec1562822cf2562935f049934c766b91fe75983b. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 7.1] Checked: u, v, x and y each send e_n into R_u or R_v by the relation ux = vy; the monomial map u -&gt; ac, v -&gt; ad, x -&gt; bd, y -&gt; bc is injective (height-one prime kernel equal to the prime (ux - vy)); e_n maps to a^(-n-2) b^n c^(-1) d^(-1), with both c and d exponents negative, while R_u and R_v are spanned by monomials with nonnegative d, respectively c, exponent; hence an infinite-dimensional socle.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Proposition 7.1] Checked against the same TeX: Exposé XIII, 1.1 asks, for a finite module over a Noetherian ring A (if needed a quotient of a regular ring) and an ideal J, that Hom_A(A/J, H^i_J(M)) be finitely generated; it is not stated for local rings. Grothendieck&#x27;s footnote says 1.1 and 1.2 are false, as Hartshorne showed (Invent. Math. 9, section 3), which matches the paper&#x27;s credit.</li></ul></details></article>
-<div class="proof">
-<p><em>Proof.</em>
-The two-element Čech complex computes the displayed local
-cohomology group. Multiplication by <span class="math inline">\(u\)</span> sends <span class="math inline">\(e_n\)</span> into <span class="math inline">\(R_v\)</span>.
-Multiplication by <span class="math inline">\(v\)</span> sends it into <span class="math inline">\(R_u\)</span>, because the relation
-<span class="math inline">\(ux=vy\)</span> gives
-<span class="math display">\[\frac{x^n}{uv^n}=\frac{y^n}{u^{n+1}}
- \quad\text{in }R_{uv}.\]</span>
-The same relation gives
-<span class="math display">\[\frac{x^{n+1}}{uv^{n+1}}=\frac{y^{n+1}}{u^{n+2}},\qquad
- \frac{yx^n}{uv^{n+1}}=\frac{x^{n+1}}{v^{n+2}}.\]</span>
-Thus <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> also annihilate <span class="math inline">\(e_n\)</span> in the quotient.</p>
-<p>Map <span class="math inline">\(R\)</span> into <span class="math inline">\(k[a,b,c,d]\)</span> by
-<span class="math display">\[u\longmapsto ac,\qquad v\longmapsto ad,\qquad
- x\longmapsto bd,\qquad y\longmapsto bc.\]</span>
-This is injective. To check it, the kernel of the map from <span class="math inline">\(A\)</span> is
-prime and contains <span class="math inline">\(ux-vy\)</span>. The three exponent vectors of <span class="math inline">\(ac,ad,bd\)</span>
-are linearly independent, so these three monomials are algebraically
-independent. The image has transcendence degree at least three and,
-by the displayed relation, at most three. The kernel therefore has
-height one. The polynomial <span class="math inline">\(ux-vy\)</span> is irreducible (it is primitive
-and linear in <span class="math inline">\(x\)</span> over <span class="math inline">\(k[u,v,y]\)</span>), so its prime ideal is precisely
-that height-one kernel.</p>
-<p>After inverting <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span>, regard the image in a Laurent polynomial
-ring. The class <span class="math inline">\(e_n\)</span> is represented by the monomial
-<span class="math display">\[a^{-n-2}b^n c^{-1}d^{-1}.\]</span>
-Every monomial in <span class="math inline">\(R_u\)</span> has nonnegative <span class="math inline">\(d\)</span> exponent: the inverse of
-<span class="math inline">\(u=ac\)</span> changes only the <span class="math inline">\(a,c\)</span> exponents. Every monomial in <span class="math inline">\(R_v\)</span>
-has nonnegative <span class="math inline">\(c\)</span> exponent. The displayed monomials have both
-exponents negative, so none occurs in either subspace. Distinct
-values of <span class="math inline">\(n\)</span> give distinct Laurent monomials, proving their linear
-independence in <span class="math inline">\(R_{uv}/(R_u+R_v)\)</span>.</p>
-<p>Let <span class="math inline">\(N=\Hom_A(A/I,H^2_I(R))\)</span>. All <span class="math inline">\(e_n\)</span> lie in <span class="math inline">\(N\)</span>, and their
-span lies in the submodule annihilated by <span class="math inline">\(\mathfrak m\)</span>, its socle
-at <span class="math inline">\(\mathfrak m\)</span>. If <span class="math inline">\(N\)</span> were
-finite over the Noetherian ring <span class="math inline">\(A\)</span>, this annihilator submodule would
-also be finite. Since it is killed by <span class="math inline">\(\mathfrak m\)</span>, it would be
-finite-dimensional over <span class="math inline">\(A/\mathfrak m=k\)</span>, contradicting the
-independence just proved.</p>
-<p class="qed">□</p></div>
-<p>This disproves the original finiteness assertion in exactly the
-regular-base, finite-module setting in which it was asked. It does
-not dispute the usual vanishing theorems for local cohomology or
-claim that every local-cohomology module has an infinite socle.</p>
-<h2 id="s-8"><span class="n">8</span> The positive parafactoriality theorem and scope</h2>
-<p>This section records the precise existing positive conclusion in the
-local Lefschetz programme, independently of the two false
-conjectures above. For a Noetherian local ring <span class="math inline">\((B,\mathfrak m)\)</span>,
-parafactoriality means that restriction from <span class="math inline">\(\Spec B\)</span> to its
-punctured spectrum induces an equivalence on the categories of invertible modules,
-with all module homomorphisms;
-in this setting it is equivalent to depth at least two together
-with trivial Picard group of the punctured spectrum
-(<a href="#bib-SGA2">Grothendieck, 2005</a>, Exposé XI, 3.1–3.5).</p>
-<article class="stmt proposition" id="WB-0030.007"><p class="sh"><a class="num" href="#WB-0030.007">Proposition 8.1</a> <span class="ttl">(Factorial local rings and the dimension bound)</span>. <a class="tag" href="../../t/WB-0030.007/index.html" title="permanent address of this statement">WB-0030.007</a></p><div class="st it">
-<p>A Noetherian factorial local domain of dimension at least two is
-parafactorial. In particular a regular Noetherian local ring of
-dimension at least two is parafactorial. The dimension-free
-factoriality implication is false.</p>
-</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-divisors">31 Divisors</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Proposition 8.1 [E:VOL_III_D_SCHEMES:proposition-known-factorial-parafactorial-boundary]] Scope: Full generated statement and complete proof read; source-aware notation, hypothesis, dependency, credit and extraction check. Final extraction corrections separately reread; not a blind re-proof. Outcome: No blocking fault in this scope; source SHA256 0426599b221e06b4ae87d6efb0355f4f9b321bdabcd353a3141bcde8ad00ade0; unit SHA256 34370b6d002e47f10b52d816d942ba064ef8ef0f84fe6390c20e6ded09f849a2. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Proposition 8.1] Followed: the boundary case k[[t]], where multiplication by t^(-1) on the punctured spectrum does not extend, so restriction is not full; the positive assertions as cited from <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XI/">SGA 2, Exposé XI</a>.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Proposition 8.1] Checked against the same TeX: Exposé XI, 3.1-3.5 (parafactoriality as an equivalence on invertible modules; equivalent, for a Noetherian local ring, to depth at least two with trivial Picard group of the punctured spectrum), Corollary 3.10 (its implication (i) to (ii)b) and Theorem 3.13(i) with its credit to Auslander and Buchsbaum, as cited.</li></ul></details></article>
-<p>The positive assertions are <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XI/#3.10">SGA 2, Exposé XI,
-Corollary 3.10</a> and Theorem 3.13(i); the latter credits
-Auslander–Buchsbaum’s factoriality theorem.
-For the boundary case take the discrete valuation ring <span class="math inline">\(B=k[[t]]\)</span>.
-Its punctured spectrum is <span class="math inline">\(\Spec k((t))\)</span>. Multiplication by <span class="math inline">\(t\)</span>
-is an automorphism of the trivial invertible module on the
-puncture but does not extend to an automorphism over <span class="math inline">\(B\)</span>.
-Moreover multiplication by <span class="math inline">\(t^{-1}\)</span> is a homomorphism on the
-puncture which does not extend to a module homomorphism over <span class="math inline">\(B\)</span>.
-Thus the restriction functor is not full, despite factoriality.</p>
-<article class="stmt theorem" id="WB-0030.008"><p class="sh"><a class="num" href="#WB-0030.008">Theorem 8.2</a> <span class="ttl">(Grothendieck; Samuel’s conjecture)</span>. <a class="tag" href="../../t/WB-0030.008/index.html" title="permanent address of this statement">WB-0030.008</a></p><div class="st it">
-<p>A Noetherian local complete-intersection ring of dimension at least
-four is parafactorial. If a Noetherian local complete-intersection
-ring <span class="math inline">\(B\)</span> has <span class="math inline">\(B_{\mathfrak p}\)</span> factorial for every prime
-<span class="math inline">\(\mathfrak p\)</span> with <span class="math inline">\(\dim B_{\mathfrak p}\leq3\)</span>, then <span class="math inline">\(B\)</span> is factorial.</p>
-</div><p class="notes" data-pagefind-ignore><b>Beside the Stacks chapter:</b> <a href="../../stacks/index.html#c-divisors">31 Divisors</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-29</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, worker /root/sa23_audit: [Theorem 8.2 [E:VOL_III_D_SCHEMES:theorem-known-complete-intersection-parafactoriality]] Scope: Full generated statement and complete proof read; source-aware notation, hypothesis, dependency, credit and extraction check. Final extraction corrections separately reread; not a blind re-proof. Outcome: No blocking fault in this scope; source SHA256 0426599b221e06b4ae87d6efb0355f4f9b321bdabcd353a3141bcde8ad00ade0; unit SHA256 9ced7cbceed06531e1e4d2c8ab99c5e07d9d2796240962bd4973aecf624c6e84. Record: the run&#x27;s checks/records/sa23_audit/VOL_III_D_SCHEMES_paper05_units_and_identity_review.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 1.5), before posting: [Theorem 8.2] Followed against the paper&#x27;s account of <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XI/#3.13">SGA 2, Exposé XI, Theorem 3.13</a>(ii) and Corollary 3.14 (the localization reading of &#x27;factorial in codimension three&#x27;).</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 329fb1e6 (main), before posting: [Theorem 8.2] Checked against the same TeX: Exposé XI, Theorem 3.13(ii) and Corollary 3.14 (Samuel&#x27;s conjecture); the print says &#x27;factorial in codimension &gt;= 3&#x27; and glosses it as dim A_p &lt;= 3 implies A_p factorial, which is the paper&#x27;s localization criterion.</li></ul></details></article>
-<p>These are <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XI/#3.13">SGA 2, Exposé XI, Theorem 3.13</a>(ii) and Corollary 3.14,
-respectively (<a href="#bib-SGA2">Grothendieck, 2005</a>). The localization criterion is stated
-explicitly to avoid any ambiguity in the phrase “factorial in
-codimension three.” Both assertions are known theorems, not
-consequences of a general affirmative answer to the finiteness
-conjecture in Exposé XIII.</p>
-<p>For finite conical links, Theorem B leaves no additional obstruction:
-it is an equivalence. The broader analytic rectified-depth and
-Lefschetz programme has its own established theorems, and the
-local-to-global implication used here is Eyral’s. No assertion about
-all problems in SGA 2 follows from resolving these particular
-questions. The scope of the paper is the explicit finite-cone
-criterion, the polynomial cofiniteness obstruction, and the known
-positive theorems stated above.</p>
-<h2 id="s-method-and-records">Method and records</h2>
-<p>This paper is AI-produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode,
-on 29 November 2026.
-Each main theorem was re-proved from its statement alone by a
-separate instance of the same model before its earlier argument
-was consulted. These are
-same-model checks, not formal verification. Before posting, on 30 November 2026, Claude Opus 5.5 (Anthropic) at effort max read every proof and every page and checked the statement of Eyral’s theorem against its printed text; the citations of SGA 2 were checked against the annotated French edition
-(arXiv:math/0511279), and the account of the hypotheses of Conjecture A was made exact.
-Version 2 (2 December 2026) adds the entry for Hamm and Lê, whom version 1 named without
-a reference; their paper was not opened, and the numbers of their example and theorem
-are those of the editorial note in SGA 2. Claude Opus 5.5 at effort max searched the web, the arXiv listings of
-November 2026 and all works on Hexagon for this version on 1 December 2026 and found
-nothing newer on these questions. It also adds the credits to Balagopalan and to Hochster
-and Yao and the exact form of Hartshorne’s original example, found by GPT-6 Astra
-(ChatGPT Pro mode), which checked the paper on 1 December 2026 and found no error in its
-statements and proofs; it opened these three sources. No statement or proof is changed. No human has checked
-the paper. The supporting programs and check records are available
-through <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench" class="uri">https://github.com/KokunoYumeto/schemes-and-moduli-workbench</a>; the permanent records are at
-<a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. Our text is dedicated to the public domain under
-CC0 1.0. The cited authors retain their own rights.</p></div>
-<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-Balagopalan2018"><span class="lab">[Balagopalan, 2018]</span>Balagopalan, S. (2018).
-<em>Small Triangulations of Projective Spaces</em>.
-Lecture slides, 18 June 2018, slides 3 and 6.
-<a href="https://www.maths.tcd.ie/~hmigca-18/slides/SoniaCGA.pdf" class="uri">https://www.maths.tcd.ie/~hmigca-18/slides/SoniaCGA.pdf</a>.</li><li id="bib-Eyral2000"><span class="lab">[Eyral, 2000]</span>Eyral, C. (2000).
-Profondeur homotopique et conjecture de Grothendieck.
-<em>Annales scientifiques de l’École Normale Supérieure</em>,
-33(6):823–836.</li><li id="bib-SGA2"><span class="lab">[Grothendieck, 2005]</span>Grothendieck, A. (2005).
-<em>Cohomologie locale des faisceaux cohérents et
-théorèmes de Lefschetz locaux et globaux (SGA 2)</em>, volume 4 of
-<em>Documents Mathématiques</em>.
-Société Mathématique de France.
-1962 seminar; original book edition 1968. Revised and annotated
-edition by Yves Laszlo, with an exposé by Michèle Raynaud.</li><li id="bib-Grothendieck66"><span class="lab">[Grothendieck, nd]</span>Grothendieck, A. (n.d.).
-Montpellier manuscripts, cote 66.
-Scan 004, printed page 3: reminder concerning the questions in SGA
-1962.</li><li id="bib-HammLe1990"><span class="lab">[Hamm and Lê, 1990]</span>Hamm, H. A. and Lê, D. T. (1990).
-Rectified homotopical depth and Grothendieck conjectures.
-In <em>The Grothendieck Festschrift, Volume II</em>, volume 87 of 
-<em>Progress in Mathematics</em>, pages 311–351. Birkhäuser.
-<a href="https://doi.org/10.1007/978-0-8176-4575-5_7" class="uri">https://doi.org/10.1007/978-0-8176-4575-5_7</a>.</li><li id="bib-Hartshorne1970"><span class="lab">[Hartshorne, 1970]</span>Hartshorne, R. (1970).
-Affine duality and cofiniteness.
-<em>Inventiones Mathematicae</em>, 9:145–164.</li><li id="bib-Hatcher2002"><span class="lab">[Hatcher, 2002]</span>Hatcher, A. (2002).
-<em>Algebraic Topology</em>.
-Cambridge University Press.</li><li id="bib-HochsterYao2013"><span class="lab">[Hochster and Yao, 2013]</span>Hochster, M. and Yao, Y. (2013).
-Local cohomology with support in a parameter ideal.
-<em>Journal of Pure and Applied Algebra</em>, 217(4):664–671.
-<a href="https://doi.org/10.1016/j.jpaa.2012.08.008" class="uri">https://doi.org/10.1016/j.jpaa.2012.08.008</a>.
-Author version dated 15 July 2011:
-<a href="https://math.gsu.edu/yyao/eprint/cohomology.pdf" class="uri">https://math.gsu.edu/yyao/eprint/cohomology.pdf</a>.</li><li id="bib-Petersen2022"><span class="lab">[Petersen, 2022]</span>Petersen, D. (2022).
-A remark on singular cohomology and sheaf cohomology.
-<em>Mathematica Scandinavica</em>, 128(2):229–238.</li></ol>
+<h2 id="s-5"><span class="n">5</span> The finiteness question in the same exposé</h2>
+<p>The coherent cohomology question in <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XIII/#1.1">SGA 2, XIII, Conjecture 1.1</a> concerns <span class="math inline">\(\Hom_A(A/I,H^j_I(M))\)</span> for a finite module over a Noetherian ring. Hartshorne disproved finite generation with <span class="math inline">\(A=k[x,y][[u,v]]\)</span>, <span class="math inline">\(I=(u,v)\)</span> and <span class="math inline">\(M=A/(xu+yv)\)</span> [<a href="#bib-Hartshorne">7</a>, §3, pp. 149–151]. For <span class="math inline">\(R=k[u,v,x,y]/(ux-vy)\)</span>, Singh explicitly gives the corresponding polynomial example, including generators for the infinite-dimensional socle [<a href="#bib-Singh">12</a>, §1, p. 2 of the author version]. In <span class="math inline">\(R_{uv}/(R_u+R_v)\)</span> his classes are represented by <span class="math inline">\(x^n/(uv^{n+1})\)</span>, <span class="math inline">\(n\ge0\)</span>, after changing variable names and using <span class="math inline">\(ux=vy\)</span>. These are precisely the classes of [<a href="#bib-Earlier">13</a>, Proposition 7.1]. Hochster and Yao give the related completed-ring monomial proof [<a href="#bib-HY">9</a>, Example 5.1]. Grothendieck’s positive parafactoriality theorem for local complete intersections of dimension at least four is <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/sga2/XI/#3.13">SGA 2, XI, Theorem 3.13</a>(ii) [<a href="#bib-SGA">4</a>].</p>
+<article class="stmt remark" id="remark-5.1"><p class="sh"><a class="num" href="#remark-5.1">Remark 5.1</a> <span class="ttl">(Grothendieck’s quotient example)</span>.</p><div class="st">
+<p>Grothendieck distinguishes the finiteness of the annihilator by <span class="math inline">\(I\)</span> from stability under quotients [<a href="#bib-SGA">4</a>, XIII, following Conjecture 1.1]. For one generator his Montpellier manuscript gives the construction with a regular pair [<a href="#bib-Groth31">5</a>, <a class="fs" href="https://kokunoyumeto.github.io/ega-fga-sga/en/archive/#c31">cote 31</a>, scans 011, 013, 015, 017]. Michel Hua has described this pushout and its successive quotients, and noticed that the manuscript leaves are in the order <span class="math inline">\(10,14,12,16\)</span>. The following realization gives all the annihilator layers in a single module.</p>
+<p>Let <span class="math inline">\(A\)</span> be a commutative ring, let <span class="math inline">\(f\)</span> be regular on <span class="math inline">\(A\)</span>, and let <span class="math inline">\(g\)</span> be regular modulo <span class="math inline">\(f\)</span>. Put <span class="math inline">\(B=A/(f)\)</span> and assume <span class="math inline">\(C=A/(f,g)\ne0\)</span>. In <span class="math inline">\(A_f/A\)</span> let <span class="math inline">\(M\)</span> be generated by
+<span class="math display">\[e_j=g^{j-1}f^{-j}\bmod A\qquad(j\ge1),
+        \quad E_j=Ae_1+\cdots+Ae_j,\quad E_0=0.\]</span>
+A presentation of <span class="math inline">\(M\)</span> has generators <span class="math inline">\(e_j\)</span> and relations <span class="math inline">\(fe_1=0\)</span>, <span class="math inline">\(fe_{j+1}=ge_j\)</span>. Indeed, if a sum with highest index <span class="math inline">\(j\)</span> is zero in <span class="math inline">\(A_f/A\)</span>, multiply by <span class="math inline">\(f^j\)</span> and reduce modulo <span class="math inline">\(f\)</span>. Its last coefficient <span class="math inline">\(b\)</span> satisfies <span class="math inline">\(bg^{j-1}\in fA\)</span>, hence <span class="math inline">\(b\in fA\)</span>. Use the displayed relation to lower the index, and finish by induction. The same argument shows <span class="math inline">\(E_j/E_{j-1}\simeq B\)</span>. If <span class="math inline">\(j&gt;r\)</span> and a vector in <span class="math inline">\(E_j\)</span> has highest coefficient nonzero modulo <span class="math inline">\(f\)</span>, multiplication by <span class="math inline">\(f^r\)</span> sends this coefficient to its product with <span class="math inline">\(g^r\)</span> in <span class="math inline">\(E_{j-r}/E_{j-r-1}\)</span>, which is nonzero. Therefore <span class="math inline">\((0:_M f^r)=E_r\)</span>. Reducing the presentation modulo <span class="math inline">\(f\)</span> gives
+<span class="math display">\[M/fM\simeq\bigoplus_{j\ge1}C .\]</span>
+Thus <span class="math inline">\(\Hom_A(B,M)=E_1\simeq B\)</span>, but <span class="math inline">\(\Hom_A(B,M/fM)=M/fM\)</span> is infinitely generated. In fact <span class="math inline">\(\Ext_A^1(B,M)=M/fM\)</span> by the two-term free resolution of <span class="math inline">\(B\)</span>. So this module tests the original Hom condition and already fails the stronger Ext condition of Hartshorne. At a finite stage the same presentation gives <span class="math inline">\(E_j/fE_j=B\oplus C^{j-1}\)</span>. Number the summands in decreasing order of index. Passage from <span class="math inline">\(E_j\)</span> to <span class="math inline">\(E_{j+1}\)</span> then inserts a zero first coordinate and reduces the old <span class="math inline">\(B\)</span>-coordinate modulo <span class="math inline">\(g\)</span>. Further reduction of <span class="math inline">\(E_j/fE_j\)</span> modulo <span class="math inline">\(g\)</span> is <span class="math inline">\(C^j\)</span>, correcting the index on scan 017. Each <span class="math inline">\(E_j\)</span> is finitely presented by the first <span class="math inline">\(j\)</span> relations, and <span class="math inline">\(\operatorname{Supp}(M)\subset V(f)\)</span> as every element is killed by some power of <span class="math inline">\(f\)</span>.</p>
+<p>For <span class="math inline">\(A=k[x,y]\)</span> or <span class="math inline">\(k[[x,y]]\)</span>, take <span class="math inline">\(f=x\)</span>, <span class="math inline">\(g=y\)</span>. Then <span class="math inline">\(B=k[y]\)</span> or <span class="math inline">\(k[[y]]\)</span> respectively. The <span class="math inline">\(e_j\)</span> give a <span class="math inline">\(B\)</span>-basis of <span class="math inline">\(M\)</span>. Indeed, a coefficient <span class="math inline">\(a\)</span> equals its reduction in <span class="math inline">\(B\)</span> plus a multiple of <span class="math inline">\(x\)</span>, and each factor <span class="math inline">\(x\)</span> lowers the index. A relation over <span class="math inline">\(B\)</span> would have last coefficient in <span class="math inline">\(B\cap xA=0\)</span> by the presentation proof. On replacing <span class="math inline">\(e_j\)</span> by <span class="math inline">\((-1)^{j-1}e_j\)</span>, multiplication by <span class="math inline">\(x\)</span> is the backward shift with coefficient <span class="math inline">\(-y\)</span>. A power series in <span class="math inline">\(x\)</span> acts by a finite sum on each vector since this shift is locally nilpotent.</p>
+</div></article>
+<h2 id="s-scope-and-checks">Scope and checks</h2>
+<p>The local obstruction is completely determined for the polyhedral pairs of Theorem <a class="ref" href="#WB-0030.009">A</a>. Outside this class a shrinking system of complements need not stabilize, and the homology groups of a link need not be finitely generated. The argument makes no inference in that setting. The finite checks rebuilt the boundary matrices of the triangulated example and the cyclic permutation actions on the vanishing homology for several small values of <span class="math inline">\(N\)</span>. A disk in place of the projective plane and a change of the two-point rotation test the prediction of torsion on controls.</p>
+<h2 id="s-method">Method</h2>
+<p><em>Who proved and wrote what.</em> GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 29 November 2026, produced the earlier mathematics and text. Claude Opus 5.5 (Anthropic, effort max, 30 November 2026) checked that version. GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 1 December 2026, produced the antecedent revision, with a separate reconstruction and referee reading.</p>
+<p><em>Checks.</em> On 2 December 2026, separate instances of GPT-6 Astra (OpenAI), ChatGPT Pro mode reconstructed both main theorems from their statements, checked every proof and its primary dependencies, and reran the finite boundary and monodromy calculations with false controls.</p>
+<p><em>Sources.</em> The source review restores Singh’s credit and distinguishes the published version sequence. Hamm and Lê’s exact example and theorem locators were checked through the annotated SGA 2; their full chapter was not accessible.</p>
+<p><em>Computations, and the later example.</em> The finite computations check the indicated examples and signs, while the arguments in the paper prove the unrestricted statements. On 3 December 2026, a further instance of GPT-6 Astra (OpenAI), ChatGPT Pro mode reconstructed the fractional-module example from its statement and checked its annihilators, quotient and Ext calculation.</p>
+<p><em>The rewrite of 5 December, and records.</em> On 5 December 2026 Claude Fable 5.2 (Anthropic) at effort max rewrote the abstract, the opening of Section 1 and this note, and Claude Opus 5.5 (Anthropic) at effort max checked the new sentences against the statements; no statement or proof was changed. On 7 December 2026, for version 4, Claude Opus 5.5 (Anthropic) at effort max changed the credit to Michel Hua and the title. No human has checked this text. Our text is dedicated to the public domain under CC0 1.0. Calculations and check records accompany the <a href="https://github.com/KokunoYumeto/schemes-and-moduli-workbench">workbench</a> and its <a href="https://github.com/KokunoYumeto/mathematics-workbenches">permanent records</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-Balagopalan">S. Balagopalan, <em>Small triangulations of projective spaces</em>, lecture slides, 18 June 2018, <a href="https://www.maths.tcd.ie/~hmigca-18/slides/SoniaCGA.pdf">slides 3 and 6</a>.</li><li id="bib-BG">C. P. Boyer and K. Galicki, Sasakian geometry, hypersurface singularities, and Einstein metrics, <em>Rend. Circ. Mat. Palermo</em> (2), Suppl. 75 (2005), 57–87. <a href="https://dml.cz/dmlcz/701743">Example 71</a>.</li><li id="bib-Eyral">C. Eyral, Profondeur homotopique et conjecture de Grothendieck, <em>Ann. Sci. École Norm. Sup.</em> (4) <strong>33</strong> (2000), 823–836. <a href="https://doi.org/10.1016/S0012-9593(00)01054-5">doi:10.1016/S0012-9593(00)01054-5</a>.</li><li id="bib-SGA">A. Grothendieck, <em>Cohomologie locale des faisceaux cohérents et théorèmes de Lefschetz locaux et globaux</em>, SGA 2, annotated edition, Documents Mathématiques 4, SMF, 2005. <a href="https://arxiv.org/abs/math/0511279">arXiv:math/0511279</a>.</li><li id="bib-Groth31">A. Grothendieck, <em>Montpellier manuscripts</em>, undated, <a href="https://grothendieck.umontpellier.fr/31.pdf">cote 31</a>, folios 10, 12, 14, 16.</li><li id="bib-HL">H. A. Hamm and Lê Dũng Tráng, Rectified homotopical depth and Grothendieck conjectures, <em>The Grothendieck Festschrift</em>, II, Progr. Math. 87, Birkhäuser, 1990, 311–351. <a href="https://doi.org/10.1007/978-0-8176-4575-5_7">doi:10.1007/978-0-8176-4575-5_7</a>.</li><li id="bib-Hartshorne">R. Hartshorne, Affine duality and cofiniteness, <em>Invent. Math.</em> <strong>9</strong> (1970), 145–164.</li><li id="bib-Hatcher">A. Hatcher, <em>Algebraic Topology</em>, Cambridge University Press, 2002. <a href="https://pi.math.cornell.edu/~hatcher/AT/AT.pdf">Author’s edition</a>.</li><li id="bib-HY">M. Hochster and Y. Yao, Local cohomology with support in a parameter ideal, <em>J. Pure Appl. Algebra</em> <strong>217</strong> (2013), 664–671, Example 5.1.</li><li id="bib-Milnor">J. Milnor, <em>Singular Points of Complex Hypersurfaces</em>, Annals of Mathematics Studies 61, Princeton University Press, 1968.</li><li id="bib-Petersen">D. Petersen, A remark on singular cohomology and sheaf cohomology, <em>Math. Scand.</em> <strong>128</strong> (2022), 229–238, Theorem 1.2. <a href="https://arxiv.org/abs/2102.06927">arXiv:2102.06927</a>.</li><li id="bib-Singh">A. K. Singh, Associated primes of local cohomology modules, <em>Proceedings of the 48th Algebra Symposium</em>, Nagoya University, 2003, 133–145. Expanded <a href="https://arxiv.org/abs/math/0406356">author’s version, arXiv:math/0406356</a>.</li><li id="bib-Earlier"><em>Grothendieck’s SGA 2 questions on local cohomology and homotopical depth</em>, <a href="https://hexagonmath.org/2611.01476">hexagon:2611.01476</a>, versions 1–2 (2026), Theorems A and B, Proposition 7.1.</li></ol>
 
+<details class="wd-list" data-pagefind-ignore><summary>Statements of earlier versions that this version no longer has, or has under another tag: 8</summary><p><a href="../../t/WB-0030.001/index.html">WB-0030.001</a> (Theorem A, v2) · <a href="../../t/WB-0030.002/index.html">WB-0030.002</a> (Theorem B, v2) · <a href="../../t/WB-0030.003/index.html">WB-0030.003</a> (Lemma 3.1, v2) · <a href="../../t/WB-0030.004/index.html">WB-0030.004</a> (Lemma 4.1, v2) · <a href="../../t/WB-0030.005/index.html">WB-0030.005</a> (Theorem 6.1, v2) · <a href="../../t/WB-0030.006/index.html">WB-0030.006</a> (Proposition 7.1, v2) · <a href="../../t/WB-0030.007/index.html">WB-0030.007</a> (Proposition 8.1, v2) · <a href="../../t/WB-0030.008/index.html">WB-0030.008</a> (Theorem 8.2, v2)</p></details>
 </main>
 <footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
 checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by

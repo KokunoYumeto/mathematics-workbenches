@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordered cocycles have amenable limits and exact Ramsey degrees | Mathematics workbenches</title><meta name="description" content="Ordered simplex cocycles of degree \(r\ge2\) over any countable abelian group have an amenable homogeneous limit group. On \(s\) vertices the small Ramsey degree is one below \(r\) ; from \(r\) onwards it is \(m^{\binom{s-1}{r-1}}\) for groups of finite order \(m\) and infinite otherwise. For finite"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Z": "\\mathbb Z", "F": "\\mathbf F", "Q": "\\mathbb Q", "eps": "\\varepsilon", "Aut": "\\operatorname{Aut}", "colim": "\\operatorname*{colim}", "id": "\\mathrm{id}", "R": "\\mathbb R"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0200</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Ordered cocycles have amenable limits and exact Ramsey degrees</h1><p class="meta">WB-0200 · <a href="https://hexagonmath.org/2612.01503">hexagon:2612.01503</a> · <a href="https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench/tree/main/work/WB-0200/v1">source, checks and records</a> · 10 December 2026</p><p class="meta">Field: <a href="../../index.html#number-theory-and-combinatorics-workbench">Number theory and combinatorics</a></p><p class="meta">Cites, among these works: <a href="../WB-0012/index.html">Exactness of colimits and amenability are independent for categories of finite substructures</a>; <a href="../WB-0023/index.html">Dyadic exactness for ordered binary vector spaces via Isbell–Mitchell and Hubička–Nešetřil</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode</p>
+<div class="abstract" data-pagefind-body><p>Ordered simplex cocycles of degree <span class="math inline">\(r\ge2\)</span> over any countable
+abelian group have an amenable homogeneous limit group.
+On <span class="math inline">\(s\)</span> vertices the small Ramsey degree is one below <span class="math inline">\(r\)</span>;
+from <span class="math inline">\(r\)</span> onwards it is <span class="math inline">\(m^{\binom{s-1}{r-1}}\)</span> for groups of
+finite order <span class="math inline">\(m\)</span> and infinite otherwise. For finite groups the universal minimal flow consists of the
+primitives of the limit cocycle. Extending the binary calculation
+of Braunfeld, Jahel and Marimon, we obtain unique ergodicity
+and the sharp frequency error of order <span class="math inline">\(N^{-1/2}\)</span> for nontrivial
+groups and <span class="math inline">\(s\ge r\)</span> on <span class="math inline">\(N\)</span>-vertex targets.
+We use Hubička and Nešetřil’s ordered Ramsey theorem,
+the expansion theory of Kechris, Pestov and Todorcevic and
+Nguyen Van Thé, and Moore’s convex Ramsey method.
+For arbitrary abelian groups, coherent affine primitives determine
+exactness of module colimits. Over <span class="math inline">\(\mathbf F_p\)</span> this holds precisely
+when <span class="math inline">\(p\)</span> acts bijectively on the group; over the
+rationals it holds precisely for torsion groups. The proof uses
+Isbell and Mitchell’s criterion, the Dold and Kan correspondence
+and Segal’s realization comparison.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> What primitives count</a></li><li><a href="#s-2"><span class="n">2</span> Primitive extensions and the degree calculation</a></li><li><a href="#s-3"><span class="n">3</span> Uniformity has an optimal rate</a></li><li><a href="#s-4"><span class="n">4</span> The homogeneous group</a></li><li><a href="#s-5"><span class="n">5</span> Amenability without a finiteness restriction</a></li><li><a href="#s-6"><span class="n">6</span> When colimits preserve injections</a></li><li><a href="#s-7"><span class="n">7</span> A finite witness for bad primes</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0200.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-11</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand. - Lemma 2.1: the cone u(sigma) = z(x_0, sigma) and delta u = z by the cocycle equation on (x_0, tau); extension of a prescribed primitive by zero outside X; strong ordered amalgamation gap by gap; closed (r-1)-cochains free on the C(s-1,r-1) r-sets through the first vertex. - Theorem 1.1 (proved in Section 2): upper bound by the listed expansion types; finite lower bound: e*b_T = b_Y + delta u, u constant a on a homogeneous X*-copy, delta u = sum (-1)^i a = a for r odd and 0 for r even, the constant r-cochain closed, so all tagged primitives are translated by one closed cochain and every Q-copy sees every primitive; infinite lower bound: d^(r+1)+1 blocks with c = lambda_j, a separating character into a torus, cells of diameter &lt; Delta/(r+1), two blocks with equal colour lists contradict the separation; attaching P along its first r vertices. - Theorem 3.1: rho = m^(-C(s,r)); influence C(N-r,s-r)/C(N,s) = C(s,r)/C(N,r); McDiarmid with t(P) m^C(N-1,r-1) tests; lower bound: uniform primitives have a uniform first coordinate, so the left side of (3.1) is at most t(P) D; colour words, the coefficient of prod z_i^((-1)^(i-1)) forces increasing words (r &gt;= 3; reversed only for |U| = 2 when r = 2); E|Z_H|^2 = v_H, E|Z_H|^4 &lt;= 3 v_H^2 (2 v_H^2 for |U| &gt;= 3), Hoelder, Cauchy-Schwarz over at most N completions, phases within pi/3; c_r = 1/(2 sqrt3 r^r). The influence-inequality paragraph was followed, not redone. - Section 4: the cochain limit&#x27;s reduct is the cocycle limit; KPT; double cosets; the closed G-invariant set of colourings and an H-fixed point; NVT for the flow; compatibility of uniform laws (restriction of torsors with equal fibres); uniqueness by Theorem 3.1 and N to infinity; no invariant measure for infinite Lambda (a finite W of mass &gt; r/(r+1)). - Theorem 5.1: q_i with b_i - b_0 = d q_i; Foelner boxes pushed forward; telescoping over products; the simultaneous Ramsey step chosen before the functions; |(beta a_i - beta a_0)(f)| &lt; 2 eta + delta; separation in l1 against l-infinity. Property (Re) of hexagon:2611.01041v1 (Definition 3.1) is exactly this approximation, and its Lemma 3.4 gives amenability. - Section 6: N_*K^r = Lambda[r] (n = r, n = r+1, n &gt;= r+2); the injective simplex category and the fat realization; Hurewicz and the universal coefficient sequences; Lemma 6.4 by Lemma 4.1 of hexagon:2611.01430v1 and Isbell-Mitchell; the torsor sequence and the extra degeneracy; Lemma 6.5 (B Lambda for uniquely p-divisible Lambda: H = Z^d + T, p acts as p^i on exterior powers, filtered colimits; the bisimplicial fibre product, the two spectral sequences); Proposition 6.6 (the simplexwise trivialization, V = ker(k[G] -&gt; k) acyclic, the face-by-face filling); Proposition 6.7 (the section sum_b a_b [v]_(S,b) is well defined by theta_* s(c) = s(theta* c) and splits the comparison). - Proposition 7.1: uniform weights when m is a unit; affine equalizers from exactness for any ring; the two blocks (lambda on (0..r), 0 on (r+1..2r+1)); the alternating sums 1 and 0 force augmentation 0 in R/pR.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> What primitives count</h2>
+<p>For ordered cocycles on a simplex the small Ramsey degrees depend
+only on the number of vertices. Over a finite coefficient group
+the degree equals the number of primitives; over an infinite group
+it becomes infinite precisely at the first size supporting a
+primitive coordinate. For every countable coefficient group the homogeneous limit
+has amenable automorphism group, even in the infinite-degree range.
+The same expansions determine when colimits preserve injections
+of diagrams of modules.</p>
+<p>Take an abelian group <span class="math inline">\(\Lambda\)</span>, an integer <span class="math inline">\(r\ge2\)</span> and nonempty finite
+linearly ordered vertex sets. The objects of <span class="math inline">\(\mathcal A_r(\Lambda)\)</span> are
+normalized simplicial <span class="math inline">\(r\)</span>-cocycles <span class="math inline">\(c\)</span> on the full simplex; maps are
+increasing injections pulling back the labels. For <span class="math inline">\(P\)</span> in this category,
+<span class="math inline">\(t(P)\)</span> denotes the least <span class="math inline">\(t\)</span> such that for every finite <span class="math inline">\(Q\)</span> admitting
+<span class="math inline">\(P\)</span> and every finite number of colors there is a finite <span class="math inline">\(T\)</span> such that every
+coloring of embeddings <span class="math inline">\(P\to T\)</span> admits an embedding <span class="math inline">\(e:Q\to T\)</span> with at most
+<span class="math inline">\(t\)</span> colors on all <span class="math inline">\(e\circ a\)</span>, <span class="math inline">\(a:P\to Q\)</span>. If no such number exists, set
+<span class="math inline">\(t(P)=\infty\)</span>. Ordered objects are rigid, so there is no automorphism divisor.</p>
+<p>Here the <span class="math inline">\(j\)</span>-cochains <span class="math inline">\(C^j(\Delta^P;\Lambda)\)</span> are functions on the
+<span class="math inline">\((j+1)\)</span>-subsets, read in increasing order. Write
+<span class="math display">\[(\delta b)(x_0,\ldots,x_{j+1})
+ =\sum_{i=0}^{j+1}(-1)^ib(x_0,\ldots,\widehat{x_i},\ldots,x_{j+1}).\]</span>
+Thus <span class="math inline">\(\delta^2=0\)</span>, and <span class="math inline">\(Z^j=\ker\delta\)</span> is the cocycle group.
+We include cocycles for which every label is zero.</p>
+<article class="stmt theorem" id="WB-0200.001"><p class="sh"><a class="num" href="#WB-0200.001">Theorem 1.1</a> <span class="ttl">(The exact small degrees)</span>. <a class="tag" href="../../t/WB-0200.001/index.html" title="permanent address of this statement">WB-0200.001</a></p><div class="st it">
+<p>For <span class="math inline">\(s=|P|\)</span>,
+<span class="math display">\[t(P)=
+ \begin{cases}
+ 1 &amp; s&lt;r,\\
+ m^{\binom{s-1}{r-1}}&amp;s\ge r,\quad m=|\Lambda|&lt;\infty,\\
+ \infty&amp;s\ge r,\quad |\Lambda|=\infty .
+ \end{cases}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0200.005">Theorem 4.2</a>, <a href="#WB-0200.006">Theorem 5.1</a></p></article>
+<p>The trivial group has degree one everywhere. The zero-label plateau <span class="math inline">\(s\le r\)</span>
+is <em>not</em> a degree-one plateau when <span class="math inline">\(\Lambda\ne0\)</span>: at <span class="math inline">\(s=r\)</span> there is
+only one cocycle, but the degree already equals <span class="math inline">\(m\)</span> or is infinite. Below
+<span class="math inline">\(r\)</span> the degree always equals one. For finite <span class="math inline">\(m&gt;1\)</span> the degrees thereafter
+strictly increase with <span class="math inline">\(s\)</span>, by Pascal’s identity. For infinite groups the
+infinite plateau starts at <span class="math inline">\(r\)</span>. Neither countability nor finite generation is
+required for this combinatorial result.</p>
+<p>A primitive of <span class="math inline">\(c\)</span> is an <span class="math inline">\((r-1)\)</span>-cochain <span class="math inline">\(b\)</span> with <span class="math inline">\(\delta b=c\)</span>.
+One may count all its possibilities, approximate their distributions
+by positive averages, or ask for exact affine weights compatible
+with every restriction. These operations impose different conditions.
+For example, with <span class="math inline">\(\Lambda=\Q\)</span> the group is amenable, degrees are
+infinite from <span class="math inline">\(r\)</span> on, and exactness holds over every finite prime field
+but fails over <span class="math inline">\(\Q\)</span>. With <span class="math inline">\(\Lambda=\Q/\Z\)</span> there is rational
+exactness but no exactness over a finite prime field.</p>
+<p><strong>Antecedents.</strong> Our method follows the expansion count of Kechris, Pestov and
+Todorcevic (<a href="#bib-KechrisPestovTodorcevic">Kechris et al., 2005</a>, §10, Propositions 10.1–10.2 and Corollary 10.3,
+pp. 54–57), there for order expansions,
+and the more general relational framework of
+<a href="#bib-NVT">Nguyen Van Thé (2013, Propositions 8–9 and the orbit argument on pp. 15–17)</a>.
+Here the order is already present and the additional data are the
+primitive labels. For <span class="math inline">\(r=2\)</span> and <span class="math inline">\(\Lambda=\F_2\)</span> the cocycle is triangle
+parity, and changing a primitive amounts to switching a graph by a
+vertex set. Evans, Hubička, Konečný and Nešetřil
+(<a href="#bib-EHKN">Evans et al., 2020</a>, §7, Proposition 7.1 and Corollary 7.2, pp. 10–11)
+force graph representatives by a vertex Ramsey argument credited
+there to Folkman. The binary lower bound is an ordered version of
+that argument. For higher arities a constant switch can translate
+all primitives nontrivially. For infinite groups the finite
+switching argument need not apply, and we use characters of the
+coefficient group instead. The Ramsey input in both the finite
+case and the low-dimensional range is Hubička and Nešetřil’s ordered free-amalgamation theorem
+(<a href="#bib-HubickaNesetril">Hubička and Nešetřil, 2019</a>, Corollary 4.2, pp. 50–51).</p>
+<p>Braunfeld, Jahel and Marimon proved quantitative uniformity
+for unordered binary hypergraphings (<a href="#bib-BJM">Braunfeld et al., 2025</a>, §3.4, Theorem 3.35, pp. 30–32). We obtain the optimal
+order <span class="math inline">\(N^{-1/2}\)</span> over all finite nontrivial abelian groups,
+even allowing arbitrary weights on ordered embeddings in the
+lower bound (Theorem <a class="ref" href="#WB-0200.003">3.1</a>). The universal minimal
+flow is identified by Nguyen Van Thé’s expansion theorem (<a href="#bib-NVT">Nguyen Van Thé, 2013</a>, Theorem 5, p. 4).</p>
+<p><strong>Methods.</strong>
+The extension calculation on p. <a class="ref" href="#WB-0200.002">3</a>
+is used for the expansion count, the invariant measure
+(p. <a class="ref" href="#WB-0200.005">7</a>) and the approximate laws in Moore’s
+convex Ramsey method (p. <a class="ref" href="#WB-0200.006">8</a>).
+The same Ramsey class gives exactness on cochains by Isbell and
+Mitchell’s criterion (p. <a class="ref" href="#WB-0200.010">11</a>).
+The Dold and Kan correspondence and Segal’s realization theorem
+identify the necessary homological test
+(p. <a class="ref" href="#WB-0200.008">10</a>); to go back from this
+test to arbitrary diagrams we lift compatible affine primitives
+(p. <a class="ref" href="#WB-0200.012">12</a>).</p>
+<h2 id="s-2"><span class="n">2</span> Primitive extensions and the degree calculation</h2>
+<article class="stmt lemma" id="WB-0200.002"><p class="sh"><a class="num" href="#WB-0200.002">Lemma 2.1</a> <span class="ttl">(Primitive restrictions and ordered amalgamation)</span>. <a class="tag" href="../../t/WB-0200.002/index.html" title="permanent address of this statement">WB-0200.002</a></p><div class="st it">
+<p>Every cocycle on a nonempty object admits a primitive.
+A prescribed primitive on an induced subobject extends.
+Both cocycles and primitive expansions admit strong ordered
+amalgamation. For a finite group of order <span class="math inline">\(m\)</span>, every <span class="math inline">\(s\)</span>-point
+object has <span class="math inline">\(m^{\binom{s-1}{r-1}}\)</span> primitives.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0200.003">Theorem 3.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+An expansion is an arbitrary <span class="math inline">\((r-1)\)</span>-cochain <span class="math inline">\(b\)</span> with <span class="math inline">\(\delta b=c\)</span>; thus
+it is a labeling of increasing <span class="math inline">\(r\)</span>-subsets. Coning the simplex to its first
+vertex contracts positive degrees, so every <span class="math inline">\(c\)</span> has a primitive. Concretely,
+for a positive-degree cocycle <span class="math inline">\(z\)</span>, let <span class="math inline">\(u\)</span> on a face avoiding the first
+vertex be <span class="math inline">\(z\)</span> on that vertex prepended to the face, and <span class="math inline">\(u=0\)</span> on faces
+containing it. Then <span class="math inline">\(\delta u=z\)</span> by the alternating cocycle equation. Given an
+embedding <span class="math inline">\(X\to Y\)</span>, a specified primitive <span class="math inline">\(b_X\)</span> and any initial primitive
+<span class="math inline">\(b_Y\)</span>, the difference <span class="math inline">\(b_X-b_Y|_X\)</span> is a cocycle in positive degree <span class="math inline">\(r-1\)</span>,
+hence equals <span class="math inline">\(\delta u\)</span>. Extend <span class="math inline">\(u\)</span> by zero outside <span class="math inline">\(X\)</span> and replace
+<span class="math inline">\(b_Y\)</span> by <span class="math inline">\(b_Y+\delta\widetilde u\)</span>. This preserves the reduct and realizes
+the restriction. The empty common base requires no adjustment.</p>
+<p>For a span with a common ordered induced subobject, take disjoint sets of new
+vertices on the two sides and identify only the base. In each open gap between
+successive base vertices, and before the first and after the last, keep the two
+inherited orders and put the left block first. This defines one linear order
+restricting to both given orders, also for gaps empty on either side. For the
+empty base concatenate the two orders. Adjust primitives on both sides to agree
+on the base; use their labels on internal <span class="math inline">\(r\)</span>-subsets and zero on subsets
+meeting both new blocks. Taking <span class="math inline">\(\delta\)</span> realizes the two old cocycles
+simultaneously. No potentially incompatible prescription is made on mixed
+<span class="math inline">\((r+1)\)</span>-subsets. This is strong ordered amalgamation. The same construction
+without the adjustment and coboundary gives ordered free amalgamation for
+cochains in a fixed palette containing zero.</p>
+<p>Primitives are a torsor under <span class="math inline">\(Z^{r-1}\)</span>. On a nonempty ordered <span class="math inline">\(s\)</span>-set the
+values of a closed <span class="math inline">\((r-1)\)</span>-cochain on <span class="math inline">\(r\)</span>-subsets containing the first
+vertex can be chosen freely: give the corresponding <span class="math inline">\((r-1)\)</span>-subsets avoiding
+that vertex those values as <span class="math inline">\(u\)</span>, put <span class="math inline">\(u=0\)</span> elsewhere and take <span class="math inline">\(\delta u\)</span>.
+The cocycle equation with that vertex prepended determines all remaining values.
+This proves the stated finite count and the uniqueness below <span class="math inline">\(r\)</span>.</p>
+<p class="qed">□</p></div>
+<p>The upper bound makes copies monochromatic one expansion at a
+time. For the converse, control a switch on all smaller faces
+at once in the finite case; for infinite groups, encode many
+different alternating sums in a fixed finite mesh.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0200.001">1.1</a>.</em>
+<em>Upper bounds.</em>
+Fix <span class="math inline">\(Q\)</span> and a primitive expansion <span class="math inline">\(Q^*\)</span>. Use a finite palette consisting of
+zero, all labels in <span class="math inline">\(Q^*\)</span>, and those in every expansion of <span class="math inline">\(P\)</span> occurring in
+<span class="math inline">\(Q^*\)</span>. For each nonzero label take a symmetric irreflexive <span class="math inline">\(r\)</span>-ary relation;
+impose at most one such label on each set, and take zero to mean no relation.
+This is a finite relational free-amalgamation class before adjoining the linear
+order. The ordered Ramsey theorem (<a href="#bib-HubickaNesetril">Hubička and Nešetřil, 2019</a>, Corollary 4.2, pp. 50–51; see also the
+Nešetřil–Rödl form of Theorem 3.21, p. 43) applies.
+No closure of the palette under summation is needed, since the reduct has labels
+in the entire group. List the finitely many induced expansion types of <span class="math inline">\(P\)</span> in
+<span class="math inline">\(Q^*\)</span>. Starting with <span class="math inline">\(Q^*\)</span>, successively build Ramsey targets for each
+listed type and the given number of colors. From the last target, forget
+primitives by taking the coboundary. Write <span class="math inline">\(\mathcal B_{r-1}(\Lambda)\)</span> for the
+category of such cochains with increasing label-preserving embeddings. A
+coloring of reduct embeddings pulls back to every listed cochain type. Working
+inward in reverse order yields a single <span class="math inline">\(Q^*\)</span>-copy on which each listed type
+is monochromatic; further restriction preserves earlier constancies. Hence at
+most the number of types occurs. This gives the finite upper bound and gives one
+for <span class="math inline">\(s&lt;r\)</span> even with an infinite group. The target is chosen before seeing the
+coloring.</p>
+<p><em>Finite coefficients.</em>
+The lower bound one is automatic. Let <span class="math inline">\(m&gt;1\)</span> and <span class="math inline">\(s\ge r\)</span>. Form a cochain
+<span class="math inline">\(X^*\)</span> by the ordered disjoint union of one tagged copy of each expansion of
+<span class="math inline">\(P\)</span>, with crossing labels zero. On <span class="math inline">\(r-1\)</span> vertices there is only one cochain
+object, so the same ordered cochain Ramsey theorem gives a finite <span class="math inline">\(Y^*\)</span> such
+that every <span class="math inline">\(m\)</span>-coloring of its <span class="math inline">\((r-1)\)</span>-element subsets has a homogeneous
+<span class="math inline">\(X^*\)</span>-copy. Let <span class="math inline">\(Q\)</span> be its cocycle reduct. For any <span class="math inline">\(T\)</span> choose a primitive
+<span class="math inline">\(b_T\)</span>; color a <span class="math inline">\(P\)</span>-embedding by its pulled-back primitive. For any <span class="math inline">\(e:Q\to
+T\)</span>,
+<span class="math display">\[e^*b_T=b_Y+\delta u,\qquad u\in C^{r-2}(\Delta^Q;\Lambda),\]</span>
+by the positive-degree contraction. Color the <span class="math inline">\((r-1)\)</span>-subsets by their
+<span class="math inline">\(u\)</span>-values. On a homogeneous <span class="math inline">\(X^*\)</span>-copy, let the common value be <span class="math inline">\(a\)</span>.
+There <span class="math inline">\(\delta u\)</span> is the constant <span class="math inline">\(r\)</span>-face function with value
+<span class="math inline">\(\sum_{i=0}^{r-1}(-1)^i a\)</span>, equal to zero when <span class="math inline">\(r\)</span> is even and <span class="math inline">\(a\)</span> when
+<span class="math inline">\(r\)</span> is odd. In the latter case this constant cochain is closed, since the next
+alternating sum has even length. Consequently the induced change translates
+<em>all</em> tagged primitives by the same closed cochain on <span class="math inline">\(P\)</span>, permuting
+them. Every <span class="math inline">\(Q\)</span>-copy sees every primitive color. Ignoring the odd-<span class="math inline">\(r\)</span>
+translation would give an invalid proof. This argument proves the expansion
+property, not just the existence of many admissible expansions of <span class="math inline">\(P\)</span>.</p>
+<p><em>Infinite coefficients.</em>
+Fix <span class="math inline">\(d\ge1\)</span>, and first take the unique ordered <span class="math inline">\(r\)</span>-vertex object. Choose
+<span class="math inline">\(d^{r+1}+1\)</span> distinct elements <span class="math inline">\(\lambda_j\in\Lambda\)</span>. On a concatenation of
+disjoint ordered <span class="math inline">\((r+1)\)</span>-vertex blocks choose <span class="math inline">\(b\)</span> equal to <span class="math inline">\(\lambda_j\)</span> on
+face zero of block <span class="math inline">\(j\)</span> and zero on all other <span class="math inline">\(r\)</span>-subsets. Put <span class="math inline">\(c_Q=\delta
+b\)</span>; its value on each designated block is exactly <span class="math inline">\(\lambda_j\)</span>. The mixed
+labels are whatever this formula gives.</p>
+<p>We separate several target values at once by characters and a
+fine mesh on a torus.
+Choose finitely many homomorphisms to <span class="math inline">\(\mathbb T=\mathbb R/\mathbb Z\)</span>
+separating the chosen elements jointly: one per nonzero difference suffices. On
+the cyclic subgroup of a difference choose any character nonzero on the
+generator and extend, using divisibility of the circle. Explicitly, for an
+extension across <span class="math inline">\(x\)</span>, if no positive multiple lies in the old subgroup choose
+its value freely, and otherwise divide the prescribed value of the least
+positive such multiple by its index. This defines a consistent extension; the
+maximal extension principle gives a character on the group. Let <span class="math inline">\(\chi\)</span> be the
+product character. In the finite-dimensional torus with the supremum circle
+metric, the chosen images have minimum separation <span class="math inline">\(\Delta&gt;0\)</span>. Partition the
+torus into finitely many cells of diameter strictly less than <span class="math inline">\(\Delta/(r+1)\)</span>
+using sufficiently fine half-open cubes.</p>
+<p>In each <span class="math inline">\(T\)</span> choose a primitive <span class="math inline">\(b_T\)</span> and color every <span class="math inline">\(r\)</span>-set by the cell
+of <span class="math inline">\(\chi(b_T)\)</span>. If a <span class="math inline">\(Q\)</span>-embedding had at most <span class="math inline">\(d\)</span> colors, two designated
+blocks would have identical ordered lists of <span class="math inline">\(r+1\)</span> face colors. By translation
+invariance and the triangle inequality, the character images of the two
+alternating sums would then differ by distance strictly less than <span class="math inline">\(\Delta\)</span>,
+contrary to their prescribed values. The number of mesh colors depends on
+<span class="math inline">\(d,r,\Lambda\)</span> and the chosen elements but not on <span class="math inline">\(T\)</span>. This handles divisible
+torsion groups and uniquely divisible groups as well as groups with many finite
+quotients.</p>
+<p>For any given larger <span class="math inline">\(P\)</span>, fix its first <span class="math inline">\(r\)</span> vertices. Successively attach an
+ordered copy of <span class="math inline">\(P\)</span> to each <span class="math inline">\(r\)</span>-subset of the original <span class="math inline">\(Q\)</span> by identifying
+just those first vertices, in order, with that subset. These subobjects carry
+the same zero cocycle. The gap-by-gap ordered primitive amalgam above preserves
+all previous copies; the finite iteration gives <span class="math inline">\(Q'\)</span>. Color any
+<span class="math inline">\(P\)</span>-embedding by the cell assigned to its designated <span class="math inline">\(r\)</span>-subset. The colors
+inside any <span class="math inline">\(Q'\)</span>-copy include those on all <span class="math inline">\(r\)</span>-subsets of its original <span class="math inline">\(Q\)</span>,
+hence more than <span class="math inline">\(d\)</span>. This proves the infinite plateau for every <span class="math inline">\(P\)</span>, not
+merely one obstruction at each size.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> Uniformity has an optimal rate</h2>
+<p>For finite coefficients the lower bound on degrees has a quantitative
+form. For a probability <span class="math inline">\(\nu\)</span> on embeddings <span class="math inline">\(e:P\to Q\)</span> and a
+primitive <span class="math inline">\(b\)</span> of <span class="math inline">\(Q\)</span>, consider the distribution of <span class="math inline">\(e^*b\)</span>.
+The discrepancy <span class="math inline">\(D(P,Q,\nu)\)</span> is the maximum, over <span class="math inline">\(b\)</span> and
+primitives <span class="math inline">\(b_0\)</span> of <span class="math inline">\(P\)</span>, of
+<span class="math display">\[\left|\Pr_\nu\{e^*b=b_0\}-1/t(P)\right|.\]</span>
+Both choices must be made <em>after</em> fixing <span class="math inline">\(\nu\)</span>.</p>
+<article class="stmt theorem" id="WB-0200.003"><p class="sh"><a class="num" href="#WB-0200.003">Theorem 3.1</a>. <a class="tag" href="../../t/WB-0200.003/index.html" title="permanent address of this statement">WB-0200.003</a></p><div class="st it"><p>Let <span class="math inline">\(1&lt;m=|\Lambda|&lt;\infty\)</span> and fix <span class="math inline">\(P\)</span> on <span class="math inline">\(s\ge r\)</span> vertices.
+For all sufficiently large <span class="math inline">\(N\)</span> there exists an <span class="math inline">\(N\)</span>-vertex <span class="math inline">\(Q\)</span>
+for which the uniform law on embeddings has
+<span class="math inline">\(D(P,Q,\nu)\le C/\sqrt N\)</span>. Conversely every <span class="math inline">\(N\)</span>-vertex <span class="math inline">\(Q\)</span>
+admitting <span class="math inline">\(P\)</span> and every probability on its <span class="math inline">\(P\)</span>-embeddings have
+<span class="math inline">\(D(P,Q,\nu)\ge c/\sqrt N\)</span>, with <span class="math inline">\(C,c&gt;0\)</span> depending only on
+<span class="math inline">\(s,r,m\)</span>. If <span class="math inline">\(s&lt;r\)</span> or <span class="math inline">\(m=1\)</span> the discrepancy is zero.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0200.002">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0200.005">Theorem 4.2</a></p></article>
+<p>For the upper bound we use the switching and concentration
+argument of <a href="#bib-BJM">Braunfeld et al. (2025, §3.4, Theorem 3.35, pp. 30–32)</a>.
+They treat unordered binary hypergraphings, with their parity
+reduct complemented for odd <span class="math inline">\(r\)</span> relative to our convention,
+and give <span class="math inline">\(O(\sqrt{\log N/N})\)</span>. We count ordered copies,
+allow group labels and choose a larger constant in the union
+bound. The lower bound must survive arbitrary weights on
+embeddings. A character detects the bias on just one face.
+First isolate tuples crossing a partition by varying constant
+switches, then optimize one family of switches against the others.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Give each <span class="math inline">\(r\)</span>-set an independent uniform label, obtaining a
+cochain <span class="math inline">\(b\)</span>; take <span class="math inline">\(Q\)</span> to have cocycle <span class="math inline">\(\delta b\)</span>. For every
+fixed closed cochain <span class="math inline">\(z\)</span> and every primitive <span class="math inline">\(b_0\)</span> on <span class="math inline">\(P\)</span>, the
+fraction of increasing injections of the underlying sets taking
+<span class="math inline">\(b+z\)</span> back to <span class="math inline">\(b_0\)</span> has expectation <span class="math inline">\(\rho=m^{-\binom{s}{r}}\)</span>.
+One coordinate changes it by at most
+<span class="math inline">\(\binom{N-r}{s-r}/\binom Ns=\binom sr/\binom Nr\)</span>.
+McDiarmid’s inequality in the form of
+<a href="#bib-AKL">Angel et al. (2012, Theorem 2.3, p. 8)</a> gives probability at most
+<span class="math display">\[2\exp\left(-2h^2\binom Nr/\binom sr^2\right)\]</span>
+of an error exceeding <span class="math inline">\(h\)</span>. There are
+<span class="math inline">\(t(P)m^{\binom{N-1}{r-1}}\)</span> tests by the primitive count.
+For <span class="math inline">\(h=K/\sqrt N\)</span> with fixed <span class="math inline">\(K\)</span> sufficiently large, their
+total failure probability tends to zero. The sum over <span class="math inline">\(b_0\)</span>
+of the measured fractions is exactly the proportion of cocycle
+embeddings, at least <span class="math inline">\(t(P)(\rho-h)\)</span>. Division proves the upper
+bound.</p>
+<p>The order of the lower bound also follows by applying the
+influence inequality of <a href="#bib-BB">Bačkurs and Bavarian (2013, Theorem 3.1, pp. 3–4)</a>
+to a polynomial on the face signs, as explained after the proof.
+We give a direct argument with an explicit constant.</p>
+<p>For the converse, choose a nontrivial character <span class="math inline">\(\chi\)</span> of
+<span class="math inline">\(\Lambda\)</span> into the unit circle and write <span class="math inline">\(U=\chi(\Lambda)\)</span>.
+Take one primitive <span class="math inline">\(b\)</span> of <span class="math inline">\(Q\)</span>. Let <span class="math inline">\(w_E\)</span> be the probability
+that the first <span class="math inline">\(r\)</span> vertices of <span class="math inline">\(P\)</span> map onto the <span class="math inline">\(r\)</span>-set <span class="math inline">\(E\)</span>.
+We claim
+<span class="anchor" id="eq-1"></span><span class="math display">\[\max_u\left|\sum_E w_E\chi\bigl(b(E)+\delta u(E)\bigr)\right|
+ \ \ge\ c_r N^{-1/2},
+ \qquad u\in C^{r-2}(\Delta^Q;\Lambda).\tag{1}\]</span>
+Uniform primitives on <span class="math inline">\(P\)</span> have a uniform first coordinate by
+Lemma <a class="ref" href="#WB-0200.002">2.1</a>, hence character mean
+zero. The left side is therefore at most <span class="math inline">\(t(P)D(P,Q,\nu)\)</span>.</p>
+<p>Color vertices independently uniformly in <span class="math inline">\(\{1,\ldots,r\}\)</span>.
+Fix a coloring for which sets whose increasing color word is
+<span class="math inline">\(1,\ldots,r\)</span> have total weight at least <span class="math inline">\(r^{-r}\)</span>, by expectation.
+A face <span class="math inline">\(H\)</span> is of type <span class="math inline">\(i\)</span> if its increasing color word is this
+word with <span class="math inline">\(i\)</span> deleted. On each such face prescribe
+<span class="math inline">\(\chi(u(H))=z_i x_H\)</span> with <span class="math inline">\(z_i,x_H\in U\)</span>; elsewhere use <span class="math inline">\(u=0\)</span>.
+These prescriptions lift independently.</p>
+<p>Take the coefficient of <span class="math inline">\(\prod_i z_i^{(-1)^{i-1}}\)</span> by averaging
+against its conjugate on <span class="math inline">\(U^r\)</span>. Its modulus is bounded by the
+maximum in <a class="ref" href="#eq-1">(1)</a>. Every surviving edge must have a
+face of each type and therefore exactly one of each. Its colors
+are all distinct. For <span class="math inline">\(r\ge3\)</span> the deletions see every pair, so
+the word is increasing. For <span class="math inline">\(r=2\)</span> the reverse order survives
+only if <span class="math inline">\(|U|=2\)</span>, in which case inverse phases coincide.
+Absorbing the fixed exponents into the free <span class="math inline">\(x_H\)</span>, the retained
+sum is
+<span class="math display">\[\sum_{E\ \mathrm{retained}} w_E\chi(b(E))\prod_i x_{H_i},
+ \qquad \sum_{E\ \mathrm{retained}} w_E\ge r^{-r},\]</span>
+where <span class="math inline">\(H_i\)</span> denotes the face of type <span class="math inline">\(i\)</span>.</p>
+<p>The next step generalizes the random column and optimized row
+shifts of <a href="#bib-Shift">Brown and Spencer (1971, Part I, pp. 165–167)</a> for sign matrices.
+Choose the <span class="math inline">\(x_H\)</span> outside type <span class="math inline">\(r\)</span> independently uniformly in <span class="math inline">\(U\)</span>.
+For fixed <span class="math inline">\(H_r=H\)</span>, write <span class="math inline">\(Z_H\)</span> for the coefficient of <span class="math inline">\(x_H\)</span>.
+Different completions of <span class="math inline">\(H\)</span> use disjoint sets of the chosen
+variables, so their phases are independent, uniform and centered.
+Put <span class="math inline">\(v_H=\sum_{E:H_r=H}w_E^2\)</span> on retained edges. Then
+<span class="math inline">\(\mathbb E|Z_H|^2=v_H\)</span> and <span class="math inline">\(\mathbb E|Z_H|^4\le3v_H^2\)</span>:
+in the fourth moment every surviving index appears at least twice.
+Hölder gives <span class="math inline">\(\mathbb E|Z_H|\ge\sqrt{v_H/3}\)</span>.
+Since at most <span class="math inline">\(N\)</span> completions occur,
+<span class="math inline">\(\sqrt{v_H}\ge N^{-1/2}\sum_{E:H_r=H}w_E\)</span>.</p>
+<p>Fix a choice attaining at least this summed expectation. Choose
+each remaining phase so the real part of <span class="math inline">\(x_H Z_H\)</span> is at least
+<span class="math inline">\(|Z_H|/2\)</span>: for <span class="math inline">\(|U|\ge3\)</span> use the nearest rotation, while for
+<span class="math inline">\(|U|=2\)</span> the coefficients are real. This proves <a class="ref" href="#eq-1">(1)</a>
+with <span class="math inline">\(c_r=1/(2\sqrt3\,r^r)\)</span> and hence the lower bound.</p>
+<p class="qed">□</p></div>
+<p><strong>The influence argument.</strong>
+To see precisely the connection with <a href="#bib-BB">Bačkurs and Bavarian (2013, Theorem 3.1)</a>,
+form the homogeneous multilinear polynomial on face signs
+<span class="math display">\[p(y)=\sum_E w_E\chi(b(E))\prod_{H\subset E,\,|H|=r-1}y_H .\]</span>
+For each fixed sign vector, draw independent phases in <span class="math inline">\(U\)</span> of
+means <span class="math inline">\(y_H/2\)</span>, possible since the real segment <span class="math inline">\([-1/2,1/2]\)</span>
+lies in its convex hull. The inverses have the same means,
+so the expected sum in <a class="ref" href="#eq-1">(1)</a> is <span class="math inline">\(2^{-r}p(y)\)</span>.
+At a face <span class="math inline">\(H\)</span>, its half-difference under a sign flip has mean
+absolute value at least <span class="math inline">\((\sum_{E\supset H}w_E^2)^{1/2}/\sqrt3\)</span>
+under uniform signs: after removing <span class="math inline">\(y_H\)</span> the same independent
+products and moment estimate apply. Summing gives at least
+<span class="math inline">\(r/\sqrt{3N}\)</span>. The cited theorem on real and imaginary parts
+bounds the sum by <span class="math inline">\(O_r(\|p\|_\infty)\)</span>. Thus the power of <span class="math inline">\(N\)</span>
+is already accessible through that general inequality; the
+deletion-word argument gives it directly for the switching laws.</p>
+<h2 id="s-4"><span class="n">4</span> The homogeneous group</h2>
+<p>Suppose now that <span class="math inline">\(\Lambda\)</span> is countable. Label types on every
+finite set form a countable family. The induced subobject property,
+joint embedding and strong ordered amalgamation therefore yield
+countable homogeneous limits for both classes, by Fraïssé’s
+method (<a href="#bib-Fraisse">Fraïssé, 1954</a>, §8, Theorem VI, pp. 383–385);
+for the countably many types formulation see
+<a href="#bib-HubickaNesetril">Hubička and Nešetřil (2019, Theorem 3.1, p. 34)</a>. Concretely, enumerate
+all finite extension requests over every finite stage and satisfy
+each later by the specified ordered amalgam. Taking unions gives
+the extension property; back-and-forth over successive points
+then gives homogeneity and uniqueness. Let <span class="math inline">\(M\)</span> be the cocycle
+limit, <span class="math inline">\(G=\Aut M\)</span> with the topology of pointwise convergence.</p>
+<article class="stmt corollary" id="WB-0200.004"><p class="sh"><a class="num" href="#WB-0200.004">Corollary 4.1</a>. <a class="tag" href="../../t/WB-0200.004/index.html" title="permanent address of this statement">WB-0200.004</a></p><div class="st it"><p>The group <span class="math inline">\(G\)</span> has a co-precompact extremely amenable subgroup if
+and only if <span class="math inline">\(\Lambda\)</span> is finite. In that case there is one with
+exactly <span class="math inline">\(t(P)\)</span> orbits on the embeddings of each finite <span class="math inline">\(P\)</span>.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+For all countable coefficients the homogeneous cochain limit has cocycle reduct the
+homogeneous cocycle limit: any finite reduct extension first admits a compatible
+primitive and then embeds over the base by the cochain extension property. Its
+cochain automorphism group <span class="math inline">\(H\le G\)</span> is extremely amenable by the ordered
+Ramsey theorem (each pair uses a finite palette) and <a href="#bib-KechrisPestovTodorcevic">Kechris et al. (2005, Theorems 4.7–4.8, p. 25)</a>. Its
+orbits on embeddings of <span class="math inline">\(P\)</span> are exactly the possible restricted primitives, by
+homogeneity and richness. There are as many orbits as primitives, including for infinite groups.
+Finiteness of the orbit count for every finite <span class="math inline">\(P\)</span> is
+the double-coset criterion for co-precompactness: if <span class="math inline">\(V\)</span> fixes a copy of
+<span class="math inline">\(P\)</span>, the orbits on <span class="math inline">\(G/V\)</span> are <span class="math inline">\(H\backslash G/V\)</span>; inversion gives
+<span class="math inline">\(V\backslash G/H\)</span>, and the <span class="math inline">\(V\)</span> form an identity basis.</p>
+<p>Conversely, for infinite <span class="math inline">\(\Lambda\)</span>, a co-precompact extremely amenable <span class="math inline">\(H\le
+G\)</span> would have a finite number <span class="math inline">\(d\)</span> of orbits on embeddings of the <span class="math inline">\(r\)</span>-vertex
+object into the limit. Use the obstruction <span class="math inline">\(Q\)</span> for that <span class="math inline">\(d\)</span>. The product
+space of finite-palette colorings of the limit embeddings is compact, with
+continuous shift action. The requirement of more than <span class="math inline">\(d\)</span> colors on every
+<span class="math inline">\(Q\)</span>-copy is closed and <span class="math inline">\(G\)</span>-invariant, and nonempty by compactness: every
+finite list of such copies lies in a finite induced object admitting an
+obstruction coloring, extended arbitrarily outside. An <span class="math inline">\(H\)</span>-fixed coloring in
+this closed subspace would be constant on each orbit, a contradiction. Thus
+co-precompact extremely amenable subgroups exist precisely for finite
+<span class="math inline">\(\Lambda\)</span> in the countable case.</p>
+<p class="qed">□</p></div>
+<article class="stmt theorem" id="WB-0200.005"><p class="sh"><a class="num" href="#WB-0200.005">Theorem 4.2</a>. <a class="tag" href="../../t/WB-0200.005/index.html" title="permanent address of this statement">WB-0200.005</a></p><div class="st it"><p>If <span class="math inline">\(\Lambda\)</span> is finite, the universal minimal flow of <span class="math inline">\(G\)</span> is
+the space of all primitives of the limit cocycle with its product
+topology. It admits a unique invariant probability, uniform on
+the primitives of each finite subobject. If <span class="math inline">\(\Lambda\)</span> is countably
+infinite, no invariant probability on the space of primitives
+with discrete coordinate labels exists.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0200.001">Theorem 1.1</a>, <a href="#WB-0200.003">Theorem 3.1</a></p></article>
+<p>A minimal flow is a nonempty compact <span class="math inline">\(G\)</span>-space in which every
+orbit is dense; the universal one maps equivariantly onto every
+minimal flow. We use the expansion property for minimality and
+then obtain the probability by finite restrictions.</p>
+<div class="proof">
+<p><em>Proof.</em>
+For finite <span class="math inline">\(\Lambda\)</span> the cocycle equations cut out a closed
+space in a product of finite sets. Every finite restriction of
+a global primitive occurs in the homogeneous cochain expansion;
+a reduct automorphism moves this occurrence to the given copy.
+Thus the space is the orbit closure of that expansion. It is
+precompact over the reduct, has the expansion property by the
+finite switching proof of Theorem <a class="ref" href="#WB-0200.001">1.1</a>,
+and is Ramsey with rigid finite structures. By
+<a href="#bib-NVT">Nguyen Van Thé (2013, Theorem 5, p. 4)</a> this is the universal minimal flow.
+Uniform laws on finite primitive sets are compatible, since
+restriction is a surjection of torsors with equal fibers. They
+give an invariant probability by taking the inverse limit.
+For any invariant probability the chance of seeing a chosen
+primitive of <span class="math inline">\(P\)</span> is the same on every embedding. Average this
+identity over the embeddings into a copy of <span class="math inline">\(Q\)</span> from
+Theorem <a class="ref" href="#WB-0200.003">3.1</a> inside the limit. Conditional on the
+primitive on <span class="math inline">\(Q\)</span>, the averaged indicator differs from <span class="math inline">\(1/t(P)\)</span>
+by at most <span class="math inline">\(C/\sqrt N\)</span>. Let <span class="math inline">\(N\)</span> grow. This proves uniqueness
+by the finite cylinders, as in <a href="#bib-AKL">Angel et al. (2012, Lemma 2.1, p. 8)</a>.</p>
+<p>For infinite countable <span class="math inline">\(\Lambda\)</span> every increasing <span class="math inline">\(r\)</span>-tuple
+would have the same marginal law by homogeneity. Choose a finite
+<span class="math inline">\(W\subset\Lambda\)</span> of mass greater than <span class="math inline">\(r/(r+1)\)</span>. Every
+<span class="math inline">\(\lambda\in\Lambda\)</span> occurs on an <span class="math inline">\((r+1)\)</span>-tuple. With positive
+probability all <span class="math inline">\(r+1\)</span> faces there have labels in <span class="math inline">\(W\)</span>, by the union
+bound. Hence every <span class="math inline">\(\lambda\)</span> lies in the same finite alternating
+sum of copies of <span class="math inline">\(W\)</span>, an impossibility.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> Amenability without a finiteness restriction</h2>
+<p>Write <span class="math inline">\(A=\mathcal A_r(\Lambda)\)</span> and <span class="math inline">\(G_P\)</span> for the pointwise
+stabilizer of a finite subobject <span class="math inline">\(P\)</span> of the limit. Amenability means that every continuous action on a nonempty compact
+Hausdorff space has an invariant probability, and extreme amenability
+asks for a fixed point. For a measure
+on embeddings of <span class="math inline">\(Q\)</span>, composition on the right by <span class="math inline">\(a:P\to Q\)</span>
+denotes pushforward to embeddings of <span class="math inline">\(P\)</span>. We write <span class="math inline">\(\|\cdot\|_1\)</span>
+for the sum of absolute masses, with no factor <span class="math inline">\(1/2\)</span>.</p>
+<p>We say that <span class="math inline">\(A\)</span> has the <em>approximate positive equalization
+property</em> if for every finite family <span class="math inline">\(a_0,\ldots,a_k:P\to Q\)</span> and
+every <span class="math inline">\(\epsilon&gt;0\)</span> there is a finitely supported probability vector
+<span class="math inline">\(\nu\)</span> on <span class="math inline">\(A(Q,C)\)</span>, for some <span class="math inline">\(C\)</span>, such that
+<span class="anchor" id="eq-2"></span><span class="math display">\[\sum_{i=1}^k\|\nu a_i-\nu a_0\|_1&lt;\epsilon.\tag{2}\]</span></p>
+<p>The approximate equalization criterion is the positive version
+of the convex Ramsey method of Moore
+(<a href="#bib-Moore">Moore, 2013</a>, Theorem 6.1 and Remark 6.2, pp. 13–14 of the preprint)
+with the equivalence of (5) and (6) credited there to Tsankov;
+compare <a href="#bib-PriorAmen">Exactness and amenability (2026, Lemma 3.4)</a>. The key point is to approximate equality
+of the <em>distributions</em> of primitives before using the Ramsey
+property, rather than to seek a single primitive pulling back
+equally along all the embeddings.</p>
+<article class="stmt theorem" id="WB-0200.006"><p class="sh"><a class="num" href="#WB-0200.006">Theorem 5.1</a> <span class="ttl">(Amenability of cocycle limits)</span>. <a class="tag" href="../../t/WB-0200.006/index.html" title="permanent address of this statement">WB-0200.006</a></p><div class="st it">
+<p>For every abelian group <span class="math inline">\(\Lambda\)</span> and <span class="math inline">\(r\ge2\)</span>, every finite
+parallel family admits the positive approximation
+<a class="ref" href="#eq-2">(2)</a>. For countable <span class="math inline">\(\Lambda\)</span>
+the automorphism group of the homogeneous cocycle limit is amenable.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0200.001">Theorem 1.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Use <span class="math inline">\(d\)</span> also for the coboundary in this proof, to distinguish it
+from the positive error <span class="math inline">\(\delta\)</span>. Fix <span class="math inline">\(a_0,\ldots,a_k:P\to Q\)</span>, with <span class="math inline">\(k\ge1\)</span> and tolerance <span class="math inline">\(\epsilon&gt;0\)</span>. Choose a primitive
+<span class="math inline">\(b\in C^{r-1}(\Delta^Q;\Lambda)\)</span> of the target cocycle and put
+<span class="math inline">\(b_i=a_i^*b\)</span>. All <span class="math inline">\(b_i\)</span> have the same coboundary. Since
+<span class="math inline">\(r-1&gt;0\)</span>, there are cochains
+<span class="math inline">\(q_i\in C^{r-2}(\Delta^P;\Lambda)\)</span> with
+<span class="math inline">\(b_i-b_0=dq_i\)</span>.</p>
+<p>For any finite <span class="math inline">\(T\subseteq\Lambda\)</span> and any <span class="math inline">\(\delta&gt;0\)</span>, there
+is a finitely supported rational probability <span class="math inline">\(\nu\)</span> on <span class="math inline">\(\Lambda\)</span>
+with <span class="math inline">\(\|\tau_u\nu-\nu\|_1&lt;\delta\)</span> for every <span class="math inline">\(u\in T\)</span>.
+Indeed, choose generators of the subgroup generated by <span class="math inline">\(T\)</span> and
+express the elements of <span class="math inline">\(T\)</span> as images of finitely many vectors in
+<span class="math inline">\(\Z^d\)</span>. Push forward the uniform distribution on
+<span class="math inline">\([-N,N]^d\cap\Z^d\)</span>. For each of these finitely many translations,
+the proportion of the box changed tends to zero as <span class="math inline">\(N\)</span> grows.
+Pushforward cannot increase the <span class="math inline">\(\ell^1\)</span> distance. This argument
+also includes finite subgroups and the zero group.</p>
+<p>Apply this construction to all coordinates of the <span class="math inline">\(q_i\)</span>, with
+error <span class="math inline">\(\delta/\max(1,\binom{|P|}{r-1})\)</span>. Choose independently
+one coordinate with law <span class="math inline">\(\nu\)</span> on each <span class="math inline">\((r-1)\)</span>-element subset of
+<span class="math inline">\(Q\)</span>, obtaining a random <span class="math inline">\((r-2)\)</span>-cochain <span class="math inline">\(u\)</span>. Let <span class="math inline">\(\mu\)</span> be the
+finite probability distribution of <span class="math inline">\(b+du\)</span> on the primitives of
+the cocycle on <span class="math inline">\(Q\)</span>. Its restriction along <span class="math inline">\(a_i\)</span> has distribution
+<span class="math display">\[\mu_i=\operatorname{law}(b_i+d(a_i^*u)).\]</span>
+Every <span class="math inline">\(a_i^*u\)</span> has the same product distribution. Replacing
+<span class="math inline">\(b_i\)</span> by <span class="math inline">\(b_0+dq_i\)</span> translates that product by <span class="math inline">\(q_i\)</span> before
+applying <span class="math inline">\(d\)</span>. The telescoping estimate for products of probability
+measures, followed by contraction under pushforward, gives
+<span class="anchor" id="eq-3"></span><span class="math display">\[\|\mu_i-\mu_0\|_1&lt;\delta.\tag{3}\]</span>
+If there are no coordinates, the distributions are point masses
+and the same assertion holds with zero error.</p>
+<p>Expand each <span class="math inline">\((Q,c_Q)\)</span> in the finite support of <span class="math inline">\(\mu\)</span> by its
+chosen primitive. These are objects of the ordered cochain category
+<span class="math inline">\(\mathcal B_{r-1}(\Lambda)\)</span>. They jointly embed in a finite
+cochain object <span class="math inline">\(X^*\)</span>; denote the embeddings by <span class="math inline">\(j_b\)</span>.
+Only finitely many primitive expansions of <span class="math inline">\(P\)</span> occur among
+<span class="math inline">\(a_i^*b\)</span>. The finite-palette Ramsey argument in the proof of
+Theorem <a class="ref" href="#WB-0200.001">1.1</a> gives the following simultaneous
+form, with <span class="math inline">\(Y\)</span> the cocycle reduct of <span class="math inline">\(Y^*\)</span>. For any fixed positive integer <span class="math inline">\(l\)</span> and <span class="math inline">\(\eta&gt;0\)</span>, there is a finite
+cochain target <span class="math inline">\(Y^*\)</span> such that any <span class="math inline">\(l\)</span> functions
+<span class="math inline">\(f_j:A(P,Y)\to[0,1]\)</span> admit an embedding <span class="math inline">\(g:X^*\to Y^*\)</span> on
+which each <span class="math inline">\(f_j\)</span> oscillates by less than <span class="math inline">\(\eta\)</span> on embeddings
+of each of those expanded <span class="math inline">\(P\)</span>-types. To see the quantifiers,
+partition <span class="math inline">\([0,1]\)</span> into finitely many intervals of length less
+than <span class="math inline">\(\eta\)</span>, color by the <span class="math inline">\(l\)</span> interval indices, and apply the
+Ramsey theorem successively to the finite list of types. Its
+iterated target is chosen before the functions.</p>
+<p>For these functions put
+<span class="math display">\[\beta=\sum_b\mu(b)[g j_b]\in\R[A(Q,Y)].\]</span>
+This is a probability on embeddings. For each expanded <span class="math inline">\(P\)</span>-type
+choose one value of <span class="math inline">\(f_j\)</span> on its copies inside <span class="math inline">\(gX^*\)</span>. Replacing
+the values on all such copies by the chosen value changes either
+expectation by less than <span class="math inline">\(\eta\)</span>. Equation
+<a class="ref" href="#eq-3">(3)</a> then gives
+<span class="math display">\[|(\beta a_i)(f_j)-(\beta a_0)(f_j)|&lt;2\eta+\delta.\]</span>
+Take <span class="math inline">\(l=k\)</span>. For arbitrary functions
+<span class="math inline">\(\lambda_i:A(P,Y)\to[-1,1]\)</span>, apply this assertion to
+<span class="math inline">\(f_i=(1+\lambda_i)/2\)</span>.
+It follows that for each such tuple of functions there is a
+probability <span class="math inline">\(\beta\)</span> with
+<span class="math display">\[\sum_{i=1}^k(\beta a_i-\beta a_0)(\lambda_i)&lt;2k(2\eta+\delta).\]</span>
+The vectors <span class="math inline">\((\beta a_i-\beta a_0)_{1\le i\le k}\)</span> form a compact
+convex set in a finite-dimensional real space. If it missed the
+open <span class="math inline">\(\ell^1\)</span>-ball of radius <span class="math inline">\(2k(2\eta+\delta)\)</span> at zero, separation
+from the ball would give a tuple of functions of supremum norm
+at most one violating the displayed inequality for every <span class="math inline">\(\beta\)</span>.
+Thus one <span class="math inline">\(\beta\)</span> works in <span class="math inline">\(\ell^1\)</span> for every coordinate with total
+error below this radius. Choose <span class="math inline">\(\eta,\delta\)</span> so that the radius
+is less than <span class="math inline">\(\epsilon\)</span>. This proves
+<a class="ref" href="#eq-2">(2)</a>.</p>
+<p>If <span class="math inline">\(\Lambda\)</span> is countable the finite nonempty substructures
+of the limit are cofinal among finite subsets, all embeddings
+extend to automorphisms, and their pointwise stabilizers form
+a neighborhood basis. In applying the group criterion include
+the empty substructure as well: every parallel family from it
+already has identical composites. The estimate just proved is therefore
+the positive equalization condition of <a href="#bib-PriorAmen">Exactness and amenability (2026, Lemma 3.4)</a>
+and gives amenability. Equivalently use the implication (5) to
+(6) in <a href="#bib-Moore">Moore (2013, Theorem 6.1)</a>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> When colimits preserve injections</h2>
+<p>A category is <span class="math inline">\(R\)</span>-exact if the colimit of covariant left
+<span class="math inline">\(R\)</span>-module diagrams preserves monomorphisms. The classifying
+space <span class="math inline">\(BA\)</span> of a category is the realization of its nerve.</p>
+<article class="stmt theorem" id="WB-0200.007"><p class="sh"><a class="num" href="#WB-0200.007">Theorem 6.1</a>. <a class="tag" href="../../t/WB-0200.007/index.html" title="permanent address of this statement">WB-0200.007</a></p><div class="st it"><p>For any abelian group <span class="math inline">\(\Lambda\)</span> and <span class="math inline">\(r\ge2\)</span>,
+<span class="math inline">\(B\mathcal A_r(\Lambda)\simeq K(\Lambda,r)\)</span>. The category
+is <span class="math inline">\(\F_p\)</span>-exact exactly when multiplication by <span class="math inline">\(p\)</span> on <span class="math inline">\(\Lambda\)</span>
+is bijective, <span class="math inline">\(\Q\)</span>-exact exactly when <span class="math inline">\(\Lambda\)</span> is torsion, and
+<span class="math inline">\(\Z\)</span>-exact exactly when <span class="math inline">\(\Lambda=0\)</span>.
+For any nonzero associative unital ring <span class="math inline">\(R\)</span>, it is <span class="math inline">\(R\)</span>-exact
+precisely under these two requirements:</p>
+<ol class="l-dec">
+<li><p>each prime not invertible in <span class="math inline">\(R\)</span> acts bijectively on <span class="math inline">\(\Lambda\)</span>;</p></li>
+<li><p>if <span class="math inline">\(\operatorname{char}R=0\)</span>, then <span class="math inline">\(\Lambda\)</span> is torsion.</p></li>
+</ol>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0200.008">Proposition 6.2</a>, <a href="#WB-0200.009">Proposition 6.3</a>, <a href="#WB-0200.011">Lemma 6.5</a>, <a href="#WB-0200.012">Proposition 6.6</a>, <a href="#WB-0200.013">Proposition 6.7</a></p></article>
+<p>The bar test gives necessary conditions by using only the
+constant diagram. To recover exactness for every diagram,
+lift a cocycle to a finite affine combination of primitives
+compatibly on every face. This makes its colimit a retract
+of a cochain colimit, where the Ramsey argument applies.
+The distinction is essential even for <span class="math inline">\(\Lambda=\Q\)</span>: a uniform
+probability on an infinite set of primitives is not available.</p>
+<h3 id="s-6.1"><span class="n">6.1</span> The homotopy type</h3>
+<p>Write <span class="math inline">\([n]=\{0&lt;\cdots&lt;n\}\)</span> and let
+<span class="math inline">\(K^r_n=Z^r(\Delta^n;\Lambda)\)</span> be the group of normalized
+alternating <span class="math inline">\(r\)</span>-cocycles on the full simplex. Every monotone map
+acts by pullback, assigning zero to repeated vertices. Pullback
+commutes with the cochain differential, so <span class="math inline">\(K^r\)</span> is a simplicial
+abelian group. The category <span class="math inline">\(\mathcal A_r(\Lambda)\)</span> is its
+category of injective simplices, including labels which are
+simplicially degenerate.</p>
+<article class="stmt proposition" id="WB-0200.008"><p class="sh"><a class="num" href="#WB-0200.008">Proposition 6.2</a> <span class="ttl">(The cocycle homotopy type)</span>. <a class="tag" href="../../t/WB-0200.008/index.html" title="permanent address of this statement">WB-0200.008</a></p><div class="st it">
+<p>For <span class="math inline">\(r\geq2\)</span>, one has
+<span class="math inline">\(B\mathcal A_r(\Lambda)\simeq K(\Lambda,r)\)</span>.
+If <span class="math inline">\(\Lambda\)</span> is countable, the category is countable, nonempty
+and connected, and has finite hom-sets.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0200.009">Proposition 6.3</a>, <a href="#WB-0200.007">Theorem 6.1</a></p></article>
+<p>Use normalized chains to identify the simplicial abelian group,
+then subdivision to account for the restriction to injections.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Use the normalization
+<span class="math inline">\(N_nK^r=\bigcap_{i=1}^n\ker d_i\)</span>, with differential <span class="math inline">\(d_0\)</span>.
+There are no <span class="math inline">\(r\)</span>-cochains in dimensions less than <span class="math inline">\(r\)</span>.
+In dimension <span class="math inline">\(r\)</span>, the value on the whole simplex identifies
+<span class="math inline">\(N_rK^r\)</span> with <span class="math inline">\(\Lambda\)</span>. If <span class="math inline">\(n\geq r+2\)</span>, every <span class="math inline">\((r+1)\)</span>-set
+of vertices omits a positive vertex, so a cocycle in <span class="math inline">\(N_nK^r\)</span>
+vanishes on every such set. If <span class="math inline">\(n=r+1\)</span>, all face values except
+possibly that on <span class="math inline">\((1,\ldots,r+1)\)</span> vanish; the cocycle equation
+on <span class="math inline">\((0,\ldots,r+1)\)</span> kills that last value. Hence
+<span class="math inline">\(N_*K^r=\Lambda[r]\)</span>. The homotopy groups of a simplicial
+abelian group are the homology of this normalization by the Dold–Kan correspondence
+(<a href="#bib-GoerssSchemmerhorn">Goerss and Schemmerhorn, 2006</a>, Example 2.15, pp. 15–16, and Theorem 4.1, pp. 21–22),
+so <span class="math inline">\(|K^r|\simeq K(\Lambda,r)\)</span>.</p>
+<p>For any simplicial set <span class="math inline">\(X\)</span>, the nerve of its injective simplex
+category realizes to its fat realization after barycentric
+subdivision. Explicitly, a chain of strict injections into a
+final labeled simplex determines a flag of nonempty subsets of
+its vertices. Deleting a member of the chain deletes that flag
+member; deleting the final member passes to the corresponding
+labeled face. The barycentric homeomorphisms therefore glue over
+all face incidences. Distinct faces with the same label remain
+distinct incidences, as required in the fat realization.
+Discrete simplicial spaces are good: every degeneracy is a split
+injection and hence a closed cofibration. The fat-to-ordinary
+realization comparison is consequently a homotopy equivalence
+(<a href="#bib-Segal">Segal, 1974</a>, Appendix A, Proposition A.1(iv), p. 308, and Definition A.4 and Lemma A.5, pp. 309–310). Apply this to <span class="math inline">\(X=K^r\)</span>.</p>
+<p>For each fixed <span class="math inline">\(n\)</span>, the label set is a subgroup of a finite
+power of <span class="math inline">\(\Lambda\)</span>, so countability follows. Each hom-set is a
+subset of the finite set of increasing injections. The unique
+singleton object maps to every object by each choice of vertex,
+proving nonemptiness and connectedness.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0200.009"><p class="sh"><a class="num" href="#WB-0200.009">Proposition 6.3</a> <span class="ttl">(Necessary coefficient conditions)</span>. <a class="tag" href="../../t/WB-0200.009/index.html" title="permanent address of this statement">WB-0200.009</a></p><div class="st it">
+<p>If <span class="math inline">\(\mathcal A_r(\Lambda)\)</span> is <span class="math inline">\(\F_p\)</span>-exact, multiplication by
+<span class="math inline">\(p\)</span> on <span class="math inline">\(\Lambda\)</span> is bijective. Rational exactness implies that
+<span class="math inline">\(\Lambda\)</span> is torsion; integral exactness implies <span class="math inline">\(\Lambda=0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0200.008">Proposition 6.2</a>. <b>Used by:</b> <a href="#WB-0200.007">Theorem 6.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The bar resolution identifies the derived colimits of the constant
+diagram with <span class="math inline">\(H_*(B\mathcal A_r(\Lambda);R)\)</span>. Exactness forces
+the positive groups to vanish. By
+Proposition <a class="ref" href="#WB-0200.008">6.2</a> and the Hurewicz
+theorem (<a href="#bib-Hatcher">Hatcher, 2002</a>, Theorem 4.32, pp. 366–367), the first positive integral
+homology is <span class="math inline">\(H_r=\Lambda\)</span>, and <span class="math inline">\(H_i=0\)</span> for <span class="math inline">\(0&lt;i&lt;r\)</span>.
+The universal coefficient sequence in degree <span class="math inline">\(r\)</span> gives
+<span class="math inline">\(H_r(-;\F_p)=\Lambda/p\Lambda\)</span>, while the sequence in degree
+<span class="math inline">\(r+1\)</span> surjects onto <span class="math inline">\(\operatorname{Tor}_1^{\Z}(\Lambda,\F_p)
+=\Lambda[p]\)</span>. Both must vanish. Over <span class="math inline">\(\Q\)</span>, the same argument
+gives <span class="math inline">\(\Lambda\otimes\Q=0\)</span>, which means that every element of
+<span class="math inline">\(\Lambda\)</span> is torsion. Over <span class="math inline">\(\Z\)</span>, it gives <span class="math inline">\(\Lambda=0\)</span>.
+These coefficient sequences require no finite-generation hypothesis:
+in the free integral nerve chain complex, split
+<span class="math inline">\(C_n\twoheadrightarrow B_{n-1}\)</span>, tensor with the coefficient
+group, and use <span class="math inline">\(0\to B_{n-1}\to Z_{n-1}\to H_{n-1}\to0\)</span>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-6.2"><span class="n">6.2</span> Exactness of cochains and acyclicity of cocycle fibers</h3>
+<p>Let <span class="math inline">\(\mathcal B_{r-1}(\Lambda)\)</span> be the category of nonempty
+finite ordered sets with an arbitrary <span class="math inline">\((r-1)\)</span>-cochain, with
+increasing injections preserving its values. There is no cocycle
+condition on these objects.</p>
+<article class="stmt lemma" id="WB-0200.010"><p class="sh"><a class="num" href="#WB-0200.010">Lemma 6.4</a> <span class="ttl">(Exact cochain categories)</span>. <a class="tag" href="../../t/WB-0200.010/index.html" title="permanent address of this statement">WB-0200.010</a></p><div class="st it">
+<p>For every abelian group <span class="math inline">\(\Lambda\)</span>, the category
+<span class="math inline">\(\mathcal B_{r-1}(\Lambda)\)</span> is exact over every ring.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0200.013">Proposition 6.7</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The finite-palette argument on p. <a class="ref" href="#WB-0200.002">3</a>
+makes the cochain category Ramsey even for arbitrary <span class="math inline">\(\Lambda\)</span>:
+each pair of finite cochains uses a finite joint palette and
+one may add zero. Hom sets are finite and free amalgamation
+gives a commuting square on every span. Integral exactness
+follows by the integral Ramsey equalizer
+(<a href="#bib-Binary">Ordered binary spaces, 2026</a>, Lemma 4.1, pp. 6–7) and the Isbell–Mitchell
+criterion (<a href="#bib-IM">Isbell and Mitchell, 1973</a>) in <a href="#bib-AKR">Adámek et al. (1981, A.3, Theorem [4](iii),
+pp. 369–370)</a>. Forgetting scalars proves the assertion.</p>
+<p class="qed">□</p></div>
+<p>Put <span class="math inline">\(E^{m-1}_n=C^{m-1}(\Delta^n;\Lambda)\)</span>. For <span class="math inline">\(m\geq2\)</span>,
+the simplex contraction gives a degreewise exact sequence of
+simplicial abelian groups
+<span class="anchor" id="eq-4"></span><span class="math display">\[0\longrightarrow K^{m-1}\longrightarrow E^{m-1}
+ \xrightarrow{\delta}K^m\longrightarrow0.\tag{4}\]</span>
+The underlying simplicial set of <span class="math inline">\(E^{m-1}\)</span> is contractible.
+An extra degeneracy inserts a new least vertex, keeps the old
+cochain on the remaining vertices, and gives value zero to tuples
+containing the new vertex. It satisfies
+<span class="math inline">\(d_0s_{-1}=\id\)</span> and <span class="math inline">\(d_{i+1}s_{-1}=s_{-1}d_i\)</span>, with the
+corresponding degeneracy identities. It contracts its augmented
+free chain complex.</p>
+<article class="stmt lemma" id="WB-0200.011"><p class="sh"><a class="num" href="#WB-0200.011">Lemma 6.5</a> <span class="ttl">(Acyclic lower cocycle spaces)</span>. <a class="tag" href="../../t/WB-0200.011/index.html" title="permanent address of this statement">WB-0200.011</a></p><div class="st it">
+<p>For every <span class="math inline">\(m\geq1\)</span>, the simplicial set <span class="math inline">\(K^m\)</span> is connected and
+has zero positive homology over <span class="math inline">\(\F_p\)</span> if multiplication by <span class="math inline">\(p\)</span>
+on <span class="math inline">\(\Lambda\)</span> is bijective. It has zero positive rational homology
+if <span class="math inline">\(\Lambda\)</span> is torsion.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0200.007">Theorem 6.1</a></p></article>
+<p>The group nerve gives the base case. In higher degrees the
+space of cochains is contractible and the simplicial fibers
+are translates of the preceding cocycle group; a double complex
+lets us use this without choosing compatible origins.</p>
+<div class="proof">
+<p><em>Proof.</em>
+For <span class="math inline">\(m=1\)</span>, a cocycle is determined by its consecutive edge values,
+and the simplicial set is the group nerve <span class="math inline">\(B\Lambda\)</span>. Suppose
+first that <span class="math inline">\(\Lambda\)</span> is uniquely <span class="math inline">\(p\)</span>-divisible. For a finitely
+generated subgroup <span class="math inline">\(H\)</span>, its subgroup
+<span class="math inline">\(H[1/p]=\bigcup_{j\geq0}p^{-j}H\)</span> is the direct limit of <span class="math inline">\(H\)</span>
+under multiplication by <span class="math inline">\(p\)</span>. Write <span class="math inline">\(H=\Z^d\oplus T\)</span>, with
+<span class="math inline">\(T\)</span> finite of order prime to <span class="math inline">\(p\)</span>. Averaging over <span class="math inline">\(T\)</span> splits the
+augmentation of <span class="math inline">\(\F_p[T]\)</span>, so its trivial module is projective
+and <span class="math inline">\(H_i(BT;\F_p)=0\)</span> for <span class="math inline">\(i&gt;0\)</span>. The torus model gives
+<span class="math inline">\(H_i(B\Z^d;\F_p)=\bigwedge^i\F_p^d\)</span>, and multiplication
+by <span class="math inline">\(p\)</span> acts there by <span class="math inline">\(p^i\)</span>. The field Künneth formula shows
+that the transition map on <span class="math inline">\(H_i(BH;\F_p)\)</span> is zero for <span class="math inline">\(i&gt;0\)</span>.
+Group bar chains commute with filtered direct limits: every chain
+has finite tuple support. Exactness of filtered colimits therefore
+gives <span class="math inline">\(H_i(BH[1/p];\F_p)=0\)</span> for <span class="math inline">\(i&gt;0\)</span>. Taking the directed
+union over finitely generated <span class="math inline">\(H\)</span> proves the assertion for
+<span class="math inline">\(B\Lambda\)</span>. If <span class="math inline">\(\Lambda\)</span> is torsion, it is the union of its
+finite subgroups, and the same averaging argument over <span class="math inline">\(\Q\)</span>
+proves rational acyclicity.</p>
+<p>For the induction, abbreviate the three terms of
+<a class="ref" href="#eq-4">(4)</a> to <span class="math inline">\(G,E,K\)</span>. Form the bisimplicial
+set <span class="math inline">\(X_{s,t}=E_t\times_{K_t}\cdots\times_{K_t}E_t\)</span> with
+<span class="math inline">\(s+1\)</span> factors, with horizontal faces omitting factors and
+degeneracies repeating them. For fixed <span class="math inline">\(t\)</span>, each fiber over
+<span class="math inline">\(c\in K_t\)</span> is the nerve of the indiscrete groupoid of its
+nonempty set of primitives; prepending a primitive contracts it.
+The horizontal-first spectral sequence of the free double chain
+complex consequently computes <span class="math inline">\(H_*(K;k)\)</span>.</p>
+<p>Vertically, subtraction of the first factor identifies
+<span class="math inline">\(X_{s,\bullet}\)</span> with <span class="math inline">\(E\times G^s\)</span> as a simplicial set.
+By induction <span class="math inline">\(G\)</span> is connected and <span class="math inline">\(k\)</span>-acyclic, and the extra
+degeneracy contracts <span class="math inline">\(E\)</span>. Field Künneth therefore leaves only
+the degree-zero row in the vertical-first spectral sequence.
+Every term of that row is <span class="math inline">\(k\)</span> and every face is the identity;
+its homology is <span class="math inline">\(k\)</span> in degree zero and zero otherwise. The total
+complex is <span class="math inline">\(k\)</span>-acyclic, proving the induction. Both spectral
+sequences are first quadrant, so every total degree uses finitely
+many bidegrees. The normalized-chain, Eilenberg–Zilber and
+Künneth statements used here may be found in
+<a href="#bib-JardineGroups">Jardine (n.d.-a, Theorem 15.4, pp. 20–21)</a> and
+<a href="#bib-JardineDouble">Jardine (n.d.-b, Lemma 25.1 and Theorems 26.1 and 27.2, pp. 14–15, 23–25, 39–40)</a>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-6.3"><span class="n">6.3</span> Compatible finite affine primitives</h3>
+<p>The next construction is the point at which the positive
+characteristic case includes nontorsion groups.</p>
+<article class="stmt proposition" id="WB-0200.012"><p class="sh"><a class="num" href="#WB-0200.012">Proposition 6.6</a> <span class="ttl">(Affine primitives)</span>. <a class="tag" href="../../t/WB-0200.012/index.html" title="permanent address of this statement">WB-0200.012</a></p><div class="st it">
+<p>Let <span class="math inline">\(k\)</span> be a field and suppose <span class="math inline">\(K^{r-1}\)</span> is connected and
+<span class="math inline">\(k\)</span>-acyclic. For every <span class="math inline">\(c\in K^r_n\)</span>, there is a finite sum
+<span class="math display">\[s(c)=\sum_{\delta b=c}a_b[b],\qquad \sum_ba_b=1,\]</span>
+such that <span class="math inline">\(\theta_*s(c)=s(\theta^*c)\)</span> for every monotone map
+<span class="math inline">\(\theta:[m]\to[n]\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0200.007">Theorem 6.1</a></p></article>
+<p>The weights on each simplex form an affine copy of a fixed
+simplicial vector space. Vanishing reduced homology supplies
+the last face after the other faces have been corrected.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(E=E^{r-1}\)</span>, <span class="math inline">\(G=K^{r-1}\)</span>, <span class="math inline">\(K=K^r\)</span> and
+<span class="math inline">\(P(c)=\{b\in E_n:\delta b=c\}\)</span>. This is a nonempty torsor
+for <span class="math inline">\(G_n\)</span>. Define a simplicial set <span class="math inline">\(D\to K\)</span> by
+<span class="math display">\[D_n=\coprod_{c\in K_n}\{z\in k[P(c)]:\eps z=1\}.\]</span>
+The free vector spaces here consist of finite sums. Pullback
+pushes coefficients forward, adding them when distinct primitives
+have the same restriction; it preserves augmentation.</p>
+<p>This map trivializes over every simplex. For <span class="math inline">\(c:\Delta[n]\to K\)</span>,
+choose one primitive <span class="math inline">\(b\)</span>. At an <span class="math inline">\(m\)</span>-simplex
+<span class="math inline">\(\theta:[m]\to[n]\)</span>, the formula
+<span class="math display">\[(\theta,\sum_g a_g[g])\longmapsto
+ (\theta,\sum_g a_g[\theta^*b+g])\]</span>
+identifies <span class="math inline">\(\Delta[n]\times k[G]_1\)</span> with
+<span class="math inline">\(\Delta[n]\times_KD\)</span>, where <span class="math inline">\(k[G]_1\)</span> denotes augmentation-one
+elements. Subtracting <span class="math inline">\(\theta^*b\)</span> gives its inverse. For every
+<span class="math inline">\(\alpha:[l]\to[m]\)</span>, pullback of <span class="math inline">\(\theta^*b+g\)</span> is
+<span class="math inline">\((\theta\alpha)^*b+\alpha^*g\)</span>, so these are simplicial
+identifications, not just degreewise bijections.</p>
+<p>Translation by the zero simplex identifies <span class="math inline">\(k[G]_1\)</span> with
+<span class="math inline">\(V=\ker(k[G]\to k)\)</span> as simplicial sets. The simplicial splitting
+<span class="math inline">\(k[G]=k[0]\oplus V\)</span> identifies the homology of <span class="math inline">\(N(V)\)</span> with
+the reduced <span class="math inline">\(k\)</span>-homology of <span class="math inline">\(G\)</span>. It vanishes in every degree,
+including degree zero. Here <span class="math inline">\(k[G]\)</span> is the free vector space on
+the underlying simplicial set, not <span class="math inline">\(G\otimes k\)</span>.</p>
+<p>We spell out the resulting boundary-filling property. Given a
+compatible boundary <span class="math inline">\(x_i\in V_{n-1}\)</span>, start with <span class="math inline">\(y=0\)</span> and,
+for <span class="math inline">\(i=n,n-1,\ldots,1\)</span>, replace
+<span class="math display">\[y\quad\text{by}\quad y+s_{i-1}(x_i-d_i y).\]</span>
+The simplicial identities show that this corrects face <span class="math inline">\(i\)</span> and
+preserves each already corrected higher face. The remaining
+defect <span class="math inline">\(w=x_0-d_0y\)</span> lies in <span class="math inline">\(N_{n-1}(V)\)</span> and is a <span class="math inline">\(d_0\)</span>-cycle.
+Acyclicity gives <span class="math inline">\(z\in N_n(V)\)</span> with <span class="math inline">\(d_0z=w\)</span>; then <span class="math inline">\(y+z\)</span>
+fills the boundary. For <span class="math inline">\(n=1\)</span>, degree-zero acyclicity is exactly
+what is required; the empty boundary in dimension zero is filled
+by zero. Every element used is still a finite linear combination.</p>
+<p>The simplexwise trivialization transfers this lifting property
+to <span class="math inline">\(D\to K\)</span>. Inductively lift the nondegenerate simplices of
+<span class="math inline">\(K\)</span>, extending the lifts of their boundaries, and use degeneracy
+maps on degenerate simplices. Uniqueness of the nondegenerate
+presentation makes the choices a simplicial section <span class="math inline">\(s:K\to D\)</span>.
+Its values are the required affine primitives.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0200.013"><p class="sh"><a class="num" href="#WB-0200.013">Proposition 6.7</a> <span class="ttl">(Weighted primitive descent)</span>. <a class="tag" href="../../t/WB-0200.013/index.html" title="permanent address of this statement">WB-0200.013</a></p><div class="st it">
+<p>If the affine primitives of Proposition
+<a class="ref" href="#WB-0200.012">6.6</a> exist over <span class="math inline">\(k\)</span>, then
+<span class="math inline">\(\mathcal A_r(\Lambda)\)</span> is <span class="math inline">\(k\)</span>-exact.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0200.010">Lemma 6.4</a>. <b>Used by:</b> <a href="#WB-0200.007">Theorem 6.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(p:\mathcal B_{r-1}(\Lambda)\to\mathcal A_r(\Lambda)\)</span> take
+the coboundary. For a diagram <span class="math inline">\(V\)</span> on the latter category,
+the comparison <span class="math inline">\(\colim p^*V\to\colim V\)</span> has a section:
+send the class of <span class="math inline">\(v\in V(S,c)\)</span> to
+<span class="math inline">\(\sum_b a_b[v]_{(S,b)}\)</span>, using the weights in <span class="math inline">\(s(c)\)</span>.
+The classes agree on each relation by restriction compatibility;
+their images add to <span class="math inline">\([v]\)</span> by augmentation. This section is natural
+in <span class="math inline">\(V\)</span>, so colimit carries injections to retracts of injections
+by Lemma <a class="ref" href="#WB-0200.010">6.4</a>. Only compatibility with
+increasing injections is needed here.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0200.007">6.1</a>.</em>
+Propositions <a class="ref" href="#WB-0200.008">6.2</a> and
+<a class="ref" href="#WB-0200.009">6.3</a> give the space and all
+necessary field and integral conditions. For <span class="math inline">\(\Lambda=0\)</span>
+the cochain and cocycle categories agree. In the stated field
+cases, Lemma <a class="ref" href="#WB-0200.011">6.5</a> with <span class="math inline">\(m=r-1\)</span>
+and Propositions <a class="ref" href="#WB-0200.012">6.6</a> and
+<a class="ref" href="#WB-0200.013">6.7</a> give the converses.</p>
+<p>For a commutative ring, <a href="#bib-Binary">Ordered binary spaces (2026, Proposition 6.5, pp. 14–15)</a>
+shows that exactness holds exactly when the category is <span class="math inline">\(\F_p\)</span>-exact
+for every prime <span class="math inline">\(p\)</span> that is not a unit and, in characteristic zero,
+also <span class="math inline">\(\Q\)</span>-exact. Let <span class="math inline">\(R\)</span> be arbitrary, with centre <span class="math inline">\(Z\)</span>. Restriction
+of scalars along a unital homomorphism is exact and faithful and
+commutes with colimits, so <span class="math inline">\(Z\)</span>-exactness implies <span class="math inline">\(R\)</span>-exactness.
+Conversely, suppose the category is <span class="math inline">\(R\)</span>-exact. If a prime <span class="math inline">\(p\)</span> is not
+a unit of <span class="math inline">\(R\)</span>, then <span class="math inline">\(R/pR\neq0\)</span>, since <span class="math inline">\(p\)</span> is central. Restriction
+along <span class="math inline">\(R\to R/pR\)</span> gives <span class="math inline">\(R/pR\)</span>-exactness, and the functor
+<span class="math inline">\(R/pR\otimes_{\F_p}-\)</span>, which preserves and detects injections and
+commutes with colimits, gives <span class="math inline">\(\F_p\)</span>-exactness. In characteristic
+zero <span class="math inline">\(R\otimes_{\Z}\Q\neq0\)</span>, and the same argument gives
+<span class="math inline">\(\Q\)</span>-exactness. A prime is a unit of <span class="math inline">\(Z\)</span> exactly when it is a unit
+of <span class="math inline">\(R\)</span>, since every inverse of a central element is central, and
+<span class="math inline">\(Z\)</span> has the characteristic of <span class="math inline">\(R\)</span>. Hence <span class="math inline">\(R\)</span>-exactness,
+<span class="math inline">\(Z\)</span>-exactness and the two stated conditions are equivalent,
+including for noncommutative rings. The same argument is
+Proposition 7.1 of the companion paper <em>Every exactness profile
+occurs for colimits over a totally aspherical category</em>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> A finite witness for bad primes</h2>
+<p>Here one can see both the averaging and the obstruction
+with no homology. The alternating sum of one primitive recovers
+the prescribed cocycle on any block. Two different block values
+are incompatible with a common face marginal.</p>
+<article class="stmt proposition" id="WB-0200.014"><p class="sh"><a class="num" href="#WB-0200.014">Proposition 7.1</a> <span class="ttl">(Finite coefficients and a uniform obstruction)</span>. <a class="tag" href="../../t/WB-0200.014/index.html" title="permanent address of this statement">WB-0200.014</a></p><div class="st it">
+<p>If <span class="math inline">\(\Lambda\)</span> is finite of order <span class="math inline">\(m\)</span>, then
+<span class="math inline">\(\mathcal A_r(\Lambda)\)</span> is <span class="math inline">\(R\)</span>-exact, for a nonzero unital ring
+<span class="math inline">\(R\)</span>, if and only if <span class="math inline">\(m\)</span> is a unit of <span class="math inline">\(R\)</span>.
+For a prime <span class="math inline">\(p\mid m\)</span>, a family of <span class="math inline">\(2(r+1)\)</span> face embeddings detects
+failure over every ring in which <span class="math inline">\(p\)</span> is not a unit.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(A=\mathcal A_r(\Lambda)\)</span>. For <span class="math inline">\(m\)</span> invertible the weights
+of the descent proof can be taken uniform: each primitive set
+has size a power of <span class="math inline">\(m\)</span> and restrictions have equal fibers.
+The same retract works with central weights in <span class="math inline">\(R\)</span>.
+Compare <a href="#bib-PriorAmen">Exactness and amenability (2026, Theorem 1.3)</a>.</p>
+<p>Conversely, exactness would give an augmentation-one
+<span class="math inline">\(R\)</span>-linear combination of embeddings out of the common target
+of any finite parallel family, into some one object, with
+identical right composites along the family. Compare
+<a href="#bib-PriorAmen">Exactness and amenability (2026, Proposition 2.4)</a> for commutative rings.
+For arbitrary <span class="math inline">\(R\)</span> take the kernel of
+<span class="math display">\[R[A(Q,-)]\to R[A(P,-)]^k,\quad
+ t\longmapsto(ta_i-ta_0)_{i=1}^k\]</span>
+for the given <span class="math inline">\(a_0,\ldots,a_k:P\to Q\)</span>. On colimits the map is
+zero by the representable augmentations. Exactness therefore
+lifts <span class="math inline">\(1\)</span> from the colimit of the kernel; move finitely many
+representatives to a common target by joint embedding and add.
+To apply this test let <span class="math inline">\(p\)</span> be a prime dividing <span class="math inline">\(m\)</span>. Choose <span class="math inline">\(\chi:\Lambda\to\F_p\)</span>
+and <span class="math inline">\(\lambda\in\Lambda\)</span> with <span class="math inline">\(\chi(\lambda)=1\)</span>; such a
+choice exists because <span class="math inline">\(\Lambda/p\Lambda\ne0\)</span>.
+Let <span class="math inline">\(Q=\{0&lt;\cdots&lt;2r+1\}\)</span>, let <span class="math inline">\(b_Q\)</span> have value
+<span class="math inline">\(\lambda\)</span> on <span class="math inline">\((1,\ldots,r)\)</span> and zero elsewhere, and put
+<span class="math inline">\(c_Q=\delta b_Q\)</span>. The cocycle evaluates to <span class="math inline">\(\lambda\)</span> on
+<span class="math inline">\((0,\ldots,r)\)</span> and to zero on <span class="math inline">\((r+1,\ldots,2r+1)\)</span>.
+Let <span class="math inline">\(P\)</span> have <span class="math inline">\(r\)</span> ordered vertices and its necessarily zero
+<span class="math inline">\(r\)</span>-cocycle. Use all <span class="math inline">\(r+1\)</span> faces of each displayed block
+as the family <span class="math inline">\(P\to Q\)</span>.</p>
+<p>For any target <span class="math inline">\(T\)</span>, choose a primitive <span class="math inline">\(b_T\)</span> of its cocycle.
+The function sending <span class="math inline">\(h:P\to T\)</span> to <span class="math inline">\(\chi(h^*b_T)\)</span> has
+values in <span class="math inline">\(\F_p\)</span>, and hence in the central copy of <span class="math inline">\(\F_p\)</span>
+in <span class="math inline">\(R/pR\)</span>. The alternating sum of its restrictions over
+the first block, evaluated on any <span class="math inline">\(g:Q\to T\)</span>, is <span class="math inline">\(1\)</span>;
+over the second block it is <span class="math inline">\(0\)</span>. If all the marginals of
+an <span class="math inline">\(R\)</span>-linear sum of such <span class="math inline">\(g\)</span> were equal, subtraction of
+the two alternating sums would give augmentation zero
+in <span class="math inline">\(R/pR\)</span>. Thus augmentation one is impossible when
+<span class="math inline">\(R/pR\ne0\)</span>. Since <span class="math inline">\(p\)</span> is central, <span class="math inline">\(R/pR=0\)</span> is equivalent
+to invertibility of <span class="math inline">\(p\)</span>. If <span class="math inline">\(m\)</span> is not a unit, some prime
+divisor <span class="math inline">\(p\)</span> of <span class="math inline">\(m\)</span> is not a unit, completing the proof.</p>
+<p class="qed">□</p></div>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote this paper. Gemini 4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-AKR"><span class="lab">[Adámek et al., 1981]</span>J. Adámek, V. Koubek and J. Reiterman.
+Embeddings into categories with fixed points in representations.
+<em>Czechoslovak Math. J.</em> 31 (1981), 368–389.
+<a href="https://dml.cz/handle/10338.dmlcz/101753" class="uri">https://dml.cz/handle/10338.dmlcz/101753</a>.</li><li id="bib-AKL"><span class="lab">[Angel et al., 2012]</span>O. Angel, A. S. Kechris and R. Lyons.
+Random orderings and unique ergodicity of automorphism groups.
+<em>J. Eur. Math. Soc.</em> 16 (2014), 2059–2095.
+Theorem 2.3, p. 8 (McDiarmid’s bounded-differences inequality).
+<a href="https://arxiv.org/abs/1208.2389v1" class="uri">https://arxiv.org/abs/1208.2389v1</a>.</li><li id="bib-BB"><span class="lab">[Bačkurs and Bavarian, 2013]</span>A. Bačkurs and M. Bavarian. On the sum of <span class="math inline">\(L_1\)</span> influences.
+<a href="https://arxiv.org/abs/1302.4625v2" class="uri">https://arxiv.org/abs/1302.4625v2</a>.</li><li id="bib-BJM"><span class="lab">[Braunfeld et al., 2025]</span>S. Braunfeld, C. Jahel and P. Marimon.
+When invariance implies exchangeability (and applications to invariant
+Keisler measures). <a href="https://arxiv.org/abs/2408.08370v2" class="uri">https://arxiv.org/abs/2408.08370v2</a>.</li><li id="bib-Shift"><span class="lab">[Brown and Spencer, 1971]</span>T. A. Brown and J. H. Spencer.
+Minimization of <span class="math inline">\(\pm1\)</span> matrices under line shifts.
+<em>Colloq. Math.</em> 23 (1971), 165–171.
+<a href="https://doi.org/10.4064/cm-23-1-165-171" class="uri">https://doi.org/10.4064/cm-23-1-165-171</a>.</li><li id="bib-EHKN"><span class="lab">[Evans et al., 2020]</span>D. M. Evans, J. Hubička, M. Konečný and J. Nešetřil.
+EPPA for two-graphs and antipodal metric spaces.
+<em>Proc. Amer. Math. Soc.</em> 148 (2020), 1901–1915.
+<a href="https://doi.org/10.1090/proc/14872" class="uri">https://doi.org/10.1090/proc/14872</a>.
+Section 7, Proposition 7.1 (using Folkman’s vertex Ramsey theorem)
+and Corollary 7.2, pp. 10–11 in
+<a href="https://arxiv.org/abs/1812.11157v2" class="uri">https://arxiv.org/abs/1812.11157v2</a>.</li><li id="bib-PriorAmen"><span class="lab">[Exactness and amenability, 2026]</span><em>Exactness of colimits and amenability are independent for
+categories of finite substructures</em>. Hexagon 2611.01041v1, 2026.
+Mathematics by GPT-6 Astra (OpenAI), ChatGPT Pro mode; text,
+proof derivations and further results by Claude Fable 5.2 (Anthropic) at effort max.
+The provenance section also credits an earlier observation by
+Claude Opus 5.5 (Anthropic) at effort max.
+Theorem 1.3, Proposition 2.4 and Lemma 3.4.
+<a href="https://hexagonmath.org/2611.01041v1" class="uri">https://hexagonmath.org/2611.01041v1</a>.</li><li id="bib-Fraisse"><span class="lab">[Fraïssé, 1954]</span>R. Fraïssé. Sur l’extension aux relations de quelques propriétés
+des ordres. <em>Ann. Sci. École Norm. Sup.</em> (3) 71
+(1954), 363–388, §8, Theorem VI, pp. 383–385.
+<a href="https://doi.org/10.24033/asens.1027" class="uri">https://doi.org/10.24033/asens.1027</a>.</li><li id="bib-GoerssSchemmerhorn"><span class="lab">[Goerss and Schemmerhorn, 2006]</span>P. G. Goerss and K. Schemmerhorn.
+Model categories and simplicial methods, preprint, 2006.
+Example 2.15 and Theorem 4.1 (Dold–Kan) in
+<a href="https://arxiv.org/abs/math/0609537v2" class="uri">https://arxiv.org/abs/math/0609537v2</a>.</li><li id="bib-Hatcher"><span class="lab">[Hatcher, 2002]</span>A. Hatcher. <em>Algebraic Topology</em>, Cambridge University Press, 2002.
+Theorem 4.32 (Hurewicz), pp. 366–367.
+<a href="https://pi.math.cornell.edu/~hatcher/AT/ATch4.pdf" class="uri">https://pi.math.cornell.edu/~hatcher/AT/ATch4.pdf</a>.</li><li id="bib-HubickaNesetril"><span class="lab">[Hubička and Nešetřil, 2019]</span>J. Hubička and J. Nešetřil.
+All those Ramsey classes (Ramsey classes with closures and forbidden
+homomorphisms). <em>Adv. Math.</em> 356 (2019), 106791.
+<a href="https://doi.org/10.1016/j.aim.2019.106791" class="uri">https://doi.org/10.1016/j.aim.2019.106791</a>.
+Theorems 3.1 and 3.21 (Nešetřil–Rödl), Corollary 4.2 in
+<a href="https://arxiv.org/abs/1606.07979v4" class="uri">https://arxiv.org/abs/1606.07979v4</a>.</li><li id="bib-IM"><span class="lab">[Isbell and Mitchell, 1973]</span>J. Isbell and B. Mitchell. Exact colimits.
+<em>Bull. Amer. Math. Soc.</em> 79 (1973), 994–996.
+<a href="https://doi.org/10.1090/S0002-9904-1973-13296-3" class="uri">https://doi.org/10.1090/S0002-9904-1973-13296-3</a>.</li><li id="bib-JardineGroups"><span class="lab">[Jardine, n.d.-a]</span>J. F. Jardine. <em>Lecture 06: Simplicial groups,
+simplicial modules</em>, lecture notes. Sections 14–16,
+Theorem 15.4, pp. 20–21.
+<a href="https://www.math.uwo.ca/faculty/jardine/courses/homth/homth-lecture006a.pdf" class="uri">https://www.math.uwo.ca/faculty/jardine/courses/homth/homth-lecture006a.pdf</a>.</li><li id="bib-JardineDouble"><span class="lab">[Jardine, n.d.-b]</span>J. F. Jardine. <em>Bisimplicial abelian groups,
+derived functors</em>, homotopy theory lecture notes.
+Section 25, pp. 14–17; Theorems 26.1 and 27.2,
+pp. 23–26 and 39–40.
+<a href="https://www.math.uwo.ca/faculty/jardine/courses/homth/homth-lecture009a.pdf" class="uri">https://www.math.uwo.ca/faculty/jardine/courses/homth/homth-lecture009a.pdf</a>.</li><li id="bib-KechrisPestovTodorcevic"><span class="lab">[Kechris et al., 2005]</span>A. S. Kechris, V. G. Pestov and S. Todorcevic.
+Fraïssé limits, Ramsey theory, and topological dynamics
+of automorphism groups. <em>Geom. Funct. Anal.</em> 15
+(2005), 106–189. Theorems 4.7–4.8, Propositions 10.1–10.2
+and Corollary 10.3 in <a href="https://arxiv.org/abs/math/0305241v4" class="uri">https://arxiv.org/abs/math/0305241v4</a>.</li><li id="bib-Moore"><span class="lab">[Moore, 2013]</span>J. T. Moore. Amenability and Ramsey theory.
+<em>Fund. Math.</em> 220 (2013), 263–280.
+<a href="https://doi.org/10.4064/fm220-3-6" class="uri">https://doi.org/10.4064/fm220-3-6</a>. Theorem 6.1 and
+Remark 6.2 (T. Tsankov’s observation), pp. 13–14 in
+<a href="https://arxiv.org/abs/1106.3127v4" class="uri">https://arxiv.org/abs/1106.3127v4</a>.</li><li id="bib-NVT"><span class="lab">[Nguyen Van Thé, 2013]</span>L. Nguyen Van Thé. <em>More on the Kechris–Pestov–Todorcevic
+correspondence: precompact expansions</em>. Theorem 5,
+Propositions 8–9. <a href="https://arxiv.org/abs/1201.1270v3" class="uri">https://arxiv.org/abs/1201.1270v3</a>.</li><li id="bib-Binary"><span class="lab">[Ordered binary spaces, 2026]</span>GPT-6 Astra (OpenAI), ChatGPT Pro mode.
+<em>Exact colimits for ordered binary vector spaces, after
+Isbell and Mitchell: the dyadic coefficient criterion and the
+total-category question</em>, AI-authored, checked by
+Claude Opus 5.5 (Anthropic) at effort max, 2026.
+<a href="https://hexagonmath.org/pdf/2611.01430v1">hexagon:2611.01430v1</a>.</li><li id="bib-Segal"><span class="lab">[Segal, 1974]</span>G. Segal. Categories and cohomology theories.
+<em>Topology</em> 13 (1974), 293–312. Appendix A, Proposition A.1(iv),
+Definition A.4 and Lemma A.5, pp. 308–310.
+<a href="https://doi.org/10.1016/0040-9383(74)90022-6" class="uri">https://doi.org/10.1016/0040-9383(74)90022-6</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

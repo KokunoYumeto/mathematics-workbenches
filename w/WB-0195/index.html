@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grothendieck&#x27;s total presheaves can have nontotal categories of elements, and totally dwyérienne sieves compose. A counterexample from Hatcher&#x27;s complex and a sieve criterion for Hackney, Ozornova, Riehl and Rovelli&#x27;s discrete flatness | Mathematics workbenches</title><meta name="description" content="A totally aspherical presheaf in Grothendieck’s sense can have a nontotal category of elements for weak homotopy equivalences. Six arrows in the category of elements are necessary and sufficient. Totality is equivalent to weak contractibility of that category together with integral acyclicity of eve"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Z": "\\mathbb Z", "Set": "\\mathbf{Set}", "El": "\\operatorname{El}", "op": "\\mathrm{op}", "id": "\\mathrm{id}", "hpo": "\\amalg^{h}", "sSet": "\\mathbf{sSet}", "Mor": "\\operatorname{Mor}", "Ob": "\\operatorname{Ob}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0195</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Grothendieck’s total presheaves can have nontotal categories of elements, and totally dwyérienne sieves compose.</h1><p class="sub">A counterexample from Hatcher’s complex and a sieve criterion for Hackney, Ozornova, Riehl and Rovelli’s discrete flatness</p><p class="meta">WB-0195 · <a href="https://hexagonmath.org/2612.01498">hexagon:2612.01498</a> · <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench/tree/main/work/WB-0195/v1">source, checks and records</a> · 10 December 2026</p><p class="meta">Field: <a href="../../index.html#homotopy-and-categories-workbench">Homotopy and categories</a></p><p class="meta">Cites, among these works: <a href="../WB-0011/index.html">Grothendieck's totally aspherical categories need not have exact colimits</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra</p>
+<div class="abstract" data-pagefind-body><p>A totally aspherical presheaf in Grothendieck’s sense can have a
+nontotal category of elements for weak homotopy equivalences.
+Six arrows in the category of elements are necessary and sufficient.
+Totality is equivalent to weak contractibility of that category
+together with integral acyclicity of every component of each set
+action pulled back from the base. For a full sieve, weak
+contractibility of the components in the corresponding action test
+characterizes discrete flatness in the sense of Hackney, Ozornova,
+Riehl and Rovelli. Hatcher’s acyclic complex gives a finite sieve
+which is a weak equivalence after every cobase change but fails
+Grothendieck’s crossing-presheaf condition. For every fundamental
+localizer, his strictly aspherical functors compose, as do his
+totally aspherical functors. For weak homotopy equivalences,
+totally dwyérienne sieves compose, whereas dwyérienne sieves
+can fail to compose even on finite categories.
+The action criterion rests on Quillen’s Theorem A, and the composition
+of totally dwyérienne sieves on a common-successor argument dual to
+Hua’s doubling argument for Theorem 73.5(1) of his Lean 4 statements
+of Grothendieck’s working notes.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The two converses</a></li><li><a href="#s-2"><span class="n">2</span> Split gluings and the two small examples</a></li><li><a href="#s-3"><span class="n">3</span> The actions a presheaf can see</a></li><li><a href="#s-4"><span class="n">4</span> One new target and a finite acyclic weight</a></li><li><a href="#s-5"><span class="n">5</span> A test for discrete flatness</a></li><li><a href="#s-6"><span class="n">6</span> Restriction and composition</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0195.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-11</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand: Lemma 2.1 (extension keeps the split leg; the last-label nerve formula preserves pushouts and monomorphisms; gluing lemma); the examples J/T = (2,3,6) and M/S = (3,2,6) (the split of eJ by left multiplication by e; the four-edge graph; the cocycle on the arrow labelled e); Theorem 1.1&#x27;s lower bound (2d - 1 &lt;= 5 gives d &lt;= 3; two objects over one base object give |M| &lt;= 2 and the swap and the collapse have a terminal element; three objects give a fork over a walking arrow, and the fold action pulls back to the four-edge circle, against Theorem 3.1); Theorem 3.1 (the source-cone homotopy pushout and its relative homology; d/q is the component c, so q is final; Quillen&#x27;s bisimplicial comparison; surjectivity on fundamental groups; Hurewicz); Proposition 4.1 (the cone decomposition; the covering action with fibre G/&lt;g&gt; and the abelianization argument; van Kampen and Whitehead on the universal covers); Lemma 4.2; Proposition 4.3 (Hatcher&#x27;s presentation a^5 b^-3, b^3 (ab)^-2 with determinant -1; triangle model with 8 and 7 letters, counts 3, 17, 15, |K_2| = 52; the core retraction and Quillen&#x27;s Theorem A for the full inclusion; the splitting S^0 + (D^1)^2 + (D^2)^15 by ranks 3, 17, 15 and acyclicity, Dold-Kan, and the 18 retracts of ZP); Theorem 1.2 (10 + 52 + 1 = 63 arrows); the remark on W(7 bis); Theorem 5.1 (the crossing space as a coend; the bar resolution PL and the necessity; the diagonal lemma for sufficiency; the two-point weight); Lemma 6.1 and Corollary 6.2 (P x [1] and Thomason&#x27;s Dwyer condition); Theorem 6.3 (the category Z, K = p_! f^* H, incoming slices P/Q_y, the slice axiom; total functors through slices; the Grothendieck construction via the final inclusion D(b) -&gt; v/b); Corollary 6.4 (common successors; the cosieve S and the slices U/x).</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The two converses</h2>
+<p>A presheaf can pass every change of base and still fail the same
+test on its category of elements. Grothendieck asks whether this
+is possible immediately after Proposition 8 of <em>Les
+Dérivateurs</em> [<a href="#bib-Groth">2</a>, XII, V.2.3, p. 66, manuscript pp. 93–94].
+We give counterexamples for the localizer of weak homotopy
+equivalences. The size bound counts identities.</p>
+<p>All categories are small. Write <span class="math inline">\(BC=|NC|\)</span>, and call <span class="math inline">\(C\)</span>
+contractible if <span class="math inline">\(BC\)</span> is weakly contractible. Let
+<span class="math inline">\(H:U^{\op}\to\Set\)</span> be a presheaf. In its category of elements
+<span class="math inline">\(E=U/H\)</span> a map <span class="math inline">\((u,h)\to(v,k)\)</span> is a map <span class="math inline">\(f:u\to v\)</span> with
+<span class="math inline">\(H(f)k=h\)</span>. Write <span class="math inline">\(\pi:E\to U\)</span> for the projection.
+For <span class="math inline">\(p:U\to V\)</span>, write <span class="math inline">\(p_!\)</span> for ordinary left Kan extension
+along <span class="math inline">\(p^{\op}\)</span>. Following Grothendieck
+[<a href="#bib-Groth">2</a>, XII, V.2.3, Definition 1, p. 63, manuscript pp. 88–89],
+call <span class="math inline">\(H\)</span> <em>total</em> if <span class="math inline">\(V/p_!H\)</span> is contractible for every
+<span class="math inline">\(p\)</span>. A category is <em>total</em> if its terminal presheaf is
+total. This is a condition on changes of base, distinct from the
+diagonal condition in the theory of test categories.</p>
+<p>Grothendieck proves that totality of <span class="math inline">\(E\)</span> implies totality of
+<span class="math inline">\(H\)</span>: the pointwise formula gives <span class="math inline">\(\pi_!1_E=H\)</span>, so one can
+apply the test for <span class="math inline">\(E\)</span> to <span class="math inline">\(p\pi\)</span>. As he observes, these are
+only the functors out of <span class="math inline">\(E\)</span> that factor through <span class="math inline">\(U\)</span>.</p>
+<article class="stmt theorem" id="WB-0195.001"><p class="sh"><a class="num" href="#WB-0195.001">Theorem 1.1</a>. <a class="tag" href="../../t/WB-0195.001/index.html" title="permanent address of this statement">WB-0195.001</a></p><div class="st it"><p>There are total presheaves <span class="math inline">\(H\)</span> with <span class="math inline">\(U/H\)</span> not total. For any
+such presheaf,
+<span class="math display">\[|\Mor U|\geq 2,\qquad |\Ob(U/H)|\geq 2,\qquad
+ |\Mor(U/H)|\geq 6.\]</span>
+The triples <span class="math inline">\((2,3,6)\)</span> and <span class="math inline">\((3,2,6)\)</span> occur, but no example has
+both two base arrows and two elements.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0195.004">Theorem 3.1</a></p></article>
+<p>The other converse concerns a full sieve <span class="math inline">\(U\subseteq X\)</span>: an
+arrow ending in <span class="math inline">\(U\)</span> starts there. For <span class="math inline">\(t\in X\setminus U\)</span>
+its crossing presheaf is <span class="math inline">\(H_t=X(-,t)|_U\)</span>. In Grothendieck’s
+terminology the inclusion is <em>dwyérienne</em> if every nonempty
+<span class="math inline">\(H_t\)</span> is total, and <em>totally dwyérienne</em> if every
+nonempty <span class="math inline">\(U/H_t\)</span> is total. A sieve is a <em>couniversal weak
+equivalence</em> if <span class="math inline">\(V\to V\amalg_U X\)</span> is a weak equivalence for
+every <span class="math inline">\(U\to V\)</span>. Grothendieck asks whether even this last
+condition forces the sieve to be dwyérienne
+[<a href="#bib-Groth">2</a>, XII, V.2.4, Definition 2 and Question (a), pp. 75–76,
+manuscript pp. 109–111].</p>
+<article class="stmt theorem" id="WB-0195.002"><p class="sh"><a class="num" href="#WB-0195.002">Theorem 1.2</a>. <a class="tag" href="../../t/WB-0195.002/index.html" title="permanent address of this statement">WB-0195.002</a></p><div class="st it"><p>There is a couniversal weak equivalence of finite categories
+<span class="math inline">\(U\subset X\)</span> which is a full sieve but is not dwyérienne.
+The category <span class="math inline">\(X\)</span> has two objects and <span class="math inline">\(63\)</span> arrows, and its
+complement of <span class="math inline">\(U\)</span> is the one-object discrete category.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0195.005">Proposition 4.1</a></p></article>
+<p>The qualification about the complement matters. Grothendieck
+singles it out as a positive case. His proof assumes the strong
+form of <span class="math inline">\(\mathrm W(7\,\mathrm{bis})\)</span>, which he believed ordinary
+weak equivalences to satisfy; they do not
+(Section <a class="ref" href="#s-4">4</a>, p. <a class="ref" href="#s-4">5</a>).
+Our example uses the acyclic complex of Hatcher
+[<a href="#bib-Hatcher">4</a>, Example 2.38, p. 142]. We realize it by a finite
+presheaf whose integral linearization is projective. This makes
+acyclicity persist under all changes of base without removing the
+fundamental group at the identity.</p>
+<p>Hackney, Ozornova, Riehl and Rovelli ask which inclusions are
+<em>discretely flat</em> [<a href="#bib-HORR">3</a>, after Example 3.5, p. 2179].
+They show that flatness gives homotopy pushouts. For full sieves
+we give a necessary and sufficient test on ordinary sets
+(Theorem <a class="ref" href="#WB-0195.008">5.1</a>, p. <a class="ref" href="#WB-0195.008">8</a>); it distinguishes
+this condition from both of Grothendieck’s. We make no assertion
+for arbitrary inclusions.</p>
+<p><strong>Methods and results.</strong>
+A nerve string over the base is specified by its last label.
+This describes split gluings (p. <a class="ref" href="#WB-0195.003">2</a>), the
+two examples (p. <a class="ref" href="#l-ex-small">3</a>) and linearization
+(p. <a class="ref" href="#WB-0195.006">6</a>). Adding a source turns the missing tests
+into cones: this gives the action criterion (p. <a class="ref" href="#WB-0195.004">4</a>),
+the lower bound (p. <a class="ref" href="#s-3.1">5</a>) and the necessity of
+the flatness test. Adding a target instead gives the couniversal
+criterion (p. <a class="ref" href="#WB-0195.005">5</a>).</p>
+<p>Grothendieck also asks which of his asphericity conditions are
+preserved by composition
+[<a href="#bib-Groth">2</a>, XII, V.2.4, after Corollary 3, p. 77, manuscript
+pp. 113–114]. For every fundamental localizer, strict
+and total functors each compose (Theorem <a class="ref" href="#WB-0195.011">6.3</a>).
+For weak homotopy equivalences, totally dwyérienne sieves compose
+but dwyérienne sieves can fail to compose
+(Corollaries <a class="ref" href="#WB-0195.012">6.4</a> and <a class="ref" href="#WB-0195.010">6.2</a>).
+The positive sieve result uses the common-successor argument dual
+to Hua’s proof of Theorem 73.5(1)
+[<a href="#bib-Hua">5</a>, pp. 364–365].</p>
+<h2 id="s-2"><span class="n">2</span> Split gluings and the two small examples</h2>
+<p>We use Grothendieck’s gluing idea with a splitting <em>of
+presheaves</em>. His comments on Proposition 9(b)
+[<a href="#bib-Groth">2</a>, XII, pp. 68–70, notes 68–72] explain why a
+retraction of the underlying categories does not suffice.
+The point here is that the splitting must survive left Kan extension.</p>
+<article class="stmt lemma" id="WB-0195.003"><p class="sh"><a class="num" href="#WB-0195.003">Lemma 2.1</a>. <a class="tag" href="../../t/WB-0195.003/index.html" title="permanent address of this statement">WB-0195.003</a></p><div class="st it"><p>Let <span class="math inline">\(P\leftarrow D\to Q\)</span> be a diagram of total presheaves
+with one leg a split monomorphism. Its pushout is total.
+Every retract of a representable is total.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Extension carries representables to representables and preserves
+splittings. The nerve of the elements of a retract is a retract
+of the nerve of the elements, and a representable has a terminal
+element. This proves the second assertion. For the first, after
+any extension to <span class="math inline">\(V\)</span> we still have a pushout with one split leg.
+For a presheaf <span class="math inline">\(F\)</span> on <span class="math inline">\(V\)</span>,
+<span class="anchor" id="eq-1"></span><span class="math display">\[N(V/F)_q=\coprod_{v_0\to\cdots\to v_q} F(v_q).\tag{1}\]</span>
+Thus taking the nerve of the elements preserves pushouts and
+monomorphisms. The result is a pushout of contractible simplicial
+sets along a cofibration, hence contractible by the gluing lemma
+[<a href="#bib-GJ">1</a>, II, Lemma 8.8, p. 127].</p>
+<p class="qed">□</p></div>
+<p>Regard a monoid as a category with one object; multiplication
+is composition. An arrow <span class="math inline">\(x\to y\)</span> in the elements of a right
+act is an <span class="math inline">\(m\)</span> such that <span class="math inline">\(x=ym\)</span>.
+For the following non-totality tests we use the elementary
+consequence of the action criterion proved below: every component
+of every covariant set action on a total category has zero
+positive integral homology.</p>
+<p><strong>Two base arrows.</strong> <span class="anchor" id="l-ex-small"></span>
+Take <span class="math inline">\(J=\{1,e\}\)</span> with <span class="math inline">\(e^2=e\)</span> and
+<span class="math display">\[T=J\amalg_{eJ}J=\{z,h_1,h_2\}.\]</span>
+Here <span class="math inline">\(h_1,h_2\)</span> are the copies of <span class="math inline">\(1\)</span>, and <span class="math inline">\(e\)</span> acts
+constantly with value <span class="math inline">\(z\)</span>. Left multiplication by <span class="math inline">\(e\)</span>
+splits the inclusion of <span class="math inline">\(eJ\)</span>, so <span class="math inline">\(T\)</span> is total by
+Lemma <a class="ref" href="#WB-0195.003">2.1</a>. Besides identities the elements have the
+loop <span class="math inline">\(e\)</span> at <span class="math inline">\(z\)</span> and one arrow from <span class="math inline">\(z\)</span> to each <span class="math inline">\(h_i\)</span>.
+There is no common successor of the two tips.</p>
+<p>For a direct homology witness, take the action with two values
+at <span class="math inline">\(z\)</span>, one at each tip and the loop acting as the identity.
+Forgetting the loops in its elements gives a retraction onto
+the category with two sources, two sinks and all four edges:
+the section takes each edge to its unique lift with that source.
+The latter nerve is a circle. Hence <span class="math inline">\(J/T\)</span> is not total.</p>
+<p><strong>Two elements.</strong>
+Let <span class="math inline">\(M=\{1,e,0\}\)</span> with multiplication the minimum for
+<span class="math inline">\(0&lt;e&lt;1\)</span>. Take the quotient
+<span class="math display">\[S=M\amalg_{eM}0M=\{z,h\}.\]</span>
+The second leg collapses <span class="math inline">\(eM\)</span> to <span class="math inline">\(0\)</span>; the first splits
+by multiplication by <span class="math inline">\(e\)</span>. Both <span class="math inline">\(0M\)</span> and <span class="math inline">\(eM\)</span> are
+retracts of <span class="math inline">\(M\)</span>. Thus <span class="math inline">\(S\)</span> is total, although one leg of
+the gluing is not injective. The elements have three loops at
+<span class="math inline">\(z\)</span> including its identity, the identity at <span class="math inline">\(h\)</span>, and
+arrows <span class="math inline">\(e,0:z\to h\)</span>. They cannot be equalized by an arrow
+out of <span class="math inline">\(h\)</span>.</p>
+<p>Here one must account for the relations between the two
+parallel arrows and the loops at <span class="math inline">\(z\)</span>. Take an action sending
+<span class="math inline">\(z\)</span> to <span class="math inline">\(\{s,t\}\)</span>, the loop <span class="math inline">\(e\)</span> to the identity,
+the loop <span class="math inline">\(0\)</span> to the constant at <span class="math inline">\(s\)</span>, and <span class="math inline">\(h\)</span> to a
+singleton. In the elements, the two arrows from <span class="math inline">\((z,t)\)</span>
+to the sink have the same boundary. The integral cochain
+taking value one on the arrow labelled <span class="math inline">\(e\)</span> from <span class="math inline">\((z,t)\)</span>
+to the sink and zero elsewhere is a cocycle. Indeed, the
+only maps ending at <span class="math inline">\((z,t)\)</span> are loops labelled <span class="math inline">\(1,e\)</span>;
+precomposition with either preserves both crossing labels,
+whereas passing from <span class="math inline">\(t\)</span> to <span class="math inline">\(s\)</span> forces the composite
+label to be <span class="math inline">\(0\)</span>. The cochain evaluates to one on the
+difference of the parallel arrows. Thus <span class="math inline">\(M/S\)</span> is not total.</p>
+<h2 id="s-3"><span class="n">3</span> The actions a presheaf can see</h2>
+<p>We use the pointwise Kan formula and the comma construction
+of Quillen [<a href="#bib-Quillen">6</a>, Theorem A, pp. 93–96]. For a covariant
+set functor <span class="math inline">\(L:U\to\Set\)</span>, put
+<span class="math display">\[D_H(L)=\El_E(L\pi).\]</span>
+An object is <span class="math inline">\((u,h,x)\)</span> with <span class="math inline">\(h\in H(u)\)</span>, <span class="math inline">\(x\in L(u)\)</span>.
+An arrow <span class="math inline">\(f\)</span> pulls the terminal <span class="math inline">\(H\)</span>-label back to the
+initial one and pushes the initial <span class="math inline">\(L\)</span>-label forward to the
+terminal one. Call a space <em>acyclic</em> if it is nonempty
+with vanishing reduced integral homology, and <span class="math inline">\(H\)</span>
+<em>homologically total</em> if <span class="math inline">\(B(V/p_!H)\)</span> is acyclic for
+every <span class="math inline">\(p\)</span>.</p>
+<article class="stmt theorem" id="WB-0195.004"><p class="sh"><a class="num" href="#WB-0195.004">Theorem 3.1</a>. <a class="tag" href="../../t/WB-0195.004/index.html" title="permanent address of this statement">WB-0195.004</a></p><div class="st it"><p>A presheaf <span class="math inline">\(H\)</span> is homologically total if and only if <span class="math inline">\(E\)</span>
+is nonempty and connected and every component of <span class="math inline">\(D_H(L)\)</span>
+is acyclic for every <span class="math inline">\(L:U\to\Set\)</span>. It is total if and only
+if, in addition, <span class="math inline">\(BE\)</span> is simply connected.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0195.001">Theorem 1.1</a>, <a href="#WB-0195.005">Proposition 4.1</a>, <a href="#WB-0195.008">Theorem 5.1</a>, <a href="#WB-0195.009">Lemma 6.1</a></p></article>
+<p><em>Idea.</em>
+Adjoining a source whose outgoing arrows are the sets <span class="math inline">\(L(u)\)</span>
+tests all components at once. Conversely every comma category
+of a change of base is one such component. Homology only needs
+the acyclic form of the comma argument; simple connectivity
+descends along an ordinary final functor.</p>
+<div class="proof">
+<p><em>Proof.</em>
+The identity gives the conditions on <span class="math inline">\(E\)</span>. Adjoin a source
+<span class="math inline">\(o\)</span> to <span class="math inline">\(U\)</span>, with only its identity as endomorphism and
+arrows <span class="math inline">\(o\to u\)</span> indexed by <span class="math inline">\(L(u)\)</span>; composition is the action.
+The extension at <span class="math inline">\(o\)</span> is the set of components of <span class="math inline">\(D_H(L)\)</span>.
+In the new elements category a string beginning at a new vertex
+and leaving it amounts to a string in the corresponding
+component <span class="math inline">\(D\)</span>, followed under the forgetful map to <span class="math inline">\(E\)</span>.
+Thus its realization is the homotopy pushout
+<span class="math display">\[BE\ \hpo_{\coprod_D BD}\ \coprod_D *.\]</span>
+Indeed the mixed simplices are the cones on these strings,
+attached by forgetting the <span class="math inline">\(L\)</span>-label. Relative homology in
+degree <span class="math inline">\(i+1\)</span>, for <span class="math inline">\(i\geq1\)</span>, is
+<span class="math inline">\(\bigoplus_D\widetilde H_i(BD;\Z)\)</span>. Both the old and the
+enlarged space are acyclic under the hypothesis of homological
+totality, proving necessity.</p>
+<p>Now let <span class="math inline">\(p:U\to V\)</span> be arbitrary and write <span class="math inline">\(E'=V/p_!H\)</span>.
+The canonical functor <span class="math inline">\(q:E\to E'\)</span> sends <span class="math inline">\((u,h)\)</span> to the
+class of <span class="math inline">\((\id_{p(u)},h)\)</span> over <span class="math inline">\(p(u)\)</span>. For
+<span class="math inline">\(d=(v,c)\in E'\)</span> the pointwise formula is
+<span class="math display">\[(p_!H)(v)=\pi_0 D_H\bigl(V(v,p(-))\bigr).\]</span>
+The comma category <span class="math inline">\(d/q\)</span> is exactly component <span class="math inline">\(c\)</span>:
+a map from <span class="math inline">\(d\)</span> to <span class="math inline">\(q(u,h)\)</span> specifies the missing label
+<span class="math inline">\(v\to p(u)\)</span>. Thus <span class="math inline">\(q\)</span> is final in the ordinary sense
+(all these comma categories are nonempty and connected).</p>
+<p>For the homology comparison use Quillen’s bisimplicial set of
+strings [<a href="#bib-Quillen">6</a>, proof of Theorem A, pp. 93–96]
+<span class="math display">\[d_0\to\cdots\to d_i\to q(e_0),\qquad e_0\to\cdots\to e_j.\]</span>
+Over a fixed <span class="math inline">\(E\)</span>-string the first direction has a terminal
+object, and over a fixed <span class="math inline">\(E'\)</span>-string the second direction
+is the nerve of <span class="math inline">\(d_i/q\)</span>. In either filtration of the
+first-quadrant double complex of integral chains, taking homology
+first in the indicated direction leaves just degree zero,
+one copy of <span class="math inline">\(\Z\)</span> per string of the other nerve. The two
+augmentations therefore give the same homology for <span class="math inline">\(BE\)</span> and
+<span class="math inline">\(BE'\)</span>. The former is acyclic by the constant singleton action
+and connectedness.</p>
+<p>Finally, <span class="math inline">\(Bq\)</span> is surjective on fundamental groups. Choose a
+map <span class="math inline">\(d\to q(e_d)\)</span> at each vertex. For an edge <span class="math inline">\(d\to d'\)</span>
+connect the choice at <span class="math inline">\(d\)</span> to the composite through <span class="math inline">\(d'\)</span>
+by a zigzag in <span class="math inline">\(d/q\)</span>. Its triangles give a homotopy of the
+edge, with the chosen end paths, to the image of a zigzag in
+<span class="math inline">\(E\)</span>. Concatenate around a loop, using the identity as the
+choice at the base image vertex. Hence if <span class="math inline">\(BE\)</span> is simply
+connected, <span class="math inline">\(BE'\)</span> is simply connected and acyclic, thus weakly
+contractible by Hurewicz [<a href="#bib-Hatcher">4</a>, Theorem 4.32, p. 366].</p>
+<p class="qed">□</p></div>
+<p>The category case and the source-cone method occur in the earlier
+AI work [<a href="#bib-Total">9</a>, §2.3, Lemma 2.2 and Proposition 2.3]. There one can take
+cyclic covers of the action components themselves. Here one
+cannot assume that those covers descend to the base.
+For a category <span class="math inline">\(C\)</span> take <span class="math inline">\(H=1_C\)</span>. Then the test concerns
+<em>all</em> actions on <span class="math inline">\(C\)</span>. This proves the obstruction used
+in Section <a class="ref" href="#s-2">2</a>. For a general <span class="math inline">\(H\)</span>, actions on
+<span class="math inline">\(E\)</span> need only be tested when pulled back from <span class="math inline">\(U\)</span>.</p>
+<h3 id="s-3.1"><span class="n">3.1</span> The lower bound</h3>
+<p><em>Idea.</em>
+Count arrows into a vertex, not just vertices. A presheaf gives
+one lift of each incoming arrow. The only remaining tree without
+a terminal vertex must then have a very particular labelling.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0195.001">1.1</a>.</em>
+The constructions of Section <a class="ref" href="#s-2">2</a> give the two upper
+bounds. Suppose <span class="math inline">\(H\)</span> is total and <span class="math inline">\(E\)</span> is not. Then <span class="math inline">\(E\)</span>
+is nonempty and connected. We can discard the subterminal case
+already distinguished by Grothendieck
+[<a href="#bib-Groth">2</a>, XII, p. 67, manuscript p. 96]. Indeed in that
+case <span class="math inline">\(E\)</span> identifies with the full supporting sieve <span class="math inline">\(i:S\to U\)</span>
+and <span class="math inline">\(H=i_!1_S\)</span>. Extend any <span class="math inline">\(p:S\to V\)</span> to a functor from
+<span class="math inline">\(U\)</span> to <span class="math inline">\(V\)</span> with a fresh terminal object adjoined, sending
+the complement to that object. Extension of <span class="math inline">\(H\)</span> is <span class="math inline">\(p_!1_S\)</span>
+on <span class="math inline">\(V\)</span> and empty at the new object. Totality would follow
+for <span class="math inline">\(S\)</span>.</p>
+<p>Consequently some base object carries at least two labels.
+A base with only one arrow cannot work: its presheaves are sets
+with discrete elements. If <span class="math inline">\(E\)</span> has two objects, they lie over
+one object <span class="math inline">\(u\)</span>; every arrow into <span class="math inline">\(u\)</span> is an endomorphism by
+the sieve property of the support. When there are at most two
+such arrows, connectedness rules out the trivial action.
+A two-element monoid is either the group of order two or <span class="math inline">\(J\)</span>.
+A nontrivial two-point action is respectively a swap or an
+idempotent collapse. Each is regular, so <span class="math inline">\(E\)</span> has a terminal
+object and is total [<a href="#bib-Groth">2</a>, XII, Proposition 9(a), p. 68].
+This also excludes the simultaneous minima.</p>
+<p>Let <span class="math inline">\(E\)</span> have at most five arrows. With <span class="math inline">\(d\)</span> objects,
+connectedness requires at least <span class="math inline">\(2d-1\)</span> arrows, so <span class="math inline">\(d\leq3\)</span>.
+For <span class="math inline">\(d=2\)</span> the incoming lift count puts us in the case just
+excluded. For <span class="math inline">\(d=3\)</span> exactly two nonidentity arrows form a tree.
+They cannot be composable: their composite would be a third.
+A common target would be terminal. In the remaining fork the
+incoming counts are <span class="math inline">\(1,2,2\)</span>, including identities. Since two
+labels occur over one base object, precisely the tips share that
+object. Thus the support is a walking arrow, and the fork
+projects both edges onto its unique nonidentity arrow.</p>
+<p>Take two values at the source of this walking arrow and one
+at its target, with the fold map. Left Kan extension to <span class="math inline">\(U\)</span>
+does not change the action on the full support. Its pullback
+to <span class="math inline">\(E\)</span> has elements the four-edge graph from
+Section <a class="ref" href="#s-2">2</a>. This contradicts Theorem <a class="ref" href="#WB-0195.004">3.1</a>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> One new target and a finite acyclic weight</h2>
+<p>We use the same nerve decomposition, now at the last vertex.
+For a nonempty <span class="math inline">\(H\)</span> write <span class="math inline">\(X_H=U\cup_H\{t\}\)</span> for the category
+obtained by adjoining one object with only its identity, arrows
+<span class="math inline">\(u\to t\)</span> given by <span class="math inline">\(H(u)\)</span>, and no arrows back to <span class="math inline">\(U\)</span>.</p>
+<article class="stmt proposition" id="WB-0195.005"><p class="sh"><a class="num" href="#WB-0195.005">Proposition 4.1</a>. <a class="tag" href="../../t/WB-0195.005/index.html" title="permanent address of this statement">WB-0195.005</a></p><div class="st it"><p>The sieve <span class="math inline">\(U\to X_H\)</span> is a couniversal weak equivalence
+if and only if <span class="math inline">\(H\)</span> is homologically total.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0195.004">Theorem 3.1</a>. <b>Used by:</b> <a href="#WB-0195.002">Theorem 1.2</a></p></article>
+<p><em>Idea.</em>
+An acyclic cone attachment could still kill part of the
+fundamental group. The covering actions allowed in
+Theorem <a class="ref" href="#WB-0195.004">3.1</a> rule out exactly this possibility.
+We apply the cyclic-cover argument of [<a href="#bib-Total">9</a>, Lemma 2.2]
+to the <em>image</em>
+of a fundamental group, since the available covers come from
+the base.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Cobase change along <span class="math inline">\(p:U\to V\)</span> gives <span class="math inline">\(X_F\)</span> over <span class="math inline">\(V\)</span> for
+<span class="math inline">\(F=p_!H\)</span>: the new arrows are composites through <span class="math inline">\(U\)</span>, modulo
+precisely the coend relations for <span class="math inline">\(F\)</span>. Put <span class="math inline">\(E'=V/F\)</span>.
+A nerve string crossing to <span class="math inline">\(t\)</span> determines all the labels in
+the part before <span class="math inline">\(t\)</span> by its last crossing arrow. Hence
+<span class="math display">\[BX_F \simeq BV\ \hpo_{BE'} * .\]</span>
+In particular the relative homology is the shifted reduced
+homology of <span class="math inline">\(BE'\)</span>. Since the image of an element supplies
+an element of <span class="math inline">\(F\)</span>, the space <span class="math inline">\(BE'\)</span> is nonempty. This
+proves necessity, including connectedness.</p>
+<p>Conversely <span class="math inline">\(F\)</span> is homologically total by composition of Kan
+extensions. Work on the component of <span class="math inline">\(BV\)</span> receiving <span class="math inline">\(BE'\)</span>
+and put <span class="math inline">\(G=\pi_1(BV)\)</span> there. For any <span class="math inline">\(g\)</span> in the image
+of <span class="math inline">\(\varphi:\pi_1(BE')\to G\)</span>, use the covering action on
+<span class="math inline">\(V\)</span> with fiber <span class="math inline">\(G/\langle g\rangle\)</span>, empty elsewhere.
+It is a set functor by Quillen’s covering correspondence
+[<a href="#bib-Quillen">6</a>, §1, pp. 89–90]: transport along edges is functorial since
+triangles give composition. After pullback, the component
+through the distinguished coset has fundamental group
+<span class="math inline">\(\varphi^{-1}(\langle g\rangle)\)</span>: lift each edge path,
+or use covering classification [<a href="#bib-Hatcher">4</a>, Theorem 1.38, p. 67].
+It surjects onto <span class="math inline">\(\langle g\rangle\)</span>, but has zero abelianization
+by Theorem <a class="ref" href="#WB-0195.004">3.1</a> applied to <span class="math inline">\(F\)</span>. Thus <span class="math inline">\(g=1\)</span>.</p>
+<p>By van Kampen the cone attachment preserves fundamental groups.
+In the universal cover it attaches cones on disjoint lifted
+copies of <span class="math inline">\(BE'\)</span>, since the induced homomorphism is trivial.
+The relative integral homology there vanishes. The homological
+Whitehead theorem [<a href="#bib-Hatcher">4</a>, Corollary 4.33, p. 367]
+on the simply connected covers gives the desired weak equivalence.
+The other components of <span class="math inline">\(BV\)</span> are unchanged.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0195.006"><p class="sh"><a class="num" href="#WB-0195.006">Lemma 4.2</a>. <a class="tag" href="../../t/WB-0195.006/index.html" title="permanent address of this statement">WB-0195.006</a></p><div class="st it"><p>If <span class="math inline">\(U/H\)</span> is nonempty and connected and <span class="math inline">\(\Z[H]\)</span> is
+projective as a presheaf of abelian groups, then <span class="math inline">\(H\)</span> is
+homologically total.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0195.007">Proposition 4.3</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Free linearization commutes with left Kan extension by the two
+adjunctions. Ordinary additive extension preserves projectives:
+its right adjoint is objectwise exact restriction. For
+<span class="math inline">\(F=p_!H\)</span>, the chains of <span class="math inline">\(N(V/F)\)</span> in <a class="ref" href="#eq-1">(1)</a> are
+the values of an additive chain construction on <span class="math inline">\(\Z[F]\)</span>,
+using the presheaf map for the last face. On a free
+representable this is the complex of a category with terminal
+object. Sums and retracts therefore give zero positive homology
+on every projective. Finally the component set of <span class="math inline">\(V/F\)</span>
+is the colimit of <span class="math inline">\(F\)</span>, hence the colimit of <span class="math inline">\(H\)</span>, a singleton.</p>
+<p class="qed">□</p></div>
+<h3 id="s-4.1"><span class="n">4.1</span> Compressing an acyclic complex to one monoid</h3>
+<p>For the finite counterexample the key is to obtain a projective
+linearization without making the space simply connected.
+Hatcher’s Example 2.38 [<a href="#bib-Hatcher">4</a>, p. 142] has one vertex,
+two loops <span class="math inline">\(a,b\)</span> and two cells with words
+<span class="math display">\[a^5 b^{-3},\qquad b^3(ab)^{-2}.\]</span>
+His cellular matrix has determinant <span class="math inline">\(-1\)</span>, while dodecahedral
+rotations give a nontrivial quotient of the fundamental group.
+We need an ordered triangle model to turn this example into a
+finite action.</p>
+<p>Cone each polygon from a separate vertex <span class="math inline">\(c_j\)</span>, <span class="math inline">\(j=0,1\)</span>.
+Write <span class="math inline">\(v\)</span> for the original vertex, <span class="math inline">\(r_{j,i}:c_j\to v\)</span> for
+the radial edges and index the letters cyclically, with
+lengths <span class="math inline">\(8,7\)</span>. Give triangle <span class="math inline">\(i\)</span> the ordered faces
+<span class="math display">\[(d_0,d_1,d_2)=
+ \begin{cases}
+ (\ell,r_{j,i+1},r_{j,i})&amp;\text{for the letter }\ell,\\
+ (\ell,r_{j,i},r_{j,i+1})&amp;\text{for the letter }\ell^{-1}.
+ \end{cases}\]</span>
+The vertex lists are <span class="math inline">\((c_j,v,v)\)</span>, so these are compatible
+semisimplicial data, with face occurrences kept distinct.
+Write <span class="math inline">\(K\)</span> for the free degeneracy completion. Its nondegenerate
+counts are <span class="math inline">\(3,17,15\)</span>; a simplex is uniquely a nondegenerate
+simplex and a monotone surjection onto its ordinal. In particular
+<span class="math inline">\(|K_2|=3+2\cdot17+15=52\)</span>.</p>
+<p>Put <span class="math inline">\(P=\operatorname{End}_{\Delta}([2])\)</span>, where
+<span class="math inline">\([2]=\{0,1,2\}\)</span>, and <span class="math inline">\(H=K_2\)</span> with <span class="math inline">\(h\cdot m=K(m)h\)</span>.
+There are ten nondecreasing self-maps of <span class="math inline">\([2]\)</span>.</p>
+<article class="stmt proposition" id="WB-0195.007"><p class="sh"><a class="num" href="#WB-0195.007">Proposition 4.3</a>. <a class="tag" href="../../t/WB-0195.007/index.html" title="permanent address of this statement">WB-0195.007</a></p><div class="st it"><p>The space <span class="math inline">\(B(P/H)\)</span> is homotopy equivalent to Hatcher’s
+complex, and <span class="math inline">\(\Z[H]\)</span> is a retract of <span class="math inline">\((\Z P)^{18}\)</span> as a
+right module. Thus <span class="math inline">\(H\)</span> is homologically total but not total.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0195.006">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0195.010">Corollary 6.2</a></p></article>
+<p><em>Idea.</em>
+All smaller ordinals are retracts of <span class="math inline">\([2]\)</span>. On categories of
+simplices this preserves the homotopy type; on free simplicial
+abelian groups it lets us realize the two-term summands of the
+normalized complex inside copies of the regular module.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Consider the category <span class="math inline">\(C\)</span> of all simplices of <span class="math inline">\(K\)</span> in
+degrees at most two, with all ordinal maps. Sending a simplex
+to its nondegenerate core retracts <span class="math inline">\(C\)</span> onto the face category.
+Indeed, if the simplices are <span class="math inline">\(x=\rho^*\bar x\)</span> and
+<span class="math inline">\(y=\sigma^*\bar y\)</span>, factor <span class="math inline">\(\sigma\alpha\)</span> for a map
+<span class="math inline">\(\alpha:x\to y\)</span> as a surjection followed by an injection.
+The surjection must be <span class="math inline">\(\rho\)</span>, since every face of
+<span class="math inline">\(\bar y\)</span> is nondegenerate. The injection gives the map of
+cores, and the surjections form a natural transformation from
+the identity to the resulting endofunctor. The face-category
+nerve subdivides the polygons barycentrically, gluing each flag
+by its specified face occurrence. Its realization is the
+given presentation complex.</p>
+<p>The inclusion <span class="math inline">\(P/H\to C\)</span> is full. Every <span class="math inline">\(c\)</span> of <span class="math inline">\(C\)</span> admits
+a retraction <span class="math inline">\(c\xrightarrow{i}d\xrightarrow{r}c\)</span> with <span class="math inline">\(d\)</span>
+of degree two, by splitting its ordinal off <span class="math inline">\([2]\)</span>. In the
+comma category under <span class="math inline">\(c\)</span>, the arrows <span class="math inline">\(fr:d\to d'\)</span> from
+<span class="math inline">\((d,i)\)</span> to <span class="math inline">\((d',f)\)</span> are natural in <span class="math inline">\(f\)</span>, contracting its
+nerve. Quillen’s Theorem A [<a href="#bib-Quillen">6</a>, p. 93] now gives the
+first assertion.</p>
+<p>The normalized complex of <span class="math inline">\(\Z[K]\)</span> is free with ranks
+<span class="math inline">\(3,17,15\)</span> and with homology <span class="math inline">\(\Z\)</span> in degree zero only.
+The boundary groups are free, so splitting the boundary
+surjections gives an isomorphism of complexes with
+<span class="math display">\[S^0\Z\oplus(D^1\Z)^2\oplus(D^2\Z)^{15},
+ \qquad D^j\Z=(\Z\xrightarrow{1}\Z)_{j,j-1}.\]</span>
+Here <span class="math inline">\(S^0\Z\)</span> is concentrated in degree zero. Use normalized
+chains modulo degeneracies. For <span class="math inline">\(j=1,2\)</span> the disk <span class="math inline">\(D^j\Z\)</span>
+splits off the chains of <span class="math inline">\(\Delta[j]\)</span>: send its generators
+to the top simplex and its boundary, and project by the
+coefficients of the top simplex and of its zeroth face.
+The latter face occurs with sign <span class="math inline">\(+1\)</span>, so these are chain
+maps with identity composite. The sphere summand is the
+complex of <span class="math inline">\(\Delta[0]\)</span>.
+By Dold–Kan [<a href="#bib-Stacks">7</a>, Theorem 14.24.3] these splittings
+lift to simplicial abelian groups. Evaluate at <span class="math inline">\([2]\)</span>.
+Each <span class="math inline">\(\Z[\Delta([2],[j])]\)</span> is a retract of <span class="math inline">\(\Z P\)</span> by
+postcomposition with the splitting of <span class="math inline">\([j]\)</span> off <span class="math inline">\([2]\)</span>.
+There are <span class="math inline">\(1+2+15=18\)</span> summands, as claimed.</p>
+<p>Lemma <a class="ref" href="#WB-0195.006">4.2</a> applies, but the identity base change
+retains the nontrivial fundamental group.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0195.002">1.2</a>.</em>
+Use <span class="math inline">\(P\to X_H\)</span> for this weight. Proposition <a class="ref" href="#WB-0195.005">4.1</a>
+gives couniversality, while the crossing presheaf is <span class="math inline">\(H\)</span>
+itself. The arrow count is <span class="math inline">\(10+52+1=63\)</span>.</p>
+<p class="qed">□</p></div>
+<p><strong>Where the strong gluing axiom enters.</strong>
+For a cover by two sieves, the strong axiom
+<span class="math inline">\(\mathrm W(7\,\mathrm{bis})\)</span> requires a map from the
+intersection to one piece to be a weak equivalence
+<em>if and only if</em> the opposite inclusion into the union is
+one [<a href="#bib-Groth">2</a>, XII, p. 55, manuscript pp. 75–76].
+Take two copies of the category obtained from <span class="math inline">\(P/H\)</span> by
+adjoining a terminal object, and unite them along <span class="math inline">\(P/H\)</span>,
+keeping the new objects incomparable. The copies are sieves.
+Their union realizes to the suspension of <span class="math inline">\(B(P/H)\)</span>, which is
+simply connected and acyclic, hence contractible. Each piece
+is contractible; their intersection is not. This disproves
+reflection. Grothendieck deduces <span class="math inline">\(\mathrm W(7\,\mathrm{bis})\)</span> from
+his five-lemma axiom <span class="math inline">\(\mathrm W(7)\)</span> (Proposition 6) and states
+without proof that weak homotopy equivalences satisfy
+<span class="math inline">\(\mathrm W(7)\)</span> (Theorem 2); on the next page he regards the
+reflection as a very particular feature of the derivator of
+homotopy types [<a href="#bib-Groth">2</a>, XII, pp. 57–58, manuscript pp. 78–79].
+The example shows that this Theorem 2 is false. In the axioms of Chapter XVI the example shows that weak
+homotopy equivalences do not satisfy <span class="math inline">\(\mathrm{Loc}(6'\,\mathrm b)\)</span>, which asks,
+for a cover by two sieves, that the intersection map into one
+piece be a weak equivalence whenever the inclusion of the other
+piece into the union is one; hence they satisfy neither
+<span class="math inline">\(\mathrm{Loc}(6\,\mathrm b)\)</span> nor <span class="math inline">\(\mathrm{Loc}(6\,\mathrm c)\)</span>, which imply it
+[<a href="#bib-Groth">2</a>, XVI, §3, Proposition 3.1, pp. 12–13]. There Grothendieck
+observes that maps bijective on connected components do not
+satisfy <span class="math inline">\(\mathrm{Loc}(6\,\mathrm b)\)</span>, and presumes, without having checked
+it, that neither do the <span class="math inline">\(n\)</span>-equivalences for finite <span class="math inline">\(n\)</span>.
+The one-point corollary after Proposition 7
+[<a href="#bib-Groth">2</a>, XII, p. 61] is proved as Corollary 4 of Theorem 4
+[<a href="#bib-Groth">2</a>, XII, p. 103, manuscript pp. 149–150, note 104]
+by reflecting equivalence to the slice over the added point.
+Grothendieck expressly requires the strong axiom there and in
+[<a href="#bib-Groth">2</a>, XVI, §3.4, p. 17]. The example does not contradict
+that implication.</p>
+<h2 id="s-5"><span class="n">5</span> A test for discrete flatness</h2>
+<p>We use the simplicial pushout of Hackney, Ozornova, Riehl and
+Rovelli [<a href="#bib-HORR">3</a>, Definition 3.4, pp. 2178–2179] and the
+two-sided bar construction. Regard categories as simplicial
+categories with discrete mapping spaces. An inclusion <span class="math inline">\(U\to X\)</span>
+is <em>discretely flat</em> if pushout along it preserves
+Dwyer–Kan equivalences of simplicial categories under <span class="math inline">\(U\)</span>:
+weak equivalences on each mapping space and essential
+surjectivity on the category of components.</p>
+<article class="stmt theorem" id="WB-0195.008"><p class="sh"><a class="num" href="#WB-0195.008">Theorem 5.1</a>. <a class="tag" href="../../t/WB-0195.008/index.html" title="permanent address of this statement">WB-0195.008</a></p><div class="st it"><p>A full sieve <span class="math inline">\(U\subseteq X\)</span> is discretely flat if and only if
+for every <span class="math inline">\(t\in X\setminus U\)</span> and <span class="math inline">\(L:U\to\Set\)</span> each component
+of <span class="math inline">\(D_{H_t}(L)\)</span> is weakly contractible. There is no requirement
+that <span class="math inline">\(U/H_t\)</span> be connected or even nonempty. Among these sieves,
+the dwyérienne ones are precisely those with every nonempty
+<span class="math inline">\(U/H_t\)</span> connected.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0195.004">Theorem 3.1</a>. <b>Used by:</b> <a href="#WB-0195.010">Corollary 6.2</a></p></article>
+<p><em>Idea.</em>
+A map crossing the sieve factors through a single crossing
+arrow. This replaces the representable calculation for Dwyer
+maps in [<a href="#bib-HORR">3</a>, Proposition 3.3, pp. 2177–2178] by a
+tensor with a weight. Resolve an ordinary set action by free
+ones to detect necessity. The same resolution in each
+simplicial degree gives sufficiency.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(p:U\to C\)</span> be a simplicial functor. The pushout of <span class="math inline">\(X\)</span>
+and <span class="math inline">\(C\)</span> over <span class="math inline">\(U\)</span> keeps the mapping spaces in <span class="math inline">\(C\)</span> and
+those in <span class="math inline">\(X\setminus U\)</span>, has no arrows back into <span class="math inline">\(C\)</span> from
+the complement, and has crossing space
+<span class="math display">\[H_t\otimes_U C(c,p(-))
+ =\int^{u\in U} H_t(u)\times C(c,p(u)).\]</span>
+Indeed a string leaving <span class="math inline">\(C\)</span> cannot return, and its portion in
+<span class="math inline">\(X\)</span> composes to a crossing arrow. Moving an arrow of <span class="math inline">\(U\)</span>
+across the crossing is precisely the coend relation. Composition
+on either side of this formula gives a simplicial category,
+and any agreeing pair of functors out of <span class="math inline">\(C,X\)</span> extends uniquely
+by composing the two factors.</p>
+<p>Given <span class="math inline">\(L:U\to\Set\)</span>, let <span class="math inline">\(PL\)</span> be the simplicial diagram
+<span class="math display">\[PL(u)_q=\coprod_{u_0\to\cdots\to u_q\to u} L(u_0).\]</span>
+The augmentation to <span class="math inline">\(L(u)\)</span> is a weak equivalence: the
+summand over a specified output is the nerve of the category
+of labelled arrows to <span class="math inline">\(u\)</span> with that output, whose terminal
+object is the labelled identity. Adjoin to <span class="math inline">\(U\)</span> one new
+source <span class="math inline">\(c\)</span> with mapping spaces <span class="math inline">\(PL(u)\)</span>, respectively
+<span class="math inline">\(L(u)\)</span>, to <span class="math inline">\(u\)</span>. The augmentation induces a Dwyer–Kan
+equivalence under <span class="math inline">\(U\)</span>. In the pushout the map from <span class="math inline">\(c\)</span>
+to <span class="math inline">\(t\)</span> becomes
+<span class="math display">\[N D_{H_t}(L)\ \longrightarrow\ \pi_0 D_{H_t}(L).\]</span>
+In fact the coend evaluates the final representable in <span class="math inline">\(PL\)</span>
+at the weight, leaving just the initial and final labels.
+This proves necessity.</p>
+<p>For a simplicial diagram <span class="math inline">\(Z:U\to\sSet\)</span>, form
+<span class="math display">\[B_{q,n}(H_t,Z)=
+ \coprod_{u_0\to\cdots\to u_q}H_t(u_q)\times Z(u_0)_n .\]</span>
+In fixed degree <span class="math inline">\(n\)</span> the augmentation to
+<span class="math inline">\((H_t\otimes_U Z)_n\)</span> is the preceding nerve augmentation
+for <span class="math inline">\(L=Z_n\)</span>, a weak equivalence by hypothesis. In fixed
+degree <span class="math inline">\(q\)</span>, an objectwise weak equivalence of diagrams
+induces a weak equivalence of bars by disjoint union. The
+diagonal lemma [<a href="#bib-GJ">1</a>, IV, Proposition 1.7, p. 199] applied
+in the two directions and two out of three show that the
+tensor preserves objectwise weak equivalences. Thus pushout
+preserves the mapping-space condition. Essential surjectivity
+persists because all complementary objects are fixed. Finally
+use <span class="math inline">\(L=1\)</span> and Theorem <a class="ref" href="#WB-0195.004">3.1</a> for the last assertion.</p>
+<p class="qed">□</p></div>
+<p>Theorem <a class="ref" href="#WB-0195.008">5.1</a> gives access to the homotopy-pushout
+conclusion of [<a href="#bib-HORR">3</a>, Proposition 3.6 and generalized Theorem 1.6,
+pp. 2179–2180] by a test on ordinary categories. A
+weight consisting of two points on a terminal base gives a
+discretely flat sieve which is not dwyérienne: the tensor is
+a twofold coproduct and the elements are disconnected. In the
+other direction we need to hide a fundamental group from the
+identity test.</p>
+<h2 id="s-6"><span class="n">6</span> Restriction and composition</h2>
+<p>The method is to cone off the finite example while retaining
+an action which misses the cone point. It also gives a
+composition failure of the kind envisaged in
+[<a href="#bib-Groth">2</a>, XII, p. 77, manuscript pp. 113–114].</p>
+<article class="stmt lemma" id="WB-0195.009"><p class="sh"><a class="num" href="#WB-0195.009">Lemma 6.1</a>. <a class="tag" href="../../t/WB-0195.009/index.html" title="permanent address of this statement">WB-0195.009</a></p><div class="st it"><p>If <span class="math inline">\(H\)</span> is homologically total on <span class="math inline">\(U\)</span>, extend it to
+<span class="math inline">\(B=U^{\triangleleft}\)</span> by a singleton at the new initial
+object <span class="math inline">\(o\)</span>, obtaining <span class="math inline">\(F\)</span>. Then <span class="math inline">\(F\)</span> is total.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0195.004">Theorem 3.1</a>. <b>Used by:</b> <a href="#WB-0195.010">Corollary 6.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The elements of <span class="math inline">\(F\)</span> have an initial object. For <span class="math inline">\(L:B\to\Set\)</span>
+the category <span class="math inline">\(D_F(L)\)</span> is obtained from <span class="math inline">\(D_H(L|_U)\)</span> by
+adding a source for each <span class="math inline">\(x\in L(o)\)</span>. The targets of arrows
+from that source, with their arrows, form a copy of <span class="math inline">\(U/H\)</span>:
+the extra label is forced to be <span class="math inline">\(L(o\to u)x\)</span>. Thus for each
+<span class="math inline">\(x\)</span> we attach a cone on a connected acyclic space inside one
+component. Mixed strings contain just one new source, so all
+these attachments have direct-sum relative homology and
+preserve componentwise acyclicity. If the old category is
+empty there are no sources, since <span class="math inline">\(H\)</span> is nonempty.
+Apply Theorem <a class="ref" href="#WB-0195.004">3.1</a>.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0195.010"><p class="sh"><a class="num" href="#WB-0195.010">Corollary 6.2</a>. <a class="tag" href="../../t/WB-0195.010/index.html" title="permanent address of this statement">WB-0195.010</a></p><div class="st it"><p>On finite categories, dwyérienne sieves need not be discretely
+flat and need not be closed under composition, even with the
+first map a classical Dwyer sieve.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0195.007">Proposition 4.3</a>, <a href="#WB-0195.009">Lemma 6.1</a>, <a href="#WB-0195.008">Theorem 5.1</a></p></article>
+<p><em>Idea.</em>
+A lower copy of the original monoid lets a classical Dwyer
+inclusion recover the bad restriction. Extending the good
+weight to this larger base keeps it total by transitivity.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Use <span class="math inline">\(P,H\)</span> from Proposition <a class="ref" href="#WB-0195.007">4.3</a> and <span class="math inline">\(B,F\)</span>
+from Lemma <a class="ref" href="#WB-0195.009">6.1</a>. The sieve <span class="math inline">\(B\to X_F\)</span> is
+dwyérienne. But the action empty at <span class="math inline">\(o\)</span> and a singleton
+on <span class="math inline">\(P\)</span> gives <span class="math inline">\(D_F(L)=P/H\)</span>, so it fails
+Theorem <a class="ref" href="#WB-0195.008">5.1</a>. Its restriction <span class="math inline">\(F|_P=H\)</span> also
+shows that a total presheaf can cease to be total on a
+nonempty full cosieve.</p>
+<p>Adjoin to <span class="math inline">\(B\)</span> a lower copy <span class="math inline">\(P_0\)</span> of <span class="math inline">\(P\)</span> to form <span class="math inline">\(X\)</span>.
+The full subcategory on the two copies is <span class="math inline">\(P\times[1]\)</span>;
+there are no arrows between <span class="math inline">\(P_0\)</span> and <span class="math inline">\(o\)</span>.
+The sieve <span class="math inline">\(P_0\to X\)</span> has a right adjoint on its generated
+cosieve <span class="math inline">\(P\times[1]\)</span>, namely projection. This is Thomason’s
+Dwyer condition [<a href="#bib-Thomason">8</a>, Definition 4.1, p. 313], in the
+form of [<a href="#bib-HORR">3</a>, Definition 1.2, p. 2172].</p>
+<p>Let <span class="math inline">\(j:B\to X\)</span> and put <span class="math inline">\(G=j_!F\)</span>. The extension remains
+total since <span class="math inline">\(p_!G=(pj)_!F\)</span>. On <span class="math inline">\(P_0\)</span> it is <span class="math inline">\(H\)</span>:
+the arrows from the lower copy to <span class="math inline">\(B\)</span> are represented by the
+upper object, compatibly with the lower <span class="math inline">\(P\)</span>-action. Thus
+<span class="math inline">\(X\to X_G\)</span> is dwyérienne but <span class="math inline">\(P_0\to X_G\)</span> has the
+nontotal crossing presheaf <span class="math inline">\(H\)</span> at the new point.</p>
+<p class="qed">□</p></div>
+<h3 id="s-6.1"><span class="n">6.1</span> Composition for strict and total asphericity</h3>
+<p>After proving stability under cobase change, Grothendieck asks about
+composition [<a href="#bib-Groth">2</a>, XII, V.2.4, after Corollary 3, p. 77, manuscript
+pp. 113–114]. For the functors themselves the answer is
+positive for every fundamental localizer <span class="math inline">\(W\)</span>. We use its incoming
+slice axiom: a functor <span class="math inline">\(i:A\to B\)</span> lies in <span class="math inline">\(W\)</span> if every
+<span class="math inline">\(i/b=(i\downarrow b)\)</span> is <span class="math inline">\(W\)</span>-aspherical
+[<a href="#bib-Groth">2</a>, XVI, §1, Loc (2)–(3), pp. 1–2].
+Here <span class="math inline">\(C\)</span> is <span class="math inline">\(W\)</span>-aspherical if <span class="math inline">\(C\to *\)</span> belongs to <span class="math inline">\(W\)</span>.
+In this subsection totality uses this notion of asphericity in the
+presheaf change-of-base test of Section <a class="ref" href="#s-1">1</a>.</p>
+<p>In Grothendieck’s terminology, <span class="math inline">\(f:X\to Y\)</span> is <em>strictly
+<span class="math inline">\(W\)</span>-aspherical</em> if <span class="math inline">\(Y(f(-),y)\)</span> is a total presheaf for every
+<span class="math inline">\(y\)</span>, and <em>totally <span class="math inline">\(W\)</span>-aspherical</em> if its category of
+elements <span class="math inline">\(X/y=(f\downarrow y)\)</span> is total for every <span class="math inline">\(y\)</span>
+[<a href="#bib-Groth">2</a>, XII, V.2.4, Definition 2(a), p. 75, manuscript
+p. 109].</p>
+<article class="stmt theorem" id="WB-0195.011"><p class="sh"><a class="num" href="#WB-0195.011">Theorem 6.3</a>. <a class="tag" href="../../t/WB-0195.011/index.html" title="permanent address of this statement">WB-0195.011</a></p><div class="st it"><p>For any fundamental localizer <span class="math inline">\(W\)</span>, strictly <span class="math inline">\(W\)</span>-aspherical
+functors compose, and totally <span class="math inline">\(W\)</span>-aspherical functors compose.
+If <span class="math inline">\(B\)</span> and every <span class="math inline">\(D(b)\)</span> are <span class="math inline">\(W\)</span>-total, then so is the
+Grothendieck construction of any functor <span class="math inline">\(D:B\to\mathbf{Cat}\)</span>.</p>
+</div></article>
+<p><em>Idea.</em>
+Strictness tests the restrictions of representable presheaves.
+To pass to an arbitrary total presheaf, attach all its representables
+at once. The incoming slices at their elements recover the individual
+representable tests. Totality can then be checked on the slice
+functors of a composite.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(f:X\to Y\)</span> be strict and <span class="math inline">\(H\)</span> total on <span class="math inline">\(Y\)</span>. To test
+<span class="math inline">\(f^*H\)</span>, fix <span class="math inline">\(p:X\to P\)</span>, and put <span class="math inline">\(Q_y=p_!Y(f(-),y)\)</span>.
+Each <span class="math inline">\(Q_y\)</span> is total by transitivity of left Kan extension, as in
+Grothendieck’s lemma preceding Corollary 3
+[<a href="#bib-Groth">2</a>, XII, V.2.4, p. 77]. Form a category <span class="math inline">\(Z\)</span> containing
+<span class="math inline">\(P\)</span> and <span class="math inline">\(Y\)</span> as disjoint full subcategories, with arrows
+<span class="math inline">\(s\to y\)</span> given by <span class="math inline">\(Q_y(s)\)</span> and no arrows <span class="math inline">\(y\to s\)</span>.
+Composition uses the contravariance in <span class="math inline">\(s\)</span> and covariance in <span class="math inline">\(y\)</span>.
+For <span class="math inline">\(j:Y\hookrightarrow Z\)</span>, <span class="math inline">\(j_!H\)</span> restricts to <span class="math inline">\(H\)</span> on <span class="math inline">\(Y\)</span>.
+On <span class="math inline">\(P\)</span> its value at <span class="math inline">\(s\)</span> is
+<span class="math display">\[K(s)=\int^{y\in Y}Q_y(s)\times H(y),
+   \qquad K\cong p_!f^*H .\]</span>
+Indeed this is the pointwise Kan formula for <span class="math inline">\(j_!H\)</span>. The second
+identification follows by writing <span class="math inline">\(H\)</span> as the colimit of the
+representables <span class="math inline">\(Y(-,y)\)</span> indexed by <span class="math inline">\(Y/H\)</span>: restriction computes
+such colimits objectwise, and <span class="math inline">\(p_!\)</span> preserves them.</p>
+<p>The category <span class="math inline">\(Z/j_!H\)</span> is <span class="math inline">\(W\)</span>-aspherical by totality of <span class="math inline">\(H\)</span>.
+The inclusion <span class="math inline">\(i:P/K\hookrightarrow Z/j_!H\)</span> has a terminal
+object in its incoming slice at each object of <span class="math inline">\(P/K\)</span>. At an object
+<span class="math inline">\((y,h)\)</span> its incoming slice is <span class="math inline">\(P/Q_y\)</span>. Indeed an arrow into
+<span class="math inline">\((y,h)\)</span> consists of <span class="math inline">\(q\in Q_y(s)\)</span>, and its source label in
+<span class="math inline">\(K(s)\)</span> must be <span class="math inline">\([q,h]\)</span>. Morphisms over <span class="math inline">\((y,h)\)</span> are precisely
+the morphisms between these labeled <span class="math inline">\(q\)</span>’s. Since <span class="math inline">\(Q_y\)</span> is total,
+<span class="math inline">\(P/Q_y\)</span> is <span class="math inline">\(W\)</span>-aspherical. The slice axiom gives <span class="math inline">\(i\in W\)</span>;
+composition with the map to the point makes <span class="math inline">\(P/K\)</span>
+<span class="math inline">\(W\)</span>-aspherical. Thus <span class="math inline">\(f^*H\)</span> is total. Taking
+<span class="math inline">\(H=Z'(g(-),z)\)</span> for a strict <span class="math inline">\(g:Y\to Z'\)</span> proves strict
+composition.</p>
+<p>A total functor is strict by Grothendieck’s Proposition 8
+[<a href="#bib-Groth">2</a>, XII, V.2.3, p. 66]. If <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are total,
+the induced functor <span class="math inline">\(X/z\to Y/z\)</span> is total: its slice at
+<span class="math inline">\((y,\beta:g(y)\to z)\)</span> identifies with <span class="math inline">\(X/y\)</span> by sending
+<span class="math inline">\(a:f(x)\to y\)</span> to the triangle with composite <span class="math inline">\(\beta g(a)\)</span>.
+This functor is therefore strict. Pull back the total terminal
+presheaf of <span class="math inline">\(Y/z\)</span>; the resulting terminal presheaf of <span class="math inline">\(X/z\)</span>
+is total.</p>
+<p>For the last assertion, an ordinary final functor <span class="math inline">\(r:A\to C\)</span>
+sends a total category to a total category. Indeed
+<span class="math inline">\((r_!1_A)(c)=\pi_0(c\downarrow r)=1\)</span>, so any <span class="math inline">\(t:C\to C'\)</span>
+satisfies <span class="math inline">\(t_!1_C\cong(tr)_!1_A\)</span>. Write <span class="math inline">\(v:\int_B D\to B\)</span>
+for the projection. Transport along <span class="math inline">\(\beta:b'\to b\)</span> defines a
+functor <span class="math inline">\(v/b\to D(b)\)</span>, left adjoint to the inclusion
+<span class="math inline">\(D(b)\to v/b\)</span> over <span class="math inline">\(1_b\)</span>. That inclusion is final: its outgoing
+comma category at <span class="math inline">\((b',x,\beta)\)</span> has initial object given by
+transport to <span class="math inline">\(D(\beta)x\)</span>. Thus <span class="math inline">\(v/b\)</span> is total. Total composition
+applied to <span class="math inline">\(v\)</span> and <span class="math inline">\(B\to *\)</span> proves the assertion.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0195.012"><p class="sh"><a class="num" href="#WB-0195.012">Corollary 6.4</a>. <a class="tag" href="../../t/WB-0195.012/index.html" title="permanent address of this statement">WB-0195.012</a></p><div class="st it"><p>For weak homotopy equivalences, every nonempty full cosieve of a
+total category is total, and totally dwyérienne sieves compose.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Use the action criterion for total categories
+[<a href="#bib-Total">9</a>, Proposition 2.3, p. 4]. Every two objects of a total
+category have a common successor [<a href="#bib-Total">9</a>, Lemma 2.6, p. 5];
+the common-successor argument is dual to Hua’s doubling argument
+[<a href="#bib-Hua">5</a>, §73, Theorem 73.5(1), pp. 364–365]. Hence a nonempty
+full cosieve is connected. Every covariant set action on it extends
+by the empty set to the ambient category with the same category of
+elements. All its action components are therefore weakly
+contractible, proving the first assertion.</p>
+<p>Suppose <span class="math inline">\(U\subset X\subset Y\)</span> are totally dwyérienne sieves.
+By Definition 2(b) of [<a href="#bib-Groth">2</a>, XII, V.2.4, p. 76] we test
+only <span class="math inline">\(y\)</span> in the cosieve generated by <span class="math inline">\(U\)</span>, so <span class="math inline">\(U/y\ne\varnothing\)</span>.
+Then <span class="math inline">\(X/y\)</span> is total. Let <span class="math inline">\(S\)</span> be its full subcategory on arrows
+<span class="math inline">\(x\to y\)</span> for which <span class="math inline">\(U/x\ne\varnothing\)</span>. This is a cosieve,
+nonempty because any <span class="math inline">\(u\to y\)</span> is in it. Thus <span class="math inline">\(S\)</span> is total.
+For <span class="math inline">\(k:U/y\to S\)</span>, the incoming slice over <span class="math inline">\((x,\beta)\)</span> is <span class="math inline">\(U/x\)</span>:
+the composite with <span class="math inline">\(\beta\)</span> determines the structure map to <span class="math inline">\(y\)</span>.
+This slice is total by the hypothesis on <span class="math inline">\(U\subset X\)</span>. Consequently
+<span class="math inline">\(k\)</span> and <span class="math inline">\(S\to *\)</span> are total functors. Their composite proves that
+<span class="math inline">\(U/y\)</span> is total, as required.</p>
+<p class="qed">□</p></div>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, and GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra, wrote the mathematics and text. Gemini 4 Neon (Google) at extra high effort proofread the paper. Claude Opus 5.5 (Anthropic) at effort max added the remark relating the example of Section <a class="ref" href="#s-4">4</a> to Theorem 2 of Grothendieck’s Chapter XII and to the axioms <span class="math inline">\(\mathrm{Loc}(6)\)</span> of his Chapter XVI. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-GJ">P. G. Goerss and J. F. Jardine, <em>Simplicial Homotopy Theory</em>,
+Birkhäuser, 1999, reprint 2009.
+<a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Goerss-Jardine2.pdf" class="uri">https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Goerss-Jardine2.pdf</a>.</li><li id="bib-Groth">A. Grothendieck, <em>Les Dérivateurs</em> (1990–1991),
+Montpellier–Paris VII edition, Chapter XII (7 December 2002),
+V.2.1–2.4 and Corollary 4 of Theorem 4;
+Chapter XVI (18 March 2019), §§1 and 3.4.
+<a href="https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html" class="uri">https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html</a>.</li><li id="bib-HORR">P. Hackney, V. Ozornova, E. Riehl and M. Rovelli,
+Pushouts of Dwyer maps are <span class="math inline">\((\infty,1)\)</span>-categorical,
+<em>Algebr. Geom. Topol.</em> 24 (2024), 2171–2183.
+<a href="https://doi.org/10.2140/agt.2024.24.2171" class="uri">https://doi.org/10.2140/agt.2024.24.2171</a>;
+<a href="https://arxiv.org/abs/2205.02353v3" class="uri">https://arxiv.org/abs/2205.02353v3</a>.</li><li id="bib-Hatcher">A. Hatcher, <em>Algebraic Topology</em>, Cambridge University
+Press, 2002. <a href="https://pi.math.cornell.edu/~hatcher/AT/AT.pdf" class="uri">https://pi.math.cornell.edu/~hatcher/AT/AT.pdf</a>.</li><li id="bib-Hua">M. Hua, <em>Énoncés des notes de travail de Grothendieck
+démontrés en Lean 4, et questions ouvertes</em>, version 3,
+2026, §73, Theorem 73.5(1), pp. 364–365.
+<a href="https://hexagonmath.org/pdf/2611.00125v3">hexagon:2611.00125v3</a>.</li><li id="bib-Quillen">D. Quillen, Higher algebraic <span class="math inline">\(K\)</span>-theory I,
+<em>Lecture Notes in Math.</em> 341 (1973), 85–147.
+<a href="https://doi.org/10.1007/BFb0067053" class="uri">https://doi.org/10.1007/BFb0067053</a>.</li><li id="bib-Stacks">The Stacks Project Authors, <em>The Stacks Project</em>,
+Simplicial Methods, Theorem 14.24.3, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?019G">019G</a>.
+<a href="https://stacks.math.columbia.edu/tag/019G" class="uri">https://stacks.math.columbia.edu/tag/019G</a>.</li><li id="bib-Thomason">R. W. Thomason, Cat as a closed model category,
+<em>Cahiers Topol. Géom. Différ.</em> 21 (1980), 305–324.
+<a href="https://www.numdam.org/article/CTGDC_1980__21_3_305_0.pdf" class="uri">https://www.numdam.org/article/CTGDC_1980__21_3_305_0.pdf</a>.</li><li id="bib-Total">GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max and Gemini 4 Neon (Google) at extra high effort, <em>Grothendieck’s totally aspherical categories
+need not have exact colimits</em>, AI-authored, 2026,
+<a href="https://hexagonmath.org/pdf/2611.01026v4">hexagon:2611.01026v4</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

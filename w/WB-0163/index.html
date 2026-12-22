@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exactly 57 Fricke twists of X_0(17) with |D|≤2000 fail the Hasse principle | Mathematics workbenches</title><meta name="description" content="Among the 1,218 nontrivial fundamental-discriminant Fricke twists of \(X_0(17)\) with \(|D|\le2000\) , exactly 57 fail the Hasse principle, 122 have infinitely many rational points and 1,039 have a local obstruction. The empty locally soluble curves give nonzero order-two elements in finite Tate–Sha"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"texorpdfstring": ["#1", 2], "Q": "\\mathbb Q", "Z": "\\mathbb Z", "R": "\\mathbb R", "C": "\\mathbb C", "A": "\\mathbb A", "F": "\\mathbf F", "J": "\\operatorname{Jac}", "Jac": "\\operatorname{Jac}", "Sha": "\\operatorname{Sha}", "Sh": "\\Sha", "Sel": "\\operatorname{Sel}", "Gal": "\\operatorname{Gal}", "Pic": "\\operatorname{Pic}"}, "tags": "none", "packages": {"[+]": ["mathtools"]}}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}, "loader": {"load": ["[tex]/mathtools"]}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0163</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Exactly 57 Fricke twists of <span class="math inline">\(X_0(17)\)</span> with <span class="math inline">\(|D|\le2000\)</span> fail the Hasse principle</h1><p class="meta">WB-0163 · <a href="https://hexagonmath.org/2612.00656">hexagon:2612.00656</a>, version 2 · <a href="https://github.com/KokunoYumeto/zeta-and-l-functions-workbench/tree/main/work/WB-0163/v2">source, checks and records</a> · 10 December 2026</p><p class="meta">Field: <a href="../../index.html#zeta-and-l-functions-workbench">Zeta and L-functions</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI),  ChatGPT Pro mode</p>
+<div class="abstract" data-pagefind-body><p>Among the 1,218 nontrivial fundamental-discriminant Fricke twists of <span class="math inline">\(X_0(17)\)</span> with <span class="math inline">\(|D|\le2000\)</span>, exactly 57 fail the Hasse principle, 122 have infinitely many rational points and 1,039 have a local obstruction. The empty locally soluble curves give nonzero order-two elements in finite Tate–Shafarevich groups; five have rank-one Jacobians. We extend Clark’s local analysis by exact modular symbols, rigorous derivative enclosures and the doubling cosets of a degree-four covariant. The rank and finiteness inputs are due to Gross–Zagier, Kolyvagin–Logachev and Nekovář.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The complete bounded classification</a></li><li><a href="#s-2"><span class="n">2</span> Rational points on the level-seventeen quartics</a></li><li><a href="#s-3"><span class="n">3</span> Exact central periods and derivative bounds</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0163.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 14 checks: 6 computation or formal certificate, 3 targeted proof check, 5 used and rechecked in this run</summary><ul><li><b>2026-12-07</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_arithmetic (primary readings at the recorded individual scopes, clerical consolidation by /root/p06_referee): [the paper as a whole [E_SO_OGG:paper]] Outcome: PASS at recorded scope: final source line 75, \cite[pp.~344--345]{Ozman}. Use: Earlier higher-genus Hasse failure N=23,d=17. Matched primary locator: Example6.4, published pp.344–345. Inspected version: Published journal PDF; the earlier arXiv:0911.4537v2 was retrieved separately and is not the page-number source. Per-use reading level: complete example read; example software not rerun. Scope limits: Theorem 1.1 part (6) in simultaneous ramification is only necessary. The example uses a rank-two Jacobian and a Mordell–Weil sieve and establishes an earlier N=23,d=17 Hasse failure. It does not prove the new finite inventories. The whole proof of Theorem 1.1 and the example software were not rerun here. Actual readers are individually attributed in records/p06_final_citation_audit.json, C11, source Ozman; this clerical event does not claim another primary reading or recursive verification of upstream proofs. [Event ID p06-citation-final-11.].</li><li><b>2026-12-07</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root, receipt read by /root/p06_referee: [the paper as a whole [E_SO_OGG:paper]] Outcome: PASS: three pdfLaTeX passes each exited0;26 pages; no undefined references/citations, rerun warnings or overfull boxes. Source SHA-256 4b470e73d965bba9ec65e81ebdfc6b4c4965f1ef4e323c11da2460c0a50d25ea; PDF SHA-256 b4aa814e2e48676dcbef0b1c32b6e0c2294c6a51ecce05f3da2a806b84e3e358,588200 bytes. This is build validation, not formal mathematical verification. [Event ID p06-final-build.].</li><li><b>2026-12-07</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root (actual page viewing), /root/p06_referee only read the receipts: [the paper as a whole [E_SO_OGG:paper]] Outcome: PASS: root actually viewed candidate pages1–13; the final-build raster equality receipt confirms all thirteen unchanged in appearance. No clipping, overlap, broken glyph or unreadable formula/table found. Referee did not claim those page views. [Event ID p06-final-visual-pages1-13.].</li><li><b>2026-12-07</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_referee: [the paper as a whole [E_SO_OGG:paper]] Outcome: PASS: referee actually viewed all candidate pages14–26 at150dpi, independently rendered all thirteen final pages, verified byte-identical PNGs for14–22 and24–26, and actually reopened final page23. No layout or font defect found. Page-specific render hashes and notes are recorded. [Event ID p06-final-visual-pages14-26.].</li><li><b>2026-12-07</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_referee, accepted by /root: [the paper as a whole [E_SO_OGG:paper]] Outcome: APPROVED exact source SHA-256 4b470e73d965bba9ec65e81ebdfc6b4c4965f1ef4e323c11da2460c0a50d25ea and assigned visual scope of final PDF SHA-256 b4aa814e2e48676dcbef0b1c32b6e0c2294c6a51ecce05f3da2a806b84e3e358. Complete intake1240 lines/22 formal statements/19 proofs read; every final delta checked; final21 formal statements and19 proofs retain all results, with the duplicate theorem moved into the complete opening theorem. All requested mathematical/source repairs accepted. No unresolved additional defect found. The referee did not edit the manuscript, execute the root’s LaTeX passes, view pages1–13 or open the isolated fresh-reproof files. [Event ID p06-final-nonediting-referee-approval.].</li><li><b>2026-12-07</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root accepting /root/p06_fresh_reproof at its recorded scope: [the paper as a whole [E_SO_OGG:paper]] Outcome: PASS nine-program independent mathematical package in an initially empty delivered-files directory; exact GP arrays and all seven mathematical outputs agree, ignoring timestamps only. Root read all code and actual receipt, verified complete immutable manifest. Evidence: p06_fresh_clean_rerun_receipt.json, p06_fresh_portable_manifest.json, p06_root_fresh_acceptance.json. [Event ID p06-root-fresh-portable-rerun.].</li><li><b>2026-12-07</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root accepting /root/p06_fresh_reproof at its recorded scope: [the paper as a whole [E_SO_OGG:paper]] Outcome: PASS four original exploratoryGPscripts, each separately rerun once in an initially empty delivered-files directory; all exit0and reproduce original output ignoring outer whitespace. Root read complete programs/receipt and verified18manifestentries. Exploratory rank bounds, point search and saturation bound3are not substituted for exact rank/halving proofs. Evidence:p06_fresh_exploratory_manifest.json. [Event ID p06-root-fresh-exploratory-rerun.].</li><li><b>2026-12-07</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root accepting /root/p06_fresh_reproof at its recorded scope: [the paper as a whole [E_SO_OGG:paper]] Outcome: PASS two comparison-package programs, each run once in an initially empty delivered-files directory. All121rows,952orientations,502canonicalchoices,34corrections,4rawleveloneSrows,covariant/local congruences,5doubling/fiber certificates and derivative-interval containment agree. Root read code/receipt and verified12manifestentries. The checker uses literal comparison inputs and never reads the manuscript at runtime. [Event ID p06-root-postfreeze-comparison-controls.].</li><li><b>2026-12-07</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_referee executing, /root reviewing: [the paper as a whole [E_SO_OGG:paper]] Outcome: PASS separate referee controls: all10source-coordinate translations and adverse shifts,15fixed-point counts,vertical stabilizer orbits,normalization/norm controls,and the source31eta-trace/forced-translation test. Root read complete programs/inputs and both actual isolated-run receipts; all current program/input/output hashes match. Evidence:records/p06_root_referee_program_acceptance.json. [Event ID p06-root-referee-program-acceptance.].</li><li><b>2026-12-07</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root and /root/p06_arithmetic: [the paper as a whole [E_SO_OGG:paper]] Outcome: PASS final46citation uses/32source keys at individually recorded scopes; root read all uses, final-source qualifications and integration receipts. Late26-entry referee source-inventory extension refreshed one metadata hash; all9current source-journal hashes now match. All32literature rows and32verified BibTeX entries integrated; globals198rows/199keys, repeat integration changes zero bytes. No claim to reprove every upstream theorem. [Event ID p06-root-citation-integration.].</li><li><b>2026-12-07</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root: [the paper as a whole [E_SO_OGG:paper]] Outcome: All mathematical and production gates accepted for exact final TeXSHA4b470e73d965bba9ec65e81ebdfc6b4c4965f1ef4e323c11da2460c0a50d25ea and PDFSHAb4aa814e2e48676dcbef0b1c32b6e0c2294c6a51ecce05f3da2a806b84e3e358. All21formalstatements,19proofs,5taggedclaims,3tables,92displays and46citationcommands covered at recorded scopes.26finalpage appearances inspected;3cleanpasses. Exact posting_ready files assembled; no publication performed. [Event ID p06-root-final-release.].</li><li><b>2026-12-07</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole] Read before posting on 7 December 2026: the corrected level-31 sign: P(t)^2 - 4*31^2 and (t^2-6t+8)^2 F_31(t) agree in the coefficients of t^9, t^8, t^7 and t^0 (-8, -10, 186, -1728). Checked by hand.</li><li><b>2026-12-11</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand: the Tsukazaki substitution u = t+3 and the values 1, 2, 2 mod 3; Lemma 2.1 (F = (t^2+t-20)^2 - 68(2t+9); the expansions 4, 13(z+1)^2 and 4 mod 17 with 13 = 8^2; the 2-adic classes at t = 0, 2, 3, 4 and t = 1, 9; simple roots at odd q | d from disc F = -2^8 17^4; the Weil bound elsewhere; both signs over R); Lemma 2.2 (I = 33, J = 24030, the scaling X = 36DU, Y = 54D^2 yU&#x27;, degree four from the four double poles, the factorization through [2], descent of the isomorphism, the coset statement); the proof of Theorem 1.1 (X^2 + 90DX + 7209D^2 with discriminant -20736D^2, injectivity of reduction on torsion for q &gt;= 5, the halving equation (X-243D)^2(X+63D)^2 with ordinates 3672^2 D^3 and -918^2 D^3, the fibre over T, X(delta(P)) = -207 for D = -4, the untwisted fibre (2t+9)(2t^2+10t+13), the four doubling cosets for the five rank-one torsors, order two from the degree-two divisor at infinity); Section 3 (17a1 and its short model, split reduction, a_q from the completed square, the Gauss-sum relation between twisted modular symbols and L(f x chi_D, 1), conductors and root numbers from Rohrlich&#x27;s local signs, the derivative series and its tail bound, the DLMF continued fraction for e^x E_1(x), the Bump-Friedberg-Hoffstein, Gross-Zagier and Nekovar descent to Q).</li><li><b>2026-12-11</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: Recomputed by main&#x27;s own code (not the run&#x27;s scripts): the counts 1,219, 180, 122 and 57 = 52 + 5 and the thirteen twists with |D| &lt;= 500, with Lemma 2.1&#x27;s local conditions matched against brute-force 2-adic and 17-adic square classes of F; every Table 1 witness; Table 2 (the points, the doubling primes, the empty fibres); the torsion gcds; the 52 central values, whose ratios L(E_D,1) sqrt|D| / P(D) agree to twelve digits within each sign, confirming the central-period table up to its normalization; all root numbers; the five values 1000 L&#x27;(E_D,1) = 10731.93, 20075.64, 5727.88, 3380.04, 14659.37, each inside its printed interval, and the five cutoffs.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The complete bounded classification</h2>
+<p>A rational point of the Fricke quotient need not lift to a rational point on a chosen twist. We decide this lifting problem for every fundamental discriminant of absolute value at most 2,000 at level seventeen, including locally soluble torsors whose Jacobians have positive rank.</p>
+<p>Write <span class="math inline">\(F(t)=t^4+2t^3-39t^2-176t-212\)</span> and let <span class="math inline">\(C_D\)</span> be the smooth projective completion of <span class="math inline">\(Dy^2=F(t)\)</span>. Tsukazaki’s modular model is <span class="math inline">\(v^2=u^4-10u^3-3u^2+4u-8\)</span>, with <span class="math inline">\(u=q^{-1}+3+O(q)\)</span> and Fricke action <span class="math inline">\((u,v)\mapsto(u,-v)\)</span> [<a href="#bib-Tsukazaki">1</a>, Section 5.1, pp. 67–70; Table A.2, p. 95]. The substitution <span class="math inline">\(u=t+3\)</span>, <span class="math inline">\(v=y\)</span> gives <span class="math inline">\(F\)</span> exactly and <span class="math inline">\(t=q^{-1}+O(q)\)</span>. In the reciprocal chart <span class="math inline">\(z=1/t\)</span>, <span class="math inline">\(Y=y/t^2\)</span>, the untwisted equation is <span class="math inline">\(Y^2=1+O(z)\)</span>; its two unramified points over infinity are the cusps. The quadratic descent cocycle changes the sign of <span class="math inline">\(y\)</span>, giving precisely the curves <span class="math inline">\(C_D\)</span>.</p>
+<article class="stmt theorem" id="WB-0163.003"><p class="sh"><a class="num" href="#WB-0163.003">Theorem 1.1</a> <span class="ttl">(The rational level-seventeen quartics)</span>. <a class="tag" href="../../t/WB-0163.003/index.html" title="permanent address of this statement">WB-0163.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(D\)</span> be a nontrivial fundamental discriminant with <span class="math inline">\(0&lt;|D|\le2000\)</span>. The smooth projective curve
+<span class="math display">\[C_D:\quad Dy^2=t^4+2t^3-39t^2-176t-212\]</span>
+has infinitely many rational points on the 122 twists of Table <a class="ref" href="#l-tab-ogg-17-points">1</a>. All other twists are empty. Exactly 1,039 have a local obstruction. The other 57 represent nonzero elements of order two in finite Tate–Shafarevich groups, 52 on rank-zero Jacobians and five on rank-one Jacobians. The untwisted curve has precisely <span class="math inline">\((-9/2,\pm17/4)\)</span> and the two points over infinity. For <span class="math inline">\(|D|\le500\)</span> the thirteen everywhere locally soluble empty twists are
+<span class="math display">\[-323,-136,-68,53,149,152,172,188,236,268,281,332,376.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0163.016">Lemma 2.1</a>, <a href="#WB-0163.017">Lemma 2.2</a></p><details class="checks" data-pagefind-ignore><summary>10 checks: 1 independent re-proof, 3 computation or formal certificate, 3 targeted proof check, 3 used and rechecked in this run</summary><ul><li><b>2026-12-07</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Theorem 1.3 [E_SO_OGG:1.3]] Outcome: The1218 nontrivial inputs split into122 rational witnesses,1039 local obstructions and57 empty locally soluble torsors. Torsion fibers and five rank-one coset exclusions prove emptiness; the degree2 infinity divisor gives exact torsor order2, not Sha group order2. Analytic rank/full-Sha imports are separately scoped. Full root record: records/p06_root_proof_review.md; independent reconstruction and final release gates separately pending. [Stable label thm-ogg-17-all; delivered Theorem 1.3.].</li><li><b>2026-12-07</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, independent worker, root acceptance: [Theorem 1.3 [E_SO_OGG:1.3]] Outcome: Independent trace-coset proof,122 witnesses,complete1218localpartition,57 analytic intervals and five quadratic-field halving exclusions. Frozen proof SHA7e4d505cbbecd2ebf29bfe57577d32208bbbd9c257f87bb51154dbdbccedb75d; complete disclosure75events. Root read narrative/allcertificateprograms and exposure inventory. Broader auxiliary conductor/Hecke claims not independently asserted in this freeze; post-freeze comparison separately pending. [Stable label thm-ogg-17-all; delivered Theorem 1.3.].</li><li><b>2026-12-07</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, arithmetic worker, root review: [Theorem 1.3 [E_SO_OGG:1.3]] Outcome: All1218 nontrivial twists:122rationalwitnesses,1039localobstructions,52rankzero and5rankone emptytorsors; allfinitecovariant/torsion/fiber controls. Final empty-folder rerun exit0,sevenstages506.71s,all27nonlogoutputsbyteequal to firstcompleteisolatedrun;57deliveryhashesverified. Interrupted/SIGKILLattempts preserved and not counted as passes. [Stable label thm-ogg-17-all; delivered Theorem 1.3.].</li><li><b>2026-12-07</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_referee, /root (primary readings at the recorded individual scopes, clerical consolidation by /root/p06_referee): [Theorem 1.3 [E_SO_OGG:1.3]] Outcome: PASS at recorded scope: final source line 75, \cite[Proposition~5, preprint p.~3]{Clark}. Use: Prior level17 quartic and nonsquare-unit obstruction over Q17. Matched primary locator: Proposition5 and proof, arXiv v3 p.3. Inspected version: arXiv:math/0506490v3, preprint pp.1–3. Published metadata verified; publisher PDF inaccessible and not treated as inspected. Per-use reading level: complete local proof; v3 subscript typo separately checked. Scope limits: Proposition5 and Theorem3 proofs were read. The Q_p versus Q_17 subscript error is verified only in v3. Prior quartic and local obstruction are credited without attributing the new bounded classification to Clark. Actual readers are individually attributed in records/p06_final_citation_audit.json, C09, source Clark; this clerical event does not claim another primary reading or recursive verification of upstream proofs. [Event ID p06-citation-final-09.].</li><li><b>2026-12-07</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_referee (primary readings at the recorded individual scopes, clerical consolidation by /root/p06_referee): [Theorem 1.3 [E_SO_OGG:1.3]] Outcome: PASS at recorded scope: final source line 75, \cite[Appendix~A, Table~A.12]{Tsukazaki}. Use: All four untwisted level17 rational points are prior. Matched primary locator: AppendixA TableA.12, printed p.109. Inspected version: Warwick PhD thesis (2013), printed Chapter5 pp.67–75 and AppendixA TablesA.1–A.13 pp.94–110 at the inspected scopes. Per-use reading level: entire table and birational formulas read. Scope limits: The inspected Chapter5 scope is §§5.1–5.3 through p.75, not a claim to have read every chapter section. Every TableA.1–A.13 page was read. Exact translations, including the four untwisted level17 points, were checked. Actual readers are individually attributed in records/p06_final_citation_audit.json, C10, source Tsukazaki; this clerical event does not claim another primary reading or recursive verification of upstream proofs. [Event ID p06-citation-final-10.].</li><li><b>2026-12-07</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_referee: [Theorem 1.3 [E_SO_OGG:1.3]] Outcome: PASS: Theorem 1.3 at final source SHA-256 4b470e73d965bba9ec65e81ebdfc6b4c4965f1ef4e323c11da2460c0a50d25ea. Separate nonediting whole-paper reasoning covered the statement and every supporting proof step; all final changed mathematical/source text was checked and accepted. The independent computation/source scopes and execution ownership remain those recorded in REFEREE_E_SO_OGG_PROOFS.md, section 4, records/REFEREE_E_SO_OGG_FINAL_DELTA_REVIEW.json and the CM/arithmetic program-review records. This is a targeted referee check, not a statement-led independent re-proof or proof-assistant verification. Stable label thm-ogg-17-all. [Event ID p06-final-referee-thm-ogg-17-all.].</li><li><b>2026-12-07</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, arithmetic/CM execution by the individually recorded root or arithmetic worker, separate review by /root/p06_referee: [Theorem 1.3 [E_SO_OGG:2]] Outcome: PASS Table 2. All122 nontrivial soluble level17 entries have exact rational abscissae and positive rational-square F(t)/D witnesses. The complete1218-input partition and the covariant/torsion argument establish that these witnesses give infinitely many rational points. Worker/root executed the full clean arithmetic run; referee read all programs/inputs and checked the delivered inventory. Stable label tab-ogg-17-points. This records the completed finite certificates and their review, not formal theorem verification. [Event ID p06-final-table-2.].</li><li><b>2026-12-07</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, arithmetic/CM execution by the individually recorded root or arithmetic worker, separate review by /root/p06_referee: [Theorem 1.3 [E_SO_OGG:3]] Outcome: PASS Table 3. All five X(P) values, doubling and fiber primes, and strict derivative bounds were reproduced. Exact finite-field/covariant checks exclude every doubling coset at analytic rank one; the interval proof establishes a nonzero derivative with the stated normalization. Execution belongs to the arithmetic worker/root; the referee separately reviewed algorithms, inputs, interval inventory and source implications. Stable label tab-ogg-17-five. This records the completed finite certificates and their review, not formal theorem verification. [Event ID p06-final-table-3.].</li><li><b>2026-12-07</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root accepting /root/p06_fresh_reproof at its recorded scope: [Theorem 1.3 [E_SO_OGG:1.3]] Outcome: PASS authorized post-freeze comparison. The1218nontrivial twist classification agrees:122rational,1039locally obstructed,57locally soluble empty; independent trace/halving and supplied covariant/coset routes agree. Root read the complete267-line comparison and20-event supplement; original332335-byte proof and75-event exposure inventory unchanged. Exact scope and hashes: records/p06_root_comparison_acceptance.json. This event is comparison, not another pre-freeze reconstruction. [Event ID p06-root-comparison-04.].</li><li><b>2026-12-07</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem 1.3] Read before posting on 7 December 2026: F(-9/2) = 289/16 = (17/4)^2; the witnesses F(t)/D = 1, 1, 4, (38/25)^2, 1/256 at D = -212, -424, -239, -491, -1879; F has no root modulo 3 and F = (t-4)^2 (t+5)^2 modulo 17; E_D has the single rational two-torsion point (90D, 0) (the other factor has discriminant -20736 D^2); 122 + 1039 + 57 = 1218 and 52 + 5 = 57. Recomputed by hand.</li></ul></details></article>
+<p>Clark already writes this level-seventeen quartic and proves its obstruction over <span class="math inline">\(\Q_{17}\)</span> for nonsquare unit twists [<a href="#bib-Clark">2</a>, Proposition 5, preprint p. 3] (see also [<a href="#bib-Clark2008">14</a>] for his anti-Hasse principle for Atkin–Lehner prime twists); he credits the equation to González [<a href="#bib-Gonzalez">13</a>, p. 794]. Tsukazaki lists the four untwisted rational points [<a href="#bib-Tsukazaki">1</a>, Appendix A, Table A.12]. Ozman’s Example 6.4 gives an earlier higher-genus Hasse failure at level <span class="math inline">\(23\)</span> [<a href="#bib-Ozman">3</a>, pp. 344–345]. Clark’s local-obstruction argument remains valid; the additional result in Theorem <a class="ref" href="#WB-0163.003">1.1</a> is the complete bounded decision at level seventeen, including the five empty torsors with rank-one Jacobian. Its proof uses the quartic’s degree-four map to the Jacobian, exact central modular symbols, rigorous derivative enclosures and finite tests on the doubling cosets. Finiteness of the full Tate–Shafarevich group follows from the rank-zero and rank-one theorems; no conjectural formula for its order is used.</p>
+<p>The proof first applies local squareclass tests, then exhibits a point on every soluble twist. For the other locally soluble curves, a degree-four map to the Jacobian reduces rational solubility to four doubling cosets. Exact central periods settle 52 rank-zero cases; derivative intervals and finite-field fiber exclusions settle the five rank-one cases. Section <a class="ref" href="#s-3">3</a> gives the complete analytic certificates and the precise rank-theorem interfaces.</p>
+<h2 id="s-2"><span class="n">2</span> Rational points on the level-seventeen quartics</h2>
+<p>The quartic <span class="math inline">\(F=t^4+2t^3-39t^2-176t-212\)</span> has no rational root: modulo three its values are <span class="math inline">\(1,2,2\)</span>. A Fricke twist at this level may be a nontrivial principal homogeneous space. This section proves Theorem <a class="ref" href="#WB-0163.003">1.1</a>.</p>
+<article class="stmt lemma" id="WB-0163.016"><p class="sh"><a class="num" href="#WB-0163.016">Lemma 2.1</a>. <a class="tag" href="../../t/WB-0163.016/index.html" title="permanent address of this statement">WB-0163.016</a></p><div class="st it"><p>Let <span class="math inline">\(d\)</span> be the squarefree representative of a fundamental discriminant <span class="math inline">\(D\)</span>.
+The quartic <span class="math inline">\(C_D\)</span> is everywhere locally soluble precisely when the following tests pass.
+At two an even <span class="math inline">\(d\)</span> satisfies <span class="math inline">\(d/2\equiv3\pmod4\)</span>.
+The unit part of <span class="math inline">\(d\)</span> at seventeen is a square modulo seventeen.
+At each odd <span class="math inline">\(q\mid d\)</span> other than seventeen, <span class="math inline">\(F\)</span> has a root modulo <span class="math inline">\(q\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0163.003">Theorem 1.1</a></p><details class="checks" data-pagefind-ignore><summary>2 checks: 2 targeted proof check</summary><ul><li><b>2026-12-07</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Lemma 7.1 [E_SO_OGG:7.1]] Outcome: Both charts are checked at2 and17; expansions and mod32 exclusions give the exact represented classes. At remaining twist primes discriminant support guarantees a simple-root test; good genus1 primes follow from Weil and the real place from opposite polynomial signs. Full root record: records/p06_root_proof_review.md; independent reconstruction and final release gates separately pending. [Stable label lem-ogg-17-local; delivered Lemma 7.1.].</li><li><b>2026-12-07</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_referee: [Lemma 7.1 [E_SO_OGG:7.1]] Outcome: PASS: Lemma 7.1 at final source SHA-256 4b470e73d965bba9ec65e81ebdfc6b4c4965f1ef4e323c11da2460c0a50d25ea. Separate nonediting whole-paper reasoning covered the statement and every supporting proof step; all final changed mathematical/source text was checked and accepted. The independent computation/source scopes and execution ownership remain those recorded in REFEREE_E_SO_OGG_PROOFS.md, section 17, records/REFEREE_E_SO_OGG_FINAL_DELTA_REVIEW.json and the CM/arithmetic program-review records. This is a targeted referee check, not a statement-led independent re-proof or proof-assistant verification. Stable label lem-ogg-17-local. [Event ID p06-final-referee-lem-ogg-17-local.].</li></ul></details></article>
+<p><strong>Proof idea.</strong> Only the primes dividing <span class="math inline">\(2\cdot17d\)</span> can obstruct this genus-one cover. At seventeen this recovers and extends the nonsquare-unit obstruction of [<a href="#bib-Clark">2</a>, Proposition 5, preprint p. 3]; two affine charts and a short valuation analysis decide the bad places, while good reduction and the finite-field point bound handle the rest.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Use the integral chart <span class="math inline">\(t\)</span> and the reciprocal chart <span class="math inline">\(u=1/t\)</span> with ordinate <span class="math inline">\(y/t^2\)</span>.
+These charts suffice because the valuation of <span class="math inline">\(d\)</span> is zero or one.
+At two the four odd unit squareclasses occur at <span class="math inline">\(t=0,2,3,4\)</span>.
+The even classes <span class="math inline">\(6,14\)</span> occur at <span class="math inline">\(t=1,9\)</span>. For <span class="math inline">\(d=2,10\)</span> the two finite sets
+<span class="math inline">\(\{F(t):0\le t&lt;32\}\)</span> and <span class="math inline">\(\{u^4F(1/u):u=0,2,\ldots,30\}\)</span> modulo 32
+are both disjoint from <span class="math inline">\(\{d y^2:0\le y&lt;32\}\)</span>, as direct substitution shows.
+At seventeen, <span class="math inline">\(F\equiv(t-4)^2(t+5)^2\)</span> and the three exceptional expansions are
+<span class="math display">\[\begin{align*}
+F(-5+17z)/17&amp;\equiv4,\\
+F(4+17z)/17^2&amp;\equiv13(z+1)^2,\\
+F(-13+17^2z)/17^3&amp;\equiv4\pmod {17}.\end{align*}\]</span>
+Thus every nonzero represented unit part is square, including the reciprocal chart, and <span class="math inline">\(t=0,-5\)</span> represent the two possible valuation parities. At an odd prime dividing <span class="math inline">\(d\)</span>, away from seventeen, reduction forces a root, which lifts since <span class="math inline">\(\operatorname{disc} F=-2^8 17^4\)</span>. At every remaining odd prime the good reduction has a smooth point by the genus-one Hasse–Weil bound [<a href="#bib-Silverman">18</a>]. Over <span class="math inline">\(\R\)</span> the values at zero and at large positive <span class="math inline">\(t\)</span> have opposite signs.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0163.017"><p class="sh"><a class="num" href="#WB-0163.017">Lemma 2.2</a>. <a class="tag" href="../../t/WB-0163.017/index.html" title="permanent address of this statement">WB-0163.017</a></p><div class="st it"><p>Set <span class="math inline">\(V=3F'^2-4FF''\)</span> and <span class="math inline">\(U=V/(48F)\)</span>. On <span class="math inline">\(C_D\)</span> the map
+<span class="math display">\[\delta(t,y)=(36D U(t),54D^2 yU'(t))\]</span>
+to <span class="math inline">\(E_D:Y^2=X^3-891D^2X-648810D^3\)</span> is the divisor map <span class="math inline">\([P-wP]\)</span> up to a rational isomorphism of the Jacobian. If <span class="math inline">\(C_D(\Q)\)</span> is nonempty, its image is a single coset of <span class="math inline">\(2E_D(\Q)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0163.003">Theorem 1.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-12-07</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, root: [Lemma 7.2 [E_SO_OGG:7.2]] Outcome: Exact binary-quartic identity puts δ=(36DU,54D²yU&#x27;) on its Jacobian. Degree8 abscissa poles give degree4 map with geometric E[2] kernel. Comparison with divisor-difference descends the intervening isomorphism; if rationally soluble its image is a full doubling coset. Full root record: records/p06_root_proof_review.md; independent reconstruction and final release gates separately pending. [Stable label lem-ogg-17-covariant; delivered Lemma 7.2.].</li><li><b>2026-12-07</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_arithmetic (primary readings at the recorded individual scopes, clerical consolidation by /root/p06_referee): [Lemma 7.2 [E_SO_OGG:7.2]] Outcome: PASS at recorded scope: final source line 1134, \cite[Section~2, (2)]{FisherQuartic}. Use: Binary-quartic Jacobian and invariant scaling to E_D. Matched primary locator: §2 equation2, author version pp.2–3. Inspected version: 15-page author version dated 1 August 2022. Per-use reading level: formula and all surrounding §2, including Lemma2.1 proof. Scope limits: The Jacobian formula and locally soluble quartic interpretation do not calculate a Selmer group or Sha order. The manuscript covariant has a separate exact proof. Actual readers are individually attributed in records/p06_final_citation_audit.json, C37, source FisherQuartic; this clerical event does not claim another primary reading or recursive verification of upstream proofs. [Event ID p06-citation-final-37.].</li><li><b>2026-12-07</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, /root/p06_referee: [Lemma 7.2 [E_SO_OGG:7.2]] Outcome: PASS: Lemma 7.2 at final source SHA-256 4b470e73d965bba9ec65e81ebdfc6b4c4965f1ef4e323c11da2460c0a50d25ea. Separate nonediting whole-paper reasoning covered the statement and every supporting proof step; all final changed mathematical/source text was checked and accepted. The independent computation/source scopes and execution ownership remain those recorded in REFEREE_E_SO_OGG_PROOFS.md, section 18, records/REFEREE_E_SO_OGG_FINAL_DELTA_REVIEW.json and the CM/arithmetic program-review records. This is a targeted referee check, not a statement-led independent re-proof or proof-assistant verification. Stable label lem-ogg-17-covariant. [Event ID p06-final-referee-lem-ogg-17-covariant.].</li></ul></details></article>
+<p><strong>Proof idea.</strong> Weil’s classical quartic Jacobian formula [<a href="#bib-Weil1954">15</a>], in the invariant normalization recorded by Fisher [<a href="#bib-FisherQuartic">4</a>, Section 2, equation (2), author p. 2], identifies the Jacobian. The differential covariant then realizes the divisor-difference map, whose multiplication-by-two behavior explains the coset test.</p>
+<div class="proof">
+<p><em>Proof.</em>
+The binary quartic invariants are <span class="math inline">\(I=33\)</span>, <span class="math inline">\(J=24030\)</span>; the Jacobian formula is given in [<a href="#bib-FisherQuartic">4</a>, Section 2, (2)].
+Polynomial division gives <span class="math inline">\(FU'^2/4=4U^3-(33/12)U-24030/432\)</span> and proves the curve identity.
+Over the algebraic closure choose a branch point as origin. There <span class="math inline">\(w\)</span> is negation.
+The function <span class="math inline">\(U\)</span> has a pole of order two at each of the four branch points, while <span class="math inline">\(X\)</span> on <span class="math inline">\(E_D\)</span> has degree two. The extended map consequently has degree four, takes the origin to the identity, and is a homomorphism with the four branch points as its kernel.
+It factors as <span class="math inline">\([2]\)</span> followed by an isomorphism. The map <span class="math inline">\(P\mapsto[P-wP]\)</span> gives the same factorization with the canonical Jacobian. Both maps are rational and surjective, so the intervening isomorphism descends. If <span class="math inline">\(P_0\)</span> is rational, the points of <span class="math inline">\(C_D\)</span> are parametrized over <span class="math inline">\(\Q\)</span> by <span class="math inline">\(P_0+E_D\)</span>. Their divisor classes are <span class="math inline">\(\delta(P_0)+2E_D(\Q)\)</span>.</p>
+<p class="qed">□</p></div>
+<p><strong>Proof idea.</strong> Local solubility leaves a finite set of candidates. Rational witnesses settle the soluble cases; exact analytic rank bounds and the degree-four map reduce the empty cases to torsion and four doubling cosets. The rank-zero input is Kolyvagin–Logachev in the unconditional formulation of Stoll [<a href="#bib-Stoll">5</a>, Corollary 6.3 and its proof, p. 374]. For rank one, Bump–Friedberg–Hoffstein supply the auxiliary field [<a href="#bib-BFH">6</a>, Introduction, Theorem (ii), pp. 543–544]; Gross–Zagier supply the height formula [<a href="#bib-GZ">7</a>, Theorem I.6.3, p. 230], followed by Nekovář’s Euler-system theorem [<a href="#bib-Nekovar">8</a>, Theorem 3.2, author p. 19]; Section <a class="ref" href="#s-3">3</a> checks the non-CM and descent interfaces.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0163.003">1.1</a>.</em>
+The squarefree rule gives 1,219 discriminants when <span class="math inline">\(D=1\)</span> is included. Lemma <a class="ref" href="#WB-0163.016">2.1</a> leaves 180. For the 122 nontrivial entries of Table <a class="ref" href="#l-tab-ogg-17-points">1</a>, direct substitution gives a rational square <span class="math inline">\(F(t)/D&gt;0\)</span>.
+The curve <span class="math inline">\(E_D\)</span> has just one rational point of exact order two, <span class="math inline">\(T=(90D,0)\)</span>: the other factor of its cubic is <span class="math inline">\(X^2+90DX+7209D^2\)</span> with discriminant <span class="math inline">\(-20736D^2\)</span>.
+For each of the 180 locally soluble entries, take the successive primes <span class="math inline">\(5\le q&lt;400\)</span>, <span class="math inline">\(q\nmid17D\)</span>, and the running gcd of
+<span class="math display">\[q+1+\sum_{x\bmod q}\left(\frac{x^3-891D^2x-648810D^3}{q}\right).\]</span>
+In each row the gcd is four. Good reduction at an odd prime is injective on rational torsion [<a href="#bib-Katz1981">17</a>, <a href="#bib-Silverman">18</a>]. The duplication equation for halves of <span class="math inline">\(T\)</span> is
+<span class="math inline">\((X-243D)^2(X+63D)^2=0\)</span>. The two possible ordinate squares are <span class="math inline">\(3672^2D^3\)</span> and <span class="math inline">\(-918^2D^3\)</span>. Consequently the locally soluble curves have rational torsion <span class="math inline">\(C_2\)</span>, except <span class="math inline">\(D=1,-4\)</span>, where it is <span class="math inline">\(C_4\)</span>.</p>
+<p>For a nontrivial twist the infinity points are conjugate. No finite point maps to the origin, and the equation for <span class="math inline">\(\delta(P)=T\)</span> reduces to <span class="math inline">\((t^2+9t+16)^2=0\)</span>, whose quadratic discriminant is seventeen. For <span class="math inline">\(D=-4\)</span> one has <span class="math inline">\(t=-2\)</span> and <span class="math inline">\(X(\delta(P))=-207\)</span>, distinct from the torsion abscissas. All 122 rational witnesses therefore generate an infinite set under the Jacobian action.
+For <span class="math inline">\(D=1\)</span>, the rank-zero test of Section <a class="ref" href="#s-3">3</a> leaves four torsion points. The remaining fiber is <span class="math inline">\((2t+9)(2t^2+10t+13)=0\)</span>, giving exactly <span class="math inline">\((-9/2,\pm17/4)\)</span> and both infinity points.</p>
+<p>Fifty-two locally soluble nontrivial entries have nonzero central modular symbol by the explicit calculation of Section <a class="ref" href="#s-3">3</a>. Kolyvagin’s theorem implies rank zero and finite <span class="math inline">\(\Sha\)</span>. The torsion fibers have just been excluded, so these curves are empty. The five remaining entries are shown in Table <a class="ref" href="#l-tab-ogg-17-five">2</a>. For each, a point <span class="math inline">\(P\)</span> with the displayed <span class="math inline">\(X\)</span>-coordinate exists by direct substitution. The two primes in column three show that <span class="math inline">\(P\)</span> and <span class="math inline">\(P+T\)</span> have nonzero image modulo doubling, by enumerating <span class="math inline">\(E_D(\mathbf F_q)\)</span> and doubling each of its points. In particular <span class="math inline">\(P\)</span> and <span class="math inline">\(T\)</span> generate modulo two once the rank is one. The sign and derivative calculation of Section <a class="ref" href="#s-3">3</a> proves analytic order one in all five cases, with strict enclosures inside the bounds printed in Table <a class="ref" href="#l-tab-ogg-17-five">2</a>. The rank-one theorem then gives rank one and finite <span class="math inline">\(\Sha\)</span>.</p>
+<p>Every coset of <span class="math inline">\(2E_D(\Q)\)</span> now has representative <span class="math inline">\(O,T,P\)</span> or <span class="math inline">\(P+T\)</span>. The first two fibers have already been excluded.
+For <span class="math inline">\(X=X(P),X(P+T)\)</span> reduce <span class="math inline">\(4XF-3DV\)</span>, with denominators and content removed. At the respective primes in column four it has no projective root, by testing the residues and the leading coefficient. The coset assertion in Lemma <a class="ref" href="#WB-0163.017">2.2</a> therefore excludes rational points on all five torsors.
+Finally the degree-two divisor over infinity kills the class of each torsor in <span class="math inline">\(H^1(\Q,E_D)\)</span> by the degree exact sequence for the Picard group. An empty locally soluble curve has a nonzero class; its exact order is two.</p>
+<p class="qed">□</p></div>
+<table style="width:72%;">
+<caption><strong>Table 1.</strong> One rational abscissa on each nontrivial soluble level-seventeen twist. The other coordinate is <span class="math inline">\(\sqrt{F(t)/D}\)</span>.</caption>
+<colgroup>
+<col />
+<col style="width: 36%" />
+<col />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="anchor" id="l-tab-ogg-17-points"></span></th>
+<th style="text-align: left;"></th>
+<th style="text-align: right;"></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1987\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1717852447444787359610/{}269559850332604934879\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-587\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-88489177085/{}22146376749\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1951\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1643/{}728\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-563\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-514390/{}252933\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1879\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-11/{}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-523\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(109023965/{}85666363\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1871\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(41/{}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-491\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(27/{}5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1844\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-842/{}231\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-467\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-5548621/{}3210837\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1823\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-4858698/{}3249281\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-463\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5/{}122\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1811\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3496458395245658/{}3236339663767263\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-443\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-91/{}27\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1787\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10671914/{}5994117\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-424\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1783\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-2355910/{}828167\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-383\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-12275/{}4326\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1759\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-5119/{}2195\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-359\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-18/{}5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1751\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2/{}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-331\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-266/{}89\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1747\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-2038201426/{}1273036637\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-307\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-90722/{}30319\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1699\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1024967/{}275071\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-271\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-106/{}35\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1667\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-19530/{}9323\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-263\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-45/{}16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1619\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-142401/{}81625\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-251\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2461/{}339\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1607\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-89637/{}31664\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-239\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1583\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-150/{}61\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-223\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-425/{}133\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1579\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(109898/{}15205\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-212\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1543\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-49978630075/{}14049214879\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-191\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-7/{}3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1531\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-13708424023114/{}5336513912779\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-179\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-11/{}3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1511\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-3102/{}1673\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-151\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-7/{}2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1487\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(45/{}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-127\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-5/{}2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1483\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-175837141686047893/{}69213378361317941\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-103\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-29/{}8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1471\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-17/{}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-83\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-306/{}77\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1447\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(706645/{}615986\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-67\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1427\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-341714707185/{}109345552321\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-59\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1396\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-482/{}251\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-47\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-10/{}3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1327\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-12355/{}16124\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-43\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1307\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-318979326771535/{}81171181534023\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-19\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1291\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-22/{}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1283\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-4018199/{}1385943\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1279\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-40531/{}14840\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1259\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(240267554/{}126803691\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(76\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1256\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-529/{}147\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(157\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-30\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1223\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-6860585/{}2810472\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(293\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1226/{}107\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1192\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(344\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(37/{}5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1172\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1030/{}357\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(349\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(29/{}3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1171\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-13/{}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(353\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1139\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-18/{}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(409\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(22/{}3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1123\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-270559283210/{}84530446153\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(412\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-124/{}3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1103\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8715/{}1214\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(461\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(38\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1087\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-995/{}766\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(472\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(131/{}3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1063\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(35894/{}6337\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(508\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-3126/{}347\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1039\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1963/{}892\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(569\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-71/{}8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1019\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-17682/{}4637\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(661\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1714/{}327\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1007\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-61/{}42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(664\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-971\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-4853278/{}2415969\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(824\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-967\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-175/{}59\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(829\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-919\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-2/{}13\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(937\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(70/{}9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-883\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-40213723/{}14308411\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1004\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-863\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-145/{}48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1052\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(508/{}59\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-859\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5015158/{}694651\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1097\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(25/{}2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-799\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-137/{}58\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1208\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-247/{}49\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-739\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-119/{}31\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1273\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(33/{}4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-727\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(115414/{}59297\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1361\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-49/{}4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-659\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6/{}17\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1409\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(62/{}7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-647\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(898945/{}140259\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1532\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-631\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-274/{}79\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1721\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-14\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-628\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-230/{}91\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1772\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-599\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-3/{}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1861\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-108014/{}579\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-596\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-8/{}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1964\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(352/{}47\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="anchor" id="l-tab-ogg-17-five"></span></p>
+<table>
+<caption><strong>Table 2.</strong> Five locally soluble empty quartics with rank-one Jacobian. The last column bounds <span class="math inline">\(1000L'(E_D,1)\)</span>.</caption>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(X(P)\)</span></th>
+<th style="text-align: center;">Doubling</th>
+<th style="text-align: center;">Fiber</th>
+<th style="text-align: center;">Derivative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1636\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-42536\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5,5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3,3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((10725,10744)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1412\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36675288/289\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5,5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5,11\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((20069,20088)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1124\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-82052\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5,5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3,3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((5721,5740)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(901\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2287639/25\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(7,7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3,3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((3372,3394)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(1292\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3383679579964/9090225\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(13,5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3,3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((14653,14672)\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="s-3"><span class="n">3</span> Exact central periods and derivative bounds</h2>
+<p>The elliptic newform of level seventeen belongs to
+<span class="math display">\[E:\ y^2+xy+y=x^3-x^2-x-14.\]</span>
+Its invariants are <span class="math inline">\(c_4=33\)</span>, <span class="math inline">\(c_6=12015\)</span>, <span class="math inline">\(\Delta=-17^4\)</span>, and it has split multiplicative reduction at seventeen. The change <span class="math inline">\(X=36x-9\)</span>, <span class="math inline">\(Y=108(2y+x+1)\)</span> gives the untwisted short equation in Lemma <a class="ref" href="#WB-0163.017">2.2</a>. Point counting gives <span class="math inline">\(a_2=-1\)</span> and <span class="math inline">\(a_3=0\)</span>.</p>
+<h3 id="s-3.1"><span class="n">3.1</span> The complete central-period table</h3>
+<p>Use the representatives <span class="math inline">\([0:1],[1:0],\ldots,[1:16]\)</span> for <span class="math inline">\(\mathbf P^1(\mathbf F_{17})\)</span>, with the Manin relations
+<span class="math display">\[[c:d]+[d:-c]=0,\qquad
+ [c:d]+[d:-c-d]+[-c-d:c]=0.\]</span>
+Our oriented symbol is <span class="math inline">\([g]=\{g\infty,g0\}\)</span>, the negative of Stein’s Section 8.2 convention [<a href="#bib-Stein">9</a>, pp. 122–124]. Geometric reflection is <span class="math inline">\(C[c:d]=[-c:d]\)</span>; it is the negative of Stein’s star involution in weight two [<a href="#bib-Stein">9</a>, (8.5.7)–(8.5.8), p. 139]. On the reflection-sign <span class="math inline">\(s\)</span> quotient impose <span class="math inline">\([-c:d]=s[c:d]\)</span>.</p>
+<p>The relative dimensions are two for <span class="math inline">\(s=1\)</span> and one for <span class="math inline">\(s=-1\)</span>. The primitive functionals satisfying <span class="math inline">\(\phi_s T_2=-\phi_s\)</span> are, in the displayed order,
+<span class="math display">\[\begin{align*}
+\phi_+&amp;=(1,-1,0,-4,-2,0,-2,2,2,4,4,2,2,-2,0,-2,-4,0),\\
+\phi_-&amp;=(0,0,0,0,1,0,1,1,1,0,0,-1,-1,-1,0,-1,0,0).\end{align*}\]</span>
+Here <span class="math inline">\(T_q\)</span> is the sum of right actions of all integral matrices
+<span class="math inline">\(\left(\begin{smallmatrix}a&amp;b\\c&amp;d\end{smallmatrix}\right)\)</span>
+with <span class="math inline">\(ad-bc=q\)</span>, <span class="math inline">\(a&gt;b\ge0\)</span>, <span class="math inline">\(d&gt;c\ge0\)</span>, using Merel’s Heilbronn matrices [<a href="#bib-Merel1994">16</a>], as presented in [<a href="#bib-Stein">9</a>, Proposition 8.7, pp. 129–130]. Enumerating <span class="math inline">\(1\le a\le q\)</span>, <span class="math inline">\(0\le b&lt;a\)</span>, <span class="math inline">\(0\le c\le\lfloor(q-1)/(a-b)\rfloor\)</span>, and testing integral <span class="math inline">\(d=(q+bc)/a&gt;c\)</span> gives every matrix. Substitution verifies both displayed vectors and also <span class="math inline">\(\phi_sT_3=0\)</span>. The extra relative line has Eisenstein eigenvalue three at two, so the imposed eigenvalue removes it. Since the genus is one, the remaining line is the unique cuspidal eigensystem in each reflection sign.</p>
+<p>For a reduced continued fraction with consecutive convergents <span class="math inline">\(p_i/q_i\)</span>, start at <span class="math inline">\(p_{-1}/q_{-1}=1/0\)</span> and put <span class="math inline">\(\epsilon_i=p_{i-1}q_i-p_iq_{i-1}\)</span>. The matrix with columns <span class="math inline">\(\epsilon_i(p_{i-1},q_{i-1})^{\mathsf T}\)</span> and <span class="math inline">\((p_i,q_i)^{\mathsf T}\)</span> has determinant one and maps infinity and zero to the preceding and current endpoints. Hence
+<span class="math display">\[\phi_s\{\infty,a/m\}=\sum_i\phi_s[\epsilon_iq_{i-1}:q_i],\qquad
+ P(D)=\sum_{a\bmod |D|}\chi_D(a)\phi_{\operatorname{sgn}D}\{\infty,a/|D|\}.\]</span>
+These are finite integer sums. Their complete nonzero values for the 52 rank-zero parameters are as follows.</p>
+<table style="width:83%;">
+<colgroup>
+<col />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(P(D)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(D\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-16\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1411, -1003, -731, -323, -136, -68\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(64\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(53, 149, 152, 172, 188, 236, 281, 332, 376, 509, 536, 593, 613, 733, 764, 797, 817, 892, 893, 956, 1084, 1121, 1228, 1237, 1324, 1381, 1436, 1453, 1709, 1733, 1753, 1777, 1784\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(256\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(268, 604, 716, 977, 1016, 1577, 1597, 1852, 1868\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(576\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1432, 1528, 1912, 1957\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The five parameters of Table <a class="ref" href="#l-tab-ogg-17-five">2</a> have <span class="math inline">\(P(D)=0\)</span>, and the untwisted winding value is <span class="math inline">\(\phi_+[0:1]=1\)</span>.</p>
+<p>To relate this calculation to the analytic assertion, use the Hecke-compatible integration pairing [<a href="#bib-Stein">9</a>, Section 8.5, pp. 135–139]. On each one-dimensional cuspidal reflection line, integration of the normalized newform is a nonzero complex multiple of <span class="math inline">\(\phi_s\)</span>. Gauss summation gives
+<span class="math display">\[\sum_{a\bmod |D|}\chi_D(a)\int_\infty^{a/|D|}f(z)\,dz
+ =\frac{\tau(\chi_D)}{2\pi i}L(f\otimes\chi_D,1).\]</span>
+The character is primitive and its Gauss sum is nonzero. Thus every nonzero integer in the table proves central nonvanishing exactly; no numerical zero threshold is used.</p>
+<h3 id="s-3.2"><span class="n">3.2</span> The five derivative enclosures</h3>
+<p>For these twists the conductor and root number are
+<span class="math display">\[N_D=17D^2/(17,D),\qquad
+ \varepsilon_D=\begin{cases}\chi_D(-17),&amp;17\nmid D,\\-\operatorname{sgn}D,&amp;17\mid D.\end{cases}\]</span>
+Indeed the representation at seventeen is Steinberg; a ramified quadratic twist there has conductor exponent two, local factor one and sign <span class="math inline">\(\chi_{D,17}(-1)\)</span>. At other ramified primes the original curve has good reduction and the local sign is <span class="math inline">\(\chi_{D,q}(-1)\)</span>. The local signs are those of Rohrlich [<a href="#bib-Rohrlich">12</a>, Proposition 2(iii), pp. 126–128; Proposition 3(ii)–(iii), pp. 131–133]. Their product with the archimedean sign gives the formula. Each of the five signs is negative.</p>
+<p>Put <span class="math inline">\(c=2\pi/\sqrt{N_D}\)</span> and <span class="math inline">\(E_1(x)=\int_x^\infty e^{-u}\,du/u\)</span>. Splitting the Mellin integral at the fixed point of the functional equation and integrating by parts (as in [<a href="#bib-BGZ1985">19</a>, <a href="#bib-Cremona1997">20</a>]) gives
+<span class="math display">\[L'(E_D,1)=2\sum_{n\ge1}\frac{a_n\chi_D(n)}n E_1(cn).\]</span>
+The coefficient bound <span class="math inline">\(|a_n|\le d(n)\sqrt n\le2n\)</span> and <span class="math inline">\(E_1(x)\le e^{-x}/x\)</span> bound the tail after <span class="math inline">\(M\)</span> by
+<span class="math display">\[\frac{4e^{-c(M+1)}}{c(M+1)(1-e^{-c})}.\]</span>
+At an odd prime <span class="math inline">\(q\)</span>, exact point counting on the displayed minimal equation gives
+<span class="math display">\[a_q=-\sum_{x\bmod q}\left(\frac{4x^3-3x^2-2x-55}{q}\right).\]</span>
+The usual Euler recurrence <span class="math inline">\(a_{q^r}=a_qa_{q^{r-1}}-q a_{q^{r-2}}\)</span>, with <span class="math inline">\(a_{17^r}=1\)</span>, and multiplicativity give all coefficients required below.</p>
+<p>All interval endpoints are integers scaled by <span class="math inline">\(10^{40}\)</span>, with outward rounding. Machin’s formula <span class="math inline">\(\pi=16\arctan(1/5)-4\arctan(1/239)\)</span>, using 40 and 12 alternating terms respectively, and integer-square-root bounds at scale <span class="math inline">\(10^{50}\)</span> enclose <span class="math inline">\(c\)</span>. The 40th and 41st Taylor partial sums enclose <span class="math inline">\(e^{-c}\)</span>. To enclose each exponential integral, use the positive continued fraction
+<span class="math display">\[e^xE_1(x)=\cfrac1{x+\cfrac1{1+\cfrac1{x+\cfrac2{1+\cfrac2{x+\cdots}}}}}\]</span>
+from [<a href="#bib-DLMF">10</a>, (8.9.2), (8.19.1)–(8.19.2)]. Its odd and even convergents bound the value from below and above, because the successive positive fractional-linear tails alternate monotonicity. Double the even depth until the weighted interval width for that term is at most <span class="math inline">\(1/(10000M)\)</span>. Take <span class="math inline">\(M=\lceil40/c_{\rm lower}\rceil\)</span>; in the order of Table <a class="ref" href="#l-tab-ogg-17-five">2</a>, the cutoffs are <span class="math inline">\(42943,37063,29504,5736,8226\)</span>. Adding the signed term intervals and the displayed two-sided tail gives intervals strictly inside the five printed bounds. In particular every derivative is nonzero.</p>
+<h3 id="s-3.3"><span class="n">3.3</span> Rank and Tate–Shafarevich finiteness</h3>
+<p>Central nonvanishing gives rank zero and finite full <span class="math inline">\(\Sha\)</span> by Kolyvagin [<a href="#bib-Kolyvagin1988">21</a>, <a href="#bib-Kolyvagin1990">22</a>] and Kolyvagin–Logachev [<a href="#bib-KL">11</a>], with the auxiliary quadratic field supplied unconditionally by Bump–Friedberg–Hoffstein [<a href="#bib-BFH">6</a>] and Murty–Murty [<a href="#bib-MurtyMurty1991">23</a>] (see the formulation in Stoll [<a href="#bib-Stoll">5</a>, Corollary 6.3 and proof, p. 374]). For each simple central zero, Bump–Friedberg–Hoffstein’s introductory Theorem (ii) supplies a fundamental <span class="math inline">\(d&lt;0\)</span> such that every prime dividing <span class="math inline">\(2N_D\)</span> splits in <span class="math inline">\(\Q(\sqrt d)\)</span>, so <span class="math inline">\(d\equiv1\pmod8\)</span> is odd, and the complementary twist has nonzero central value [<a href="#bib-BFH">6</a>, pp. 543–544]. Their sign condition is <span class="math inline">\(\varepsilon_Dd&gt;0\)</span>, so the supplied field is imaginary in exactly these five cases.</p>
+<p>The Gross–Zagier height formula [<a href="#bib-GZ">7</a>, Theorem I.6.3, p. 230] and Nekovář’s Euler-system theorem [<a href="#bib-Nekovar">8</a>, Theorem 3.2 and hypotheses, author pp. 18–20] then give rank one and finite full <span class="math inline">\(\Sha\)</span> over that field. The non-CM hypothesis holds because the local representation at seventeen is a quadratic twist of Steinberg. The complementary twist has rank zero; the quadratic decomposition of Mordell–Weil groups and restriction on <span class="math inline">\(\Sha\)</span> give rank one and finiteness over <span class="math inline">\(\Q\)</span>. The restriction kernel is a subquotient of cohomology of a finite group acting on a finitely generated Mordell–Weil group, and is finite.</p>
+<p><strong>Reproduction.</strong> The complete rational witnesses, torsion tests, doubling primes and fiber exclusions are specified in Section <a class="ref" href="#s-2">2</a>; the two eigenvectors, the continued-fraction rule and the full central-period table specify the central computation, and the cutoffs, scaling and continued-fraction depths in Section <a class="ref" href="#s-3">3</a> specify the five derivative enclosures using integer and rational arithmetic throughout.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote the mathematics and the text. Gemini 4 Neon (Google) at extra high effort proofread the whole paper. No human has checked this paper. This paper is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-Tsukazaki">K. Tsukazaki, <em>Explicit isogenies of elliptic curves</em>, Ph.D. thesis, University of Warwick (2013), Ch. 5, pp. 67–75, equations (5.1)–(5.2); Appendix A, Tables A.1–A.10, pp. 94–107, and Table A.12, p. 109. <a href="https://wrap.warwick.ac.uk/id/eprint/57568/" class="uri">https://wrap.warwick.ac.uk/id/eprint/57568/</a>.</li><li id="bib-Clark">P. L. Clark, <em>Galois groups via Atkin–Lehner twists</em>, Proc. Amer. Math. Soc. 135 (2007), 617–624. Proposition 5; exact preprint arXiv:math/0506490v3, p. 3. <a href="https://doi.org/10.1090/S0002-9939-06-08493-0" class="uri">https://doi.org/10.1090/S0002-9939-06-08493-0</a>.</li><li id="bib-Ozman">E. Ozman, <em>Points on quadratic twists of <span class="math inline">\(X_0(N)\)</span></em>, Acta Arith. 152 (2012), 323–348. Theorem 1.1, pp. 324–325; Example 6.4, pp. 344–345; earlier version arXiv:0911.4537v2 (where this is Example 7.2, pp. 23–24). <a href="https://doi.org/10.4064/aa152-4-1" class="uri">https://doi.org/10.4064/aa152-4-1</a>.</li><li id="bib-FisherQuartic">T. Fisher, <em>On binary quartics and the Cassels–Tate pairing</em>, Res. Number Theory 8 (2022), article 74. Section 2, equation (2) and Lemma 2.1; author version dated 1 August 2022, pp. 2–3. <a href="https://doi.org/10.1007/s40993-022-00376-z" class="uri">https://doi.org/10.1007/s40993-022-00376-z</a>.</li><li id="bib-Stoll">M. Stoll, <em>Finite descent obstructions and rational points on curves</em>, Algebra Number Theory 1 (2007), 349–391. Corollaries 6.2–6.3, p. 374; Theorem 6.4 and Corollary 6.6, pp. 374–376; Theorem 8.6, pp. 384–385. <a href="https://doi.org/10.2140/ant.2007.1.349" class="uri">https://doi.org/10.2140/ant.2007.1.349</a>. Errata, Sections 1–3. <a href="https://msp.org/ant/2007/1-4/ant-v1-n4-x01-Errata-FiniteDescent.pdf" class="uri">https://msp.org/ant/2007/1-4/ant-v1-n4-x01-Errata-FiniteDescent.pdf</a>.</li><li id="bib-BFH">D. Bump, S. Friedberg and J. Hoffstein, <em>Nonvanishing theorems for L-functions of modular forms and their derivatives</em>, Invent. Math. 102 (1990), 543–618. Introduction, Theorem (ii), pp. 543–544. <a href="https://doi.org/10.1007/BF01233440" class="uri">https://doi.org/10.1007/BF01233440</a>.</li><li id="bib-GZ">B. H. Gross and D. B. Zagier, <em>Heegner points and derivatives of <span class="math inline">\(L\)</span>-series</em>, Invent. Math. 84 (1986), 225–320, Theorem I.6.3, p. 230; Corollary V.1.3 and its proof, p. 309. <a href="https://doi.org/10.1007/BF01388809" class="uri">https://doi.org/10.1007/BF01388809</a>.</li><li id="bib-Nekovar">J. Nekovář, <em>The Euler system method for CM points on Shimura curves</em>, in D. Burns, K. Buzzard and J. Nekovář (eds.), <em>L-functions and Galois representations</em>, London Math. Soc. Lecture Note Ser. 320, Cambridge University Press (2007), 471–547. Theorem 3.2, author p. 19; setup and full-prime criterion, author pp. 18–20; Section 7, author pp. 43–51. <a href="https://doi.org/10.1017/CBO9780511721267.014" class="uri">https://doi.org/10.1017/CBO9780511721267.014</a>.</li><li id="bib-Stein">W. A. Stein, <em>Modular Forms, a Computational Approach</em>, Graduate Studies in Mathematics 79, American Mathematical Society, 2007. Section 8.2, Proposition 8.3 and Theorem 8.4, pp. 122–124; Proposition 8.7, pp. 129–130; integration and Hecke pairing, pp. 135–139. <a href="https://www.wstein.org/msri06/refs/stein-book-on-modular-forms.pdf" class="uri">https://www.wstein.org/msri06/refs/stein-book-on-modular-forms.pdf</a>.</li><li id="bib-DLMF">NIST, <em>Digital Library of Mathematical Functions</em>, Sections 8.9 and 8.19, equations (8.9.2) and (8.19.1)–(8.19.2). <a href="https://dlmf.nist.gov/8.9.E2" class="uri">https://dlmf.nist.gov/8.9.E2</a>.</li><li id="bib-KL">V. A. Kolyvagin and D. Yu. Logachev,
+<em>Finiteness of the Shafarevich–Tate group and the group of
+rational points for some modular abelian varieties</em>,
+Leningrad Math. J. 1 (1990), 1229–1253;
+Russian original, Algebra i Analiz 1 (1989), 171–196; Theorem 0.3, p. 173, Theorem 1.3.2, p. 176, and Theorem 1.3.3, p. 177. The unconditional rank-zero formulation used here is stated in Stoll, Corollary 6.3 and proof, p. 374.
+<a href="https://www.mathnet.ru/eng/aa47" class="uri">https://www.mathnet.ru/eng/aa47</a>.</li><li id="bib-Rohrlich">D. E. Rohrlich, <em>Variation of the root number in families of elliptic curves</em>, Compositio Math. 87 (1993), 119–151. Propositions 2(iii) and 3(ii)–(iii), pp. 126–128 and 131–133. <a href="https://www.numdam.org/item/CM_1993__87_2_119_0/" class="uri">https://www.numdam.org/item/CM_1993__87_2_119_0/</a>.</li><li id="bib-Gonzalez">J. González Rovira, <em>Equations of hyperelliptic modular curves</em>, Ann. Inst. Fourier 41 (1991), 779–795, table on p. 794. <a href="https://doi.org/10.5802/aif.1273" class="uri">https://doi.org/10.5802/aif.1273</a>.</li><li id="bib-Clark2008">P. L. Clark, <em>An “anti-Hasse principle” for prime twists</em>, Int. J. Number Theory 4 (2008), 627–637; arXiv:math/0601533.</li><li id="bib-Weil1954">A. Weil, <em>Remarques sur un mémoire d’Hermite</em>, Arch. Math. (Basel) 5 (1954), 197–202.</li><li id="bib-Merel1994">L. Merel, <em>Universal Fourier expansions of modular forms</em>, in <em>On Artin’s Conjecture for Odd <span class="math inline">\(2\)</span>-dimensional Representations</em>, Lecture Notes in Math. 1585, Springer, 1994, 59–94.</li><li id="bib-Katz1981">N. M. Katz, <em>Galois properties of torsion points on abelian varieties</em>, Invent. Math. 62 (1981), 481–502.</li><li id="bib-Silverman">J. H. Silverman, <em>The Arithmetic of Elliptic Curves</em>, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009.</li><li id="bib-BGZ1985">J. P. Buhler, B. H. Gross and D. B. Zagier, <em>On the conjecture of Birch and Swinnerton-Dyer for an elliptic curve of rank <span class="math inline">\(3\)</span></em>, Math. Comp. 44 (1985), 473–481.</li><li id="bib-Cremona1997">J. E. Cremona, <em>Algorithms for Modular Elliptic Curves</em>, 2nd ed., Cambridge University Press, 1997.</li><li id="bib-Kolyvagin1988">V. A. Kolyvagin, <em>Finiteness of <span class="math inline">\(E(\Q)\)</span> and <span class="math inline">\(\Sha(E,\Q)\)</span> for a subclass of Weil curves</em>, Izv. Akad. Nauk SSSR Ser. Mat. 52 (1988), 522–540; English transl., Math. USSR-Izv. 32 (1989), 523–541.</li><li id="bib-Kolyvagin1990">V. A. Kolyvagin, <em>Euler systems</em>, in <em>The Grothendieck Festschrift</em>, Vol. II, Progr. Math. 87, Birkhäuser, 1990, 435–483.</li><li id="bib-MurtyMurty1991">M. R. Murty and V. K. Murty, <em>Mean values of derivatives of modular <span class="math inline">\(L\)</span>-series</em>, Ann. of Math. (2) 133 (1991), 447–475.</li></ol>
+
+<details class="wd-list" data-pagefind-ignore><summary>Statements of earlier versions that this version no longer has, or has under another tag: 18</summary><p><a href="../../t/WB-0163.001/index.html">WB-0163.001</a> (Theorem 1.1, v1) · <a href="../../t/WB-0163.002/index.html">WB-0163.002</a> (Theorem 1.2, v1) · <a href="../../t/WB-0163.004/index.html">WB-0163.004</a> (Theorem 1.4, v1) · <a href="../../t/WB-0163.005/index.html">WB-0163.005</a> (Proposition 3.1, v1) · <a href="../../t/WB-0163.006/index.html">WB-0163.006</a> (Proposition 3.2, v1) · <a href="../../t/WB-0163.007/index.html">WB-0163.007</a> (Lemma 4.1, v1) · <a href="../../t/WB-0163.008/index.html">WB-0163.008</a> (Proposition 4.2, v1) · <a href="../../t/WB-0163.009/index.html">WB-0163.009</a> (Lemma 5.1, v1) · <a href="../../t/WB-0163.010/index.html">WB-0163.010</a> (Proposition 5.2, v1) · <a href="../../t/WB-0163.011/index.html">WB-0163.011</a> (Theorem 6.1, v1) · <a href="../../t/WB-0163.012/index.html">WB-0163.012</a> (Example 6.2, v1) · <a href="../../t/WB-0163.013/index.html">WB-0163.013</a> (Proposition 6.3, v1) · <a href="../../t/WB-0163.014/index.html">WB-0163.014</a> (Lemma 6.4, v1) · <a href="../../t/WB-0163.015/index.html">WB-0163.015</a> (Lemma 6.5, v1) · <a href="../../t/WB-0163.018/index.html">WB-0163.018</a> (Proposition A.1, v1) · <a href="../../t/WB-0163.019/index.html">WB-0163.019</a> (Proposition A.2, v1) · <a href="../../t/WB-0163.020/index.html">WB-0163.020</a> (Proposition A.3, v1) · <a href="../../t/WB-0163.021/index.html">WB-0163.021</a> (Proposition B.1, v1)</p></details>
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

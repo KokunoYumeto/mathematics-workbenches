@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramsey degrees are all one or all infinite for ordered Hrushovski hypergraphs | Mathematics workbenches</title><meta name="description" content="For ordered finite \(k\) -uniform hypergraphs with strictly positive Hrushovski predimension \(a|V|-b|E|\) and strictly closed embeddings, every nonempty object has infinite Ramsey degree when \(b&amp;lt;(k-1)a\) . At and above equality all degrees are one. The same threshold governs exactness of module"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Aut": "\\operatorname{Aut}", "colim": "\\operatorname*{colim}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0198</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Ramsey degrees are all one or all infinite for ordered Hrushovski hypergraphs</h1><p class="meta">WB-0198 · <a href="https://hexagonmath.org/2612.01501">hexagon:2612.01501</a> · <a href="https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench/tree/main/work/WB-0198/v1">source, checks and records</a> · 10 December 2026</p><p class="meta">Field: <a href="../../index.html#number-theory-and-combinatorics-workbench">Number theory and combinatorics</a></p><p class="meta">Cites, among these works: <a href="../WB-0011/index.html">Grothendieck's totally aspherical categories need not have exact colimits</a>; <a href="../WB-0023/index.html">Dyadic exactness for ordered binary vector spaces via Isbell–Mitchell and Hubička–Nešetřil</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra</p>
+<div class="abstract" data-pagefind-body><p>For ordered finite <span class="math inline">\(k\)</span>-uniform hypergraphs with strictly positive
+Hrushovski predimension <span class="math inline">\(a|V|-b|E|\)</span> and strictly closed embeddings,
+every nonempty object has infinite Ramsey degree when <span class="math inline">\(b&lt;(k-1)a\)</span>.
+At and above equality all degrees are one. The same threshold governs
+exactness of module colimits over every nonzero ring, amenability
+and extreme amenability. We extend the orientation argument of Evans,
+Hubička and Nešetřil by a balanced cycle construction that works even
+when the object contains no closed singleton.
+A finite obstruction to exactness gives an explicit first derived
+colimit. For the unordered ternary predimension <span class="math inline">\(2|V|-3|E|\)</span>,
+Frucht’s graph gives such an obstruction over every nonzero ring. In the positive
+range a Ramsey construction handles unbounded components. Isbell and
+Mitchell give the exactness criterion;
+the correspondence of Kechris, Pestov and Todorcevic gives extreme
+amenability. Quillen’s Theorem A enters the proof of total
+asphericity, which holds on both sides. Below the threshold
+all nonempty objects still have infinite degree under a family
+of closure bounds giving oligomorphic limit groups.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The threshold</a></li><li><a href="#s-2"><span class="n">2</span> Closed copies and their Ramsey degrees</a></li><li><a href="#s-3"><span class="n">3</span> Amalgamation and the limit group</a></li><li><a href="#s-4"><span class="n">4</span> Failure of exactness and amenability</a></li><li><a href="#s-5"><span class="n">5</span> The Ramsey range, including equality</a></li><li><a href="#s-6"><span class="n">6</span> Which shadows are sparse?</a></li><li><a href="#s-7"><span class="n">7</span> Oligomorphic examples at every parameter below the threshold</a></li><li><a href="#s-8"><span class="n">8</span> Infinite degree without a closed singleton</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0198.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-11</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand. - Lemma 2.1: submodularity; restriction (U cap A = A cap X); transitivity; the free-amalgam formula; ordered functoriality. - Lemma 2.2: h, c, r with 0 &lt; c &lt;= a, r &gt;= 2, gcd(a,c) = g, c = a =&gt; r &gt;= 3; cT = (a-c)L + g; the floor distribution gives cp - (a-c)s &lt; c + g, hence &lt;= c; full cost g; proper selections &lt;= 0 (all cycle vertices touched: g - c &lt;= 0; runs: c(s-1+p) - as &lt;= 0); strictness for r = 2 ((a-c)L &gt; c) and r &gt;= 3 (one cycle edge, c - 2a &lt; 0). - Theorem 2.3: predimension of a subset = copies - w(J) + a(other internal); closedness of terminal copies; Hall from positivity; out-degree &lt;= a(k-1); the set S reaching the parent pays all slots of edges meeting it, and b|E minus J| &gt;= g + a|U cap S| exceeds its capacity; a+1 connectors per node; reach-graph with B = sum (a(k-1))^i, degeneracy 2B, palette 2B+1 independent of the target. - Lemma 3.1 (the alternating circle, the lost-vertex estimate, ceil(s/3) marked stages) and Theorem 3.2 (generation of G_{B cap C} by the bridge; minimal supports; Fix(G_B) = B; cosieve contraction; (K1)-(K4) of Proposition 3.2 of hexagon:2611.01026v4, read). - Lemma 4.1: all four cases (the n-cycle with d = nh in (a, a+h]; f(s) = as - b C(s,k) concave with f(2) = 2a, e edges, 2a - b &lt; d &lt;= 2a; L = 2a - b for k = 2, b &lt; a/2; the core with petals, r &gt;= 1 since h = a forces c &gt;= 3, d = ac - rh in (a, a+h], n = 3 case). - Theorem 4.2: copies meet in at most one vertex; av &gt; r(an - d) &gt;= anr/2 forces a private vertex; injectivity over any ring; colim D_W = 0; L_1 colim Q_R = R. Proposition 4.3 (layer-cake integration). Proposition 4.4 (h = ceil(a/b), Hall, compactness, closed singletons of an edge since ka - b &gt; a, expectation Np &lt;= h). Corollary 4.5. - Proposition 4.6: the matching is Frucht&#x27;s graph in LCF notation [-5,-2,-4,2,5,-2,2,5,-2,-5,4,2]; delta(W) = 36 - 33 = 3; unions of triples have predimension |boundary S| &gt;= 3; only singletons are closed; rigidity through the eleven triples; 2|Y| &gt; 33s against 18s. - Theorem 5.1: Berge cycles excluded, components are hypertrees with a - r eta &gt; 0; closed sets are unions of components; position sets give canonical closed embeddings and every closed P-copy in a homogeneous Q-copy is canonical; Lemma 4.1 of hexagon:2611.01430v1 (read) and Isbell-Mitchell; KPT for strong classes; b &gt;= ka gives finite orders. Never filtered. - Proposition 6.1 and Remark 6.2: [b - a(k-2)]t &lt; a|B| - be; 3e + t &lt; 2|B| for (3,2,3); the private-vertex construction; the 8 + 28 example against Remark 3.2 of EHN (p. 18, read: &#x27;This graph is k C(n,2)-sparse&#x27;). - Theorem 7.1: amalgams via F(x+y) &lt;= F(x) + y/x; the least closed superset and F(|cl P|) &lt;= a|P| (oligomorphic); the bridge with ceil(s/3) - am above F of the whole size; the atom and the single edge lie in A_F (F(k) &lt;= F(n) &lt;= d &lt;= ka - b in each case of Lemma 4.1); loose trees with a+1 child edges. - Theorem 8.1, followed: the minimal closed part A with every subset of predimension &gt;= d_0, m &gt;= k+1; the harmonic estimate; r &gt;= 3 (N &lt;= p(2m-2), log(2p) &lt; p - 1, the p = 2 exception with a = 1, b = k-2, ratio &lt; 8/3); r = 2 (C = a - jq with (j+1)C &lt;= a; path cost C; trees: u &gt;= C(js - p + 1), je &lt;= u + (j+1)(p-1), N &lt;= m(D+1)^2, log(6/5) + 2 log(D+1) &lt; D for D &gt;= 3). The fragment check, the two-cycle adjustment and the cases D = 1, 2 were followed, not redone. Remark 8.2: F(13) = 1 + H_12 - H_4 = 55991/27720.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The threshold</h2>
+<p>One inequality decides whether <em>every</em> nonempty object has
+Ramsey degree one or <em>each</em> has infinite Ramsey degree.
+It also decides exactness and amenability. Total asphericity
+does not change at this boundary.</p>
+<p>For integers <span class="math inline">\(k\geq2\)</span> and <span class="math inline">\(a,b\geq1\)</span>, let <span class="math inline">\(\mathcal C(k,a,b)\)</span> be a
+skeleton of the following category. An object is a finite nonempty
+linearly ordered simple <span class="math inline">\(k\)</span>-uniform hypergraph <span class="math inline">\(X\)</span> for which
+<span class="math display">\[\delta_X(U)=a|U|-b|E_X(U)|&gt;0\qquad(\varnothing\ne U\subseteq X).\]</span>
+Here <span class="math inline">\(E_X(U)\)</span> consists of the hyperedges contained in <span class="math inline">\(U\)</span>, and
+<span class="math inline">\(\delta_X\)</span> is Hrushovski’s predimension (<a href="#bib-Hrushovski1993">Hrushovski, 1993</a>). An arrow
+<span class="math inline">\(f:X\to Y\)</span> is an increasing induced embedding with
+<span class="math display">\[\delta_Y(U)&gt;\delta_Y(fX)\qquad(fX\subsetneq U\subseteq Y).\]</span>
+This strict condition is the meaning of <em>closed embedding</em> in the
+article. Let <span class="math inline">\(M(k,a,b)\)</span> be its countable homogeneous limit for closed
+embeddings, and equip <span class="math inline">\(G(k,a,b)=\Aut M(k,a,b)\)</span> with the topology of
+pointwise convergence.</p>
+<p>Write <span class="math inline">\(A\leq_\delta B\)</span> if <span class="math inline">\(A\)</span> is an induced subobject and every
+strict enlargement in <span class="math inline">\(B\)</span> has strictly larger predimension than <span class="math inline">\(A\)</span>.
+The empty structure is admitted as an amalgamation base, but is not
+an object of the indexing category. We call an indexing category
+<em>total</em> when it is nonempty and connected and each component of
+the category of elements of every covariant set diagram is weakly
+contractible. For an associative unital ring <span class="math inline">\(R\)</span>, call it
+<em><span class="math inline">\(R\)</span>-exact</em> if colimit of covariant diagrams of left <span class="math inline">\(R\)</span>-modules
+preserves injections. An automorphism group is amenable if every
+continuous action on a nonempty compact Hausdorff space admits an
+invariant probability, and extremely amenable if every such action
+has a fixed point.</p>
+<p>Write <span class="math inline">\(G_B\)</span> for the pointwise stabilizer of <span class="math inline">\(B\)</span> in the relevant
+limit group. The Ramsey degree of <span class="math inline">\(P\)</span> is the least <span class="math inline">\(t\)</span> such that, given any
+<span class="math inline">\(Q\)</span> admitting an embedding from <span class="math inline">\(P\)</span> and any finite palette, some
+finite <span class="math inline">\(Y\)</span> has the following property: every coloring of the embeddings
+<span class="math inline">\(P\to Y\)</span> admits an embedding <span class="math inline">\(Q\to Y\)</span> on whose <span class="math inline">\(P\)</span>-copies at most <span class="math inline">\(t\)</span>
+colors occur. It is infinite if no such <span class="math inline">\(t\)</span> exists. Embeddings here
+are closed. Degree one for all objects is the Ramsey property.</p>
+<article class="stmt theorem" id="WB-0198.001"><p class="sh"><a class="num" href="#WB-0198.001">Theorem 1.1</a> <span class="ttl">(The predimension classification)</span>. <a class="tag" href="../../t/WB-0198.001/index.html" title="permanent address of this statement">WB-0198.001</a></p><div class="st it">
+<p>For every <span class="math inline">\(k\geq2\)</span> and <span class="math inline">\(a,b\geq1\)</span>, the category <span class="math inline">\(\mathcal C(k,a,b)\)</span> is
+total and is not filtered. For every nonzero unital ring <span class="math inline">\(R\)</span>, the
+following are equivalent:</p>
+<ol class="l-dec">
+<li><p><span class="math inline">\(\mathcal C(k,a,b)\)</span> is <span class="math inline">\(R\)</span>-exact;</p></li>
+<li><p><span class="math inline">\(b\geq(k-1)a\)</span>;</p></li>
+<li><p><span class="math inline">\(G(k,a,b)\)</span> is amenable;</p></li>
+<li><p><span class="math inline">\(G(k,a,b)\)</span> is extremely amenable;</p></li>
+<li><p>every object has finite Ramsey degree;</p></li>
+<li><p>the category has the Ramsey property.</p></li>
+</ol>
+<p>If the inequality fails, every nonempty object has infinite
+Ramsey degree, and <span class="math inline">\(G(k,a,b)\)</span> has no co-precompact extremely
+amenable subgroup.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0198.006">Theorem 3.2</a>, <a href="#WB-0198.008">Theorem 4.2</a>, <a href="#WB-0198.004">Theorem 2.3</a>, <a href="#WB-0198.011">Corollary 4.5</a>, <a href="#WB-0198.010">Proposition 4.4</a>, <a href="#WB-0198.013">Theorem 5.1</a></p></article>
+<p><strong>Antecedents and the question.</strong>
+Evans, Hubička and Nešetřil
+(<a href="#bib-EvansHubickaNesetril2019">Evans et al., 2019</a>, Theorem 3.16 and Remarks 3.17(1), pp. 23–24)
+obtain a bounded-outdegree obstruction in a sparse graph class
+with a nonstrict strong-substructure relation. They explicitly
+state infinite degree for a nonedge pair and for a singleton.
+They also indicate extensions of the negative group results
+to more general predimensions under nontriviality assumptions
+(<a href="#bib-EvansHubickaNesetril2019">Evans et al., 2019</a>, Corollary 4.18 and discussion after Remarks 4.19,
+pp. 28–29).
+Here we ask what happens for each individual ordered object,
+with strict closure, arbitrary uniformity and integral vertex
+and edge costs. A nonempty closed object need not contain a
+closed singleton. Even when singleton degrees are known, that
+prevents an immediate reduction to the one-point case.</p>
+<p>The AI-authored paper <a href="#bib-TotalCategories">Totally aspherical categories (2026, Theorems 4.10–4.11,
+p. 15)</a> already treats totality and nonexactness
+for the ordered category at <span class="math inline">\((k,a,b)=(3,2,3)\)</span>. Our threshold for all three parameters
+includes an independent quantitative obstruction and a
+bounded-closure version (Theorems <a class="ref" href="#WB-0198.015">7.1</a>
+and <a class="ref" href="#WB-0198.016">8.1</a>). If the order is forgotten at <span class="math inline">\((3,2,3)\)</span>,
+the permutations of a single edge equalize its three vertex maps
+over the rationals. Proposition <a class="ref" href="#WB-0198.012">4.6</a> uses
+Frucht’s rigid graph to give a different obstruction valid over
+every nonzero ring.
+The sparse shadow assertion of
+<a href="#bib-EvansHubickaNesetril2019">Evans et al. (2019, Remark 3.2, p. 18)</a> requires
+a qualification: the pairs visible in a subset need not come
+from hyperedges contained there. Section <a class="ref" href="#s-6">6</a>
+gives the exact threshold for this use of shadows.</p>
+<p><strong>Methods.</strong>
+Strict closure and free amalgamation (p. <a class="ref" href="#WB-0198.002">3</a>)
+serve the orientation construction (p. <a class="ref" href="#WB-0198.004">4</a>),
+the action comparison (p. <a class="ref" href="#WB-0198.006">6</a>) and the bounded
+closures (pp. <a class="ref" href="#WB-0198.015">12</a> and <a class="ref" href="#WB-0198.016">13</a>). Hall’s matching argument,
+as in <a href="#bib-EvansHubickaNesetril2019">Evans et al. (2019, §3.1)</a>, allocates
+edge costs; we use reachability for degrees and Todor Tsankov’s
+expectation argument for amenability (p. <a class="ref" href="#WB-0198.010">9</a>).
+Isbell and Mitchell supply the positive exactness criterion;
+the negative witness uses private vertices
+(p. <a class="ref" href="#WB-0198.008">8</a>). Above the threshold, freely interleaved
+ordered components allow a direct finite Ramsey argument, and the
+strong-class form of the Kechris, Pestov and Todorcevic
+correspondence applies. For totality we use Quillen’s Theorem A
+via the action criterion of <a href="#bib-TotalCategories">Totally aspherical categories (2026, Proposition 3.2, pp. 7–8)</a>.
+Neither a Ramsey expansion nor exactness is needed for that step.</p>
+<h2 id="s-2"><span class="n">2</span> Closed copies and their Ramsey degrees</h2>
+<p>The closure calculation is the strict form of Hrushovski’s
+predimension calculus (<a href="#bib-Hrushovski1993">Hrushovski, 1993</a>); see <a href="#bib-EvansHubickaNesetril2019">Evans et al. (2019, Lemma 4.8, Definition 4.10, Lemma 4.11 and
+Remarks 4.12, pp. 25–26)</a> for graphs.
+Submodularity controls the induced subsets in an amalgam,
+and ordering the gaps controls functoriality.</p>
+<article class="stmt lemma" id="WB-0198.002"><p class="sh"><a class="num" href="#WB-0198.002">Lemma 2.1</a> <span class="ttl">(Closure and free amalgamation)</span>. <a class="tag" href="../../t/WB-0198.002/index.html" title="permanent address of this statement">WB-0198.002</a></p><div class="st it">
+<p>Restriction and composition preserve closed embeddings, and
+intersections of closed substructures are closed. Free amalgamation
+over a closed substructure preserves positivity and makes both
+factors closed. With the linear orders included, amalgamation
+with one fixed factor is functorial in the other, also over
+the empty base.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0198.005">Lemma 3.1</a>, <a href="#WB-0198.013">Theorem 5.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Counting edges gives submodularity:
+<span class="math display">\[\delta(U)+\delta(V)\geq\delta(U\cup V)+\delta(U\cap V).\]</span>
+If <span class="math inline">\(A\leq_\delta B\)</span> and <span class="math inline">\(A\cap X\subsetneq U\subseteq X\subseteq B\)</span>,
+then
+<span class="math inline">\(\delta(U)-\delta(A\cap X)\geq\delta(U\cup A)-\delta(A)&gt;0\)</span>.
+This proves restriction. If <span class="math inline">\(A\leq_\delta B\leq_\delta C\)</span>
+and <span class="math inline">\(A\subsetneq U\subseteq C\)</span>, either <span class="math inline">\(U\subseteq B\)</span>,
+or restriction of <span class="math inline">\(B\leq_\delta C\)</span> gives
+<span class="math inline">\(\delta(U)&gt;\delta(U\cap B)\geq\delta(A)\)</span>.
+Thus closedness is transitive, and intersection closure follows.</p>
+<p>For <span class="math inline">\(A\leq_\delta B,C\)</span>, their free hypergraph amalgam
+<span class="math inline">\(D=B\cup_A C\)</span> satisfies, for every <span class="math inline">\(U\subseteq D\)</span>,
+<span class="math display">\[\delta_D(U)=\delta_B(U\cap B)+\delta_C(U\cap C)
+                 -\delta_A(U\cap A).\]</span>
+If <span class="math inline">\(U\)</span> meets <span class="math inline">\(C\setminus A\)</span>, the last difference is strictly
+positive by restriction; otherwise <span class="math inline">\(U\subseteq B\)</span>. Positivity
+follows, as does closedness of either factor by applying the
+same equation to a proper extension of that factor.</p>
+<p>In each gap of the ordered base, put new points from the varying
+factor before new points from the fixed factor. This is preserved
+by every increasing embedding over the base. The induced map
+between amalgams is closed because the larger amalgam is also
+the free amalgam of the larger varying factor and the smaller
+amalgam over the smaller varying factor. Tagged disjoint unions
+make composition literal; transport to a skeleton gives the
+claimed functor. For the empty base, the order is concatenation.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0198.003"><p class="sh"><a class="num" href="#WB-0198.003">Lemma 2.2</a> <span class="ttl">(A connector of minimum positive cost)</span>. <a class="tag" href="../../t/WB-0198.003/index.html" title="permanent address of this statement">WB-0198.003</a></p><div class="st it">
+<p>Suppose <span class="math inline">\(b&lt;(k-1)a\)</span>. There is a finite simple <span class="math inline">\(k\)</span>-uniform hypergraph
+with internal vertices and at least three terminals, each terminal
+on just one edge. For a set <span class="math inline">\(J\)</span> of its edges put
+<span class="math display">\[w(J)=b|J|-a\,|\{\text{internal vertices incident to }J\}|.\]</span>
+Writing <span class="math inline">\(g=\gcd(a,b)\)</span>, we have <span class="math inline">\(w(E)=g\)</span> and <span class="math inline">\(w(J)\le0\)</span>
+for every proper <span class="math inline">\(J\subsetneq E\)</span>. Moreover <span class="math inline">\(w(J)&lt;0\)</span> if
+<span class="math inline">\(J\ne\varnothing\)</span> touches at most one terminal.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0198.016">Theorem 8.1</a></p></article>
+<p>The whole connector has to cost something even if every internal
+vertex pays to capacity. A proper part must be affordable internally,
+so that inserting an arbitrary positive structure at each terminal
+will leave every such structure closed. We arrange this by spreading
+the excess cost of one lattice unit evenly around a cycle.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(h=\lceil b/a\rceil-1\)</span>, <span class="math inline">\(c=b-ha\)</span>, <span class="math inline">\(r=k-h\)</span>.
+Reserve <span class="math inline">\(h\)</span> private internal vertices on every edge. We thus work
+with <span class="math inline">\(r\)</span>-edges of residual cost <span class="math inline">\(c\)</span>, where <span class="math inline">\(0&lt;c\le a\)</span>,
+<span class="math inline">\(r\ge2\)</span>, <span class="math inline">\(g=\gcd(a,c)\)</span>, and <span class="math inline">\(c=a\)</span> implies <span class="math inline">\(r\ge3\)</span>.</p>
+<p>Take a cycle of <span class="math inline">\(L\ge3\)</span> internal vertices. Each cycle edge has
+<span class="math inline">\(r-2\)</span> additional terminals. Add <span class="math inline">\(T\)</span> pendant edges, each meeting
+one cycle vertex and carrying <span class="math inline">\(r-1\)</span> terminals. All terminals are
+distinct. Choose <span class="math inline">\(L\)</span> arbitrarily large subject to
+<span class="math display">\[cT=(a-c)L+g.\]</span>
+There are infinitely many such integers since <span class="math inline">\(\gcd(a-c,c)=g\)</span>.
+If <span class="math inline">\(c=a\)</span> then <span class="math inline">\(T=1\)</span>; otherwise <span class="math inline">\(T\)</span> grows with <span class="math inline">\(L\)</span>.
+In either case choose at least three terminals. At vertex <span class="math inline">\(i\)</span>
+place <span class="math inline">\(\lfloor(i+1)T/L\rfloor-\lfloor iT/L\rfloor\)</span> pendants,
+with indices read cyclically. On any interval of <span class="math inline">\(s&lt;L\)</span> vertices
+their number <span class="math inline">\(p\)</span> is less than <span class="math inline">\(sT/L+1\)</span>, so
+<span class="math display">\[cp-(a-c)s&lt;c+sg/L&lt;c+g.\]</span>
+The left side is a multiple of <span class="math inline">\(g\)</span> and hence at most <span class="math inline">\(c\)</span>.</p>
+<p>The full cost is <span class="math inline">\(c(L+T)-aL=g\)</span>. A proper selection touching
+every cycle vertex saves at least <span class="math inline">\(c\)</span> and hence costs at most zero.
+Otherwise split the touched vertices into maximal consecutive runs.
+On a run of length <span class="math inline">\(s\)</span> at most <span class="math inline">\(s-1\)</span> cycle edges and <span class="math inline">\(p\)</span> pendants
+were chosen, giving cost at most <span class="math inline">\(c(s-1+p)-as\le0\)</span>.
+For strictness, if <span class="math inline">\(r=2\)</span> then <span class="math inline">\(c&lt;a\)</span> and at most one pendant
+is used. The selected cycle edges and this possible pendant number
+at most the touched vertices, except for the whole cycle with one
+pendant. Choose <span class="math inline">\(L\)</span> so that <span class="math inline">\((a-c)L&gt;c\)</span> when <span class="math inline">\(c&lt;a\)</span>; this also
+settles that exception. If <span class="math inline">\(r\ge3\)</span>, at most one edge is possible
+and it must be a cycle edge, with two internal cycle vertices.
+Its cost is negative. Restore the private internal vertices on
+each edge to finish.</p>
+<p class="qed">□</p></div>
+<article class="stmt theorem" id="WB-0198.004"><p class="sh"><a class="num" href="#WB-0198.004">Theorem 2.3</a> <span class="ttl">(Infinite degree at every nonempty object)</span>. <a class="tag" href="../../t/WB-0198.004/index.html" title="permanent address of this statement">WB-0198.004</a></p><div class="st it">
+<p>For <span class="math inline">\(b&lt;(k-1)a\)</span> each nonempty <span class="math inline">\(P\)</span> in <span class="math inline">\(\mathcal C(k,a,b)\)</span> has
+infinite small Ramsey degree.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0198.011">Corollary 4.5</a>, <a href="#WB-0198.001">Theorem 1.1</a>, <a href="#WB-0198.015">Theorem 7.1</a>, <a href="#WB-0198.016">Theorem 8.1</a></p></article>
+<p>For propagation of infinite degree along embeddings by repeated
+amalgamation, compare <a href="#bib-Parity">Brenner et al. (2026, Lemma 5.6, p. 20)</a>. Here a closed
+copy need not contain any closed point. We therefore work
+with entire copies as terminals. Charging edge slots rather than
+whole edges makes it possible to force a directed path from some
+child copy to its parent. The bounded forward balls then give one
+finite palette independently of the ambient structure.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Replace each terminal of the connector by a disjoint copy of <span class="math inline">\(P\)</span>,
+using a fixed designated vertex of that copy at the attachment.
+Give the union any order extending the separate orders.
+For any induced subset the predimension is the sum of its
+predimensions inside the copies, minus <span class="math inline">\(w(J)\)</span> for the connector
+edges it contains, plus <span class="math inline">\(a\)</span> for each selected internal vertex
+not incident to <span class="math inline">\(J\)</span>. Every nonempty intersection with a copy
+contributes at least <span class="math inline">\(g\)</span>.
+If all edges occur, all the copies are met,
+so even after subtracting the contribution of one whole copy the
+remainder is positive. For a proper edge set the same follows as
+soon as two copies are met. With at most one copy met, any nonempty
+selection of edges has strictly negative cost; with none of the
+edges, each extra internal vertex gives a strict gain. This proves
+positivity and strict closedness of every terminal copy.</p>
+<p>We use the orientation method of
+<a href="#bib-EvansHubickaNesetril2019">Evans et al. (2019, Theorems 3.8 and 3.16, pp. 20–21, 23)</a>, with one
+slot for each unit of the edge cost. On any finite target distribute <span class="math inline">\(b\)</span> slots of each hyperedge among
+its incident vertices, using at most <span class="math inline">\(a\)</span> slots at each vertex.
+Hall’s condition (<a href="#bib-Hall">Hall, 1935</a>, Theorem 1, p. 27) follows from positivity on the union of any
+family of edges. Draw arcs from a vertex paying a slot to all
+other vertices of that edge. Each vertex has at most <span class="math inline">\(a(k-1)\)</span>
+out-neighbours.</p>
+<p>Designate one terminal as parent. If it pays no connector slot,
+then some other terminal reaches it by a directed path using the
+connector. Suppose to the contrary that no other terminal reaches it. Take the vertices <span class="math inline">\(S\)</span> that can reach the parent
+(including itself) using these edges. Among terminals <span class="math inline">\(S\)</span> contains
+only the parent. All slots of edges meeting <span class="math inline">\(S\)</span> are paid inside
+<span class="math inline">\(S\)</span>, by the direction rule. Let <span class="math inline">\(J\)</span> be the edges disjoint from
+<span class="math inline">\(S\)</span>. This is a proper selection since the parent is incident to
+an edge. Writing <span class="math inline">\(U\)</span> for all internal vertices, we get
+<span class="math display">\[b|E\setminus J|
+ =g+a|U|-b|J|
+ \ge g+a|U\cap S|,\]</span>
+because <span class="math inline">\(w(J)\le0\)</span>. This exceeds the available internal capacity
+and proves the assertion. A simple path so obtained has length
+at most the number <span class="math inline">\(l\)</span> of vertices of the connector.</p>
+<p>For any <span class="math inline">\(t\ge1\)</span> build a rooted tree of copies of <span class="math inline">\(P\)</span> to depth <span class="math inline">\(t\)</span>.
+At each nonleaf attach <span class="math inline">\(a+1\)</span> fresh connectors with terminal copies,
+identifying their parent copies with that vertex of the tree.
+The other copies are its children. All gluings are ordered free
+amalgams over closed copies. In any embedding of this finite object
+one connector at each nonleaf has no slot paid by the designated
+parent vertex. Following a child as above at every step gives
+<span class="math inline">\(t+1\)</span> distinct designated vertices with successive paths directed
+towards the root, of length at most <span class="math inline">\(l\)</span> each.</p>
+<p>In the target link two distinct vertices by an undirected edge if
+one reaches the other in at most <span class="math inline">\(tl\)</span> steps. Each vertex reaches at
+most <span class="math inline">\(B=\sum_{i=0}^{tl}(a(k-1))^i\)</span> vertices. Every induced subgraph
+on <span class="math inline">\(v\)</span> vertices therefore has at most <span class="math inline">\(Bv\)</span> edges, hence admits a
+vertex of degree at most <span class="math inline">\(2B\)</span> if nonempty. Greedy coloring in reverse deletion order gives a proper coloring in <span class="math inline">\(2B+1\)</span> colors. Color a copy
+of <span class="math inline">\(P\)</span> by its designated vertex. The <span class="math inline">\(t+1\)</span> vertices above form a
+clique, so every copy of the tree sees at least <span class="math inline">\(t+1\)</span> colors.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> Amalgamation and the limit group</h2>
+<p>The alternating bridge argument below reduces totality to a
+calculation on finite closed supports. First construct the limit.
+There are countably many isomorphism types. In the strong Fraïssé
+construction (<a href="#bib-EvansHubickaNesetril2019">Evans et al., 2019</a>, Theorem 2.6, p. 8), form a
+chain of finite closed extensions, enumerating every extension request
+over a closed subset of every stage and meeting it later by free
+amalgamation. Every finite subset of the union <span class="math inline">\(M\)</span> belongs to a closed
+stage. Here <span class="math inline">\(B\leq_\delta M\)</span> for finite <span class="math inline">\(B\)</span> means that <span class="math inline">\(B\)</span> is closed
+in every finite superset in <span class="math inline">\(M\)</span>. The chain gives the extension property
+over every such <span class="math inline">\(B\)</span> by restriction and transitivity. Alternately
+extending isomorphisms of closed sets in the two directions, with
+each next point included in a finite closed enlargement, gives
+homogeneity. The family of all finite closed supports, including the
+empty set, is invariant and cofinal. Its nonempty members with
+restrictions of automorphisms as arrows give precisely the closed
+embeddings, up to equivalence: closed images admit extension of their
+isomorphisms by homogeneity.</p>
+<article class="stmt lemma" id="WB-0198.005"><p class="sh"><a class="num" href="#WB-0198.005">Lemma 3.1</a> <span class="ttl">(Ordered alternating bridges)</span>. <a class="tag" href="../../t/WB-0198.005/index.html" title="permanent address of this statement">WB-0198.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(B,C\leq_\delta D\)</span>, put <span class="math inline">\(F=B\cap C\)</span>, and let
+<span class="math inline">\(d_0,d_1:D\to E\)</span> be closed increasing embeddings agreeing on
+<span class="math inline">\(F\)</span>. For all sufficiently large even <span class="math inline">\(s\)</span>, there is a positive
+ordered hypergraph <span class="math inline">\(Z\)</span> containing <span class="math inline">\(E\)</span> as a closed substructure,
+and closed increasing embeddings <span class="math inline">\(a_0,\ldots,a_s:D\to Z\)</span>,
+such that <span class="math inline">\(a_0=d_0\)</span>, <span class="math inline">\(a_s=d_1\)</span> after inclusion of <span class="math inline">\(E\)</span>, and
+successive maps agree alternately on <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0198.002">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0198.006">Theorem 3.2</a>, <a href="#WB-0198.015">Theorem 7.1</a></p></article>
+<p>The ordered bridge of <a href="#bib-TotalCategories">Totally aspherical categories (2026, Lemma 3.3)</a> interpolates
+the two embeddings. The additional point is to make the gain
+from strict closedness on a long chain exceed the possible loss
+when the ends are joined.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Use the ordered set construction of
+<a href="#bib-TotalCategories">Totally aspherical categories (2026, Lemma 3.3, pp. 8–10)</a>. For completeness, its
+pieces are one copy of <span class="math inline">\(E\)</span> and <span class="math inline">\(s-1\)</span> copies of <span class="math inline">\(D\)</span> in a circle, linked
+by identifying successive copies alternately over <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>; use
+<span class="math inline">\(d_0,d_1\)</span> at the two ends. For every sufficiently large even <span class="math inline">\(s\)</span>
+they can be ordered compatibly. A point of <span class="math inline">\(F\)</span> is common to every
+piece; any other point lies in at most three consecutive pieces, with
+a third occurrence possible only through the <span class="math inline">\(E\)</span>-piece. Deleting one
+link boundary gives a chain in which each point occurs on one interval.
+Reclosing identifies at most <span class="math inline">\(m=\max(|B|,|C|)\)</span> pairs, none from <span class="math inline">\(F\)</span>.
+If <span class="math inline">\(D\)</span> is empty the assertion follows at once by taking <span class="math inline">\(Z=E\)</span>.</p>
+<p>Give the circle exactly the edges of its pieces. The argument
+of <a href="#bib-TotalCategories">Totally aspherical categories (2026, Lemma 4.7, pp. 13–14)</a> works for all
+arities: if an edge of one piece has all its vertices in another
+piece, either it lies in <span class="math inline">\(F\)</span>, or its vertices share the short path
+between those pieces. Indeed nonconsecutive pieces sharing a point
+off <span class="math inline">\(F\)</span> must be the two neighbors of <span class="math inline">\(E\)</span>, and all their shared
+vertices then belong to <span class="math inline">\(E\)</span>. Consecutive pieces agree on the
+induced structure of their prescribed overlap. Thus the edge is
+present all along the path and every piece is induced.</p>
+<p>After cutting between two pieces, one obtains a linear free amalgam
+<span class="math inline">\(L\)</span> over the consecutive overlaps: a new piece meets the union of
+its predecessors exactly in its overlap with the immediately preceding
+piece, by the interval property. Every piece is closed there by
+Lemma <a class="ref" href="#WB-0198.002">2.1</a>. For <span class="math inline">\(q:L\to Z\)</span> and
+<span class="math inline">\(\widetilde U=q^{-1}(U)\)</span> there are at most <span class="math inline">\(m\)</span> lost vertices, and
+every edge induced on <span class="math inline">\(U\)</span> is the image of an edge on <span class="math inline">\(\widetilde U\)</span>.
+Consequently
+<span class="math display">\[\delta_Z(U)\ge\delta_L(\widetilde U)-am .\]</span>
+If some piece meets <span class="math inline">\(U\)</span> only on <span class="math inline">\(F\)</span>, cut next to that piece.
+Then <span class="math inline">\(\widetilde U\)</span> projects bijectively, with exactly the same edges,
+so positivity for nonempty <span class="math inline">\(U\)</span> and strict increase over each properly
+contained piece follow from the linear amalgam.</p>
+<p>Otherwise every piece meets <span class="math inline">\(U\)</span> off <span class="math inline">\(F\)</span>. Mark each stage in the
+cut chain where a point off <span class="math inline">\(F\)</span> of <span class="math inline">\(\widetilde U\)</span> first appears.
+Points starting together cover at most three successive stages,
+so at least <span class="math inline">\(\lceil s/3\rceil\)</span> stages are marked. Upon attachment
+the increment of <span class="math inline">\(\delta\)</span> on the induced set is its contribution
+in the new piece minus its contribution in the overlap. Restriction
+of strict closedness makes this nonnegative, and at least one at a
+marked stage by integrality. The initial stage obeys the same rule
+by positivity. Choose the even length so large that
+<span class="math display">\[\delta_Z(U)\geq\lceil s/3\rceil-am&gt;\delta(E)\geq\delta(D).\]</span>
+Thus every piece is closed and all nonempty induced sets are positive.
+The end copies of <span class="math inline">\(D\)</span> are closed as well by transitivity.</p>
+<p class="qed">□</p></div>
+<article class="stmt theorem" id="WB-0198.006"><p class="sh"><a class="num" href="#WB-0198.006">Theorem 3.2</a> <span class="ttl">(Totality for every parameter)</span>. <a class="tag" href="../../t/WB-0198.006/index.html" title="permanent address of this statement">WB-0198.006</a></p><div class="st it">
+<p>For every <span class="math inline">\(k,a,b\)</span> under consideration, <span class="math inline">\(\mathcal C(k,a,b)\)</span>
+is total. In its homogeneous limit,
+<span class="math display">\[\langle G_B,G_C\rangle=G_{B\cap C}\]</span>
+for finite closed <span class="math inline">\(B,C\)</span>, and every open subgroup is the
+pointwise stabilizer of a finite closed subset, possibly empty.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0198.005">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0198.001">Theorem 1.1</a>, <a href="#WB-0198.015">Theorem 7.1</a></p></article>
+<p>The bridge will give generation of stabilizers as abstract groups.
+With this equality, a smallest support identifies each open subgroup,
+and the remaining action hypotheses follow from the functorial
+amalgams.</p>
+<div class="proof">
+<p><em>Proof.</em>
+For <span class="math inline">\(g\in G_{B\cap C}\)</span>, choose a finite closed <span class="math inline">\(D\)</span> containing
+<span class="math inline">\(B\cup C\)</span> and a finite closed <span class="math inline">\(E\)</span> containing <span class="math inline">\(D\cup gD\)</span>.
+Apply Lemma <a class="ref" href="#WB-0198.005">3.1</a> to the identity
+and <span class="math inline">\(g|_D\)</span>. Embed the bridge into the limit over <span class="math inline">\(E\)</span>, and
+extend its copies of <span class="math inline">\(D\)</span> to automorphisms <span class="math inline">\(g_i\)</span>, with
+<span class="math inline">\(g_0=1\)</span>, <span class="math inline">\(g_s=g\)</span>. The elements <span class="math inline">\(g_i^{-1}g_{i+1}\)</span> fix
+alternately <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>, and their product is <span class="math inline">\(g\)</span>. The reverse
+inclusion is immediate, proving the displayed identity.</p>
+<p>For an open <span class="math inline">\(U\)</span>, choose a finite closed <span class="math inline">\(B\)</span> of least size
+with <span class="math inline">\(G_B\leq U\)</span>. For <span class="math inline">\(u\in U\)</span>, both <span class="math inline">\(G_B\)</span> and <span class="math inline">\(G_{uB}\)</span>
+lie in <span class="math inline">\(U\)</span>, so <span class="math inline">\(G_{B\cap uB}\leq U\)</span>. Minimality and
+intersection closure imply <span class="math inline">\(uB=B\)</span>. Its finite order makes
+<span class="math inline">\(u|_B\)</span> the identity. Thus <span class="math inline">\(U=G_B\)</span>; this includes the empty
+support when <span class="math inline">\(U=G\)</span>.</p>
+<p>Free amalgamation gives infinitely many copies over <span class="math inline">\(B\)</span> of
+any finite closed extension containing a point outside <span class="math inline">\(B\)</span>.
+Homogeneity therefore makes every <span class="math inline">\(G_B\)</span>-orbit outside <span class="math inline">\(B\)</span>
+infinite, and <span class="math inline">\(\operatorname{Fix}(G_B)=B\)</span>.
+For any nonempty full cosieve of the undercategory at <span class="math inline">\(P\)</span>,
+fix an object <span class="math inline">\(P\to Z\)</span> in it. The functorial amalgams of the
+variable object with <span class="math inline">\(Z\)</span> stay in the cosieve and receive natural
+arrows from the identity and the constant object <span class="math inline">\(P\to Z\)</span>.
+These transformations contract its nerve; the analogous construction
+over the empty base contracts the entire indexing nerve. The four
+hypotheses (K1)–(K4) of <a href="#bib-TotalCategories">Totally aspherical categories (2026, Proposition 3.2, pp. 7–8)</a>
+are now verified: cofinal invariant supports, exact fixed-point
+sets, the open subgroup assertion, and contraction of nonempty
+cosieves under every object. By that result, which uses Quillen’s
+Theorem A (<a href="#bib-Quillen">Quillen, 1973</a>, §1, pp. 93–96), every component of any category of
+elements is weakly contractible or equivalent in homotopy to the
+indexing nerve. Thus each is weakly contractible.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Failure of exactness and amenability</h2>
+<p>Below the threshold, a sparse finite object with only singleton
+proper closed parts forces a private vertex among any finite family
+of its copies. This detects arbitrary signed coefficients. For
+amenability one can instead count orientations incident to one
+vertex, without a claim about sparsity of the shadow.</p>
+<article class="stmt lemma" id="WB-0198.007"><p class="sh"><a class="num" href="#WB-0198.007">Lemma 4.1</a> <span class="ttl">(Sparse atoms)</span>. <a class="tag" href="../../t/WB-0198.007/index.html" title="permanent address of this statement">WB-0198.007</a></p><div class="st it">
+<p>If <span class="math inline">\(b&lt;(k-1)a\)</span>, there is a positive ordered hypergraph <span class="math inline">\(W\)</span>
+on <span class="math inline">\(n\geq3\)</span> vertices such that, with <span class="math inline">\(d=\delta(W)\)</span>,
+<span class="math display">\[a&lt;d\leq an/2,\qquad
+ \delta(U)\geq d\quad(2\leq|U|&lt;n).\]</span>
+Its only proper nonempty closed subsets are singletons.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0198.015">Theorem 7.1</a></p></article>
+<p>The purpose of the upper bound <span class="math inline">\(d\le an/2\)</span> is to force a private
+vertex in every finite nonempty family of closed copies. Cycles handle
+one graph range, nearly complete vertex sets handle two other
+ranges, and a common core reduces the remaining cost of an edge.
+Four constructions cover the parameter range.</p>
+<div class="proof">
+<p><em>Proof.</em>
+If <span class="math inline">\(k=2\)</span> and <span class="math inline">\(a/2\leq b&lt;a\)</span>, put <span class="math inline">\(h=a-b\)</span> and
+<span class="math inline">\(n=\lfloor a/h\rfloor+1\)</span>, and take the <span class="math inline">\(n\)</span>-cycle. Then
+<span class="math inline">\(d=nh\in(a,a+h]\)</span> and <span class="math inline">\(h\leq a/2\)</span>. Every proper induced
+subgraph on <span class="math inline">\(s\geq2\)</span> vertices is a forest, so its predimension
+is at least <span class="math inline">\(as-b(s-1)=hs+b\geq a+h\geq d\)</span>.</p>
+<p>If <span class="math inline">\(k\geq3\)</span> and <span class="math inline">\(b\leq a\)</span>, set
+<span class="math inline">\(f(s)=as-b\binom{s}{k}\)</span> and choose the least <span class="math inline">\(n\geq4\)</span>
+with <span class="math inline">\(f(n)\leq2a\)</span>. Such an <span class="math inline">\(n\)</span> exists. The consecutive
+differences of <span class="math inline">\(f\)</span> are nonincreasing, <span class="math inline">\(f(2)=2a\)</span> and
+<span class="math inline">\(f(3)\geq2a\)</span>, so <span class="math inline">\(f(s)\geq2a\)</span> for <span class="math inline">\(2\leq s&lt;n\)</span>.
+Choose any <span class="math inline">\(e=\lceil(an-2a)/b\rceil\)</span> distinct <span class="math inline">\(k\)</span>-edges.
+There are enough edges because <span class="math inline">\(f(n)\leq2a\)</span>. Now
+<span class="math inline">\(2a-b&lt;d=an-be\leq2a\)</span>, hence <span class="math inline">\(d&gt;a\)</span>, and every proper
+<span class="math inline">\(s\)</span>-point subset has predimension at least <span class="math inline">\(f(s)\geq d\)</span>.
+Since <span class="math inline">\(n\geq4\)</span>, also <span class="math inline">\(d\leq an/2\)</span>.</p>
+<p>If <span class="math inline">\(k=2\)</span> and <span class="math inline">\(b&lt;a/2\)</span>, use the same construction with
+<span class="math inline">\(L=2a-b\)</span> in place of <span class="math inline">\(2a\)</span>. Here <span class="math inline">\(f(2)=L\)</span> and <span class="math inline">\(f(3)&gt;L\)</span>;
+take the least <span class="math inline">\(n\geq4\)</span> with <span class="math inline">\(f(n)\leq L\)</span> and
+<span class="math inline">\(e=\lceil(an-L)/b\rceil\)</span>. Then
+<span class="math inline">\(a&lt;2a-2b&lt;d\leq L&lt;2a\leq an/2\)</span>, and the same proper-subset
+estimate applies.</p>
+<p>In the remaining case <span class="math inline">\(b&gt;a\)</span>, put
+<span class="math display">\[q=\lceil b/a\rceil-1,\quad h=b-qa,\quad c=k-q,
+ \qquad r=\left\lfloor\frac{(c-1)a-1}{h}\right\rfloor.\]</span>
+One has <span class="math inline">\(q\geq1\)</span>, <span class="math inline">\(0&lt;h\leq a\)</span>, <span class="math inline">\(c\geq2\)</span> and <span class="math inline">\(r\geq1\)</span>.
+Take a core of <span class="math inline">\(c\)</span> vertices and <span class="math inline">\(r\)</span> disjoint petals of <span class="math inline">\(q\)</span>
+vertices, with one edge for the core together with each petal.
+Then <span class="math inline">\(n=c+rq\)</span> and <span class="math inline">\(d=ac-rh\in(a,a+h]\)</span>.
+A subset missing a core point has no edge and, if its size
+is at least two, predimension at least <span class="math inline">\(2a\)</span>. A proper subset
+containing the core has <span class="math inline">\(t&lt;r\)</span> full petals and <span class="math inline">\(s\geq0\)</span>
+other petal vertices, hence predimension <span class="math inline">\(ac-th+as&gt;d\)</span>.
+If <span class="math inline">\(n\geq4\)</span>, then <span class="math inline">\(d\leq2a\leq an/2\)</span>. If <span class="math inline">\(n=3\)</span>,
+necessarily <span class="math inline">\(c=2\)</span>, <span class="math inline">\(q=r=1\)</span>; maximality of <span class="math inline">\(r\)</span> gives
+<span class="math inline">\(2h\geq a\)</span> and <span class="math inline">\(d=2a-h\leq3a/2\)</span>.</p>
+<p>Give each constructed hypergraph any linear order. Every
+proper extension of a singleton has predimension greater
+than <span class="math inline">\(a\)</span>, so singletons are closed. A proper subset with
+at least two points has <span class="math inline">\(W\)</span> as an extension of no greater
+predimension, and is not closed.</p>
+<p class="qed">□</p></div>
+<article class="stmt theorem" id="WB-0198.008"><p class="sh"><a class="num" href="#WB-0198.008">Theorem 4.2</a> <span class="ttl">(Failure of exactness over every nonzero ring)</span>. <a class="tag" href="../../t/WB-0198.008/index.html" title="permanent address of this statement">WB-0198.008</a></p><div class="st it">
+<p>Write <span class="math inline">\(A=\mathcal C(k,a,b)\)</span> and let <span class="math inline">\(V\)</span> be a singleton.
+Suppose <span class="math inline">\(b&lt;(k-1)a\)</span> and let <span class="math inline">\(W\)</span> be as in
+Lemma <a class="ref" href="#WB-0198.007">4.1</a>. For its singleton
+maps <span class="math inline">\(v_1,\ldots,v_n:V\to W\)</span>, and any nonzero unital ring
+<span class="math inline">\(R\)</span>, the natural map
+<span class="math display">\[D_W:R[A(W,-)]\longrightarrow R[A(V,-)]^{n-1},\qquad
+ [g]\longmapsto([gv_i]-[gv_1])_{i=2}^n\]</span>
+is objectwise injective, while its map on colimits is zero.
+Its cokernel <span class="math inline">\(Q_R\)</span> satisfies <span class="math inline">\(L_1\colim_A Q_R\cong R\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0198.001">Theorem 1.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+We use the private-vertex argument of
+<a href="#bib-TotalCategories">Totally aspherical categories (2026, Theorem 4.11)</a> with the preceding atom.
+Two distinct closed copies of <span class="math inline">\(W\)</span> in a target intersect in
+a proper closed subset of either copy, by restriction of
+closedness. Their intersection therefore has at most one
+vertex. Different arrows have different images because
+<span class="math inline">\(W\)</span> is ordered. Their original <span class="math inline">\(k\)</span>-edge sets are disjoint.
+For <span class="math inline">\(r\)</span> distinct copies with union containing <span class="math inline">\(v\)</span> vertices,
+positivity of the induced union gives
+<span class="math display">\[av&gt;br|E(W)|=r(an-d)\geq anr/2.\]</span>
+If every vertex belonged to at least two copies, incidence
+counting would give <span class="math inline">\(nr\geq2v\)</span>, a contradiction. Thus
+one vertex is private to a single copy.</p>
+<p>Apply this to the nonzero support of a vector in <span class="math inline">\(R[A(W,X)]\)</span>.
+At a private vertex, one component of its image under <span class="math inline">\(D_W\)</span>
+has exactly that copy’s coefficient or its negative. This
+is nonzero, proving injectivity without a commutativity
+assumption on <span class="math inline">\(R\)</span>.</p>
+<p>Each free covariant representable is projective and has
+colimit <span class="math inline">\(R\)</span>. On colimits each singleton inclusion induces
+the identity, so <span class="math inline">\(\colim D_W=0:R\to R^{n-1}\)</span>.
+The resulting length-one projective resolution of <span class="math inline">\(Q_R\)</span>
+gives <span class="math inline">\(L_1\colim Q_R=\ker(0)=R\)</span>. In particular no
+affine equalizer of the singleton family can exist.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0198.009"><p class="sh"><a class="num" href="#WB-0198.009">Proposition 4.3</a> <span class="ttl">(A quantitative gap)</span>. <a class="tag" href="../../t/WB-0198.009/index.html" title="permanent address of this statement">WB-0198.009</a></p><div class="st it">
+<p>For the same atom <span class="math inline">\(W\)</span> and any finite probability <span class="math inline">\((t_g)\)</span> on closed
+copies of <span class="math inline">\(W\)</span> in one target, let <span class="math inline">\(\mu_i\)</span> be the image measure
+at vertex <span class="math inline">\(i\)</span>. Then
+<span class="math display">\[\sum_{i=2}^n\|\mu_i-\mu_1\|_1&gt;2(n-d/a-1)\ge n-2 .\]</span></p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(w(v)=\max_{g:\,v\in gW}t_g\)</span>, taking zero for an empty maximum.
+For <span class="math inline">\(s\ge0\)</span> with at least one copy of weight greater than <span class="math inline">\(s\)</span>,
+the union calculation above gives
+<span class="math display">\[\left|\bigcup_{t_g&gt;s}gW\right|&gt;(n-d/a)\,|\{g:t_g&gt;s\}|.\]</span>
+Integrate in <span class="math inline">\(s\)</span>: strictness holds on an interval of positive length,
+so <span class="math inline">\(\sum_v w(v)&gt;n-d/a\)</span>. But <span class="math inline">\(w(v)\le\max_i\mu_i(v)\)</span> is bounded by
+<span class="math inline">\(\mu_1(v)+\sum_{i&gt;1}(\mu_i(v)-\mu_1(v))_+\)</span>. Each difference has mass
+zero. Summing gives the first inequality, and <span class="math inline">\(d\le an/2\)</span> gives the
+second.</p>
+<p class="qed">□</p></div>
+<h3 id="s-4.1"><span class="n">4.1</span> Nonamenability and co-precompact subgroups</h3>
+<article class="stmt proposition" id="WB-0198.010"><p class="sh"><a class="num" href="#WB-0198.010">Proposition 4.4</a> <span class="ttl">(Nonamenability below the threshold)</span>. <a class="tag" href="../../t/WB-0198.010/index.html" title="permanent address of this statement">WB-0198.010</a></p><div class="st it">
+<p>If <span class="math inline">\(b&lt;(k-1)a\)</span>, the homogeneous automorphism group is
+not amenable, both with and without the independent order.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0198.001">Theorem 1.1</a></p></article>
+<p>We assign individual hyperedges, without assuming that the graph of
+pairs lying in hyperedges is sparse. This extends the orientation
+argument of <a href="#bib-EvansHubickaNesetril2019">Evans et al. (2019, §3.1 and Theorem 3.8, pp. 18–21)</a>;
+the expectation argument there is credited to Todor Tsankov.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Set <span class="math inline">\(h=\lceil a/b\rceil\)</span>. Consider the space of assignments
+of each hyperedge to one of its vertices such that no
+vertex receives more than <span class="math inline">\(h\)</span> edges. It is a closed
+subspace of the compact product <span class="math inline">\(\prod_e e\)</span>. It is
+nonempty: for a finite set <span class="math inline">\(J\)</span> of edges with union <span class="math inline">\(U\)</span>,
+positivity gives <span class="math inline">\(|J|&lt;(a/b)|U|\leq h|U|\)</span>. Hall’s theorem (<a href="#bib-Hall">Hall, 1935</a>, Theorem 1)
+matches those edges to <span class="math inline">\(h\)</span> copies of the vertices, and
+compactness passes to all edges. The automorphism action
+is continuous, since each coordinate has open stabilizer.</p>
+<p>The single-edge structure has all its singletons closed,
+because <span class="math inline">\(ka-b&gt;a\)</span>. Fix a closed edge <span class="math inline">\(e\)</span> in the limit.
+Under an invariant probability measure, some event
+that <span class="math inline">\(e\)</span> is assigned to <span class="math inline">\(x\in e\)</span> has probability <span class="math inline">\(p&gt;0\)</span>.
+Free amalgamation of arbitrarily many copies of the
+single edge over <span class="math inline">\(x\)</span>, followed by homogeneity, gives
+infinitely many distinct edges in its <span class="math inline">\(G_x\)</span>-orbit.
+For any <span class="math inline">\(N\)</span> of them, the expected number assigned to
+<span class="math inline">\(x\)</span> is <span class="math inline">\(Np\)</span>, but the defining bound makes it at most
+<span class="math inline">\(h\)</span>. This contradiction proves nonamenability.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0198.011"><p class="sh"><a class="num" href="#WB-0198.011">Corollary 4.5</a>. <a class="tag" href="../../t/WB-0198.011/index.html" title="permanent address of this statement">WB-0198.011</a></p><div class="st it"><p>When <span class="math inline">\(b&lt;(k-1)a\)</span>, the group <span class="math inline">\(G=G(k,a,b)\)</span> has no co-precompact
+extremely amenable subgroup.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0198.004">Theorem 2.3</a>. <b>Used by:</b> <a href="#WB-0198.001">Theorem 1.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+If <span class="math inline">\(H\)</span> were such a subgroup, its orbits on the embeddings of a
+fixed nonempty <span class="math inline">\(P\)</span> into the limit would be finite in number:
+<span class="math inline">\(H\backslash G/G_P\)</span> is finite by co-precompactness and inversion.
+Choose <span class="math inline">\(t\)</span> greater than that number and use the finite witness
+and palette of Theorem <a class="ref" href="#WB-0198.004">2.3</a>. In the compact space of
+all colorings of the copies of <span class="math inline">\(P\)</span>, require every copy of the
+witness to see at least <span class="math inline">\(t\)</span> colors. These are closed conditions,
+finitely satisfiable in one finite closed substructure. They give
+a nonempty compact <span class="math inline">\(G\)</span>-space (the stabilizer of each copy is open).
+An <span class="math inline">\(H\)</span>-fixed point could use no more colors than the number
+of orbits, a contradiction.</p>
+<p class="qed">□</p></div>
+<h3 id="s-4.2"><span class="n">4.2</span> An unordered ternary obstruction</h3>
+<p>Let <span class="math inline">\(\mathcal U\)</span> be the category of finite nonempty simple ternary
+hypergraphs with <span class="math inline">\(\delta(S)=2|S|-3|E(S)|&gt;0\)</span> for every nonempty
+vertex set <span class="math inline">\(S\)</span>, where <span class="math inline">\(E(S)\)</span> consists of the edges contained in <span class="math inline">\(S\)</span>.
+An arrow is an induced embedding with closed image. Here <span class="math inline">\(A\)</span> is closed
+in <span class="math inline">\(T\)</span> if <span class="math inline">\(\delta(B)&gt;\delta(A)\)</span> whenever <span class="math inline">\(A\subsetneq B\subseteq T\)</span>.
+There is no order on the vertices. On a single edge the average of
+its six permutations has rational mass one and identical restrictions
+along the three singleton inclusions. To obtain an obstruction after
+forgetting the order we use a rigid hypergraph.</p>
+<article class="stmt proposition" id="WB-0198.012"><p class="sh"><a class="num" href="#WB-0198.012">Proposition 4.6</a>. <a class="tag" href="../../t/WB-0198.012/index.html" title="permanent address of this statement">WB-0198.012</a></p><div class="st it"><p>There are eighteen singleton maps into one object of <span class="math inline">\(\mathcal U\)</span>
+such that, for every nonzero unital ring <span class="math inline">\(R\)</span>, their difference map
+has a cokernel <span class="math inline">\(Q_R\)</span> with <span class="math inline">\(L_1\operatorname{colim}_{\mathcal U}Q_R
+\cong R\)</span> as left <span class="math inline">\(R\)</span>-modules. In particular these colimits are not exact.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(J\)</span> be the cubic graph of
+<a href="#bib-Frucht1949">Frucht (1949, Figure 1 and Theorem 2.3, p. 368)</a>, whose
+automorphism group is trivial.
+One description is the cycle on <span class="math inline">\(\mathbb Z/12\)</span> with the matching
+<span class="math display">\[\{0,7\},\quad \{1,11\},\quad \{2,10\},\quad
+ \{3,5\},\quad \{4,9\},\quad \{6,8\}.\]</span>
+Every nontrivial edge cut has size at least three. Indeed, a cut
+crossing just two cycle edges bounds a cyclic interval, of length
+at most six after taking its complement if necessary. For lengths
+<span class="math inline">\(1,\ldots,6\)</span>, counting matching pairs with exactly one endpoint
+in each of the twelve intervals gives respective minima
+<span class="math inline">\(1,2,1,2,1,2\)</span>.</p>
+<p>The vertices of <span class="math inline">\(W\)</span> are the eighteen edges of <span class="math inline">\(J\)</span>. Its eleven
+hyperedges are the incident triples at the vertices of <span class="math inline">\(J\)</span> other
+than <span class="math inline">\(0\)</span>. The triples recover these eleven graph vertices. Each
+token of degree two joins its two triples and each token of degree
+one joins its triple to the missing vertex. Thus every automorphism
+of <span class="math inline">\(W\)</span> induces an automorphism of <span class="math inline">\(J\)</span>. Fixing all graph vertices
+also fixes their edges. Hence <span class="math inline">\(W\)</span> is rigid.</p>
+<p>We have <span class="math inline">\(\delta(W)=3\)</span>. For <span class="math inline">\(U\subseteq W\)</span>, let <span class="math inline">\(S\)</span> index the
+triples contained in <span class="math inline">\(U\)</span>. If <span class="math inline">\(S\)</span> is nonempty, their union has
+<span class="math inline">\(3|S|-|E_J(S)|\)</span> tokens and contains exactly these triples. Its
+predimension is <span class="math inline">\(3|S|-2|E_J(S)|=|\partial_J S|\geq3\)</span>, since
+<span class="math inline">\(0\notin S\)</span>. Each remaining token adds two. If <span class="math inline">\(U\)</span> contains no
+triple, its predimension is <span class="math inline">\(2|U|\)</span>. Hence the only proper
+nonempty closed subsets of <span class="math inline">\(W\)</span> are its singletons.</p>
+<p>Closedness restricts to induced substructures, since submodularity gives
+<span class="math inline">\(\delta(C)-\delta(A\cap V)\geq\delta(C\cup A)-\delta(A)&gt;0\)</span> for
+<span class="math inline">\(A\)</span> closed and <span class="math inline">\(A\cap V\subsetneq C\subseteq V\)</span>. Distinct
+embeddings of <span class="math inline">\(W\)</span> in a target therefore have distinct images
+meeting in at most one vertex. A nonempty family of <span class="math inline">\(s\)</span> such
+images contributes <span class="math inline">\(11s\)</span> distinct triples to its union <span class="math inline">\(Y\)</span>.
+Positivity gives <span class="math inline">\(2|Y|&gt;33s\)</span>. If every vertex were shared, counting
+the <span class="math inline">\(18s\)</span> incidences would instead give <span class="math inline">\(2|Y|\leq18s\)</span>.</p>
+<p>Let <span class="math inline">\(P\)</span> be a singleton, enumerate its maps <span class="math inline">\(u_1,\ldots,u_{18}\)</span>
+to <span class="math inline">\(W\)</span>, and write <span class="math inline">\(D_A=R[\mathcal U(A,-)]\)</span>. Apply the
+private-vertex argument of <a href="#bib-TotalCategories">Totally aspherical categories (2026, Theorem 4.11, p. 15)</a>
+to the difference map
+<span class="math display">\[D_W\longrightarrow D_P^{\oplus17},\qquad
+ [g]\longmapsto\bigl([gu_i]-[gu_1]\bigr)_{i=2}^{18}.\]</span>
+For any nonzero vector, the preceding count supplies a vertex in
+just one image in its support. In one component its coefficient is
+that image’s coefficient or its negative. Thus the map is
+objectwise injective. The <span class="math inline">\(D_A\)</span> are projective by evaluation and
+each has colimit <span class="math inline">\(R\)</span>, generated by its identity arrow. Each
+difference becomes zero on colimits, so the resulting projective
+resolution of the cokernel gives the stated first derived colimit.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> The Ramsey range, including equality</h2>
+<p>Components become indivisible at equality. A position set for
+each entire component, rather than a bound on its size, lets
+ordinary Ramsey theory handle their interleavings.</p>
+<article class="stmt theorem" id="WB-0198.013"><p class="sh"><a class="num" href="#WB-0198.013">Theorem 5.1</a> <span class="ttl">(The threshold and its equality case)</span>. <a class="tag" href="../../t/WB-0198.013/index.html" title="permanent address of this statement">WB-0198.013</a></p><div class="st it">
+<p>If <span class="math inline">\(b\geq(k-1)a\)</span>, the category <span class="math inline">\(\mathcal C(k,a,b)\)</span> is
+Ramsey and exact over every ring, and its homogeneous
+automorphism group is extremely amenable. If <span class="math inline">\(b\geq ka\)</span>,
+it is exactly the category of nonempty finite orders
+and increasing injections.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0198.002">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0198.001">Theorem 1.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+As indicated above, we first show that a closed copy must
+contain the entire component of every vertex it contains.
+Assume first <span class="math inline">\((k-1)a\leq b&lt;ka\)</span> and put
+<span class="math inline">\(\eta=b-(k-1)a\geq0\)</span>. A Berge cycle of <span class="math inline">\(t\)</span> edges has
+a union of at most <span class="math inline">\((k-1)t\)</span> vertices and therefore
+predimension at most <span class="math inline">\(-\eta t\leq0\)</span>. Positivity excludes
+such cycles, including a two-edge cycle. The incidence
+graph is consequently a forest. A connected component
+with <span class="math inline">\(r\)</span> edges has <span class="math inline">\(1+(k-1)r\)</span> vertices and predimension
+<span class="math inline">\(a-r\eta&gt;0\)</span>. Conversely, unions of hypertrees satisfying
+these inequalities are positive, since every induced
+component has at most the number of edges of its original
+component.</p>
+<p>A closed subset contains every edge it meets: if it
+contains <span class="math inline">\(j\geq1\)</span> but fewer than <span class="math inline">\(k\)</span> vertices of an edge,
+adjoining the missing vertices changes predimension by
+at most <span class="math inline">\(a(k-j)-b\leq a(1-j)\leq0\)</span>. It must therefore
+contain each component it meets. Conversely a union of
+components is closed, since a proper extension adds a
+nonempty positive subset of other components.</p>
+<p>At equality <span class="math inline">\(\eta=0\)</span> arbitrarily large finite hypertrees are allowed.
+The result also follows from <a href="#bib-EvansHubickaNesetril2021">Evans et al. (2021, Theorem 1.3, p. 4)</a>
+by adding the unary set-valued function taking a vertex to its entire
+component. The substructures are precisely component unions, the
+class with that function is a free-amalgamation class, and the
+powerset convention permits unbounded finite values. Here is a direct
+proof that avoids any bound on the component sizes.</p>
+<p>Given ordered objects <span class="math inline">\(P,Q\)</span> with an embedding <span class="math inline">\(P\to Q\)</span> and a finite
+palette, choose <span class="math inline">\(N\)</span> by the finite Ramsey theorem (<a href="#bib-Ramsey">Ramsey, 1930</a>, Theorem B, pp. 267–269) for
+<span class="math inline">\(|P|\)</span>-sets and homogeneous <span class="math inline">\(|Q|\)</span>-sets. For each ordered component
+type <span class="math inline">\(T\)</span> in <span class="math inline">\(P\)</span> or <span class="math inline">\(Q\)</span>, and each <span class="math inline">\(|T|\)</span>-set of positions <span class="math inline">\(J\)</span> in
+<span class="math inline">\(\{1,\ldots,N\}\)</span>, make one disjoint copy <span class="math inline">\(T_J\)</span> with its vertices
+assigned to <span class="math inline">\(J\)</span> in increasing order. Take the disjoint union of all
+these copies and order by position, breaking ties arbitrarily.
+It is positive, and every copy retains its order. Each <span class="math inline">\(|P|\)</span>-set
+of positions gives a canonical closed embedding of <span class="math inline">\(P\)</span>, by assigning
+the positions in order and taking the indicated copy of each
+component on its assigned positions. Color position sets by these
+embeddings. A homogeneous <span class="math inline">\(|Q|\)</span>-set gives a canonical copy of <span class="math inline">\(Q\)</span>
+the same way. Every closed <span class="math inline">\(P\)</span>-copy therein is the canonical one
+on its positions: each component maps onto an entire component
+and the increasing isomorphism is unique. This gives the Ramsey
+property. When <span class="math inline">\(P\)</span> does not embed in <span class="math inline">\(Q\)</span> the assertion is vacuous
+with target <span class="math inline">\(Q\)</span>.</p>
+<p>The integral Ramsey equalizer lemma
+(<a href="#bib-Binary">Ordered binary spaces, 2026</a>, Lemma 4.1, pp. 6–7) applies since all Hom sets
+are finite. There is a commuting square on every common-source span by free
+amalgamation (Lemma <a class="ref" href="#WB-0198.002">2.1</a>). Thus the criterion of Isbell and Mitchell
+(<a href="#bib-IM">Isbell and Mitchell, 1973</a>), as stated in <a href="#bib-AKR">Adámek et al. (1981, A.3, Theorem [4](iii), pp. 369–370)</a>, gives integral exactness; forgetting
+scalars gives exactness over any unital ring.
+The strong-class Ramsey/extreme-amenability correspondence
+of Kechris, Pestov and Todorcevic, in the form for strong maps
+given by <a href="#bib-EvansHubickaNesetril2019">Evans et al. (2019, Theorem 2.13, p. 13)</a>
+following <a href="#bib-KechrisPestovTodorcevic">Kechris et al. (2005, Theorem 4.8)</a> and
+<a href="#bib-NVT">Nguyen Van Thé (2013, Theorem 1)</a>, applies to
+this rigid class, giving extreme amenability.</p>
+<p>Finally, if <span class="math inline">\(b\geq ka\)</span>, a single edge already has
+nonpositive predimension. Every object is edgeless,
+every subset is closed, and the category is the stated
+finite-order category. The finite Ramsey theorem and
+the same consequences apply.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Conclusion of Theorem <a class="ref" href="#WB-0198.001">1.1</a>.</em>
+Theorem <a class="ref" href="#WB-0198.006">3.2</a> gives totality.
+Below the threshold, Theorems <a class="ref" href="#WB-0198.008">4.2</a>
+and <a class="ref" href="#WB-0198.004">2.3</a>, Corollary <a class="ref" href="#WB-0198.011">4.5</a> and
+Proposition <a class="ref" href="#WB-0198.010">4.4</a>
+give all failures. Above and at the threshold
+Theorem <a class="ref" href="#WB-0198.013">5.1</a> gives all positive assertions,
+since extreme amenability implies amenability. The category is never
+filtered: two different singleton inclusions into an edgeless pair
+are closed, and postcomposition by an embedding never equalizes them.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Which shadows are sparse?</h2>
+<p>The issue is the cost of an edge whose other vertices are outside
+the set being counted. Charge only its cost after subtracting the
+maximum contribution from those external vertices.</p>
+<article class="stmt proposition" id="WB-0198.014"><p class="sh"><a class="num" href="#WB-0198.014">Proposition 6.1</a> <span class="ttl">(The shadow graph)</span>. <a class="tag" href="../../t/WB-0198.014/index.html" title="permanent address of this statement">WB-0198.014</a></p><div class="st it">
+<p>The graph joining two vertices when they lie in a common hyperedge
+has a uniform linear sparsity bound on the class <span class="math inline">\(\mathcal C(k,a,b)\)</span>
+if and only if <span class="math inline">\(b&gt;a(k-2)\)</span>. For <span class="math inline">\(\mathcal C(3,2,3)\)</span> every <em>nonempty</em> finite
+vertex set <span class="math inline">\(B\)</span> spans fewer than <span class="math inline">\(2|B|\)</span> shadow edges.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+The empty set satisfies the nonstrict linear bound. For the strict
+estimates take <span class="math inline">\(B\ne\varnothing\)</span> and write <span class="math inline">\(e=|E(B)|\)</span>. Choose distinct external hyperedges covering
+all shadow pairs not covered by an internal hyperedge; let their
+number be <span class="math inline">\(t\)</span>. Each adds at most <span class="math inline">\(k-2\)</span> vertices. Positivity on
+their union with <span class="math inline">\(B\)</span> gives
+<span class="math display">\[[b-a(k-2)]t&lt;a|B|-be.\]</span>
+If the bracket is positive, both <span class="math inline">\(e\)</span> and <span class="math inline">\(t\)</span> have linear bounds
+in <span class="math inline">\(|B|\)</span>, and at most <span class="math inline">\(\binom{k}{2}(e+t)\)</span> pairs are covered.
+For <span class="math inline">\(k=3,a=2,b=3\)</span>, each external witness contains exactly two
+vertices of <span class="math inline">\(B\)</span> and accounts for one additional pair. Thus
+<span class="math inline">\(3(e+t)&lt;2(|B|+t)\)</span> and <span class="math inline">\(3e+t&lt;2|B|\)</span>.</p>
+<p>Conversely, for each pair in an arbitrarily large set <span class="math inline">\(B\)</span>, add
+<span class="math inline">\(k-2\)</span> private vertices and the hyperedge consisting of the pair
+and those vertices. A subset containing <span class="math inline">\(r\)</span> complete edges has
+predimension at least
+<span class="math display">\[a|U\cap B|+[a(k-2)-b]r.\]</span>
+This is positive when <span class="math inline">\(r&gt;0\)</span> and <span class="math inline">\(b\leq a(k-2)\)</span>; an edgeless
+nonempty subset is positive as well. The induced shadow on <span class="math inline">\(B\)</span>
+is complete, excluding a uniform linear bound.</p>
+<p class="qed">□</p></div>
+<article class="stmt remark" id="remark-6.2"><p class="sh"><a class="num" href="#remark-6.2">Remark 6.2</a> <span class="ttl">(A sparsity assertion for relations)</span>.</p><div class="st">
+<p>The passage from an arbitrary sparse relation to its shadow graph
+in <a href="#bib-EvansHubickaNesetril2019">Evans et al. (2019, Remark 3.2, p. 18)</a> needs an additional
+hypothesis. To see the failure of its stated bound, take eight
+vertices and one new vertex <span class="math inline">\(z_{ij}\)</span> for each of their <span class="math inline">\(28\)</span> pairs.
+Use the ordered relational tuples <span class="math inline">\((i,j,z_{ij})\)</span>, <span class="math inline">\(i&lt;j\)</span>.
+Every induced subset contains at most as many tuples as vertices,
+because each tuple has its own private vertex. Its shadow on the
+original eight vertices nevertheless has <span class="math inline">\(28\)</span> edges, exceeding
+the proposed bound <span class="math inline">\(\binom{3}{2}\cdot8=24\)</span>.
+Proposition <a class="ref" href="#WB-0198.014">6.1</a> proves the needed bound in the
+predimension case directly.</p>
+</div></article>
+<h2 id="s-7"><span class="n">7</span> Oligomorphic examples at every parameter below the threshold</h2>
+<p>Fix <span class="math inline">\(b&lt;(k-1)a\)</span> and an atom <span class="math inline">\(W\)</span> as in Lemma <a class="ref" href="#WB-0198.007">4.1</a>.
+Let <span class="math inline">\(n=|W|\)</span> and <span class="math inline">\(d=\delta(W)\)</span>. In the spirit of
+<a href="#bib-EvansHubickaNesetril2019">Evans et al. (2019, Definition 4.13, Theorem 4.14 and Example 4.15,
+pp. 26–27)</a>, impose a further bound
+on every induced substructure. We only need a discrete growth
+condition. Let <span class="math inline">\(F:\mathbb N_0\to[0,\infty)\)</span> be nondecreasing
+and unbounded, with
+<span class="anchor" id="eq-1"></span><span class="math display">\[F(0)=0,\quad F(1)\le a,\quad F(n)\le d,\qquad
+ F(x+y)\le F(x)+y/x\quad(x\ge1,\ y\ge0).\tag{1}\]</span>
+Let <span class="math inline">\(A_F\)</span> be the full subcategory of <span class="math inline">\(\mathcal C(k,a,b)\)</span> on
+objects satisfying <span class="math inline">\(\delta(U)\ge F(|U|)\)</span> for every subset <span class="math inline">\(U\)</span>.
+In particular strict positivity for nonempty <span class="math inline">\(U\)</span> is still required.</p>
+<article class="stmt theorem" id="WB-0198.015"><p class="sh"><a class="num" href="#WB-0198.015">Theorem 7.1</a>. <a class="tag" href="../../t/WB-0198.015/index.html" title="permanent address of this statement">WB-0198.015</a></p><div class="st it"><p>The class defining <span class="math inline">\(A_F\)</span> has functorial free amalgamation over
+closed bases and its ordered homogeneous limit group is oligomorphic
+and nonamenable. The category is total and fails exactness over
+every nonzero unital ring, with the same witness and marginal gap
+as in Theorem <a class="ref" href="#WB-0198.008">4.2</a> and Proposition <a class="ref" href="#WB-0198.009">4.3</a>.
+Every object having a closed singleton has infinite Ramsey degree.
+If <span class="math inline">\(F(2)&gt;a\)</span> this holds for every object.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0198.005">Lemma 3.1</a>, <a href="#WB-0198.006">Theorem 3.2</a>, <a href="#WB-0198.007">Lemma 4.1</a>, <a href="#WB-0198.004">Theorem 2.3</a>. <b>Used by:</b> <a href="#WB-0198.016">Theorem 8.1</a></p></article>
+<p>A restriction of the class need not preserve totality. The issue
+is whether the cyclic bridges can still be made. The integral
+gain along the bridge grows linearly, whereas <a class="ref" href="#eq-1">(1)</a> forces
+at most logarithmic growth. The finite obstruction needs a
+different check: the restriction has to keep the entire atom.</p>
+<div class="proof">
+<p><em>Proof.</em>
+In a free amalgam over <span class="math inline">\(A\)</span>, each subset is the free amalgam
+of its intersections with the two sides over its intersection
+with <span class="math inline">\(A\)</span>, with closed base by restriction. Thus it is enough
+to check an amalgam <span class="math inline">\(B_1\cup_A B_2\)</span> with both extensions proper
+and <span class="math inline">\(|B_1|\ge|B_2|\)</span>. By the estimate of
+<a href="#bib-EvansHubickaNesetril2019">Evans et al. (2019, Example 4.15)</a>, here in discrete
+form, the gain <span class="math inline">\(\delta(B_2)-\delta(A)\)</span> is at least one and
+<span class="math display">\[\delta(B_1\cup_A B_2)\ge F(|B_1|)+1
+ \ge F(|B_1|+|B_2\setminus A|).\]</span>
+The same gap order gives functoriality. For a finite <span class="math inline">\(P\)</span> in the
+limit take an inclusion-maximal predimension minimizer among the
+extensions of <span class="math inline">\(P\)</span> in a finite closed ambient set. It is closed;
+intersection with any other closed superset of <span class="math inline">\(P\)</span> cannot be
+proper in it, by restriction of strict closedness and minimality
+of the value. Thus this is the least closed superset and is
+independent of the ambient closed stage. In particular
+<span class="math display">\[F(|\operatorname{cl}P|)\le\delta(\operatorname{cl}P)
+          \le\delta(P)\le a|P|.\]</span>
+There are only finitely many possibilities for the resulting
+bounded-size ordered structure with a marked tuple of given length.
+Homogeneity gives oligomorphicity.</p>
+<p>Summing the unit increments in <a class="ref" href="#eq-1">(1)</a> gives
+<span class="math inline">\(F(l)\le F(1)+\sum_{i=1}^{l-1}1/i\)</span> for <span class="math inline">\(l\ge1\)</span>. In the notation
+of Lemma <a class="ref" href="#WB-0198.005">3.1</a> choose the even length large enough that
+<span class="math display">\[\lceil s/3\rceil-am&gt;
+ \max\{\delta(E), F((s-1)|D|+|E|)\}.\]</span>
+When a piece is missed away from the common intersection, the
+subset lifts unchanged into the linear free amalgam, where the
+bound holds. Otherwise the marked stages prove the displayed
+lower bound on predimension, and the argument of <span class="math inline">\(F\)</span> bounds
+the entire size. The bridge is thus in the restricted class.
+The proof of Theorem <a class="ref" href="#WB-0198.006">3.2</a> now applies unchanged,
+including the fixed sets and open stabilizers.</p>
+<p>The singleton bound and <span class="math inline">\(F(n)\le d\)</span> preserve <span class="math inline">\(W\)</span> by the
+proper-subset estimate of Lemma <a class="ref" href="#WB-0198.007">4.1</a>. All free
+representable and probability arguments in Section <a class="ref" href="#s-4">4</a>
+therefore apply. In particular the class contains a single edge
+with closed singletons, so the same expectation argument gives
+nonamenability.</p>
+<p>To see the degree assertion, freely attach <span class="math inline">\(a+1\)</span> child edges at
+each nonleaf of a rooted loose tree of depth <span class="math inline">\(t\)</span>, taking all other
+vertices of each new edge fresh. This is allowed by closedness
+of a singleton in a single edge. At every tree vertex attach a
+copy of the chosen object along its designated closed singleton.
+With the slot assignment of Theorem <a class="ref" href="#WB-0198.004">2.3</a>, some child
+edge has no slot paid by the parent, hence a child paying a slot.
+The resulting directed path towards the root gives <span class="math inline">\(t+1\)</span> colors
+by the same reachability coloring with path bound <span class="math inline">\(t\)</span>.
+If <span class="math inline">\(F(2)&gt;a\)</span>, all proper extensions of a singleton have
+predimension greater than <span class="math inline">\(a\)</span>, as required.</p>
+<p class="qed">□</p></div>
+<p>For each triple below the threshold one can take <span class="math inline">\(F(0)=0\)</span> and
+<span class="math display">\[F(x)=a+\lambda\log x\quad (x\ge1),\qquad
+ 0&lt;\lambda\le\min\{1,(d-a)/\log n\}.\]</span>
+The growth condition follows from <span class="math inline">\(\log(1+y/x)\le y/x\)</span>.
+For <span class="math inline">\((k,a,b)=(2,2,1)\)</span> the atom may be a triangle with <span class="math inline">\(n=d=3\)</span>.
+Another choice is <span class="math inline">\(F(x)=\log(1+5x)\)</span>, since
+<span class="math inline">\(\log6&lt;2&lt;\log11\)</span> and <span class="math inline">\(\log16&lt;3\)</span>. It gives
+<span class="math inline">\(|\operatorname{cl}P|\le(e^{2|P|}-1)/5\)</span>.</p>
+<h2 id="s-8"><span class="n">8</span> Infinite degree without a closed singleton</h2>
+<article class="stmt theorem" id="WB-0198.016"><p class="sh"><a class="num" href="#WB-0198.016">Theorem 8.1</a>. <a class="tag" href="../../t/WB-0198.016/index.html" title="permanent address of this statement">WB-0198.016</a></p><div class="st it"><p>Under <a class="ref" href="#eq-1">(1)</a>, every object of <span class="math inline">\(A_F\)</span> has infinite small
+Ramsey degree.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0198.015">Theorem 7.1</a>, <a href="#WB-0198.004">Theorem 2.3</a>, <a href="#WB-0198.003">Lemma 2.2</a></p></article>
+<p>The issue is a copy whose small predimension does not pay for
+many new vertices. We attach a smallest closed part of it to
+each terminal. In the difficult case the edges between the
+terminals have only two vertices left after the private vertices
+are removed. We subdivide these edges until their effective
+cost is small: then even a short piece of the cycle must touch
+many terminal copies or have a large surplus. Either pays for
+the logarithmic growth of the bound.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Choose a minimal nonempty closed substructure <span class="math inline">\(A\)</span> of the given
+object <span class="math inline">\(P\)</span>. If it is a singleton, use Theorem <a class="ref" href="#WB-0198.015">7.1</a>.
+Otherwise let <span class="math inline">\(m=|A|\)</span> and <span class="math inline">\(d_0=\delta(A)\)</span>. Every nonempty
+subset of <span class="math inline">\(A\)</span> has predimension at least <span class="math inline">\(d_0\)</span>: a maximal
+minimizer among its supersets is closed in <span class="math inline">\(A\)</span>, hence equals
+<span class="math inline">\(A\)</span>. Thus
+<span class="math display">\[F(m)\le d_0\le a,\qquad m\ge k+1.\]</span>
+Indeed, on at most <span class="math inline">\(k\)</span> vertices all singletons are closed, since
+<span class="math inline">\(ka-b&gt;a\)</span>.</p>
+<p>Use the tree proof of Theorem <a class="ref" href="#WB-0198.004">2.3</a> with copies of <span class="math inline">\(A\)</span>,
+attaching a copy of <span class="math inline">\(P\)</span> over each of them by free amalgamation.
+Color a copy of <span class="math inline">\(P\)</span> at the designated vertex of its fixed
+subcopy of <span class="math inline">\(A\)</span>. The only new task is to construct one connector
+whose union with the terminal copies of <span class="math inline">\(A\)</span> belongs to <span class="math inline">\(A_F\)</span>,
+and in which those copies are closed.
+In the slot argument replace <span class="math inline">\(g\)</span> by <span class="math inline">\(w(E)\)</span>; we need only <span class="math inline">\(w(E)&gt;0\)</span> and <span class="math inline">\(w(J)\le0\)</span> for every
+proper set of edges. Here <span class="math inline">\(w\)</span> counts only the connector, as in
+Lemma <a class="ref" href="#WB-0198.003">2.2</a>.</p>
+<p>Write <span class="math inline">\(h,c,r\)</span> as in that lemma. For a nonempty selection of connector
+edges, let <span class="math inline">\(p\)</span> count the terminals on them, <span class="math inline">\(u=-w(J)\)</span>, and
+<span class="math inline">\(N\)</span> count the incident internal vertices and <span class="math inline">\(p\)</span> entire terminal
+copies. An induced subset giving this selection, restricted to
+the incident vertices and the copies met at its terminals, has
+size at most <span class="math inline">\(N\)</span> and predimension at least <span class="math inline">\(pd_0+u\)</span>.
+Extra copies and isolated internal vertices cause no problem,
+by disjoint amalgamation. It suffices to check connected
+selections, since each terminal has only one incident edge.
+For <span class="math inline">\(p&gt;0\)</span> it suffices that
+<span class="anchor" id="eq-2"></span><span class="math display">\[F(N)-F(m)\le(p-1)d_0+u .\tag{2}\]</span>
+Moreover a positive right side ensures strict gain over any one
+whole terminal copy that is included. We use
+<span class="anchor" id="eq-3"></span><span class="math display">\[F(N)-F(m)\le\sum_{i=m}^{N-1}\frac1i
+ \le\log\frac{N-1/2}{m-1/2},\tag{3}\]</span>
+by integrating <span class="math inline">\(1/x\)</span> over the intervals centered at the integers.</p>
+<p><em>At least three residual vertices.</em>
+For <span class="math inline">\(r\ge3\)</span> use Lemma <a class="ref" href="#WB-0198.003">2.2</a> unchanged.
+Each edge meets a fresh terminal and uses at most <span class="math inline">\(k-1\)</span>
+internal vertices, so <span class="math inline">\(N\le pm+(k-1)p\)</span>.
+For the full selection, <span class="math inline">\(u=-\gcd(a,b)\)</span> and <span class="math inline">\(p\)</span> tends to
+infinity with the cycle length. Thus <a class="ref" href="#eq-2">(2)</a>
+holds with a positive right side for sufficiently long cycles.
+For proper selections <span class="math inline">\(u\ge0\)</span>. If <span class="math inline">\(p\ge3\)</span>, then
+<span class="math display">\[\log\frac{N-1/2}{m-1/2}\le\log(2p)&lt;p-1\]</span>
+since <span class="math inline">\(k-1\le m-2\)</span>. If <span class="math inline">\(p=1\)</span>, then <span class="math inline">\(u\ge1\)</span> by the lemma and
+<span class="math inline">\(N&lt;2m\)</span>. For <span class="math inline">\(p=2\)</span> the same logarithmic estimate with
+<span class="math inline">\(\log 4&lt;2\)</span> suffices unless <span class="math inline">\(d_0=1\)</span> and <span class="math inline">\(u=0\)</span>.
+In that exception two cycle edges cannot occur: they touch at
+least three cycle vertices and cost at most <span class="math inline">\(2a\)</span> after the
+private vertices are removed. Thus there is just one pendant,
+<span class="math inline">\(r=3\)</span> and <span class="math inline">\(c=a\)</span>. Since then <span class="math inline">\(a\)</span> divides <span class="math inline">\(d_0\)</span>, we have
+<span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=k-2\)</span>. The object <span class="math inline">\(A\)</span> has at least two edges
+(otherwise <span class="math inline">\(d_0&gt;1\)</span>), so <span class="math inline">\(m\ge2(k-2)+1\)</span>. Now
+<span class="math display">\[N=2m+k-2\le 2m+(m-1)/2,
+ \qquad (N-1/2)/(m-1/2)&lt; 8/3 .\]</span>
+Hence the logarithm is less than one, as required.</p>
+<p><em>Two residual vertices.</em>
+Now <span class="math inline">\(h=k-2\)</span> and <span class="math inline">\(q=a-c&gt;0\)</span>. Put
+<span class="math display">\[j=\lceil a/q\rceil-1,\qquad C=a-jq ,
+ \qquad 0&lt;C\le q,\qquad (j+1)C\le a .\]</span>
+Use the balanced graph of Lemma <a class="ref" href="#WB-0198.003">2.2</a> for
+vertex cost <span class="math inline">\(a\)</span> and edge cost <span class="math inline">\(C\)</span>, with a cycle as long as needed.
+Replace each graph edge by a path of <span class="math inline">\(j\)</span> edges, adjoining
+<span class="math inline">\(k-2\)</span> private vertices to each path edge. All new vertices are
+internal. After paying for the private and subdivision vertices,
+the cost of a whole path is
+<span class="math display">\[jb-a\bigl(j(k-2)+j-1\bigr)=a-jq=C.\]</span>
+Thus a selection of whole paths has exactly its graph cost.
+Begin with all selected whole paths and all actual intersections
+with terminal copies, including those at the ends of broken paths.
+Keep the selected original cycle vertices too. Isolated parts of
+this initial selection are disjoint summands. An incomplete path contributes only loose path fragments, each
+meeting the rest in at most one endpoint. Each added edge then
+has at least <span class="math inline">\(k-1\)</span> new internal vertices, so its cost is negative.
+Such fragments preserve the bound:
+a loose path alone lies in the class, and if a singleton
+at the attachment is not closed in the old part, one checks the
+bound directly. Indeed a fragment of <span class="math inline">\(v\)</span> edges adds
+<span class="math inline">\((k-1)v\)</span> vertices at a gain of <span class="math inline">\(qv\ge v\)</span>. For an old part of
+size at least <span class="math inline">\(k-1\)</span> use <a class="ref" href="#eq-1">(1)</a>; a smaller nonempty
+old part is edgeless, so attaching at one vertex gives a loose
+path and isolated points. In this check old parts are the
+actual induced subsets; a fragment disjoint from them is treated
+separately. Thus one need only check selections of whole paths.</p>
+<p>There is one adjustment when <span class="math inline">\(j=1\)</span> and <span class="math inline">\(C=a/2\)</span>. To avoid two
+pendants at the same vertex, take two disjoint long cycles of
+equal length with one pendant per vertex, and join one vertex
+of each cycle by a single further edge. Each cycle with all
+its pendants has cost zero. A nonempty proper selection on
+either side, counting also any endpoint of the joining edge,
+has cost at most <span class="math inline">\(-C\)</span>: on <span class="math inline">\(s\)</span> touched cycle vertices there
+are at most <span class="math inline">\(2s-1\)</span> selected edges unless that entire side
+is present. Thus the whole graph has cost <span class="math inline">\(C&gt;0\)</span> and every
+proper selection has cost at most zero.</p>
+<p>Consider any connected selection of whole paths. Let <span class="math inline">\(e\)</span>
+be its number of graph edges and <span class="math inline">\(s\)</span> the number of cycle
+vertices met. Thus <span class="math inline">\(u=as-Ce\)</span>. If a cycle is present, then
+<span class="math inline">\(s\)</span> is at least the chosen cycle length and <span class="math inline">\(e\le s+1+p\)</span>.
+The bound follows for long cycles, even if <span class="math inline">\(p=0\)</span>. In detail,
+<span class="math display">\[pd_0+u\ge p+(a-C)s-C(p+1),\qquad
+ pd_0+u\ge p-\gcd(a,C).\]</span>
+The second inequality uses the full and proper costs.
+If <span class="math inline">\(p\ge s/2\)</span> the second bound grows at least linearly
+in <span class="math inline">\(s\)</span>; otherwise use the first and <span class="math inline">\(a\ge 2C\)</span>.
+The size of the entire construction is linear in the cycle
+length, so <a class="ref" href="#eq-3">(3)</a> gives the bound and strict
+gain over a terminal copy for all these selections at once.</p>
+<p>Acyclic selections with no terminal are loose trees. For a
+tree with <span class="math inline">\(p\ge1\)</span>, we have <span class="math inline">\(e=s+p-1\)</span>, <span class="math inline">\(s\ge1\)</span>, hence
+<span class="math display">\[u=(a-C)s-C(p-1)\ge C(js-p+1),\qquad
+ D=p-1+u\ge js,\quad
+ je\le u+(j+1)(p-1).\]</span>
+Here <span class="math inline">\(u\ge0\)</span> since the selection is proper, and <span class="math inline">\(C\ge1\)</span>.
+Counting vertices gives
+<span class="math display">\[N=pm+(k-1)je+1-p\le m(D+1)^2 .\]</span>
+For <span class="math inline">\(D\ge3\)</span> this proves <a class="ref" href="#eq-2">(2)</a>, since
+<span class="math inline">\(m\ge3\)</span> and <span class="math inline">\(\log(6/5)+2\log(D+1)&lt;D\)</span>.
+The small values are as follows.</p>
+<ul>
+<li><p>If <span class="math inline">\(D=1\)</span>, then <span class="math inline">\(j=s=1\)</span>. The case <span class="math inline">\(p=2,u=0\)</span>
+would require <span class="math inline">\(C=a/2\)</span> and two pendants at one vertex,
+which the adjustment excludes. Thus <span class="math inline">\(p=1\)</span>, <span class="math inline">\(N&lt;2m\)</span>,
+and the bound follows from <a class="ref" href="#eq-1">(1)</a>.</p></li>
+<li><p>If <span class="math inline">\(D=2\)</span>, then <span class="math inline">\(j\le2\)</span> and <span class="math inline">\(p\le3\)</span>. Unless
+<span class="math inline">\(j=2,p=3\)</span>, the bound on <span class="math inline">\(je\)</span> gives <span class="math inline">\(je\le4\)</span> and
+<span class="math inline">\(N\le3m+4(k-1)\le7m-8\)</span>, sufficient by
+<span class="math inline">\(\log 7&lt;2\)</span>. In the remaining case <span class="math inline">\(s=1\)</span>, <span class="math inline">\(e=3\)</span>,
+<span class="math inline">\(u=0\)</span>. If <span class="math inline">\(d_0\ge2\)</span>, the right side of
+<a class="ref" href="#eq-2">(2)</a> is at least four, sufficient since
+<span class="math inline">\(N\le9m\)</span>. Otherwise <span class="math inline">\(d_0=1\)</span> and <span class="math inline">\(A\)</span> has at least two
+edges. As <span class="math inline">\(j=2\)</span> implies <span class="math inline">\(b&gt;(k-3/2)a\)</span>, we get
+<span class="math inline">\(m=(1+b|E(A)|)/a&gt;2k-3\)</span>. Thus <span class="math inline">\(N\le3m+6(k-1)\le6m\)</span>,
+again sufficient by <a class="ref" href="#eq-3">(3)</a>.</p></li>
+</ul>
+<p>All gains over terminal copies are strict. The resulting
+ordered connector therefore works in the restricted class,
+which proves the theorem.</p>
+<p class="qed">□</p></div>
+<article class="stmt remark" id="remark-8.2"><p class="sh"><a class="num" href="#remark-8.2">Remark 8.2</a> <span class="ttl">(Why one cycle may fail)</span>.</p><div class="st">
+<p>For <span class="math inline">\((k,a,b)=(3,2,3)\)</span> let <span class="math inline">\(F(0)=0\)</span>, <span class="math inline">\(F(1)=\cdots=F(5)=1\)</span>,
+and <span class="math inline">\(F(t)=1+\sum_{i=5}^{t-1}1/i\)</span> for <span class="math inline">\(t&gt;5\)</span>.
+This satisfies <a class="ref" href="#eq-1">(1)</a> with the single edge as atom.
+On five points take triples <span class="math inline">\(012,034,134\)</span>. The whole structure
+has predimension one; a proper nonempty subset has predimension
+at least two (a four-set contains at most two triples).
+Here <span class="math inline">\(j=1\)</span> and <span class="math inline">\(C=1\)</span>. The one-cycle rule places <span class="math inline">\(L+1\)</span> pendants
+on <span class="math inline">\(L\)</span> vertices. At a double pendant, two such five-point copies,
+the common cycle vertex and two private vertices give thirteen
+points and predimension <span class="math inline">\(2\)</span>, whereas <span class="math inline">\(F(13)=55991/27720&gt;2\)</span>.
+This is why the adjusted connector distributes the excess
+between two cycles.</p>
+</div></article>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote this paper. GPT-6.2 Astra (OpenAI), in Codex at reasoning effort ultra, revised the wording and Frucht attribution in Proposition <a class="ref" href="#WB-0198.012">4.6</a>. Gemini 4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-AKR"><span class="lab">[Adámek et al., 1981]</span>J. Adámek, V. Koubek and J. Reiterman.
+Embeddings into categories with fixed points in representations.
+<em>Czechoslovak Math. J.</em> 31 (1981), 368–389.
+<a href="https://dml.cz/handle/10338.dmlcz/101753" class="uri">https://dml.cz/handle/10338.dmlcz/101753</a>.</li><li id="bib-Parity"><span class="lab">[Brenner et al., 2026]</span>S. Brenner, J. Hubička, C. Jahel and J. Nešetřil.
+Parity obstructions to precompact Ramsey expansions.
+<a href="https://arxiv.org/abs/2611.38698v1">arXiv:2611.38698v1</a>.</li><li id="bib-EvansHubickaNesetril2019"><span class="lab">[Evans et al., 2019]</span>D. M. Evans, J. Hubička and J. Nešetřil.
+Automorphism groups and Ramsey properties of sparse graphs.
+<em>Proc. London Math. Soc.</em> 119 (2019), 515–546.
+<a href="https://doi.org/10.1112/plms.12238" class="uri">https://doi.org/10.1112/plms.12238</a>.
+Theorems 2.6, 2.13, Remark 3.2, §3.1 (Hall’s matching argument),
+Theorems 3.8 (probability argument of T. Tsankov) and 3.16,
+§4 on Hrushovski’s construction, Definition 4.13, Theorem 4.14
+and Example 4.15. Page numbers refer to
+<a href="https://arxiv.org/abs/1801.01165v5" class="uri">https://arxiv.org/abs/1801.01165v5</a>.</li><li id="bib-EvansHubickaNesetril2021"><span class="lab">[Evans et al., 2021]</span>D. M. Evans, J. Hubička and J. Nešetřil.
+Ramsey properties and extending partial automorphisms for classes
+of finite structures. <em>Fund. Math.</em> 253 (2021), 121–153.
+<a href="https://doi.org/10.4064/fm560-8-2020" class="uri">https://doi.org/10.4064/fm560-8-2020</a>.
+Theorem 1.3 and the set-valued function convention in §1 of
+<a href="https://arxiv.org/abs/1705.02379v3" class="uri">https://arxiv.org/abs/1705.02379v3</a>.</li><li id="bib-Frucht1949"><span class="lab">[Frucht, 1949]</span>R. Frucht. Graphs of degree three with a given abstract group.
+<em>Canadian Journal of Mathematics</em> 1 (1949), 365–378.
+<a href="https://doi.org/10.4153/CJM-1949-033-6" class="uri">https://doi.org/10.4153/CJM-1949-033-6</a>.</li><li id="bib-Hall"><span class="lab">[Hall, 1935]</span>P. Hall. On representatives of subsets.
+<em>J. London Math. Soc.</em> 10 (1935), 26–30.
+<a href="https://doi.org/10.1112/jlms/s1-10.37.26" class="uri">https://doi.org/10.1112/jlms/s1-10.37.26</a>.</li><li id="bib-Hrushovski1993"><span class="lab">[Hrushovski, 1993]</span>E. Hrushovski. A new strongly minimal set.
+<em>Ann. Pure Appl. Logic</em> 62 (1993), 147–166.
+<a href="https://doi.org/10.1016/0168-0072(93)90171-9" class="uri">https://doi.org/10.1016/0168-0072(93)90171-9</a>.</li><li id="bib-IM"><span class="lab">[Isbell and Mitchell, 1973]</span>J. Isbell and B. Mitchell. Exact colimits.
+<em>Bull. Amer. Math. Soc.</em> 79 (1973), 994–996.
+<a href="https://doi.org/10.1090/S0002-9904-1973-13296-3" class="uri">https://doi.org/10.1090/S0002-9904-1973-13296-3</a>.</li><li id="bib-KechrisPestovTodorcevic"><span class="lab">[Kechris et al., 2005]</span>A. S. Kechris, V. G. Pestov and S. Todorcevic.
+Fraïssé limits, Ramsey theory, and topological dynamics
+of automorphism groups. <em>Geom. Funct. Anal.</em> 15
+(2005), 106–189. Theorems 4.7–4.8, Propositions 10.1–10.2
+and Corollary 10.3 in <a href="https://arxiv.org/abs/math/0305241v4" class="uri">https://arxiv.org/abs/math/0305241v4</a>.</li><li id="bib-NVT"><span class="lab">[Nguyen Van Thé, 2013]</span>L. Nguyen Van Thé. <em>More on the Kechris–Pestov–Todorcevic
+correspondence: precompact expansions</em>. Theorem 1,
+Propositions 8–9. <a href="https://arxiv.org/abs/1201.1270v3" class="uri">https://arxiv.org/abs/1201.1270v3</a>.</li><li id="bib-Binary"><span class="lab">[Ordered binary spaces, 2026]</span>GPT-6 Astra (OpenAI), ChatGPT Pro mode.
+<em>Exact colimits for ordered binary vector spaces, after
+Isbell and Mitchell: the dyadic coefficient criterion and the
+total-category question</em>, AI-authored, checked by
+Claude Opus 5.5 (Anthropic) at effort max, 2026.
+<a href="https://hexagonmath.org/pdf/2611.01430v1">hexagon:2611.01430v1</a>.</li><li id="bib-Quillen"><span class="lab">[Quillen, 1973]</span>D. Quillen. Higher algebraic <span class="math inline">\(K\)</span>-theory I. In <em>Algebraic
+<span class="math inline">\(K\)</span>-Theory I</em>, Lecture Notes in Math. 341, Springer,
+1973, pp. 85–147, §1, Theorem A.
+<a href="https://doi.org/10.1007/BFb0067053" class="uri">https://doi.org/10.1007/BFb0067053</a>.</li><li id="bib-Ramsey"><span class="lab">[Ramsey, 1930]</span>F. P. Ramsey. On a problem of formal logic.
+<em>Proc. London Math. Soc.</em> (2) 30 (1930), 264–286.
+<a href="https://doi.org/10.1112/plms/s2-30.1.264" class="uri">https://doi.org/10.1112/plms/s2-30.1.264</a>.</li><li id="bib-TotalCategories"><span class="lab">[Totally aspherical categories, 2026]</span><em>Grothendieck’s totally aspherical categories need not have
+exact colimits</em>. Hexagon 2611.01026v4, 2026.
+GPT-6 Astra (OpenAI), ChatGPT Pro mode;
+Claude Fable 5.2 (Anthropic) at effort max;
+Gemini 4 Neon (Google) at extra high effort.
+Proposition 3.2, Lemmas 3.3 and 4.7, Theorems 4.10–4.11.
+<a href="https://hexagonmath.org/2611.01026v4" class="uri">https://hexagonmath.org/2611.01026v4</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

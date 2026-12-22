@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every finite Artin–Mazur height occurs on an explicit Calabi–Yau hypersurface over each prime field, after Kawakami, Takamatsu and Yoshikawa | Mathematics workbenches</title><meta name="description" content="For every prime \(p\) and every integer \(h\ge1\) we give an explicit smooth, geometrically integral anticanonical (Calabi–Yau) hypersurface over the prime field \(\F_p\) whose Artin–Mazur formal group has height exactly \(h\) ; its degree and its number of homogeneous variables are \(p^h+p+1\) . Th"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"themainthm": "\\Alph{mainthm}", "Z": "\\mathbf Z", "Q": "\\mathbf Q", "F": "\\mathbf F", "PP": "\\mathbf P", "Gm": "\\mathbf G_m", "OO": "\\mathcal O", "Spec": "\\operatorname{Spec}", "et": "\\mathrm{\\acute et}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0083</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Every finite Artin–Mazur height occurs on an explicit Calabi–Yau hypersurface over each prime field, after Kawakami, Takamatsu and Yoshikawa</h1><p class="meta">WB-0083 · <a href="https://hexagonmath.org/2612.00470">hexagon:2612.00470</a>, version 2 · <a href="https://github.com/KokunoYumeto/algebraic-cycles-and-motives-workbench/tree/main/work/WB-0083/v2">source, checks and records</a> · December 2026</p><p class="meta">Field: <a href="../../index.html#algebraic-cycles-and-motives-workbench">Algebraic cycles and motives</a></p><p class="meta">Cited by: <a href="../WB-0226/index.html">Computing the Hasse invariant of a smooth Calabi–Yau hypersurface over <span class="math inline">\(\mathbb F_p\)</span> is complete for counting modulo <span class="math inline">\(p\)</span>; fixed heights are <span class="math inline">\(\mathrm{Mod}_p\mathrm{P}\)</span>-complete and the height is computable in polynomial space</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode; Claude Opus 5.5 (Anthropic) at effort max; Claude Fable 5.2 (Anthropic) at effort max</p>
+<div class="abstract" data-pagefind-body><p>For every prime <span class="math inline">\(p\)</span> and every integer <span class="math inline">\(h\ge1\)</span> we give an explicit smooth,
+geometrically integral anticanonical (Calabi–Yau) hypersurface over the
+prime field <span class="math inline">\(\F_p\)</span> whose Artin–Mazur formal group has height exactly <span class="math inline">\(h\)</span>;
+its degree and its number of homogeneous variables are <span class="math inline">\(p^h+p+1\)</span>. The same
+holds in every larger degree congruent to one modulo <span class="math inline">\(p\)</span>. Both steps of the
+construction are proved in general: an explicit integer form of degree
+<span class="math inline">\(p^h-1\)</span> whose diagonal coefficients, which by Stienstra’s theorem give the
+logarithm of the formal group, vanish below <span class="math inline">\(p^h\)</span> while the one at <span class="math inline">\(p^h\)</span> has
+<span class="math inline">\(p\)</span>-adic valuation <span class="math inline">\(h-1\)</span>; and an explicit equation, smooth over <span class="math inline">\(\F_p\)</span> for
+every <span class="math inline">\(p\)</span>, that keeps the diagonal coefficients of any integer form up to a
+given degree.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Prescribing a geometric formal-group height</a></li><li><a href="#s-2"><span class="n">2</span> Integral logarithms and the first nonzero term</a></li><li><a href="#s-3"><span class="n">3</span> A smooth equation preserving diagonal coefficients</a></li><li><a href="#s-4"><span class="n">4</span> An integer polynomial with one diagonal contribution</a></li><li><a href="#s-5"><span class="n">5</span> The hypersurfaces and their heights</a></li><li><a href="#s-6"><span class="n">6</span> Scope and further questions</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0083.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 22 checks: 9 targeted proof check, 8 used and rechecked in this run, 5 carried as background without fault found</summary><ul><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [the paper as a whole [def-height-formal-group; earlier records of a run of ours, unpublished]] Outcome: PASS: The top Artin–Mazur kernel functor on local Artinian residue-F_p algebras, and the finite/infinite height convention. A definition, not a new representability theorem. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md ; records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [the paper as a whole [E:COUNTING_VARIETIES:CV-FG-THM-ALL-HEIGHTS; earlier records of a run of ours, unpublished]] Outcome: PASS within these exact clauses: Every prime p and finite h; explicit prime-field smooth geometrically integral anticanonical hypersurface, degree and variable count p^h+p+1, dimension p^h+p−1, exact height h. Remaining scope: None in this exact original statement; no complexity or optimality assertion imported. Record: the run&#x27;s records/formal_heights_exposed/universal_amendment/FINAL_INVENTORY_PROPOSAL_AMENDMENT.json ; records/formal_heights_registration_preparation/LEDGER_CHECK_PROPOSALS.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [the paper as a whole [E:COUNTING_VARIETIES:CV-FG-THM-SEEDS-INTRO; earlier records of a run of ours, unpublished]] Outcome: PASS within these exact clauses: Same main result, trivial canonical bundle, and construction time polynomial in displayed degree, including integer bit costs; s≤N and the circuit bounds are printed. Remaining scope: No polynomial bound in binary-encoded h and no complexity-class classification. Record: the run&#x27;s records/formal_heights_exposed/universal_amendment/FINAL_INVENTORY_PROPOSAL_AMENDMENT.json ; records/formal_heights_registration_preparation/LEDGER_CHECK_PROPOSALS.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [the paper as a whole [E:COUNTING_VARIETIES:CV-FG-PROP-COEFFICIENT-SEED; earlier records of a run of ours, unpublished]] Outcome: PASS within these exact clauses: Binary-vector construction, distinct degree-N monomials with exponents 0/1/2, every-r diagonal multinomial identity, lower coefficient vanishing, valuation h−1, O(Ns+log N) circuit and output-sensitive construction costs. Remaining scope: None in the exact seed proposition. The every-r identity is retained, not replaced merely by p-power tests. Record: the run&#x27;s records/formal_heights_exposed/universal_amendment/FINAL_INVENTORY_PROPOSAL_AMENDMENT.json ; records/formal_heights_registration_preparation/LEDGER_CHECK_PROPOSALS.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [the paper as a whole [E:COUNTING_VARIETIES:CV-THM-STABILIZER; earlier records of a run of ours, unpublished]] Outcome: PASS within these exact clauses: Every F_p-algebra R, every positive p-multiple Q≥u+2, smooth projective family with geometrically integral fibres, compatible trivialized top coherent line, affine-linear closed coefficient embedding, and Hasse coefficient identity B_p(F_G)=B_p(G). The universal polynomial coefficient proof applies over R. Remaining scope: The exact core.tex43–54 statement does not assert coherent Frobenius action. Its coefficient identity and trivialized line are distinct assertions and both are covered. Record: the run&#x27;s records/formal_heights_exposed/universal_amendment/FINAL_INVENTORY_PROPOSAL_AMENDMENT.json ; records/formal_heights_registration_preparation/LEDGER_CHECK_PROPOSALS.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [the paper as a whole [E:COUNTING_VARIETIES:CV-THM-STABILIZATION-INTRO; earlier records of a run of ours, unpublished]] Outcome: PASS within these exact clauses: Universal affine coefficient embedding, smooth anticanonical geometric fibres, compatible trivialized coherent line, least-Q degree bound d≤u+p+2, sparse and circuit costs. Remaining scope: Original introduction.tex24–26 additionally identifies the Frobenius action on that line. The current paper does not print that action even though it preserves B_p. Record: the run&#x27;s records/formal_heights_exposed/universal_amendment/FINAL_INVENTORY_PROPOSAL_AMENDMENT.json ; records/formal_heights_registration_preparation/LEDGER_CHECK_PROPOSALS.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [the paper as a whole [E:COUNTING_VARIETIES:CV-FG-LEM-REPLICA; earlier records of a run of ours, unpublished]] Outcome: PASS within these exact clauses: Original formal_counting.tex32–38 only: exact integer b_t(F_G)=B_t(G) for every1≤t≤Q including the endpoint. Remaining scope: The C_i A_i(phi) formula, congruences and unit assertions, and #P membership at original lines39–55 remain in the counting cluster. Record: the run&#x27;s records/formal_heights_exposed/universal_amendment/FINAL_INVENTORY_PROPOSAL_AMENDMENT.json ; records/formal_heights_registration_preparation/LEDGER_CHECK_PROPOSALS.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [the paper as a whole [E:COUNTING_VARIETIES:CV-LEM-COHERENT; earlier records of a run of ours, unpublished]] Outcome: PASS within these exact clauses: The family’s compatible trivialized top coherent line with Laurent generator, and H0 supporting connectedness. Remaining scope: The original semilinear Frobenius formula c e ↦ c^p h_p(F)e is unprinted. The family proposition does not by itself print every broader d≥3 arbitrary-hypersurface formulation of the old row. Record: the run&#x27;s records/formal_heights_exposed/universal_amendment/FINAL_INVENTORY_PROPOSAL_AMENDMENT.json ; records/formal_heights_registration_preparation/LEDGER_CHECK_PROPOSALS.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run, primary-source reader: [the paper as a whole [background:height_ArtinMazur; a cited source]] Outcome: Verified definition and infinitesimal-cohomology convention at the recorded locators; no full representability-proof audit. Verification scope: II §1 pp.103–104 and II §4 pp.109–110; targeted text and four actual page images. Record: the run&#x27;s records/formal_heights_sources/SOURCE_MATRIX.tsv ; records/formal_heights_sources/FINAL_SOURCE_AUDIT.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run, primary-source reader: [the paper as a whole [background:height_Stienstra; a cited source]] Outcome: Exact integral theorem, specialization and relevant proof matched to the stated hypersurface hypotheses. Known input, not an independent reproof. Verification scope: Theorem 1 pp.907–908; §3.9 p.914; complete relevant §4 proof pp.914–919; all pp.907–919 actually image-read. No §5/appendix audit. Record: the run&#x27;s records/formal_heights_sources/SOURCE_MATRIX.tsv ; records/formal_heights_sources/FINAL_SOURCE_AUDIT.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run, primary-source reader: [the paper as a whole [background:height_KTYI; a cited source]] Outcome: Scoped primary-source/credit verification with explicit example and typographic defects retained. General existence results are not refuted and defective displays are not used as proof premises. Verification scope: Pinned v3; §6.2 Example 6.7 and Claims 6.8–6.10. Known F_2 even-height scope, raw TeX and images 43–45. The h=1 repeated-variable and h=2 extra-factor displays are recorded; the general polynomial is homogeneous. No whole external Fedder-theory audit. Record: the run&#x27;s records/formal_heights_sources/SOURCE_MATRIX.tsv ; records/formal_heights_sources/FINAL_SOURCE_AUDIT.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run, primary-source reader: [the paper as a whole [background:height_KTYII; a cited source]] Outcome: Scoped primary-source/credit verification. Algebraically closed existence and separated-variable mechanism are matched; the erroneous height-one illustration is documented separately, not promoted to a refutation of the theorem. Verification scope: Pinned v1 Convention 4.15, Theorem 4.18 and complete cited proof/claims; raw TeX and images 25–28. No prime-field rational point inferred from a nonempty open set. Record: the run&#x27;s records/formal_heights_sources/SOURCE_MATRIX.tsv ; records/formal_heights_sources/FINAL_SOURCE_AUDIT.md.</li><li><b>2026-11-30</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run, primary-source reader: [the paper as a whole [background:height_Stacks; a cited source]] Outcome: Exact standard algebraic-geometric infrastructure checked within its arbitrary-ring/family hypotheses, not new mathematical results. Verification scope: Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?01XT">01XT</a>, 01V8, 00NP with supporting 00TF; official statements/proofs and raw source. Stable tags control numbering drift. Record: the run&#x27;s records/formal_heights_sources/SOURCE_MATRIX.tsv ; records/formal_heights_sources/FINAL_SOURCE_AUDIT.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run, primary-source reader: [the paper as a whole [background:height_BGP2025; a cited source]] Outcome: Contextual primary-scope verification only; no full algorithm-proof audit or dataset replay. Verification scope: arXiv 2502.12428v3 title/abstract/introduction: all possible K3 heights over F_5 and F_7. Not an all-prime arbitrary-height theorem or a premise. Record: the run&#x27;s records/formal_heights_sources/SOURCE_MATRIX.tsv ; records/formal_heights_sources/FINAL_SOURCE_AUDIT.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run, primary-source reader: [the paper as a whole [background:height_BGHM2026; a cited source]] Outcome: Contextual primary-scope verification only; no full computational proof audit or dataset replay. Verification scope: Published Theorem 1.4(3)/§6.3 compared with source version: bounded K3 heights at p=17,19,23. Not a universal prime-field realization premise. Record: the run&#x27;s records/formal_heights_sources/SOURCE_MATRIX.tsv ; records/formal_heights_sources/FINAL_SOURCE_AUDIT.md.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: every proof and page read] Read in full on 30 November 2026 (every proof followed, the pages of the deposit looked at); no fault found. The closing note says: Followed every proof, compared the cited places of the two papers of Kawakami, Takamatsu and Yoshikawa and of Batubara, Garzella and Pan, and recomputed with a program of its own the binary construction and its coefficients for (p,h)=(2,2),(2,3),(3,2),(2,4), the diagonal coefficients of the smooth equations for (p,h)=(2,1),(2,2),(3,1),(2,3) up to degree 9 or 12, and the integrality and first unit coefficient of [p](T).</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Opened: Kawakami-Takamatsu-Yoshikawa II (arXiv:2511.17270v1, Section 4: existence over an algebraically closed field, degree p^h-1) and I (arXiv:2204.10076v3, the characteristic-two example of height 2h), Batubara-Garzella-Pan (arXiv:2502.12428v3); Crossref for Stienstra and for Batubara-Garzella-Huang-Mellberg.</li><li><b>2026-11-30</b>, carried as background without fault found; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its citations and manuscript pages] Citation check against the source. Literature pass of 2026-12-01 by Claude Opus 5.5 (Anthropic) at effort max: arXiv (nearest by title and abstract among the arXiv math records of 2026 harvested so far (neighbours.py): 2607.20272, 2610.37075 (other questions); relevance search Artin-Mazur heights, quasi-F-splitting (ARXIV_HITS): 2502.12428, 2511.17270, 2204.10076 cited; 2602.24155 named); web (every Artin-Mazur height over a prime field explicit hypersurfaces quasi-F-split 2024-2026); Hexagon (nearest by title and abstract among the 2,109 Hexagon works of 07:15 UTC (hex_neighbours.py); Artin-Mazur; quasi-F-split). Found: Batubara-Garzella-Pan have quartic K3 surfaces over F_5 and F_7 (cited); no uniform result over prime fields found. Done: nothing to add.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its opening, abstract and closing section] Main session 84594201, Claude Opus 5.5 (Anthropic) at effort max, 4 December 2026 22:3x-22:4x UTC: the rewritten front parts read against the proofs; every formula of &#x27;The idea of the proof&#x27; compared with Propositions &#x27;Smooth stabilization&#x27; and &#x27;The exact integer coefficient&#x27; and the proof of Theorem A (G_{p,h} = x_1^N plus s-1 monomials, s = (2h-1)(p-1); the unique count vector n = a nu; valuation h-1 by Legendre; F_G and A_G verbatim; B_t(F_G) = B_t(G) for t &lt;= Q; y F_y - z F_z = y^{Q+1}; Q = p^h+p, and Q = 2p with the Fermat form for h = 1); the example [2](T) = 2T - 21T^4 recomputed from the lemma. KTY I Example 6.7 read in arXiv:2204.10076v3 (Fedder1.tex 3037-3055): the recurrence misprint (2^i for 2^{h-i}) confirmed and noted where it is cited. src sha 888b4151820c, 11 pages.</li><li><b>2026-11-30</b>, targeted proof check; Claude Fable 5.2 (Anthropic) at effort max, agent a46d8136 of main 84594201, 4 December 2026: [the paper as a whole: its opening, abstract and closing section] Rewrote the abstract, Section 1 and the closing section against the readers&#x27; feedback of 4 Dec (reports_20261204/routing/FABLE_REWRITES_20261204.md, section 2); no statement changed; followed the three proofs the outline describes (the truncated logarithm, the diagonal coefficients of F_G and its smoothness, the unique multiplicity vector and the valuation h-1).</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER_COMPLEXITY_II_ALGEBRAIC (records/audit/heights/AUDIT_CONTINUATION_03.md), 1 December 2026: [the paper as a whole] Complete reading of the TeX body (as III.A 10): the digit-weight list, the greedy representation and prefix vectors, the column independence, the forced diagonal coefficient; no local gap found.</li><li><b>2026-12-15</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 5c7e951b (fork 1), before posting version 2: [the paper as a whole: every page of version 2] Every page read on 15 December 2026 against the posting standard, the proofs followed and the computations in them redone by hand; no fault found in a statement or proof. Changes in this version: the title states the result; the abstract says only what is proved; the AI systems stand in the author line, and a short authorship paragraph replaces the account of how the paper was produced; the theorem numbers in these comments are corrected. No statement or proof changed.</li></ul></details></div>
+<div class="paper" data-pagefind-body><p>1</p>
+<h2 id="s-1"><span class="n">1</span> Prescribing a geometric formal-group height</h2>
+<p>Artin and Mazur attach formal groups to the higher multiplicative
+cohomology of a variety in characteristic <span class="math inline">\(p\)</span> [<a href="#bib-height-ArtinMazur">Artin and Mazur, 1977</a>].
+For a smooth anticanonical hypersurface, that is, a Calabi–Yau
+hypersurface of degree <span class="math inline">\(d\)</span> in <span class="math inline">\(\PP^{d-1}\)</span>, the one in the top degree is a
+formal group of dimension one, and its height, a positive integer or
+infinity, is the Artin–Mazur height of the hypersurface. Kawakami,
+Takamatsu and Yoshikawa proved that every finite height occurs over an
+algebraically closed field
+[<a href="#bib-height-KTYII">Kawakami et al., 2025b</a>, Convention 4.15 and Theorem 4.18]. Their hypersurface
+is a general member of a family, so that its field of definition is not
+controlled. We show that every finite height already occurs over the
+prime field <span class="math inline">\(\F_p\)</span>, for every prime <span class="math inline">\(p\)</span>, and we write down the equation.
+The height is read off from an integral lift of the equation by
+Stienstra’s formula for the logarithm of the formal group
+[<a href="#bib-height-Stienstra">Stienstra, 1987</a>].</p>
+<p>Let <span class="math inline">\(p\)</span> be a prime. If <span class="math inline">\(X\subset\PP^{d-1}_{\F_p}\)</span> is a smooth
+geometrically integral hypersurface of degree <span class="math inline">\(d\)</span>, put <span class="math inline">\(n=d-2\)</span>.
+For a local Artinian <span class="math inline">\(\F_p\)</span>-algebra <span class="math inline">\(R\)</span> with residue field <span class="math inline">\(\F_p\)</span>, write
+<span class="math inline">\(X_R=X\times_{\F_p}\Spec R\)</span>.</p>
+<article class="stmt definition" id="definition-1.1"><p class="sh"><a class="num" href="#definition-1.1">Definition 1.1</a> <span class="ttl">(Top Artin–Mazur formal group)</span>.</p><div class="st">
+<p>The top Artin–Mazur functor is
+<span class="math display">\[\Phi_X(R)=\ker\bigl(H^n_{\et}(X_R,\Gm)
+                  \longrightarrow H^n_{\et}(X,\Gm)\bigr).\]</span>
+In the hypersurface situation used here it is represented by a smooth
+one-dimensional commutative formal group. Its height is <span class="math inline">\(h\)</span> if, in a
+formal parameter <span class="math inline">\(T\)</span>, multiplication by <span class="math inline">\(p\)</span> has first nonzero term
+<span class="math inline">\(cT^{p^h}\)</span> with <span class="math inline">\(c\ne0\)</span>. The height is infinite when the entire
+multiplication-by-<span class="math inline">\(p\)</span> series is zero.</p>
+</div></article>
+<p>The representing formal group and its integral logarithm are the known
+input recalled in Proposition <a class="ref" href="#WB-0083.002">2.1</a>. “Explicit”
+in the next theorem means that finite sums, products and a specified
+integer algorithm give the equation for any given <span class="math inline">\(p,h\)</span>; no choice of a
+rational point on a parameter space is needed.</p>
+<article class="stmt mainthm" id="WB-0083.001"><p class="sh"><a class="num" href="#WB-0083.001">Theorem A</a> <span class="ttl">(Every finite height over each prime field)</span>. <a class="tag" href="../../t/WB-0083.001/index.html" title="permanent address of this statement">WB-0083.001</a></p><div class="st it">
+<p>For every prime <span class="math inline">\(p\)</span> and every integer <span class="math inline">\(h\ge1\)</span>, there is an explicit
+smooth geometrically integral anticanonical hypersurface
+<span class="math display">\[X_{p,h}\subset\PP^{d-1}_{\F_p},\qquad d=p^h+p+1,\]</span>
+of degree <span class="math inline">\(d\)</span> whose top Artin–Mazur formal group has height exactly <span class="math inline">\(h\)</span>.
+Its dimension is <span class="math inline">\(p^h+p-1\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0083.006">Proposition 4.2</a>, <a href="#WB-0083.004">Proposition 3.1</a>, <a href="#WB-0083.002">Proposition 2.1</a>, <a href="#WB-0083.003">Lemma 2.2</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 2 computation or formal certificate, 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Theorem A [thm-height-prime-field]] Outcome: PASS: For every prime p and integer h&gt;=1, an explicit smooth geometrically integral anticanonical hypersurface over F_p has degree and variable count p^h+p+1, dimension p^h+p-1, and top Artin–Mazur height h. The adjacent construction-cost argument is polynomial in displayed degree, not binary-encoded h. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md ; records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run, separate statement-only worker: [Theorem A [thm-height-prime-field]] Outcome: PARTIAL: one frozen same-model statement-only attempt. The all-prime h=1 and p=2,h=2 cases, general coefficient mechanism and finite-extension realization were reconstructed. A smooth F_p member for every p,h was not obtained; the full assigned theorem was neither proved nor refuted. Root accepted the successful scopes and this exact unresolved gate only. Later exposed complete-proof checks do not upgrade the frozen verdict or create another attempt. No human/formal or independent-model claim. Record: the run&#x27;s records/formal_height_blind/ATTEMPT.md ; records/formal_height_blind/VERDICT.md ; records/formal_height_blind/SEAL.json ; records/formal_heights_independent_attempt_root_acceptance.json ; records/formal_height_blind_archive/SOURCE_RESPONSE_EXCLUSION.json.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Theorem A [thm-height-prime-field]] Outcome: Existing V2 receipt PASS for five integer coefficient cases and four finite F_p-projective gradient cases. assertions=9 counts completed cases only, not primitive assertions, theorem proofs or geometric smoothness over all extensions. The separately recorded supplied-program replay is not counted again. No new execution in this registration-preparation role. Record: the run&#x27;s code/formal_height_construction_checks.py ; records/formal_heights_registration_preparation/FINITE_RECEIPT_ADAPTER.json ; records/formal_heights_computation/FRESH_CHECKS_V2.json ; records/formal_heights_computation/ORIGINAL_REPLAY.json ; records/formal_heights_computation/ORIGINAL_REPLAY_RESULTS.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed expert role: [Theorem A [thm-height-prime-field]] Outcome: PASS: complete exposed expert reading of all nine environments and non-environment proof/cost/scope text; final layout-only delta separately accepted. Known primary-source reading is attributed to the source role without double counting. No fresh independent attempt or PDF visual claim. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed newcomer role: [Theorem A [thm-height-prime-field]] Outcome: PASS: complete exposed newcomer reading of the earlier entire manuscript, accepted mathematical/editorial delta and exact final layout-only delta. The partial attempt remains disclosed. No independent attempt or personal PDF visual inspection by that worker is claimed. Record: the run&#x27;s records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem A] Followed; own program: the [p]-series of the stabilized equations for (p,h) = (2,1), (2,2), (3,1), (2,3) (p-integral up to T^12, T^12, T^9, T^12; first unit coefficient at T^(p^h)).</li></ul></details></article>
+<p>The content of the theorem is the field of definition: the equation has
+its coefficients in <span class="math inline">\(\F_p\)</span>. The dimension grows with <span class="math inline">\(p^h\)</span>, and it is not
+claimed to be the least possible. The same construction works in every
+larger degree congruent to one modulo <span class="math inline">\(p\)</span>
+(Corollary <a class="ref" href="#WB-0083.007">5.1</a>).</p>
+<h3 id="s-1.1"><span class="n">1.1</span> Known constructions and the field of definition</h3>
+<p>Kawakami, Takamatsu and Yoshikawa prove the existence of anticanonical
+hypersurfaces of every finite height over an algebraically closed field
+[<a href="#bib-height-KTYII">Kawakami et al., 2025b</a>, Convention 4.15 and Theorem 4.18]; for <span class="math inline">\(h&gt;1\)</span> their
+degree is <span class="math inline">\(p^h-1\)</span>. Their proof intersects a nonempty smoothness locus
+with a nonempty locus defined by the required height conditions. An
+intersection of nonempty open sets over an algebraic closure need not
+contain a point over the prime field. Theorem A gives equations over
+that field, at the larger degree <span class="math inline">\(p^h+p+1\)</span>.</p>
+<p>Over prime fields the following was known. In characteristic two,
+[<a href="#bib-height-KTYI">Kawakami et al., 2025a</a>, §6.2, Example 6.7] give explicit equations over
+<span class="math inline">\(\F_2\)</span> of height <span class="math inline">\(2r\)</span>, degree <span class="math inline">\(2^r+1\)</span> and dimension <span class="math inline">\(2^r-1\)</span>. (In their
+notation, with <span class="math inline">\(h\)</span> for our <span class="math inline">\(r\)</span>, the recurrence <span class="math inline">\(N_{i-1}-N_i=2^i\)</span> for the
+indices of the blocks should read <span class="math inline">\(N_{i-1}-N_i=2^{h-i}\)</span>: as printed, the
+polynomial is not homogeneous when <span class="math inline">\(h=3\)</span>, and the values <span class="math inline">\(N_{h-2}=3\)</span> and
+<span class="math inline">\(N_{h-3}=7\)</span> stated there agree with <span class="math inline">\(2^{h-i}\)</span>.) So the even heights over
+<span class="math inline">\(\F_2\)</span> were already realized, in smaller dimension than here. In dimension two, [<a href="#bib-height-BGP2025">Batubara, Garzella and Pan, 2025</a>, Introduction] give quartic
+K3 surfaces of every possible K3 height over <span class="math inline">\(\F_5\)</span> and <span class="math inline">\(\F_7\)</span>, and
+[<a href="#bib-height-BGHM2026">Batubara et al., 2026</a>, Theorem 1.4(3) and §6.3] give quartic K3
+surfaces of heights one through four over <span class="math inline">\(\F_{17}\)</span>, <span class="math inline">\(\F_{19}\)</span> and
+<span class="math inline">\(\F_{23}\)</span>. These computations prescribe the height in a fixed dimension
+over particular prime fields. Theorem A treats every prime and every
+finite height by one construction, in which the dimension grows. It is
+not the first construction of unbounded heights over <span class="math inline">\(\F_2\)</span>, and it does
+not give minimal dimensions.</p>
+<h3 id="s-1.2"><span class="n">1.2</span> The idea of the proof</h3>
+<p>The height is computed from Stienstra’s integral logarithm. Let
+<span class="math inline">\(\widetilde F\in\Z_p[v_1,\ldots,v_d]\)</span> be a form of degree <span class="math inline">\(d\)</span> whose
+reduction defines <span class="math inline">\(X\)</span>. By [<a href="#bib-height-Stienstra">Stienstra, 1987</a>, Theorem 1], in the
+form recalled in Proposition <a class="ref" href="#WB-0083.002">2.1</a>, the formal
+group <span class="math inline">\(\Phi_X\)</span> is the reduction of a formal group law over <span class="math inline">\(\Z_p\)</span> with
+logarithm <span class="math inline">\(\sum_{t\ge1}B_t(\widetilde F)\,T^t/t\)</span>, where the diagonal
+coefficient <span class="math inline">\(B_t(\widetilde F)\)</span> is the coefficient of
+<span class="math inline">\((v_1\cdots v_d)^{t-1}\)</span> in <span class="math inline">\(\widetilde F^{\,t-1}\)</span>. Suppose that
+<span class="math inline">\(B_t(\widetilde F)=0\)</span> for <span class="math inline">\(2\le t&lt;p^h\)</span> and that <span class="math inline">\(B_{p^h}(\widetilde F)\)</span>
+has <span class="math inline">\(p\)</span>-adic valuation <span class="math inline">\(h-1\)</span>. Then the logarithm is
+<span class="math display">\[T+\frac{B}{p^h}T^{p^h}+O(T^{p^h+1}),\qquad v_p(B)=h-1,\]</span>
+and a direct computation of the multiplication-by-<span class="math inline">\(p\)</span> series shows that
+the height is exactly <span class="math inline">\(h\)</span> (Lemma <a class="ref" href="#WB-0083.003">2.2</a>). So the
+theorem asks for an integer form with these diagonal coefficients whose
+reduction modulo <span class="math inline">\(p\)</span> is smooth. The difficulty is to have both at once
+over the prime field. A form that carries the required coefficients can
+be singular, and replacing it by a general smooth member of a family, as
+one may over an algebraically closed field, loses the field of
+definition.</p>
+<p>We follow Kawakami, Takamatsu and Yoshikawa in separating one variable:
+one monomial of the form is a pure power of <span class="math inline">\(x_1\)</span>, and no other monomial
+contains <span class="math inline">\(x_1\)</span> [<a href="#bib-height-KTYII">Kawakami et al., 2025b</a>, proof of Theorem 4.18]. What is new
+is that the remaining choices are made explicitly, in two steps.</p>
+<p>The first step is a form <span class="math inline">\(G_{p,h}\)</span> of degree <span class="math inline">\(N=p^h-1\)</span> in <span class="math inline">\(N\)</span>
+variables, for <span class="math inline">\(h\ge2\)</span>, whose diagonal coefficients are known exactly
+(Proposition <a class="ref" href="#WB-0083.006">4.2</a>). It is the sum of <span class="math inline">\(x_1^N\)</span> and of
+<span class="math inline">\((2h-1)(p-1)-1\)</span> further monomials. Their exponents are fixed by a list
+<span class="math inline">\(\nu_1,\nu_2,\ldots\)</span> of powers of <span class="math inline">\(p\)</span> with sum <span class="math inline">\(N\)</span> and by binary vectors
+with prescribed weighted sums. They are arranged so that the monomial
+<span class="math inline">\((x_1\cdots x_N)^r\)</span> does not occur in <span class="math inline">\(G_{p,h}^{\,r}\)</span> when <span class="math inline">\(N\nmid r\)</span>,
+and occurs for <span class="math inline">\(r=N\)</span> with only one choice of multiplicities, the <span class="math inline">\(j\)</span>-th
+monomial being used <span class="math inline">\(\nu_j\)</span> times. Hence <span class="math inline">\(B_t(G_{p,h})=0\)</span> for
+<span class="math inline">\(2\le t&lt;p^h\)</span>, and <span class="math inline">\(B_{p^h}(G_{p,h})\)</span> is the single multinomial
+coefficient <span class="math inline">\(N!/\prod_j\nu_j!\)</span>, whose valuation is <span class="math inline">\(h-1\)</span> by Legendre’s
+formula. No cancellation has to be controlled. The vanishing holds in
+<span class="math inline">\(\Z\)</span> and not only modulo <span class="math inline">\(p\)</span>; this is what allows the height to be
+computed from the truncated logarithm, without inferring it from a
+single Hasse coefficient.</p>
+<p>The second step makes the hypersurface smooth and keeps these
+coefficients (Proposition <a class="ref" href="#WB-0083.004">3.1</a>). Let <span class="math inline">\(G\)</span> be
+an integer form of degree <span class="math inline">\(u\)</span> in <span class="math inline">\(x_1,\ldots,x_u\)</span>, let <span class="math inline">\(Q\ge u+2\)</span> be a
+multiple of <span class="math inline">\(p\)</span>, and put <span class="math inline">\(m=Q-1\)</span>. We pass to the form
+<span class="math display">\[F_G=yzA_G+y^{Q+1}+\sum_{i=1}^{m}x_i^{Q+1}-x_1z^Q,\qquad
+ A_G=G\prod_{i=u+1}^{m}x_i+x_1^m,\]</span>
+of degree <span class="math inline">\(Q+1\)</span> in the <span class="math inline">\(Q+1\)</span> variables <span class="math inline">\(x_1,\ldots,x_m,y,z\)</span>. The
+exponent of <span class="math inline">\(z\)</span> shows that a contribution to <span class="math inline">\(B_t(F_G)\)</span> with <span class="math inline">\(t\le Q\)</span>
+can only use the term <span class="math inline">\(yzA_G\)</span>, and the padding variable <span class="math inline">\(x_{u+1}\)</span> then
+excludes the term <span class="math inline">\(x_1^m\)</span> of <span class="math inline">\(A_G\)</span>. So <span class="math inline">\(B_t(F_G)=B_t(G)\)</span> in <span class="math inline">\(\Z\)</span> for
+<span class="math inline">\(1\le t\le Q\)</span>. Smoothness is a computation with the partial derivatives
+modulo <span class="math inline">\(p\)</span>, and it uses <span class="math inline">\(p\mid Q\)</span>. The relation
+<span class="math inline">\(y(F_G)_y-z(F_G)_z=y^{Q+1}\)</span> forces <span class="math inline">\(y=0\)</span> at a singular point. The
+derivatives in the <span class="math inline">\(x_i\)</span> then give <span class="math inline">\(x_2=\cdots=x_m=0\)</span> and
+<span class="math inline">\(x_1^Q=z^Q\ne0\)</span>, and at such a point <span class="math inline">\((F_G)_y=zx_1^m\)</span> does not vanish.
+The argument is the same for all <span class="math inline">\(p\)</span>, including <span class="math inline">\(p=2\)</span>.</p>
+<p>Theorem A follows with <span class="math inline">\(G=G_{p,h}\)</span> and <span class="math inline">\(Q=p^h+p\)</span> for <span class="math inline">\(h\ge2\)</span>, and with
+the Fermat form <span class="math inline">\(x_1^{p-1}+\cdots+x_{p-1}^{p-1}\)</span> and <span class="math inline">\(Q=2p\)</span> for <span class="math inline">\(h=1\)</span>
+(Section <a class="ref" href="#s-5">5</a>).</p>
+<h2 id="s-2"><span class="n">2</span> Integral logarithms and the first nonzero term</h2>
+<p>This section states the external formal-group input and the elementary
+calculation that will extract the height.</p>
+<p>For a degree-<span class="math inline">\(u\)</span> homogeneous polynomial <span class="math inline">\(G\in\Z[x_1,\ldots,x_u]\)</span>, set
+<span class="anchor" id="eq-1"></span><span class="math display">\[B_t(G)=[(x_1\cdots x_u)^{t-1}]G^{t-1}\qquad(t\ge1).\tag{1}\]</span>
+Here the bracket denotes the indicated integer coefficient and
+<span class="math inline">\(B_1(G)=1\)</span>. The same notation is used for a polynomial in a different
+number of variables, always with degree equal to that number.</p>
+<article class="stmt proposition" id="WB-0083.002"><p class="sh"><a class="num" href="#WB-0083.002">Proposition 2.1</a> <span class="ttl">(Stienstra’s anticanonical specialization)</span>. <a class="tag" href="../../t/WB-0083.002/index.html" title="permanent address of this statement">WB-0083.002</a></p><div class="st it">
+<p>Let <span class="math inline">\(d\ge4\)</span> and let <span class="math inline">\(\widetilde F\in\Z_p[v_1,\ldots,v_d]\)</span> be
+homogeneous of degree <span class="math inline">\(d\)</span>, with nonzero reduction <span class="math inline">\(F\)</span> defining a smooth
+geometrically integral hypersurface <span class="math inline">\(X\subset\PP^{d-1}_{\F_p}\)</span>.
+There is an integral one-dimensional formal-group law over <span class="math inline">\(\Z_p\)</span>
+whose reduction represents <span class="math inline">\(\Phi_X\)</span> and whose normalized logarithm is
+<span class="anchor" id="eq-2"></span><span class="math display">\[L(T)=\sum_{t\ge1}\frac{B_t(\widetilde F)}{t}T^t.\tag{2}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0083.001">Theorem A</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 2 targeted proof check, 1 used and rechecked in this run</summary><ul><li><b>2026-11-30</b>, used and rechecked in this run; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Proposition 2.1 [prop-height-stienstra]] Outcome: PASS: For d&gt;=4 and a degree-d integral equation in d variables with nonzero smooth geometrically integral reduction, a one-dimensional integral formal group over Z_p specializes to the top Artin–Mazur group and has logarithm sum B_t T^t/t. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md ; records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed expert role: [Proposition 2.1 [prop-height-stienstra]] Outcome: PASS: complete exposed expert reading of all nine environments and non-environment proof/cost/scope text; final layout-only delta separately accepted. Known primary-source reading is attributed to the source role without double counting. No fresh independent attempt or PDF visual claim. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed newcomer role: [Proposition 2.1 [prop-height-stienstra]] Outcome: PASS: complete exposed newcomer reading of the earlier entire manuscript, accepted mathematical/editorial delta and exact final layout-only delta. The partial attempt remains disclosed. No independent attempt or personal PDF visual inspection by that worker is claimed. Record: the run&#x27;s records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json.</li></ul></details></article>
+<p>This is [<a href="#bib-height-Stienstra">Stienstra, 1987</a>, Theorem 1, pp. 907–908, and §3.9, p. 914],
+specialized to one hypersurface. We spell out the hypotheses in this
+form. The base <span class="math inline">\(\Z_p\)</span> is noetherian and flat over <span class="math inline">\(\Z\)</span>.
+In Stienstra’s notation the ambient projective dimension is <span class="math inline">\(N=d-1\)</span>
+and the codimension is <span class="math inline">\(r=1\)</span>, so his degree condition is
+<span class="math inline">\(d\ge d-N=1\)</span>.
+The polynomial is a nonzero divisor. Its quotient is flat over
+<span class="math inline">\(\Z_p\)</span>: if <span class="math inline">\(pA=\widetilde F B\)</span>, reduction modulo <span class="math inline">\(p\)</span> in the polynomial
+domain shows that <span class="math inline">\(B=pB_1\)</span>, after which cancellation gives
+<span class="math inline">\(A=\widetilde F B_1\)</span>. Thus the quotient is torsion-free over the
+discrete valuation ring; the same flatness holds on the projective
+charts. The degree is the number of variables. Stienstra’s indexing
+set of positive exponent vectors of this total degree therefore
+consists of the single vector <span class="math inline">\((1,\ldots,1)\)</span>, giving the dimension one
+and the diagonal coefficient in <a class="ref" href="#eq-2">(2)</a>.
+The base-change identification in his theorem gives the stated
+Artin–Mazur functor over <span class="math inline">\(\F_p\)</span>. More explicitly, on a constant
+nilpotent thickening the reduction map on units is split; its kernel
+is the sheaf of principal units. Its cohomology is the displayed
+kernel in Definition <a class="ref" href="#definition-1.1">1.1</a>. The comparison
+with the etale description is Stienstra’s §2.2 and Artin–Mazur’s
+II, §1, pp. 103–104.</p>
+<article class="stmt lemma" id="WB-0083.003"><p class="sh"><a class="num" href="#WB-0083.003">Lemma 2.2</a> <span class="ttl">(A first nonzero logarithmic coefficient)</span>. <a class="tag" href="../../t/WB-0083.003/index.html" title="permanent address of this statement">WB-0083.003</a></p><div class="st it">
+<p>Let <span class="math inline">\(\mathcal F\)</span> be a one-dimensional formal-group law over <span class="math inline">\(\Z_p\)</span>.
+Suppose that its normalized logarithm over <span class="math inline">\(\Q_p\)</span> satisfies
+<span class="math display">\[L(T)=T+\frac{B}{p^h}T^{p^h}+O(T^{p^h+1}),\qquad
+ h\ge1,\quad B\in\Z_p,\quad v_p(B)=h-1.\]</span>
+Then the reduction of <span class="math inline">\(\mathcal F\)</span> has height exactly <span class="math inline">\(h\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0083.001">Theorem A</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 computation or formal certificate, 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Lemma 2.2 [lem-height-truncated-log]] Outcome: PASS: For an integral one-dimensional formal group, log T+(B/p^h)T^(p^h)+O(T^(p^h+1)) with v_p(B)=h-1 gives height h after reduction. Exact vanishing of every lower logarithm term is required. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md ; records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Lemma 2.2 [lem-height-truncated-log]] Outcome: Existing V2 receipt PASS for five integer coefficient cases and four finite F_p-projective gradient cases. assertions=9 counts completed cases only, not primitive assertions, theorem proofs or geometric smoothness over all extensions. The separately recorded supplied-program replay is not counted again. No new execution in this registration-preparation role. Record: the run&#x27;s code/formal_height_construction_checks.py ; records/formal_heights_registration_preparation/FINITE_RECEIPT_ADAPTER.json ; records/formal_heights_computation/FRESH_CHECKS_V2.json ; records/formal_heights_computation/ORIGINAL_REPLAY.json ; records/formal_heights_computation/ORIGINAL_REPLAY_RESULTS.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed expert role: [Lemma 2.2 [lem-height-truncated-log]] Outcome: PASS: complete exposed expert reading of all nine environments and non-environment proof/cost/scope text; final layout-only delta separately accepted. Known primary-source reading is attributed to the source role without double counting. No fresh independent attempt or PDF visual claim. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed newcomer role: [Lemma 2.2 [lem-height-truncated-log]] Outcome: PASS: complete exposed newcomer reading of the earlier entire manuscript, accepted mathematical/editorial delta and exact final layout-only delta. The partial attempt remains disclosed. No independent attempt or personal PDF visual inspection by that worker is claimed. Record: the run&#x27;s records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 2.2] Followed.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(q=p^h\)</span> and <span class="math inline">\(a=B/q\)</span>. Composition of power series over <span class="math inline">\(\Q_p\)</span>
+gives
+<span class="math display">\[L^{-1}(T)=T-aT^q+O(T^{q+1}).\]</span>
+Multiplication by <span class="math inline">\(p\)</span> is <span class="math inline">\(L^{-1}(pL(T))\)</span>, so
+<span class="math display">\[\begin{align*}
+ [p]_{\mathcal F}(T)
+ &amp;=pT+(p-p^q)aT^q+O(T^{q+1})\\
+ &amp;=pT+(1-p^{q-1})\frac{B}{p^{h-1}}T^q+O(T^{q+1}).\end{align*}\]</span>
+The coefficients of <span class="math inline">\(T^2,\ldots,T^{q-1}\)</span> are exactly zero.
+The coefficient of <span class="math inline">\(T^q\)</span> is a <span class="math inline">\(p\)</span>-adic unit, since both factors in its
+last expression are units. The series is integral because
+<span class="math inline">\(\mathcal F\)</span> is integral. Reduction modulo <span class="math inline">\(p\)</span> proves the claim.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> A smooth equation preserving diagonal coefficients</h2>
+<p>This section gives the geometric construction independently of the
+particular coefficient polynomial that will enter it.</p>
+<article class="stmt proposition" id="WB-0083.004"><p class="sh"><a class="num" href="#WB-0083.004">Proposition 3.1</a> <span class="ttl">(Smooth stabilization)</span>. <a class="tag" href="../../t/WB-0083.004/index.html" title="permanent address of this statement">WB-0083.004</a></p><div class="st it">
+<p>Let <span class="math inline">\(G\in\Z[x_1,\ldots,x_u]\)</span> be homogeneous of degree <span class="math inline">\(u\ge1\)</span>.
+Let <span class="math inline">\(Q\)</span> be a positive multiple of <span class="math inline">\(p\)</span> with <span class="math inline">\(Q\ge u+2\)</span>, and set
+<span class="math inline">\(m=Q-1\)</span> and <span class="math inline">\(d=Q+1\)</span>. Define integer polynomials
+<span class="anchor" id="eq-3"></span><span class="anchor" id="eq-4"></span><span class="math display">\[\begin{align*}
+ A_G&amp;=G(x_1,\ldots,x_u)\prod_{i=u+1}^{m}x_i+x_1^m, \tag{3}\\
+ F_G&amp;=yzA_G+y^{Q+1}+\sum_{i=1}^{m}x_i^{Q+1}-x_1z^Q. \tag{4}\end{align*}\]</span>
+Then <span class="math inline">\(F_G\)</span> is homogeneous of degree <span class="math inline">\(d\)</span> in <span class="math inline">\(d\)</span> variables. Its
+reduction modulo <span class="math inline">\(p\)</span> defines a smooth geometrically integral
+anticanonical hypersurface in <span class="math inline">\(\PP^{d-1}_{\F_p}\)</span>. Moreover,
+<span class="anchor" id="eq-5"></span><span class="math display">\[B_t(F_G)=B_t(G)\quad\text{in }\Z\qquad(1\le t\le Q).\tag{5}\]</span>
+The same equations, for a degree-<span class="math inline">\(u\)</span> polynomial over any
+<span class="math inline">\(\F_p\)</span>-algebra <span class="math inline">\(R\)</span>, define a smooth projective family
+<span class="math inline">\(\pi:X_G\longrightarrow\Spec R\)</span> with geometrically integral fibres.
+The modules <span class="math inline">\(\pi_*\OO_{X_G}\)</span> and <span class="math inline">\(R^{d-2}\pi_*\OO_{X_G}\)</span> are
+canonically free of rank one, compatibly with every base change.
+The second is generated, through the hypersurface connecting map,
+by the Laurent class <span class="math inline">\((x_1\cdots x_myz)^{-1}\)</span>.
+On universal coefficient spaces the construction is an affine-linear
+closed embedding into the chart where the coefficient of <span class="math inline">\(y^d\)</span> is one.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0083.001">Theorem A</a>, <a href="#WB-0083.007">Corollary 5.1</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 2 computation or formal certificate, 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Proposition 3.1 [prop-height-stabilization]] Outcome: PASS: For every degree-u seed and positive p-multiple Q&gt;=u+2, the explicit degree-(Q+1) equation gives a smooth geometrically integral anticanonical hypersurface and preserves B_t over Z for 1&lt;=t&lt;=Q. Over every F_p-algebra it gives a smooth projective family, compatible canonical H0 and top coherent lines, and an affine-linear coefficient-space closed embedding. The three broader old rows are clause-scoped: no Frobenius-action formula is printed. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md ; records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Proposition 3.1 [prop-height-stabilization]] Outcome: Existing V2 receipt PASS for five integer coefficient cases and four finite F_p-projective gradient cases. assertions=9 counts completed cases only, not primitive assertions, theorem proofs or geometric smoothness over all extensions. The separately recorded supplied-program replay is not counted again. No new execution in this registration-preparation role. Record: the run&#x27;s code/formal_height_construction_checks.py ; records/formal_heights_registration_preparation/FINITE_RECEIPT_ADAPTER.json ; records/formal_heights_computation/FRESH_CHECKS_V2.json ; records/formal_heights_computation/ORIGINAL_REPLAY.json ; records/formal_heights_computation/ORIGINAL_REPLAY_RESULTS.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed expert role: [Proposition 3.1 [prop-height-stabilization]] Outcome: PASS: complete exposed expert reading of all nine environments and non-environment proof/cost/scope text; final layout-only delta separately accepted. Known primary-source reading is attributed to the source role without double counting. No fresh independent attempt or PDF visual claim. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed newcomer role: [Proposition 3.1 [prop-height-stabilization]] Outcome: PASS: complete exposed newcomer reading of the earlier entire manuscript, accepted mathematical/editorial delta and exact final layout-only delta. The partial attempt remains disclosed. No independent attempt or personal PDF visual inspection by that worker is claimed. Record: the run&#x27;s records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 3.1] Followed: the diagonal coefficients, the derivative identity y F_y - z F_z = y^(Q+1), the family; own program: B_t(F_G) = B_t(G) for t &lt;= Q in four cases, the derivative identities for (p,h) = (2,1), (3,1).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Both terms of <span class="math inline">\(A_G\)</span> have degree <span class="math inline">\(m\)</span>, so all the terms of <span class="math inline">\(F_G\)</span> have
+degree <span class="math inline">\(m+2=d\)</span>. The padding product is nonempty because <span class="math inline">\(m&gt;u\)</span>.</p>
+<p>Put <span class="math inline">\(r=t-1\)</span>, so <span class="math inline">\(0\le r&lt;Q\)</span>. In a contribution to
+<span class="math inline">\((x_1\cdots x_myz)^r\)</span> in <span class="math inline">\(F_G^r\)</span>, the term <span class="math inline">\(-x_1z^Q\)</span> cannot occur:
+its exponent of <span class="math inline">\(z\)</span> is already too large. The only other term involving
+<span class="math inline">\(z\)</span> is <span class="math inline">\(yzA_G\)</span>. Since each selection of this term contributes one
+power of <span class="math inline">\(z\)</span>, all <span class="math inline">\(r\)</span> factors must select it. In <span class="math inline">\(A_G^r\)</span>, the target
+power of the padding variable <span class="math inline">\(x_{u+1}\)</span> is <span class="math inline">\(r\)</span>; that variable has
+exponent one in <span class="math inline">\(G\prod_{i&gt;u}x_i\)</span> and does not occur in <span class="math inline">\(x_1^m\)</span>.
+Thus every factor selects the first term. Removing the padding proves
+<a class="ref" href="#eq-5">(5)</a>, including <span class="math inline">\(r=0\)</span> and the endpoint <span class="math inline">\(t=Q\)</span>.</p>
+<p>For smoothness work over <span class="math inline">\(\overline{\F}_p\)</span>. Since <span class="math inline">\(p\mid Q\)</span>, the
+partial derivatives satisfy
+<span class="math display">\[(F_G)_y=zA_G+y^Q,\qquad (F_G)_z=yA_G,
+ \qquad y(F_G)_y-z(F_G)_z=y^{Q+1}.\]</span>
+At a common zero of all partial derivatives, the last equality forces
+<span class="math inline">\(y=0\)</span>. The derivatives with respect to the other variables then give
+<span class="math display">\[x_i^Q=0\ (i&gt;1),\qquad x_1^Q=z^Q.\]</span>
+Consequently <span class="math inline">\(x_2=\cdots=x_m=0\)</span>. At a projective point, both <span class="math inline">\(x_1\)</span>
+and <span class="math inline">\(z\)</span> must be nonzero; otherwise every coordinate is zero. The
+padding product vanishes on this coordinate axis, whence
+<span class="math inline">\(A_G=x_1^m\)</span>. The remaining derivative <span class="math inline">\((F_G)_y=zx_1^m\)</span> is nonzero,
+a contradiction. This proves smoothness. It uses only <span class="math inline">\(p\mid Q\)</span>;
+it neither requires <span class="math inline">\(Q\)</span> to be a power of <span class="math inline">\(p\)</span> nor excludes <span class="math inline">\(p=2\)</span>.</p>
+<p>For the family over <span class="math inline">\(R\)</span>, the equation is monic in <span class="math inline">\(y\)</span>.
+Its homogeneous coordinate ring is free over <span class="math inline">\(R[x_1,\ldots,x_m,z]\)</span>
+with basis <span class="math inline">\(1,y,\ldots,y^{d-1}\)</span>, and is therefore flat over <span class="math inline">\(R\)</span>.
+Homogeneous localization is flat; its degree-zero summand is a direct
+summand as an <span class="math inline">\(R\)</span>-module, so each projective chart is flat over <span class="math inline">\(R\)</span>.
+The morphism is finitely presented, and the same derivative calculation
+works over the algebraic closure of every residue field. The criterion
+of flatness and geometrically smooth fibres proves that <span class="math inline">\(\pi\)</span> is smooth
+[<a href="#bib-height-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?01V8">01V8</a>].</p>
+<p>The hypersurface sequence over <span class="math inline">\(R\)</span> is
+<span class="math display">\[0\longrightarrow\OO_{\PP^{d-1}}(-d)
+   \xrightarrow{F_G}\OO_{\PP^{d-1}}
+   \longrightarrow\OO_X\longrightarrow0\]</span>
+and projective-space cohomology, over an arbitrary coefficient ring,
+gives <span class="math inline">\(\pi_*\OO_X=R\)</span> and the connecting isomorphism
+<span class="math display">\[R^{d-2}\pi_*\OO_X\simeq
+ H^{d-1}(\PP^{d-1}_R,\OO(-d))\simeq R\]</span>
+[<a href="#bib-height-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?01XT">01XT</a>]. In the standard affine-cover complex,
+the last module is the quotient of degree-<span class="math inline">\((-d)\)</span> Laurent monomials
+by those with some nonnegative exponent. Its only surviving monomial
+is <span class="math inline">\((x_1\cdots x_myz)^{-1}\)</span>. This also makes both identifications
+compatible with arbitrary base change. On a geometric fibre,
+<span class="math inline">\(H^0(\OO_X)\)</span> is the ground field, so that fibre is connected.
+It is regular by smoothness;
+its local rings are domains [<a href="#bib-height-Stacks">The Stacks Project Authors, 2026</a>, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?00NP">00NP</a>], so its
+irreducible components are disjoint. Connectedness therefore gives
+geometric integrality.
+Taking determinants in the conormal sequence, using
+<span class="math inline">\(\omega_{\PP^{d-1}}=\OO(-d)\)</span> and conormal bundle <span class="math inline">\(\OO_X(-d)\)</span>,
+gives <span class="math inline">\(\omega_X\simeq\OO_X\)</span> on each fibre. The hypersurface is
+anticanonical because its degree equals the number of homogeneous
+variables.</p>
+<p>Finally, multiplication of the monomials of <span class="math inline">\(G\)</span> by
+<span class="math inline">\(yz\prod_{i&gt;u}x_i\)</span> gives distinct coefficient positions, none occupied
+by a fixed term of <span class="math inline">\(F_G\)</span>. Projection onto those positions recovers
+every input coefficient. The other positions are fixed constants,
+which proves the claimed affine-linear closed embedding.</p>
+<p class="qed">□</p></div>
+<p>The integer identity in this proposition is stronger than equality of
+the first Hasse coefficient modulo <span class="math inline">\(p\)</span>. The range <span class="math inline">\(t\le Q\)</span> and the
+presence of a padding variable will both be needed for the height
+calculation.</p>
+<p>The least admissible multiple <span class="math inline">\(Q\ge u+2\)</span> gives <span class="math inline">\(d\le u+p+2\)</span>.
+If a polynomial is represented by a division-free arithmetic circuit,
+the construction adds <span class="math inline">\(O(d\log d)\)</span> gates: use products for the padding
+and repeated squaring for the pure powers. A list of <span class="math inline">\(T\)</span> monomials
+gains at most <span class="math inline">\(m+3\)</span> monomials. These representation bounds do not
+require expanding the universal coefficient space.</p>
+<h2 id="s-4"><span class="n">4</span> An integer polynomial with one diagonal contribution</h2>
+<p>This section constructs the coefficient data for heights at least two.
+We follow the separated-variable idea in
+[<a href="#bib-height-KTYII">Kawakami et al., 2025b</a>, proof of Theorem 4.18]: one monomial is
+<span class="math inline">\(x_1^{p^h-1}\)</span> and all other monomials are independent of <span class="math inline">\(x_1\)</span>.
+The additional construction below fixes their exponents so that the
+first diagonal coefficient has exactly one prescribed multiplicity vector.
+We first give the elementary binary selection used for its exponents.</p>
+<article class="stmt lemma" id="WB-0083.005"><p class="sh"><a class="num" href="#WB-0083.005">Lemma 4.1</a> <span class="ttl">(Binary weighted sums)</span>. <a class="tag" href="../../t/WB-0083.005/index.html" title="permanent address of this statement">WB-0083.005</a></p><div class="st it">
+<p>Let <span class="math inline">\(1=w_1\le\cdots\le w_r\)</span> be positive integers satisfying
+<span class="math display">\[w_j\le1+\sum_{i&lt;j}w_i\qquad(1\le j\le r).\]</span>
+Every integer between zero and <span class="math inline">\(\sum_iw_i\)</span> is a sum of a sublist.
+More precisely, the descending greedy rule, selecting <span class="math inline">\(w_j\)</span> whenever
+it does not exceed the remaining target, always leaves remainder zero.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0083.006">Proposition 4.2</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Lemma 4.1 [lem-height-binary-sums]] Outcome: PASS: A nondecreasing positive integer list with w_1=1 and w_j&lt;=1+sum of earlier weights represents every target from zero to its sum by a sublist; descending greedy selection succeeds. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md ; records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed expert role: [Lemma 4.1 [lem-height-binary-sums]] Outcome: PASS: complete exposed expert reading of all nine environments and non-environment proof/cost/scope text; final layout-only delta separately accepted. Known primary-source reading is attributed to the source role without double counting. No fresh independent attempt or PDF visual claim. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed newcomer role: [Lemma 4.1 [lem-height-binary-sums]] Outcome: PASS: complete exposed newcomer reading of the earlier entire manuscript, accepted mathematical/editorial delta and exact final layout-only delta. The partial attempt remains disclosed. No independent attempt or personal PDF visual inspection by that worker is claimed. Record: the run&#x27;s records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Induct on <span class="math inline">\(r\)</span>. Write <span class="math inline">\(W=\sum_{i&lt;r}w_i\)</span> and let the target be <span class="math inline">\(t\)</span>.
+If <span class="math inline">\(t\ge w_r\)</span>, the new target <span class="math inline">\(t-w_r\)</span> lies between zero and <span class="math inline">\(W\)</span>.
+If <span class="math inline">\(t&lt;w_r\)</span>, then <span class="math inline">\(t\le w_r-1\le W\)</span>, so omitting <span class="math inline">\(w_r\)</span> leaves a
+target in the same range. Induction proves both assertions.</p>
+<p class="qed">□</p></div>
+<p>Fix <span class="math inline">\(h\ge2\)</span> and put
+<span class="math display">\[N=p^h-1,\qquad s=(2h-1)(p-1).\]</span>
+Form a nondecreasing list <span class="math inline">\(\nu=(\nu_1,\ldots,\nu_s)\)</span> of powers of <span class="math inline">\(p\)</span>
+with the following multiplicities:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Entry</th>
+<th style="text-align: center;">Multiplicity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2p-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(p^k\)</span>, <span class="math inline">\(1\le k\le h-2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2p-2\)</span> for each <span class="math inline">\(k\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(p^{h-1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(p-2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The middle range is empty when <span class="math inline">\(h=2\)</span>, and the last multiplicity is
+zero when <span class="math inline">\(p=2\)</span>. Distinguish the first entry <span class="math inline">\(\nu_1=1\)</span>, set
+<span class="math inline">\(w_j=\nu_{j+1}\)</span> for <span class="math inline">\(1\le j\le s-1\)</span>, and write
+<span class="math inline">\(S_0=0\)</span>, <span class="math inline">\(S_j=\sum_{i=1}^jw_i\)</span>.</p>
+<p>For <span class="math inline">\(0\le t\le N-1\)</span>, choose a binary vector
+<span class="math inline">\(u_t\in\{0,1\}^{s-1}\)</span> by the following explicit rule. If <span class="math inline">\(t=S_j\)</span>,
+take the vector whose first <span class="math inline">\(j\)</span> entries are one and whose others are
+zero. At every other <span class="math inline">\(t\)</span>, use the descending greedy selection for
+the list <span class="math inline">\(w\)</span>, with the distinguished first entry of <span class="math inline">\(\nu\)</span> removed.
+In <span class="math inline">\(N\)</span> variables define
+<span class="anchor" id="eq-6"></span><span class="math display">\[M_1=x_1^N,\qquad
+ M_{j+1}=\prod_{t=1}^{N-1}
+       x_{t+1}^{\,1+u_{t,j}-u_{t-1,j}},\qquad
+ G_{p,h}=\sum_{j=1}^{s}M_j.\tag{6}\]</span></p>
+<article class="stmt proposition" id="WB-0083.006"><p class="sh"><a class="num" href="#WB-0083.006">Proposition 4.2</a> <span class="ttl">(The exact integer coefficient)</span>. <a class="tag" href="../../t/WB-0083.006/index.html" title="permanent address of this statement">WB-0083.006</a></p><div class="st it">
+<p>The vectors above satisfy <span class="math inline">\(w\cdot u_t=t\)</span> for every <span class="math inline">\(0\le t\le N-1\)</span>.
+The monomials in <a class="ref" href="#eq-6">(6)</a> are pairwise
+distinct and have degree <span class="math inline">\(N\)</span>; the exponents in <span class="math inline">\(M_2,\ldots,M_s\)</span>
+belong to <span class="math inline">\(\{0,1,2\}\)</span>. For every integer <span class="math inline">\(r\ge0\)</span>,
+<span class="anchor" id="eq-7"></span><span class="math display">\[B_{r+1}(G_{p,h})=
+ \begin{cases}
+ 0,&amp;N\nmid r,\\[1mm]
+ \displaystyle\frac{(aN)!}{\prod_{j=1}^{s}(a\nu_j)!},
+       &amp;r=aN,
+ \end{cases}\tag{7}\]</span>
+where the second case includes <span class="math inline">\(a=0\)</span>. Consequently
+<span class="anchor" id="eq-8"></span><span class="math display">\[B_t(G_{p,h})=0\ (2\le t&lt;p^h),\qquad
+ v_p\bigl(B_{p^h}(G_{p,h})\bigr)=h-1.\tag{8}\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0083.005">Lemma 4.1</a>. <b>Used by:</b> <a href="#WB-0083.001">Theorem A</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 2 computation or formal certificate, 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Proposition 4.2 [prop-height-seed]] Outcome: PASS: For h&gt;=2, the binary construction gives distinct degree-N monomials, N=p^h-1, with non-leading exponents 0,1,2. For every r&gt;=0 the diagonal coefficient is zero unless r=aN and otherwise equals (aN)!/prod(a nu_j)!. Lower coefficients vanish and v_p(B_(p^h))=h-1. The following paragraph retains the vector/circuit/output-sensitive costs. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md ; records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Proposition 4.2 [prop-height-seed]] Outcome: Existing V2 receipt PASS for five integer coefficient cases and four finite F_p-projective gradient cases. assertions=9 counts completed cases only, not primitive assertions, theorem proofs or geometric smoothness over all extensions. The separately recorded supplied-program replay is not counted again. No new execution in this registration-preparation role. Record: the run&#x27;s code/formal_height_construction_checks.py ; records/formal_heights_registration_preparation/FINITE_RECEIPT_ADAPTER.json ; records/formal_heights_computation/FRESH_CHECKS_V2.json ; records/formal_heights_computation/ORIGINAL_REPLAY.json ; records/formal_heights_computation/ORIGINAL_REPLAY_RESULTS.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed expert role: [Proposition 4.2 [prop-height-seed]] Outcome: PASS: complete exposed expert reading of all nine environments and non-environment proof/cost/scope text; final layout-only delta separately accepted. Known primary-source reading is attributed to the source role without double counting. No fresh independent attempt or PDF visual claim. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed newcomer role: [Proposition 4.2 [prop-height-seed]] Outcome: PASS: complete exposed newcomer reading of the earlier entire manuscript, accepted mathematical/editorial delta and exact final layout-only delta. The partial attempt remains disclosed. No independent attempt or personal PDF visual inspection by that worker is claimed. Record: the run&#x27;s records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json.</li><li><b>2026-11-30</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 4.2] Followed; own program: the multiplicity list, the binary vectors, the monomials and every diagonal coefficient up to degree p^h for (2,2), (2,3), (3,2), (2,4); the valuation also for (5,2).</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The number of entries and their sum are
+<span class="math display">\[\begin{align*}
+ (2p-1)+(h-2)(2p-2)+(p-2)&amp;=(2h-1)(p-1)=s,\\
+ (2p-1)+2(p-1)\sum_{k=1}^{h-2}p^k+(p-2)p^{h-1}
+ &amp;=p^h-1=N.\end{align*}\]</span>
+Thus <span class="math inline">\(\sum_jw_j=N-1\)</span>. The list <span class="math inline">\(w\)</span> begins with <span class="math inline">\(2p-2\)</span> ones.
+Before its first entry of weight <span class="math inline">\(p^k\)</span>, the total of its lower weights
+is <span class="math inline">\(2(p^k-1)\)</span>. It therefore satisfies the hypothesis of
+Lemma <a class="ref" href="#WB-0083.005">4.1</a>. The greedy vectors have the
+required weighted sums, as do the prescribed prefix vectors. In
+particular <span class="math inline">\(u_0=0\)</span> and <span class="math inline">\(u_{N-1}=(1,\ldots,1)\)</span>.</p>
+<p>Every displayed exponent is zero, one or two. Telescoping gives
+<span class="math display">\[\deg M_{j+1}
+ =N-1+u_{N-1,j}-u_{0,j}=N.\]</span>
+Only <span class="math inline">\(M_1\)</span> involves <span class="math inline">\(x_1\)</span>. If exponent columns <span class="math inline">\(j&lt;k\)</span> among the
+other monomials agreed, their successive differences and <span class="math inline">\(u_0=0\)</span>
+would give <span class="math inline">\(u_{t,j}=u_{t,k}\)</span> for all <span class="math inline">\(t\)</span>. The prefix vector at
+<span class="math inline">\(t=S_j\)</span> contradicts this. All the monomials are therefore distinct.</p>
+<p>Consider a contribution to <span class="math inline">\((x_1\cdots x_N)^r\)</span> in <span class="math inline">\(G_{p,h}^r\)</span>.
+Let <span class="math inline">\(n_j\)</span> be the number of copies of <span class="math inline">\(M_j\)</span> selected. The exponent of
+<span class="math inline">\(x_1\)</span> is <span class="math inline">\(Nn_1\)</span>, so a contribution is possible only if <span class="math inline">\(r=aN\)</span>.
+Then <span class="math inline">\(n_1=a\)</span> and, putting <span class="math inline">\(n'=(n_2,\ldots,n_s)\)</span>, we have
+<span class="math display">\[\sum_{j=2}^sn_j=a(N-1).\]</span>
+The exponent condition at <span class="math inline">\(x_{t+1}\)</span> is consequently
+<span class="math display">\[(u_t-u_{t-1})\cdot n'=a.\]</span>
+Summing from <span class="math inline">\(u_0=0\)</span> gives <span class="math inline">\(u_t\cdot n'=at\)</span>.
+At <span class="math inline">\(t=S_j\)</span>, the prefix vectors give
+<span class="math inline">\(n_2+\cdots+n_{j+1}=aS_j\)</span>. Successive differences force
+<span class="math inline">\(n_{j+1}=aw_j\)</span>. Conversely the vector <span class="math inline">\(n=a\nu\)</span> has the required
+sum and every required exponent, since <span class="math inline">\(w\cdot u_t=t\)</span>.
+There is exactly one count vector, and the multinomial theorem gives
+<a class="ref" href="#eq-7">(7)</a>.</p>
+<p>For <span class="math inline">\(2\le t&lt;p^h\)</span> one has <span class="math inline">\(0&lt;t-1&lt;N\)</span>, proving the vanishing.
+At <span class="math inline">\(t=p^h\)</span> the coefficient is <span class="math inline">\(N!/\prod_j\nu_j!\)</span>.
+For a nonnegative integer <span class="math inline">\(b\)</span>, let <span class="math inline">\(s_p(b)\)</span> be its base-<span class="math inline">\(p\)</span> digit
+sum. Counting the factors divisible by each power of <span class="math inline">\(p\)</span> gives
+<span class="math inline">\(v_p(b!)=(b-s_p(b))/(p-1)\)</span>. Each <span class="math inline">\(\nu_j\)</span> is a power of <span class="math inline">\(p\)</span>, whereas
+<span class="math inline">\(s_p(N)=h(p-1)\)</span>. It follows that
+<span class="math display">\[v_p\left(\frac{N!}{\prod_j\nu_j!}\right)
+ =\frac{s-h(p-1)}{p-1}=h-1.\]</span>
+This proves <a class="ref" href="#eq-8">(8)</a>.</p>
+<p class="qed">□</p></div>
+<p>The algorithm uses <span class="math inline">\(N\)</span> binary vectors of length <span class="math inline">\(s-1\)</span>.
+Each is obtained by at most <span class="math inline">\(s-1\)</span> comparisons and subtractions on
+integers of <span class="math inline">\(O(\log N)\)</span> bits. Adjacent differences give the full
+exponent table. Precomputing the squares of the variables builds
+each of <span class="math inline">\(M_2,\ldots,M_s\)</span> with <span class="math inline">\(O(N)\)</span> multiplications, while repeated
+squaring builds <span class="math inline">\(x_1^N\)</span> with <span class="math inline">\(O(\log N)\)</span> multiplications. This gives
+an explicit division-free arithmetic circuit with
+<span class="math inline">\(O(Ns+\log N)\)</span> gates. These are construction bounds in the displayed
+size <span class="math inline">\(N\)</span>. Since all <span class="math inline">\(\nu_j\ge1\)</span> and their sum is <span class="math inline">\(N\)</span>, one has <span class="math inline">\(s\le N\)</span>.
+Thus the equation in Theorem A is constructed in time polynomial in
+its displayed degree, including the bit cost of the integer operations.
+This is not a polynomial bound in the binary length of <span class="math inline">\(h\)</span>.</p>
+<h2 id="s-5"><span class="n">5</span> The hypersurfaces and their heights</h2>
+<p>We now combine the integer coefficient and the smooth equation.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0083.001">A</a>.</em>
+First let <span class="math inline">\(h\ge2\)</span>, put <span class="math inline">\(q=p^h\)</span>, and take <span class="math inline">\(G_{p,h}\)</span> from
+Proposition <a class="ref" href="#WB-0083.006">4.2</a>. It has degree and variable count
+<span class="math inline">\(u=q-1\)</span>. Set <span class="math inline">\(Q=q+p\)</span>. Then <span class="math inline">\(p\mid Q\)</span>, <span class="math inline">\(Q\ge u+2\)</span>, and <span class="math inline">\(Q\ge q\)</span>.
+Proposition <a class="ref" href="#WB-0083.004">3.1</a> gives a smooth
+geometrically integral hypersurface with degree and variable count
+<span class="math inline">\(Q+1=q+p+1\)</span>, and the required dimension <span class="math inline">\(q+p-1\)</span>.</p>
+<p>Use its displayed integer equation as a <span class="math inline">\(\Z_p\)</span>-lift. The exact
+coefficient identity gives
+<span class="math display">\[B_t(F_{G_{p,h}})=0\quad(2\le t&lt;q),\qquad
+ v_p\bigl(B_q(F_{G_{p,h}})\bigr)=h-1.\]</span>
+By Proposition <a class="ref" href="#WB-0083.002">2.1</a> its formal-group logarithm
+is <span class="math inline">\(T+(B_q/q)T^q+O(T^{q+1})\)</span>.
+Lemma <a class="ref" href="#WB-0083.003">2.2</a> proves that its height is <span class="math inline">\(h\)</span>.</p>
+<p>For <span class="math inline">\(h=1\)</span>, take the integer Fermat polynomial
+<span class="math display">\[G=x_1^{p-1}+\cdots+x_{p-1}^{p-1}\]</span>
+of degree <span class="math inline">\(u=p-1\)</span> in <span class="math inline">\(p-1\)</span> variables. For <span class="math inline">\(2\le t&lt;p\)</span>, a diagonal
+contribution is impossible: all exponents of each variable are
+multiples of <span class="math inline">\(p-1\)</span>, whereas the target exponent lies strictly
+between zero and <span class="math inline">\(p-1\)</span>. At <span class="math inline">\(t=p\)</span>, every one of the <span class="math inline">\(p-1\)</span> monomials
+must occur once, giving <span class="math inline">\(B_p(G)=(p-1)!\)</span>, a <span class="math inline">\(p\)</span>-adic unit.
+This also covers <span class="math inline">\(p=2\)</span>, when <span class="math inline">\(G=x_1\)</span> and there are no intermediate
+values of <span class="math inline">\(t\)</span>. Set <span class="math inline">\(Q=2p\)</span>. Then <span class="math inline">\(Q\ge u+2\)</span> and <span class="math inline">\(Q\ge p\)</span>.
+The same two propositions and the same logarithmic lemma give a
+smooth hypersurface of height one with degree and variable count
+<span class="math inline">\(2p+1=p^1+p+1\)</span>.</p>
+<p>Every step of the binary construction and every term of
+<a class="ref" href="#eq-4">(4)</a> is specified. Reducing these
+integer coefficients modulo <span class="math inline">\(p\)</span> gives the promised equation over
+the prime field.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0083.007"><p class="sh"><a class="num" href="#WB-0083.007">Corollary 5.1</a> <span class="ttl">(Larger degrees)</span>. <a class="tag" href="../../t/WB-0083.007/index.html" title="permanent address of this statement">WB-0083.007</a></p><div class="st it">
+<p>Fix <span class="math inline">\(p\)</span> and <span class="math inline">\(h\ge1\)</span>. For every integer <span class="math inline">\(d\ge p^h+p+1\)</span> with
+<span class="math inline">\(d\equiv1\pmod p\)</span>, there is an explicit smooth geometrically integral
+anticanonical hypersurface of degree <span class="math inline">\(d\)</span> in <span class="math inline">\(\PP^{d-1}_{\F_p}\)</span>
+whose top Artin–Mazur formal group has height <span class="math inline">\(h\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0083.004">Proposition 3.1</a></p><details class="checks" data-pagefind-ignore><summary>3 checks: 3 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Corollary 5.1 [cor-height-larger-degrees]] Outcome: PASS: For fixed p,h&gt;=1, every d&gt;=p^h+p+1 with d congruent 1 mod p is realized over F_p by an explicit smooth geometrically integral anticanonical hypersurface of height h. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md ; records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed expert role: [Corollary 5.1 [cor-height-larger-degrees]] Outcome: PASS: complete exposed expert reading of all nine environments and non-environment proof/cost/scope text; final layout-only delta separately accepted. Known primary-source reading is attributed to the source role without double counting. No fresh independent attempt or PDF visual claim. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed newcomer role: [Corollary 5.1 [cor-height-larger-degrees]] Outcome: PASS: complete exposed newcomer reading of the earlier entire manuscript, accepted mathematical/editorial delta and exact final layout-only delta. The partial attempt remains disclosed. No independent attempt or personal PDF visual inspection by that worker is claimed. Record: the run&#x27;s records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+Use the same coefficient polynomial as in the proof of Theorem A and
+set <span class="math inline">\(Q=d-1\)</span>. It is a multiple of <span class="math inline">\(p\)</span>, has <span class="math inline">\(Q\ge u+2\)</span>, and satisfies
+<span class="math inline">\(Q\ge p^h\)</span>. Proposition <a class="ref" href="#WB-0083.004">3.1</a> therefore
+preserves every coefficient needed for the identical logarithm
+calculation. No extension of the ground field occurs.</p>
+<p class="qed">□</p></div>
+<article class="stmt example" id="WB-0083.008"><p class="sh"><a class="num" href="#WB-0083.008">Example 5.2</a> <span class="ttl">(Height two in characteristic two)</span>. <a class="tag" href="../../t/WB-0083.008/index.html" title="permanent address of this statement">WB-0083.008</a></p><div class="st">
+<p>For <span class="math inline">\(p=2\)</span> and <span class="math inline">\(h=2\)</span>, the multiplicity list is <span class="math inline">\((1,1,1)\)</span>.
+The vectors are <span class="math inline">\((0,0),(1,0),(1,1)\)</span> and the coefficient polynomial is
+<span class="math display">\[G=x_1^3+x_2^2x_3+x_2x_3^2.\]</span>
+It has <span class="math inline">\(B_2(G)=B_3(G)=0\)</span> and <span class="math inline">\(B_4(G)=3!=6\)</span>.
+With <span class="math inline">\(Q=6\)</span>, the explicit smooth hypersurface in <span class="math inline">\(\PP^6_{\F_2}\)</span> is
+<span class="math display">\[yz\bigl((x_1^3+x_2^2x_3+x_2x_3^2)x_4x_5+x_1^5\bigr)
+ +y^7+\sum_{i=1}^5x_i^7-x_1z^6=0.\]</span>
+For its integer lift the logarithm begins
+<span class="math inline">\(L(T)=T+\tfrac32T^4+O(T^5)\)</span>, and hence
+<span class="math display">\[[2](T)=2T-21T^4+O(T^5).\]</span>
+The first nonzero term modulo two is <span class="math inline">\(T^4\)</span>, giving height two.
+The larger dimension of this example is not needed to realize that
+height: the earlier characteristic-two constructions already do so
+in smaller dimension. It illustrates the uniform equation and the
+integer precision in its proof.</p>
+</div><details class="checks" data-pagefind-ignore><summary>5 checks: 1 computation or formal certificate, 4 targeted proof check</summary><ul><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Example 5.2 [ex-height-two]] Outcome: PASS: The displayed p=2,h=2 degree-seven example has B_2=B_3=0, B_4=6, and [2](T)=2T-21T^4+O(T^5), hence height two. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md ; records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json ; records/formal_heights_root_final_reading.md.</li><li><b>2026-11-30</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode, current run: [Example 5.2 [ex-height-two]] Outcome: Existing V2 receipt PASS for five integer coefficient cases and four finite F_p-projective gradient cases. assertions=9 counts completed cases only, not primitive assertions, theorem proofs or geometric smoothness over all extensions. The separately recorded supplied-program replay is not counted again. No new execution in this registration-preparation role. Record: the run&#x27;s code/formal_height_construction_checks.py ; records/formal_heights_registration_preparation/FINITE_RECEIPT_ADAPTER.json ; records/formal_heights_computation/FRESH_CHECKS_V2.json ; records/formal_heights_computation/ORIGINAL_REPLAY.json ; records/formal_heights_computation/ORIGINAL_REPLAY_RESULTS.json.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed expert role: [Example 5.2 [ex-height-two]] Outcome: PASS: complete exposed expert reading of all nine environments and non-environment proof/cost/scope text; final layout-only delta separately accepted. Known primary-source reading is attributed to the source role without double counting. No fresh independent attempt or PDF visual claim. Record: the run&#x27;s records/formal_heights_exposed/full_expert/FULL_EXPERT_REVIEW.md.</li><li><b>2026-11-30</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode, separate exposed newcomer role: [Example 5.2 [ex-height-two]] Outcome: PASS: complete exposed newcomer reading of the earlier entire manuscript, accepted mathematical/editorial delta and exact final layout-only delta. The partial attempt remains disclosed. No independent attempt or personal PDF visual inspection by that worker is claimed. Record: the run&#x27;s records/formal_heights_newcomer_layout_delta/ACCEPTANCE.json.</li><li><b>2026-11-30</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Example 5.2] Recomputed: 1, 0, 0, 6 and [2](T) = 2T - 21T^4 + ...; h = 3: B_8 = 1260.</li></ul></details></article>
+<p>For the next characteristic-two case, <span class="math inline">\(h=3\)</span>, the multiplicity list
+is <span class="math inline">\((1,1,1,2,2)\)</span> and the first nonzero coefficient is
+<span class="math inline">\(B_8=7!/(2!2!)=1260\)</span>. Its valuation is two, exactly as required.
+The smooth degree is eleven. These small integer calculations
+illustrate Proposition <a class="ref" href="#WB-0083.006">4.2</a>; the proposition proves
+the construction for every <span class="math inline">\(p\)</span> and <span class="math inline">\(h\)</span>.</p>
+<h2 id="s-6"><span class="n">6</span> Scope and further questions</h2>
+<p>The theorem settles explicit realization of every finite height over
+each prime field when the dimension may grow. It gives no optimal
+dimension or degree. The characteristic-two even-height examples of
+Kawakami–Takamatsu–Yoshikawa show that a uniform construction can be
+far from the best one for a particular prime and height.</p>
+<p>One can therefore ask for the least dimension of a smooth
+anticanonical hypersurface over <span class="math inline">\(\F_p\)</span> with a specified height, and
+for constructions in smaller degrees outside the congruence class
+of Corollary <a class="ref" href="#WB-0083.007">5.1</a>. Neither question is
+answered here. The degree <span class="math inline">\(p^h+p+1\)</span> is exponential in <span class="math inline">\(h\)</span> for fixed
+<span class="math inline">\(p\)</span>; the construction does not give an equation of polynomial size
+in a binary-encoded varying height. Infinite height is also outside
+the finite-height assertion.</p>
+<p>Only finitely many coefficients are preserved by each choice of
+<span class="math inline">\(Q\)</span>. No equality of the entire logarithms before and after
+stabilization is claimed. The intermediate coefficient polynomial
+need not define a smooth variety; its formal group is never used.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, found the construction and its
+proof in November 2026 and wrote the paper on 30 November 2026. Claude
+Fable 5.2 (Anthropic) at effort max rewrote the first section for readers of
+the field, without changing any statement. Claude Opus 5.5 (Anthropic) at
+effort max followed every proof before posting, compared the cited places,
+and recomputed with a program of its own the binary construction, the
+diagonal coefficients of the smooth equations and the first terms of
+<span class="math inline">\([p](T)\)</span> for small <span class="math inline">\(p\)</span> and <span class="math inline">\(h\)</span>; the equations and these finite checks are in
+the workbench, <a href="https://github.com/KokunoYumeto/algebraic-cycles-and-motives-workbench" class="uri">https://github.com/KokunoYumeto/algebraic-cycles-and-motives-workbench</a>, and the records of the checks are
+indexed at <a href="https://github.com/KokunoYumeto/mathematics-workbenches" class="uri">https://github.com/KokunoYumeto/mathematics-workbenches</a>. No human has checked this paper, and none of it
+is formalized. The text and the programs are dedicated to the public domain
+under CC0 1.0.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-height-ArtinMazur"><span class="lab">[Artin and Mazur, 1977]</span>Michael Artin and Barry Mazur, <em>Formal groups arising from algebraic varieties</em>,
+Annales Scientifiques de l’École Normale Supérieure (4) <strong>10</strong>
+(1977), no. 1, 87–131. <a href="https://doi.org/10.24033/asens.1322" class="uri">https://doi.org/10.24033/asens.1322</a>.</li><li id="bib-height-Stienstra"><span class="lab">[Stienstra, 1987]</span>Jan Stienstra, <em>Formal group laws arising from algebraic varieties</em>,
+American Journal of Mathematics <strong>109</strong> (1987), no. 5, 907–925.
+<a href="https://doi.org/10.2307/2374494" class="uri">https://doi.org/10.2307/2374494</a>.</li><li id="bib-height-KTYI"><span class="lab">[Kawakami et al., 2025a]</span>Tatsuro Kawakami, Teppei Takamatsu and Shou Yoshikawa,
+<em>Fedder type criteria for quasi-F-splitting I</em>,
+arXiv:2204.10076v3, version of 21 November 2025.
+<a href="https://arxiv.org/abs/2204.10076v3" class="uri">https://arxiv.org/abs/2204.10076v3</a>.</li><li id="bib-height-KTYII"><span class="lab">[Kawakami et al., 2025b]</span>Tatsuro Kawakami, Teppei Takamatsu and Shou Yoshikawa,
+<em>Fedder type criteria for quasi-F-splitting II</em>,
+arXiv:2511.17270v1, 21 November 2025.
+<a href="https://arxiv.org/abs/2511.17270v1" class="uri">https://arxiv.org/abs/2511.17270v1</a>.</li><li id="bib-height-Stacks"><span class="lab">[The Stacks Project Authors, 2026]</span>The Stacks Project Authors, <em>The Stacks Project</em>,
+<a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>, accessed 30 November 2026.
+Tags are given at the point of use.</li><li id="bib-height-BGP2025"><span class="lab">[Batubara, Garzella and Pan, 2025]</span>Ryan Batubara, Jack J. Garzella and Alex Pan,
+<em>K3 surfaces of any Artin–Mazur height over <span class="math inline">\(\mathbb F_5\)</span> and
+<span class="math inline">\(\mathbb F_7\)</span> via quasi-<span class="math inline">\(F\)</span>-split singularities and GPU acceleration</em>,
+<a href="https://arxiv.org/abs/2502.12428v3">arXiv:2502.12428v3</a>,
+11 July 2025.</li><li id="bib-height-BGHM2026"><span class="lab">[Batubara et al., 2026]</span>Ryan Batubara, Jack J. Garzella, Yongyuan Huang and Maximus Mellberg,
+<em>Newton strata realization for hypersurfaces via explicit <span class="math inline">\(p\)</span>-adic cohomology</em>,
+Research in Number Theory <strong>12</strong> (2026), article 110, 23 pp.
+<a href="https://doi.org/10.1007/s40993-026-00802-6">doi:10.1007/s40993-026-00802-6</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

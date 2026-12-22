@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free-monoid comparison can fail under total asphericity and hold without filteredness | Mathematics workbenches</title><meta name="description" content="A totally aspherical category in Grothendieck’s sense can index free monoids with injective nonerasing substitutions for which the classifying space of the Grothendieck construction is a prescribed wedge of two-spheres and the classifying space of the monoid colimit is contractible. A single sphere "><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Z": "\\mathbb Z", "El": "\\operatorname{El}", "colim": "\\operatorname*{colim}", "Mon": "\\mathbf{Mon}", "Sets": "\\mathbf{Set}", "Ab": "\\mathbf{Ab}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0199</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Free-monoid comparison can fail under total asphericity and hold without filteredness</h1><p class="meta">WB-0199 · <a href="https://hexagonmath.org/2612.01502">hexagon:2612.01502</a> · <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench/tree/main/work/WB-0199/v1">source, checks and records</a> · 10 December 2026</p><p class="meta">Field: <a href="../../index.html#homotopy-and-categories-workbench">Homotopy and categories</a></p><p class="meta">Cites, among these works: <a href="../WB-0011/index.html">Grothendieck's totally aspherical categories need not have exact colimits</a>; <a href="../WB-0023/index.html">Dyadic exactness for ordered binary vector spaces via Isbell–Mitchell and Hubička–Nešetřil</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode</p>
+<div class="abstract" data-pagefind-body><p>A totally aspherical category in Grothendieck’s sense can
+index free monoids with injective nonerasing substitutions
+for which the classifying space of the Grothendieck construction
+is a prescribed wedge of two-spheres and the classifying space
+of the monoid colimit is contractible. A single sphere already
+occurs with countably many objects, an initial object, finite
+hom-sets, only monomorphisms and finite-rank stages. We use
+Quillen’s Theorem A and Thomason’s comparison, then compute the
+integral chains by cutting words at descents. Conversely, every
+connected nonempty category with exact integral colimits passes
+all free-monoid tests, even with erasures. Fiedorowicz’s
+augmentation-ideal argument gives the extension to flat ideals.
+The nonfiltered example of Isbell and Mitchell thus passes every
+test. For total categories bounded expansion suffices, and the
+comparison for arbitrary monoids is always <span class="math inline">\(2\)</span>-connected.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Two negative answers</a></li><li><a href="#s-2"><span class="n">2</span> What the comparison sees</a></li><li><a href="#s-3"><span class="n">3</span> An indexing category built from words</a></li><li><a href="#s-4"><span class="n">4</span> Why every action has contractible components</a></li><li><a href="#s-5"><span class="n">5</span> The homotopy lost by multiplication</a></li><li><a href="#s-6"><span class="n">6</span> Integral exactness suffices</a></li><li><a href="#s-7"><span class="n">7</span> The first possible obstruction</a></li><li><a href="#s-8"><span class="n">8</span> Pruning empty substitutions and bounding lengths</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0199.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-11</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand. - Lemma 2.1: in each nerve degree the simplicial replacement is the nerve of a category of elements, which totality projects onto its components; diagonal comparison; the one-vertex edge presentation gives the universal group. - Proposition 2.2: the loop graph models B of a free monoid; for total A the degreewise colimit of graphs is the graph on the colimit set; conversely the trivial monoid forces BA contractible and the relative vertical chains give H_(j+1) = H_j(El_A S), so every action component is acyclic, hence weakly contractible by Lemma 2.2 of hexagon:2611.01026v4. - Section 3: the word category, the two-sorted underlying sets, rigidity; Lemma 3.1 (J_Y with t_1 -&gt; (h_1..h_n), c_n -&gt; (h_n, t_2..t_m), both composites (h_1..h_n, t_2..t_m), colours, functoriality in T; the stubs R(T); the zigzag T -&gt; UR(T) -&gt; UJR(T) &lt;- UR(Y) &lt;- Y inside a full cosieve; intersections) followed through its main cases; Lemma 3.2; the three elementary reductions. - Section 4: the strong Fraisse construction, Fix(G_P) = P; Lemma 4.1 (the paths (i_0,j_0),(i_0,j_*),(i_1,j_*),(i_1,j_1) and the two overlap cases) followed; Proposition 4.2 (induction on |D|, the minimal support); Corollary 4.3 (Total Proposition 3.2, Steps 1-2; compactness for infinite palettes). - Theorem 5.1: g_d g_e = g_f for all d, e, f, so M = {1, z} with z absorbing; substitutions preserve and reflect descents (a &lt; b, a = b, a &gt; b); the first-descent contraction; ascending tuples &lt;-&gt; matrices (c(R_i, L_j)), n^2 = n(n+1)/2 + (n-1) + (n-1)(n-2)/2 slots; the basis [0], [s]-[0]; the gap complexes (coefficient 1 from odd to even lengths; lower bound 0 contractible, lower bound 1 leaves length 1); one generator per s != 0 in degree 2; the cocycle omega; Hurewicz and Whitehead. - Theorem 6.1: E_a flat over R by restriction of scalars; I(M) = colim E_a flat by exactness; the universal covers of BM and X have no homology above degree one; both are K(Gamma, 1). Corollary 6.2. - Proposition 7.1: the boundary gamma_x([y]-[y&#x27;]) - ([z]-[z&#x27;]) + ([x]-[x&#x27;]); S/~ is a monoid inverse to S/~ -&gt; M, so J_1 is contained in the boundaries of J_2 and H_2 surjects. Proposition 7.2 followed. - Section 8: erasable letters (commuting squares), F -&gt; F&#x27; bijective on nerve colimits; stable letters; Proposition 8.1 through Proposition 2.2.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Two negative answers</h2>
+<p>Total asphericity is not enough for the comparison with a strict
+colimit of free monoids. Conversely, passing all such comparisons
+does not force the indexing category to be filtered. We give
+a geometric obstruction in degree two, the first possible
+degree, and an algebraic sufficient condition independent of
+word length.</p>
+<p>All categories are small. We write <span class="math inline">\(N\)</span> for nerve and <span class="math inline">\(B\)</span> for
+its realization. A monoid is a category with one object. We use
+the convention that <span class="math inline">\(xy\)</span> traverses first <span class="math inline">\(x\)</span>, then <span class="math inline">\(y\)</span>.
+The opposite convention reverses all nerve strings. For a diagram
+<span class="math inline">\(F:A\to\Mon\)</span> set <span class="math inline">\(M=\colim_A^{\Mon}F\)</span> and consider
+<span class="math display">\[q:B\!\int_A F\longrightarrow BM.\]</span>
+It forgets transport arrows and applies the monoid cocone.
+Colimits throughout are taken among all monoids. The distinction from a
+homotopy colimit <em>in monoids</em> is essential. Panov, Ray
+and Vogt [<a href="#bib-PRV">14</a>, Theorem 7.12 and Proposition 7.15, pp. 22–24]
+compare the based homotopy colimit of classifying spaces with
+the classifying space of the monoid homotopy colimit. Their
+comparison square does not assert an equivalence to the
+classifying space of an unrestricted ordinary monoid colimit.
+An indexing category is <em>integrally exact</em> if
+<span class="math inline">\(\colim_A:\Ab^A\to\Ab\)</span> is exact. We use the action formulation
+of <em>totality</em>. The category must be nonempty and connected,
+and every connected component of the category of elements of every
+covariant set-valued functor must have weakly contractible nerve.
+For a monoid <span class="math inline">\(T\)</span> write <span class="math inline">\(I(T)=\ker(\Z[T]\to\Z)\)</span> for its left
+augmentation ideal.</p>
+<p>Here totality means Grothendieck’s change-of-base property for
+weak homotopy equivalences [<a href="#bib-Groth">9</a>, XII, V.2.3, Definition 1, p. 63,
+manuscript pp. 88–89], in its equivalent action formulation
+[<a href="#bib-Total">8</a>, Proposition 2.3, p. 4]. Our question is whether this
+property suffices for <span class="math inline">\(q\)</span> to be a weak equivalence for every
+diagram of free monoids, and whether passing all these tests
+forces filteredness. Generators may map to arbitrary words,
+including the empty one.</p>
+<article class="stmt theorem" id="WB-0199.001"><p class="sh"><a class="num" href="#WB-0199.001">Theorem 1.1</a>. <a class="tag" href="../../t/WB-0199.001/index.html" title="permanent address of this statement">WB-0199.001</a></p><div class="st it"><p>For every cardinal <span class="math inline">\(\kappa\)</span> there is a total category <span class="math inline">\(A\)</span> with
+initial object, finite hom-sets and only monomorphisms, and
+a diagram of finite-rank free monoids with injective nonerasing
+substitutions, such that
+<span class="math display">\[B\!\int_A F\simeq\bigvee_{\kappa} S^2,\qquad BM\simeq *.\]</span>
+For countable <span class="math inline">\(\kappa\)</span> the category can be chosen countable.
+Every nonempty connected integrally exact category passes
+every free-monoid comparison, including the nonfiltered
+category of nonempty finite linear orders and increasing injections.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0199.008">Corollary 4.3</a>, <a href="#WB-0199.009">Theorem 5.1</a>, <a href="#WB-0199.010">Theorem 6.1</a>, <a href="#WB-0199.011">Corollary 6.2</a></p></article>
+<p>The example keeps the two ends of a substituted word but forgets
+its internal cuts. Each ordered pair of a right and a left endpoint
+carries an independent colour. Multiplication loses the colour
+at a cut; a nerve simplex can retain it. For a binary palette
+this already detects one sphere. The issue is to keep the indexing
+category total while allowing arbitrary colours. Isolated endpoints
+supply the missing intersections of word supports; a functorial
+subdivision gives the cosieves needed for Quillen’s Theorem A.</p>
+<p><strong>Methods and locations.</strong>
+Thomason’s comparison identifies the source with a degreewise
+colimit in the total case (p. <a class="ref" href="#WB-0199.002">2</a>). Functorial
+amalgamation (p. <a class="ref" href="#WB-0199.004">3</a>) and exact intersections
+(p. <a class="ref" href="#WB-0199.005">6</a>) lead to the action calculation
+(p. <a class="ref" href="#WB-0199.008">10</a>). The integral chains admit two
+contractions (p. <a class="ref" href="#WB-0199.009">10</a>).
+In the other direction Fiedorowicz’s derivation and covering
+arguments show how flatness at the stages descends under
+exactness (p. <a class="ref" href="#WB-0199.010">13</a>). Isbell and Mitchell’s
+example then separates comparison from filteredness.
+We also give the precise two-dimensional bound, a derived test
+and a length condition under which no obstruction can occur.
+The last is pointwise in each generator, after removing letters
+that eventually disappear.</p>
+<h2 id="s-2"><span class="n">2</span> What the comparison sees</h2>
+<article class="stmt lemma" id="WB-0199.002"><p class="sh"><a class="num" href="#WB-0199.002">Lemma 2.1</a>. <a class="tag" href="../../t/WB-0199.002/index.html" title="permanent address of this statement">WB-0199.002</a></p><div class="st it"><p>For a total <span class="math inline">\(A\)</span>, put <span class="math inline">\(X=\colim_A NF\)</span> in simplicial sets.
+Up to natural weak equivalence, <span class="math inline">\(q\)</span> is the map <span class="math inline">\(|X|\to BM\)</span>.
+It induces the canonical isomorphism of fundamental groups
+with the universal group <span class="math inline">\(\Gamma=M^{\rm gp}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0199.003">Proposition 2.2</a>, <a href="#WB-0199.009">Theorem 5.1</a>, <a href="#WB-0199.010">Theorem 6.1</a>, <a href="#WB-0199.012">Proposition 7.1</a>, <a href="#WB-0199.013">Proposition 7.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Use Thomason’s theorem [<a href="#bib-Thomason">17</a>, Theorem 1.2] in the
+explicit formulation and proof of Cegarra
+[<a href="#bib-Cegarra">2</a>, Theorem 1, pp. 1–2; §3.1, (9), p. 7;
+Theorem 3, pp. 13–14], reversing base and fibers for
+the covariant convention. It compares the diagonal simplicial
+replacement with the nerve of the Grothendieck construction.
+The cocone sends transport arrows to identities, so the composite
+is the usual projection followed by the stage maps to <span class="math inline">\(NM\)</span>.
+In each nerve degree the replacement is the nerve of the
+category of elements of the stage sets. Its projection to the
+set of components is a weak equivalence by totality; hence so
+is the diagonal map to <span class="math inline">\(X\)</span> [<a href="#bib-GJ">6</a>, IV, Proposition 1.7 and
+Example 1.8, p. 199]. This last argument applies to any
+simplicial-set diagram. The one vertex of <span class="math inline">\(X\)</span> gives an edge
+presentation with exactly the stage multiplication relations
+and the identifications along substitutions. It presents the
+universal group of the monoid colimit, proving the assertion.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0199.003"><p class="sh"><a class="num" href="#WB-0199.003">Proposition 2.2</a>. <a class="tag" href="../../t/WB-0199.003/index.html" title="permanent address of this statement">WB-0199.003</a></p><div class="st it"><p>Passing every free-monoid comparison implies totality;
+in fact totality is equivalent to passing the tests where every
+map takes basis elements to basis elements.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0199.002">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0199.014">Proposition 8.1</a></p></article>
+<p>The smaller test detects ordinary set actions by shifting their
+homology up one degree. It cannot see colours at a cut.</p>
+<div class="proof">
+<p><em>Proof.</em>
+For a set <span class="math inline">\(S\)</span>, the one-vertex graph with a loop for each element
+maps to the nerve of the free monoid by the generator edges.
+This is a weak equivalence: both have the free group as
+fundamental group, and the universal covers are acyclic. For the
+graph this is the Cayley tree. For the nerve use the free
+augmentation ideal and bar calculation on
+p. <a class="ref" href="#WB-0199.010">13</a>, which only use the stage monoid.</p>
+<p>These graph models are natural for maps of sets. For total
+<span class="math inline">\(A\)</span> the degreewise colimit of the graphs for <span class="math inline">\(S:A\to\Sets\)</span>
+models their homotopy colimit by Lemma <a class="ref" href="#WB-0199.002">2.1</a>.
+It is the graph on the set colimit, since the vertices are
+identified. The free-monoid functor preserves colimits, so
+the specified map is a weak equivalence.</p>
+<p>Conversely the trivial free monoid forces <span class="math inline">\(BA\)</span> weakly
+contractible. Use the graphs for any <span class="math inline">\(S\)</span>. In the simplicial
+replacement the constant vertex subdiagram has diagonal <span class="math inline">\(NA\)</span>;
+relative to it the normalized vertical chains are just
+<span class="math inline">\(\Z[S]\)</span> in degree one. The diagonal chain comparison
+[<a href="#bib-Jardine">12</a>, Theorem 26.1, pp. 23–25] thus identifies the
+source homology in degree <span class="math inline">\(j+1\)</span>, for <span class="math inline">\(j\ge1\)</span>, with
+<span class="math inline">\(H_j(B\El_A S;\Z)\)</span>: the horizontal chains are the ordinary
+chains of that category of elements. The target is a graph
+up to homotopy. Consequently every action component is acyclic,
+which is the equivalent integral test
+[<a href="#bib-Total">8</a>, Lemma 2.2 and Proposition 2.3, p. 4].</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> An indexing category built from words</h2>
+<p>Fix a small set of colours <span class="math inline">\(C\)</span> with distinguished element <span class="math inline">\(0\)</span>.
+We allow the empty object. Endpoints form a finite linearly ordered
+set, each of type <span class="math inline">\(L\)</span> or <span class="math inline">\(R\)</span>; a token pairs two consecutive
+endpoints, of types <span class="math inline">\(L,R\)</span> in that order. Tokens are disjoint.
+An endpoint in no token is a marker. Each pair consisting of one
+endpoint of each type, in either relative order, has an arbitrary
+colour in <span class="math inline">\(C\)</span>. A map is a colour- and type-preserving increasing
+injection of endpoints together with an image for each token:
+a nonempty increasing word of target tokens, beginning at its
+specified left endpoint and ending at its specified right endpoint.
+It may skip tokens or markers in between. Consequently the words
+for different tokens are disjoint and ordered. A marker can map to
+any endpoint of the same type. Composition substitutes the words.
+The colour is a property of the endpoints even if they belong to
+the same token. This last convention is used throughout.</p>
+<p>For a finite object <span class="math inline">\(D\)</span>, write <span class="math inline">\(E_D\)</span> and <span class="math inline">\(T_D\)</span> for its endpoint
+and token sets. Use the following finite underlying set, with two
+disjoint sorts:
+<span class="math display">\[|D|=E_D\ \sqcup\ \bigl(\mathcal P(T_D)\setminus\{\varnothing\}\bigr).\]</span>
+A nonempty subset encodes its increasing word. A map acts on
+endpoints by the prescribed injection, and on a word by the union
+of the images of its constituent tokens. These maps of underlying
+sets are injective, by disjointness of the nonempty token images.
+They are functorial and faithful. A bijection induced by a map is
+an isomorphism: endpoints are in bijection, and surjectivity on
+words forces every single token to be the image of a single token.
+Every finite object is rigid. In particular this is a concrete
+category of embeddings, and not merely a system of formal
+restrictions on endpoint functions.</p>
+<p>Call this category <span class="math inline">\(A=A(C)\)</span>, using a skeleton. Denote by
+<span class="math inline">\(c(R,L)\)</span> the colour of a right and a left endpoint. Let <span class="math inline">\(F\)</span>
+be free on the tokens, acting on arrows by the specified
+substitutions. The endpoint map alone would be inadequate:
+a word can omit a middle token and have the same two outer
+endpoints. The empty object is initial.</p>
+<article class="stmt lemma" id="WB-0199.004"><p class="sh"><a class="num" href="#WB-0199.004">Lemma 3.1</a>. <a class="tag" href="../../t/WB-0199.004/index.html" title="permanent address of this statement">WB-0199.004</a></p><div class="st it"><p>For any base <span class="math inline">\(B\)</span> and fixed arrow out of it, there is a functorial
+amalgam with each varying arrow out of <span class="math inline">\(B\)</span>. The two underlying
+sets meet exactly in the image of <span class="math inline">\(B\)</span>. Every nonempty full
+cosieve in <span class="math inline">\(B/A\)</span> is contractible.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0199.008">Corollary 4.3</a></p></article>
+<p>We first arrange one overlap between two subdivided lists.
+The first selected token of the varying list and the last of the
+fixed list share a token. Isolated endpoints complicate the
+formula, so we attach a temporary token at each marked endpoint.
+A residual token keeps the original incidence data recoverable.</p>
+<div class="proof">
+<p><em>Proof.</em></p>
+<p><em>First step. A base made entirely of tokens.</em></p>
+<p>Assume first that <span class="math inline">\(B\)</span> consists of tokens only. In <span class="math inline">\(B/A\)</span>, fix <span class="math inline">\(Y\)</span> and allow <span class="math inline">\(T\)</span> to vary. All list choices below refer to the given structure arrows. For a base token <span class="math inline">\(b\)</span>, write
+<span class="math display">\[(t_1,\ldots,t_m),\qquad(c_1,\ldots,c_n)\]</span>
+for its selected tokens in <span class="math inline">\(T\)</span> and <span class="math inline">\(Y\)</span>, respectively. Here <span class="math inline">\(m,n\ge1\)</span>, and the notation is local to <span class="math inline">\(b\)</span>. A span means the entire interval of items from the first selected token through the last, including every skipped item, whether an isolated marker or a token. Different base tokens have disjoint ordered spans.</p>
+<p>Construct <span class="math inline">\(J_Y(T)\)</span> in the following way.</p>
+<p>In the ordered item list of <span class="math inline">\(T\)</span>, replace <span class="math inline">\(t_1\)</span> for each base token by a copy of the whole corresponding span of <span class="math inline">\(Y\)</span>. Denote the copied selected tokens by <span class="math inline">\(h_1,\ldots,h_n\)</span>. We specify the two endpoint identifications below. In particular the right endpoint of <span class="math inline">\(h_n\)</span> will represent that of <span class="math inline">\(t_1\)</span>, which may differ from the image of the right endpoint of <span class="math inline">\(c_n\)</span>.</p>
+<p>The complementary gap of <span class="math inline">\(Y\)</span> before a span is the interval following the preceding span and preceding this span. For the first span use the initial gap. Insert each such gap just before its copied span in the result of step 1. Insert the final gap of <span class="math inline">\(Y\)</span> after all remaining <span class="math inline">\(T\)</span>-items. If <span class="math inline">\(B\)</span> is empty there is only this final gap, namely the whole of <span class="math inline">\(Y\)</span>. Thus <span class="math inline">\(J_Y(T)\)</span> then consists of <span class="math inline">\(T\)</span> followed by <span class="math inline">\(Y\)</span>.</p>
+<p>Send the token <span class="math inline">\(t_1\)</span> to the selected list <span class="math inline">\((h_1,\ldots,h_n)\)</span>. Every other token and every isolated endpoint of <span class="math inline">\(T\)</span> maps to its retained item. From <span class="math inline">\(Y\)</span> send each <span class="math inline">\(c_i\)</span>, <span class="math inline">\(i&lt;n\)</span>, to <span class="math inline">\(h_i\)</span>, and send
+<span class="math display">\[c_n\ \longmapsto\ (h_n,t_2,\ldots,t_m).\]</span>
+Send every skipped or complementary item of <span class="math inline">\(Y\)</span> to its own copy. All token-endpoint images are forced by these lists.</p>
+<p>The two maps on endpoints are strictly increasing. Indeed, the only enlarged images are the spans of <span class="math inline">\(t_1\)</span> and <span class="math inline">\(c_n\)</span>, and every subsequent item of the same side lies after the entire corresponding image. The two composites out of <span class="math inline">\(B\)</span> agree, with common selected list
+<span class="math display">\[(h_1,\ldots,h_n,t_2,\ldots,t_m).\]</span>
+The endpoint images of the two sides intersect exactly in the endpoint image of <span class="math inline">\(B\)</span>. Within a base span the shared endpoints are the left endpoint of <span class="math inline">\(h_1\)</span> and the right endpoint of <span class="math inline">\(t_m\)</span> if <span class="math inline">\(m&gt;1\)</span>, or of <span class="math inline">\(h_n\)</span> if <span class="math inline">\(m=1\)</span>. In particular <span class="math inline">\(h_n\)</span> can carry a left endpoint coming only from <span class="math inline">\(Y\)</span> and a right endpoint coming only from <span class="math inline">\(T\)</span>. This is why no equality of old diagonal colours should be imposed on the two sides. Give each pair of endpoints inherited from a single side its prescribed colour. Where both rules apply they agree by the structure maps of <span class="math inline">\(B\)</span>. Give all remaining pairs colour zero. This defines the object and both arrows in <span class="math inline">\(A\)</span>.</p>
+<p>We verify functoriality, including substitutions with gaps. Let <span class="math inline">\(k:T\to T'\)</span> be over <span class="math inline">\(B\)</span>, use primes for the new selected lists, and retain <span class="math inline">\(Y\)</span> fixed. Since composition is concatenation, each <span class="math inline">\(k(t_i)\)</span> is the corresponding nonempty consecutive sublist of the <em>selected list</em> of <span class="math inline">\(T'\)</span>, even though arbitrarily many other <span class="math inline">\(T'\)</span>-items can intervene. Write <span class="math inline">\(k(t_1)=(t'_1,\ldots,t'_r)\)</span>. Define <span class="math inline">\(J_Y(k)\)</span> as follows.</p>
+<p>Each copied complementary gap item or skipped span item of <span class="math inline">\(Y\)</span> maps to the same copy. Each <span class="math inline">\(h_i\)</span> with <span class="math inline">\(i&lt;n\)</span> maps to <span class="math inline">\(h'_i\)</span>.</p>
+<p>Send <span class="math inline">\(h_n\)</span> to <span class="math inline">\((h'_n,t'_2,\ldots,t'_r)\)</span>. In the case <span class="math inline">\(r=1\)</span> this is just <span class="math inline">\(h'_n\)</span>.</p>
+<p>On all retained <span class="math inline">\(T\)</span>-items use <span class="math inline">\(k\)</span>, read in the retained <span class="math inline">\(T'\)</span>-items. A retained <span class="math inline">\(T\)</span>-token cannot use <span class="math inline">\(t'_1\)</span> of any base span because the corresponding <span class="math inline">\(t_1\)</span> already uses it and source spans are disjoint. Nor can a retained isolated endpoint map to an endpoint of such a first token, by strict endpoint order relative to the span of <span class="math inline">\(t_1\)</span>. Thus the rule also applies when <span class="math inline">\(k\)</span> sends an isolated endpoint to a token endpoint.</p>
+<p>The order check at the inserted gaps is essential. All old <span class="math inline">\(T\)</span>-items preceding a replaced <span class="math inline">\(t_1\)</span> have images before <span class="math inline">\(t'_1\)</span>, hence also before the inserted complementary gap immediately preceding that copied span. All old <span class="math inline">\(T\)</span>-items following <span class="math inline">\(t_1\)</span> have images after the last token of <span class="math inline">\(k(t_1)\)</span>. The terminal gap remains terminal. Inside the copied span every item before <span class="math inline">\(h_n\)</span> is unchanged, and the extension of <span class="math inline">\(h_n\)</span> begins exactly at <span class="math inline">\(h'_n\)</span>. These statements cover all neighbouring item comparisons.</p>
+<p>The induced endpoint maps restrict to <span class="math inline">\(k\)</span> on the <span class="math inline">\(T\)</span> side and to the identity on the <span class="math inline">\(Y\)</span> side under the displayed embeddings. Nonbase endpoints of either side stay nonbase by injectivity over <span class="math inline">\(B\)</span>, so a cross pair assigned colour zero stays a cross pair. Consequently all colours are preserved. On token lists, composing out of <span class="math inline">\(T\)</span> amounts to replacing <span class="math inline">\(t'_1\)</span> in <span class="math inline">\(k(t_1)\)</span> by <span class="math inline">\(h'_1,\ldots,h'_n\)</span>, which is exactly the other composite. Composing out of <span class="math inline">\(Y\)</span> sends <span class="math inline">\(c_n\)</span> to the list beginning with <span class="math inline">\(h'_n\)</span> followed by the remaining selected tokens in <span class="math inline">\(T'\)</span>, since the <span class="math inline">\(k(t_i)\)</span> partition that selected list. This proves naturality on both sides. Identities are respected. For two successive maps, the rule for <span class="math inline">\(h_n\)</span> concatenates the second-stage images of all members of <span class="math inline">\(k(t_1)\)</span>, replacing the first member’s first entry by the corresponding <span class="math inline">\(h''_n\)</span>. This is exactly the rule for the composite. All other items compose by their original rules.</p>
+<p>We have obtained a functor <span class="math inline">\(J_Y:B/A\to B/A\)</span> with natural arrows
+<span class="math display">\[\operatorname{id}\ \longrightarrow\ J_Y\ \longleftarrow\ \operatorname{const}_Y .\]</span></p>
+<p><em>Second step. Isolated base endpoints.</em></p>
+<p>For general <span class="math inline">\(B\)</span>, replace every isolated base endpoint by a token, retaining the specified endpoint and adding its missing opposite endpoint. Denote the resulting pure-token object by <span class="math inline">\(B^+\)</span> and the structure map by <span class="math inline">\(i:B\to B^+\)</span>. Keep original token lists singleton, inherit the old colours and put zero on every pair involving a new endpoint. Restriction gives <span class="math inline">\(U:B^+/A\to B/A\)</span>.</p>
+<p>We construct <span class="math inline">\(R:B/A\to B^+/A\)</span> and a natural arrow <span class="math inline">\(\operatorname{id}\to UR\)</span>. Call an endpoint of <span class="math inline">\(T\)</span> marked when it is the image of an <em>isolated</em> endpoint of <span class="math inline">\(B\)</span>. The only auxiliary tokens needed are one new token at each marked endpoint, called its stub for this construction.</p>
+<p>Replace a marked isolated <span class="math inline">\(L\)</span> in <span class="math inline">\(T\)</span> by a token retaining that <span class="math inline">\(L\)</span>, with new <span class="math inline">\(R\)</span>. Replace a marked isolated <span class="math inline">\(R\)</span> symmetrically. Leave unmarked isolated endpoints alone.</p>
+<p>Each old token of <span class="math inline">\(T\)</span> has a residual token. If its left endpoint is marked, put a stub before the residual, retaining the old <span class="math inline">\(L\)</span> at the stub and giving the residual a new <span class="math inline">\(L\)</span>. If its right endpoint is marked, put a stub after the residual, retaining the old <span class="math inline">\(R\)</span> at that stub and giving the residual a new <span class="math inline">\(R\)</span>. Apply both instructions when both endpoints are marked. Any unmarked endpoint remains on the residual token. The old token maps to the whole resulting list, of length one, two or three.</p>
+<p>Preserve all colours on the retained old endpoints, and assign zero to all other pairs.</p>
+<p>A token selected by a base token has no marked endpoint, because every isolated base endpoint is strictly outside the span of that base token. Hence the pure-token map <span class="math inline">\(B^+\to R(T)\)</span> can use the unchanged selected token lists of the original base tokens and the respective single stubs of isolated base endpoints. It preserves colours by construction. Its composite with <span class="math inline">\(i\)</span> agrees with the composite through <span class="math inline">\(T\)</span>.</p>
+<p>For <span class="math inline">\(k:T\to T'\)</span> over <span class="math inline">\(B\)</span>, send each stub to the identically indexed stub. Send the residual of an old token <span class="math inline">\(t\)</span> to the ordered list of the residuals of the tokens selected by <span class="math inline">\(k(t)\)</span>. Send an unchanged isolated endpoint to its old <span class="math inline">\(k\)</span>-image in <span class="math inline">\(R(T')\)</span>. The verification uses two facts. First, no marked endpoint can occur strictly within the span of <span class="math inline">\(k(t)\)</span>, since it comes from a marked endpoint of <span class="math inline">\(T\)</span> and <span class="math inline">\(k\)</span> is strictly increasing. At either end of that span a marked endpoint occurs exactly when the corresponding endpoint of <span class="math inline">\(t\)</span> is marked. Thus any new residual endpoint maps to the corresponding new residual endpoint. Second, if a marked isolated endpoint in <span class="math inline">\(T\)</span> is sent to a token endpoint in <span class="math inline">\(T'\)</span>, its stub still maps to the corresponding stub. No old residual token was present there to require an additional image. Conversely, an unmarked isolated endpoint stays unmarked, even when it becomes a token endpoint. These facts give strictly ordered endpoint and token images. They preserve old colours and send fresh endpoints to fresh endpoints, so also preserve colour zero on the new pairs.</p>
+<p>The maps respect <span class="math inline">\(B^+\)</span>, since its stubs are fixed and the original base-token lists are carried by the initial concatenation rule. The composite on each old token of <span class="math inline">\(T\)</span> is exactly its original <span class="math inline">\(k\)</span>-list with any required outer stubs inserted. This proves naturality of <span class="math inline">\(T\to UR(T)\)</span>. Functoriality follows by concatenating lists of residuals and composing the marked and unmarked endpoint maps. This includes both the case of two marked endpoints on the same old token and the case of a single marked endpoint that becomes attached only at a later stage.</p>
+<p><em>Contraction inside an arbitrary full cosieve.</em></p>
+<p>Fix <span class="math inline">\(Y\)</span> in the nonempty full cosieve <span class="math inline">\(\mathcal V\)</span> of <span class="math inline">\(B/A\)</span>. Apply the pure-token construction over <span class="math inline">\(B^+\)</span> with fixed side <span class="math inline">\(R(Y)\)</span> and variable side <span class="math inline">\(R(T)\)</span>. The natural arrows give the zigzag
+<span class="math display">\[T\ \longrightarrow\ UR(T)\
+ \longrightarrow\ UJ_{R(Y)}R(T)\
+ \longleftarrow\ UR(Y)\
+ \longleftarrow\ Y .\]</span>
+Every displayed object lies in <span class="math inline">\(\mathcal V\)</span> for <span class="math inline">\(T\in\mathcal V\)</span>, by the outgoing arrows from <span class="math inline">\(T\)</span> and <span class="math inline">\(Y\)</span>. Fullness makes these arrows and functors internal to the cosieve. On nerves this is a homotopy from the identity to a constant map. No cofinal-subcategory replacement is needed.</p>
+<p><em>Intersection.</em>
+In the pure-base construction the selected words on the two sides
+overlap in a connected pattern: <span class="math inline">\(t_1\)</span> meets every fixed selected
+word and <span class="math inline">\(c_n\)</span> every varying selected word. All unselected tokens
+are private to their respective sides. A union common to the two
+word sorts must therefore consist of entire base words. After
+adding the temporary tokens, every old off-base token still
+contains a private residual token. Indeed the only new selected
+tokens of the enlarged base are stubs. A common word from the
+original sides cannot use a stub alone, since every old token
+using one also uses its residual. Thus the only common words
+are still words of the original base. The extra shared endpoints
+of the pure base are fresh; the old sides share just the old
+base endpoints. This proves the assertion on both sorts.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0199.005"><p class="sh"><a class="num" href="#WB-0199.005">Lemma 3.2</a>. <a class="tag" href="../../t/WB-0199.005/index.html" title="permanent address of this statement">WB-0199.005</a></p><div class="st it"><p>Finite subobjects in a common ambient object are ordered by inclusion
+of their underlying sets. Their set-theoretic intersection is the
+underlying set of a finite subobject.</p>
+</div></article>
+<div class="proof">
+<p><em>Proof.</em>
+Regard <span class="math inline">\(P\to D\)</span> as the set of its endpoint images and a sequence
+of blocks, the nonempty subwords of <span class="math inline">\(D\)</span> representing its single
+tokens. Blocks have disjoint ordered spans; no endpoint of <span class="math inline">\(P\)</span>
+is internal to such a span. Its word sort consists of all nonempty
+unions of these blocks. If <span class="math inline">\(|P|\subseteq |Q|\)</span>, every block of
+<span class="math inline">\(P\)</span> is uniquely a union of blocks of <span class="math inline">\(Q\)</span>. Taking those words
+and the given endpoint inclusion gives the factorization through
+<span class="math inline">\(Q\)</span>: the extremal endpoints of each union are the required ones,
+and all endpoint data are restrictions from <span class="math inline">\(D\)</span>. It is unique.</p>
+<p>For the intersection take the common endpoints with their inherited
+data. Include the empty union provisionally. The finite families
+of unions of <span class="math inline">\(P\)</span>-blocks and of <span class="math inline">\(Q\)</span>-blocks are each closed under
+union, intersection and relative difference. Their intersection
+has the same properties, so each nonempty common union is a
+disjoint union of the minimal nonempty common unions. Each such
+minimum has both outer endpoints common. It has no interior
+common endpoint: if there were one, its left part, cut immediately
+before a left endpoint or after a right endpoint, would be a
+nonempty proper union on both sides. The cut splits no block of
+either presentation because a presenting endpoint cannot lie
+strictly inside a block span. The two parts are nonempty because
+the first and last ambient token each have consecutive endpoints.
+Consequently the outer endpoints of each minimum are consecutive
+in the common endpoint order. Two different minima cannot share
+an extremal endpoint, since that would give them a common token.
+Their spans are therefore disjoint and ordered. Pair precisely
+these endpoints to form tokens, leaving all other common endpoints
+as markers. The resulting object is the required intersection,
+including when only markers or nothing remain.</p>
+<p class="qed">□</p></div>
+<p>There are three elementary reductions of <span class="math inline">\(D\)</span>:</p>
+<ol class="l-dec">
+<li><p>remove one marker;</p></li>
+<li><p>replace one token by its two markers, retaining both endpoints;</p></li>
+<li><p>merge two neighboring tokens <span class="math inline">\(x,y\)</span> with no intervening marker
+into the single word <span class="math inline">\(xy\)</span>, erasing the two inner endpoints.</p></li>
+</ol>
+<p>The words describe subobjects of <span class="math inline">\(D\)</span>, not quotient arrows out of
+<span class="math inline">\(D\)</span>. Every subobject is obtained by these reductions: replace the
+tokens not used by any desired block by marker pairs, delete all
+markers not among the desired endpoints, and successively merge
+the surviving tokens of each block. A desired marker can only
+occur outside all the block interiors, so no such merge is blocked.
+Every reduction strictly decreases <span class="math inline">\(|D|\)</span> in cardinality, even the
+second reduction, which keeps all endpoints.</p>
+<h2 id="s-4"><span class="n">4</span> Why every action has contractible components</h2>
+<p>In the finite-palette case the amalgams produce a countable
+homogeneous system. The issue is whether every open subgroup
+has a smallest support. We reduce generation over an
+intersection to a finite list of overlaps of elementary changes.
+There are countably many objects and maps on a skeleton. Use the
+strong Fraïssé construction (compare Fraïssé
+[<a href="#bib-Fraisse">5</a>, §8, Theorem VI, pp. 383–385] and Evans,
+Hubička and Nešetřil [<a href="#bib-EHN">3</a>, Theorem 2.6, p. 8]). Here is a
+direct form that only needs the concrete finite sets above.
+Form a chain of finite objects, satisfying at a later stage every
+request to embed a finite extension of any subobject of a stage
+over that subobject. This is possible by amalgamation and a
+countable enumeration with dovetailing. Let <span class="math inline">\(U\)</span> be the direct
+union of the underlying sets. A support is the actual underlying
+set of any finite subobject of any stage, with its induced
+presentation. Such presentations are independent of the stage up
+to unique isomorphism by the inclusion property. The supports
+are cofinal among the finite subsets of <span class="math inline">\(U\)</span> and closed under
+intersection: perform any finite comparison at a common stage.</p>
+<p>Let <span class="math inline">\(G\)</span> consist of the permutations of <span class="math inline">\(U\)</span> carrying supports
+to supports by isomorphisms, with the same requirement on their
+inverses. Use pointwise convergence. An isomorphism of two supports
+extends to an element of <span class="math inline">\(G\)</span>: extend it alternately in each
+direction over supports containing the next point, using the
+extension property. The union and its inverse respect every support
+because every finite support is eventually included at a finite
+stage of the back-and-forth. Thus the category of actual supports,
+with maps given by restrictions of elements of <span class="math inline">\(G\)</span> landing in
+the target support, is equivalent to the original category. Write
+<span class="math inline">\(G_P\)</span> for the pointwise stabilizer of a support <span class="math inline">\(P\)</span>. One has
+<span class="math display">\[\operatorname{Fix}_U(G_P)=P.\]</span>
+Indeed, for <span class="math inline">\(z\notin P\)</span>, take a finite support containing <span class="math inline">\(P,z\)</span>.
+Amalgamate two copies over <span class="math inline">\(P\)</span> with intersection precisely <span class="math inline">\(P\)</span>,
+embed over the original support, and extend the isomorphism onto
+the second copy by homogeneity. This moves <span class="math inline">\(z\)</span> and fixes <span class="math inline">\(P\)</span>.</p>
+<article class="stmt lemma" id="WB-0199.006"><p class="sh"><a class="num" href="#WB-0199.006">Lemma 4.1</a> <span class="ttl">(Elementary pairs)</span>. <a class="tag" href="../../t/WB-0199.006/index.html" title="permanent address of this statement">WB-0199.006</a></p><div class="st it">
+<p>Let <span class="math inline">\(A,B\)</span> be subobjects of a support <span class="math inline">\(D\)</span> obtained by one
+elementary reduction each. Set <span class="math inline">\(S=A\cap B\)</span>. Then
+<span class="math display">\[\langle G_A,G_B\rangle=G_S.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0199.007">Proposition 4.2</a></p></article>
+<p>The useful feature of elementary reductions is that a moving cut
+has just two moving endpoints, one of each type. In particular two
+choices of a cut cannot identify a left endpoint with a right
+endpoint. We prove that any two embeddings <span class="math inline">\(d_0,d_1:D\to U\)</span>
+coinciding on <span class="math inline">\(S\)</span> are linked by a finite sequence of such embeddings
+in which each successive pair agrees on <span class="math inline">\(A\)</span> or on <span class="math inline">\(B\)</span>.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Work first in a finite ambient support <span class="math inline">\(E\)</span> containing their images.
+All refinements made below may be embedded over <span class="math inline">\(E\)</span> into <span class="math inline">\(U\)</span>
+by the extension property.</p>
+<p>We use two elementary operations on <span class="math inline">\(E\)</span>. We can put a new
+marker in any gap outside a token, also at either extreme. We
+can split a token into two consecutive tokens, with new inner
+endpoints of types <span class="math inline">\(R,L\)</span>, mapping the old token to their
+concatenation. In each case the old endpoint colours are unchanged,
+and every colour involving a new endpoint may be chosen freely.
+In particular we can always split the last or first constituent
+of a specified nonempty word.</p>
+<p>If the reductions coincide there is nothing to prove. First
+suppose that the two reductions concern disjoint parts of the
+list of tokens and markers. Reducing both gives their intersection.
+Indeed, on endpoints one removes exactly the endpoints removed
+by either operation. On words, replacing a token by markers forbids
+its use, while a merger requires taking its two tokens together or
+taking neither. These tests on disjoint places are independent.</p>
+<p>Write the two original embeddings as <span class="math inline">\((i_0,j_0),(i_1,j_1)\)</span>,
+displaying the two choices beyond the common reduced data.
+For removal of a marker the choice is its location; for replacement
+of a token by markers it is the word with the fixed endpoints;
+for a merger it is the cut dividing the fixed word into two
+nonempty consecutive subwords. We claim that, after a possible
+refinement of <span class="math inline">\(E\)</span>, one choice <span class="math inline">\(j_*\)</span> can be used with both
+<span class="math inline">\(i_0\)</span> and <span class="math inline">\(i_1\)</span>.</p>
+<ul>
+<li><p>If the <span class="math inline">\(j\)</span>-choice is the word with fixed endpoints, use
+<span class="math inline">\(j_0\)</span> itself. No endpoints change and that span is disjoint
+from the other choice.</p></li>
+<li><p>If it is a cut, split one constituent of the fixed word
+and take this fresh cut. The span is fixed and disjoint from
+the other variation.</p></li>
+<li><p>If it is a marker, take a new marker in the required gap.
+The only potential extra ordering requirement is a second
+moving marker in the same gap; put the new one before both old
+choices of that other marker, or after both, as required. To
+see that such insertion is legal in <span class="math inline">\(E\)</span>, it is enough to use
+the location of one old <span class="math inline">\(j\)</span>-marker, taking the earlier one
+if it must precede both <span class="math inline">\(i\)</span>-markers, the later one if it must
+follow both. If that old marker image is a left endpoint of an
+ambient token insert just before it; for a right endpoint insert
+just after it. There is then no intervening ambient endpoint,
+and no ambient token is broken. If the image is itself an
+ambient marker either adjacent gap works.</p></li>
+</ul>
+<p>For either fresh choice prescribe its endpoint colours with all
+the relevant old endpoints according to <span class="math inline">\(D\)</span>, and its internal
+colour if it is a cut. This is consistent: the only old variation
+has at most one moving endpoint of each type and its endpoints
+are disjoint from the fixed context. Any old endpoint used in both
+prescriptions consequently has the same role. All old colours in
+each requested copy already agree. Every unused colour can be
+chosen freely. Thus the path is
+<span class="math display">\[(i_0,j_0),\quad(i_0,j_*),\quad(i_1,j_*),\quad(i_1,j_1).\]</span></p>
+<p>There are only two kinds of overlap.</p>
+<ol class="l-dec">
+<li><p>Merge <span class="math inline">\(x,y\)</span> or merge <span class="math inline">\(y,z\)</span>, where the three tokens are
+consecutive with no intervening markers. The meet keeps the word
+<span class="math inline">\(xyz\)</span> and its outer endpoints, with all unaffected context.
+Indeed the common subwords must use all three or none. In the
+ambient support, write <span class="math inline">\(W\)</span> for that fixed word. A copy of <span class="math inline">\(D\)</span>
+has two cuts <span class="math inline">\(p&lt;q\)</span> in <span class="math inline">\(W\)</span>. There are two old choices
+<span class="math inline">\((p_0,q_0),(p_1,q_1)\)</span>. Split the last constituent of <span class="math inline">\(W\)</span> to
+create a fresh <span class="math inline">\(q_*\)</span> after both <span class="math inline">\(p_0,p_1\)</span>. Its two endpoint
+colours against either first cut can be prescribed simultaneously:
+the old first cuts have at most one endpoint of each type in
+each copy, and any shared endpoints play the same role. All
+colours against the fixed context and within the new cut are
+prescribed just once. Thus
+<span class="math display">\[(p_0,q_0),\quad(p_0,q_*),\quad(p_1,q_*),\quad(p_1,q_1)\]</span>
+is a path. Fixing the first cut retains the entire word <span class="math inline">\(yz\)</span>;
+fixing the second retains <span class="math inline">\(xy\)</span>. This checks agreement on the
+actual reduced words, not just on endpoints.</p></li>
+<li><p>Merge <span class="math inline">\(x,y\)</span>, or replace <span class="math inline">\(x\)</span> by its two markers. The
+meet keeps only the outer endpoints of this pair and the unaffected
+context: a common word cannot contain <span class="math inline">\(x\)</span>, hence cannot contain
+<span class="math inline">\(y\)</span> either. The two ambient words <span class="math inline">\(W_0,W_1\)</span> representing
+<span class="math inline">\(xy\)</span> may differ, but they end in the same ambient token since
+their final right endpoint is common. Split that token into
+<span class="math inline">\(U'V'\)</span> with fresh middle endpoints. For each <span class="math inline">\(W_i\)</span>, move
+the cut to this fresh split, leaving the entire word unchanged.
+The new <span class="math inline">\(y\)</span>-word in both copies is <span class="math inline">\(V'\)</span>; the new <span class="math inline">\(x\)</span>-word
+is the corresponding prefix through <span class="math inline">\(U'\)</span>. The only new colours
+concern the common context, the common outer endpoints and the
+new endpoints, hence are consistent. Each old copy is adjacent
+to its modified copy by the merger, and the two modified copies
+agree after replacement of <span class="math inline">\(x\)</span> by its markers. When it is
+<span class="math inline">\(y\)</span> that is discarded, split the common first token instead.</p></li>
+</ol>
+<p>Apply this path statement to the inclusion of <span class="math inline">\(D\)</span> and the
+restriction of any <span class="math inline">\(g\in G_S\)</span>. Extend the intermediate embeddings
+to <span class="math inline">\(g_i\in G\)</span> by homogeneity, choosing <span class="math inline">\(g_0=1\)</span> and <span class="math inline">\(g_s=g\)</span>.
+Then <span class="math inline">\(g_i^{-1}g_{i+1}\)</span> belongs to <span class="math inline">\(G_A\)</span> or <span class="math inline">\(G_B\)</span>.
+Their product is <span class="math inline">\(g\)</span>, giving the nontrivial inclusion. The
+reverse inclusion follows from <span class="math inline">\(S\subseteq A,B\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0199.007"><p class="sh"><a class="num" href="#WB-0199.007">Proposition 4.2</a> <span class="ttl">(All open subgroups)</span>. <a class="tag" href="../../t/WB-0199.007/index.html" title="permanent address of this statement">WB-0199.007</a></p><div class="st it">
+<p>For any two supports <span class="math inline">\(P,Q\)</span>, one has the equality of abstract groups
+<span class="math display">\[\langle G_P,G_Q\rangle=G_{P\cap Q}.\]</span>
+Every open subgroup is the pointwise stabilizer of a finite support,
+allowing the empty support.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0199.006">Lemma 4.1</a>. <b>Used by:</b> <a href="#WB-0199.008">Corollary 4.3</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Take an ambient finite support <span class="math inline">\(D\)</span> containing both sets. Induct
+on the cardinality of its underlying set, counting both sorts.
+If either support is <span class="math inline">\(D\)</span>, the assertion is immediate. Otherwise
+choose elementary reductions <span class="math inline">\(A,B\)</span> of <span class="math inline">\(D\)</span> containing <span class="math inline">\(P,Q\)</span>
+respectively, possible by the factorization into reductions.
+Then <span class="math inline">\(H=\langle G_P,G_Q\rangle\)</span> contains both <span class="math inline">\(G_A\)</span> and <span class="math inline">\(G_B\)</span>
+and therefore <span class="math inline">\(G_{A\cap B}\)</span> by Lemma <a class="ref" href="#WB-0199.006">4.1</a>.
+Apply induction inside <span class="math inline">\(A\)</span> to <span class="math inline">\(P,A\cap B\)</span>. It gives
+<span class="math inline">\(G_{P\cap B}\subseteq H\)</span>. Apply induction inside <span class="math inline">\(B\)</span> to
+<span class="math inline">\(P\cap B,Q\)</span> to obtain <span class="math inline">\(G_{P\cap Q}\subseteq H\)</span>. The opposite
+inclusion is automatic. No closure of generated subgroups is used.</p>
+<p>If <span class="math inline">\(V\)</span> is open, it contains the pointwise stabilizer of a finite
+subset and hence of some finite support by cofinality. Choose
+<span class="math inline">\(P\)</span> with least underlying cardinality among such supports.
+For <span class="math inline">\(g\in V\)</span>, conjugation gives <span class="math inline">\(G_{gP}\subseteq V\)</span>, so the
+identity just proved gives <span class="math inline">\(G_{P\cap gP}\subseteq V\)</span>. Minimality
+forces <span class="math inline">\(P=gP\)</span>; rigidity gives <span class="math inline">\(g|_P=1\)</span>. Thus <span class="math inline">\(V=G_P\)</span>.
+The induction and this minimum argument are finite even when
+there are arbitrarily long subdivisions in the directed limit.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0199.008"><p class="sh"><a class="num" href="#WB-0199.008">Corollary 4.3</a>. <a class="tag" href="../../t/WB-0199.008/index.html" title="permanent address of this statement">WB-0199.008</a></p><div class="st it"><p>The category <span class="math inline">\(A(C)\)</span> is total for every small pointed palette.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0199.004">Lemma 3.1</a>, <a href="#WB-0199.007">Proposition 4.2</a>. <b>Used by:</b> <a href="#WB-0199.001">Theorem 1.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+First take a finite palette. Lemma <a class="ref" href="#WB-0199.004">3.1</a> and
+Proposition <a class="ref" href="#WB-0199.007">4.2</a> supply the hypotheses
+for the saturation argument of [<a href="#bib-Total">8</a>, Proposition 3.2, Steps 1–2,
+pp. 7–8]. To specify the application, identify two labels
+of a set action if they become equal after one arrow, then
+pass to the fixed points under <span class="math inline">\(G_B\)</span> of the directed union
+of the quotient labels. In both steps the comparison of
+element categories uses Quillen’s Theorem A
+[<a href="#bib-Quillen">15</a>, §1, pp. 93–96]. The first comparison uses the
+nonempty cosieve of extensions making two representatives equal;
+the second uses the cosieve of embeddings at which a fixed class
+acquires a representative. The latter is nonempty by putting
+two supports in one stage. The same argument works at the
+empty support, since Lemma <a class="ref" href="#WB-0199.004">3.1</a> includes it.</p>
+<p>Finally each orbit of the directed union is <span class="math inline">\(G/G_P\)</span> by the open subgroup
+proposition. Its fixed points under <span class="math inline">\(G_B\)</span> are precisely the cosets
+<span class="math inline">\(gG_P\)</span> with <span class="math inline">\(gP\subseteq B\)</span>, by the fixed-set identity.
+Restriction identifies these with maps <span class="math inline">\(P\to B\)</span>. This includes
+<span class="math inline">\(P=\varnothing\)</span>, since the empty object is in the indexing
+category. The category of elements of each representable has an
+initial object. This proves the action formulation of totality;
+the category itself is nonempty and connected by its initial object.</p>
+<p>The finite-palette proof of totality suffices for every small
+pointed palette <span class="math inline">\(C\)</span>. Indeed, the category is the directed union
+of its full subcategories with colours in finite subsets containing
+<span class="math inline">\(0\)</span>. Any set action restricts to all these subcategories.
+A sphere in the realization of the nerve of an action component
+lies in a finite subcomplex [<a href="#bib-Hatcher">10</a>, Proposition A.1, p. 520]. Join its vertices to the chosen base vertex by finitely many edge paths. This uses only one
+finite palette; the sphere lies in one restricted component and contracts there. The empty object supplies
+connectedness of the indexing category.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> The homotopy lost by multiplication</h2>
+<article class="stmt theorem" id="WB-0199.009"><p class="sh"><a class="num" href="#WB-0199.009">Theorem 5.1</a>. <a class="tag" href="../../t/WB-0199.009/index.html" title="permanent address of this statement">WB-0199.009</a></p><div class="st it"><p>For the free-monoid diagram on the tokens,
+<span class="math display">\[B\!\int_A F\simeq \bigvee_{s\in C\setminus\{0\}} S^2,
+ \qquad
+ B\!\left(\operatorname{colim}_A^{\mathbf{Mon}} F\right)\simeq * .\]</span>
+The maps in the diagram are injective nonerasing substitutions
+between finite-rank free monoids. If <span class="math inline">\(C\)</span> is countable, the
+indexing category has a countable skeleton and finite hom-sets.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0199.002">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0199.001">Theorem 1.1</a></p></article>
+<p>The key is that substitutions preserve descents between successive
+letters. A first descent gives a place to insert a cut, contracting
+all chains that contain descents modulo simpler ones. The remaining
+chains are matrices of independent endpoint colours. In the right
+integral basis, every pattern of nonzero markings with two or more
+supporting vertices admits a second contraction, this time by
+inserting an unmarked vertex.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Each substitution is injective because the nonempty replacement
+words have disjoint, ordered alphabets. A first output token
+identifies the first input letter, so decoding proceeds uniquely.
+The size assertions follow from finiteness of the endpoint lists.</p>
+<p>Put <span class="math inline">\(M=\operatorname{colim}_A^{\mathbf{Mon}} F\)</span>. By the singleton
+embeddings a token represents a class <span class="math inline">\(g_d\)</span> determined by its
+diagonal colour <span class="math inline">\(d\)</span>. For <span class="math inline">\(x&lt;y\)</span> choose their two diagonal
+colours <span class="math inline">\(d,e\)</span> and the colour <span class="math inline">\(f=c(R_y,L_x)\)</span> independently.
+Substituting <span class="math inline">\(xy\)</span> for a singleton gives <span class="math inline">\(g_dg_e=g_f\)</span>.
+Thus all generators have one idempotent class <span class="math inline">\(z\)</span>, distinct
+from the unit by the cocone detecting nonemptiness. This proves
+<span class="math inline">\(M=\{1,z\}\)</span>, and its zero contracts <span class="math inline">\(BM\)</span>.</p>
+<p>By Lemma <a class="ref" href="#WB-0199.002">2.1</a> the degreewise colimit
+<span class="math display">\[X=\operatorname{colim}_A^{\mathbf{sSet}}NF\]</span>
+models the source. The same lemma identifies <span class="math inline">\(\pi_1|X|\)</span> with
+the universal group of <span class="math inline">\(M\)</span>, which is trivial.</p>
+<p><em>Removing descents.</em>
+In normalized integral chains the nondegenerate <span class="math inline">\(n\)</span>-simplices
+are represented by tuples <span class="math inline">\((w_1,\ldots,w_n)\)</span> of nonempty words.
+The positions of empty words are invariant under substitution,
+so degeneracy is detected on any representative. A descent in
+<span class="math inline">\(w_1\cdots w_n\)</span> is a consecutive pair in which the first
+token is greater than or equal to the second. Every replacement
+word is increasing, and the old descent test is preserved at
+each boundary between replacements, even for a repeated letter.
+Thus the number of descents, their order and the information
+which of them are word boundaries are invariant in the colimit.</p>
+<p>Filter the chains by at most <span class="math inline">\(q\)</span> descents. Interior faces erase
+word boundaries and end faces discard words, so these are
+subcomplexes. In the relative complex of level <span class="math inline">\(q&gt;0\)</span> modulo
+level <span class="math inline">\(q-1\)</span>, set <span class="math inline">\(h=0\)</span> if the first descent is already a
+word boundary. Otherwise, if it occurs inside <span class="math inline">\(w_i\)</span>, split
+that word at the first descent and multiply by <span class="math inline">\((-1)^i\)</span>,
+numbering from one. The split commutes with substitutions.</p>
+<p>When a cut is inserted, face <span class="math inline">\(i\)</span> removes it with net coefficient
+one. Deleting an earlier boundary lowers the insertion index by
+one, and inserting the cut raises the index of each later face
+by one. These signs cancel all other internal terms of
+<span class="math inline">\(\partial h+h\partial\)</span>. The same cancellation applies to end
+faces preserving the descent count. An end face losing a descent
+vanishes in the relative complex. When the chosen boundary was
+already present, only its deletion can contribute to
+<span class="math inline">\(h\partial\)</span>, giving the original simplex. Thus
+<span class="math inline">\(\partial h+h\partial=1\)</span> on each positive relative level.
+Every chain uses finitely many simplices. Consequently homology
+is computed by the no-descent subcomplex.</p>
+<p><em>Ascending tuples.</em>
+In a globally increasing tuple let <span class="math inline">\(L_i\)</span> be the first left
+endpoint and <span class="math inline">\(R_i\)</span> the last right endpoint of <span class="math inline">\(w_i\)</span>.
+Such simplices are in bijection with the arbitrary matrices
+<span class="math display">\[\bigl(c(R_i,L_j)\bigr)_{1\le i,j\le n}.\]</span>
+The entries are invariant, and the object of <span class="math inline">\(n\)</span> tokens with
+these colours maps its singleton tuple to the given tuple by
+the specified increasing words. This proves completeness of the
+invariant, including representatives with skipped items.</p>
+<p>With vertices numbered <span class="math inline">\(0,\ldots,n\)</span>, the matrix slots are
+<span class="math display">\[\begin{array}{ll}
+ c(R_j,L_{i+1}) &amp; 0\le i&lt;j\le n,\\
+ c(R_i,L_{i+1}) &amp; 1\le i\le n-1,\\
+ c(R_i,L_{j+1}) &amp; 1\le i&lt;j\le n-1.
+\end{array}\]</span>
+These correspond to all vertex pairs, interior vertices, and
+interior vertex pairs, respectively. Each face restricts the slots
+to surviving vertices, with interior labels retained only at
+vertices that remain interior. Indeed <span class="math inline">\(d_i\)</span> for <span class="math inline">\(0&lt;i&lt;n\)</span>
+removes <span class="math inline">\(R_i,L_{i+1}\)</span>, and either end face removes both
+endpoints of the corresponding end word.</p>
+<p><em>The integral splitting.</em>
+Express the free abelian group on the matrices as the tensor
+product of one copy of <span class="math inline">\(\mathbf Z[C]\)</span> for each slot. In each
+factor use the integral basis
+<span class="math display">\[[0],\qquad [s]-[0]\quad (s\ne0).\]</span>
+Mark the slots of the second kind and record their nonzero
+colours. Forgetting a slot applies the augmentation in that
+factor, hence annihilates the tensor if the slot was marked.
+Every nonzero face preserves all markings with their induced
+vertex indices.</p>
+<p>Call a vertex active if a marked slot involves it. Fix the ordered
+list of active vertices and the marked slots on it, including
+their kind and colour. Any vertex used by a marked interior slot
+must stay interior. This data indexes direct summands of the
+chain complex, since a nonzero face cannot delete an active
+vertex or turn a required interior vertex into an end vertex.</p>
+<p>For <span class="math inline">\(r\ge1\)</span> active vertices let <span class="math inline">\(k_0,\ldots,k_r\)</span> count the
+inactive vertices in the gaps, including the two outer gaps.
+An internal gap has lower bound zero. An outer gap has lower
+bound one exactly when the adjacent active vertex is required to
+stay interior, and zero otherwise. There are no other restrictions.
+Each allowed tuple gives one basis element, in degree
+<span class="math inline">\(r-1+\sum_i k_i\)</span>. The differential decreases <span class="math inline">\(k_i\)</span> by one,
+when allowed, with coefficient
+<span class="math display">\[(-1)^{i+\sum_{j&lt;i}k_j}
+ \sum_{s=0}^{k_i-1}(-1)^s .\]</span>
+Indeed all deletions in the same gap have the same output.
+An impermissible deletion loses a marked slot and gives zero.</p>
+<p>For a gap <span class="math inline">\(i\)</span> of lower bound zero, increase <span class="math inline">\(k_i\)</span> by one
+on even lengths with sign <span class="math inline">\((-1)^{i+\sum_{j&lt;i}k_j}\)</span>, and give
+zero on odd lengths. The alternating sum gives the identity
+in the anticommutator for that gap. Earlier deletions change
+the insertion sign, and the insertion changes the signs of
+later deletions, so all other terms cancel. This contracts
+every summand with at least two active vertices by using an
+internal gap.</p>
+<p>For one active vertex the only marking is at that interior
+vertex, so both outer lengths are positive. In either gap the
+same insertion on positive even lengths contracts the lengths
+greater than one, leaving length one unchanged. In fact the
+anticommutator is the identity minus projection onto length
+one, since deletion at length one is now forbidden. Applying
+these two retractions leaves the single generator with both
+lengths one, in degree two. With no active vertices there is
+one tensor in each degree and the positive-degree differential
+is <span class="math inline">\(\sum_{i=0}^n(-1)^i\)</span>, leaving only <span class="math inline">\(H_0=\mathbf Z\)</span>.</p>
+<p><em>The surviving spheres.</em>
+Write <span class="math inline">\(V=\bigoplus_{s\in C\setminus\{0\}}\mathbf Z e_s\)</span>
+and <span class="math inline">\(e_0=0\)</span>. The normalized two-cochain
+<span class="math display">\[\omega(u,v)
+   =e_{c(R_{\operatorname{last}(u)},L_{\operatorname{first}(v)})}\]</span>
+on nonempty words is substitution invariant. It is a cocycle
+because <span class="math inline">\(\omega(v,w)=\omega(uv,w)\)</span> and
+<span class="math inline">\(\omega(u,vw)=\omega(u,v)\)</span> on positive triples. The surviving
+tensor indexed by <span class="math inline">\(s\ne0\)</span> is the difference of the two ascending
+two-simplices with all slots zero except for <span class="math inline">\(c(R_1,L_2)\)</span>,
+which is <span class="math inline">\(s\)</span> and <span class="math inline">\(0\)</span>, respectively. All three faces of either
+simplex are the zero-diagonal singleton class. The difference is
+a cycle evaluating to <span class="math inline">\(e_s\)</span>.</p>
+<p>We have proved <span class="math inline">\(\widetilde H_2(|X|;\mathbf Z)=V\)</span>, with all
+other reduced integral homology zero. By degree-two Hurewicz
+choose a sphere representing each displayed class. Their wedge
+gives an integral homology equivalence between simply connected
+CW complexes, hence a weak equivalence by the homological form
+[<a href="#bib-Hatcher">10</a>, Theorem 4.32 and Corollary 4.33, pp. 366–368]
+of Whitehead’s theorem.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Integral exactness suffices</h2>
+<p>One does not need a basis if the augmentation ideal is flat.
+We can now allow substitutions with erasures.</p>
+<article class="stmt theorem" id="WB-0199.010"><p class="sh"><a class="num" href="#WB-0199.010">Theorem 6.1</a>. <a class="tag" href="../../t/WB-0199.010/index.html" title="permanent address of this statement">WB-0199.010</a></p><div class="st it"><p>Suppose <span class="math inline">\(A\)</span> is nonempty, connected and integrally exact. If
+<span class="math inline">\(I(F(a))\)</span> is flat over <span class="math inline">\(\Z[F(a)]\)</span> for each <span class="math inline">\(a\)</span>, then <span class="math inline">\(q\)</span>
+is a weak equivalence. Both spaces are Eilenberg–Mac Lane spaces
+for the group completion <span class="math inline">\(M^{\rm gp}\)</span> in degree one.
+In particular this applies whenever the <span class="math inline">\(F(a)\)</span> are free, with
+no restriction on the transition homomorphisms.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0199.002">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0199.001">Theorem 1.1</a></p></article>
+<p>The algebraic observation is that after extension to a common ring,
+augmentation ideals commute with monoid colimits. Exactness then
+passes flatness from the individual stages to the target. On the
+source one uses the same flatness on the individual pullback covers.</p>
+<p><strong>Induced ideals.</strong> <span class="anchor" id="l-lem-ideal"></span>
+Put <span class="math inline">\(R=\Z[M]\)</span> and <span class="math inline">\(E_a=R\otimes_{\Z[F(a)]}I(F(a))\)</span>.
+By Fiedorowicz [<a href="#bib-Fied">4</a>, Lemma 5.1 and its proof, pp. 323–324],
+the natural map <span class="math inline">\(\colim_A E_a\to I(M)\)</span> is an isomorphism.
+The stated lemma is about pushouts; the split-extension adjunction
+in its proof treats arbitrary colimits. For our left-module
+convention, a map from the ideal represents a derivation
+<span class="math inline">\(d(st)=d(s)+s d(t)\)</span>, or a lift to the semidirect product over
+the original monoid. For a free monoid the values on the
+generators are free choices, so the elements <span class="math inline">\(x-1\)</span> for generators
+<span class="math inline">\(x\)</span> form a module basis.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0199.010">6.1</a>.</em>
+A nonempty connected integrally exact category is total
+[<a href="#bib-Total">8</a>, Proposition 2.5, pp. 4–5]. We use <span class="math inline">\(X\)</span> and <span class="math inline">\(\Gamma\)</span> of
+Lemma <a class="ref" href="#WB-0199.002">2.1</a>.
+Restriction of scalars preserves injections. Thus every <span class="math inline">\(E_a\)</span>
+is flat over <span class="math inline">\(R\)</span>. Given any injection of right <span class="math inline">\(R\)</span>-modules,
+tensor it with each <span class="math inline">\(E_a\)</span> and take the exact integral colimit.
+Tensor commutes with colimits. The induced-ideal isomorphism proves
+<span class="math inline">\(I(M)\)</span> flat. Consequently
+<span class="math display">\[0\longrightarrow I(M)\longrightarrow R\longrightarrow\Z
+ \longrightarrow0\]</span>
+is a flat resolution. The universal cover of <span class="math inline">\(BM\)</span> has chain
+complex the left bar resolution tensored with the right sheet
+module <span class="math inline">\(\Z[\Gamma]\)</span>, as in
+[<a href="#bib-Fied">4</a>, Proposition 4.4, pp. 319–320]. Its homology in degrees
+above one vanishes. It is simply connected and hence weakly
+contractible.</p>
+<p>Pull the cover back to each stage nerve. The sets in degree <span class="math inline">\(i\)</span>
+are <span class="math inline">\(\Gamma\times F(a)^i\)</span>, with the first face transporting
+the sheet by the first entry. Their ordinary simplicial colimit
+is the universal cover of <span class="math inline">\(X\)</span>. Integral chains commute with this
+colimit, and its exactness commutes with homology. At a stage,
+the same bar calculation with <span class="math inline">\(\Z[F(a)]\)</span> and the restricted
+sheet module kills all homology above degree one by the
+hypothesis. This conclusion does not require the stage cover to
+be connected. The resulting universal cover of <span class="math inline">\(X\)</span> is simply
+connected and acyclic, hence weakly contractible as well.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0199.011"><p class="sh"><a class="num" href="#WB-0199.011">Corollary 6.2</a>. <a class="tag" href="../../t/WB-0199.011/index.html" title="permanent address of this statement">WB-0199.011</a></p><div class="st it"><p>Nonempty finite linear orders and increasing injections pass all
+the tests in Theorem <a class="ref" href="#WB-0199.010">6.1</a> but are not filtered.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0199.001">Theorem 1.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+This is the exact, nonfiltered example of Isbell and Mitchell
+[<a href="#bib-IM">11</a>], stated by Mitchell [<a href="#bib-MFO">13</a>, pp. 9–10]; see also
+[<a href="#bib-AKR">1</a>, A.3, Theorem [4](iii), pp. 369–370].
+To see the application of the criterion, spans complete by
+interleaving ordered complements in the gaps of the common
+base. The finite Ramsey theorem [<a href="#bib-Ramsey">16</a>, Theorem B, pp. 267–269] and the integral equalizer
+lemma [<a href="#bib-Binary">7</a>, Lemma 4.1, pp. 6–7] supply simultaneous
+finite affine equalization. The two singleton inclusions into
+a two-point order cannot be equalized by any injection.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0199.001">1.1</a>.</em>
+Take a palette with <span class="math inline">\(\kappa\)</span> colours other than zero. The
+underlying injections prove monicity. Corollary <a class="ref" href="#WB-0199.008">4.3</a>
+and Theorem <a class="ref" href="#WB-0199.009">5.1</a> give the required
+example. Theorem <a class="ref" href="#WB-0199.010">6.1</a> and Corollary <a class="ref" href="#WB-0199.011">6.2</a>
+give the second assertion.</p>
+<p class="qed">□</p></div>
+<h2 id="s-7"><span class="n">7</span> The first possible obstruction</h2>
+<p>For the rest of the paper assume <span class="math inline">\(A\)</span> is total. Then any two
+objects have a common successor and every span has a commuting
+square [<a href="#bib-Total">8</a>, Lemma 2.6 and Proposition 2.7, p. 5].
+Thus a finite family of stage elements can be moved to a
+common stage. Equality of representatives in a set colimit is
+witnessed at some common stage: complete successive turns of an
+identifying zigzag by squares.</p>
+<article class="stmt proposition" id="WB-0199.012"><p class="sh"><a class="num" href="#WB-0199.012">Proposition 7.1</a>. <a class="tag" href="../../t/WB-0199.012/index.html" title="permanent address of this statement">WB-0199.012</a></p><div class="st it"><p>For any monoid diagram, <span class="math inline">\(q\)</span> is <span class="math inline">\(2\)</span>-connected.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0199.002">Lemma 2.1</a></p></article>
+<p>A surjection on cover chains does not by itself lift cycles.
+The point is that the relations killing first chains of the
+kernel already make the stage-element set into the right monoid.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Use <span class="math inline">\(X\)</span> and <span class="math inline">\(\Gamma\)</span> as in Lemma <a class="ref" href="#WB-0199.002">2.1</a>. The edge presentation there identifies
+fundamental groups without an exactness assumption.
+Write <span class="math inline">\(S=X_1\)</span>, the colimit of the underlying sets. In each
+degree the map of unnormalized chain complexes of universal covers
+is
+<span class="math display">\[C_j=\Z[\Gamma]\big[\colim_A^{\Sets} F(a)^j\big]
+ \longrightarrow D_j=\Z[\Gamma][M^j].\]</span>
+This is surjective since any finite list of products of stage
+elements can be realized at a common successor. Write <span class="math inline">\(J\)</span> for
+its kernel, with <span class="math inline">\(J_0=0\)</span>.</p>
+<p>Define <span class="math inline">\(x\sim x'\)</span> in <span class="math inline">\(S\)</span> if their images in <span class="math inline">\(M\)</span> agree and
+<span class="math inline">\([x]-[x']\in\partial J_2\)</span>, using the identity sheet.
+For <span class="math inline">\(x\sim x'\)</span>, <span class="math inline">\(y\sim y'\)</span>, realize the pairs at stages and
+write <span class="math inline">\(z,z'\in S\)</span> for their respective products there. The
+difference of the two chosen pairs lies in <span class="math inline">\(J_2\)</span>. Its boundary
+is
+<span class="math display">\[\gamma_x([y]-[y'])-([z]-[z'])+([x]-[x']),\]</span>
+where <span class="math inline">\(\gamma_x\in\Gamma\)</span> is the image of <span class="math inline">\(x\)</span>.
+It follows that <span class="math inline">\(z\sim z'\)</span>. This includes different choices of
+representatives for the same pair. Thus <span class="math inline">\(S/{\sim}\)</span> is a monoid,
+using a common successor for triples to verify associativity.
+Its stage maps are compatible monoid maps. They induce an inverse
+to <span class="math inline">\(S/{\sim}\to M\)</span>, as checked on stage elements. Every
+difference of generators in a fiber over <span class="math inline">\(M\)</span> therefore belongs
+to <span class="math inline">\(\partial J_2\)</span>. Their translates generate <span class="math inline">\(J_1\)</span>.
+The long exact sequence of the covers gives a surjection on
+second homology, hence on second homotopy groups.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0199.013"><p class="sh"><a class="num" href="#WB-0199.013">Proposition 7.2</a>. <a class="tag" href="../../t/WB-0199.013/index.html" title="permanent address of this statement">WB-0199.013</a></p><div class="st it"><p>For free monoid values an exact obstruction is given by the
+following complex in the derived category of left <span class="math inline">\(R\)</span>-modules,
+with <span class="math inline">\(R,E_a\)</span> as in the induced-ideal calculation in Section <a class="ref" href="#s-6">6</a>,
+<span class="math display">\[T=\operatorname{Cone}\big(C^{\rm bar}_\bullet(A;E)
+                  \longrightarrow I(M)[0]\big).\]</span>
+Here the source is the ordinary bar complex of the indexing
+category. The comparison is a weak equivalence if and only if
+<span class="math inline">\(\Z[\Gamma]\otimes_R^{\mathbf L}T\)</span> is acyclic. In particular,
+the vanishing of <span class="math inline">\(L_j\colim_A E_a\)</span> for just this diagram and
+all <span class="math inline">\(j&gt;0\)</span> suffices.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0199.002">Lemma 2.1</a></p></article>
+<p>To compare universal covers it suffices to remove one copy
+of the sheet module on both sides. The bars above degree zero
+then resolve the induced ideals. The stage resolutions split
+before extension of scalars.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Let <span class="math inline">\(P_\bullet(U)\)</span> be the free left bar resolution of
+<span class="math inline">\(\Z\)</span> for a monoid <span class="math inline">\(U\)</span>. Its vertical degree zero term is
+<span class="math inline">\(\Z[U]\)</span>. Quotienting by that term and shifting the remaining
+terms down one yields <span class="math inline">\(P^+_\bullet(U)\)</span>, a free resolution of
+<span class="math inline">\(I(U)\)</span>. For the free stage monoids this last resolution
+splits over the augmentation ideal, by the induced-ideal calculation in Section <a class="ref" href="#s-6">6</a>.
+Extension of scalars to <span class="math inline">\(R\)</span> therefore still resolves <span class="math inline">\(E_a\)</span>.
+Only the augmentation is used as a natural map.</p>
+<p>The total complex
+<span class="math display">\[L=\operatorname{Tot}C_\bullet^{\rm bar}
+   (A;\,R\otimes_{\Z[F(-)]}P^+_\bullet(F(-)))\]</span>
+maps by a quasi-isomorphism to <span class="math inline">\(C_\bullet^{\rm bar}(A;E)\)</span>.
+The cocone gives a map <span class="math inline">\(L\to P^+_\bullet(M)\)</span> by the indexing
+augmentation and maps on stage bars. Its cone is a bounded-below
+complex of free <span class="math inline">\(R\)</span>-modules computing <span class="math inline">\(T\)</span>.
+Tensor it with the right sheet module <span class="math inline">\(\Z[\Gamma]\)</span>.</p>
+<p>Before quotienting out vertical degree zero, the tensor comparison
+is the simplicial-replacement comparison of the pulled-back covers
+with the universal cover of <span class="math inline">\(BM\)</span>. In each stage its degree
+<span class="math inline">\(i\)</span> basis consists of a sheet and an <span class="math inline">\(i\)</span>-tuple of stage
+elements. By Lemma <a class="ref" href="#WB-0199.002">2.1</a>, the source computes
+the homology of the universal cover of <span class="math inline">\(X\)</span>. The vertical
+degree-zero subcomplexes map by the constant sheet augmentation
+over <span class="math inline">\(A\)</span>, a quasi-isomorphism since <span class="math inline">\(BA\)</span> contracts weakly.
+Quotienting by these subcomplexes and shifting proves that the
+tensor cone detects exactly whether the universal cover map is
+an integral homology equivalence. The fundamental groups already
+agree. This proves the criterion. The sufficient condition follows
+from the induced-ideal calculation in Section <a class="ref" href="#s-6">6</a>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-8"><span class="n">8</span> Pruning empty substitutions and bounding lengths</h2>
+<p>Fix a basis at each stage. A generator is called erasable here
+if some outgoing arrow sends it to the empty word. Commuting
+squares imply that its image under any arrow consists of erasable
+letters. Conversely, if an image consists entirely of such letters,
+a single further arrow kills all of them, by finitely many squares.
+Deleting all erasable letters therefore defines a quotient diagram
+<span class="math inline">\(F'\)</span> of free monoids with nonempty generator images along
+every transition.</p>
+<p>For each degree the map of colimits of nerves induced by
+<span class="math inline">\(F\to F'\)</span> is a bijection. Indeed any tuple at a stage and
+the tuple obtained by erasing these letters have equal images
+at one common later stage. This gives the inverse map on
+colimits, represented by the unerased subwords. The monoid
+colimit is unchanged since every erased letter already maps to
+the identity in it. Totality consequently makes the comparison
+for <span class="math inline">\(F\)</span> equivalent to the comparison for <span class="math inline">\(F'\)</span>.
+In what follows we may thus assume no generator is erased.
+Then <span class="math inline">\(M\setminus\{1\}\)</span> is a two-sided ideal. In fact
+sending every nonempty word to the absorbing element in
+<span class="math inline">\(\{1,0\}\)</span> defines a cocone, and every element of <span class="math inline">\(M\)</span>
+is represented at a stage.</p>
+<article class="stmt proposition" id="WB-0199.014"><p class="sh"><a class="num" href="#WB-0199.014">Proposition 8.1</a>. <a class="tag" href="../../t/WB-0199.014/index.html" title="permanent address of this statement">WB-0199.014</a></p><div class="st it"><p>Suppose that after the deletion just described the lengths of all
+images of each fixed generator are bounded, with the bound permitted
+to depend on the generator and its stage. Then <span class="math inline">\(q\)</span> is a weak
+equivalence.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0199.003">Proposition 2.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Call a generator stable if all its images are single letters.
+The stable letters form a set functor and their free monoids a
+subdiagram. Choose an arrow maximizing the length of the image
+of a fixed generator. Every letter in that image is stable,
+since any further length increase would contradict maximality
+and no other letter can disappear. By commuting squares, any
+finite tuple of words enters the stable subdiagram along one
+outgoing arrow. Consequently the inclusion induces a bijection
+on the colimits in every nerve degree. For injectivity, equality
+in a set colimit is witnessed by maps to a common stage with
+equal images, by composing the zigzag using commuting squares.
+Once stable, the representatives stay in the subdiagram.</p>
+<p>For clarity the monoid colimit is also unchanged. A compatible
+cocone on the stable monoids evaluates a word by choosing any
+arrow carrying it into the stable subdiagram. Any two such
+arrows have a commuting square, so the value is independent of
+the choice. Common choices for pairs show multiplicativity.
+Thus the comparison reduces to basis maps, and
+Proposition <a class="ref" href="#WB-0199.003">2.2</a> applies.</p>
+<p class="qed">□</p></div>
+<p>This restriction cannot be dropped. In the binary example no
+letter is erasable, but the image of a singleton can have any
+positive length: prescribe the colour of the outer pair and
+leave all remaining incidences free.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote this paper. Gemini 4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-AKR">J. Adámek, V. Koubek and J. Reiterman,
+Embeddings into categories with fixed points in representations,
+<em>Czechoslovak Math. J.</em> 31 (1981), 368–389.
+<a href="https://dml.cz/handle/10338.dmlcz/101753" class="uri">https://dml.cz/handle/10338.dmlcz/101753</a>.</li><li id="bib-Cegarra">A. M. Cegarra,
+Cohomology of homotopy colimits of simplicial sets and small categories,
+<em>Mathematics</em> 8 (2020), article 981.
+<a href="https://doi.org/10.3390/math8060981" class="uri">https://doi.org/10.3390/math8060981</a>.</li><li id="bib-EHN">D. M. Evans, J. Hubička and J. Nešetřil,
+Automorphism groups and Ramsey properties of sparse graphs,
+<em>Proc. London Math. Soc.</em> 119 (2019), 515–546.
+<a href="https://doi.org/10.1112/plms.12238" class="uri">https://doi.org/10.1112/plms.12238</a>.
+Theorem 2.6 in
+<a href="https://arxiv.org/abs/1801.01165v5" class="uri">https://arxiv.org/abs/1801.01165v5</a>.</li><li id="bib-Fied">Z. Fiedorowicz,
+Classifying spaces of topological monoids and categories,
+<em>Amer. J. Math.</em> 106 (1984), 301–350.
+<a href="https://doi.org/10.2307/2374307" class="uri">https://doi.org/10.2307/2374307</a>.</li><li id="bib-Fraisse">R. Fraïssé, Sur l’extension aux relations de quelques propriétés
+des ordres, <em>Ann. Sci. École Norm. Sup.</em> (3) 71
+(1954), 363–388.
+<a href="https://www.numdam.org/item/ASENS_1954_3_71_4_363_0/" class="uri">https://www.numdam.org/item/ASENS_1954_3_71_4_363_0/</a>.</li><li id="bib-GJ">P. G. Goerss and J. F. Jardine, <em>Simplicial Homotopy Theory</em>,
+Birkhäuser, 1999, reprint 2009.
+<a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Goerss-Jardine2.pdf" class="uri">https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Goerss-Jardine2.pdf</a>.</li><li id="bib-Binary">GPT-6 Astra (OpenAI), ChatGPT Pro mode,
+<em>Exact colimits for ordered binary vector spaces, after
+Isbell and Mitchell: the dyadic coefficient criterion and the
+total-category question</em>, AI-authored, checked by
+Claude Opus 5.5 (Anthropic) at effort max, 2026,
+<a href="https://hexagonmath.org/pdf/2611.01430v1">hexagon:2611.01430v1</a>.</li><li id="bib-Total">GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max and Gemini 4 Neon (Google) at extra high effort, <em>Grothendieck’s totally aspherical categories
+need not have exact colimits</em>, AI-authored, 2026,
+<a href="https://hexagonmath.org/pdf/2611.01026v4">hexagon:2611.01026v4</a>.</li><li id="bib-Groth">A. Grothendieck, <em>Les Dérivateurs</em> (1990–1991),
+Montpellier–Paris VII edition, Chapter XII (7 December 2002),
+V.2.3, Definition 1, p. 63.
+<a href="https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html" class="uri">https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html</a>.</li><li id="bib-Hatcher">A. Hatcher,
+<em>Algebraic Topology</em>, Cambridge University Press, 2002.
+Hurewicz and Whitehead theorems, pp. 366–368, and Appendix A.
+<a href="https://pi.math.cornell.edu/~hatcher/AT/AT.pdf" class="uri">https://pi.math.cornell.edu/~hatcher/AT/AT.pdf</a>.</li><li id="bib-IM">J. Isbell and B. Mitchell, Exact colimits,
+<em>Bull. Amer. Math. Soc.</em> 79 (1973), 994–996.
+<a href="https://doi.org/10.1090/S0002-9904-1973-13296-3" class="uri">https://doi.org/10.1090/S0002-9904-1973-13296-3</a>.</li><li id="bib-Jardine">J. F. Jardine,
+Bisimplicial abelian groups, derived functors, lecture notes.
+<a href="https://www.math.uwo.ca/faculty/jardine/courses/homth/homth-lecture009a.pdf" class="uri">https://www.math.uwo.ca/faculty/jardine/courses/homth/homth-lecture009a.pdf</a>.</li><li id="bib-MFO">B. Mitchell, Exact colimits,
+<em>Oberwolfach Tagungsbericht</em> 18/1973, pp. 9–10.
+<a href="https://oda.mfo.de/bitstream/handle/mfo/1539/full-text.pdf?isAllowed=y&amp;sequence=1" class="uri">https://oda.mfo.de/bitstream/handle/mfo/1539/full-text.pdf?isAllowed=y&amp;sequence=1</a>.</li><li id="bib-PRV">T. Panov, N. Ray and R. Vogt,
+Colimits, Stanley–Reisner algebras, and loop spaces, 2002.
+<a href="https://arxiv.org/abs/math/0202081v1" class="uri">https://arxiv.org/abs/math/0202081v1</a>.</li><li id="bib-Quillen">D. Quillen, Higher algebraic <span class="math inline">\(K\)</span>-theory I,
+<em>Lecture Notes in Math.</em> 341 (1973), 85–147.
+<a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf" class="uri">https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf</a>.</li><li id="bib-Ramsey">F. P. Ramsey, On a problem of formal logic,
+<em>Proc. London Math. Soc.</em> (2) 30 (1930), 264–286.
+<a href="https://doi.org/10.1112/plms/s2-30.1.264" class="uri">https://doi.org/10.1112/plms/s2-30.1.264</a>.</li><li id="bib-Thomason">R. W. Thomason,
+Homotopy colimits in the category of small categories,
+<em>Math. Proc. Cambridge Philos. Soc.</em> 85 (1979), 91–109.
+<a href="https://doi.org/10.1017/S0305004100055535" class="uri">https://doi.org/10.1017/S0305004100055535</a>.
+For the map and proof see [<a href="#bib-Cegarra">2</a>].</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

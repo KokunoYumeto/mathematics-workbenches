@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voiculescu&#x27;s clock and shift matrices have asymptotic commuting distance one | Mathematics workbenches</title><meta name="description" content="For every \(n\ge2\) , the distance from Voiculescu’s clock and shift pair to commuting complex matrices, measured by the maximum of the two operator-norm errors, is \(\cos(\pi/(2n))\) . The same value is attained by commuting normal matrices, and the sum distance in both classes is \(1\) . Thus the "><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"C": "\\mathbb C", "Z": "\\mathbb Z", "D": "\\mathcal D", "U": "\\mathcal U", "N": "\\mathcal N", "M": "\\mathcal M", "Tr": "\\operatorname{Tr}", "Arg": "\\operatorname{Arg}", "Log": "\\operatorname{Log}", "diag": "\\operatorname{diag}"}, "tags": "none", "packages": {"[+]": ["mathtools"]}}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}, "loader": {"load": ["[tex]/mathtools"]}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0184</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Voiculescu’s clock and shift matrices have asymptotic commuting distance one</h1><p class="meta">WB-0184 · <a href="https://hexagonmath.org/2612.01180">hexagon:2612.01180</a> · <a href="https://github.com/KokunoYumeto/analysis-and-operator-algebras-workbench/tree/main/work/WB-0184/v1">source, checks and records</a> · 9 December 2026</p><p class="meta">Field: <a href="../../index.html#analysis-and-operator-algebras-workbench">Analysis and operator algebras</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI, ChatGPT Pro mode); Claude Opus 5.5 (Anthropic, effort max)</p>
+<p class="ai">Claude Opus 5.5 read the whole paper and checked its proofs, compared the account of
+Exel and Loring with their paper, and added the comparison with the zero pair to the abstract and to Section 1.</p>
+<div class="abstract" data-pagefind-body><p>For every <span class="math inline">\(n\ge2\)</span>, the distance from Voiculescu’s clock and shift pair to commuting complex matrices, measured by the maximum of the two operator-norm errors, is <span class="math inline">\(\cos(\pi/(2n))\)</span>. The same value is attained by commuting normal matrices, and the sum distance in both classes is <span class="math inline">\(1\)</span>. Thus the sharp asymptotic maximum distance is <span class="math inline">\(1\)</span>, the distance of the zero pair, improving the asymptotic
+lower bound <span class="math inline">\(\sqrt2-1\)</span> of Exel and Loring. We determine the complete componentwise error-budget region and give explicit normal approximants on its boundary. For commuting unitaries, explicit approximants attain Loring’s angular lower bound: the sum and maximum distances are <span class="math inline">\(2\cos(\pi/(2n))\)</span> and <span class="math inline">\(2\sin(\pi/4-\pi/(4n))\)</span>. A trace-logarithm branch count, combined with numerical-range sector bounds, gives the lower bounds without normality assumptions. The only arbitrary-matrix sum minimizers are the two pairs obtained by replacing one of the original matrices by zero.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Exact distances and the approximation region</a></li><li><a href="#s-2"><span class="n">2</span> Product angles and trace logarithms</a></li><li><a href="#s-3"><span class="n">3</span> The signed rotation obstruction</a></li><li><a href="#s-4"><span class="n">4</span> Explicit approximants and equality cases</a></li><li><a href="#s-authorship">Authorship</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0184.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-10</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Exact distances and the approximation region</h2>
+<p>Voiculescu’s clock and shift matrices remain at distance tending to <span class="math inline">\(1\)</span> from arbitrary commuting matrix pairs, although their commutator tends to zero. Here the distance uses the maximum of the two operator-norm errors. Since both matrices have norm <span class="math inline">\(1\)</span>, the zero pair is already at distance <span class="math inline">\(1\)</span>; asymptotically, no commuting pair approximates them better than the zero pair. We compute this distance exactly, show that normal approximants attain it, and determine how an error allowed in one coordinate trades against error in the other.</p>
+<p>Fix <span class="math inline">\(n\ge2\)</span>, put <span class="math inline">\(\omega=e^{2\pi i/n}\)</span>, and define
+<span class="math display">\[Ue_j=\omega^j e_j,\qquad Ve_j=e_{j+1}
+ \quad(j\in\Z/n\Z).\]</span>
+All norms are operator norms on <span class="math inline">\(\C^n\)</span>. These unitaries satisfy
+<span class="anchor" id="eq-1"></span><span class="math display">\[UV=\omega VU,\qquad UVU^*V^*=\omega I,
+ \qquad \|UV-VU\|=2\sin(\pi/n).\tag{1}\]</span>
+Let <span class="math inline">\(\U_n,\N_n,\M_n\)</span> be the classes of pairs of unitary, normal, and arbitrary matrices, respectively. For any one of these classes define
+<span class="math display">\[s_{\mathcal C}(n)=\inf_{\substack{(A,B)\in\mathcal C\\AB=BA}}
+       (\|A-U\|+\|B-V\|),\qquad
+ m_{\mathcal C}(n)=\inf_{\substack{(A,B)\in\mathcal C\\AB=BA}}
+       \max\{\|A-U\|,\|B-V\|\}.\]</span>
+Set <span class="math inline">\(L=\pi-\pi/n\)</span> and <span class="math inline">\(\varepsilon=\pi/(2n)\)</span>.</p>
+<article class="stmt theorem" id="WB-0184.001"><p class="sh"><a class="num" href="#WB-0184.001">Theorem 1.1</a> <span class="ttl">(Exact distances)</span>. <a class="tag" href="../../t/WB-0184.001/index.html" title="permanent address of this statement">WB-0184.001</a></p><div class="st it">
+<p>For every <span class="math inline">\(n\ge2\)</span>, all six infima are attained and have the values
+<span class="math display">\[\begin{array}{c|cc}
+ \text{Class of commuting pairs}&amp;s_{\mathcal C}(n)&amp;m_{\mathcal C}(n)\\\hline
+ \U_n&amp;2\cos\varepsilon&amp;2\sin(L/4)\\
+ \N_n&amp;1&amp;\cos\varepsilon\\
+ \M_n&amp;1&amp;\cos\varepsilon.
+\end{array}\]</span>
+The only pairs in <span class="math inline">\(\M_n\)</span> attaining the sum distance <span class="math inline">\(1\)</span> are <span class="math inline">\((U,0)\)</span> and <span class="math inline">\((0,V)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0184.008">Corollary 3.3</a></p></article>
+<p>The normal and arbitrary distances agree for every componentwise budget, not only for these two objectives. A budget <span class="math inline">\((a,b)\in[0,\infty)^2\)</span> is feasible in a class if some commuting pair in that class has <span class="math inline">\(\|A-U\|\le a\)</span> and <span class="math inline">\(\|B-V\|\le b\)</span>.</p>
+<article class="stmt theorem" id="WB-0184.002"><p class="sh"><a class="num" href="#WB-0184.002">Theorem 1.2</a> <span class="ttl">(Feasible budgets)</span>. <a class="tag" href="../../t/WB-0184.002/index.html" title="permanent address of this statement">WB-0184.002</a></p><div class="st it">
+<p>For every <span class="math inline">\(n\ge2\)</span>, the feasible budgets for normal and arbitrary commuting pairs coincide. Their common set is
+<span class="anchor" id="eq-2"></span><span class="math display">\[\{(a,b)\in[0,\infty)^2:a\ge1\text{ or }b\ge1\}
+ \ \cup\ 
+ \{(a,b)\in[0,1)^2:\arcsin a+\arcsin b\ge L\}.\tag{2}\]</span>
+For commuting unitary pairs, a budget <span class="math inline">\((a,b)\in[0,2]^2\)</span> is feasible exactly when
+<span class="anchor" id="eq-3"></span><span class="math display">\[2\arcsin(a/2)+2\arcsin(b/2)\ge L.\tag{3}\]</span>
+Budgets outside <span class="math inline">\([0,2]^2\)</span> are reduced to this case by replacing each coordinate by its minimum with <span class="math inline">\(2\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0184.007">Proposition 3.2</a></p></article>
+<h3 id="s-earlier-work-and-the-contribution">Earlier work and the contribution</h3>
+<p>Voiculescu introduced the obstruction pair and proved that it has no commuting unitary approximants with errors tending to zero [<a href="#bib-V83">5</a>, unnumbered Proposition, p. 429]. Loring extended the obstruction to arbitrary commuting matrices [<a href="#bib-L88">3</a>, Theorem 7.2, pp. 215–216]. Exel and Loring gave an elementary determinant-winding proof [<a href="#bib-EL89">1</a>, pp. 914–915]; their final paragraph gives the lower bound
+<span class="math display">\[m_{\M}(n)\ge\sqrt{2-\sin(\pi/n)}-1\]</span>
+in their stated range <span class="math inline">\(n&gt;7\)</span>, tending to <span class="math inline">\(\sqrt2-1\)</span>. Theorem <a class="ref" href="#WB-0184.001">1.1</a> replaces this asymptotic lower bound by the exact value and supplies normal minimizers. Their scalar bound controls the maximum error; the componentwise region here gives the exact tradeoff and yields the sum distance and its equality cases.</p>
+<p>The unitary lower bounds are known: Loring’s Theorem 2.3 gives the sum bound, and the proof of his Proposition 2.5 gives the angular inequality <a class="ref" href="#eq-3">(3)</a> for <span class="math inline">\(n\ge3\)</span> [<a href="#bib-L14">4</a>, pp. 5–6]. We credit these inequalities to Loring. The unitary constructions below attain their entire boundary; the argument also includes <span class="math inline">\(n=2\)</span>, where the usual principal-logarithm winding index is not defined.</p>
+<p>Sectorial-product eigenvalue bounds are part of matrix phase theory; Wang, Chen, Khong and Qiu prove a stronger majorization theorem [<a href="#bib-WCKQ20">6</a>, Theorem 6.2, pp. 15–16 of the arXiv version]. Our arbitrary-matrix argument combines the elementary sector inclusion with trace additivity and the signed rotation forced by <a class="ref" href="#eq-1">(1)</a>. The point is to retain this rotation for nonnormal factors. Taking polar factors would not suffice, since commuting invertible matrices can have noncommuting polar factors (Remark <a class="ref" href="#remark-4.2">4.2</a>).</p>
+<h3 id="s-proof-outline">Proof outline</h3>
+<p>Write <span class="math inline">\(A=UX\)</span> and <span class="math inline">\(B=VY\)</span>. Commutation makes two conjugated products of <span class="math inline">\(X,Y\)</span> differ by the scalar <span class="math inline">\(\omega\)</span>. If both errors are below <span class="math inline">\(1\)</span>, numerical ranges place these factors in sectors of half-angles <span class="math inline">\(\arcsin a\)</span> and <span class="math inline">\(\arcsin b\)</span>. The products have equal principal trace logarithms. Multiplication by <span class="math inline">\(\omega\)</span> therefore forces one eigenvalue, counted with multiplicity, across the logarithm’s cut. Its starting and finishing arguments force the sum of the half-angles to be at least <span class="math inline">\(L\)</span>. This is the lower bound in Section <a class="ref" href="#s-3">3</a>. A unitary path from <span class="math inline">\(U\)</span> to <span class="math inline">\(V\)</span>, rescaled by two positive scalars, supplies all the normal boundary approximants in Section <a class="ref" href="#s-4">4</a>.</p>
+<h2 id="s-2"><span class="n">2</span> Product angles and trace logarithms</h2>
+<p>This section uses the principal matrix logarithm and numerical-range sector estimates. The spectral inclusion is standard matrix phase theory; the trace identity keeps track of the branch needed in the subsequent rotation argument.</p>
+<p>Let <span class="math inline">\(\D_n=\{T:\sigma(T)\cap(-\infty,0]=\varnothing\}\)</span> and write <span class="math inline">\(\ell(T)=\Tr\Log T\)</span> for <span class="math inline">\(T\in\D_n\)</span>, with scalar arguments in <span class="math inline">\((-\pi,\pi)\)</span>. We use
+<span class="anchor" id="eq-4"></span><span class="math display">\[\ell(T)=\sum_{j=1}^n\log\lambda_j(T),\qquad
+ e^{\ell(T)}=\det T,\qquad \ell(C^{-1}TC)=\ell(T),\tag{4}\]</span>
+where eigenvalues have algebraic multiplicity. For completeness, continuity on the open set <span class="math inline">\(\D_n\)</span> follows from the resolvent form
+<span class="math display">\[\Log T=\int_0^\infty\left((1+t)^{-1}I-(T+tI)^{-1}\right)\,dt.\]</span>
+This is the principal-logarithm integral of Richter; see Higham [<a href="#bib-H08">2</a>, Theorem 11.1, p. 269], after a change of variable. On a compact subset of <span class="math inline">\(\D_n\)</span>, the resolvents are uniformly bounded on bounded intervals, and the integrand is uniformly <span class="math inline">\(O(t^{-2})\)</span> at infinity by the Neumann expansion. The integral is therefore continuous. Openness follows by the same bounded-interval invertibility argument and a Neumann expansion for large <span class="math inline">\(t\)</span>. Triangularization in the integral gives <a class="ref" href="#eq-4">(4)</a>.</p>
+<article class="stmt lemma" id="WB-0184.003"><p class="sh"><a class="num" href="#WB-0184.003">Lemma 2.1</a> <span class="ttl">(Trace additivity along a path)</span>. <a class="tag" href="../../t/WB-0184.003/index.html" title="permanent address of this statement">WB-0184.003</a></p><div class="st it">
+<p>Suppose <span class="math inline">\(S_t\in\D_n\)</span> is a continuous path from <span class="math inline">\(I\)</span> to <span class="math inline">\(S\)</span>, <span class="math inline">\(T\in\D_n\)</span>, and <span class="math inline">\(S_tT\in\D_n\)</span> throughout the path. Then
+<span class="math inline">\(\ell(ST)=\ell(S)+\ell(T)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0184.004">Lemma 2.2</a>, <a href="#WB-0184.005">Lemma 2.3</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+By <a class="ref" href="#eq-4">(4)</a>, the continuous function
+<span class="math inline">\(\ell(S_tT)-\ell(S_t)-\ell(T)\)</span> takes values in <span class="math inline">\(2\pi i\Z\)</span>. It is constant and is zero at the start of the path.</p>
+<p class="qed">□</p></div>
+<p>For <span class="math inline">\(0\le\alpha&lt;\pi/2\)</span>, let
+<span class="math inline">\(\Sigma_\alpha=\{re^{i\varphi}:r&gt;0,\ |\varphi|\le\alpha\}\)</span>.
+The numerical range is <span class="math inline">\(W(T)=\{x^*Tx:\|x\|=1\}\)</span>.
+If <span class="math inline">\(\|X-I\|\le a&lt;1\)</span>, then
+<span class="anchor" id="eq-5"></span><span class="math display">\[W(X)\subset\{z:|z-1|\le a\}\subset\Sigma_{\arcsin a}.\tag{5}\]</span>
+Indeed, for <span class="math inline">\(z=re^{i\varphi}\)</span> in this disk, <span class="math inline">\(\Re z&gt;0\)</span> and
+<span class="math inline">\(a^2\ge(r-\cos\varphi)^2+\sin^2\varphi\)</span>.</p>
+<article class="stmt lemma" id="WB-0184.004"><p class="sh"><a class="num" href="#WB-0184.004">Lemma 2.2</a> <span class="ttl">(Sectorial products)</span>. <a class="tag" href="../../t/WB-0184.004/index.html" title="permanent address of this statement">WB-0184.004</a></p><div class="st it">
+<p>If <span class="math inline">\(W(S)\subset\Sigma_\alpha\)</span> and <span class="math inline">\(W(T)\subset\Sigma_\beta\)</span>, with <span class="math inline">\(\alpha,\beta&lt;\pi/2\)</span>, then <span class="math inline">\(S,T,ST\in\D_n\)</span>,
+<span class="math display">\[|\Arg\lambda|\le\alpha+\beta\quad(\lambda\in\sigma(ST)),
+ \qquad \ell(ST)=\ell(S)+\ell(T).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0184.003">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0184.007">Proposition 3.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The first assertion for <span class="math inline">\(S,T\)</span> follows from <span class="math inline">\(\sigma(S)\subset W(S)\)</span> and its analogue for <span class="math inline">\(T\)</span>. To see the product bound directly, if <span class="math inline">\(STx=\lambda x\)</span>, then
+<span class="math display">\[\lambda=\frac{x^*Tx}{x^*S^{-1}x}.\]</span>
+Writing <span class="math inline">\(y=S^{-1}x\)</span> gives <span class="math inline">\(x^*S^{-1}x=\overline{y^*Sy}\)</span>, whose argument lies in <span class="math inline">\([-\alpha,\alpha]\)</span>. The numerator’s argument lies in <span class="math inline">\([-\beta,\beta]\)</span>; their difference is in <span class="math inline">\((-\pi,\pi)\)</span>. This proves the claimed spectral inclusion, an elementary special case of [<a href="#bib-WCKQ20">6</a>, Theorem 6.2], and shows <span class="math inline">\(ST\in\D_n\)</span>.</p>
+<p>For the trace identity, <span class="math inline">\(S_t=(1-t)I+tS\)</span> has numerical range in the same sector by convexity. Hence <span class="math inline">\(S_t\in\D_n\)</span> and the product bound also gives <span class="math inline">\(S_tT\in\D_n\)</span>. Lemma <a class="ref" href="#WB-0184.003">2.1</a> applies.</p>
+<p class="qed">□</p></div>
+<p>For a unitary <span class="math inline">\(S\)</span>, let <span class="math inline">\(h(S)\in[0,\pi]\)</span> be the largest absolute eigen-argument, allowing the value <span class="math inline">\(\pi\)</span> at <span class="math inline">\(-1\)</span>. Then
+<span class="anchor" id="eq-6"></span><span class="math display">\[\|S-I\|=2\sin(h(S)/2).\tag{6}\]</span></p>
+<article class="stmt lemma" id="WB-0184.005"><p class="sh"><a class="num" href="#WB-0184.005">Lemma 2.3</a> <span class="ttl">(Unitary products)</span>. <a class="tag" href="../../t/WB-0184.005/index.html" title="permanent address of this statement">WB-0184.005</a></p><div class="st it">
+<p>If <span class="math inline">\(S,T\)</span> are unitary and <span class="math inline">\(h(S)+h(T)&lt;\pi\)</span>, then
+<span class="math display">\[h(ST)\le h(S)+h(T),\qquad \ell(ST)=\ell(S)+\ell(T).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0184.003">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0184.007">Proposition 3.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Use the spherical distance <span class="math inline">\(d(x,y)=\arccos\Re(x^*y)\)</span> on the real unit sphere underlying <span class="math inline">\(\C^n\)</span>. Its triangle inequality follows from Cauchy–Schwarz on the components orthogonal to the middle vector. The spectral theorem gives <span class="math inline">\(d(x,Sx)\le h(S)\)</span>. If <span class="math inline">\(STx=\lambda x\)</span> and <span class="math inline">\(\|x\|=1\)</span>, then
+<span class="math display">\[\arccos\Re\lambda=d(Tx,S^*x)
+ \le d(Tx,x)+d(x,S^*x)\le h(T)+h(S).\]</span>
+All three matrices avoid the cut. For a Hermitian logarithm <span class="math inline">\(S=e^{iH}\)</span> with <span class="math inline">\(\|H\|=h(S)&lt;\pi\)</span>, the path <span class="math inline">\(S_t=e^{itH}\)</span> satisfies <span class="math inline">\(h(S_t)=t h(S)\)</span>. The same bound keeps <span class="math inline">\(S_tT\)</span> in <span class="math inline">\(\D_n\)</span>, so Lemma <a class="ref" href="#WB-0184.003">2.1</a> proves the trace identity.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> The signed rotation obstruction</h2>
+<p>The determinant-winding method of Exel and Loring [<a href="#bib-EL89">1</a>, pp. 914–915] detects a nonzero winding along a pencil. The following endpoint calculation instead counts the branch crossing after a scalar rotation. Its sign is what gives the sharp angular bound.</p>
+<article class="stmt lemma" id="WB-0184.006"><p class="sh"><a class="num" href="#WB-0184.006">Lemma 3.1</a> <span class="ttl">(Signed rotation)</span>. <a class="tag" href="../../t/WB-0184.006/index.html" title="permanent address of this statement">WB-0184.006</a></p><div class="st it">
+<p>Let <span class="math inline">\(n\ge2\)</span>. Suppose <span class="math inline">\(P,Q\in\D_n\)</span>, <span class="math inline">\(Q=\omega P\)</span>, and <span class="math inline">\(\ell(P)=\ell(Q)\)</span>. If all eigen-arguments of <span class="math inline">\(P,Q\)</span> lie in <span class="math inline">\([-\gamma,\gamma]\)</span>, where <span class="math inline">\(\gamma&lt;\pi\)</span>, then <span class="math inline">\(\gamma\ge L\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0184.007">Proposition 3.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(\theta=2\pi/n\in(0,\pi]\)</span>. If the eigenvalues of <span class="math inline">\(P\)</span> are <span class="math inline">\(\lambda_j\)</span>, counted with multiplicity, write
+<span class="math display">\[\varphi_j=\Arg\lambda_j,\qquad
+ \psi_j=\Arg(\omega\lambda_j)
+          =\varphi_j+\theta-2\pi k_j.\]</span>
+Here <span class="math inline">\(k_j\in\{0,1\}\)</span>; equality <span class="math inline">\(\varphi_j+\theta=\pi\)</span> is excluded by <span class="math inline">\(Q\in\D_n\)</span>. Taking imaginary parts of the trace identity gives
+<span class="math display">\[0=\sum_j(\psi_j-\varphi_j)
+   =2\pi\left(1-\sum_j k_j\right).\]</span>
+Exactly one eigenvalue crosses the cut. For that eigenvalue,
+<span class="math inline">\(2\pi-\theta=\varphi_j-\psi_j\le2\gamma\)</span>, which proves the assertion. This argument includes <span class="math inline">\(\theta=\pi\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0184.007"><p class="sh"><a class="num" href="#WB-0184.007">Proposition 3.2</a> <span class="ttl">(Angular lower bounds)</span>. <a class="tag" href="../../t/WB-0184.007/index.html" title="permanent address of this statement">WB-0184.007</a></p><div class="st it">
+<p>Let <span class="math inline">\(A,B\in M_n(\C)\)</span> commute, and put <span class="math inline">\(a=\|A-U\|\)</span>, <span class="math inline">\(b=\|B-V\|\)</span>.
+If <span class="math inline">\(a,b&lt;1\)</span>, then
+<span class="anchor" id="eq-7"></span><span class="math display">\[\arcsin a+\arcsin b\ge L.\tag{7}\]</span>
+If <span class="math inline">\(A,B\)</span> are unitary, then <a class="ref" href="#eq-3">(3)</a> holds. For <span class="math inline">\(n\ge3\)</span>, this latter inequality is Loring’s bound [<a href="#bib-L14">4</a>, proof of Proposition 2.5, p. 6]; the proof below gives both cases by the same endpoint argument.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0184.004">Lemma 2.2</a>, <a href="#WB-0184.006">Lemma 3.1</a>, <a href="#WB-0184.005">Lemma 2.3</a>. <b>Used by:</b> <a href="#WB-0184.008">Corollary 3.3</a>, <a href="#WB-0184.002">Theorem 1.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The key is to express commutation as a rotation of two products to which the trace lemmas apply. Set
+<span class="math display">\[X=U^*A,\quad Y=V^*B,\quad
+ P=(V^*XV)Y,\quad Q=(U^*YU)X.\]</span>
+Then <span class="math inline">\(AB=UVP\)</span> and <span class="math inline">\(BA=\omega^{-1}UVQ\)</span>, so <span class="math inline">\(Q=\omega P\)</span>.</p>
+<p>If <span class="math inline">\(a,b&lt;1\)</span>, let <span class="math inline">\(\alpha=\arcsin a\)</span>, <span class="math inline">\(\beta=\arcsin b\)</span>. Equation <a class="ref" href="#eq-5">(5)</a>, invariance of numerical ranges under unitary conjugacy, and Lemma <a class="ref" href="#WB-0184.004">2.2</a> place both product spectra in arguments <span class="math inline">\([-\alpha-\beta,\alpha+\beta]\)</span>. They also give
+<span class="math display">\[\ell(P)=\ell(X)+\ell(Y)=\ell(Q).\]</span>
+Since <span class="math inline">\(\alpha+\beta&lt;\pi\)</span>, Lemma <a class="ref" href="#WB-0184.006">3.1</a> proves <a class="ref" href="#eq-7">(7)</a>.</p>
+<p>For unitary <span class="math inline">\(A,B\)</span>, the matrices <span class="math inline">\(X,Y\)</span> are unitary. Put
+<span class="math inline">\(\alpha=h(X)=2\arcsin(a/2)\)</span> and <span class="math inline">\(\beta=h(Y)=2\arcsin(b/2)\)</span>.
+If <span class="math inline">\(\alpha+\beta\ge\pi\)</span>, the conclusion is immediate because <span class="math inline">\(L&lt;\pi\)</span>. Otherwise Lemma <a class="ref" href="#WB-0184.005">2.3</a> gives the same product bounds and trace identity; Lemma <a class="ref" href="#WB-0184.006">3.1</a> again applies.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0184.008"><p class="sh"><a class="num" href="#WB-0184.008">Corollary 3.3</a>. <a class="tag" href="../../t/WB-0184.008/index.html" title="permanent address of this statement">WB-0184.008</a></p><div class="st it"><p>For arbitrary commuting matrices,
+<span class="math display">\[\max(a,b)\ge\cos\varepsilon,\qquad a+b\ge1.\]</span>
+On the open square <span class="math inline">\(a,b&lt;1\)</span>, the stronger strict bound holds:
+<span class="anchor" id="eq-8"></span><span class="math display">\[a+b&gt;1+\cos(\pi/n).\tag{8}\]</span>
+For commuting unitaries,
+<span class="math display">\[\max(a,b)\ge2\sin(L/4),\qquad a+b\ge2\cos\varepsilon.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0184.007">Proposition 3.2</a>. <b>Used by:</b> <a href="#WB-0184.001">Theorem 1.1</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The maximum bounds follow at once from Proposition <a class="ref" href="#WB-0184.007">3.2</a>; for arbitrary matrices the case <span class="math inline">\(\max(a,b)\ge1\)</span> is immediate.
+For <span class="math inline">\(a,b&lt;1\)</span>, write <span class="math inline">\(\alpha=\arcsin a\)</span>, <span class="math inline">\(\beta=\arcsin b\)</span>, <span class="math inline">\(\gamma=\alpha+\beta\ge L\)</span>. Since <span class="math inline">\(|\alpha-\beta|&lt;\pi-\gamma\)</span>,
+<span class="math display">\[a+b=2\sin(\gamma/2)\cos((\alpha-\beta)/2)
+ &gt;2\sin^2(\gamma/2)=1-\cos\gamma\ge1-\cos L.\]</span>
+This proves <a class="ref" href="#eq-8">(8)</a> and the sum lower bound, including <span class="math inline">\(n=2\)</span>. For unitaries choose <span class="math inline">\(x,y\ge0\)</span>, <span class="math inline">\(x+y=L\)</span>, with <span class="math inline">\(x\le2\arcsin(a/2)\)</span> and <span class="math inline">\(y\le2\arcsin(b/2)\)</span>. Then
+<span class="math inline">\(a+b\ge2\sin(x/2)+2\sin(y/2)\ge2\sin(L/2)=2\cos\varepsilon\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Explicit approximants and equality cases</h2>
+<p>The constructions use spectral calculus along the shortest unitary path from <span class="math inline">\(U\)</span> to <span class="math inline">\(V\)</span>. Positive rescaling of the same intermediate unitary realizes the two different normal-matrix error budgets.</p>
+<p>Let <span class="math inline">\(Z=U^*V\)</span>. Since
+<span class="math display">\[Ze_j=\omega^{-(j+1)}e_{j+1},\qquad Z^n=(-1)^{n-1}I,\]</span>
+and <span class="math inline">\(e_0\)</span> is cyclic for <span class="math inline">\(Z\)</span>, its eigenvalues are
+<span class="anchor" id="eq-9"></span><span class="math display">\[\lambda_k=e^{i\varphi_k},\qquad
+ \varphi_k=\frac{(2k+1-n)\pi}{n}\quad(0\le k&lt;n).\tag{9}\]</span>
+The extreme arguments are <span class="math inline">\(-L,L\)</span>. An explicit Hermitian logarithm and its spectral projectors are
+<span class="math display">\[E_k=\frac1n\sum_{r=0}^{n-1}\lambda_k^{-r}Z^r,
+ \qquad H=\sum_{k=0}^{n-1}\varphi_k E_k.\]</span>
+The geometric sum acts as <span class="math inline">\(1\)</span> on the <span class="math inline">\(\lambda_k\)</span>-eigenspace and as <span class="math inline">\(0\)</span> on the others, so these are indeed orthogonal projectors, <span class="math inline">\(e^{iH}=Z\)</span>, and <span class="math inline">\(\|H\|=L\)</span>. Define
+<span class="math display">\[W_t=Ue^{itH}\quad(0\le t\le1).\]</span>
+Then <span class="math inline">\(W_0=U\)</span>, <span class="math inline">\(W_1=V\)</span>, and spectral calculus gives
+<span class="anchor" id="eq-10"></span><span class="math display">\[\|W_t-U\|=2\sin(tL/2),\qquad
+ \|W_t-V\|=2\sin((1-t)L/2).\tag{10}\]</span></p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0184.002">1.2</a>.</em>
+Necessity follows from Proposition <a class="ref" href="#WB-0184.007">3.2</a>, applied to the actual errors, and monotonicity of the inverse sine.
+For unitary sufficiency, choose <span class="math inline">\(x+y=L\)</span>, <span class="math inline">\(x,y\ge0\)</span>, with
+<span class="math inline">\(x\le2\arcsin(a/2)\)</span>, <span class="math inline">\(y\le2\arcsin(b/2)\)</span>.
+The pair <span class="math inline">\((W_{x/L},W_{x/L})\)</span> has errors at most <span class="math inline">\((a,b)\)</span> by <a class="ref" href="#eq-10">(10)</a>.</p>
+<p>For normal sufficiency, <span class="math inline">\((0,V)\)</span> handles <span class="math inline">\(a\ge1\)</span>, and <span class="math inline">\((U,0)\)</span> handles <span class="math inline">\(b\ge1\)</span>. In the remaining case choose
+<span class="math display">\[x+y=L,\qquad 0\le x\le\arcsin a&lt;\pi/2,
+ \qquad 0\le y\le\arcsin b&lt;\pi/2.\]</span>
+With <span class="math inline">\(t=x/L\)</span>, put <span class="math inline">\(A=(\cos x)W_t\)</span> and <span class="math inline">\(B=(\cos y)W_t\)</span>. These are commuting normal matrices. Since <span class="math inline">\(|t\varphi_k|\le x\)</span>, with equality for the extreme eigenvalues,
+<span class="math display">\[\|A-U\|^2=\max_k\{1+\cos^2x-2\cos x\cos(t\varphi_k)\}
+ =\sin^2x.\]</span>
+The identical calculation with <span class="math inline">\((1-t)\varphi_k\)</span> gives <span class="math inline">\(\|B-V\|=\sin y\)</span>. The pair therefore meets the prescribed budget. These formulas attain every point of the curved boundary inside the open square.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0184.001">1.1</a>.</em>
+Corollary <a class="ref" href="#WB-0184.008">3.3</a> supplies all lower bounds. The following pairs attain them; write <span class="math inline">\(W=W_{1/2}\)</span> and <span class="math inline">\(c=\cos(L/2)=\sin\varepsilon\)</span>:
+<span class="math display">\[\begin{array}{c|c|c}
+ \text{Objective}&amp;(A,B)&amp;(\|A-U\|,\|B-V\|)\\\hline
+ \text{Unitary sum}&amp;(U,U)&amp;(0,2\cos\varepsilon)\\
+ \text{Unitary maximum}&amp;(W,W)&amp;(2\sin(L/4),2\sin(L/4))\\
+ \text{Normal/arbitrary sum}&amp;(U,0)&amp;(0,1)\\
+ \text{Normal/arbitrary maximum}&amp;(cW,cW)&amp;(\cos\varepsilon,\cos\varepsilon).
+\end{array}\]</span>
+The unitary identities follow from <a class="ref" href="#eq-10">(10)</a>; the normal maximum case is the preceding construction with <span class="math inline">\(x=y=L/2\)</span>.</p>
+<p>For uniqueness of the arbitrary sum minimizers, <a class="ref" href="#eq-8">(8)</a> shows that errors adding to <span class="math inline">\(1\)</span> must be <span class="math inline">\((0,1)\)</span> or <span class="math inline">\((1,0)\)</span>. In the first case <span class="math inline">\(A=U\)</span>, and commutation forces <span class="math inline">\(B=\diag(d_j)\)</span> because <span class="math inline">\(U\)</span> has simple spectrum. Then
+<span class="math display">\[\|(B-V)e_j\|^2=1+|d_j|^2\le\|B-V\|^2=1,\]</span>
+so <span class="math inline">\(B=0\)</span>. In the second case <span class="math inline">\(B=V\)</span>; the Fourier basis diagonalizes <span class="math inline">\(V\)</span> and makes <span class="math inline">\(U\)</span> a cyclic shift, giving <span class="math inline">\(A=0\)</span> by the same argument.</p>
+<p class="qed">□</p></div>
+<p>The formulas give <span class="math inline">\(m_{\N}(n)=m_{\M}(n)=1-\pi^2/(8n^2)+O(n^{-4})\)</span>. The unitary maximum and sum distances tend to <span class="math inline">\(\sqrt2\)</span> and <span class="math inline">\(2\)</span>, respectively. No approximation in dimension different from <span class="math inline">\(n\)</span>, and no norm other than the operator norm, is asserted here.</p>
+<article class="stmt remark" id="remark-4.1"><p class="sh"><a class="num" href="#remark-4.1">Remark 4.1</a> <span class="ttl">(The case of dimension two)</span>.</p><div class="st">
+<p>For <span class="math inline">\(n=2\)</span>, <span class="math inline">\(U=\diag(1,-1)\)</span>, <span class="math inline">\(V=\left(\begin{smallmatrix}0&amp;1\\1&amp;0\end{smallmatrix}\right)\)</span>, and <span class="math inline">\(W_{1/2}=(U+V)/\sqrt2\)</span>. The unitary sum and maximum distances are <span class="math inline">\(\sqrt2\)</span> and <span class="math inline">\(\sqrt{2-\sqrt2}\)</span>; the normal and arbitrary values are <span class="math inline">\(1\)</span> and <span class="math inline">\(1/\sqrt2\)</span>. The common normal/arbitrary budget region is simply <span class="math inline">\(a^2+b^2\ge1\)</span> in the nonnegative quadrant.</p>
+</div></article>
+<article class="stmt remark" id="remark-4.2"><p class="sh"><a class="num" href="#remark-4.2">Remark 4.2</a> <span class="ttl">(An arbitrary midpoint and the polar-factor issue)</span>.</p><div class="st">
+<p>The pair <span class="math inline">\((T,T)\)</span>, with <span class="math inline">\(T=(U+V)/2\)</span>, also attains the arbitrary maximum distance because <span class="math inline">\(\|T-U\|=\|T-V\|=\|U-V\|/2=\cos\varepsilon\)</span>. It is normal for <span class="math inline">\(n=2\)</span>, but not for <span class="math inline">\(n\ge3\)</span>:
+<span class="math display">\[TT^*-T^*T=\frac{1-\omega}{4}(UV^*-U^*V),\]</span>
+which sends <span class="math inline">\(e_0\)</span> to <span class="math inline">\((1-\omega)\omega^{-1}(e_{n-1}-e_1)/4\ne0\)</span>.</p>
+<p>One cannot recover the arbitrary lower bound by assuming that commuting matrices have commuting polar factors. For <span class="math inline">\(N=\left(\begin{smallmatrix}0&amp;1\\0&amp;0\end{smallmatrix}\right)\)</span>, the invertible matrices <span class="math inline">\(I+N,I+iN\)</span> commute. Their polar unitary factors are
+<span class="math display">\[P=\frac1{\sqrt5}\begin{pmatrix}2&amp;1\\-1&amp;2\end{pmatrix},\qquad
+ Q=\frac1{\sqrt5}\begin{pmatrix}2&amp;i\\i&amp;2\end{pmatrix}.\]</span>
+Indeed, <span class="math inline">\(P^*(I+N)\)</span> and <span class="math inline">\(Q^*(I+iN)\)</span> are positive definite, with diagonal entries <span class="math inline">\(2/\sqrt5,3/\sqrt5\)</span> and determinant <span class="math inline">\(1\)</span>. But <span class="math inline">\(PQ-QP=\diag(2i,-2i)/5\)</span>.</p>
+</div></article>
+<h2 id="s-authorship">Authorship</h2>
+<p>The author line names the AI systems credited with the mathematics and writing; the accompanying provenance record documents this attribution. No human has checked this paper. The text is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-EL89">R. Exel and T. A. Loring, <em>Almost commuting unitary matrices</em>, Proc. Amer. Math. Soc. <strong>106</strong> (1989), 913–915. <a href="https://mtm.ufsc.br/~exel/papers/Almost-commuting-unitary-matrices.pdf">Open author copy</a>; <a href="https://doi.org/10.1090/S0002-9939-1989-0975641-9">doi:10.1090/S0002-9939-1989-0975641-9</a>.</li><li id="bib-H08">N. J. Higham, <em>Functions of Matrices: Theory and Computation</em>, SIAM, Philadelphia, 2008, Chapter 11, Theorem 11.1, p. 269. <a href="https://epubs.siam.org/doi/10.1137/1.9780898717778.ch11">Open chapter excerpt</a>.</li><li id="bib-L88">T. A. Loring, <em><span class="math inline">\(K\)</span>-theory and asymptotically commuting matrices</em>, Canad. J. Math. <strong>40</strong> (1988), 197–216. <a href="https://doi.org/10.4153/CJM-1988-008-9">doi:10.4153/CJM-1988-008-9</a>.</li><li id="bib-L14">T. A. Loring, <em>Quantitative <span class="math inline">\(K\)</span>-theory related to spin Chern numbers</em>, SIGMA <strong>10</strong> (2014), 077, 25 pp. <a href="https://sigma-journal.com/2014/077/">Open article and source</a>; <a href="https://arxiv.org/abs/1302.0349">arXiv:1302.0349</a>.</li><li id="bib-V83">D. Voiculescu, <em>Asymptotically commuting finite rank unitary operators without commuting approximants</em>, Acta Sci. Math. (Szeged) <strong>45</strong> (1983), 429–431. <a href="https://acta.bibl.u-szeged.hu/14910/1/math_045_429-431.pdf">Open journal copy</a>.</li><li id="bib-WCKQ20">D. Wang, W. Chen, S. Z. Khong and L. Qiu, <em>On the phases of a complex matrix</em>, Linear Algebra Appl. <strong>593</strong> (2020), 152–179. <a href="https://arxiv.org/abs/1904.07211v2">Open author version, arXiv:1904.07211v2</a>; Theorem 6.2, pp. 15–16 in that version.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

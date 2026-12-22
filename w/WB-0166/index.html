@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Separate cyclotomic factors minimize the degree of precomputed finite-field witnesses | Mathematics workbenches</title><meta name="description" content="Among products of complete cyclotomic factors, separate prime-power factors minimize the total degree of precomputed witnesses to the factor-count condition of Bhargava, Ivanyos, Mittal and Saxena. For fixed prime \(r\) , allowing \(O(\sqrt P\log\log P)\) exceptional primes in \((P/2,P]\) gives opti"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Q": "\\mathbb Q", "F": "\\mathbb F", "Z": "\\mathbb Z", "C": "\\mathbb C", "ord": "\\operatorname{ord}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "RH": "\\operatorname{RH}", "poly": "\\operatorname{poly}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0166</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Separate cyclotomic factors minimize the degree of precomputed finite-field witnesses</h1><p class="meta">WB-0166 · <a href="https://hexagonmath.org/2611.00987">hexagon:2611.00987</a> · <a href="https://github.com/KokunoYumeto/number-theory-and-combinatorics-workbench/tree/main/work/WB-0166/v1">source, checks and records</a> · 10 December 2026</p><p class="meta">Field: <a href="../../index.html#number-theory-and-combinatorics-workbench">Number theory and combinatorics</a></p><p class="meta">Cited by: <a href="../WB-0016/index.html">Hilbert's Nullstellensatz is in AM from a zero-free half-plane of Dedekind zeta functions, after Koiran</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra</p>
+<div class="abstract" data-pagefind-body><p>Among products of complete cyclotomic factors, separate prime-power factors minimize the total degree of precomputed witnesses to the factor-count condition of Bhargava, Ivanyos, Mittal and Saxena.
+For fixed prime <span class="math inline">\(r\)</span>, allowing <span class="math inline">\(O(\sqrt P\log\log P)\)</span> exceptional primes in <span class="math inline">\((P/2,P]\)</span> gives optimal total degree asymptotic to <span class="math inline">\((r-1)(\log P)^2\log\log P/(8\log^2r)\)</span>.
+With prime binomial exponents bounded by <span class="math inline">\((\log P)^A\)</span>, <span class="math inline">\(A&gt;1\)</span>, the shortest list has length <span class="math inline">\((\tfrac12\log P-\log\log P-\log\log\log P)/\log r+O(1)\)</span>; classical period polynomials achieve the same coverage in total degree <span class="math inline">\(O_r(\log P)\)</span>.
+Simultaneous lists supply all extensions supported on prime degrees up to <span class="math inline">\(P^{1/2+o(1)}\)</span> at a density-one set of characteristics.
+We exhibit a vanishing resolvent in Bhargava–Ivanyos–Mittal–Saxena’s Theorem 3.1 and give the needed field construction directly from Gaussian periods.
+The analytic estimates use the generalized Riemann hypothesis for Dirichlet <span class="math inline">\(L\)</span>-functions, proved by L. Alpöge (20 November 2026, with a Lean formalization).</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Precomputing the input polynomial</a></li><li><a href="#s-2"><span class="n">2</span> Recognizing a witness by one modular power</a></li><li><a href="#s-3"><span class="n">3</span> Counting simultaneous power residues</a></li><li><a href="#s-4"><span class="n">4</span> One choice for many degrees</a></li><li><a href="#s-5"><span class="n">5</span> Degrees at the square-root scale</a></li><li><a href="#s-6"><span class="n">6</span> Extensions obtained from the same list</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0166.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-10</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand: - Lemma 2.1 and the F_41 orders (96, 1), (18, 2), (10, 6); - the F_3 example (X^2+1)(X^4+X+2): X^9 - X = X^2(X+1) mod the quartic, and two even-degree factors, so a square discriminant; - Proposition 2.2, including the r^2 case; Corollary 2.3 and the counts 8/9 and 32/36; the period cubics g_7 and g_9; - Lemmas 3.1-3.2 and the proof of Theorem 1.1 (the two-sided count); the constants in Theorem 3.3 and the trade-off; - Theorems 4.1 and 5.1 at the level of their estimates (prime-ideal supply via Grenie-Molteni under GRH for the Dirichlet L-functions of Q(zeta_12r); Brun-Titchmarsh, the Bourgain-Konyagin subgroup bound and the Selberg weights); - Section 6: the Gaussian-period construction; the F_7 resolvent (beta^7 = 4 beta, beta^49 = 2 beta, L = 21 beta = 0), checked also against the authors&#x27; text (arXiv:1702.00558, Theorem 3.1 and its proof); - the bibliography entry by entry; the DOI 10.1090/mcom3039 resolves (doi.org handle API).</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Precomputing the input polynomial</h2>
+<p>A polynomial over <span class="math inline">\(\F_p\)</span> can be useful for constructing an extension even
+when it is reducible. Write <span class="math inline">\(N_d(f)\)</span> for the number of degree-<span class="math inline">\(d\)</span> monic
+irreducible factors of a squarefree polynomial <span class="math inline">\(f\)</span>.
+Bhargava, Ivanyos, Mittal and Saxena use the condition
+<span class="anchor" id="eq-1"></span><span class="math display">\[r\mid d,\qquad r\nmid N_d(f)\qquad\text{for some }d.\tag{1}\]</span>
+They ask for families in which one member has this property
+(<a href="#bib-BhargavaEtAl2017">Bhargava et al., 2017</a>, Property 1.1 and §6.1).
+For our cyclotomic witnesses, a successful test gives a degree-<span class="math inline">\(r\)</span> field
+by the classical Gaussian-period construction. Lenstra’s presentation
+theorem then supplies every <span class="math inline">\(r\)</span>-power degree. Section <a class="ref" href="#s-6">6</a>
+gives this construction and explains a nonvanishing problem in the
+prescribed resolvent used in <a href="#bib-BhargavaEtAl2017">Bhargava et al. (2017, Theorem 3.1)</a>.
+Suppose the characteristic will be specified later. How small a family
+can one prepare now, and how often will all its members fail together?
+We answer this for products of complete cyclotomic factors. The sharp asymptotic
+cost in total degree is attained by keeping the simplest candidates separate:
+one binomial for each of the first primes congruent to one modulo <span class="math inline">\(r\)</span>.
+At a fixed budget the answer is more detailed. In degree three, for
+example, a total degree budget of twelve allows coverage of exactly
+eight ninths of prime characteristics in the limit (Corollary <a class="ref" href="#WB-0166.004">2.3</a>).
+Two cubics from the same cyclotomic fields attain that coverage at total degree six
+when period polynomials are admitted.</p>
+<p>For example, over <span class="math inline">\(\F_{41}\)</span> the binomials <span class="math inline">\(X^{97}-1,\ X^{37}-1,\ X^{61}-1\)</span>
+work for <span class="math inline">\(r=2,3,5\)</span>, respectively. After removing <span class="math inline">\(X-1\)</span> their factor
+degrees and counts are <span class="math inline">\((96,1),(18,2),(10,6)\)</span>.
+The three witnesses therefore suffice to construct, among others,
+the extension of degree <span class="math inline">\(2^2\cdot3\cdot5=60\)</span>.
+The calculation uses three modular orders. It requires none of the
+irreducible factors as input.</p>
+<p>Let <span class="math inline">\(P\)</span> tend to infinity through integers and let <span class="math inline">\(I_P=(P/2,P]\)</span>.
+All logarithms are natural. For a finite list <span class="math inline">\(\mathcal S\)</span> of distinct
+primes <span class="math inline">\(\ell\equiv1\bmod r\)</span>, count a prime <span class="math inline">\(p\in I_P\)</span> as a failure if
+none of <span class="math inline">\(X^\ell-1,\ \ell\in\mathcal S,\ \ell\ne p\)</span>, satisfies
+<a class="ref" href="#eq-1">(1)</a>. Write <span class="math inline">\(E_r(\mathcal S;P)\)</span> for the number of failures.
+Lists may vary with <span class="math inline">\(P\)</span>.
+All analytic estimates below use L. Alpöge’s theorem (<a href="#bib-AlpogeGRH2026">Alpöge, 2026</a>): every nontrivial zero of a Dirichlet <span class="math inline">\(L\)</span>-function, including the Riemann zeta function, has real part <span class="math inline">\(1/2\)</span>.
+All algebraic equivalences and the fixed-budget density law are unconditional.</p>
+<article class="stmt theorem" id="WB-0166.001"><p class="sh"><a class="num" href="#WB-0166.001">Theorem 1.1</a> <span class="ttl">(Number of candidates)</span>. <a class="tag" href="../../t/WB-0166.001/index.html" title="permanent address of this statement">WB-0166.001</a></p><div class="st it">
+<p>Fix a prime <span class="math inline">\(r\)</span> and a real <span class="math inline">\(A&gt;1\)</span>. Suppose every member of
+<span class="math inline">\(\mathcal S=\mathcal S(P)\)</span> is at most <span class="math inline">\((\log P)^A\)</span>, and put <span class="math inline">\(k=|\mathcal S|\)</span>.
+Then
+<span class="anchor" id="eq-2"></span><span class="math display">\[E_r(\mathcal S;P)=O(\sqrt P\log\log P)
+ \quad\Longleftrightarrow\quad
+ r^k\gg\frac{\sqrt P}{\log P\,\log\log P}.\tag{2}\]</span>
+One can take the first <span class="math inline">\(k\)</span> primes in the stricter progression
+<span class="math inline">\(\ell\equiv1\bmod 12r\)</span> at the threshold. Conversely, suppose a family
+of squarefree products of complete cyclotomic polynomials, each product
+of degree <span class="math inline">\(\le(\log P)^A\)</span>, has <a class="ref" href="#eq-1">(1)</a> for some member at all but
+<span class="math inline">\(O(\sqrt P\log\log P)\)</span> primes in <span class="math inline">\(I_P\)</span>. Then the same lower bound on
+<span class="math inline">\(r^k\)</span> holds with <span class="math inline">\(k\)</span> the number of distinct primes <span class="math inline">\(\ell\equiv1\bmod r\)</span>
+dividing the indices of its cyclotomic factors.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0166.006">Lemma 3.2</a>, <a href="#WB-0166.003">Proposition 2.2</a>. <b>Used by:</b> <a href="#WB-0166.007">Theorem 3.3</a></p></article>
+<p>Thus combining factors in a more elaborate polynomial cannot save prime
+conductors at this accuracy. The assertion concerns the number of conductors,
+which can differ from the number of polynomials in such a family. The additive
+constant in the length depends on the constants allowed in <a class="ref" href="#eq-2">(2)</a>.
+Theorem <a class="ref" href="#WB-0166.008">4.1</a> gives uniform estimates for growing <span class="math inline">\(r\)</span>.
+Theorem <a class="ref" href="#WB-0166.009">5.1</a> shows that the same precomputation works for all prime
+degrees up to <span class="math inline">\(P^{1/2+\eta(P)}\)</span>, where <span class="math inline">\(\eta(P)\ge0\)</span> tends to zero,
+for a proportion of characteristics tending to one.</p>
+<p><strong>Prior work and the proof.</strong>
+Adleman and Lenstra choose a prime for which a specified characteristic is
+inert in a prescribed cyclotomic subfield and use Gaussian periods to
+construct an extension (<a href="#bib-AdlemanLenstra1986">Adleman and Lenstra, 1986</a>, Algorithm A, steps 2–3, and Lemma 6,
+pp. 350–352).
+Our question concerns the combined degree of a family prepared before
+the characteristic is given. The restriction to complete cyclotomic
+factors is essential: their period factors have substantially lower cost.</p>
+<p>The algebraic step replaces every successful complete-factor product
+by a single prime or prime-square conductor without increasing total
+degree. Character orthogonality then counts common failures; a
+nonnegative logarithmic tent supplies the lower bound needed for
+optimality. For simultaneous degrees near <span class="math inline">\(\sqrt P\)</span>, an exponential-sum
+bound of Bourgain and Konyagin and a Selberg upper sieve control the
+large conductor range.</p>
+<h2 id="s-2"><span class="n">2</span> Recognizing a witness by one modular power</h2>
+<article class="stmt lemma" id="WB-0166.002"><p class="sh"><a class="num" href="#WB-0166.002">Lemma 2.1</a>. <a class="tag" href="../../t/WB-0166.002/index.html" title="permanent address of this statement">WB-0166.002</a></p><div class="st it"><p>Let <span class="math inline">\(\ell\ne p\)</span> be prime and <span class="math inline">\(r\mid\ell-1\)</span> prime. Over <span class="math inline">\(\F_p\)</span>
+the binomial <span class="math inline">\(X^\ell-1\)</span> satisfies <a class="ref" href="#eq-1">(1)</a> if and only if
+<span class="math display">\[p^{(\ell-1)/r}\not\equiv1\pmod\ell .\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0166.003">Proposition 2.2</a>, <a href="#WB-0166.004">Corollary 2.3</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(h=\ord_\ell(p)\)</span>. Frobenius has orbits of size <span class="math inline">\(h\)</span> on the
+primitive <span class="math inline">\(\ell\)</span>th roots, so <span class="math inline">\(\Phi_\ell\)</span> has <span class="math inline">\((\ell-1)/h\)</span> factors
+of degree <span class="math inline">\(h\)</span>. The additional root <span class="math inline">\(1\)</span> has degree one. Consequently
+<a class="ref" href="#eq-1">(1)</a> says exactly <span class="math inline">\(v_r(h)=v_r(\ell-1)&gt;0\)</span>.
+This is equivalent to <span class="math inline">\(h\nmid(\ell-1)/r\)</span>.</p>
+<p class="qed">□</p></div>
+<p>For <span class="math inline">\(r=2\)</span> it matters that all nonlinear factors of each candidate have
+one degree. Stickelberger’s discriminant criterion for a squarefree
+polynomial in odd characteristic counts the parity of the <em>total</em>
+number of even-degree factors. The observation following the general
+family question in <a href="#bib-BhargavaEtAl2017">Bhargava et al. (2017, §6.1)</a> would infer a nonsquare
+discriminant from <a class="ref" href="#eq-1">(1)</a> for the whole polynomial. Over <span class="math inline">\(\F_3\)</span> take
+<span class="math display">\[(X^2+1)(X^4+X+2).\]</span>
+The quadratic has no root. For the quartic <span class="math inline">\(g\)</span>, <span class="math inline">\(X^9-X\equiv X^2(X+1)
+\bmod g\)</span>, and <span class="math inline">\(g(0)=g(-1)=2\)</span>. Thus <span class="math inline">\(g\)</span> has no factor of degree
+one or two and is irreducible. There is one factor of degree two and one
+of degree four. The product satisfies <a class="ref" href="#eq-1">(1)</a> and has square
+discriminant. Extracting a single equal-degree block is precisely what
+restores the discriminant argument. The binomials of Lemma <a class="ref" href="#WB-0166.002">2.1</a>
+already have that block.</p>
+<p>There is a permutation interpretation of <a class="ref" href="#eq-1">(1)</a>.
+An <span class="math inline">\(r\)</span>th power in a symmetric group has each cycle length divisible by
+<span class="math inline">\(r\)</span> occurring with multiplicity divisible by <span class="math inline">\(r\)</span>, and this condition
+is sufficient (<a href="#bib-Pouyanne2002">Pouyanne, 2002</a>, §2). Thus <a class="ref" href="#eq-1">(1)</a> detects
+exactly when the Frobenius permutation on the roots has no <span class="math inline">\(r\)</span>th root
+in the full symmetric group.</p>
+<article class="stmt proposition" id="WB-0166.003"><p class="sh"><a class="num" href="#WB-0166.003">Proposition 2.2</a> <span class="ttl">(Exact reduction to separate conductors)</span>. <a class="tag" href="../../t/WB-0166.003/index.html" title="permanent address of this statement">WB-0166.003</a></p><div class="st it">
+<p>Every finite family of squarefree products of complete cyclotomic factors
+can be replaced by a family of separate polynomials
+<span class="math inline">\(\Phi_\ell\)</span> for primes <span class="math inline">\(\ell\equiv1\bmod r\)</span>, optionally together with
+<span class="math inline">\(\Phi_{r^2}\)</span>. The replacement has at most the original total degree
+and supplies a witness at every characteristic <span class="math inline">\(p\ne r\)</span> where the
+original supplied one. At a given characteristic a witness must have
+squarefree reduction and satisfy <a class="ref" href="#eq-1">(1)</a>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0166.002">Lemma 2.1</a>. <b>Used by:</b> <a href="#WB-0166.004">Corollary 2.3</a>, <a href="#WB-0166.001">Theorem 1.1</a></p></article>
+<p>The decisive observation is that the valuation of a local order is a
+maximum, whereas the valuation of the totient is a sum. A successful
+block therefore has exactly one local source of its <span class="math inline">\(r\)</span>-part.</p>
+<div class="proof">
+<p><em>Proof.</em>
+For each index <span class="math inline">\(n\)</span>, inspect its exact prime powers <span class="math inline">\(q^j\)</span>.
+If just one has <span class="math inline">\(r\mid\varphi(q^j)\)</span>, keep <span class="math inline">\(\Phi_q\)</span> when <span class="math inline">\(q\ne r\)</span>
+and <span class="math inline">\(\Phi_{r^2}\)</span> when <span class="math inline">\(q=r\)</span>. Discard repetitions. Each polynomial
+kept can be charged to a different source block <span class="math inline">\(\Phi_n\)</span>. Its degree
+divides <span class="math inline">\(\varphi(n)\)</span>, so the total degree cannot increase.</p>
+<p>Fix a characteristic <span class="math inline">\(p\ne r\)</span> at which some product passes.
+Its blocks have squarefree reductions with disjoint roots.
+At the successful degree <span class="math inline">\(d\)</span>, some block contributes a number of
+degree-<span class="math inline">\(d\)</span> factors prime to <span class="math inline">\(r\)</span>. First suppose <span class="math inline">\(p\nmid n\)</span>.
+Then <span class="math inline">\(d=\ord_n(p)\)</span>, <span class="math inline">\(r\mid d\)</span>, and <span class="math inline">\(v_r(d)=v_r(\varphi(n))&gt;0\)</span>.
+Writing <span class="math inline">\(n=\prod q^j\)</span> in exact prime powers, the valuation on the left
+is the maximum of <span class="math inline">\(v_r(\ord_{q^j}(p))\)</span>, while that on the right is the
+sum of the <span class="math inline">\(v_r(\varphi(q^j))\)</span>. Each local order divides its local
+totient. Therefore exactly one local totient has positive valuation and
+its local order attains that valuation. If <span class="math inline">\(q\ne r\)</span>, reduction from
+<span class="math inline">\(q^j\)</span> to <span class="math inline">\(q\)</span> changes the order by a power of <span class="math inline">\(q\)</span>; so <span class="math inline">\(q\equiv1\bmod r\)</span>
+and <span class="math inline">\(\Phi_q\)</span> passes by Lemma <a class="ref" href="#WB-0166.002">2.1</a>. If <span class="math inline">\(q=r\)</span>, necessarily <span class="math inline">\(j\ge2\)</span>.
+If <span class="math inline">\(p^{r-1}\equiv1\bmod r^2\)</span>, successive powering gives
+<span class="math inline">\(p^{(r-1)r^{j-2}}\equiv1\bmod r^j\)</span>, precluding the full local valuation.
+Hence <span class="math inline">\(r\mid\ord_{r^2}(p)\)</span>, and <span class="math inline">\(\Phi_{r^2}\)</span> itself passes since
+<span class="math inline">\(v_r(\varphi(r^2))=1\)</span>. This includes <span class="math inline">\(r=2\)</span>.</p>
+<p>Finally, if <span class="math inline">\(n=p^a m\)</span> with <span class="math inline">\(p\nmid m\)</span> and <span class="math inline">\(a&gt;0\)</span>, reduction of
+<span class="math inline">\(\Phi_{p^a m}(X)=\Phi_m(X^{p^a})/\Phi_m(X^{p^{a-1}})\)</span> gives
+<span class="math inline">\(\Phi_m^{\varphi(p^a)}\)</span>. Squarefreeness forces <span class="math inline">\(p=2,\ a=1\)</span>.
+Deleting this prime power leaves both the reduced polynomial and the
+list of local totients divisible by <span class="math inline">\(r\)</span> unchanged. The preceding
+argument applied to <span class="math inline">\(m\)</span> gives the same replacement.</p>
+<p class="qed">□</p></div>
+<p>In particular, for any finite set of characteristics other than <span class="math inline">\(r\)</span>,
+the minimum total degree needed to cover at least a prescribed number
+of them is the same in these two classes. This holds at finite scale
+without an estimate for primes. The replacement can strictly improve
+coverage. Over <span class="math inline">\(\F_3\)</span> the polynomials <span class="math inline">\(\Phi_5\)</span> and <span class="math inline">\(\Phi_{10}\)</span>
+are distinct irreducible quartics: <span class="math inline">\(3\)</span> has order four modulo both
+conductors. Their product has two factors of degree four and fails
+for <span class="math inline">\(r=2\)</span>. Both blocks select the same <span class="math inline">\(\Phi_5\)</span>, which succeeds alone.</p>
+<article class="stmt corollary" id="WB-0166.004"><p class="sh"><a class="num" href="#WB-0166.004">Corollary 2.3</a> <span class="ttl">(The optimal density at fixed cost)</span>. <a class="tag" href="../../t/WB-0166.004/index.html" title="permanent address of this statement">WB-0166.004</a></p><div class="st it">
+<p>Fix a total degree budget <span class="math inline">\(W\)</span>. Sort the costs <span class="math inline">\(\ell-1\)</span> for the primes
+<span class="math inline">\(\ell\equiv1\bmod r\)</span>, together with one additional cost <span class="math inline">\(r(r-1)\)</span>,
+counting ties separately. Let <span class="math inline">\(j\)</span> be the largest number of initial costs
+whose sum is at most <span class="math inline">\(W\)</span>. Among families of complete cyclotomic products
+of total degree at most <span class="math inline">\(W\)</span>, the largest fraction of primes in <span class="math inline">\(I_P\)</span>
+that can be covered tends to <span class="math inline">\(1-r^{-j}\)</span>. Taking the separate factors for
+those <span class="math inline">\(j\)</span> costs attains this limit.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0166.002">Lemma 2.1</a>, <a href="#WB-0166.003">Proposition 2.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+For a prime conductor <span class="math inline">\(\ell\)</span>, the failing units form a subgroup of index
+<span class="math inline">\(r\)</span> modulo <span class="math inline">\(\ell\)</span> by Lemma <a class="ref" href="#WB-0166.002">2.1</a>. For the additional factor
+<span class="math inline">\(\Phi_{r^2}\)</span>, the same orbit count gives failure exactly when
+<span class="math inline">\(p^{r-1}=1\bmod r^2\)</span>. Each nonzero class modulo <span class="math inline">\(r\)</span> lifts uniquely
+to such a root, giving index <span class="math inline">\(r\)</span> here too.
+The moduli are pairwise coprime. For any choice of <span class="math inline">\(t\)</span> separate factors
+their simultaneous failure thus occupies <span class="math inline">\(r^{-t}\)</span> of the reduced
+classes. The prime number theorem in fixed progressions gives this same
+fraction of primes in <span class="math inline">\(I_P\)</span> asymptotically. Only finitely many separate
+factors have degree at most <span class="math inline">\(W\)</span>, so the convergence is uniform over
+their subsets. Proposition <a class="ref" href="#WB-0166.003">2.2</a> reduces an arbitrary family
+to such a subset at the same or lower cost, and its size cannot exceed <span class="math inline">\(j\)</span>.</p>
+<p class="qed">□</p></div>
+<p>For <span class="math inline">\(r=3\)</span>, the two smallest costs are both six. At total degree twelve
+the choice <span class="math inline">\(\Phi_7,\Phi_9\)</span> covers a limiting fraction <span class="math inline">\(8/9\)</span>.
+No family of complete cyclotomic products with that budget can do better.
+This calculation only needs the prime number theorem for fixed moduli.</p>
+<p><strong>What changes for period polynomials.</strong>
+For the same two conductors put
+<span class="math display">\[g_7(T)=T^3+T^2-2T-1,\qquad g_9(T)=T^3-3T+1.\]</span>
+The identities <span class="math inline">\(Z^3g_j(Z+Z^{-1})=\Phi_j(Z)\)</span>, <span class="math inline">\(j=7,9\)</span>, pair each
+primitive root with its inverse. For <span class="math inline">\(p\nmid j\)</span> these pairs give three
+distinct roots of <span class="math inline">\(g_j\)</span>: the equation <span class="math inline">\(u+u^{-1}=v+v^{-1}\)</span> forces
+<span class="math inline">\(u=v\)</span> or <span class="math inline">\(u=v^{-1}\)</span>. Frobenius acts by multiplication by <span class="math inline">\(p\)</span>
+on the three classes modulo sign. Hence <span class="math inline">\(g_j\bmod p\)</span> is irreducible
+exactly for <span class="math inline">\(p\not\equiv\pm1\bmod j\)</span>. These are precisely the successes
+of <span class="math inline">\(\Phi_j\)</span> on units. The two cubics therefore cover the same <span class="math inline">\(32\)</span>
+of the <span class="math inline">\(36\)</span> reduced classes modulo <span class="math inline">\(63\)</span>.</p>
+<p>More generally, for prime <span class="math inline">\(\ell\equiv1\bmod r\)</span> let <span class="math inline">\(H\)</span> be the
+subgroup of <span class="math inline">\(r\)</span>th powers in <span class="math inline">\((\Z/\ell\Z)^\times\)</span>. Form the Gaussian
+periods <span class="math inline">\(\eta_{aH}=\sum_{h\in H}\zeta_\ell^{ah}\)</span> and the monic integral
+polynomial <span class="math inline">\(G_{\ell,r}(T)=\prod_{aH}(T-\eta_{aH})\)</span>, before specifying
+<span class="math inline">\(p\)</span>. If <span class="math inline">\(p\ne\ell\)</span> and <span class="math inline">\(p\notin H\bmod\ell\)</span>, Frobenius generates
+the quotient of order <span class="math inline">\(r\)</span>. The periods form an integral basis of the
+corresponding cyclic subfield, so their reductions at the inert prime
+are distinct conjugates. This is Kummer’s period lemma
+(<a href="#bib-AdlemanLenstra1986">Adleman and Lenstra, 1986</a>, Lemma 6). If <span class="math inline">\(p\in H\bmod\ell\)</span>, Frobenius
+fixes every period and all roots lie in <span class="math inline">\(\F_p\)</span>. At <span class="math inline">\(p=\ell\)</span> they
+coalesce. Thus <span class="math inline">\(G_{\ell,r}\)</span> passes at exactly the same primes as
+<span class="math inline">\(\Phi_\ell\)</span>. For the first <span class="math inline">\(k=\lceil\log P/(2\log r)\rceil\)</span> conductors
+the resulting total degree is <span class="math inline">\(rk\)</span>. Its coefficients are small as well:
+<span class="math inline">\(|\eta_{aH}|\le(\ell-1)/r\)</span> bounds each coefficient by
+<span class="math inline">\((1+(\ell-1)/r)^r\)</span>. Since the largest conductor is <span class="math inline">\(O_r(k\log(2k))\)</span>,
+each coefficient uses <span class="math inline">\(O_r(\log\log P)\)</span> bits for fixed <span class="math inline">\(r\)</span>.</p>
+<h2 id="s-3"><span class="n">3</span> Counting simultaneous power residues</h2>
+<p>We write <span class="math inline">\(\Lambda\)</span> for the von Mangoldt function.
+The subgroup-character average with weight <span class="math inline">\(\log(x/n)\)</span> already appears
+in <a href="#bib-LLS2015">Lamzouri et al. (2015, §4, equation (4.2))</a>. Here the index is prescribed
+by the list of conductors, and a difference of three such weights
+counts failures inside <span class="math inline">\(I_P\)</span>.</p>
+<article class="stmt lemma" id="WB-0166.005"><p class="sh"><a class="num" href="#WB-0166.005">Lemma 3.1</a>. <a class="tag" href="../../t/WB-0166.005/index.html" title="permanent address of this statement">WB-0166.005</a></p><div class="st it"><p>There is an absolute constant <span class="math inline">\(C_0\)</span> such that, for every
+Dirichlet character <span class="math inline">\(\chi\)</span> modulo <span class="math inline">\(q\ge1\)</span> and every <span class="math inline">\(x\ge2\)</span>,
+<span class="math display">\[\left|\operatorname{Re}\sum_{n\le x}\Lambda(n)\chi(n)
+                 \log(x/n)-\delta_\chi x\right|
+ \le C_0\sqrt{x}\log(2q),\]</span>
+where <span class="math inline">\(\delta_\chi=1\)</span> for the principal character and is zero otherwise.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0166.006">Lemma 3.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+We include the uniformity argument because the modulus below can be
+larger than any fixed power of <span class="math inline">\(x\)</span>.
+For a primitive nonprincipal character of conductor <span class="math inline">\(q\ge3\)</span>, use
+Lemma 2.2 and the real-part identity in the corrected author version
+of <a href="#bib-LLS2015">Lamzouri et al. (2015, corrected author pp. 5–7, Lemmas 2.1–2.3)</a>. Their Lemma 2.3, evaluated at the fixed value
+<span class="math inline">\(x_0=100\)</span>, gives
+<span class="math display">\[|\operatorname{Re}B(\chi)|\ll\log(2q).\]</span>
+Indeed the denominator in that identity is at least
+<span class="math inline">\(1-2/10+1/100=81/100\)</span>, and its finite prime sum and elementary
+terms are bounded absolutely. Lemma 2.2 therefore gives the asserted
+bound: its remaining terms are
+<span class="math inline">\(O(\log(2q)\log x+(\log x)^2+1)\)</span>, which are absorbed in
+<span class="math inline">\(O(\sqrt{x}\log(2q))\)</span>. The primitive principal character is
+the Riemann zeta case, covered by their Lemma 2.1.</p>
+<p>If <span class="math inline">\(\chi\)</span> is induced by a primitive character <span class="math inline">\(\chi^*\)</span>, the two sums
+differ only at prime powers whose prime divides <span class="math inline">\(q\)</span>. For each such
+prime <span class="math inline">\(v\)</span> the absolute difference is at most
+<span class="math display">\[\log v\sum_{1\le j\le\log x/\log v}\log(x/v^j)
+ \le(\log x)^2.\]</span>
+There are at most <span class="math inline">\(\log(2q)/\log2\)</span> such primes. Finally
+<span class="math inline">\((\log x)^2\ll\sqrt{x}\)</span> uniformly for <span class="math inline">\(x\ge2\)</span>.
+This proves the assertion, including imprimitive principal characters,
+with an absolute constant and without a restriction on <span class="math inline">\(q\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0166.006"><p class="sh"><a class="num" href="#WB-0166.006">Lemma 3.2</a>. <a class="tag" href="../../t/WB-0166.006/index.html" title="permanent address of this statement">WB-0166.006</a></p><div class="st it"><p>For any such list let <span class="math inline">\(M=\prod_{\ell\in\mathcal S}\ell\)</span>.
+For <span class="math inline">\(P\ge4\)</span>, with absolute implied constants,
+<span class="math display">\[E_r(\mathcal S;P)\ \ll\
+ k+\frac{P/r^k+\sqrt P\log(2M)}{\log P}.\]</span>
+If <span class="math inline">\(m\)</span> is coprime to <span class="math inline">\(M\)</span> and <span class="math inline">\(H\subseteq(\Z/m\Z)^\times\)</span> is a
+subgroup of index <span class="math inline">\(J\)</span>, the number of primes in <span class="math inline">\(I_P\)</span> that
+belong to <span class="math inline">\(H\bmod m\)</span> and are nonzero <span class="math inline">\(r\)</span>th powers at <em>every</em> listed
+<span class="math inline">\(\ell\)</span> is at least
+<span class="math display">\[c\,\frac{P}{Jr^k\log P}
+       -C\,\frac{\sqrt P\log(2mM)}{\log P}\]</span>
+for absolute <span class="math inline">\(c,C&gt;0\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0166.005">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0166.001">Theorem 1.1</a>, <a href="#WB-0166.008">Theorem 4.1</a></p></article>
+<p>Orthogonality expresses simultaneous failure as one weighted character
+average. A positive logarithmic tent localizes its lower bound to <span class="math inline">\(I_P\)</span>.</p>
+<div class="proof">
+<p><em>Proof.</em>
+At each <span class="math inline">\(\ell\)</span> choose a character of exact order <span class="math inline">\(r\)</span>.
+The average of its first <span class="math inline">\(r\)</span> powers is the indicator of the subgroup
+of <span class="math inline">\(r\)</span>th powers, extended by zero on nonunits. Multiply these indicators,
+and for the lower bound also multiply by the average of the <span class="math inline">\(J\)</span> characters
+trivial on <span class="math inline">\(H\)</span> modulo <span class="math inline">\(m\)</span>. The product <span class="math inline">\(I(n)\)</span> has a character expansion modulo
+<span class="math inline">\(mM\)</span> with nonnegative coefficients summing to one. CRT gives exactly one
+principal term, of weight <span class="math inline">\(w=1/(Jr^k)\)</span>.
+Lemma <a class="ref" href="#WB-0166.005">3.1</a> consequently gives
+<span class="math display">\[S(x):=\sum_{n\le x}\Lambda(n)I(n)\log(x/n)
+           =wx+O(\sqrt{x}\log(2mM)).\]</span>
+At <span class="math inline">\(m=1,\ x=2P\)</span>, each failing prime coprime to <span class="math inline">\(M\)</span> contributes at least
+<span class="math inline">\(\log(P/2)\log2\)</span>. There are at most <span class="math inline">\(k\)</span> candidate primes dividing <span class="math inline">\(M\)</span>.
+This proves the upper bound.</p>
+<p>For the lower bound take <span class="math inline">\(S(P)-2S(P/\sqrt2)+S(P/2)\)</span>.
+The weight on <span class="math inline">\([P/2,P/\sqrt2]\)</span> is <span class="math inline">\(\log(2n/P)\)</span>; on
+<span class="math inline">\([P/\sqrt2,P]\)</span> it is <span class="math inline">\(\log(P/n)\)</span>, and elsewhere it is zero.
+Its main term is <span class="math inline">\(wP(1-1/\sqrt2)^2\)</span>.
+Proper prime powers cost <span class="math inline">\(O(\sqrt P)\)</span>, since
+<span class="math inline">\(\sum_{q^j\le P,\,j\ge2,\ q\ {\rm prime}}\log q\ll\sqrt P\)</span>
+by Chebyshev’s bound. Each prime contributes at most <span class="math inline">\(\log P\log\sqrt2\)</span>.
+This proves the stated inequality.</p>
+<p class="qed">□</p></div>
+<p>The two-sided count gives the list threshold. For a composite conductor,
+the only extra failure condition is the independent class subgroup
+modulo <span class="math inline">\(r^2\)</span>.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0166.001">1.1</a>.</em>
+Set <span class="math inline">\(k_0=\lceil\log P/(2\log r)\rceil\)</span>.
+For <span class="math inline">\(k\le k_0\)</span> the cap on <span class="math inline">\(\ell\)</span> gives
+<span class="math inline">\(\log(2M)=O_{r,A}(\log P\log\log P)\)</span>.
+Taking <span class="math inline">\(m=1\)</span> in Lemma <a class="ref" href="#WB-0166.006">3.2</a> sandwiches <span class="math inline">\(E_r\)</span> between
+positive absolute multiples of <span class="math inline">\(P/(r^k\log P)\)</span>, up to additive
+<span class="math inline">\(O_{r,A}(\sqrt P\log\log P)\)</span> errors on both sides.
+For <span class="math inline">\(k&gt;k_0\)</span> any <span class="math inline">\(k_0\)</span> candidates give the required upper bound, and
+the length condition holds automatically. This proves <a class="ref" href="#eq-2">(2)</a>.
+The prime number theorem in the fixed progression <span class="math inline">\(1\bmod12r\)</span>
+supplies <span class="math inline">\(\gg_{r,A}(\log P)^A/\log\log P\)</span> candidates under the cap.
+Taking <span class="math inline">\(k\)</span> to be the ceiling of
+<span class="math inline">\(\log(\sqrt P/(\log P\log\log P))/\log r\)</span> now proves attainability.</p>
+<p>For a product <span class="math inline">\(f=\prod_{n\in T}\Phi_n\)</span> of the stated degree,
+every prime <span class="math inline">\(q\mid n\)</span> satisfies <span class="math inline">\(q-1\le\varphi(n)\le\deg f\)</span>.
+For large <span class="math inline">\(P\)</span> the primes in <span class="math inline">\(I_P\)</span> thus avoid all the conductors.
+By Proposition <a class="ref" href="#WB-0166.003">2.2</a>, the whole family fails whenever the
+listed binomials fail and <span class="math inline">\(p^{r-1}\equiv1\bmod r^2\)</span>.
+The latter condition defines a subgroup of index <span class="math inline">\(r\)</span>: each nonzero
+class modulo <span class="math inline">\(r\)</span> has exactly one lift solving <span class="math inline">\(X^{r-1}=1\bmod r^2\)</span>.
+This gives the subgroup <span class="math inline">\(\{1\}\)</span> modulo four when <span class="math inline">\(r=2\)</span>.
+Use the lower half of Lemma <a class="ref" href="#WB-0166.006">3.2</a> with <span class="math inline">\(m=r^2,\ J=r\)</span> and with
+all distinct eligible prime conductors in place of <span class="math inline">\(\mathcal S\)</span>.
+For <span class="math inline">\(k\le k_0\)</span> the resulting lower bound and the assumed failure budget give
+<span class="math inline">\(P/(r^k\log P)\ll_{r,A}\sqrt P\log\log P\)</span>. For <span class="math inline">\(k&gt;k_0\)</span> the
+conclusion is immediate.</p>
+<p class="qed">□</p></div>
+<p>For a finite instance of the length calculation take <span class="math inline">\(P=2^{20}\)</span> and <span class="math inline">\(r=3\)</span>.
+Start with all <span class="math inline">\(38{,}635\)</span> primes in <span class="math inline">\(I_P\)</span>. After each of the conductors
+<span class="math inline">\(7,13,19,31,37,43,61\)</span> is added in succession, the number still failing is
+<span class="math display">\[12{,}891,\quad4{,}232,\quad1{,}416,\quad479,\quad150,\quad42,\quad12.\]</span>
+The seven simultaneous conditions occupy a proportion <span class="math inline">\(3^{-7}\)</span> of the
+reduced residue classes, corresponding to about <span class="math inline">\(17.7\)</span> of these primes. The estimates above
+allow a discrepancy between that average and the finite count.</p>
+<h3 id="s-3.1"><span class="n">3.1</span> The cost in total degree</h3>
+<p>There is a sharp leading constant even without a degree cap on individual
+polynomials. Write <span class="math inline">\(W(P)=\sum_{f\in\mathcal F(P)}\deg f\)</span>. This measures
+polynomial degrees; a sparse encoding of a binomial stores its exponent in binary.</p>
+<article class="stmt theorem" id="WB-0166.007"><p class="sh"><a class="num" href="#WB-0166.007">Theorem 3.3</a>. <a class="tag" href="../../t/WB-0166.007/index.html" title="permanent address of this statement">WB-0166.007</a></p><div class="st it"><p>Fix a prime <span class="math inline">\(r\)</span>. For every family of squarefree products of complete
+cyclotomic factors chosen independently of <span class="math inline">\(p\)</span>, with at most
+<span class="math inline">\(O(\sqrt P\log\log P)\)</span> failures in <span class="math inline">\(I_P\)</span>,
+<span class="math display">\[\liminf_{P\to\infty}\frac{W(P)}{(\log P)^2\log\log P}
+       \ \ge\ \frac{r-1}{8(\log r)^2}.\]</span>
+There are families of binomials for which this ratio tends to equality.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0166.001">Theorem 1.1</a></p></article>
+<p>The necessary list length forces enough distinct conductors. The sum of
+the smallest eligible totients then determines the leading constant.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Put <span class="math inline">\(L=\log P\)</span>. On scales with <span class="math inline">\(W(P)&gt;L^3\)</span> the lower bound already
+holds for sufficiently large <span class="math inline">\(P\)</span>. On all other scales, Theorem <a class="ref" href="#WB-0166.001">1.1</a>
+with <span class="math inline">\(A=3\)</span> requires <span class="math inline">\(k\ge (1-o(1))L/(2\log r)\)</span> distinct eligible primes.
+Each <span class="math inline">\(\Phi_n\)</span> pays for all eligible primes in its index:
+<span class="math display">\[\varphi(n)\ \ge\ \sum_{\substack{\ell\mid n\\
+                    \ell\ {\rm prime},\ \ell\equiv1\bmod r}}(\ell-1).\]</span>
+Indeed each <span class="math inline">\(\ell-1\ge2\)</span>; the product of two or more such integers is
+at least their sum, and their product divides <span class="math inline">\(\varphi(n)\)</span>.
+For prescribed odd squarefree order <span class="math inline">\(M=\prod\ell\)</span>, the same
+sum <span class="math inline">\(\sum_{\ell\mid M}(\ell-1)\)</span> is the classical minimum dimension
+of an integral matrix of order <span class="math inline">\(M\)</span>
+(<a href="#bib-LevittNicolas1998">Levitt and Nicolas, 1998</a>, Proposition 1.1). Here the number of conductors
+that must be paid for comes from the lower count of failing primes.
+Summing and counting each conductor once gives
+<span class="math inline">\(W(P)\ge\sum_{i\le k}(\ell_i-1)\)</span> for the first <span class="math inline">\(k\)</span> primes
+<span class="math inline">\(\ell_i\equiv1\bmod r\)</span>. The fixed-progression prime number theorem
+gives <span class="math inline">\(\ell_i\sim(r-1)i\log i\)</span>, hence
+<span class="math inline">\(\sum_{i\le k}\ell_i\sim (r-1)k^2\log k/2\)</span>.
+Substitution gives the constant. Conversely take separate
+<span class="math inline">\(X^{\ell_i}-1\)</span> for <span class="math inline">\(i\le\lceil L/(2\log r)\rceil\)</span>.
+Their exceptional count follows from Theorem <a class="ref" href="#WB-0166.001">1.1</a>, and their
+summed degrees attain the displayed limit.</p>
+<p class="qed">□</p></div>
+<p>The same calculation gives the tradeoff for other error budgets. Let
+<span class="math inline">\(T=T(P)\gg\sqrt P\log\log P\)</span>, and suppose
+<span class="math inline">\(u=\log(P/(T\log P))\to\infty\)</span>. Among families with <span class="math inline">\(O(T)\)</span>
+failures, the sharp leading total degree is
+<span class="math display">\[\frac{r-1}{2(\log r)^2}\,u^2\log u .\]</span>
+Indeed a putative cheaper family has total degree at most <span class="math inline">\((\log P)^3\)</span>.
+The lower estimate in Lemma <a class="ref" href="#WB-0166.006">3.2</a>, including the condition
+modulo <span class="math inline">\(r^2\)</span>, requires <span class="math inline">\(k\ge u/\log r-O(1)\)</span> primes <span class="math inline">\(\ell\equiv1\bmod r\)</span>:
+for <span class="math inline">\(k\le \lceil\log P/(2\log r)\rceil\)</span> its error is <span class="math inline">\(O(T)\)</span>, and larger <span class="math inline">\(k\)</span> already suffice
+for this inequality. Conversely, the first <span class="math inline">\(\lceil u/\log r\rceil\)</span>
+eligible primes give <span class="math inline">\(O(T)\)</span> failures by the upper estimate.
+Summing their degrees as in Theorem <a class="ref" href="#WB-0166.007">3.3</a> gives the formula.</p>
+<h2 id="s-4"><span class="n">4</span> One choice for many degrees</h2>
+<article class="stmt theorem" id="WB-0166.008"><p class="sh"><a class="num" href="#WB-0166.008">Theorem 4.1</a>. <a class="tag" href="../../t/WB-0166.008/index.html" title="permanent address of this statement">WB-0166.008</a></p><div class="st it"><p>Let <span class="math inline">\(P\ge4,\ 2\le D\le\sqrt P\)</span>, and <span class="math inline">\(k_r=\lceil\log P/(2\log r)\rceil\)</span>.
+The first <span class="math inline">\(k_r\)</span> primes in the progression <span class="math inline">\(1\bmod12r\)</span> lie below
+<span class="math display">\[B_r=C\{r^2\log^2(2r)+rk_r\log(2rk_r)\}\]</span>
+for an absolute <span class="math inline">\(C\)</span>. Choose any <span class="math inline">\(k_r\)</span> such primes below <span class="math inline">\(B_r\)</span> for
+each prime <span class="math inline">\(r\le D\)</span>. Except for
+<span class="anchor" id="eq-3"></span><span class="math display">\[O\left(\frac{\sqrt P\,D}{\log(2D)}
+          \left(1+\frac{\log\log(3P)}{\log(2D)}\right)\right)\tag{3}\]</span>
+primes in <span class="math inline">\(I_P\)</span>, <em>every</em> prime <span class="math inline">\(r\le D\)</span> has a witness in its list.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0166.006">Lemma 3.2</a></p></article>
+<p>A degree-one prime-ideal bound supplies each list uniformly in <span class="math inline">\(r\)</span>.
+Summing the character-count errors over the degree primes gives the
+simultaneous exceptional set.</p>
+<div class="proof">
+<p><em>Proof.</em>
+For the supply of primes apply <a href="#bib-GM2016">Grenié and Molteni (2016, Corollary 2.1, author p. 4)</a> to
+<span class="math inline">\(K=\Q(\zeta_{12r})\)</span>, with <span class="math inline">\(d=[K:\Q]=\varphi(12r)\le4r\)</span> and
+<span class="math inline">\(\kappa=d(k_r+3)\)</span>. The zeta function of <span class="math inline">\(K\)</span> factors into rational
+Dirichlet <span class="math inline">\(L\)</span>-functions, so Alpöge’s theorem (<a href="#bib-AlpogeGRH2026">Alpöge, 2026</a>) supplies the required zero hypothesis. The prime-ideal bound produces
+more than <span class="math inline">\(\kappa\)</span>
+degree-one prime ideals of norm at most
+<span class="math display">\[\left(L_K+\sqrt{8\kappa\log(L_K+\kappa^{1/3}\log\kappa)}\right)^2,
+ \qquad L_K=1.075(\log|\Delta_K|+13).\]</span>
+At most <span class="math inline">\(3d\)</span> ideals lie over ramified primes, and each unramified
+degree-one prime lies over a rational prime <span class="math inline">\(1\bmod12r\)</span> with <span class="math inline">\(d\)</span>
+ideals above it. Since <span class="math inline">\(\log|\Delta_K|\le d\log(12r)\)</span>, this proves
+the stated bound, including <span class="math inline">\(r=2,3\)</span>. This supply estimate holds for
+arbitrary positive list lengths.</p>
+<p>For <span class="math inline">\(M_r\)</span> the product of the chosen primes we have
+<span class="math inline">\(\log M_r\le k_r\log B_r\)</span>,
+<span class="math inline">\(\log B_r\ll1+\log r+\log\log(3P)\)</span>, and <span class="math inline">\(P/r^{k_r}\le\sqrt P\)</span>.
+Lemma <a class="ref" href="#WB-0166.006">3.2</a> bounds the number of failures at this degree by
+<span class="math display">\[O\left(\sqrt P\left(1+
+      \frac{\log\log(3P)}{\log(2r)}\right)\right).\]</span>
+Sum over prime degrees using <span class="math inline">\(\pi(D)\ll D/\log(2D)\)</span> and
+<span class="math inline">\(\sum_{r\le D,\ r\ {\rm prime}}1/\log(2r)\ll D/\log^2(2D)\)</span>;
+the latter follows by splitting at <span class="math inline">\(\sqrt D\)</span>. This gives <a class="ref" href="#eq-3">(3)</a>.</p>
+<p class="qed">□</p></div>
+<table>
+<caption><strong>Table 1.</strong> Simultaneous witnesses at <span class="math inline">\(P=64,\ D=5\)</span>. The lists for degrees <span class="math inline">\(2,3,5\)</span> are respectively <span class="math inline">\(\{73,97,193\}\)</span>, <span class="math inline">\(\{37,73\}\)</span>, <span class="math inline">\(\{61,181\}\)</span>. Each cell gives the first successful <span class="math inline">\(\ell\)</span> and its residue <span class="math inline">\(p^{(\ell-1)/r}\bmod\ell\)</span>. A dash means that the entire list fails. Five of these seven characteristics pass in every degree.</caption>
+<thead>
+<tr>
+<th style="text-align: right;">Characteristic <span class="math inline">\(p\)</span></th>
+<th style="text-align: center;">Degree 2</th>
+<th style="text-align: center;">Degree 3</th>
+<th style="text-align: center;">Degree 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">37</td>
+<td style="text-align: center;"><span class="math inline">\(97,\ 96\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(73,\ 8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(61,\ 34\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">41</td>
+<td style="text-align: center;"><span class="math inline">\(97,\ 96\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(37,\ 10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(61,\ 34\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">43</td>
+<td style="text-align: center;"><span class="math inline">\(73,\ 72\)</span></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><span class="math inline">\(61,\ 58\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">47</td>
+<td style="text-align: center;"><span class="math inline">\(73,\ 72\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(73,\ 8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(181,\ 125\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">53</td>
+<td style="text-align: center;"><span class="math inline">\(73,\ 72\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(37,\ 26\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(61,\ 58\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">59</td>
+<td style="text-align: center;"><span class="math inline">\(73,\ 72\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(37,\ 26\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(61,\ 9\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">61</td>
+<td style="text-align: center;"><span class="math inline">\(193,\ 192\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(37,\ 10\)</span></td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s-5"><span class="n">5</span> Degrees at the square-root scale</h2>
+<article class="stmt theorem" id="WB-0166.009"><p class="sh"><a class="num" href="#WB-0166.009">Theorem 5.1</a>. <a class="tag" href="../../t/WB-0166.009/index.html" title="permanent address of this statement">WB-0166.009</a></p><div class="st it"><p>Use the rational Dirichlet input of Theorem <a class="ref" href="#WB-0166.008">4.1</a>. Write
+<span class="math inline">\(L=\log P\)</span>, let <span class="math inline">\(\eta=\eta(P)\ge0\)</span> tend to zero, and put
+<span class="math inline">\(Y=\sqrt P/L\)</span>, <span class="math inline">\(D=P^{1/2+\eta}\)</span>.
+For each prime <span class="math inline">\(r\le D\)</span> write <span class="math inline">\(k_r=\lceil L/(2\log r)\rceil\)</span> and
+<span class="math display">\[B_r=C\bigl(r^2\log^2(2r)+r k_r\log(2r k_r)\bigr),\]</span>
+with the absolute constant from the progression count.
+For <span class="math inline">\(r\le Y\)</span>, choose any <span class="math inline">\(k_r\)</span> distinct primes <span class="math inline">\(\ell\le B_r\)</span>
+in the class <span class="math inline">\(1\bmod 12r\)</span>. For <span class="math inline">\(Y&lt;r\le D\)</span>, choose any one such prime.
+For each choice of these lists, made before <span class="math inline">\(p\)</span> is given, the proportion of
+primes <span class="math inline">\(p\in(P/2,P]\)</span> for which some degree has no witness is
+<span class="math display">\[O\!\left(\eta(P)+\frac{\log\log P}{\log P}\right).\]</span>
+Here a witness for <span class="math inline">\(r\)</span> is a listed <span class="math inline">\(\ell\ne p\)</span> with
+<span class="math inline">\(p^{(\ell-1)/r}\not\equiv1\bmod\ell\)</span>. The estimate is uniform over the
+choices of lists, although the exceptional primes can depend on the choice.
+In particular it applies when the first <span class="math inline">\(k_r\)</span> primes are used at every degree.</p>
+</div></article>
+<p>Below <span class="math inline">\(\sqrt P/\log P\)</span>, Theorem <a class="ref" href="#WB-0166.008">4.1</a> suffices.
+For the remaining degrees, a single candidate has a small failing
+subgroup. Brun–Titchmarsh handles the shorter moduli; a subgroup
+exponential-sum bound followed by the Selberg sieve handles the longer ones.</p>
+<div class="proof">
+<p><em>Proof.</em>
+For <span class="math inline">\(r\le Y\)</span>, equation <a class="ref" href="#eq-3">(3)</a> gives <span class="math inline">\(O(P/L^2)\)</span>
+exceptional characteristics in total. For <span class="math inline">\(Y&lt;r\le D\)</span> the progression
+count gives the required primes, and <span class="math inline">\(k_r\le2\)</span> for large <span class="math inline">\(P\)</span>.
+In this range <span class="math inline">\(\log r\asymp L\)</span> and <span class="math inline">\(B_r\le P^{1+o(1)}\)</span>.
+Fix a candidate <span class="math inline">\(\ell\)</span>. The subgroup <span class="math inline">\(H=(\F_\ell^\times)^r\)</span>
+has order <span class="math inline">\(h=(\ell-1)/r\)</span>. We claim that
+<span class="anchor" id="eq-4"></span><span class="math display">\[\#\{P/2&lt;p\le P:\ p\text{ prime},\ p\bmod\ell\in H\}
+ \ll \frac{P}{rL}.\tag{4}\]</span>
+If <span class="math inline">\(\ell\le P^{9/10}\)</span>, sum Brun–Titchmarsh over the <span class="math inline">\(h\)</span> reduced
+classes in <span class="math inline">\(H\)</span>, using <span class="math inline">\(\log(P/(2\ell))\gg L\)</span>
+(<a href="#bib-MV1973">Montgomery and Vaughan, 1973</a>, Theorem 2, eq. (1.10)).</p>
+<p>Suppose <span class="math inline">\(\ell&gt;P^{9/10}\)</span>. Since <span class="math inline">\(r\le P^{1/2+o(1)}\)</span>, we have
+<span class="math inline">\(h\ge\ell^{1/3}\)</span> for large <span class="math inline">\(P\)</span>. The Bourgain–Konyagin subgroup estimate
+(<a href="#bib-BK2003">Bourgain and Konyagin, 2003</a>, Theorem 2.1) gives an absolute <span class="math inline">\(0&lt;\gamma\le1/4\)</span> such that
+<span class="math display">\[\max_{a\ne0\bmod\ell}\left|\sum_{u\in H}\exp(2\pi i a u/\ell)\right|
+ \ll h\ell^{-\gamma}.\]</span>
+For <span class="math inline">\((d,\ell)=1\)</span> let <span class="math inline">\(A_d\)</span> count the positive multiples of <span class="math inline">\(d\)</span> up
+to <span class="math inline">\(P\)</span> lying in <span class="math inline">\(H\bmod\ell\)</span>. On writing <span class="math inline">\(n=dm\)</span>, the condition
+becomes <span class="math inline">\(m\bmod\ell\in d^{-1}H\)</span>, a coset with the same Fourier bound.
+Fourier inversion on the interval <span class="math inline">\(1\le m\le\lfloor P/d\rfloor\)</span> gives
+<span class="math display">\[A_d=X/d+O(R),\qquad X=Ph/\ell,\qquad
+ R=1+h\ell^{-\gamma}\log(2\ell).\]</span>
+Indeed, complete periods contribute only to the zero frequency; for the
+remaining interval the sum of the absolute nonzero Fourier coefficients,
+normalized by <span class="math inline">\(\ell\)</span>, is <span class="math inline">\(O(\log(2\ell))\)</span> by the geometric-series formula.
+As <span class="math inline">\(X\asymp P/r\)</span> and <span class="math inline">\(P^{9/10}&lt;\ell\le P^{1+o(1)}\)</span>,
+we have <span class="math inline">\(R/X\ll P^{-\gamma/2}\)</span>.</p>
+<p>Take <span class="math inline">\(z=\lfloor P^{\gamma/20}\rfloor\)</span>. For positive indices at most
+<span class="math inline">\(z\)</span> define the Selberg weights by
+<span class="math display">\[G=\sum_{m\le z}\frac{\mu(m)^2}{\varphi(m)},\qquad
+ y_m=\frac{\mu(m)}{\varphi(m)G},\qquad
+ \lambda_d=d\sum_{\substack{m\le z\\d\mid m}}\mu(m/d)y_m .\]</span>
+Squarefree density and partial summation give <span class="math inline">\(G\gg\log z\)</span>.
+Also <span class="math inline">\(\lambda_1=1\)</span>, <span class="math inline">\(|\lambda_d|\le d\)</span>, and inversion gives
+<span class="math inline">\(\sum_{j\le z,\,m\mid j}\lambda_j/j=y_m\)</span>. Expanding
+<span class="math inline">\(\gcd(d,e)=\sum_{m\mid\gcd(d,e)}\varphi(m)\)</span> therefore yields
+<span class="math display">\[\sum_{d,e\le z}\frac{\lambda_d\lambda_e}{\operatorname{lcm}(d,e)}
+ =\sum_{m\le z}\varphi(m)y_m^2=1/G .\]</span>
+For a prime <span class="math inline">\(p&gt;P/2\)</span>, the weight
+<span class="math inline">\((\sum_{d\mid p,\,d\le z}\lambda_d)^2\)</span> is one. Summing this nonnegative
+weight over all <span class="math inline">\(n\le P\)</span> with <span class="math inline">\(n\bmod\ell\in H\)</span> bounds the count in
+<a class="ref" href="#eq-4">(4)</a> by <span class="math inline">\(X/G+O(Rz^4)\)</span>. Indeed every
+<span class="math inline">\(\operatorname{lcm}(d,e)\le z^2&lt;\ell\)</span> is coprime to <span class="math inline">\(\ell\)</span>, and
+<span class="math inline">\((\sum_{d\le z}|\lambda_d|)^2\ll z^4\)</span>.
+Since <span class="math inline">\(Rz^4\ll X P^{-3\gamma/10}\)</span>, the claim follows.</p>
+<p>The additional possibility <span class="math inline">\(p=\ell\)</span> costs at most one per degree.
+In each dyadic block of <span class="math inline">\(Y&lt;r\le D\)</span>, Chebyshev’s bound gives a sum
+of prime reciprocals <span class="math inline">\(O(1/L)\)</span>. There are <span class="math inline">\(O(1+\eta L+\log L)\)</span>
+blocks. Summing <a class="ref" href="#eq-4">(4)</a>, adding the <span class="math inline">\(O(D)\)</span> possible
+equalities and the small-degree contribution, and dividing by
+<span class="math inline">\(\pi(P)-\pi(P/2)\asymp P/L\)</span> proves the stated estimate.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Extensions obtained from the same list</h2>
+<p>We first give the classical period construction in the finite algebra
+where it is needed (<a href="#bib-AdlemanLenstra1986">Adleman and Lenstra, 1986</a>, Algorithm A and Lemma 6, pp. 350–352).
+Suppose <span class="math inline">\(\ell\neq p\)</span> passes the test in Lemma <a class="ref" href="#WB-0166.002">2.1</a>, and let
+<span class="math inline">\(H\)</span> be the subgroup of <span class="math inline">\(r\)</span>th powers in <span class="math inline">\((\mathbb Z/\ell\mathbb Z)^\times\)</span>.
+In <span class="math inline">\(A=\mathbb F_p[X]/\Phi_\ell(X)\)</span>, the powers <span class="math inline">\(X^j\)</span>,
+<span class="math inline">\(1\leq j\leq\ell-1\)</span>, form a basis. The action <span class="math inline">\(X\mapsto X^h\)</span>,
+<span class="math inline">\(h\in H\)</span>, permutes this basis.
+Consequently the orbit sums
+<span class="math display">\[\eta_i=\sum_{h\in H}X^{p^i h},\qquad 0\leq i&lt;r,\]</span>
+form a basis of <span class="math inline">\(A^H\)</span>, even when <span class="math inline">\(p\mid |H|\)</span>.
+After extension to <span class="math inline">\(\overline{\mathbb F}_p\)</span>, the coordinates of <span class="math inline">\(A\)</span>
+are the primitive <span class="math inline">\(\ell\)</span>th roots and the coordinates of <span class="math inline">\(A^H\)</span> are
+their <span class="math inline">\(H\)</span>-orbits. Frobenius acts transitively on the <span class="math inline">\(r\)</span> orbits
+because <span class="math inline">\(p\notin H\)</span>. Thus <span class="math inline">\(A^H\)</span> is the field <span class="math inline">\(\mathbb F_{p^r}\)</span>.
+Moreover <span class="math inline">\(\sum_i\eta_i=-1\)</span>; since the <span class="math inline">\(\eta_i\)</span> are independent,
+<span class="math inline">\(\eta_0\)</span> is not a scalar. Its degree is <span class="math inline">\(r\)</span>, so
+<span class="math display">\[\prod_{i=0}^{r-1}(T-\eta_i)\]</span>
+is an irreducible polynomial in <span class="math inline">\(\mathbb F_p[T]\)</span>.
+All products and reductions are computed in <span class="math inline">\(A\)</span>, in time polynomial
+in <span class="math inline">\(\ell\)</span> and <span class="math inline">\(\log p\)</span>. This argument uses a period basis, not
+division by a potentially zero resolvent.</p>
+<p>For comparison, the resolvent asserted nonzero in
+<a href="#bib-BhargavaEtAl2017">Bhargava et al. (2017, Theorem 3.1, author p. 3)</a> can vanish.
+Take <span class="math inline">\(q=7\)</span>, <span class="math inline">\(r=3\)</span>, <span class="math inline">\(k=1\)</span>, <span class="math inline">\(f(X)=X^3-2\)</span>, and the primitive
+third root <span class="math inline">\(\zeta_r=4\)</span>. The cubic is irreducible since <span class="math inline">\(2\)</span> is
+not a cube in <span class="math inline">\(\mathbb F_7\)</span>. For <span class="math inline">\(\beta=X\bmod f\)</span>, one has
+<span class="math inline">\(\beta^7=4\beta\)</span> and <span class="math inline">\(\beta^{49}=2\beta\)</span>, whence their prescribed sum is
+<span class="math display">\[L=\sum_{i=0}^2\beta^{7^i}4^i
+   =\beta+4(4\beta)+2(2\beta)=0.\]</span>
+Its asserted power <span class="math inline">\(L^{(7^3-1)/3}=4^{-1}=2\)</span> is therefore false.
+The identity <span class="math inline">\(L^{q^k}=\zeta_r^{-1}L\)</span> in the printed proof does
+not justify division by <span class="math inline">\(L\)</span>.
+That construction is used in their reducible-input resultant argument
+and in the proof of Theorem 1.4 (<a href="#bib-BhargavaEtAl2017">Bhargava et al., 2017</a>, §§3.2–3.3, author pp. 4–5).
+This example concerns the prescribed resolvent; it does not disprove
+the existence or complexity assertion of Theorem 1.4.
+The period construction above gives the field required here without
+that nonvanishing claim.</p>
+<p>Choose the first primes of the prescribed progressions in
+Theorem <a class="ref" href="#WB-0166.009">5.1</a>. Outside its exceptional set, let <span class="math inline">\(m\)</span> be any
+positive integer whose prime divisors are at most <span class="math inline">\(D\)</span>.
+Factor <span class="math inline">\(m=\prod r^{e_r}\)</span> by trial division and find a successful
+candidate for each <span class="math inline">\(r\mid m\)</span> by Lemma <a class="ref" href="#WB-0166.002">2.1</a>. The construction
+above gives a degree-<span class="math inline">\(r\)</span> irreducible polynomial for each such <span class="math inline">\(r\)</span>.
+<a href="#bib-Lenstra1991">Lenstra (1991, Theorem (1.1), p. 330; proof in §9)</a>
+then constructs a degree-<span class="math inline">\(m\)</span> irreducible polynomial in time polynomial
+in <span class="math inline">\(m\)</span> and <span class="math inline">\(\log p\)</span>. The candidate search has the same type of cost:
+use the least integer <span class="math inline">\(k_r\)</span> with <span class="math inline">\(r^{2k_r}\geq P\)</span> and sieve until the
+first <span class="math inline">\(k_r\)</span> candidates appear. The bound <span class="math inline">\(B_r\)</span> is polynomial in
+<span class="math inline">\(r\)</span> and <span class="math inline">\(\log P\)</span>. For an input <span class="math inline">\(p\)</span>, take
+<span class="math inline">\(P=2^{\lceil\log_2p\rceil}\)</span>. Degree one needs no candidates.
+The cutoff <span class="math inline">\(D\)</span> gives the simultaneous guarantee; only primes dividing
+the requested degree need their lists generated.</p>
+<p>There is a reason to run the test over the prime field. Under extension
+from <span class="math inline">\(\F_p\)</span> to <span class="math inline">\(\F_{p^a}\)</span> an irreducible factor of degree <span class="math inline">\(h\)</span>
+splits into <span class="math inline">\(g=\gcd(a,h)\)</span> factors of degree <span class="math inline">\(h/g\)</span>.
+If <span class="math inline">\(r\mid a\)</span> and <span class="math inline">\(r\mid h/g\)</span>, then <span class="math inline">\(r\mid g\)</span>. Consequently
+<em>every</em> squarefree polynomial with coefficients in <span class="math inline">\(\F_p\)</span>
+fails <a class="ref" href="#eq-1">(1)</a> after this base change. For the successful
+cyclotomic binomial itself, <a class="ref" href="#eq-1">(1)</a> persists exactly when
+<span class="math inline">\(r\nmid a\)</span>, by the same calculation with <span class="math inline">\(h=\ord_\ell(p)\)</span>.
+Constructing one extension and iterating the same polynomial test inside
+that extension are therefore different operations.</p>
+<p>If total degree alone is charged and arbitrary integer coefficients are
+allowed, one polynomial of degree <span class="math inline">\(r\)</span> suffices on any finite interval:
+choose a monic irreducible of degree <span class="math inline">\(r\)</span> at each prime in the interval
+and lift its coefficients simultaneously by the Chinese remainder theorem.
+Degree <span class="math inline">\(r\)</span> is necessary even for one success by <a class="ref" href="#eq-1">(1)</a>.
+This construction permits coefficients specified modulo the product of
+all the interval primes. Period polynomials instead give the explicit
+small-coefficient bound of Section 2. Prescribing the trinomial shape
+and requiring every characteristic, as in Conjecture 6.2 of
+<a href="#bib-BhargavaEtAl2017">Bhargava et al. (2017)</a>, imposes further conditions.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, and GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote the mathematics and the text. Gemini 4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. This paper is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib named"><li id="bib-AlpogeGRH2026"><span class="lab">[Alpöge, 2026]</span>L. Alpöge (2026),
+<em>Remark</em> (announcement on the Riemann hypothesis, with a Lean formalization), 20 November 2026,
+<a href="https://alpo.ge/remark.pdf" class="uri">https://alpo.ge/remark.pdf</a>; condensed Lean edition <a href="https://github.com/lsernau/grh-lean" class="uri">https://github.com/lsernau/grh-lean</a> (commit <code>72fead10</code>).</li><li id="bib-AdlemanLenstra1986"><span class="lab">[Adleman and Lenstra, 1986]</span>Adleman, L. M., &amp; Lenstra, H. W., Jr. (1986).
+Finding irreducible polynomials over finite fields.
+In <em>Proceedings of the eighteenth annual ACM symposium on theory of computing</em>
+(pp. 350–355). ACM. <a href="https://doi.org/10.1145/12130.12166" class="uri">https://doi.org/10.1145/12130.12166</a></li><li id="bib-BhargavaEtAl2017"><span class="lab">[Bhargava et al., 2017]</span>Bhargava, V., Ivanyos, G., Mittal, R., &amp; Saxena, N. (2017).
+Irreducibility and deterministic <span class="math inline">\(r\)</span>-th root finding over finite fields.
+In <em>Proceedings of the 2017 ACM International Symposium on Symbolic
+and Algebraic Computation</em>.
+<a href="https://doi.org/10.1145/3087604.3087620" class="uri">https://doi.org/10.1145/3087604.3087620</a>
+Author manuscript:
+<a href="https://www.cse.iitk.ac.in/users/nitin/papers/irred-and-rth-root.pdf" class="uri">https://www.cse.iitk.ac.in/users/nitin/papers/irred-and-rth-root.pdf</a>.</li><li id="bib-BK2003"><span class="lab">[Bourgain and Konyagin, 2003]</span>Bourgain, J., and Konyagin, S. (2003). Estimates for the number of sums
+and products and for exponential sums over subgroups in fields of prime
+order. <em>Comptes Rendus Mathématique</em>, 337, 75–80.
+<a href="https://doi.org/10.1016/S1631-073X(03)00281-4" class="uri">https://doi.org/10.1016/S1631-073X(03)00281-4</a>.</li><li id="bib-GM2016"><span class="lab">[Grenié and Molteni, 2016]</span>Grenié, L., and Molteni, G. (2016). Explicit smoothed prime ideals
+theorems under GRH. <em>Mathematics of Computation</em>, 85, 1875–1899.
+<a href="https://doi.org/10.1090/mcom3039" class="uri">https://doi.org/10.1090/mcom3039</a>.
+Author version: arXiv:1312.4465v5,
+<a href="https://arxiv.org/pdf/1312.4465v5" class="uri">https://arxiv.org/pdf/1312.4465v5</a>.</li><li id="bib-LLS2015"><span class="lab">[Lamzouri et al., 2015]</span>Lamzouri, Y., Li, X., &amp; Soundararajan, K. (2015).
+Conditional bounds for the least quadratic non-residue and related problems.
+<em>Mathematics of Computation, 84</em>(295), 2391–2412.
+<a href="https://doi.org/10.1090/S0025-5718-2015-02925-1" class="uri">https://doi.org/10.1090/S0025-5718-2015-02925-1</a>.
+Corrected author version: arXiv:1309.3595v3, December 2016,
+<a href="https://arxiv.org/pdf/1309.3595v3" class="uri">https://arxiv.org/pdf/1309.3595v3</a>.</li><li id="bib-Lenstra1991"><span class="lab">[Lenstra, 1991]</span>Lenstra, H. W., Jr. (1991). Finding isomorphisms between finite fields.
+<em>Mathematics of Computation, 56</em>(193), 329–347.
+<a href="https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1991b/art.pdf" class="uri">https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1991b/art.pdf</a></li><li id="bib-LevittNicolas1998"><span class="lab">[Levitt and Nicolas, 1998]</span>Levitt, G., and Nicolas, J.-L. (1998). On the maximum order of torsion
+elements in <span class="math inline">\(\mathrm{GL}(n,\mathbb Z)\)</span> and <span class="math inline">\(\mathrm{Aut}(F_n)\)</span>.
+<em>Journal of Algebra</em>, 208, 630–642.
+<a href="https://doi.org/10.1006/jabr.1998.7481" class="uri">https://doi.org/10.1006/jabr.1998.7481</a>.</li><li id="bib-MV1973"><span class="lab">[Montgomery and Vaughan, 1973]</span>Montgomery, H. L., and Vaughan, R. C. (1973). The large sieve.
+<em>Mathematika</em>, 20, 119–134. <a href="https://doi.org/10.1112/S0025579300004708" class="uri">https://doi.org/10.1112/S0025579300004708</a>.</li><li id="bib-Pouyanne2002"><span class="lab">[Pouyanne, 2002]</span>Pouyanne, N. (2002). On the number of permutations admitting an <span class="math inline">\(m\)</span>-th root.
+<em>Electronic Journal of Combinatorics</em>, 9, R3.
+<a href="https://doi.org/10.37236/1620" class="uri">https://doi.org/10.37236/1620</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

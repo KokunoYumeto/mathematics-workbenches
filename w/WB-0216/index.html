@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kodaira-Spencer cokernels compute nonradial curve classes on strictly local cones in characteristic zero | Mathematics workbenches</title><meta name="description" content="For a cone over a smooth polarized \(d\) -fold in characteristic zero, we compute the curve classes on its resolved strict henselization which restrict to zero on the exceptional divisor. After inverting \((d-1)!\) , they form a finite direct sum of cokernels of exterior cup products with the Kodair"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"CH": "\\operatorname{CH}", "Pic": "\\operatorname{Pic}", "Spec": "\\operatorname{Spec}", "OO": "\\mathcal O", "Q": "\\mathbf Q", "Z": "\\mathbf Z", "PP": "\\mathbf P", "im": "\\operatorname{im}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0216</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">Kodaira–Spencer cokernels compute nonradial curve classes on
+strictly local cones in characteristic zero</h1><p class="meta">WB-0216 · <a href="https://hexagonmath.org/2612.01945">hexagon:2612.01945</a> · <a href="https://github.com/KokunoYumeto/algebraic-cycles-and-motives-workbench/tree/main/work/WB-0216/v1">source, checks and records</a> · 11 December 2026</p><p class="meta">Field: <a href="../../index.html#algebraic-cycles-and-motives-workbench">Algebraic cycles and motives</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode, GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max, GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra</p>
+<div class="abstract" data-pagefind-body><p>For a cone over a smooth polarized <span class="math inline">\(d\)</span>-fold in characteristic zero,
+we compute the curve classes on its resolved strict henselization which
+restrict to zero on the exceptional divisor. After inverting
+<span class="math inline">\((d-1)!\)</span>, they form a finite direct sum of cokernels of exterior
+cup products with the Kodaira–Spencer class. The same summand survives
+on the puncture. For the canonical polarization it is a single
+exterior power of the coefficient differentials modulo the image
+of the dual Kodaira–Spencer map. Drinfeld’s vanishing of henselian
+<span class="math inline">\(K_{-1}\)</span> and blowup descent of Kerz, Strunk and Tamme realize the infinitesimal
+classes. For every <span class="math inline">\(e\ge5\)</span> an explicit moving degree-<span class="math inline">\(e\)</span> surface
+has integral radial generation and zero quotient by algebraic
+equivalence through fixed projective curves. A constant quintic over
+the same one-parameter field has an extra copy of that field in its
+strictly local curve group.
+The question comes from Grothendieck’s local Lefschetz questions for
+algebraic cycles. The cokernels are absolute cohomology groups which
+Cortiñas, Haesemeyer, Walker and Weibel found as weight pieces of the
+negative <span class="math inline">\(K\)</span>-groups of the affine cone. The surfaces rest on the Fermat
+multiplication lemma of Favale and Pirola and on Stanley’s hard
+Lefschetz argument.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> Curve classes on the puncture</a></li><li><a href="#s-2"><span class="n">2</span> The finite neighbourhood and the arithmetic cotangent sequence</a></li><li><a href="#s-3"><span class="n">3</span> Integral curve classes</a></li><li><a href="#s-4"><span class="n">4</span> Variation in the Jacobian ring</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0216.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 2 checks: 1 computation or formal certificate, 1 targeted proof check</summary><ul><li><b>2026-12-11</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand. - Lemma 3: the Kerz-Strunk-Tamme pro-sequence Z -&gt; K_0(Z) + Z -&gt; {K_0(V_b)} -&gt; K_{-1}(R) with Drinfeld&#x27;s K_{-1}(R) = 0; the pro-isomorphism and finite detection (the level kernels are nested subgroups of one group); V_b = Spec_V(sum_{j&lt;b} L^j); the horizontal representative t^v(w - d eta/v), which kills exact forms; the truncation; unique divisibility. - The integral interpretation ker(K_0(Z) -&gt; K_0(V)) = K_{-1}(S_0): followed through the two cofibre sequences. - Proposition 4: the filtration with pieces wedge^{d-1-j}W (x) Omega^j, Akizuki-Nakano for j &gt;= 1, the boundary as cup product with xi, Serre duality, the bound v L^d &lt;= K_V L^{d-1}, and wedge^{d-1}(W/J) for L = K_V. - Lemma 5: radial curves are regular and div(t) = [x], so CH^{d+1}(Z) = 0 and [O_x] = 0; Riemann-Roch without denominators; i^*[O_C] = (1-[L])[O_C] = kappa(-c_1(L) cap [C]); torsion in the uniquely divisible relative group vanishes; finite detection. - Theorem 2: the weight-d part of D is E(V,L); u is an isomorphism over Q; the lift z = c_d(y) with y = (-1)^{d-1}x/(d-1)! and Newton&#x27;s identity; i_* = pi^*(-c_1(L) .) on Tot(L^{-1}); degree modulo delta on the puncture. - Theorem 1: the Euler and normal sequences reduce to multiplication by h^e in the Jacobian ring; the Fermat ring is H^even((P^{e-2})^4); 2b+e &lt;= 4(e-2) for 0 &lt;= b &lt;= e-5; openness on the smooth locus; the common line gives delta = 1. - The second quintic (x0^3 x1^2 is nonzero modulo the x_i^4; its line), the constant quintic (J = 0, E = k ds), and the Zariski-local comparison (K_0 of the local resolution is K_0(V)).</li><li><b>2026-12-11</b>, computation or formal certificate; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: Computed by main: multiplication by h^e from degree b to b+e is injective in the Jacobian ring for e = 5..9 and every 0 &lt;= b &lt;= e-5, at the Fermat point (rescaled, h = x0+x1+x2+x3) and at a random member of the pencil modulo p = 1 mod 2e, where J(F)_m has its regular-sequence dimension; the common line lies on every member.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> Curve classes on the puncture</h2>
+<p>The vertex of a cone has a distinguished curve through each point of
+its exceptional variety. The question is whether these radial curves
+still generate after passing to a strict henselian neighbourhood.
+Such a neighbourhood permits new cycles. Grothendieck’s local
+Lefschetz questions distinguish the Chow group from its quotient by
+algebraic equivalence [<a href="#bib-Groth">11</a>, physical scans 106–109].
+Here algebraic equivalence uses cycles on the product of the
+<em>fixed</em> puncture with a smooth projective connected parameter
+curve, with differences of two geometric fibres. We write
+<span class="math inline">\(B^d_{\mathrm{pr}}\)</span> for the quotient by these differences.</p>
+<p>Let <span class="math inline">\(k\)</span> be algebraically closed of characteristic zero, <span class="math inline">\(V/k\)</span>
+smooth, projective and connected of dimension <span class="math inline">\(d\ge2\)</span>, and <span class="math inline">\(L\)</span>
+very ample. Assume that <span class="math inline">\(S=\bigoplus_{j\ge0}H^0(V,L^j)\)</span> is normal
+and generated in degree one. Take the strict henselization <span class="math inline">\(R\)</span> of
+the local ring of <span class="math inline">\(\Spec S\)</span> at its vertex and let <span class="math inline">\(X\)</span> be the
+complement of the closed point in <span class="math inline">\(\Spec R\)</span>. Blowing up the vertex
+and pulling back to <span class="math inline">\(R\)</span> gives the regular model <span class="math inline">\(Z\)</span>, its exceptional
+divisor <span class="math inline">\(i:V\hookrightarrow Z\)</span>, and the projection <span class="math inline">\(\pi:Z\to V\)</span>.
+On an affine chart where a degree-one coordinate does not vanish on
+<span class="math inline">\(V\)</span>, the blowup is the corresponding chart in the total space
+of <span class="math inline">\(L^{-1}\)</span>, with its fibre coordinate. The strict local model is a
+flat base change of this blowup. In particular <span class="math inline">\(\pi\)</span> is flat. With
+<span class="math inline">\(\pi i=1_V\)</span> and normal bundle <span class="math inline">\(L^{-1}\)</span>, the two maps from cycles on
+the exceptional divisor play different roles:
+<span class="math display">\[\begin{array}{ccccc}
+ \CH_1(V)&amp;\xrightarrow{\ i_*\ }&amp;\CH^d(Z)&amp;\longrightarrow&amp;\CH^d(X)
+ \longrightarrow0\\[-1pt]
+ &amp;&amp;\big\downarrow{\scriptstyle i^!}&amp;&amp;\\[-1pt]
+ &amp;&amp;\CH_0(V).&amp;&amp;
+\end{array}
+\qquad i^!i_*=-c_1(L)\cap-,\quad i^!\pi^*=1.\]</span>
+We use codimension on the puncture and the dimension function inherited
+from the cone for curves on <span class="math inline">\(Z\)</span>. In particular <span class="math inline">\(\pi^*[x]\)</span> is the
+strict transform of the radial line through <span class="math inline">\(x\)</span>.</p>
+<article class="stmt theorem" id="WB-0216.001"><p class="sh"><a class="num" href="#WB-0216.001">Theorem 1</a>. <a class="tag" href="../../t/WB-0216.001/index.html" title="permanent address of this statement">WB-0216.001</a></p><div class="st it"><p>For any <span class="math inline">\(e\ge5\)</span>, let <span class="math inline">\(k=\overline{\Q(s)}\)</span>, choose
+<span class="math inline">\(\lambda\in\overline{\Q}\)</span> with <span class="math inline">\(\lambda^e=-1\)</span>, and set
+<span class="math display">\[h=\lambda x_0-x_1+\lambda x_2-x_3,\qquad
+  V:\ \sum_{i=0}^3x_i^e+s h^e=0\quad\text{in }\PP^3_k .\]</span>
+For <span class="math inline">\(L=\OO_V(1)\)</span>, exceptional restriction is an integral isomorphism
+<span class="math inline">\(\CH^2(Z)\simeq\CH_0(V)\)</span>, with inverse given by the radial curves.
+It induces
+<span class="math display">\[\CH^2(X)\cong\CH_0(V)/(c_1(L)\Pic(V)),\qquad B^2_{\mathrm{pr}}(X)=0 .\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0216.002">Theorem 2</a></p></article>
+<p>The groups which measure the possible failure of radial generation
+use differentials over <span class="math inline">\(\Q\)</span>. Cortiñas, Haesemeyer, Walker and
+Weibel compute these same absolute cohomology groups as weight pieces
+of the negative <span class="math inline">\(K\)</span>-groups of the homogeneous affine cone
+[<a href="#bib-CHWW">6</a>, Th. 2.1]. Their curve calculation identifies the connecting
+map with a twist of the Gauss–Manin map of Katz and Oda
+[<a href="#bib-KO">16</a>, Th. 2], [<a href="#bib-CHWW">6</a>, (3.3) and Lemma 3.4, arXiv pp. 13–14].
+Our comparison concerns cycles on the resolved strict local model
+and its puncture. For the ordinary Zariski-local cone, Grothendieck
+describes the primitive quotient under continuity in SGA 6
+[<a href="#bib-SGA">1</a>, Exp. XIV, §8, pp. 686–687]. Kurano proves the rational localization
+formula [<a href="#bib-Kurano">18</a>, Th. (1.3) and §4], restated with the cone
+cycle map by Kurano and Singh
+[<a href="#bib-KS">19</a>, Th. 2.3 and (2.8)–(2.9), p. 1844]. Drinfeld’s theorem on <span class="math inline">\(K_{-1}\)</span> of henselian rings
+[<a href="#bib-Drinfeld">7</a>, Th. 3.7 and Remark (ii), p. 8] identifies the
+infinitesimal classes with actual <span class="math inline">\(K_0\)</span>-classes on the resolution.
+The absolute cotangent sequence computes its curve summand, and the
+leading integral Chern class controls the denominators.</p>
+<p>Put <span class="math inline">\(W=\Omega^1_{k/\Q}\)</span>, and let
+<span class="math inline">\(\xi\in H^1(V,T_{V/k})\otimes_k W\)</span> denote the extension class of
+<span class="math display">\[0\longrightarrow W\otimes_k\OO_V\longrightarrow
+       \Omega^1_{V/\Q}\longrightarrow\Omega^1_{V/k}\longrightarrow0 .\]</span>
+Set <span class="math inline">\(J=\im(H^1(V,T_{V/k})^\vee\to W)\)</span> by contraction with <span class="math inline">\(\xi\)</span>.
+The class is a finite tensor, also for fields of infinite transcendence
+degree. For each <span class="math inline">\(\nu\ge1\)</span> use the map
+<span class="math display">\[\begin{split}
+ \partial_\nu:\quad \bigwedge^{d-2}W\otimes
+ H^{d-1}(V,\Omega^1_{V/k}\otimes L^\nu)
+ &amp;\longrightarrow \bigwedge^{d-1}W\otimes H^d(V,L^\nu),\\
+ w\otimes v &amp;\longmapsto w\wedge(\xi\mathbin{\lrcorner} v).
+\end{split}\]</span>
+Here contraction on <span class="math inline">\(T_{V/k}\otimes\Omega^1_{V/k}\)</span>
+is followed by cohomological cup product.</p>
+<article class="stmt theorem" id="WB-0216.002"><p class="sh"><a class="num" href="#WB-0216.002">Theorem 2</a>. <a class="tag" href="../../t/WB-0216.002/index.html" title="permanent address of this statement">WB-0216.002</a></p><div class="st it"><p>Put <span class="math inline">\(\Lambda=\Z[1/(d-1)!]\)</span> and
+<span class="math inline">\(E(V,L)=\bigoplus_{\nu\ge1}\operatorname{coker}\partial_\nu\)</span>.
+Radial pullback and restriction to the exceptional divisor give
+split descriptions
+<span class="math display">\[\begin{align*}
+ \CH^d(Z)_\Lambda &amp;\cong \CH_0(V)_\Lambda\oplus E(V,L),\\
+ \CH^d(X)_\Lambda &amp;\cong
+ \bigl(\CH_0(V)/c_1(L)\CH_1(V)\bigr)_\Lambda\oplus E(V,L).\end{align*}\]</span>
+The relative integral cycle map onto <span class="math inline">\(E(V,L)\)</span> has kernel killed
+by <span class="math inline">\((d-1)!\)</span>. Only <span class="math inline">\(\nu\)</span> with
+<span class="math inline">\(\nu L^d\le K_V\cdot L^{d-1}\)</span> can contribute. In particular radial
+curves generate over <span class="math inline">\(\Lambda\)</span> precisely when all the maps
+<span class="math inline">\(\partial_\nu\)</span> are surjective. In that case
+<span class="math display">\[B^d_{\mathrm{pr}}(X)_\Lambda\cong(\Z/\delta)_\Lambda,\qquad
+  \delta=\gcd_{C\subset V}(L\cdot C),\]</span>
+where <span class="math inline">\(C\)</span> runs through integral curves. For <span class="math inline">\(d=2\)</span> all these
+statements are integral.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0216.003">Lemma 3</a>, <a href="#WB-0216.004">Proposition 4</a>, <a href="#WB-0216.005">Lemma 5</a>. <b>Used by:</b> <a href="#WB-0216.004">Proposition 4</a>, <a href="#WB-0216.001">Theorem 1</a></p></article>
+<p>Radial generation holds if <span class="math inline">\(\operatorname{trdeg}_{\Q}k&lt;d-1\)</span> or
+<span class="math inline">\(H^0(V,K_V\otimes L^{-1})=0\)</span>. For <span class="math inline">\(L=K_V\)</span> it holds precisely
+when <span class="math inline">\(\dim_k(W/J)&lt;d-1\)</span>. For the family of Theorem <a class="ref" href="#WB-0216.001">1</a>,
+<span class="math inline">\(H^0(K_V\otimes L^{-1})=H^0(\OO_V(e-5))\ne0\)</span>, so its variation
+is essential.</p>
+<p>The pro-sequence in the proof of Lemma <a class="ref" href="#WB-0216.003">3</a> is also used in positive characteristic in
+<em>Frobenius lifts exceptional Chow classes and plane cones have unbounded divisor torsion</em>. The
+calculation of the exceptional section on the punctured cone also appears in <em>Correspondences split
+plane Jacobians from the cokernel of ordinary restriction on punctured local schemes</em>. Radial retraction by
+exceptional specialization, used in the proof of Theorem <a class="ref" href="#WB-0216.002">2</a>, also occurs in <em>Verschiebung
+kernels of unbounded rank in ordinary Chow restriction on punctured local schemes</em> and in <em>One-cycle
+groups of local threefolds with finite residue field are finite, with unbounded ranks in unramified towers</em>.</p>
+<h2 id="s-2"><span class="n">2</span> The finite neighbourhood and the arithmetic cotangent sequence</h2>
+<p>We give the finite-neighbourhood calculation because of the change
+from the affine cone to its strictly local resolution and to specify
+which actual classes restrict to each order.</p>
+<article class="stmt lemma" id="WB-0216.003"><p class="sh"><a class="num" href="#WB-0216.003">Lemma 3</a>. <a class="tag" href="../../t/WB-0216.003/index.html" title="permanent address of this statement">WB-0216.003</a></p><div class="st it"><p>Write <span class="math inline">\(V_b\)</span> for the <span class="math inline">\(b\)</span>-th Cartier neighbourhood of <span class="math inline">\(V\)</span> in
+<span class="math inline">\(Z\)</span>. Restriction gives an isomorphism of pro-groups from the
+constant group <span class="math inline">\(K_0(Z)\)</span> to <span class="math inline">\(\{K_0(V_b)\}_b\)</span>. In particular
+<span class="math inline">\(K_0(Z)\cong\varprojlim_b K_0(V_b)\)</span>, and a finite stage detects it.
+For every <span class="math inline">\(b\)</span> there is a natural isomorphism of rational <span class="math inline">\(K\)</span>-groups
+in Adams weight <span class="math inline">\(d\)</span>
+<span class="math display">\[K_0(V_b,V)^{(d)}_\Q =
+   \bigoplus_{\nu=1}^{b-1}
+       H^d(V,\Omega^{d-1}_{V/\Q}\otimes L^\nu).\]</span>
+The full relative <span class="math inline">\(K_0(V_b,V)\)</span> is uniquely divisible.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0216.005">Lemma 5</a>, <a href="#WB-0216.002">Theorem 2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Kerz–Strunk–Tamme pro-descent
+[<a href="#bib-KST">17</a>, Th. A and (1.6), arXiv pp. 2–3] gives the exact
+pro-sequence
+<span class="math display">\[\Z\longrightarrow K_0(Z)\oplus\Z
+       \longrightarrow\{K_0(V_b)\}_b\longrightarrow K_{-1}(R).\]</span>
+The local rings <span class="math inline">\(R\)</span> and <span class="math inline">\(R/\mathfrak m^b\)</span> have rank group <span class="math inline">\(\Z\)</span>.
+Drinfeld’s theorem [<a href="#bib-Drinfeld">7</a>, Th. 3.7 and Remark (ii)] gives <span class="math inline">\(K_{-1}(R)=0\)</span>.
+The diagonal first map sends <span class="math inline">\(n\)</span> to <span class="math inline">\((n[\OO_Z],n)\)</span>. Its quotient
+is canonically <span class="math inline">\(K_0(Z)\)</span>, with the displayed map induced by
+restriction. Exactness in pro-abelian groups proves the isomorphism.
+Taking inverse limits preserves isomorphisms. The level kernels are
+<span class="math inline">\(\ker(K_0(Z)\to K_0(V_b))\)</span> of a fixed group, with inclusions as
+transition maps. They form the zero pro-object. Thus one such inclusion
+is zero, and its source is zero.</p>
+<p>The infinitesimal neighbourhoods agree with those of the original
+line bundle, since strict henselization with this residue field
+preserves the Artinian quotients of the vertex. Hence
+<span class="math inline">\(V_b=\Spec_V(\bigoplus_{j&lt;b}L^j)\)</span>, with truncated multiplication.
+Goodwillie’s comparison [<a href="#bib-Goodwillie">10</a>, Main Theorem, p. 348]
+and Cathelineau’s Adams shift [<a href="#bib-Cathelineau">4</a>, Th. 1], with the
+corrected proof and scheme formulation of Cortiñas, Haesemeyer
+and Weibel [<a href="#bib-CHW">5</a>, Ths. 6.1 and A.1], identify the
+weight-<span class="math inline">\(d\)</span> relative <span class="math inline">\(K_j\)</span>-sheaf with the
+weight-<span class="math inline">\((d-1)\)</span> relative cyclic group in degree <span class="math inline">\(j-1\)</span>. It vanishes
+for <span class="math inline">\(j&lt;d\)</span>. For <span class="math inline">\(j=d\)</span> the top cyclic summand is
+<span class="math inline">\(\Omega^{d-1}/d\Omega^{d-2}\)</span>, over <span class="math inline">\(\Q\)</span>
+[<a href="#bib-Loday">20</a>, 4.6.7–4.6.8, pp. 151–153]. In a frame <span class="math inline">\(t\)</span>, a
+positive homogeneous differential of degree <span class="math inline">\(\nu&lt;b\)</span> is
+<span class="math display">\[t^\nu\omega+t^{\nu-1}dt\wedge\eta
+ \quad\longmapsto\quad t^\nu(\omega-d\eta/\nu)
+       \pmod{\text{exact differentials}} .\]</span>
+This gives a unique horizontal representative. Indeed the displayed
+projection kills <span class="math inline">\(d(t^\nu\alpha)\)</span> and
+<span class="math inline">\(d(t^{\nu-1}dt\wedge\beta)\)</span>, and subtracting the representative
+is the differential of <span class="math inline">\(t^\nu\eta/\nu\)</span>.
+A change of frame multiplies that representative by the transition
+of <span class="math inline">\(L^\nu\)</span>. Truncation keeps the lower homogeneous degrees and
+forgets the others. The relation <span class="math inline">\(bt^{b-1}dt=0\)</span> removes the possible
+degree <span class="math inline">\(b\)</span> term. In Zariski descent for <span class="math inline">\(K_0\)</span> the only surviving
+entry of weight <span class="math inline">\(d\)</span> is now the top cohomology of this sheaf.
+Incoming differentials originate in sheaf degrees below <span class="math inline">\(d\)</span>, and
+outgoing ones exceed the cohomological dimension of <span class="math inline">\(V\)</span>
+[<a href="#bib-TT">24</a>, Th. 10.3, p. 383].</p>
+<p>For rational algebras nilpotent relative <span class="math inline">\(K\)</span>-groups are uniquely
+divisible [<a href="#bib-Weibel">25</a>, Consequence 1.4, p. 392]. Multiplication by
+each positive integer is therefore an equivalence of the relative
+spectrum locally and, by descent, globally. The projection
+<span class="math inline">\(V_b\to V\)</span> splits restriction, so the relative <span class="math inline">\(K_0\)</span> embeds in
+<span class="math inline">\(K_0(V_b)\)</span>.</p>
+<p class="qed">□</p></div>
+<p>There is an integral interpretation for the full relative group.
+Put <span class="math inline">\(T=\operatorname{Tot}(L^{-1})\)</span>, <span class="math inline">\(S_0=\Spec S\)</span>, and let <span class="math inline">\(v\)</span>
+be its vertex. The cofiber of <span class="math inline">\(K(S_0)\to K(T)\)</span> is the cofiber
+of <span class="math inline">\(K(S_0\ {\mathrm{on}}\ v)\to K(T\ {\mathrm{on}}\ V)\)</span>, by localization
+and the isomorphism away from the exceptional divisor. Both groups
+with support are invariant under the pointed étale neighbourhoods
+of <span class="math inline">\(v\)</span> inducing the identity on the closed fibre. Excision,
+continuity and localization in nonconnective <span class="math inline">\(K\)</span>-theory
+[<a href="#bib-TT">24</a>, Ths. 7.1, 7.2 and 7.4, pp. 364–366] identify this cofiber
+with that of <span class="math inline">\(K(R)\to K(Z)\)</span>. Homotopy invariance on the regular
+base gives <span class="math inline">\(K_0(T)=K_0(V)\)</span> and <span class="math inline">\(K_{-1}(T)=0\)</span>.
+The image of <span class="math inline">\(K_0(S_0)\)</span> in <span class="math inline">\(K_0(T)\)</span> consists of the ranks,
+as restriction to <span class="math inline">\(V\)</span> factors through <span class="math inline">\(v\)</span>. On the henselian
+side <span class="math inline">\(K_0(R)=\Z\)</span> and <span class="math inline">\(K_{-1}(R)=0\)</span>. The two exact sequences
+on <span class="math inline">\(\pi_0\)</span> thus identify
+<span class="math display">\[\ker(K_0(Z)\longrightarrow K_0(V))\cong K_{-1}(S_0).\]</span>
+Indeed <span class="math inline">\(K_0(V)/\Z\)</span> embeds in the common cofiber group as the radial
+summand of <span class="math inline">\(K_0(Z)/\Z\)</span>. This explains why the same groups of absolute
+forms occur in the homogeneous calculation of Cortiñas, Haesemeyer,
+Walker and Weibel [<a href="#bib-CHWW">6</a>, Th. 2.1].</p>
+<article class="stmt proposition" id="WB-0216.004"><p class="sh"><a class="num" href="#WB-0216.004">Proposition 4</a>. <a class="tag" href="../../t/WB-0216.004/index.html" title="permanent address of this statement">WB-0216.004</a></p><div class="st it"><p>For all <span class="math inline">\(\nu&gt;0\)</span>,
+<span class="math display">\[H^d(V,\Omega^{d-1}_{V/\Q}\otimes L^\nu)
+       \cong\operatorname{coker}\partial_\nu .\]</span>
+For <span class="math inline">\(L=K_V\)</span>, only <span class="math inline">\(\nu=1\)</span> can contribute. Its cokernel is exactly
+<span class="math inline">\(\bigwedge^{d-1}(W/J)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0216.002">Theorem 2</a>. <b>Used by:</b> <a href="#WB-0216.002">Theorem 2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Filter by the number of coefficient differentials. Order the pieces
+starting with the subspace having only coefficient factors. The piece
+with <span class="math inline">\(j\)</span> geometric factors is
+<span class="math inline">\(\bigwedge^{d-1-j}W\otimes\Omega^j_{V/k}\)</span>.
+For <span class="math inline">\(j\ge2\)</span>, twisting by <span class="math inline">\(L^\nu\)</span> kills its cohomology in degrees
+<span class="math inline">\(d-1\)</span> and <span class="math inline">\(d\)</span>, by Kodaira–Akizuki–Nakano vanishing
+[<a href="#bib-Illusie">13</a>, Th. 6.10, p. 132]. Thus only the first two pieces
+affect the top cohomology. For the piece <span class="math inline">\(j=1\)</span> its <span class="math inline">\(H^d\)</span> vanishes
+as well. The top group is exactly the cokernel of the boundary from
+its <span class="math inline">\(H^{d-1}\)</span> to the <span class="math inline">\(H^d\)</span> of the deepest piece. In the
+Kodaira–Spencer cocycle calculation of Katz
+[<a href="#bib-Katz">15</a>, (3.4.11)–(3.4.12) and Th. (3.5.2), pp. 186–187], on affine charts
+the difference of two splittings of the cotangent sequence is the
+derivation cocycle for <span class="math inline">\(\xi\)</span>. Applied to <span class="math inline">\(w\wedge\alpha\)</span>, with
+one lifted geometric form, this gives <span class="math inline">\(w\wedge\xi(\alpha)\)</span>.
+It yields the displayed map up to an overall convention for signs.
+A finite affine cover computes these coherent cohomologies and
+commutes with arbitrary direct sums of coefficient factors.</p>
+<p>Serre duality [<a href="#bib-Hartshorne">12</a>, Cors. III.7.7 and III.7.12] identifies <span class="math inline">\(H^d(L^\nu)^\vee\)</span> with
+<span class="math inline">\(H^0(K_VL^{-\nu})\)</span>. A nonzero section gives an effective divisor,
+possibly zero, of nonnegative <span class="math inline">\(L^{d-1}\)</span>-degree. This proves the
+finite bound in Theorem <a class="ref" href="#WB-0216.002">2</a>. A nonzero section of
+<span class="math inline">\(L^{\nu-1}\)</span> shows that vanishing at <span class="math inline">\(\nu=1\)</span> suffices for
+vanishing of all these spaces. If <span class="math inline">\(L=K_V\)</span> is very ample, the sole
+remaining target is <span class="math inline">\(\bigwedge^{d-1}W\)</span> in degree <span class="math inline">\(\nu=1\)</span>.
+Serre duality pairs <span class="math inline">\(H^{d-1}(\Omega^1_{V/k}\otimes K_V)\)</span>
+perfectly with <span class="math inline">\(H^1(T_{V/k})\)</span>. The boundary image is
+<span class="math inline">\(\bigwedge^{d-2}W\wedge J\)</span>. This proves the assertion, including
+the case of infinite-dimensional <span class="math inline">\(W\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> Integral curve classes</h2>
+<p>The denominator in Theorem <a class="ref" href="#WB-0216.002">2</a> comes from the leading
+integral Chern class of a one-cycle. The curve-through-a-point
+argument below makes the integral cycle map take values in <span class="math inline">\(K_0(Z)\)</span>
+itself.</p>
+<article class="stmt lemma" id="WB-0216.005"><p class="sh"><a class="num" href="#WB-0216.005">Lemma 5</a>. <a class="tag" href="../../t/WB-0216.005/index.html" title="permanent address of this statement">WB-0216.005</a></p><div class="st it"><p>The torsion in <span class="math inline">\(\ker(i^!:\CH^d(Z)\to\CH_0(V))\)</span> is annihilated
+by <span class="math inline">\((d-1)!\)</span>, for every <span class="math inline">\(V,L,k\)</span> as above.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0216.003">Lemma 3</a>. <b>Used by:</b> <a href="#WB-0216.002">Theorem 2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+The filtration <span class="math inline">\(F^\bullet\)</span> of <span class="math inline">\(G_0(Z)=K_0(Z)\)</span> by codimension of
+support has <span class="math inline">\(F^{d+1}=0\)</span>. Indeed every closed point <span class="math inline">\(x\)</span> belongs
+to the exceptional fibre, by properness over the local base. Its
+radial curve <span class="math inline">\(D_x\)</span> is a regular local curve on <span class="math inline">\(Z\)</span>.
+To see this before strict henselization, evaluate the degree-one
+generators of the section ring in a frame at <span class="math inline">\(x\)</span>. The image is
+<span class="math inline">\(k[t]\)</span>, and the strict transform of this line in the blowup is the
+line itself, meeting <span class="math inline">\(V\)</span> with equation <span class="math inline">\(t\)</span>. After pulling back
+to <span class="math inline">\(R\)</span> its local ring is <span class="math inline">\(k[t]_{(t)}^h\)</span>, since henselization
+commutes with quotient by an ideal and <span class="math inline">\(k\)</span> is separably closed.
+On this closed curve <span class="math inline">\(\operatorname{div}(t)=[x]\)</span>, so
+<span class="math inline">\(\CH^{d+1}(Z)=0\)</span>. The exact sequence for multiplication by <span class="math inline">\(t\)</span>
+also gives <span class="math inline">\([\OO_x]=0\)</span> in <span class="math inline">\(G_0(Z)\)</span>.</p>
+<p>The homomorphism
+<span class="math inline">\(\CH^d(Z)\to \operatorname{gr}_F^dG_0(Z)=F^dK_0(Z)\)</span> sends each
+curve to its structure sheaf. Denote it by <span class="math inline">\(u\)</span>. Jouanolou’s
+Riemann–Roch without denominators [<a href="#bib-Jouanolou">14</a>],
+[<a href="#bib-Fulton">9</a>, §15.3] gives
+<span class="math display">\[c_d(u(z))=(-1)^{d-1}(d-1)!\,z .\]</span>
+Here <span class="math inline">\(c_d\)</span> is the <span class="math inline">\(d\)</span>-th Chern class. The lower Chern classes of
+these sheaves vanish [<a href="#bib-Fulton">9</a>, Ex. 15.3.6, p. 298]. The formula
+and the cycle map can also be taken on smooth pointed étale
+finite-type models and passed to the filtered limit. A cycle,
+divisors of functions giving an equivalence, and finite presentations
+of the bundles in a resolution all descend to a finite stage.</p>
+<p>Write <span class="math inline">\(\kappa:\CH_0(V)\to K_0(V)\)</span> for the point-class map.
+We have <span class="math inline">\(i^*u(z)=\kappa(i^!z)\)</span> integrally. For a curve not contained in the
+exceptional divisor this is its scheme-theoretic Cartier intersection.
+For a curve <span class="math inline">\(C\subset V\)</span> the Cartier resolution gives
+<span class="math inline">\((1-[L])[\OO_C]\)</span>. On <span class="math inline">\(C\)</span> present <span class="math inline">\(L\)</span> as a quotient of two
+effective Cartier divisors avoiding the finite singular locus.
+Their exact sequences identify the class with
+<span class="math inline">\(\kappa(-c_1(L)\cap[C])\)</span>. If <span class="math inline">\(z\)</span> is torsion and <span class="math inline">\(i^!z=0\)</span>,
+then <span class="math inline">\(u(z)\)</span> is torsion and restricts to zero on <span class="math inline">\(V\)</span>. Its image
+on every <span class="math inline">\(V_b\)</span> belongs to the uniquely divisible relative group
+of Lemma <a class="ref" href="#WB-0216.003">3</a>. Thus <span class="math inline">\(u(z)=0\)</span> by finite detection, and the
+integral Chern formula finishes the proof.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0216.002">2</a>.</em>
+Write <span class="math inline">\(A=\ker(i^!:\CH^d(Z)\to\CH_0(V))\)</span> and
+<span class="math inline">\(D=\ker(K_0(Z)\to K_0(V))\)</span>. Lemma <a class="ref" href="#WB-0216.003">3</a> identifies
+<span class="math inline">\(D\)</span> with the inverse limit of the uniquely divisible relative
+groups, integrally. It is a <span class="math inline">\(\Q\)</span>-vector space. Taking the
+<span class="math inline">\(2^d\)</span>-eigenspace of <span class="math inline">\(\psi^2\)</span> commutes with this inverse limit,
+being a kernel. The projections on homogeneous degrees, the finite
+bound and Proposition <a class="ref" href="#WB-0216.004">4</a> identify this eigenspace
+with <span class="math inline">\(E(V,L)\)</span>. No interchange of rationalization and inverse
+limits is needed.</p>
+<p>On the regular pointed models the rational Chern character
+identifies Adams weight <span class="math inline">\(j\)</span> in <span class="math inline">\(K_0\)</span> with <span class="math inline">\(\CH^j_\Q\)</span>
+[<a href="#bib-Stacks">22</a>, Tags <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?0FEW">0FEW</a> and 0FEY]. Both sides and the maps pass
+to the pointed limit. The leading Chern character of <span class="math inline">\(u(z)\)</span> is
+<span class="math inline">\(z\)</span>, with no higher term since <span class="math inline">\(\CH^{d+1}(Z)=0\)</span>. Thus <span class="math inline">\(u\)</span>
+on <span class="math inline">\(A\)</span> maps into <span class="math inline">\(E(V,L)\)</span> and is an isomorphism there over
+<span class="math inline">\(\Q\)</span>. Integrally its kernel is killed by <span class="math inline">\((d-1)!\)</span>, by
+Lemma <a class="ref" href="#WB-0216.005">5</a>. It is surjective even before localization.
+Indeed, for <span class="math inline">\(x\in E(V,L)\)</span> put
+<span class="math inline">\(y=(-1)^{d-1}x/(d-1)!\)</span> in <span class="math inline">\(D\)</span>. The integral cycle
+<span class="math inline">\(z=c_d(y)\)</span> lies in <span class="math inline">\(A\)</span> by naturality. In rational Chow groups
+all lower Chern characters of <span class="math inline">\(y\)</span> vanish, so Newton’s identity
+gives <span class="math inline">\(z=(-1)^{d-1}(d-1)!\operatorname{ch}_d(y)\)</span>.
+It follows that <span class="math inline">\(u(z)=x\)</span> rationally and then in the torsion-free
+group <span class="math inline">\(D\)</span>. Radial pullback splits <span class="math inline">\(i^!\)</span>, giving the first formula.</p>
+<p>On <span class="math inline">\(T=\operatorname{Tot}(L^{-1})\)</span>, homotopy invariance in Chow
+groups and self-intersection identify the zero-section pushforward
+of <span class="math inline">\(z\in\CH_1(V)\)</span> with the radial pullback of <span class="math inline">\(-c_1(L)z\)</span>.
+Flat base change to the strictly local model gives exactly the same
+identity on <span class="math inline">\(Z\)</span>. Localization now gives the formula for <span class="math inline">\(X\)</span>,
+including the survival of the entire nonradial summand.</p>
+<p>Suppose <span class="math inline">\(E(V,L)=0\)</span>.
+Every difference of two points on <span class="math inline">\(V\)</span> is realized by a projective
+curve family: take smooth ample curve sections through the two points
+and use the graph of their inclusion. Flat pullback along <span class="math inline">\(\pi\)</span> on
+the whole product supplies these endpoint differences on <span class="math inline">\(X\)</span>.
+Conversely close a cycle family on <span class="math inline">\(X\times P\)</span> inside <span class="math inline">\(Z\times P\)</span>
+and intersect it with <span class="math inline">\(V\times P\)</span>. Since <span class="math inline">\(V\)</span> is proper, pushing
+forward to the connected parameter <span class="math inline">\(P\)</span> gives a constant degree
+on fibres. A change of closure adds a conormal multiple to the
+specialized class at either endpoint and changes its degree by a
+multiple of <span class="math inline">\(\delta\)</span>. Refined pullback for the two Cartier
+intersections commutes [<a href="#bib-Fulton">9</a>, Chs. 6 and 10].
+Consequently degree modulo <span class="math inline">\(\delta\)</span> is well defined on the puncture
+and kills every endpoint difference. Since the degrees of
+<span class="math inline">\(c_1(L)\CH_1(V)\)</span> form <span class="math inline">\(\delta\Z\)</span>, the formula for
+<span class="math inline">\(B^d_{\mathrm{pr}}\)</span> follows. The integer <span class="math inline">\(\delta\)</span> is positive since
+<span class="math inline">\(L^d&gt;0\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> Variation in the Jacobian ring</h2>
+<p>In dimension two over a one-parameter coefficient field, dualizing
+<span class="math inline">\(\partial_\nu\)</span> expresses the obstruction by multiplication on
+deformations. This step distinguishes a moving surface from a
+constant surface with the same Hodge numbers.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0216.001">1</a>.</em>
+The Fermat fibre at <span class="math inline">\(s=0\)</span> is smooth, so the geometric generic
+fibre is smooth. The hypersurface sequence and Serre’s normality
+criterion [<a href="#bib-Matsumura">21</a>, Th. 23.8] give the required normal,
+degree-one-generated section ring.
+By adjunction <span class="math inline">\(K_V=\OO_V(e-4)\)</span>. The space <span class="math inline">\(W=k\,ds\)</span> is
+one-dimensional. Put <span class="math inline">\(b=e-4-\nu\)</span>. Only <span class="math inline">\(0\le b\le e-5\)</span> can
+have nonzero target in <span class="math inline">\(\partial_\nu\)</span>. By Serre duality its
+surjectivity is equivalent to injectivity of
+<span class="math display">\[H^0(V,\OO_V(b))\longrightarrow H^1(V,T_V(b)),\qquad
+        v\longmapsto v\,\xi(\partial_s).\]</span>
+For a hypersurface, the normal boundary takes its infinitesimal
+variation <span class="math inline">\(\partial_s F_s=h^e\)</span> to its Kodaira–Spencer class.
+For the normal-boundary description of this map and its Jacobian
+quotient see Carlson, Müller-Stach and Peters
+[<a href="#bib-Periods">3</a>, §5.4, pp. 172–173]. Multiplication by <span class="math inline">\(v\)</span>
+commutes with the boundary. The restricted Euler sequence and
+<span class="math inline">\(H^1(V,\OO_V(b))=0\)</span> identify the image of the ambient tangent
+sections with the degree <span class="math inline">\(e+b\)</span> part of the gradient ideal modulo
+<span class="math inline">\(F_s\)</span>. Euler’s identity already puts <span class="math inline">\(F_s\)</span> in that ideal.
+Therefore the normal boundary embeds the corresponding graded piece
+of the Jacobian ring into <span class="math inline">\(H^1(V,T_V(b))\)</span>. It suffices to prove
+injectivity of multiplication by <span class="math inline">\(h^e\)</span> from degree <span class="math inline">\(b\)</span> to degree
+<span class="math inline">\(e+b\)</span> in this ring. Its degree-<span class="math inline">\(b\)</span> part is the whole polynomial
+space since <span class="math inline">\(b&lt;e-1\)</span>.</p>
+<p>Favale and Pirola’s Fermat multiplication lemma and semicontinuity
+argument [<a href="#bib-FP">8</a>, Lemma 4.1 and Prop. 4.2] already give the required
+rank at the Fermat point. With the full sum of the variables used
+in their proof, the injective <span class="math inline">\(2e\)</span>-th power for surfaces factors
+through the <span class="math inline">\(e\)</span>-th power used here. Bogomolov and Zhgoon use the fixed power of a linear form in
+the Fermat Jacobian ring and openness of its injectivity in their
+proof of stability for tangent-bundle extensions
+[<a href="#bib-BZ">2</a>, §4, corollary proof, p. 5]. Their surface calculation
+tests degree <span class="math inline">\(e-4\)</span>. Here we choose the direction so that the moving
+surface also contains a line, and apply the lower-degree tests that
+compute its strictly local curve classes.</p>
+<p>At the Fermat fibre the Jacobian ring is
+<span class="math inline">\(\overline{\Q}[x_0,\ldots,x_3]/(x_0^{e-1},\ldots,x_3^{e-1})\)</span>.
+All four coefficients of <span class="math inline">\(h\)</span> are nonzero. Rescale the coordinates
+so its class becomes <span class="math inline">\(x_0+x_1+x_2+x_3\)</span>. This graded ring is the
+even cohomology of <span class="math inline">\((\PP^{e-2})^4\)</span>, with a degree-<span class="math inline">\(b\)</span> element in
+cohomological degree <span class="math inline">\(2b\)</span>. The sum represents an ample divisor.
+The hard Lefschetz multiplication argument of Stanley
+[<a href="#bib-Stanley">23</a>, Lemma 2.3 and Prop. 2.5, p. 170] gives injectivity
+of <span class="math inline">\(h^e\)</span> when <span class="math inline">\(2b+e\le4(e-2)\)</span>: compose with the remaining power
+of <span class="math inline">\(h\)</span> to obtain the hard Lefschetz isomorphism. This inequality
+holds throughout <span class="math inline">\(0\le b\le e-5\)</span>. On the smooth locus of the
+pencil the partial derivatives form a regular sequence with constant
+degrees. The Koszul resolution gives constant dimensions of the
+graded quotients, so their multiplication matrices have locally
+constant source and target dimensions. The finitely many injectivity
+conditions hold on an open neighbourhood of <span class="math inline">\(0\)</span>, hence at the
+geometric generic point. Theorem <a class="ref" href="#WB-0216.002">2</a> applies with
+<span class="math inline">\((d-1)!=1\)</span>. The line <span class="math inline">\(x_1=\lambda x_0,\ x_3=\lambda x_2\)</span>
+is contained in the whole pencil. Its hyperplane degree is one, so
+<span class="math inline">\(\delta=1\)</span>.</p>
+<p class="qed">□</p></div>
+<p>For a second quintic take <span class="math inline">\(\sum x_i^5+s x_0^3x_1^2=0\)</span>. Here only
+<span class="math inline">\(b=0\)</span> enters. The monomial <span class="math inline">\(x_0^3x_1^2\)</span> survives modulo the four
+Fermat partials <span class="math inline">\(x_i^4\)</span>, so the preceding normal-sequence argument
+gives <span class="math inline">\(J=W\)</span>. Choose <span class="math inline">\(\mu^5+s\mu^3+1=0\)</span> and <span class="math inline">\(\lambda^5=-1\)</span>. Then
+the line <span class="math inline">\(x_0=\mu x_1,\ x_2=\lambda x_3\)</span> again gives unit degree.
+For a constant smooth quintic over the same field, its defining
+equations over <span class="math inline">\(\overline{\Q}\)</span> split the cotangent sequence,
+so <span class="math inline">\(J=0\)</span>. Its integral group of nonradial curve classes on
+the henselian resolution and puncture is exactly <span class="math inline">\(k\,ds\)</span>. Compare
+the Zariski-local resolution of this same constant cone. Its
+thickenings are identical. On the entire line bundle
+homotopy invariance gives <span class="math inline">\(K_0(\operatorname{Tot}(L^{-1}))=K_0(V)\)</span>.
+Localization for coherent <span class="math inline">\(G_0\)</span> surjects from this regular total
+space onto the inverse image of each open neighbourhood of the
+vertex. Restriction back to the zero section splits the map from
+<span class="math inline">\(K_0(V)\)</span>, so passing to the local ring still gives exactly <span class="math inline">\(K_0(V)\)</span>.
+The same argument in Chow groups gives only the radial summand on
+this Zariski-local model. The first-order class <span class="math inline">\(ds\)</span> has a curve preimage on the henselian
+resolution and none on the Zariski-local resolution.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, gave the finite cyclic
+calculation, the case over the algebraic numbers and the integral
+surface comparison under absolute cohomology vanishing, the
+fixed-product family and degree argument over the algebraic numbers,
+and the constant Fermat-quintic family in
+<em>Grothendieck’s local Lefschetz conjectures for algebraic cycles</em>,
+30 November 2026. Its unpublished manuscript
+<em>Residue fields, ordinary restriction and exceptional fibres
+in the local Lefschetz problem</em>, 3 December 2026, also used the
+leading integral Chern class for positive-characteristic exceptional
+fibres and constructed ordinary families realizing the coefficients
+of constant separated quintics. GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max,
+developed the arithmetic cotangent criterion, the torsion bound in
+characteristic zero, the divided Chern-class lift and the
+common-line hypersurface pencils.
+GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra,
+independently derived the cotangent filtration, its canonical
+boundary and the projective-family quotient on the puncture, and
+identified the henselian realization through Drinfeld’s theorem
+and its interpretation by excision.
+Proofreading and bibliography hygiene edits were carried out by
+Gemini 4 Neon (Google) at extra high effort. No human has checked this paper.</p>
+<p>To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-SGA">P. Berthelot, A. Grothendieck and L. Illusie (eds.),
+<em>Théorie des intersections et théorème de Riemann–Roch</em>,
+SGA 6, Lecture Notes in Math. 225, Springer, 1971,
+Exp. XIV by A. Grothendieck.
+<a href="https://grothendiecksga.com/read/sga6/fr/XIV-8.html" class="uri">https://grothendiecksga.com/read/sga6/fr/XIV-8.html</a>.</li><li id="bib-BZ">F. A. Bogomolov and V. S. Zhgoon, Kodaira–Spencer
+classes and stability of tangent bundle extensions, 2026.
+<a href="https://arxiv.org/abs/2612.09301v1" class="uri">https://arxiv.org/abs/2612.09301v1</a>.</li><li id="bib-Periods">J. Carlson, S. Müller-Stach and C. Peters,
+<em>Period mappings and period domains</em>, 2nd ed., Cambridge
+University Press, 2017, §5.4.
+<a href="https://www-fourier.ujf-grenoble.fr/~peters/Books/PeriodBook.f/SecondEdition/PerBook.pdf" class="uri">https://www-fourier.ujf-grenoble.fr/~peters/Books/PeriodBook.f/SecondEdition/PerBook.pdf</a>.</li><li id="bib-Cathelineau">J.-L. Cathelineau, <span class="math inline">\(\lambda\)</span>-structures in
+algebraic <span class="math inline">\(K\)</span>-theory and cyclic homology, <em><span class="math inline">\(K\)</span>-Theory</em>
+4 (1990/91), 591–606. <a href="https://doi.org/10.1007/BF00538886" class="uri">https://doi.org/10.1007/BF00538886</a>.</li><li id="bib-CHW">G. Cortiñas, C. Haesemeyer and C. Weibel,
+Infinitesimal cohomology and the Chern character to negative cyclic
+homology, <em>Math. Ann.</em> 344 (2009), 891–922.
+<a href="https://arxiv.org/abs/math/0703133" class="uri">https://arxiv.org/abs/math/0703133</a>.</li><li id="bib-CHWW">G. Cortiñas, C. Haesemeyer, M. E. Walker and C. Weibel,
+<span class="math inline">\(K\)</span>-theory of cones of smooth varieties, <em>J. Algebraic Geom.</em>
+22 (2013), 13–34. <a href="https://arxiv.org/abs/0905.4642" class="uri">https://arxiv.org/abs/0905.4642</a>.</li><li id="bib-Drinfeld">V. Drinfeld, Infinite-dimensional vector bundles
+in algebraic geometry: an introduction, in <em>The Unity of
+Mathematics</em>, Progr. Math. 244 (2006), 263–304.
+<a href="https://arxiv.org/abs/math/0309155" class="uri">https://arxiv.org/abs/math/0309155</a>.</li><li id="bib-FP">F. F. Favale and G. P. Pirola, Infinitesimal variation
+functions for families of smooth varieties, <em>Milan J. Math.</em>
+90 (2022), 209–228. <a href="https://arxiv.org/abs/2108.02157" class="uri">https://arxiv.org/abs/2108.02157</a>.</li><li id="bib-Fulton">W. Fulton, <em>Intersection theory</em>, 2nd ed.,
+Springer, 1998. <a href="https://doi.org/10.1007/978-1-4612-1700-8" class="uri">https://doi.org/10.1007/978-1-4612-1700-8</a>.</li><li id="bib-Goodwillie">T. G. Goodwillie, Relative algebraic <span class="math inline">\(K\)</span>-theory
+and cyclic homology, <em>Ann. of Math.</em> 124 (1986),
+347–402. <a href="https://doi.org/10.2307/1971283" class="uri">https://doi.org/10.2307/1971283</a>.</li><li id="bib-Groth">A. Grothendieck, Montpellier mathematical archive,
+cote 14, folios 105–108. <a href="https://grothendieck.umontpellier.fr/14.pdf" class="uri">https://grothendieck.umontpellier.fr/14.pdf</a>.</li><li id="bib-Hartshorne">R. Hartshorne, <em>Algebraic geometry</em>,
+Grad. Texts in Math. 52, Springer, 1977.
+<a href="https://doi.org/10.1007/978-1-4757-3849-0" class="uri">https://doi.org/10.1007/978-1-4757-3849-0</a>.</li><li id="bib-Illusie">L. Illusie, Frobenius and Hodge degeneration, in
+<em>Introduction to Hodge theory</em>, SMF/AMS Texts and Monographs
+8 (2002), 99–149.
+<a href="https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/hodge-ams.pdf" class="uri">https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/hodge-ams.pdf</a>.</li><li id="bib-Jouanolou">J.-P. Jouanolou, Riemann–Roch sans
+dénominateurs, <em>Invent. Math.</em> 11 (1970), 15–26.
+<a href="https://doi.org/10.1007/BF01389802" class="uri">https://doi.org/10.1007/BF01389802</a>.</li><li id="bib-Katz">N. M. Katz, Nilpotent connections and the monodromy
+theorem: applications of a result of Turrittin, <em>Publ. Math. IHES</em>
+39 (1970), 175–232. <a href="https://doi.org/10.1007/BF02684688" class="uri">https://doi.org/10.1007/BF02684688</a>.</li><li id="bib-KO">N. M. Katz and T. Oda, On the differentiation of de Rham
+cohomology classes with respect to parameters, <em>J. Math. Kyoto
+Univ.</em> 8 (1968), 199–213.
+<a href="https://doi.org/10.1215/kjm/1250524135" class="uri">https://doi.org/10.1215/kjm/1250524135</a>.</li><li id="bib-KST">M. Kerz, F. Strunk and G. Tamme, Algebraic <span class="math inline">\(K\)</span>-theory
+and descent for blow-ups, <em>Invent. Math.</em> 211 (2018),
+523–577. <a href="https://arxiv.org/abs/1611.08466" class="uri">https://arxiv.org/abs/1611.08466</a>.</li><li id="bib-Kurano">K. Kurano, A remark on the Riemann–Roch formula
+on affine schemes associated with Noetherian local rings,
+<em>Tohoku Math. J.</em> 48 (1996), 121–138.
+<a href="https://doi.org/10.2748/tmj/1178225414" class="uri">https://doi.org/10.2748/tmj/1178225414</a>.</li><li id="bib-KS">K. Kurano and A. K. Singh, Todd classes of affine cones
+of Grassmannians, <em>Int. Math. Res. Not.</em> (2002), 1841–1855.
+<a href="https://doi.org/10.1155/S1073792802204067" class="uri">https://doi.org/10.1155/S1073792802204067</a>.</li><li id="bib-Loday">J.-L. Loday, <em>Cyclic homology</em>, 2nd ed.,
+Grundlehren 301, Springer, 1998.
+<a href="https://doi.org/10.1007/978-3-662-11389-9" class="uri">https://doi.org/10.1007/978-3-662-11389-9</a>.</li><li id="bib-Matsumura">H. Matsumura, <em>Commutative ring theory</em>,
+Cambridge Stud. Adv. Math. 8, Cambridge University Press, 1986.
+<a href="https://doi.org/10.1017/CBO9781139171762" class="uri">https://doi.org/10.1017/CBO9781139171762</a>.</li><li id="bib-Stacks">The Stacks Project Authors, <em>The Stacks Project</em>,
+Chow homology and Chern classes. <a href="https://stacks.math.columbia.edu/tag/0FEY" class="uri">https://stacks.math.columbia.edu/tag/0FEY</a>.</li><li id="bib-Stanley">R. P. Stanley, Weyl groups, the hard Lefschetz theorem,
+and the Sperner property, <em>SIAM J. Algebraic Discrete Methods</em>
+1 (1980), 168–184. <a href="https://doi.org/10.1137/0601021" class="uri">https://doi.org/10.1137/0601021</a>.</li><li id="bib-TT">R. W. Thomason and T. Trobaugh, Higher algebraic <span class="math inline">\(K\)</span>-theory
+of schemes and of derived categories, in <em>The Grothendieck
+Festschrift</em>, vol. III, 1990, 247–435.
+<a href="https://doi.org/10.1007/978-0-8176-4576-2_10" class="uri">https://doi.org/10.1007/978-0-8176-4576-2_10</a>.</li><li id="bib-Weibel">C. A. Weibel, Mayer–Vietoris sequences and mod <span class="math inline">\(p\)</span>
+<span class="math inline">\(K\)</span>-theory, <em>Lecture Notes in Math.</em> 966 (1982),
+390–407. <a href="https://doi.org/10.1007/BFb0062185" class="uri">https://doi.org/10.1007/BFb0062185</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

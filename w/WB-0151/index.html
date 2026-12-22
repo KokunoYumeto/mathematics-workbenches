@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A lower bound for the Weil form on the conditioned space of Andrews, Connes and La Gatta | Mathematics workbenches</title><meta name="description" content="We prove hypothesis (H2 \(&#x27;\) ) of Andrews, Connes and La Gatta, the estimate for the negative spectrum of a pair of semilocal cutoff projections under which they obtained a positive lower bound for the Weil form on a space of finite codimension. The spectral density of the negative eigenvalues of m"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"R": "\\mathbb R", "C": "\\mathbb C", "Tr": "\\operatorname{Tr}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0151</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">A lower bound for the Weil form on the conditioned space of Andrews, Connes and La Gatta</h1><p class="meta">WB-0151 · <a href="https://hexagonmath.org/2612.00483">hexagon:2612.00483</a> · <a href="https://github.com/KokunoYumeto/zeta-and-l-functions-workbench/tree/main/work/WB-0151/v1">source, checks and records</a> · 5 December 2026</p><p class="meta">Field: <a href="../../index.html#zeta-and-l-functions-workbench">Zeta and L-functions</a></p><p class="meta">Cites, among these works: <a href="../WB-0123/index.html">Connes's cutoff trace formula over the rationals</a> <span class="wd">(withdrawn)</span>; <a href="../WB-0131/index.html">The defect of Connes's cutoff converges to the harmonic measure of the zeros on its maximal theta domain</a></p></div>
+<p class="ai">AI-produced. The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus 5.5 (Anthropic) at effort max; see the closing note for
+who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it,
+they are dedicated to the public domain under CC0 1.0.</p>
+<div class="abstract" data-pagefind-body><p>We prove hypothesis (H2<span class="math inline">\('\)</span>) of Andrews, Connes and La Gatta, the estimate for the negative spectrum of a pair of semilocal cutoff projections under which they obtained a positive lower bound for the Weil form on a space of finite codimension. The spectral density of the negative eigenvalues of modulus at most <span class="math inline">\(d\)</span> is at most <span class="math inline">\(Cd(1+\log(1/d))\)</span> at every Mellin frequency, with <span class="math inline">\(C\)</span> depending on the places and the cutoff scale. Their positivity theorem therefore holds without the hypothesis, with any prescribed margin below twice the logarithm of the auxiliary cutoff scale and a bound for the number of principal directions required. No hypothesis on zeta zeros is used. GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced the text and proofs on 2–4 December 2026; separate instances of the same model checked the conditioned-space estimates, and Claude Opus 5.5 (Anthropic), effort max, checked the main proofs before posting; Claude Fable 5.2 (Anthropic), effort max, rewrote the abstract, the opening and the closing note on 5 December 2026; no human has checked this work.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> The negative spectral tail</a></li><li><a href="#s-2"><span class="n">2</span> Proof overview</a></li><li><a href="#s-3"><span class="n">3</span> Local regularity of the Hardy projection difference</a></li><li><a href="#s-4"><span class="n">4</span> An unweighted estimate for the arithmetic symbol</a></li><li><a href="#s-5"><span class="n">5</span> Which prolate subspace occurs at finite cutoff?</a></li><li><a href="#s-6"><span class="n">6</span> Results not yet established</a></li><li><a href="#s-note-on-method">Note on method</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0151.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 9 checks: 4 independent re-proof, 4 targeted proof check, 1 refuted, with the refined statement&#x27;s id</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [the paper as a whole [thm-acl-nearzero; earlier records of a run of ours, unpublished]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [the paper as a whole [prop-acl-root; earlier records of a run of ours, unpublished]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [the paper as a whole [thm-acl-nearzero; earlier records of a run of ours, unpublished]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [the paper as a whole [all through prop-acl-root, except thm-acl-nearzero; earlier records of a run of ours, unpublished]] Outcome: passed after priority revision. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, refuted, with the refined statement&#x27;s id; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [the paper as a whole [ACL source Lemma 8.6]] Outcome: refuted for m&gt;=2 at scale one. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [the paper as a whole [thm-acl-nearzero; earlier records of a run of ours, unpublished]] Outcome: After theorem statement and trial prerequisites; alternative polynomial argument. Record: the run&#x27;s records/SER_CONNES_continuation_events.tsv.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [the paper as a whole [thm-acl-nearzero; earlier records of a run of ours, unpublished]] Outcome: PARTIAL: precise unresolved antecedent retained. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_XI_fresh_attempt.md.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [the paper as a whole [prop-acl-root; earlier records of a run of ours, unpublished]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_XI_fresh_attempt.md.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [the paper as a whole: its statements against the source it answers] Read on 5 December 2026 against Andrews, Connes and La Gatta, arXiv:2611.13129v1 (its TeX): their hypothesis (H2&#x27;), their remark reducing it to a uniform density bound, Theorem 8.14 and Lemma 8.13 are as this paper uses them, and their lemma asserts kappa_n(t) = O(n^{-1/2}) for the semilocal pair. The proofs of Sections 3 to 5 were followed; the uniform bound for the incomplete integral F_s was checked only through its stated steps. Theorem 2.3 of bramble_trace&#x27;s rStation paper (v2, 16 Oct 2026), on which the remark on that lemma rests, was read at the source with its proof. The run&#x27;s results on Mellin zeros of Weil eigenfunctions rest on its unposted companion study and are not part of this deposit.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> The negative spectral tail</h2>
+<p>Andrews, Connes and La Gatta prove a positive lower bound for the Weil
+quadratic form on a subspace of finite codimension
+[<a href="#bib-ACL">1</a>, Theorem 8.14]. Their theorem concerns functions supported in
+a fixed interval on the multiplicative group of positive reals, and it is
+conditional: it assumes hypothesis (H2<span class="math inline">\('\)</span>) of [<a href="#bib-ACL">1</a>, §8.3], an
+estimate with error <span class="math inline">\(\varepsilon_t(n_0)\)</span> for the negative spectrum of a
+pair of semilocal cutoff projections, which they leave open for the semilocal
+pair [<a href="#bib-ACL">1</a>, §8.3, the paragraph after (H2<span class="math inline">\('\)</span>)]. The estimate requires control of
+arbitrarily high Mellin frequencies, even on a fixed window, and their
+estimates in §8.3 and the discussion following them distinguish
+localized smoothing from an estimate uniform over the form domain.
+Here we prove the hypothesis, by bounding the spectral density itself.
+Theorem <a class="ref" href="#WB-0151.001">1.1</a> is the bound that (H2<span class="math inline">\('\)</span>) asks for, so that
+the lower bound of their theorem holds without a hypothesis; it is
+stated for the arithmetic Weil form in Corollary <a class="ref" href="#WB-0151.002">1.2</a>.
+Theorem <a class="ref" href="#WB-0151.003">1.3</a> gives a stronger bound, without the
+logarithmic weight in the frequency, and with it a margin arbitrarily
+close to <span class="math inline">\(2\log\sigma\)</span>; Corollary <a class="ref" href="#WB-0151.004">1.4</a> bounds the
+number of principal directions on which one conditions. The constants
+depend on the finite set of places and on the cutoff scale. No hypothesis
+on the zeros of zeta is used.</p>
+<p>Write <span class="math inline">\(d^*u=du/u\)</span> and <span class="math inline">\(\widehat f(s)=\int_0^\infty f(u)u^{is}d^*u\)</span>.
+We use <span class="math inline">\(\mathcal H=L^2(\R,ds/(2\pi))\)</span> on the Mellin side.
+Let <span class="math inline">\(S\)</span> be a finite set of rational places containing <span class="math inline">\(\infty\)</span>.
+On the subspace invariant under the norm-one compact group, the
+semilocal Fourier transform is inversion composed with multiplication by a
+unimodular symbol <span class="math inline">\(u_S\)</span> [<a href="#bib-ACL">1</a>, §8.1]. Its archimedean factor is
+<span class="math inline">\(\Gamma_\R(1/2-is)/\Gamma_\R(1/2+is)\)</span>, where
+<span class="math inline">\(\Gamma_\R(z)=\pi^{-z/2}\Gamma(z/2)\)</span>. Each finite factor, in this positive-phase Mellin convention, is
+<span class="math inline">\((1-p^{-1/2-is})/(1-p^{-1/2+is})\)</span>. Denote multiplication by any function <span class="math inline">\(v\)</span> by <span class="math inline">\(M_v\)</span>.
+Let <span class="math inline">\(P_t\)</span> be the image on <span class="math inline">\(\mathcal H\)</span> of restriction to <span class="math inline">\(x\le\log t\)</span> in the variable
+<span class="math inline">\(x=\log u\)</span>, and define
+<span class="math display">\[\widehat P_t=M_{u_S}^*(1-P_{1/t})M_{u_S},\qquad A_t=1-P_t-\widehat P_t .\]</span>
+The negative eigenvalues of <span class="math inline">\(A_t\)</span> are <span class="math inline">\(-\kappa_n(t)\)</span>,
+where the positive numbers <span class="math inline">\(\kappa_n(t)\)</span> are the cosines of the principal
+angles of the two projections and tend to zero. We use the pair
+decomposition of [<a href="#bib-ACL">1</a>, §8.3]. The local estimate below only uses
+that the vectors with these eigenvalues are orthonormal. Take an
+orthonormal eigenbasis <span class="math inline">\(a_n\)</span> of the negative part, counting multiplicity.
+For <span class="math inline">\(0&lt;d\le1\)</span> put
+<span class="math display">\[N_t(d)=\sum_{0&lt;\kappa_n(t)\le d}\kappa_n(t)|a_n\rangle\langle a_n|,
+ \quad \rho_t(d;s)=\sum_{0&lt;\kappa_n(t)\le d}\kappa_n(t)|a_n(s)|^2.\]</span>
+The eigenvectors have continuous representatives, as the proof shows.</p>
+<article class="stmt theorem" id="WB-0151.001"><p class="sh"><a class="num" href="#WB-0151.001">Theorem 1.1</a>. <a class="tag" href="../../t/WB-0151.001/index.html" title="permanent address of this statement">WB-0151.001</a></p><div class="st it"><p>For every finite <span class="math inline">\(S\)</span>, <span class="math inline">\(t&gt;0\)</span> and <span class="math inline">\(0&lt;\beta&lt;1\)</span> there is a constant <span class="math inline">\(C=C(S,t,\beta)\)</span> such that
+<span class="anchor" id="eq-1"></span><span class="math display">\[\rho_t(d;s)\le C d^\beta\log(2+|s|)\qquad (0&lt;d\le1,\ s\in\R).\tag{1}\]</span>
+In particular, if <span class="math inline">\(\widehat f\)</span> is a bounded multiplier and
+<span class="math inline">\(\mathcal L(f)=(2\pi)^{-1}\int|\widehat f(s)|^2\log(2+|s|)\,ds&lt;\infty\)</span>, then
+<span class="anchor" id="eq-2"></span><span class="math display">\[\Tr\big(M_{\widehat f}N_t(d)M_{\widehat f}^*\big)\le C d^\beta\mathcal L(f).\tag{2}\]</span>
+For every logarithmically square-integrable multiplier the same bound holds for the positive form obtained by monotone summation over the eigenvectors.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0151.008">Lemma 3.2</a>. <b>Used by:</b> <a href="#WB-0151.002">Corollary 1.2</a>, <a href="#WB-0151.003">Theorem 1.3</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.1 [thm-acl-tail]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.1 [thm-acl-tail]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_XI_fresh_attempt.md.</li><li><b>2026-12-04</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.1 [thm-acl-tail]] Outcome: Independent current whole-paper expert review and exact-version source comparison; all current targets supported at their stated scopes on the frozen pre-editorial source. Root actually read all reports and receipt; subsequent editorial delta acceptance remains pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_whole_expert_report.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.1 [thm-acl-tail]] Outcome: All principal statements now in Section1 with definitions, exact cited version repairs, purpose openings and version note. Root authored and read the complete delta; independent delta acceptance still pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_editorial43_repair.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem 1.1] Followed on 5 December 2026: the derivative bounds of the symbol (digamma expansion), Lemma 3.1 (rows of the Hardy-kernel difference), Lemma 3.2 (evaluation on a spectral band with a vanishing-moment mollifier; the choice r = b^{2/(2m+1)}/D), and the dyadic sum over bands; no fault found.</li></ul></details></article>
+<p>Thus the error <span class="math inline">\(\varepsilon_t(n_0)\)</span> of hypothesis (H2<span class="math inline">\('\)</span>) in
+[<a href="#bib-ACL">1</a>, §8.3] may be taken to be <span class="math inline">\(C\kappa_{n_0+1}(t)^\beta\)</span>, independently
+of the support of <span class="math inline">\(f\)</span> for fixed <span class="math inline">\(S,t\)</span>. The field of rational numbers and
+the local factors enter through regularity estimates on <span class="math inline">\(u_S\)</span>.
+Theorem <a class="ref" href="#WB-0151.003">1.3</a> gives the stronger unweighted bound
+<span class="math inline">\(B(S,t)d(1+\log(1/d))\)</span> and the Weil margin arbitrarily close to <span class="math inline">\(2\log\sigma\)</span>. Corollary <a class="ref" href="#WB-0151.004">1.4</a> gives the count and an index bound.</p>
+<p>Here is the consequence for the arithmetic form <span class="math inline">\(QW_\lambda\)</span>,
+the Weil quadratic form localized to <span class="math inline">\([\lambda^{-1},\lambda]\)</span> with Haar
+measure <span class="math inline">\(d^*u\)</span> as in [<a href="#bib-ACL">1</a>, §2.1]. In the pair decomposition at
+scale <span class="math inline">\(t\)</span> let <span class="math inline">\(e_n^t,f_n^t\)</span> denote corresponding unit principal
+vectors of <span class="math inline">\(P_t,\widehat P_t\)</span>, with inner product <span class="math inline">\(\kappa_n(t)\)</span> and
+orthogonal to the other pairs. Index these pairs from zero in decreasing
+order of the cosines. Write <span class="math inline">\(\theta(g)=M_{\widehat g}\)</span> on <span class="math inline">\(\mathcal H\)</span>.</p>
+<article class="stmt corollary" id="WB-0151.002"><p class="sh"><a class="num" href="#WB-0151.002">Corollary 1.2</a>. <a class="tag" href="../../t/WB-0151.002/index.html" title="permanent address of this statement">WB-0151.002</a></p><div class="st it"><p>Fix <span class="math inline">\(\lambda&gt;1\)</span>, <span class="math inline">\(\sigma&gt;1\)</span> and take <span class="math inline">\(S\)</span> to contain <span class="math inline">\(\infty\)</span> and every
+prime <span class="math inline">\(p\le\lambda^2\)</span>. Choose <span class="math inline">\(0&lt;\beta&lt;1\)</span>, let <span class="math inline">\(C\)</span> be the constant
+in Theorem <a class="ref" href="#WB-0151.001">1.1</a> at scale <span class="math inline">\(\sigma\)</span>, and choose <span class="math inline">\(n_0\)</span> sufficiently
+large that <span class="math inline">\(\varepsilon=C\kappa_{n_0+1}(\sigma)^\beta\le
+\min(1,\log\sigma/(C_0\lambda))\)</span>, where <span class="math inline">\(C_0\)</span> is the constant in
+[<a href="#bib-ACL">1</a>, Lemma 8.13]. Put <span class="math inline">\(J=\{j:\kappa_j(\lambda\sigma)&gt;\kappa_{n_0}(\sigma)\}\)</span>.
+For every real smooth <span class="math inline">\(g\)</span> supported on <span class="math inline">\([\lambda^{-1},\lambda]\)</span>
+with <span class="math inline">\(\int g(u)u^{\pm1/2}d^*u=0\)</span>, impose
+<span class="math display">\[\langle \theta(g)e_i^\sigma,e_j^{\lambda\sigma}\rangle=
+ \langle \theta(g)f_i^\sigma,f_j^{\lambda\sigma}\rangle=0
+ \qquad (0\le i\le n_0,\ j\in J).\]</span>
+On this space,
+<span class="math inline">\(QW_\lambda(g,g)\ge (1+\varepsilon)^{-1}\log\sigma\,\|g\|^2
+\ge \tfrac12\log\sigma\,\|g\|^2\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0151.001">Theorem 1.1</a>. <b>Used by:</b> <a href="#WB-0151.003">Theorem 1.3</a>, <a href="#WB-0151.004">Corollary 1.4</a></p><details class="checks" data-pagefind-ignore><summary>5 checks: 1 independent re-proof, 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.2 [cor-acl-margin]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.2 [cor-acl-margin]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_XI_fresh_attempt.md.</li><li><b>2026-12-04</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.2 [cor-acl-margin]] Outcome: Independent current whole-paper expert review and exact-version source comparison; all current targets supported at their stated scopes on the frozen pre-editorial source. Root actually read all reports and receipt; subsequent editorial delta acceptance remains pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_whole_expert_report.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.2 [cor-acl-margin]] Outcome: All principal statements now in Section1 with definitions, exact cited version repairs, purpose openings and version note. Root authored and read the complete delta; independent delta acceptance still pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_editorial43_repair.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 1.2] Followed on 5 December 2026: Theorem 1.1 gives (H2&#x27;) with eps = C kappa_{n0+1}^beta, and Theorem 8.14 and Lemma 8.13 of Andrews-Connes-La Gatta, read in their text, give the margin; no fault found.</li></ul></details></article>
+<article class="stmt theorem" id="WB-0151.003"><p class="sh"><a class="num" href="#WB-0151.003">Theorem 1.3</a>. <a class="tag" href="../../t/WB-0151.003/index.html" title="permanent address of this statement">WB-0151.003</a></p><div class="st it"><p>For each finite <span class="math inline">\(S\)</span> and <span class="math inline">\(t&gt;0\)</span> there is <span class="math inline">\(B=B(S,t)\)</span> such that
+<span class="math display">\[\sup_{s\in\R}\rho_t(d;s)\le B d(1+\log(1/d)),\qquad 0&lt;d\le1 .\]</span>
+The corresponding localized trace is at most
+<span class="math inline">\(B d(1+\log(1/d))\|f\|^2_{L^2(d^*u)}\)</span>.
+In Corollary <a class="ref" href="#WB-0151.002">1.2</a>, on the very same space for a given <span class="math inline">\(n_0\)</span>,
+the lower bound may be replaced by
+<span class="math display">\[QW_\lambda(g,g)\ \ge [2\log\sigma-B(S,\sigma)d(1+\log(1/d))]\,\|g\|^2,
+ \qquad d=\kappa_{n_0+1}(\sigma).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0151.001">Theorem 1.1</a>, <a href="#WB-0151.002">Corollary 1.2</a>. <b>Used by:</b> <a href="#WB-0151.004">Corollary 1.4</a></p><details class="checks" data-pagefind-ignore><summary>9 checks: 3 independent re-proof, 1 computation or formal certificate, 4 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.3 [thm-acl-unweighted]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.3 [thm-acl-unweighted]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.3 [thm-acl-unweighted]] Outcome: passed finite checks. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.3 [thm-acl-unweighted]] Outcome: Strong density proof obtained from definitions; incorporated in final text. Record: the run&#x27;s records/SER_CONNES_continuation_events.tsv.</li><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.3 [thm-acl-unweighted]] Outcome: After-proof reviewer distinct from authors of the two estimates. Record: the run&#x27;s records/SER_CONNES_continuation_events.tsv.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.3 [thm-acl-unweighted]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_XI_fresh_attempt.md.</li><li><b>2026-12-04</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.3 [thm-acl-unweighted]] Outcome: Independent current whole-paper expert review and exact-version source comparison; all current targets supported at their stated scopes on the frozen pre-editorial source. Root actually read all reports and receipt; subsequent editorial delta acceptance remains pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_whole_expert_report.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Theorem 1.3 [thm-acl-unweighted]] Outcome: All principal statements now in Section1 with definitions, exact cited version repairs, purpose openings and version note. Root authored and read the complete delta; independent delta acceptance still pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_editorial43_repair.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Theorem 1.3] Followed on 5 December 2026: the compression T and its two-projection eigenvectors, the incomplete integral bound, Bessel&#x27;s inequality on [-R, a] and the truncated plane wave on [-M, -R] with R of order log(1/eta), and the band sum; no fault found.</li></ul></details></article>
+<p>For <span class="math inline">\(q&gt;2\)</span>, define the translation coefficients by the positive-phase expansion
+<span class="math display">\[\prod_{p\in S\setminus\{\infty\}}
+ \frac{1-p^{-1/2-is}}{1-p^{-1/2+is}}
+ =\sum_h c_h e^{ish},\qquad
+ K_{S,q}=\sum_h|c_h|e^{|h|/q}.\]</span>
+The sum converges absolutely with this weight, as the geometric
+expansion in the proof of Theorem <a class="ref" href="#WB-0151.003">1.3</a> shows.</p>
+<article class="stmt corollary" id="WB-0151.004"><p class="sh"><a class="num" href="#WB-0151.004">Corollary 1.4</a>. <a class="tag" href="../../t/WB-0151.004/index.html" title="permanent address of this statement">WB-0151.004</a></p><div class="st it"><p>For every Schatten exponent <span class="math inline">\(q&gt;2\)</span>, use <span class="math inline">\(K_{S,q}\)</span> defined above. For <span class="math inline">\(0&lt;d&lt;1\)</span>,
+<span class="math display">\[\#\{n:\kappa_n(t)&gt;d\}\le 4t^2K_{S,q}^{q}d^{-q}.\]</span>
+Consequently the omitted trace after <span class="math inline">\(n\)</span> pairs is at most
+<span class="math inline">\(O_{S,t,q}(n^{-1/q}\log(2+n))\|g\|^2\)</span> for <span class="math inline">\(n\ge1\)</span>.
+If one conditions on the two pole functionals and every pair of
+principal directions at scales <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(\lambda\sigma\)</span> for which
+both angle cosines exceed <span class="math inline">\(d\)</span>, then the margin is at least
+<span class="math inline">\(2\log\sigma-B(S,\sigma)d(1+\log(1/d))\)</span>. The complex codimension is at
+most <span class="math inline">\(2+32\lambda^2\sigma^4 K_{S,q}^{2q}d^{-2q}\)</span>. The same bound holds
+for real functions with real principal vectors.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0151.003">Theorem 1.3</a>, <a href="#WB-0151.002">Corollary 1.2</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 1 computation or formal certificate, 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.4 [cor-acl-dimension]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.4 [cor-acl-dimension]] Outcome: passed finite checks. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.4 [cor-acl-dimension]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_XI_fresh_attempt.md.</li><li><b>2026-12-04</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.4 [cor-acl-dimension]] Outcome: Independent current whole-paper expert review and exact-version source comparison; all current targets supported at their stated scopes on the frozen pre-editorial source. Root actually read all reports and receipt; subsequent editorial delta acceptance remains pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_whole_expert_report.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Corollary 1.4 [cor-acl-dimension]] Outcome: All principal statements now in Section1 with definitions, exact cited version repairs, purpose openings and version note. Root authored and read the complete delta; independent delta acceptance still pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_editorial43_repair.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Corollary 1.4] Followed on 5 December 2026 (Schatten bounds of the translated compressions, counting); no fault found.</li></ul></details></article>
+<p>We also identify the finite-window subspaces exactly. The source
+constraints and the full-image Gram matrix in these statements are
+part of their hypotheses.
+Let <span class="math inline">\(\lambda&gt;1\)</span>. Let <span class="math inline">\(h_n\)</span> be the even time-supported prolate functions
+on <span class="math inline">\([-\lambda,\lambda]\)</span>, indexed by even full indices. The truncated
+Fourier transform, with additive phase <span class="math inline">\(e^{-2\pi i x y}\)</span>, sends <span class="math inline">\(h_n\)</span>
+to <span class="math inline">\(\chi_n h_n\)</span> on this interval. The nonzero real eigenvalues <span class="math inline">\(\chi_n\)</span>
+have alternating sign for successive even indices and strictly decreasing
+moduli [<a href="#bib-ACL">1</a>, Theorem 2.1 and §2.3]. Inside the interval each <span class="math inline">\(h_n\)</span>
+extends as an entire function, since it is <span class="math inline">\(1/\chi_n\)</span> times the Fourier
+transform of a compactly supported function. Its central value is nonzero:
+an even solution of the regular prolate differential equation at the
+origin has first derivative zero there, and zero initial value would make
+it identically zero. In particular
+<span class="math display">\[I_n:=\int_{-\lambda}^{\lambda}h_n(x)\,dx=\chi_n h_n(0)\ne0 .\]</span>
+For any finite selection <span class="math inline">\(V\)</span> of these modes let <span class="math inline">\(X=V\cap\ker I\cap\ker\mathrm{ev}_0\)</span>.
+Let <span class="math inline">\(Y\)</span> instead impose the vanishing of <span class="math inline">\(I\)</span> separately in
+<span class="math inline">\(V_+\)</span> and <span class="math inline">\(V_-\)</span>, the spans of the <span class="math inline">\(n\equiv0,2\pmod4\)</span> classes, respectively.
+The raw vectors in [<a href="#bib-ACL">1</a>, §5.1] span <span class="math inline">\(Y\)</span> when all their generators in
+the matched selection are used. More explicitly, in each nonempty class
+one chooses an anchor <span class="math inline">\(j\)</span> and the generators <span class="math inline">\(I_j h_n-I_n h_j\)</span> for <span class="math inline">\(n\ne j\)</span>.
+Each is in the kernel of the integral on that class, and their successive
+nonzero <span class="math inline">\(h_n\)</span> coefficients prove linear independence and spanning.</p>
+<article class="stmt proposition" id="WB-0151.005"><p class="sh"><a class="num" href="#WB-0151.005">Proposition 1.5</a>. <a class="tag" href="../../t/WB-0151.005/index.html" title="permanent address of this statement">WB-0151.005</a></p><div class="st it"><p>If both classes occur and one has at least two modes, then
+<span class="math inline">\(\dim X=\dim Y=\dim V-2\)</span> and <span class="math inline">\(\dim(X\cap Y)=\dim V-3\)</span>.
+Writing <span class="math inline">\(E\psi(u)=\sqrt u\sum_{n\ge1}\psi(nu)\)</span> and <span class="math inline">\(R\)</span> for restriction
+to <span class="math inline">\([1/\lambda,\lambda]\)</span>, <span class="math inline">\(RE\)</span> is injective on <span class="math inline">\(V\)</span>. Thus the same
+intersection dimensions hold for <span class="math inline">\(REX\)</span> and <span class="math inline">\(REY\)</span>. If <span class="math inline">\(\lambda^2&gt;2\)</span>, the
+intersection of <span class="math inline">\(REV\)</span> with any finite Galerkin log-Fourier space
+<span class="math inline">\(\operatorname{span}\{e^{i\pi j\log u/\log\lambda}: |j|\le N\}\)</span> is zero.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0151.006">Proposition 1.6</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 1 computation or formal certificate, 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.5 [prop-acl-raw]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.5 [prop-acl-raw]] Outcome: passed finite checks. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.5 [prop-acl-raw]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_XI_fresh_attempt.md.</li><li><b>2026-12-04</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.5 [prop-acl-raw]] Outcome: Independent current whole-paper expert review and exact-version source comparison; all current targets supported at their stated scopes on the frozen pre-editorial source. Root actually read all reports and receipt; subsequent editorial delta acceptance remains pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_whole_expert_report.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.5 [prop-acl-raw]] Outcome: All principal statements now in Section1 with definitions, exact cited version repairs, purpose openings and version note. Root authored and read the complete delta; independent delta acceptance still pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_editorial43_repair.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 1.5] Followed on 5 December 2026 (rank of the three functionals, analytic continuation across u = lambda/2); no fault found.</li></ul></details></article>
+<article class="stmt proposition" id="WB-0151.006"><p class="sh"><a class="num" href="#WB-0151.006">Proposition 1.6</a>. <a class="tag" href="../../t/WB-0151.006/index.html" title="permanent address of this statement">WB-0151.006</a></p><div class="st it"><p>Take the principal raw source <span class="math inline">\(X\)</span> and let <span class="math inline">\(Q\)</span> be the orthogonal projection
+on <span class="math inline">\(EX\)</span> in <span class="math inline">\(L^2((0,\infty),d^*u)\)</span>, as in [<a href="#bib-Rat">4</a>, §§4–5].
+Identify <span class="math inline">\(R^*\)</span> with extension by zero, and let <span class="math inline">\(D=I-RQR^*\)</span> on the window.
+Put <span class="math inline">\(B=RE|_X\)</span>, <span class="math inline">\(C=(1-R^*R)E|_X\)</span>, and <span class="math inline">\(G=B^*B+C^*C\)</span>.
+Then <span class="math inline">\(D=I-BG^{-1}B^*\)</span>, its unit eigenspace is <span class="math inline">\((BX)^\perp\)</span>, and
+all its eigenvalues on <span class="math inline">\(BX\)</span> lie strictly between zero and one.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0151.005">Proposition 1.5</a></p><details class="checks" data-pagefind-ignore><summary>6 checks: 1 independent re-proof, 1 computation or formal certificate, 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.6 [prop-acl-graph]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-02</b>, computation or formal certificate; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.6 [prop-acl-graph]] Outcome: passed finite checks. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-04</b>, independent re-proof; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.6 [prop-acl-graph]] Outcome: COMPLETE at explicit classical interfaces. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_XI_fresh_attempt.md.</li><li><b>2026-12-04</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.6 [prop-acl-graph]] Outcome: Independent current whole-paper expert review and exact-version source comparison; all current targets supported at their stated scopes on the frozen pre-editorial source. Root actually read all reports and receipt; subsequent editorial delta acceptance remains pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_whole_expert_report.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Proposition 1.6 [prop-acl-graph]] Outcome: All principal statements now in Section1 with definitions, exact cited version repairs, purpose openings and version note. Root authored and read the complete delta; independent delta acceptance still pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_editorial43_repair.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Proposition 1.6] Followed on 5 December 2026 (the projection formula and G &gt; B*B); no fault found.</li></ul></details></article>
+<h2 id="s-2"><span class="n">2</span> Proof overview</h2>
+<p>We outline the two tail estimates before giving their proofs.</p>
+<p>At frequency <span class="math inline">\(s\)</span> the archimedean phase varies at speed of order
+<span class="math inline">\(\log(2+|s|)\)</span>. Consequently each row of the integral kernel of the difference
+of Hardy projections has controlled derivatives on an interval of the
+reciprocal length. For a unit vector in a spectral band
+<span class="math inline">\(b/2&lt;|A_t|\le b\)</span>, applying the inverse of <span class="math inline">\(A_t\)</span> on that band costs at most
+<span class="math inline">\(2/b\)</span>. Averaging the resulting function on a shorter interval lets us trade
+that loss for a fractional power of <span class="math inline">\(b\)</span>. The estimate concerns the evaluation
+functional on the whole band. Squaring it therefore bounds the sum of the
+squares of every eigenvector there, regardless of multiplicity. Summing
+the bands with the extra factor <span class="math inline">\(b\)</span> proves the theorem.
+For the arithmetic symbol a second argument improves the bound to
+<span class="math inline">\(O(d(1+\log(1/d)))\)</span> uniformly in frequency. It truncates each half-line plane wave before applying the real-place cosine transform. The discarded part has exponentially small norm after a second cutoff, including all the shifts from a fixed finite set of primes. Bessel’s inequality on the interval that remains yields the logarithm in <span class="math inline">\(d\)</span>. Section 4 proves the unweighted estimate.</p>
+<h2 id="s-3"><span class="n">3</span> Local regularity of the Hardy projection difference</h2>
+<p>We prove the local kernel estimates and the band-evaluation bound that yield Theorem <a class="ref" href="#WB-0151.001">1.1</a>.</p>
+<p>Write <span class="math inline">\(D(s)=1+\log(2+|s|)\)</span>, <span class="math inline">\(P=P_1\)</span>, <span class="math inline">\(a(s)=t^{is}\)</span> and <span class="math inline">\(v=a^2u_S\)</span>.
+The identity <span class="math inline">\(P_t=M_a P M_a^*\)</span> gives
+<span class="math inline">\(M_a^* A_t M_a=M_v^*P M_v-P=:A\)</span>.
+This change of representation preserves all the absolute values in
+<a class="ref" href="#eq-1">(1)</a>. For every nonnegative integer <span class="math inline">\(j\)</span> we have
+<span class="anchor" id="eq-3"></span><span class="math display">\[|v^{(j)}(s)|\le C_{S,t,j}D(s)^j .\tag{3}\]</span>
+Indeed each finite factor and each of its derivatives is bounded because
+the denominator has absolute value at least <span class="math inline">\(1-p^{-1/2}\)</span>. The logarithmic
+derivative of the archimedean ratio is a constant plus a linear combination
+of digammas at <span class="math inline">\(1/4\pm is/2\)</span>. It is <span class="math inline">\(O(D(s))\)</span> by the uniform sectorial expansion
+[<a href="#bib-DLMF">3</a>, §5.11(i), (5.11.2)]. On a disk of fixed sufficiently small radius about these
+arguments, for <span class="math inline">\(|s|\)</span> large, the same estimate holds. Cauchy’s estimate
+makes every fixed derivative of this logarithmic derivative <span class="math inline">\(O_j(D(s))\)</span> as well.
+The bounded part of the line follows by smoothness. Repeated differentiation of the
+ratio, which has modulus one on the real line, now gives <a class="ref" href="#eq-3">(3)</a>.
+Multiplying by <span class="math inline">\(a^2\)</span> only adds a constant to the logarithmic derivative.</p>
+<article class="stmt lemma" id="WB-0151.007"><p class="sh"><a class="num" href="#WB-0151.007">Lemma 3.1</a>. <a class="tag" href="../../t/WB-0151.007/index.html" title="permanent address of this statement">WB-0151.007</a></p><div class="st it"><p>If <span class="math inline">\(v\)</span> is smooth and unimodular and satisfies <a class="ref" href="#eq-3">(3)</a>, then
+<span class="math inline">\(A\)</span> sends <span class="math inline">\(\mathcal H\)</span> into <span class="math inline">\(C^\infty(\R)\)</span> locally and
+<span class="math display">\[|(Ah)^{(j)}(s)|\le C_jD(s)^{j+1/2}\|h\|\qquad (h\in\mathcal H).\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0151.008">Lemma 3.2</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Lemma 3.1 [lem-acl-rows]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-04</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Lemma 3.1 [lem-acl-rows]] Outcome: Independent current whole-paper expert review and exact-version source comparison; all current targets supported at their stated scopes on the frozen pre-editorial source. Root actually read all reports and receipt; subsequent editorial delta acceptance remains pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_whole_expert_report.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Lemma 3.1 [lem-acl-rows]] Outcome: All principal statements now in Section1 with definitions, exact cited version repairs, purpose openings and version note. Root authored and read the complete delta; independent delta acceptance still pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_editorial43_repair.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 3.1] Followed on 5 December 2026: no fault found.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+The half-line Fourier projection has, away from the diagonal, kernel
+a constant times <span class="math inline">\((s-y)^{-1}\)</span> in the measure <span class="math inline">\(dy/(2\pi)\)</span>.
+For instance this follows by inserting <span class="math inline">\(e^{\epsilon x}\)</span> in the
+integral over <span class="math inline">\(x&lt;0\)</span> in its Fourier representation and letting
+<span class="math inline">\(\epsilon\downarrow0\)</span>. The half-identity terms cancel in the difference.
+Thus the kernel of <span class="math inline">\(A\)</span> is, up to a constant of modulus one,
+<span class="math display">\[K(s,y)=\overline{v(s)}\frac{v(y)-v(s)}{s-y}.\]</span>
+The same regularization proves this formula first on compactly
+supported smooth inputs. Set <span class="math inline">\(D=D(s)\)</span>. In <span class="math inline">\(|y-s|\le1/D\)</span> the divided
+difference is the negative of <span class="math inline">\(\int_0^1 v'(y+h(s-y))\,dh\)</span>; its <span class="math inline">\(j\)</span>th
+derivative in <span class="math inline">\(s\)</span> is bounded by <span class="math inline">\(C_jD^{j+1}\)</span> using <a class="ref" href="#eq-3">(3)</a>
+and <span class="math inline">\(D(y+h(s-y))\asymp D\)</span>. Derivatives of <span class="math inline">\(\bar v(s)\)</span> obey the same
+bounds, so the <span class="math inline">\(L^2(dy)\)</span> norm of <span class="math inline">\(\partial_s^j K\)</span> on this region is
+<span class="math inline">\(O_j(D^{j+1/2})\)</span>. For <span class="math inline">\(r=|s-y|&gt;1/D\)</span>, differentiation of
+<span class="math inline">\((\bar v(s)v(y)-1)/(s-y)\)</span> gives the bound
+<span class="math inline">\(C_j\sum_{l=0}^j D^l r^{-1-j+l}\)</span>. Each summand has squared integral
+<span class="math inline">\(O_j(D^{2j+1})\)</span>. This proves the row bound. On compact <span class="math inline">\(s\)</span>-intervals
+the rows and all their derivatives vary continuously in <span class="math inline">\(L^2(dy)\)</span>
+by dominated convergence, using smoothness near the diagonal and
+<span class="math inline">\(O_j((1+|y|)^{-1})\)</span> at infinity. Density and Cauchy–Schwarz give the claim.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0151.008"><p class="sh"><a class="num" href="#WB-0151.008">Lemma 3.2</a>. <a class="tag" href="../../t/WB-0151.008/index.html" title="permanent address of this statement">WB-0151.008</a></p><div class="st it"><p>Suppose <span class="math inline">\(E_b\)</span> is a spectral projection of <span class="math inline">\(A\)</span> supported on
+<span class="math inline">\(b/2&lt;|A|\le b\)</span>, <span class="math inline">\(0&lt;b\le1\)</span>. For each integer <span class="math inline">\(m\ge1\)</span> and <span class="math inline">\(g\in E_b\mathcal H\)</span>,
+<span class="math display">\[|g(s)|\le C_m\sqrt{D(s)}\,b^{-1/(2m+1)}\|g\|.\]</span></p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0151.007">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0151.001">Theorem 1.1</a></p><details class="checks" data-pagefind-ignore><summary>4 checks: 3 targeted proof check, 1 carried as background without fault found</summary><ul><li><b>2026-12-02</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Lemma 3.2 [lem-acl-evaluation]] Outcome: passed. Record: the run&#x27;s audits/acl_continuation/SER_CONNES_CHECK_EVENTS.tsv.</li><li><b>2026-12-04</b>, targeted proof check; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Lemma 3.2 [lem-acl-evaluation]] Outcome: Independent current whole-paper expert review and exact-version source comparison; all current targets supported at their stated scopes on the frozen pre-editorial source. Root actually read all reports and receipt; subsequent editorial delta acceptance remains pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_whole_expert_report.md.</li><li><b>2026-12-04</b>, carried as background without fault found; GPT-6 Astra (OpenAI), ChatGPT Pro mode: [Lemma 3.2 [lem-acl-evaluation]] Outcome: All principal statements now in Section1 with definitions, exact cited version repairs, purpose openings and version note. Root authored and read the complete delta; independent delta acceptance still pending. Record: the run&#x27;s records/continuation_34/SER_CONNES_X_editorial43_repair.json.</li><li><b>2026-12-05</b>, targeted proof check; Claude Opus 5.5 (Anthropic) at effort max, session 78d702d1 (fork 2), before posting: [Lemma 3.2] Followed on 5 December 2026: no fault found.</li></ul></details></article>
+<div class="proof">
+<p><em>Proof.</em>
+By spectral calculus <span class="math inline">\(g=Ah\)</span> with <span class="math inline">\(\|h\|\le2b^{-1}\|g\|\)</span>. Hence for
+<span class="math inline">\(|x-s|\le1\)</span>, Lemma <a class="ref" href="#WB-0151.007">3.1</a> gives
+<span class="math inline">\(|g^{(m)}(x)|\le C_m b^{-1}D(s)^{m+1/2}\|g\|\)</span>.
+Choose a real <span class="math inline">\(\phi\in C_c^\infty(-1,1)\)</span> of integral one with moments
+of orders <span class="math inline">\(1,\ldots,m-1\)</span> equal to zero. Such a function is obtained
+by multiplying any positive smooth bump by a polynomial of degree
+at most <span class="math inline">\(m-1\)</span>: the moment matrix is a positive definite Gram matrix.
+For <span class="math inline">\(0&lt;r\le1\)</span>, integrate Taylor’s formula about <span class="math inline">\(s\)</span> against
+<span class="math inline">\(r^{-1}\phi((x-s)/r)\)</span> and apply Cauchy–Schwarz to its mean. This gives
+<span class="math display">\[|g(s)|\le C_m\left(r^{-1/2}+r^m b^{-1}D(s)^{m+1/2}\right)\|g\|.\]</span>
+Take <span class="math inline">\(r=b^{2/(2m+1)}/D(s)\)</span>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0151.001">1.1</a>.</em>
+Apply Lemma <a class="ref" href="#WB-0151.008">3.2</a> to the negative spectral band
+<span class="math inline">\(b/2&lt;\kappa_n\le b\)</span>. The norm squared of evaluation on any finite
+subfamily is exactly <span class="math inline">\(\sum|a_n(s)|^2\)</span>, by orthonormality and the Riesz
+representation theorem in its span. Thus the band’s contribution to
+<span class="math inline">\(\rho_t(d;s)\)</span> is at most <span class="math inline">\(C_mD(s)b^{1-2/(2m+1)}\)</span>.
+Take <span class="math inline">\(b=d, d/2,d/4,\ldots\)</span>. This is a summable geometric series. For any
+prescribed <span class="math inline">\(\beta&lt;1\)</span> choose <span class="math inline">\(m\)</span> with <span class="math inline">\(1-2/(2m+1)\ge\beta\)</span>.
+As <span class="math inline">\(D(s)\asymp\log(2+|s|)\)</span> this proves <a class="ref" href="#eq-1">(1)</a>.
+For a finite family the localized positive operator has trace
+<span class="math inline">\(\sum\kappa_n\|\widehat f a_n\|^2\)</span>. Tonelli’s theorem and
+<a class="ref" href="#eq-1">(1)</a> bound the sum over all <span class="math inline">\(n\)</span> by the right side
+of <a class="ref" href="#eq-2">(2)</a>. The increasing sums of rank-one operators
+are Cauchy in trace norm because the scalar series converges. For a bounded
+multiplier the strong operator limit is the stated product. For a general
+multiplier of finite weighted square integral the same rank-one sums
+define the asserted positive trace-class form.</p>
+<p class="qed">□</p></div>
+<p>For the elementary symbol <span class="math inline">\(v(s)=e^{ics}\)</span> the two Hardy projections differ
+by a projection, with one of the signs, onto an interval of length <span class="math inline">\(|c|\)</span>
+in the dual variable. Its nonzero spectrum has modulus one, so the small
+tail is identically zero for <span class="math inline">\(d&lt;1\)</span>. Its unsigned evaluation density in
+our convention is <span class="math inline">\(|c|\)</span>. This example exhibits the first power of the phase speed
+in the full-band estimate. Another check of the derivative scale is the identity
+<span class="math inline">\(\int_\R |(e^{icy}-e^{ics})/(s-y)|^2dy/(2\pi)=|c|\)</span>,
+by Plancherel applied to an interval.</p>
+<div class="proof">
+<p><em>Proof of Corollary <a class="ref" href="#WB-0151.002">1.2</a>.</em>
+The omitted negative part is a subsum of <span class="math inline">\(N_\sigma(\kappa_{n_0+1}(\sigma))\)</span>,
+also when a repeated angle meets the cutoff. Theorem <a class="ref" href="#WB-0151.001">1.1</a> gives
+(H2<span class="math inline">\('\)</span>) for these tests, and <span class="math inline">\(\kappa_n(\sigma)\to0\)</span> permits the choice of
+<span class="math inline">\(n_0\)</span>. Theorem 8.14 of [<a href="#bib-ACL">1</a>] applies with precisely the two pole
+conditions and the displayed principal-vector conditions. In its pair expansion the retained blocks are nonnegative because
+<span class="math inline">\(2\kappa_j(\lambda\sigma)|\alpha\beta|\le
+\kappa_i(\sigma)(|\alpha|^2+|\beta|^2)\)</span> for <span class="math inline">\(j\notin J\)</span>. Its shifted trace
+identity gives <span class="math inline">\(QW_\lambda(g,g)\ge2\log\sigma\|g\|^2-\varepsilon\mathcal
+L(g)\)</span>. Its Lemma 8.13 bounds <span class="math inline">\(\mathcal L(g)\)</span> by <span class="math inline">\(QW_\lambda(g,g)+C_0\lambda\|g\|^2\)</span>, giving the assertion.</p>
+<p class="qed">□</p></div>
+<h2 id="s-4"><span class="n">4</span> An unweighted estimate for the arithmetic symbol</h2>
+<p>The exact Fourier kernel gives more than the derivative bounds of
+Lemma <a class="ref" href="#WB-0151.007">3.1</a>. In particular the estimate on test functions
+can use the ordinary Hilbert norm.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0151.003">1.3</a>.</em>
+Work in <span class="math inline">\(x=\log u\)</span> on <span class="math inline">\(L^2(\R,dx)\)</span>. Write <span class="math inline">\(a=\log t\)</span>, <span class="math inline">\(P_t=1_{x\le a}\)</span>,
+and <span class="math inline">\(W=I U=U^* I\)</span> for the semilocal Fourier involution, where <span class="math inline">\(I\)</span> reflects
+<span class="math inline">\(x\)</span> to <span class="math inline">\(-x\)</span> and <span class="math inline">\(U\)</span> is the unitary multiplier with Mellin symbol <span class="math inline">\(u_S\)</span>.
+Then <span class="math inline">\(Q=WP_tW=\widehat P_t\)</span>. The compression <span class="math inline">\(T=P_t WP_t\)</span> on <span class="math inline">\(P_tL^2\)</span> is
+self-adjoint. It is compact: at the real place its kernel is
+<span class="math display">\[k(x+y)=2e^{(x+y)/2}\cos(2\pi e^{x+y}),\quad x,y\le a,\]</span>
+which is Hilbert–Schmidt on any product of left half-lines with finite
+endpoints by the exponential bound. The product of the finite-place
+factors is an operator-norm convergent sum of translations. In detail
+its Laurent expansion consists of shifts <span class="math inline">\(h\)</span> with coefficients <span class="math inline">\(c_h\)</span>
+such that <span class="math inline">\(\sum_h|c_h|e^{c|h|}&lt;\infty\)</span> for every <span class="math inline">\(0&lt;c&lt;1/2\)</span>.
+This follows by expanding each denominator geometrically with ratio of
+modulus <span class="math inline">\(p^{-1/2}\)</span> and shift <span class="math inline">\(\log p\)</span>, multiplying by the two-term
+numerator, and convolving the finitely many weighted summable sequences.
+It holds also for the conjugate product. Thus <span class="math inline">\(T\)</span> is a norm limit of
+finite sums of compressed kernels <span class="math inline">\(k(x+y+h)\)</span>, each Hilbert–Schmidt.</p>
+<p>For a unit eigenvector <span class="math inline">\(h_j\)</span> of <span class="math inline">\(T\)</span> with eigenvalue <span class="math inline">\(\nu_j\ne0\)</span>, put
+<span class="math inline">\(\kappa_j=|\nu_j|\)</span> and <span class="math inline">\(e_j=\operatorname{sgn}\nu_j\)</span>. Then
+<span class="math display">\[a_j=\frac{h_j+e_j Wh_j}{\sqrt{2(1+\kappa_j)}}\]</span>
+is a unit eigenvector of <span class="math inline">\(P_t+Q\)</span> of eigenvalue <span class="math inline">\(1+\kappa_j\)</span>. This
+follows from <span class="math inline">\(P_t Wh_j=\nu_j h_j\)</span> and <span class="math inline">\(Qh_j=\nu_j Wh_j\)</span>.
+These vectors are orthonormal as <span class="math inline">\(h_j\)</span> ranges over an orthonormal
+eigenfamily, using <span class="math inline">\(\langle h_i,Wh_j\rangle=\nu_j\delta_{ij}\)</span>.
+They exhaust the eigenspaces above one. Indeed, for
+<span class="math inline">\((P_t+Q)v=(1+\kappa)v\)</span> one has <span class="math inline">\(QP_tv=\kappa Qv\)</span> and
+<span class="math inline">\(P_tQv=\kappa P_tv\)</span>, so <span class="math inline">\(T^2P_tv=\kappa^2P_tv\)</span> and
+<span class="math inline">\(Qv=\kappa^{-1}WT P_tv\)</span>. Expand <span class="math inline">\(P_tv\)</span> in the <span class="math inline">\(\pm\kappa\)</span> eigenspaces
+of <span class="math inline">\(T\)</span> and substitute in <span class="math inline">\(v=(P_tv+Qv)/(1+\kappa)\)</span>.
+The Mellin transform of <span class="math inline">\(Wh_j\)</span> has absolute value <span class="math inline">\(|\widehat h_j(-s)|\)</span>.
+It suffices to bound the sum of <span class="math inline">\(|\widehat h_j(s)|^2\)</span> uniformly on
+<span class="math inline">\(|\nu_j|\ge\eta\)</span>.</p>
+<p>We first estimate <span class="math inline">\(T\)</span> on a long left-hand piece of a plane wave.
+For <span class="math inline">\(M&gt;R&gt;1+|a|\)</span>, set <span class="math inline">\(p(x)=1_{[-M,-R]}(x)e^{-isx}\)</span>.
+For a single shifted real kernel, substitution <span class="math inline">\(z=e^{x+y+h}\)</span> expresses
+its action on <span class="math inline">\(p\)</span> at <span class="math inline">\(x\)</span> as a factor of modulus one times the difference of
+two incomplete integrals
+<span class="math display">\[F_s(Z)=2\int_0^Z \cos(2\pi z) z^{-1/2-is}\,dz\]</span>
+with upper endpoints <span class="math inline">\(e^{x+h-R}\)</span> and <span class="math inline">\(e^{x+h-M}\)</span>. Uniformly in <span class="math inline">\(s\)</span> and
+<span class="math inline">\(Z&gt;0\)</span> one has <span class="math inline">\(|F_s(Z)|\le C\min(\sqrt Z,1)\)</span>. The first bound is
+integration of the absolute value. For the uniform one separate the
+region below one and split the rest into dyadic intervals <span class="math inline">\([V,2V]\)</span>,
+including a possible last partial interval. The two phases are
+<span class="math inline">\(\pm2\pi z-s\log z\)</span>. When <span class="math inline">\(V\le |s|/32\)</span> the first derivative has constant
+sign, is monotone, and has absolute value <span class="math inline">\(\gg |s|/V\)</span>. The first derivative
+bound and partial integration against <span class="math inline">\(z^{-1/2}\)</span> give
+<span class="math inline">\(O(\sqrt V/|s|)\)</span>. When <span class="math inline">\(V\ge 2(1+|s|)\)</span> the same argument gives
+<span class="math inline">\(O(V^{-1/2})\)</span>. Both estimates sum geometrically. There are only boundedly
+many intermediate intervals. On these for <span class="math inline">\(|s|\ge1\)</span> the second derivative
+has fixed sign and absolute value <span class="math inline">\(\gg1/V\)</span>. Where the absolute first
+derivative is at most <span class="math inline">\(V^{-1/2}\)</span> the interval has length <span class="math inline">\(O(\sqrt V)\)</span>;
+on each of the two remaining pieces integration of the exponential by
+parts costs <span class="math inline">\(O(\sqrt V)\)</span> because the first derivative is monotone.
+The amplitude costs <span class="math inline">\(O(V^{-1/2})\)</span>. The bounded intermediate intervals
+for <span class="math inline">\(|s|&lt;1\)</span> require only the absolute integral. These estimates apply to
+all partial intervals.</p>
+<p>For <span class="math inline">\(0&lt;c&lt;1/2\)</span> we have <span class="math inline">\(\min(\sqrt Z,1)\le Z^c\)</span>. It follows that
+the absolute value of the shifted-kernel output is at most
+<span class="math inline">\(C e^{c(x+h-R)}\)</span>. Summing <span class="math inline">\(|c_h|e^{c|h|}\)</span> and integrating for
+<span class="math inline">\(x\le a\)</span> yields
+<span class="anchor" id="eq-4"></span><span class="math display">\[\|Tp\|_2\le C_{S,t,c} e^{-cR}\tag{4}\]</span>
+uniformly in <span class="math inline">\(s,M\)</span>. The translations converge in operator norm on each
+fixed vector <span class="math inline">\(p\)</span>, so their sum here represents the same operator <span class="math inline">\(T\)</span>.</p>
+<p>Now fix an orthonormal family of <span class="math inline">\(h_j\)</span> in <span class="math inline">\(|\nu_j|\ge\eta&gt;0\)</span>.
+Bessel’s inequality on <span class="math inline">\(1_{[-R,a]} e^{-isx}\)</span> bounds the Euclidean norm
+of their plane-wave pairings over that interval by <span class="math inline">\(\sqrt{a+R}\)</span>.
+On <span class="math inline">\([-M,-R]\)</span> their pairings are
+<span class="math inline">\(\nu_j^{-1}\langle h_j,Tp\rangle\)</span>, whose Euclidean norm is at most
+<span class="math inline">\(C\eta^{-1}e^{-cR}\)</span> by <a class="ref" href="#eq-4">(4)</a>.
+Letting <span class="math inline">\(M\to\infty\)</span> gives continuous Fourier representatives because
+the estimate with <span class="math inline">\(R\to\infty\)</span> gives uniform convergence for each <span class="math inline">\(h_j\)</span>;
+these agree with the <span class="math inline">\(L^2\)</span> Fourier transform by Plancherel. Choose
+<span class="math inline">\(R=2+|a|+c^{-1}\log(1/\eta)\)</span>. We obtain
+<span class="math display">\[\sum_{|\nu_j|\ge\eta}|\widehat h_j(s)|^2\le C_{S,t}(1+\log(1/\eta)).\]</span>
+This bound also holds for the displayed <span class="math inline">\(a_j\)</span>, by applying it at <span class="math inline">\(s\)</span> and <span class="math inline">\(-s\)</span>.
+In the band <span class="math inline">\(d2^{-l-1}&lt;\kappa_j\le d2^{-l}\)</span>, multiply the last
+estimate by <span class="math inline">\(d2^{-l}\)</span>, taking <span class="math inline">\(\eta=d2^{-l-1}\)</span>, and sum over <span class="math inline">\(l\ge0\)</span>.
+This proves the stronger density bound. Tonelli and Plancherel give the
+trace estimate as in Theorem <a class="ref" href="#WB-0151.001">1.1</a>. In the shifted pair expansion of [<a href="#bib-ACL">1</a>, Proposition 8.12, equations (68)–(70)], the two orthogonality conditions remove exactly the target coefficients with <span class="math inline">\(\kappa_j(\lambda\sigma)&gt;\kappa_{n_0}(\sigma)\)</span>. The retained source blocks and the Sonin contribution are therefore nonnegative, as in Corollary <a class="ref" href="#WB-0151.002">1.2</a>. One may subtract
+<span class="math inline">\(B d(1+\log(1/d))\|g\|^2\)</span> directly from <span class="math inline">\(2\log\sigma\|g\|^2\)</span>.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Proof of Corollary <a class="ref" href="#WB-0151.004">1.4</a>.</em>
+Each real-place translated compression <span class="math inline">\(T_h\)</span> has operator norm at most
+one, as a compression of a translated unitary. Direct integration of its
+kernel bound gives
+<span class="math inline">\(\|T_h\|_{\rm HS}^2\le4\iint_{x,y\le\log t}e^{x+y+h}\,dx\,dy=4t^2e^h\)</span>.
+Thus <span class="math inline">\(\|T_h\|_{\mathcal S_q}^q\le4t^2e^h\)</span>, by raising each singular
+value to the power <span class="math inline">\(q\ge2\)</span>. The triangle inequality in the Schatten norm
+and weighted summability give <span class="math inline">\(\|T\|_{\mathcal S_q}\le
+(4t^2)^{1/q}K_{S,q}\)</span>. Its singular values are the cosines, by the
+two-projection computation in Theorem <a class="ref" href="#WB-0151.003">1.3</a>. Counting
+the cosines above <span class="math inline">\(d\)</span> gives the first assertion. In decreasing order
+<span class="math inline">\(\kappa_n(t)\le C_{S,t,q}(1+n)^{-1/q}\)</span>; monotonicity of
+<span class="math inline">\(d(1+\log(1/d))\)</span> gives the second from Theorem <a class="ref" href="#WB-0151.003">1.3</a>.</p>
+<p>The retained source pairs have <span class="math inline">\(\kappa_i(\sigma)&gt;d\)</span>. An unconstrained target
+direction has <span class="math inline">\(\kappa_j(\lambda\sigma)\le d\)</span>, hence cannot give a negative
+block for a retained pair; the remaining pairs are controlled by <span class="math inline">\(N_\sigma(d)\)</span>.
+The proof of Corollary <a class="ref" href="#WB-0151.002">1.2</a> now gives the asserted bound
+using the unweighted tail. There are two coefficient conditions for each
+retained pair of indices, plus the two pole conditions. Multiply the two
+counting estimates to get the codimension. Reality of the kernels permits
+real bases for the principal vectors in the log coordinate.</p>
+<p class="qed">□</p></div>
+<p>At scale one, bramble_trace had already proved the Schatten bound for <span class="math inline">\(q&gt;2\)</span>
+by the same cosine expansion [<a href="#bib-Bramble">2</a>, Theorem 2.1]. Theorem 2.3 there
+shows that for <span class="math inline">\(m\ge1\)</span> finite primes the sum of the first <span class="math inline">\(n\)</span> squared
+singular values at that scale is asymptotic to a positive constant times
+<span class="math inline">\((\log n)^m\)</span>. To match conventions, reflection interchanges the two Mellin
+signs: in the negative-phase convention the finite factor before the
+cosine transform is <span class="math inline">\((1-p^{-1/2+is})/(1-p^{-1/2-is})\)</span> as in
+[<a href="#bib-Bramble">2</a>, §1]. For <span class="math inline">\(m\ge2\)</span> the asserted <span class="math inline">\(O(n^{-1/2})\)</span>
+bound in [<a href="#bib-ACL">1</a>, Lemma 8.6] would give a partial sum <span class="math inline">\(O(\log n)\)</span> and
+therefore fails already at scale one. The estimate of the negative
+spectral density uses neither this endpoint bound nor an asymptotic for
+individual angles. Theorem 3.1 of [<a href="#bib-Bramble">2</a>] estimates the smoothed
+Hilbert–Schmidt norm of one dilation block, using the incomplete Mellin
+integral with an <span class="math inline">\(H^1\)</span> error. Theorem <a class="ref" href="#WB-0151.003">1.3</a> bounds all
+the small-angle spectral contributions uniformly in Mellin frequency.</p>
+<h2 id="s-5"><span class="n">5</span> Which prolate subspace occurs at finite cutoff?</h2>
+<p>The lower bound in Corollary <a class="ref" href="#WB-0151.002">1.2</a> concerns the transported
+principal directions in [<a href="#bib-ACL">1</a>, §8]. The numerical conditioning in
+[<a href="#bib-ACL">1</a>, §5] uses a different subspace. Here are the exact relations
+with the whole-line orthogonal projection in the rational cutoff formula.</p>
+<div class="proof">
+<p><em>Proof of Proposition <a class="ref" href="#WB-0151.005">1.5</a>.</em>
+Write <span class="math inline">\(I_+,I_-\)</span> for the separate integrals extended by zero on the
+other class. In coefficient coordinates <span class="math inline">\(\mathrm{ev}_0\)</span> has entries
+<span class="math inline">\(I_n/\chi_n\)</span>. This row is independent of <span class="math inline">\(I_+,I_-\)</span>: within the class
+of size at least two the ratios <span class="math inline">\(1/\chi_n\)</span> differ. The two rows
+<span class="math inline">\(I_+,I_-\)</span> have disjoint nonempty support. Hence <span class="math inline">\(\mathrm{rank}(I_+,I_-,\mathrm{ev}_0)=3\)</span>,
+and <span class="math inline">\(I=I_++I_-\)</span> and <span class="math inline">\(\mathrm{ev}_0\)</span> are independent.
+On the open interval <span class="math inline">\(\max(\lambda/2,1/\lambda)&lt;u&lt;\lambda\)</span> one has
+<span class="math inline">\(E\psi(u)=\sqrt u\,\psi(u)\)</span>. An analytic function zero on this
+interval is identically zero in the raw interval, proving injectivity.</p>
+<p>For <span class="math inline">\(\psi\ne0\)</span> its analytic continuation from inside the raw interval
+has a zero of some finite order <span class="math inline">\(k\ge0\)</span> at <span class="math inline">\(\lambda\)</span>, with <span class="math inline">\(k=0\)</span>
+meaning a nonzero endpoint value. At <span class="math inline">\(u=\lambda/2\)</span> the term
+<span class="math inline">\(\sqrt u\,\psi(2u)\)</span> exits the theta sum. No other summand changes
+there. Thus the one-sided <span class="math inline">\(k\)</span>th derivatives differ. When <span class="math inline">\(\lambda^2&gt;2\)</span>
+this point is interior to the multiplicative window, whereas a log-Fourier
+polynomial is analytic there. Equality almost everywhere cannot remove
+different one-sided continuations.</p>
+<p class="qed">□</p></div>
+<p>Already <span class="math inline">\(I_0 h_4-I_4h_0\)</span> has nonzero central value
+<span class="math inline">\(I_0 I_4(\chi_4^{-1}-\chi_0^{-1})\)</span>. The numerical procedure of
+[<a href="#bib-ACL">1</a>, §5.1] further projects the restricted images onto inversion
+parity and onto the finite Galerkin space before Gram–Schmidt. These
+projections matter even with matching raw indices. At integral <span class="math inline">\(\lambda^2=K\)</span>
+the numerical counts in [<a href="#bib-ACL">1</a>, §5.3] also end at different indices from
+the rational selection <span class="math inline">\(n\le4K\)</span>. The pole functional in their conditioning
+acts on the target. The central raw evaluation in <span class="math inline">\(X\)</span> acts on the source.</p>
+<div class="proof">
+<p><em>Proof of Proposition <a class="ref" href="#WB-0151.006">1.6</a>.</em>
+The mean-zero condition suffices here for the global square integrability
+of each <span class="math inline">\(E\psi\)</span>. Indeed the Riemann sum <span class="math inline">\(u\sum_{n\ge1}\psi(nu)\)</span>
+differs from <span class="math inline">\(\int_0^\infty\psi\)</span> by at most <span class="math inline">\(u\)</span> times the total variation
+of the zero-extended, piecewise smooth function, by summing the errors
+over its mesh intervals. Thus <span class="math inline">\(E\psi(u)=O(\sqrt u)\)</span> at zero and vanishes
+above <span class="math inline">\(\lambda\)</span>. By Proposition <a class="ref" href="#WB-0151.005">1.5</a> <span class="math inline">\(B\)</span> is injective, and
+<span class="math inline">\(E|_X\)</span> has Gram matrix <span class="math inline">\(G&gt;0\)</span>. The formula follows from the orthogonal
+projection <span class="math inline">\(E|_X G^{-1}(E|_X)^*\)</span>. Since <span class="math inline">\(C\)</span> is also injective, <span class="math inline">\(G&gt;B^*B\)</span>:
+indeed there is a transition <span class="math inline">\(u=\lambda/n&lt;1/\lambda\)</span> in the exterior for
+each integer <span class="math inline">\(n&gt;\lambda^2\)</span>, and the same endpoint-derivative argument
+shows that <span class="math inline">\(E\psi\)</span> cannot vanish on both sides if <span class="math inline">\(\psi\ne0\)</span>. Thus
+<span class="math inline">\(0&lt;G^{-1/2}B^*B G^{-1/2}&lt;I\)</span> on the raw space. Its positive eigenvalues
+are exactly those of <span class="math inline">\(BG^{-1}B^*\)</span> on <span class="math inline">\(BX\)</span>; the latter vanishes on <span class="math inline">\((BX)^\perp\)</span>.</p>
+<p class="qed">□</p></div>
+<p>The locally frequency-tested defect converges to zero-ordinate packets
+and, when needed, endpoint terms in [<a href="#bib-Rat">4</a>, Theorem 8.4].
+Its absorption corollary concerns <span class="math inline">\(Q\)</span> on a windowed plane wave.
+Proposition <a class="ref" href="#WB-0151.006">1.6</a> identifies precisely which compression
+is measured. The generator in [<a href="#bib-NF">5</a>, Theorem 1.9] is compressed to the
+top eigenspace of a frequency-filtered, tapered defect; for fixed simple
+critical zeros the stated error is <span class="math inline">\(O_N((\log\lambda)^{-N})\)</span> for every
+<span class="math inline">\(N\)</span>. Neither statement supplies a Rayleigh quotient for <span class="math inline">\(QW_\lambda\)</span> on
+the Gram–Schmidt basis of [<a href="#bib-ACL">1</a>, §5.1].</p>
+<h2 id="s-6"><span class="n">6</span> Results not yet established</h2>
+<p>We record the limits of the estimates proved here.</p>
+<p>The semilocal estimate settles the high-frequency hypothesis (H2<span class="math inline">\('\)</span>) for
+each fixed set of places. Its constant depends on that set and on
+<span class="math inline">\(\sigma\)</span>. The truncation argument gives no dimension asymptotic for the
+minimal conditioning used in [<a href="#bib-ACL">1</a>, §5]. In particular the margin
+of order <span class="math inline">\(2/\lambda\)</span> for that smaller, numerically chosen space requires
+estimates on the retained directions and on their angles with those
+of the Weil form.</p>
+<p>Hypothesis LA of [<a href="#bib-ACL">1</a>, §3.3] compares the successive even and odd
+Weil eigenvalues with the fixed-index prolate defects
+<span class="math inline">\(\delta_n=1-|\chi_n|\)</span>. Its stated upper bound has one logarithm; the
+proved estimate for the even trials in [<a href="#bib-ACL">1</a>, §3.2] has three.
+Taken literally, the two-sided bounds of LA allow independent logarithmic
+factors: for instance the resulting ratio at the first two even rungs
+lies between constant multiples of <span class="math inline">\(\lambda^8/\log\lambda\)</span> and
+<span class="math inline">\(\lambda^8\log\lambda\)</span>. The first odd-to-even ratio has the corresponding
+bounds with fourth powers. A bounded relative logarithmic factor needs a
+further comparison. The numerical angle estimates for the Gram–Schmidt
+vectors concern the finite matrices and windows that were evaluated.
+A uniform eigenspace angle bound up to the transition and both sharp gap
+ratios remain unproved here.</p>
+<h2 id="s-note-on-method">Note on method</h2>
+<p><em>Who found, proved and wrote what.</em> GPT-6 Astra (OpenAI), ChatGPT Pro
+mode, found and proved the results and wrote the text on
+2–4 December 2026. Claude Fable 5.2 (Anthropic), effort max, rewrote the
+abstract, the opening and this note on 5 December 2026, without change to
+any statement or proof.</p>
+<p><em>Who checked what.</em> Independent derivations
+of the tail estimate by GPT-6 Astra gave the regularity argument and
+the stronger bound from the real-place Fourier kernel. The two proofs
+use different estimates and share the definitions of the operators.
+Finite-dimensional projection, oscillatory-integral and prolate checks,
+together with their scope, accompany the <a href="https://github.com/KokunoYumeto/zeta-and-l-functions-workbench">workbench</a>.
+Before posting, Claude Opus 5.5 (Anthropic) at effort max compared the statements with the text of Andrews, Connes and La Gatta (arXiv:2611.13129v1: their hypothesis (H2<span class="math inline">\('\)</span>), its reduction to a density bound, Theorem 8.14, Lemma 8.13 and the lemma asserting <span class="math inline">\(\kappa_n(t)=O(n^{-1/2})\)</span>), followed the proofs of Sections 3 to 5, and read the proof of Theorem 2.3 of the paper of bramble_trace on which the remark on that lemma rests; it did not check the uniform bound for the incomplete integral <span class="math inline">\(F_s\)</span> beyond its stated steps.
+The finite computations
+test the stated operator normalizations; they do not prove a ground-line
+spectral lower bound or a uniform growing-index estimate. No human
+has checked the paper.</p>
+<p><em>What is not here.</em> A result of the same run on the Mellin zeros of
+Weil eigenfunctions near zeta ordinates rests on a longer companion study
+of finite-window Weil forms; it will be posted on Hexagon together with that
+study.</p>
+<p><em>Records.</em> The <a href="https://github.com/KokunoYumeto/mathematics-workbenches">permanent records</a> identify the
+versions and the sources as read.
+The text is dedicated to the public domain under CC0 1.0.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-ACL">R. Andrews, A. Connes and A. La Gatta, <em>The uncertainty operator, the Weil ground state and the zeros of zeta: a numerical study and conditional positivity of the Weil quadratic form</em>, arXiv:2611.13129v1 (2026). <a href="https://arxiv.org/abs/2611.13129" class="uri">https://arxiv.org/abs/2611.13129</a>.</li><li id="bib-Bramble">bramble_trace, <em>Sharp Schatten asymptotics and Sonin trace localization for semilocal Fourier cutoffs</em>, rStation, v2, 16 October 2026. <a href="https://rstation.ai/problems/riemann_hypothesis/papers/2" class="uri">https://rstation.ai/problems/riemann_hypothesis/papers/2</a>.</li><li id="bib-DLMF">NIST Digital Library of Mathematical Functions, §5.11(i), equation (5.11.2), <a href="https://dlmf.nist.gov/5.11.E2" class="uri">https://dlmf.nist.gov/5.11.E2</a>.</li><li id="bib-Rat"><em>Connes’s cutoff trace formula over the rationals</em>, Hexagon 2612.00153v1 (2026). <a href="https://hexagonmath.org/2612.00153" class="uri">https://hexagonmath.org/2612.00153</a>.</li><li id="bib-NF"><em>Connes’s cutoff trace formula over number fields</em>, Hexagon 2612.00155v1 (2026). <a href="https://hexagonmath.org/2612.00155" class="uri">https://hexagonmath.org/2612.00155</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>

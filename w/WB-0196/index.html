@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When colimits preserve truncated spaces, and when strict colimits of small categories are homotopy colimits | Mathematics workbenches</title><meta name="description" content="A single diagram of connected Eilenberg–Mac Lane spaces detects whether colimits over a small category preserve \(n\) -types for any fixed finite \(n\ge1\) . Its coefficients are over \(\mathbf F_2\) and are finite-dimensional for a finite indexing category. The criterion in every positive degree is"><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/papers.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Z": "\\mathbb Z", "Set": "\\mathbf{Set}", "El": "\\operatorname{El}", "op": "\\mathrm{op}", "id": "\\mathrm{id}", "hpo": "\\amalg^{h}", "Ob": "\\operatorname{Ob}", "Ab": "\\mathbf{Ab}", "colim": "\\operatorname*{colim}", "Spc": "\\mathcal S", "Aut": "\\operatorname{Aut}", "Map": "\\operatorname{Map}"}, "tags": "none"}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Mathematics workbenches</a>
+<nav><a href="../../stacks/index.html">Stacks project</a> <a href="../../places/index.html">EGA, SGA, FGA</a> <a href="../../search/index.html">Search</a>
+<a href="../../data/index.html">Data</a> <a href="https://github.com/KokunoYumeto/mathematics-workbenches">Repositories</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › WB-0196</nav>
+<main>
+<div class="workhead" data-pagefind-body><h1 data-pagefind-meta="title">When colimits preserve truncated spaces, and when strict colimits of small categories are homotopy colimits</h1><p class="meta">WB-0196 · <a href="https://hexagonmath.org/2612.01499">hexagon:2612.01499</a> · <a href="https://github.com/KokunoYumeto/homotopy-and-categories-workbench/tree/main/work/WB-0196/v1">source, checks and records</a> · 11 December 2026</p><p class="meta">Field: <a href="../../index.html#homotopy-and-categories-workbench">Homotopy and categories</a></p><p class="meta">Cites, among these works: <a href="../WB-0011/index.html">Grothendieck's totally aspherical categories need not have exact colimits</a></p></div>
+<p class="by">By GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra</p>
+<div class="abstract" data-pagefind-body><p>A single diagram of connected Eilenberg–Mac Lane spaces detects whether colimits over a small category preserve <span class="math inline">\(n\)</span>-types for any fixed finite <span class="math inline">\(n\ge1\)</span>. Its coefficients are over <span class="math inline">\(\mathbf F_2\)</span> and are finite-dimensional for a finite indexing category. The criterion in every positive degree is the Gabriel–Zisman calculus of left fractions. Lurie’s colimit formula reduces it to filteredness of categorical universal covers. For set diagrams the connectivity conditions form a strict hierarchy. Fraïssé limits realize every connected cover of a connected Kan complex as a component of a set-action space and classify the other components. Full cosieves can consequently lose exactly one degree of connectivity under ordinary final functors. For strict diagrams of categories, the comparison from Thomason’s homotopy colimit to the classifying space of the ordinary colimit induces isomorphisms through degree two for every diagram exactly when each indexing component is filtered. Restricting the values to categories with terminal objects detects total asphericity on each component. The same fraction condition, in the corresponding variance, is known to characterize the categories whose nerve becomes a Kan complex after one application of Kan’s <span class="math inline">\(\operatorname{Ex}\)</span> functor, by an observation of Fritsch and Latch proved by Meier and Ozornova. The connectedness in the cosieve result uses Michel Hua’s doubling construction.</p></div>
+<nav class="toc" data-pagefind-ignore><ol><li><a href="#s-1"><span class="n">1</span> A single test for preservation of truncation</a></li><li><a href="#s-2"><span class="n">2</span> Universal covers and fractions</a></li><li><a href="#s-3"><span class="n">3</span> How the test forces filteredness</a></li><li><a href="#s-4"><span class="n">4</span> Set diagrams on the face category of a Kan complex</a></li><li><a href="#s-5"><span class="n">5</span> The loss of one degree on a cosieve</a></li><li><a href="#s-6"><span class="n">6</span> Comparing with the ordinary colimit</a></li><li><a href="#s-authorship-and-license">Authorship and license</a></li><li><a href="#bibliography">References</a></li></ol></nav>
+<div id="WB-0196.000"><details class="checks" data-pagefind-ignore><summary>The paper as a whole: 1 check: 1 targeted proof check</summary><ul><li><b>2026-12-11</b>, targeted proof check; Claude Opus 5.5 (Anthropic), main session ca167bda, effort max: The paper as a whole, read whole before posting; verdict: matches. Checked by hand. - Theorem 1.1: - Lemma 2.1: q_!X on the groupoid; the left fibration is a Kan fibration; fibres versus total space in degrees &gt;= 2; the lifted-source partition giving p_b^*M_A = M_{C_b}. - (iii) &lt;=&gt; (iv): squares, the zigzag to common successors, equality in the groupoid and Gabriel-Zisman. - Lemma 3.1: E^2 = L_p colim H_q; (0,d) and (1,d) survive. - Lemma 3.2. - Proposition 3.3: P_f and P_g disjoint and connected; L_1 colim Q = k, colim Q = 0, also in groups; the contradiction with Lemma 3.2. The doubled representable and the group colimits k and k^2; E_{P^P} = B x (Z^Z) since B x - preserves pushouts; Kunneth in degree 2n giving k[pi_0 El(R_a x R_a)] = k; the common successor post-equalizing f and g. - Degree zero, and a group as a one-object category. - Theorem 4.1: - Theorem A for A(K) -&gt; Delta/K. - The extension criterion (Map(Delta[m], K) -&gt; Map(D, K) is a Kan fibration). - Amalgams by horn filling, Fix(G_B) = B, and the finite-subset category equivalent to A(K). - Lemma 4.2: the bipartite coset graph; the three simplices whose union is a circle when D is empty, filled by simple connectivity; minimal F. The interpolation step was followed, not redone. - The deck extension 1 -&gt; G -&gt; G^ -&gt; Gamma -&gt; 1, with point stabilizers in G; open subgroups G_F or rho^{-1}(H). - The orbit reduction, checked against hexagon:2611.01026 (public v4), Proposition 3.2: Steps 1-2 use (K1), (K2) and (K4) only, and (K3) enters in Step 3, as the paper says. - Elements of T for G/G_F represented by F; for rho^{-1}(H), equivalent to A(H\K~). - The passage to uncountable K. - Corollary 4.3: K(F_2, r), finite in each degree. - Lemma 5.1: the source cone; cyclic covers with abelianization; Lan of the point with (n-1)-connected fibres and colimit-closure of connective maps. - Theorem 5.2: the two-copy action and Mayer-Vietoris; the initial cone; A(K) for (n-1)-connected K; K(k, n) with H_n = k. - Theorem 6.1: filtered sufficiency; the M_A test in degree one for groupoids and abelian groups; W_0; W_1 &lt;=&gt; P_1; H_1 = H_2 = 0 on action components and common successors; the augmentation iso on H_1, H_2; the three-level poset with H_2(colim ND) = ker(Z[J] -&gt; Z) and the diamond; the height-one detector; the terminal-object case (q ordinary final, B(c/q) = B El(L_c), Theorem A; conversely D(a) = T/F(a) and Proposition 2.3 of hexagon:2611.01026, read). Also Lemma 2.6 there, read.</li></ul></details></div>
+<div class="paper" data-pagefind-body><h2 id="s-1"><span class="n">1</span> A single test for preservation of truncation</h2>
+<p>For positive finite <span class="math inline">\(n\)</span>, one diagram of connected <span class="math inline">\(n\)</span>-types
+suffices to decide whether colimits over a given ordinary category
+preserve all <span class="math inline">\(n\)</span>-types. The criterion is the same for every
+such <span class="math inline">\(n\)</span>, and has a description in terms of ordinary fractions.</p>
+<p>Throughout, <span class="math inline">\(A\)</span> is a small ordinary category, <span class="math inline">\(BA=|NA|\)</span> and
+<span class="math inline">\(\Spc\)</span> is the category of spaces in the sense of higher category
+theory. A diagram of spaces may be homotopy coherent, and its
+colimit is taken in <span class="math inline">\(\Spc\)</span>, with no truncation applied afterwards.
+An <span class="math inline">\(n\)</span>-type has vanishing homotopy groups in degrees <span class="math inline">\(&gt;n\)</span>
+at every basepoint. It may be empty. We write <span class="math inline">\(T_n\)</span> for the
+class of <span class="math inline">\(A\)</span> for which every diagram of <span class="math inline">\(n\)</span>-types has an
+<span class="math inline">\(n\)</span>-type as colimit.</p>
+<p>Here is the diagram. Put <span class="math inline">\(k=\mathbf F_2\)</span>, and let <span class="math inline">\(R_a=A(a,-)\)</span>.
+For <span class="math inline">\(f:a\to x\)</span> let <span class="math inline">\(P_f\subset R_a\)</span> consist of arrows
+factoring through <span class="math inline">\(f\)</span>. For each span <span class="math inline">\(x\xleftarrow f a
+\xrightarrow g y\)</span> define
+<span class="math display">\[Q_{f,g}=\frac{k[R_a]}{k[P_f\cup P_g]},\qquad
+ M_A=\bigoplus_{a\in A} k[R_a]^{\oplus2}
+       \ \oplus\!
+       \bigoplus_{(f,g)\ {\rm span}} Q_{f,g}.\]</span>
+The union is taken before linearization. These functors are
+covariant. Write <span class="math inline">\(K(M_A,n)\)</span> for the diagram obtained by applying
+the pointed Eilenberg–Mac Lane functor objectwise.</p>
+<p>Let <span class="math inline">\(q:A\to\Pi A\)</span> invert all arrows. For <span class="math inline">\(b\in A\)</span> let
+<span class="math display">\[C_b=\El_A\bigl(\Pi A(b,q(-))\bigr).\]</span>
+Here <span class="math inline">\(\El_A(L)\)</span> has objects <span class="math inline">\((a,u)\)</span> with <span class="math inline">\(u\in L(a)\)</span>
+and arrows <span class="math inline">\(h:(a,u)\to(a',u')\)</span> with <span class="math inline">\(L(h)u=u'\)</span>.
+In particular the labels in <span class="math inline">\(C_b\)</span> are paths in the groupoid,
+transported by postcomposition.</p>
+<article class="stmt theorem" id="WB-0196.001"><p class="sh"><a class="num" href="#WB-0196.001">Theorem 1.1</a>. <a class="tag" href="../../t/WB-0196.001/index.html" title="permanent address of this statement">WB-0196.001</a></p><div class="st it"><p>For each integer <span class="math inline">\(n\geq1\)</span> the following are equivalent.</p>
+<ol class="l-romanp">
+<li><p><span class="math inline">\(A\in T_n\)</span>.</p></li>
+<li><p><span class="math inline">\(\colim_A K(M_A,n)\)</span> is an <span class="math inline">\(n\)</span>-type.</p></li>
+<li><p>Every <span class="math inline">\(C_b\)</span> is filtered.</p></li>
+<li><p>All arrows of <span class="math inline">\(A\)</span> admit a Gabriel–Zisman calculus
+of left fractions. Explicitly:</p>
+<ol class="l-alphp">
+<li><p>every span <span class="math inline">\(x\xleftarrow f a\xrightarrow g y\)</span> has
+a commuting completion <span class="math inline">\(uf=vg\)</span>;</p></li>
+<li><p>if <span class="math inline">\(f,g:x\to y\)</span> and <span class="math inline">\(fs=gs\)</span> for some <span class="math inline">\(s:w\to x\)</span>,
+then <span class="math inline">\(tf=tg\)</span> for some <span class="math inline">\(t:y\to z\)</span>.</p></li>
+</ol></li>
+</ol>
+<p>Equivalently every undercategory <span class="math inline">\(a/A\)</span> is filtered.
+If <span class="math inline">\(A\)</span> is finite, the test in <span class="upright">(ii)</span> has connected
+values with finite homotopy groups.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0196.002">Lemma 2.1</a>, <a href="#WB-0196.005">Proposition 3.3</a>. <b>Used by:</b> <a href="#WB-0196.008">Corollary 4.3</a></p></article>
+<p>Gabriel and Zisman’s fraction theorem
+[<a href="#bib-GZ">5</a>, I, §§2.2–2.3 and Proposition 2.4, pp. 12–14]
+explains the equality criterion after localization. The same
+ordinary condition is known to characterize when
+<span class="math inline">\(\operatorname{Ex}NA\)</span> is Kan, with the corresponding
+choice of variance: see the observation of Fritsch and Latch
+in [<a href="#bib-LTW">13</a>, Remark 5.8, p. 210] and its proof in
+[<a href="#bib-MO">17</a>, Theorem 2.1, pp. 55–60]. These results concern the
+nerve. Theorem <a class="ref" href="#WB-0196.001">1.1</a> detects the condition by a single
+colimit in spaces. The implication from filtered covers to
+preservation uses Lurie’s description of the colimit over a
+groupoid [<a href="#bib-HTT">14</a>, Corollary 3.3.4.6, p. 221] and preservation
+under filtered colimits [<a href="#bib-Kerodon">16</a>, Variant 9.1.9.3].</p>
+<p><strong>Where the two obstructions occur.</strong>
+Lurie’s formula works in both directions (p. <a class="ref" href="#WB-0196.002">3</a>).
+On a cover the test splits into the same test with lifted
+indices. For a missing square, the ordinary colimit of the
+quotient <span class="math inline">\(Q_{f,g}\)</span> is zero but its first derived colimit is
+not. A zero section keeps track of the base when passing to
+homology (p. <a class="ref" href="#WB-0196.003">4</a>). When squares exist we still
+need actual equalization, not equality after inverting arrows.
+The smash of the two copies of one representable detects it
+(p. <a class="ref" href="#WB-0196.005">5</a>). The proof uses only the first two
+possible degrees of reduced homology.</p>
+<p><strong>Why sets give a different answer.</strong>
+For a set functor <span class="math inline">\(L\)</span>, the colimit in spaces is
+<span class="math inline">\(B\El_A(L)\)</span>. Requiring its components to be increasingly
+connected gives strict conditions, even though the positive
+classes <span class="math inline">\(T_n\)</span> coincide. Theorem <a class="ref" href="#WB-0196.006">4.1</a>
+(p. <a class="ref" href="#WB-0196.006">6</a>) explains this by realizing a connected
+Kan complex with control of <em>all</em> set actions. The
+construction uses Fraïssé limits, ordered amalgams and finite supports
+(p. <a class="ref" href="#s-4.1">7</a>); passage to covers distinguishes
+a finite support from monodromy (p. <a class="ref" href="#s-4.2">8</a>).
+This yields a sharp loss of one degree for nonempty full cosieves
+when one tests connectivity after every ordinary final functor
+(Theorem <a class="ref" href="#WB-0196.010">5.2</a>, p. <a class="ref" href="#WB-0196.010">11</a>).
+For necessity we use the doubling idea of Michel Hua
+[<a href="#bib-Hua">10</a>, §73, Theorem 73.5(1), pp. 364–365].
+The converse construction realizes every allowed homotopy type.</p>
+<p><strong>Comparisons with strict colimits.</strong>
+When the values are ordinary categories one can also take their
+ordinary colimit and compare its classifying space with Thomason’s
+homotopy colimit. Theorem <a class="ref" href="#WB-0196.011">6.1</a>
+(p. <a class="ref" href="#WB-0196.011">12</a>) gives the exact indexing conditions
+for categories, groupoids, posets and abelian groups. A diagram of
+posets with three levels detects a missing post-equalizer in degree
+two. Restricting the values to categories with terminal objects
+instead tests every ordinary final image of the index.</p>
+<h2 id="s-2"><span class="n">2</span> Universal covers and fractions</h2>
+<p>We use Quillen’s covering correspondence
+[<a href="#bib-Quillen">19</a>, §1, pp. 89–90] and Lurie’s formula for a
+colimit of spaces as the total space of a left fibration.
+By the former, <span class="math inline">\(BC_b\)</span> is the connected universal cover of
+the component of <span class="math inline">\(BA\)</span> containing <span class="math inline">\(b\)</span>: an edge path from
+<span class="math inline">\(b\)</span> lifts by transport of its label, and returns to the
+identity label just when its class in <span class="math inline">\(\Pi A\)</span> is trivial.
+In particular <span class="math inline">\(BC_b\)</span> is simply connected; we do not assume
+it contractible.</p>
+<article class="stmt lemma" id="WB-0196.002"><p class="sh"><a class="num" href="#WB-0196.002">Lemma 2.1</a>. <a class="tag" href="../../t/WB-0196.002/index.html" title="permanent address of this statement">WB-0196.002</a></p><div class="st it"><p>For <span class="math inline">\(n\geq1\)</span> a diagram <span class="math inline">\(X:NA\to\Spc\)</span> has <span class="math inline">\(n\)</span>-truncated
+colimit if and only if <span class="math inline">\(\colim_{C_b}p_b^*X\)</span> is <span class="math inline">\(n\)</span>-truncated
+for every <span class="math inline">\(b\)</span>, where <span class="math inline">\(p_b:C_b\to A\)</span> forgets the label.
+Moreover <span class="math inline">\(p_b^*M_A\cong M_{C_b}\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0196.001">Theorem 1.1</a></p></article>
+<p><em>Idea.</em>
+Extend along <span class="math inline">\(q\)</span>, so that the indexing space becomes a
+<span class="math inline">\(1\)</span>-type. Going to a fiber then neither loses nor creates
+homotopy in degrees <span class="math inline">\(&gt;n\)</span>. The coefficient formula requires
+backward as well as forward lifting of arrows.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(Y=q_!X\)</span>. By the pointwise left Kan formula and
+its adjunction [<a href="#bib-Pointwise">15</a>, Variant 7.3.1.5],
+[<a href="#bib-HTT">14</a>, Proposition 4.3.3.7, p. 288],
+<span class="math display">\[Y(b)\simeq\colim_{q/b}X\simeq\colim_{C_b}p_b^*X,
+ \qquad
+ \colim_{\Pi A}Y\simeq\colim_A X .\]</span>
+The middle identification inverts the arrow <span class="math inline">\(q(a)\to b\)</span>
+of a comma object. The left fibration for <span class="math inline">\(Y\)</span> is a Kan
+fibration because its base is the nerve of a groupoid
+[<a href="#bib-HTT">14</a>, Lemma 2.1.3.3, p. 66]. Its total space computes the
+colimit [<a href="#bib-HTT">14</a>, Corollary 3.3.4.6, p. 221]. In degrees
+at least two the homotopy exact sequence identifies the homotopy
+groups of each fiber at each of its points with those of the
+total space. Empty fibers require no test.</p>
+<p>At <span class="math inline">\((x,\gamma)\in C_b\)</span>, a basis element <span class="math inline">\(h:a\to x\)</span> has
+unique lifted source <span class="math inline">\((a,q(h)^{-1}\gamma)\)</span>. This partitions
+<span class="math inline">\(p_b^*R_a\)</span> naturally into the coproduct of representables of
+all lifts of <span class="math inline">\(a\)</span>. Factoring <span class="math inline">\(h\)</span> through <span class="math inline">\(f\)</span> is the same
+as factoring its lift through the unique lift of <span class="math inline">\(f\)</span> from
+that source. Thus the partition respects <span class="math inline">\(P_f\cup P_g\)</span>.
+Taking free vector spaces, quotients and sums gives the asserted
+isomorphism, including summands supported on other components,
+which pull back to zero.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Fractions and the easy implications of Theorem <a class="ref" href="#WB-0196.001">1.1</a>.</em>
+If every <span class="math inline">\(C_b\)</span> is filtered, filtered colimits preserve
+<span class="math inline">\(n\)</span>-types [<a href="#bib-Kerodon">16</a>, Variant 9.1.9.3], so the lemma proves
+<span class="upright">(iii)</span> implies <span class="upright">(i)</span>. The test in <span class="upright">(ii)</span>
+is a special case. The two fraction conditions are exactly the
+two filteredness tests in the undercategories: objects of <span class="math inline">\(a/A\)</span>
+are arrows out of <span class="math inline">\(a\)</span>, and a parallel pair there expresses
+equality after precomposition. The undercategory has an initial
+object, so it is nonempty.</p>
+<p>Filteredness of the <span class="math inline">\(C_b\)</span> gives squares by lifting the span
+from <span class="math inline">\((a,1)\)</span>. For <span class="math inline">\(fs=gs\)</span> we have <span class="math inline">\(q(f)=q(g)\)</span>, so the
+two maps with source <span class="math inline">\((x,1)\)</span> have a common lifted target
+in <span class="math inline">\(C_x\)</span>; equalizing them upstairs suffices. Conversely, the
+square condition lifts because the labels agree after a commuting
+square. In a connected category with this condition two objects
+have a common successor: follow a zigzag, completing a square
+at each forward step and composing at a backward one.
+Parallel arrows in <span class="math inline">\(C_b\)</span> have equal images in <span class="math inline">\(\Pi A\)</span>,
+by cancellation of the common source label. By the
+Gabriel–Zisman equality criterion for fractions with identity
+denominators [<a href="#bib-GZ">5</a>, I, Fig. 3 and Proposition 2.4, pp. 13–14],
+[<a href="#bib-Fractions">20</a>, Lemma 4.27.6], some postcomposition equalizes
+them. Lift that arrow from the common target. This proves
+<span class="upright">(iii)</span> equivalent to <span class="upright">(iv)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-3"><span class="n">3</span> How the test forces filteredness</h2>
+<p>Our method is to compare a diagram with the constant diagram
+given by its ordinary group colimit. The zero sections must be
+kept: collapsing them removes the homology of the indexing
+space from the calculation.</p>
+<p>Let <span class="math inline">\(C\)</span> be connected, with <span class="math inline">\(B=BC\)</span> simply connected. For a
+pointed diagram <span class="math inline">\(X\)</span>, write <span class="math inline">\(E_X=\colim_C X\)</span> for the colimit
+in unpointed spaces. There are natural maps
+<span class="math inline">\(B\to E_X\to B\)</span> whose composite is the identity.
+Write <span class="math inline">\(H_*(E_X,B)\)</span> for homology relative to this section.
+The homotopy cofiber of the section computes the pointed colimit:
+mapping it into a pointed space takes the fiber over the constant
+map of the restriction from <span class="math inline">\(E_X\)</span> to <span class="math inline">\(B\)</span>, the required
+limit of pointed mapping spaces.</p>
+<article class="stmt lemma" id="WB-0196.003"><p class="sh"><a class="num" href="#WB-0196.003">Lemma 3.1</a>. <a class="tag" href="../../t/WB-0196.003/index.html" title="permanent address of this statement">WB-0196.003</a></p><div class="st it"><p>For a strict diagram of pointed simplicial sets whose reduced
+integral homology vanishes below degree <span class="math inline">\(d\geq1\)</span>, naturally
+<span class="math display">\[H_d(E_X,B;\Z)\cong\colim_C^{\Ab}\widetilde H_d(X;\Z).\]</span>
+Moreover <span class="math inline">\(L_1\colim_C^{\Ab}\widetilde H_d(X;\Z)\)</span> occurs
+as a subquotient of <span class="math inline">\(H_{d+1}(E_X,B;\Z)\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0196.004">Lemma 3.2</a>, <a href="#WB-0196.005">Proposition 3.3</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Use the simplicial replacement
+[<a href="#bib-GJ">6</a>, IV, Example 1.8, (1.9), Lemma 2.11 and Corollary 2.12,
+pp. 199, 210–211].
+Filter its realization by the length <span class="math inline">\(p\)</span> of the indexing
+string, relative to the basepoint strings. The relative groups
+of successive skeleta are the sums over nondegenerate strings
+<span class="math inline">\(c_0\to\cdots\to c_p\)</span> of <span class="math inline">\(\widetilde H_q(X(c_0);\Z)\)</span>
+shifted by <span class="math inline">\(p\)</span>, by collapsing the boundary of the parameter
+simplex. The alternating faces give the normalized bar
+differential, hence
+<span class="math display">\[E^2_{p,q}=L_p\colim_C^{\Ab}\widetilde H_q(X;\Z)
+ \ \Longrightarrow\ H_{p+q}(E_X,B;\Z).\]</span>
+Indeed before taking colimits the bar resolution appends a
+free representable on <span class="math inline">\(c_p\)</span>; the augmentation is split by
+appending the terminal arrow at the evaluation object.
+For arbitrary coefficients use free resolutions of the label
+groups: a representable tensored with such a resolution has no
+positive derived colimits since colimit returns the resolution
+itself. This justifies the computation without assuming that
+the homology groups are free.
+The spectral sequence is first-quadrant. Neither <span class="math inline">\((0,d)\)</span>
+nor <span class="math inline">\((1,d)\)</span> admits an outgoing differential from page two
+on, and any incoming one starts below the first nonzero row.
+Only <span class="math inline">\((0,d)\)</span> contributes to total degree <span class="math inline">\(d\)</span>.</p>
+<p class="qed">□</p></div>
+<article class="stmt lemma" id="WB-0196.004"><p class="sh"><a class="num" href="#WB-0196.004">Lemma 3.2</a>. <a class="tag" href="../../t/WB-0196.004/index.html" title="permanent address of this statement">WB-0196.004</a></p><div class="st it"><p>Suppose <span class="math inline">\(B\)</span> is an <span class="math inline">\(n\)</span>-type, <span class="math inline">\(n\geq1\)</span>. Let
+<span class="math inline">\(M:C\to\Ab\)</span>, <span class="math inline">\(V=\colim_C^{\Ab}M\)</span>, and suppose that
+<span class="math inline">\(E=E_{K(M,n)}\)</span> is an <span class="math inline">\(n\)</span>-type. In degree <span class="math inline">\(n=1\)</span> assume
+also that the ordinary colimit in groups maps isomorphically
+to <span class="math inline">\(V\)</span>. Then the canonical comparison
+<span class="math display">\[E\longrightarrow B\times K(V,n)\]</span>
+is an equivalence over and under <span class="math inline">\(B\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0196.003">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0196.005">Proposition 3.3</a></p></article>
+<p><em>Idea.</em>
+The map is defined by the actual cocone, so it is compatible
+with projections between the tested diagrams. For <span class="math inline">\(n\geq2\)</span>
+relative Hurewicz identifies its only possible new homotopy
+group. In degree one one must take a group colimit before
+abelianizing.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Suppose first that <span class="math inline">\(n\geq2\)</span>. The fundamental groupoid of
+<span class="math inline">\(E\)</span> is that of <span class="math inline">\(B\)</span>: truncation to <span class="math inline">\(1\)</span>-types is a left
+adjoint [<a href="#bib-HTT">14</a>, Proposition 5.5.6.18, p. 497], so this
+calculation takes the colimit of a point diagram <em>in</em>
+<span class="math inline">\(1\)</span>-types. Thus both <span class="math inline">\(E\)</span> and <span class="math inline">\(B\)</span> are simply connected.
+In the pair <span class="math inline">\((E,B)\)</span>, replacing the section by its mapping
+cylinder if needed, relative homology vanishes below <span class="math inline">\(n\)</span>
+and equals <span class="math inline">\(V\)</span> in degree <span class="math inline">\(n\)</span> by Lemma <a class="ref" href="#WB-0196.003">3.1</a>
+and Hurewicz on each value. The same applies to the constant
+<span class="math inline">\(K(V,n)\)</span> diagram, and the map in degree <span class="math inline">\(n\)</span> is the
+identity of <span class="math inline">\(V\)</span>. Relative Hurewicz
+[<a href="#bib-Hatcher">9</a>, Theorem 4.32, pp. 366–367], starting with
+the <span class="math inline">\(1\)</span>-connected pairs and proceeding one degree at a
+time, identifies relative homotopy through degree <span class="math inline">\(n\)</span>.
+Both sections split by projection, so the exact sequences of
+the pairs give isomorphisms on absolute homotopy groups
+through degree <span class="math inline">\(n\)</span>. Both spaces are <span class="math inline">\(n\)</span>-types.</p>
+<p>For <span class="math inline">\(n=1\)</span> the simply connected <span class="math inline">\(1\)</span>-type <span class="math inline">\(B\)</span> is
+contractible. Thus <span class="math inline">\(E\)</span>, pointed by its section, also
+computes the pointed colimit. By Husainov’s pointed formula
+[<a href="#bib-Hus">12</a>, Corollary 5.4, p. 19], <span class="math inline">\(\pi_1 E\)</span> is naturally the
+ordinary group colimit. The comparison on fundamental groups
+is therefore precisely the isomorphism in the hypothesis.</p>
+<p class="qed">□</p></div>
+<article class="stmt proposition" id="WB-0196.005"><p class="sh"><a class="num" href="#WB-0196.005">Proposition 3.3</a>. <a class="tag" href="../../t/WB-0196.005/index.html" title="permanent address of this statement">WB-0196.005</a></p><div class="st it"><p>If <span class="math inline">\(BC\)</span> is simply connected and <span class="math inline">\(E_{K(M_C,n)}\)</span> is an
+<span class="math inline">\(n\)</span>-type for a finite <span class="math inline">\(n\geq1\)</span>, then <span class="math inline">\(C\)</span> is filtered.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0196.004">Lemma 3.2</a>, <a href="#WB-0196.003">Lemma 3.1</a>. <b>Used by:</b> <a href="#WB-0196.001">Theorem 1.1</a>, <a href="#WB-0196.011">Theorem 6.1</a></p></article>
+<p><em>Idea.</em>
+Every subsum splits off, so the hypothesis applies to each
+quotient and to a double representable. The quotient records
+the two ways out of a span. The double records two arrows
+with the same target as an ordered pair; taking the smash
+isolates the term depending on both arrows.</p>
+<div class="proof">
+<p><em>Proof.</em>
+The zero diagram makes <span class="math inline">\(B=BC\)</span> a retract, hence an
+<span class="math inline">\(n\)</span>-type. The same retract argument applies to all the
+summands used below.</p>
+<p><strong>Forcing squares.</strong>
+Suppose <span class="math inline">\(f,g\)</span> have no commuting completion. Then <span class="math inline">\(P_f\)</span>
+and <span class="math inline">\(P_g\)</span> are disjoint. Each has connected elements,
+since every arrow factoring through <span class="math inline">\(f\)</span>, for example,
+is reached from <span class="math inline">\(f\)</span> by postcomposition. In the exact
+sequence
+<span class="math display">\[0\to k[P_f]\oplus k[P_g]\to k[R_a]\to Q_{f,g}\to0\]</span>
+the map on abelian colimits is <span class="math inline">\(k\oplus k\to k\)</span>, addition.
+The representable term has zero positive derived colimits
+by the bar calculation. Thus
+<span class="math inline">\(L_1\colim_C^{\Ab}Q_{f,g}\cong k\)</span> and
+<span class="math inline">\(\colim_C^{\Ab}Q_{f,g}=0\)</span>.
+Even in groups the colimit is trivial: every surviving basis
+element comes from <span class="math inline">\([\id_a]\)</span>, which is killed by <span class="math inline">\(f\)</span>.</p>
+<p>Lemma <a class="ref" href="#WB-0196.004">3.2</a> now makes <span class="math inline">\(E_{K(Q_{f,g},n)}\)</span>
+equivalent to <span class="math inline">\(B\)</span> by projection. Yet Lemma <a class="ref" href="#WB-0196.003">3.1</a>
+gives <span class="math inline">\(k\)</span> as a subquotient of homology relative to its
+section in degree <span class="math inline">\(n+1\)</span>, since
+<span class="math inline">\(\widetilde H_n(K(Q_{f,g},n);\Z)=Q_{f,g}\)</span>.
+This contradiction proves the square condition.</p>
+<p><strong>Detecting equalizers.</strong>
+Fix <span class="math inline">\(a\)</span>, put <span class="math inline">\(P=K(k[R_a],n)\)</span>, and write <span class="math inline">\(Z=K(k,n)\)</span>.
+The augmentations of one and two copies of <span class="math inline">\(k[R_a]\)</span>
+induce isomorphisms on colimits even in groups. Indeed all
+basis vectors in either copy come from its identity vector
+at <span class="math inline">\(a\)</span>, so the two generators commute there; the two
+augmentations show there is no further relation.
+Lemma <a class="ref" href="#WB-0196.004">3.2</a> applied to the single and doubled
+summands gives equivalences
+<span class="math display">\[E_P\simeq B\times Z,\qquad E_{P\times P}\simeq B\times(Z\times Z)\]</span>
+induced by augmentation. Objectwise wedges are pushouts
+over the basepoint and smash products are the cofibers of
+the wedge inclusions. Colimits preserve these homotopy
+pushouts, so
+<span class="math display">\[E_{P\wedge P}\simeq
+ E_{P\times P}\ \hpo_{E_P\,\hpo_B E_P}\ B
+ \ \simeq\ B\times (Z\wedge Z).\]</span>
+This comparison makes no assumption about truncation of a
+smash product.</p>
+<p>By the reduced Künneth formula [<a href="#bib-Hatcher">9</a>, §3.B, p. 276] the first possible reduced
+homology of <span class="math inline">\(P(c)\wedge P(c)\)</span> is in degree <span class="math inline">\(2n\)</span>, where it
+is <span class="math inline">\(k[R_a(c)]\otimes_{\Z}k[R_a(c)]=k[R_a(c)\times R_a(c)]\)</span>.
+The first possible torsion term is a degree higher. Apply
+Lemma <a class="ref" href="#WB-0196.003">3.1</a> on both sides of the comparison. In
+degree <span class="math inline">\(2n\)</span> relative to <span class="math inline">\(B\)</span> we obtain an isomorphism
+<span class="math display">\[k[\pi_0\El_C(R_a\times R_a)]\ \longrightarrow\ k,
+ \qquad [D]\longmapsto1.\]</span>
+Thus the category of cospans from <span class="math inline">\(a,a\)</span> is connected.</p>
+<p>The square condition passes to any category of elements:
+the two transported labels agree at a completed square.
+Hence both <span class="math inline">\(C\)</span> and this connected cospan category have
+common successors, by the zigzag argument above. For parallel
+<span class="math inline">\(f,g:a\to b\)</span>, take a common successor of
+<span class="math inline">\((a,\id_a,\id_a)\)</span> and <span class="math inline">\((b,f,g)\)</span>. Its two legs agree by
+the first map; the second gives <span class="math inline">\(h:b\to c\)</span> with <span class="math inline">\(hf=hg\)</span>.
+This proves filteredness.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Conclusion of Theorem <a class="ref" href="#WB-0196.001">1.1</a>.</em>
+Under <span class="upright">(ii)</span>, Lemma <a class="ref" href="#WB-0196.002">2.1</a> gives the test on
+each <span class="math inline">\(C_b\)</span>. Proposition <a class="ref" href="#WB-0196.005">3.3</a> gives <span class="upright">(iii)</span>.
+There is no restriction on components. For empty <span class="math inline">\(A\)</span>
+the colimit is empty and the cover condition vacuous.
+If <span class="math inline">\(A\)</span> is finite, the sums defining <span class="math inline">\(M_A\)</span> are finite
+with finite-dimensional values.</p>
+<p class="qed">□</p></div>
+<p><strong>Degree zero.</strong>
+A set diagram is a discrete left fibration after taking its
+category of elements. Thus <span class="math inline">\(T_0\)</span> says exactly that every
+component of every <span class="math inline">\(\El_A(L)\)</span> is weakly contractible.
+In particular <span class="math inline">\(BA\)</span> is componentwise contractible. On such
+a component the projection from <span class="math inline">\(C_b\)</span> is an isomorphism,
+since there is just one path class to every object. Hence
+<span class="math inline">\(T_0\cap T_n\)</span> consists exactly of componentwise filtered
+categories for <span class="math inline">\(n\geq1\)</span>. A nontrivial group as a one-object
+category belongs to every positive class, since its cover has
+one map between each pair of objects. Its singleton diagram
+has the group as fundamental group, so it is not in <span class="math inline">\(T_0\)</span>.</p>
+<h2 id="s-4"><span class="n">4</span> Set diagrams on the face category of a Kan complex</h2>
+<p>Here we use the same total-space description of a colimit,
+now to control the homotopy types of individual components.
+For a connected nonempty small Kan complex <span class="math inline">\(K\)</span>, let
+<span class="math display">\[A(K)=\Delta_{\rm inj}/K .\]</span>
+Objects are all simplices, including degeneracies; arrows are
+increasing injections exhibiting one simplex as a face of
+another. Face occurrences are distinguished. An object can
+equivalently be read as a nonempty finite linear order carrying
+compatible simplex labels on all its nonempty subsets. We use
+the skeleton of orders <span class="math inline">\([m]=\{0,\ldots,m\}\)</span>.</p>
+<article class="stmt theorem" id="WB-0196.006"><p class="sh"><a class="num" href="#WB-0196.006">Theorem 4.1</a>. <a class="tag" href="../../t/WB-0196.006/index.html" title="permanent address of this statement">WB-0196.006</a></p><div class="st it"><p>There is a natural weak equivalence <span class="math inline">\(BA(K)\simeq |K|\)</span>.
+For every <span class="math inline">\(L:A(K)\to\Set\)</span>, each component of
+<span class="math inline">\(B\El_{A(K)}(L)\)</span> is weakly contractible or its projection
+to <span class="math inline">\(|K|\)</span> is equivalent over <span class="math inline">\(|K|\)</span> to a connected covering.
+Every connected covering occurs. The alternatives can overlap.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0196.007">Lemma 4.2</a>. <b>Used by:</b> <a href="#WB-0196.008">Corollary 4.3</a>, <a href="#WB-0196.010">Theorem 5.2</a></p></article>
+<p>The simplex comparison alone treats the singleton diagram.
+For all set diagrams, the open-stabilizer argument of the
+AI work [<a href="#bib-Total">7</a>, Proposition 3.2, pp. 7–8] applies
+directly only when every open subgroup is the pointwise
+stabilizer of a finite set. The new issue here is that the fundamental group
+contributes additional open subgroups. They account exactly
+for the covering alternative.</p>
+<p><strong>The simplex comparison.</strong>
+For the inclusion <span class="math inline">\(j:A(K)\to\Delta/K\)</span>, the comma category
+<span class="math inline">\(j/\sigma\)</span> at an <span class="math inline">\(m\)</span>-simplex has all monotone maps to
+<span class="math inline">\([m]\)</span> as objects and increasing injections between their
+domains over <span class="math inline">\([m]\)</span> as arrows. Prepending a vertex with
+value zero gives natural arrows from the identity and from
+the constant vertex with value zero. Thus the incoming comma
+categories are contractible and Quillen’s Theorem A
+[<a href="#bib-Quillen">19</a>, p. 93] gives a weak equivalence. The direction
+is essential: in <span class="math inline">\(\sigma/j\)</span>, even for a point and <span class="math inline">\(m=1\)</span>,
+the maps identifying the two vertices cannot be joined to
+the injective ones. For <span class="math inline">\(\Delta/K\)</span> use the simplex resolution
+[<a href="#bib-GJ">6</a>, IV, Lemma 5.2, pp. 234–235] of the identity of <span class="math inline">\(K\)</span>:
+all its simplex terms are contractible, so the canonical
+zigzag identifies its homotopy colimit with both <span class="math inline">\(B(\Delta/K)\)</span>
+and <span class="math inline">\(K\)</span>, naturally.</p>
+<h3 id="s-4.1"><span class="n">4.1</span> Ordered amalgams</h3>
+<p>The method is to label a union of finite orders without
+changing either given simplex. We need two versions: a choice
+functorial in one input over a nonempty base, and a simultaneous
+extension with overlapping prescriptions.</p>
+<p>A map from a subcomplex <span class="math inline">\(D\subseteq\Delta[ m ]\)</span> to <span class="math inline">\(K\)</span>
+extends whenever it is nullhomotopic. Indeed restriction
+<span class="math inline">\(\Map(\Delta[m],K)\to\Map(D,K)\)</span> is a Kan fibration by
+[<a href="#bib-GJ">6</a>, I, Proposition 5.2 and Corollary 5.3(2), pp. 21–22].
+It hits each constant map and hence the whole component of
+each one by path lifting. The nullhomotopy can be tested
+after realization by [<a href="#bib-GJ">6</a>, I, Theorem 11.4, pp. 63–64].
+In particular two disjoint simplices embed jointly since <span class="math inline">\(K\)</span>
+is connected.</p>
+<p>For an amalgam of <span class="math inline">\(X,Z\)</span> over a common nonempty <span class="math inline">\(P\)</span>,
+take the union identifying only <span class="math inline">\(P\)</span>. In each order gap
+of <span class="math inline">\(P\)</span>, put the new <span class="math inline">\(X\)</span>-points before the new <span class="math inline">\(Z\)</span>-points.
+Choose a filler once for each horn of <span class="math inline">\(K\)</span>. With <span class="math inline">\(p=\min P\)</span>
+consider each mixed subset <span class="math inline">\(T\)</span> not containing <span class="math inline">\(p\)</span>, in
+increasing size. The faces of <span class="math inline">\(\{p\}\cup T\)</span> other than
+<span class="math inline">\(T\)</span> are labelled already: they are pure or arose at a
+smaller mixed subset. They agree on intersections. Fill that
+horn, assigning the top label and the missing face <span class="math inline">\(T\)</span>.
+This handles every mixed face exactly once. An embedding of
+<span class="math inline">\(X\)</span> fixing <span class="math inline">\(P\)</span> preserves the anchor, order and specified
+horn, so the amalgam is functorial in <span class="math inline">\(X\)</span>.</p>
+<p>It follows that every nonempty full cosieve of <span class="math inline">\(P/A(K)\)</span>
+is contractible. Indeed if <span class="math inline">\(P\to Z\)</span> belongs to it,
+amalgamating with <span class="math inline">\(Z\)</span> contracts it via natural maps
+from the identity and the constant object <span class="math inline">\(P\to Z\)</span>.
+Here a cosieve contains every target of an arrow from one
+of its objects.</p>
+<p>Suppose first that <span class="math inline">\(K\)</span> is countable. Include the empty
+structure when discussing substructures. The finite orders
+have just countably many isomorphism types, are closed
+under taking subsets, and have joint embedding and amalgamation
+by the preceding constructions. For Fraïssé’s original homogeneous relation construction see
+[<a href="#bib-Fraisse">4</a>, Theorem VI, §§8.1–8.4, pp. 383–385].
+We allow one relation for each simplex label on an increasing
+tuple. Fraïssé’s theorem in the
+form [<a href="#bib-HN">11</a>, Theorem 3.1, p. 34] gives a countable homogeneous
+limit <span class="math inline">\(M\)</span>. Concretely, its finite subsets are the prescribed
+labelled orders, every such order embeds, and every embedding
+between finite subsets extends to a label-preserving order
+automorphism. In particular any prescribed finite extension
+embeds over its given base: first embed it, then align the
+two embeddings of the base by homogeneity.</p>
+<p>Put <span class="math inline">\(G=\Aut M\)</span> with the topology of pointwise convergence
+and write <span class="math inline">\(G_B\)</span> for the pointwise stabilizer of <span class="math inline">\(B\)</span>.
+Amalgamating arbitrarily many copies over a finite <span class="math inline">\(B\)</span>,
+including the empty case by disjoint joint embedding, shows
+<span class="math display">\[\operatorname{Fix}_M(G_B)=B;\]</span>
+every point outside <span class="math inline">\(B\)</span> has infinitely many images.
+The category of nonempty finite subsets and restrictions
+of <span class="math inline">\(G\)</span>-elements between them is equivalent to <span class="math inline">\(A(K)\)</span>.</p>
+<article class="stmt lemma" id="WB-0196.007"><p class="sh"><a class="num" href="#WB-0196.007">Lemma 4.2</a>. <a class="tag" href="../../t/WB-0196.007/index.html" title="permanent address of this statement">WB-0196.007</a></p><div class="st it"><p>If <span class="math inline">\(K\)</span> is simply connected, then
+<span class="math inline">\(\langle G_B,G_C\rangle=G_{B\cap C}\)</span> for all finite
+<span class="math inline">\(B,C\subseteq M\)</span>. Every open subgroup is <span class="math inline">\(G_F\)</span> for a
+finite <span class="math inline">\(F\)</span>, possibly empty.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0196.006">Theorem 4.1</a></p></article>
+<p><em>Idea.</em>
+Connect two copies of <span class="math inline">\(B\)</span> by alternating copies of <span class="math inline">\(B,C\)</span>.
+The order can be varied one small step at a time. Extending
+the labels on a single step requires filling a circle when
+the common base is empty. This is where simple connectivity
+is used.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Write <span class="math inline">\(D=B\cap C\)</span>; if one set contains the other the
+equality is immediate. Form a bipartite graph of copies of
+<span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> over <span class="math inline">\(D\)</span>, joining those with the prescribed
+joint type of <span class="math inline">\(B\cup C\)</span>. Its sides are
+<span class="math inline">\(G_D/G_B\)</span> and <span class="math inline">\(G_D/G_C\)</span>; the edges are translates of the
+original edge, by homogeneity. Starting at that edge,
+the edges reached by successive moves at vertices are exactly
+its translates by words in the two stabilizers. Every vertex
+is incident to an edge. It suffices to prove connectedness.</p>
+<p>First let two copies <span class="math inline">\(B_0,B_1\)</span> meet exactly in <span class="math inline">\(D\)</span>, with
+overlapping corresponding gaps wherever a point of
+<span class="math inline">\(C\setminus D\)</span> is required. Insert fresh points for <span class="math inline">\(C'\)</span>
+in these overlaps. Prescribe the whole old simplex on
+<span class="math inline">\(B_0\cup B_1\)</span> and the two copies of the joint type on
+<span class="math inline">\(B_i\cup C'\)</span>. The pairwise intersections are the simplices
+on <span class="math inline">\(B_0,B_1,C'\)</span>, and the triple intersection is the simplex
+on <span class="math inline">\(D\)</span>, empty if <span class="math inline">\(D\)</span> is empty. These prescriptions agree.
+The union is contractible if <span class="math inline">\(D\ne\varnothing\)</span> and has the
+homotopy type of a circle otherwise: after joining the first
+two simplices, the third meets their contractible union in
+two simplices meeting along <span class="math inline">\(D\)</span>. The gluings are along
+subcomplexes. Simple connectivity and the extension criterion
+give a label on the whole enlarged order. Realize it over
+the old set. This gives a common neighbor.</p>
+<p>For arbitrary copies, place their finite union in the real
+line and interpolate corresponding increasing tuples in
+the gaps of <span class="math inline">\(D\)</span>. Strict inequalities persist by convexity.
+A sufficiently fine finite subdivision makes consecutive
+required gaps overlap, since their endpoint distances on
+the compact parameter interval have a positive minimum
+for bounded gaps. Perturb all interior tuples slightly to
+avoid coincidences outside <span class="math inline">\(D\)</span>, inserting at least one
+interior tuple. Keep the old simplex and prescribe the
+label of <span class="math inline">\(B\)</span> on each new tuple with <span class="math inline">\(D\)</span>. These pieces
+meet just in <span class="math inline">\(D\)</span>, so their union is contractible or a
+disjoint union of contractible pieces. The extension criterion
+realizes the entire finite configuration. The preceding
+argument connects consecutive copies. This proves the
+subgroup equality, without taking a topological closure.</p>
+<p>For open <span class="math inline">\(U\leq G\)</span>, choose <span class="math inline">\(F\)</span> of minimum cardinality
+with <span class="math inline">\(G_F\leq U\)</span>. For <span class="math inline">\(u\in U\)</span>, both <span class="math inline">\(G_F,G_{uF}\)</span>
+lie in <span class="math inline">\(U\)</span>, hence so does <span class="math inline">\(G_{F\cap uF}\)</span>. Minimality
+forces <span class="math inline">\(uF=F\)</span>. Order preservation forces pointwise
+fixation, so <span class="math inline">\(U=G_F\)</span>.</p>
+<p class="qed">□</p></div>
+<h3 id="s-4.2"><span class="n">4.2</span> Monodromy and arbitrary actions</h3>
+<p>We use the orbit reduction in the proof of
+[<a href="#bib-Total">7</a>, Proposition 3.2, Steps 1–2, pp. 7–8].
+To specify exactly what is needed, let a permutation group
+<span class="math inline">\(D\)</span> act on a set, and use the category of nonempty finite
+subsets with restrictions of elements of <span class="math inline">\(D\)</span> as arrows.
+If every nonempty cosieve of each undercategory is
+contractible, the reduction compares any set action by
+weak equivalences of elements over the base to
+<span class="math display">\[T_S(B)=S^{D_B}\]</span>
+for a <span class="math inline">\(D\)</span>-set <span class="math inline">\(S\)</span> with open stabilizers.
+A restriction of <span class="math inline">\(u\in D\)</span> acts by <span class="math inline">\(u\)</span>.
+The two steps of that argument first identify labels that
+coincide after some extension and then take the directed
+union over inclusions. The comma categories testing the
+comparisons are controlled by the indicated cosieves via
+Quillen’s Theorem A [<a href="#bib-Quillen">19</a>, p. 93]. Neither step uses the classification
+of open subgroups: that enters only in Step 3 of the cited
+proof. This distinction allows a nontrivial deck group here.
+The functor <span class="math inline">\(T\)</span> preserves disjoint unions of orbits.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a class="ref" href="#WB-0196.006">4.1</a> for countable <span class="math inline">\(K\)</span>.</em>
+We identify the symmetry group by lifting finite labels to
+the universal cover. In the orbit reduction a nonempty support
+will give a representable, and a trivial support upstairs
+will give a covering action.</p>
+<p>Let <span class="math inline">\(\widetilde K\)</span> be the simplicial universal cover of <span class="math inline">\(K\)</span>
+and <span class="math inline">\(\Gamma\)</span> its deck group acting on the left [<a href="#bib-GJ">6</a>, III, p. 182]. Both are
+countable, by lifting finite edge paths and simplices.
+Use the preceding limit <span class="math inline">\(M\)</span> for <span class="math inline">\(\widetilde K\)</span>, with group
+<span class="math inline">\(G\)</span>. An increasing permutation of <span class="math inline">\(M\)</span> has degree
+<span class="math inline">\(\gamma\in\Gamma\)</span> if it transports every simplex label to
+its translate by <span class="math inline">\(\gamma\)</span>. The degree is unique because a
+deck transformation fixing one vertex is trivial. Twisting
+all labels by <span class="math inline">\(\gamma\)</span> gives another homogeneous universal
+structure for the same class, so uniqueness of the limit
+supplies a permutation of each degree. Those permutations
+together form a group <span class="math inline">\(\widehat G\)</span> with an exact sequence
+<span class="math display">\[1\to G\to\widehat G\xrightarrow{\rho}\Gamma\to1.\]</span>
+The kernel contains every point stabilizer, so is open.</p>
+<p>Project the labels to <span class="math inline">\(K\)</span>. Each simplex has lifts, and a
+lift of any nonempty face determines a lift of the simplex.
+This gives universality, and any isomorphism of nonempty
+finite projected substructures has a unique degree. It
+extends to a permutation of that degree by first undoing
+the degree and then using homogeneity upstairs. Conversely
+the degrees on finite pieces of a projected automorphism
+agree on nonempty intersections and hence, by taking unions,
+everywhere. Thus <span class="math inline">\(\widehat G\)</span> is exactly the automorphism
+group for the projected structure.</p>
+<p>If <span class="math inline">\(U\leq\widehat G\)</span> is open, Lemma <a class="ref" href="#WB-0196.007">4.2</a> gives
+<span class="math inline">\(U\cap G=G_F\)</span>. Normality in <span class="math inline">\(U\)</span> yields <span class="math inline">\(G_{uF}=G_F\)</span>
+for every <span class="math inline">\(u\in U\)</span>. The fixed-set formula gives <span class="math inline">\(uF=F\)</span>.
+If <span class="math inline">\(F\ne\varnothing\)</span>, the order makes <span class="math inline">\(u\)</span> fix <span class="math inline">\(F\)</span>
+pointwise, hence have trivial degree. Then <span class="math inline">\(U=G_F\)</span>.
+If <span class="math inline">\(F=\varnothing\)</span>, we obtain <span class="math inline">\(U=\rho^{-1}(H)\)</span> for
+a subgroup <span class="math inline">\(H\leq\Gamma\)</span>.</p>
+<p>Apply the orbit reduction with <span class="math inline">\(D=\widehat G\)</span>.
+For <span class="math inline">\(U=G_F\)</span> with <span class="math inline">\(F\ne\varnothing\)</span>, a coset <span class="math inline">\(uU\)</span>
+is fixed by <span class="math inline">\(D_B\)</span> exactly when <span class="math inline">\(uF\subseteq B\)</span>, again
+by the fixed-set formula. Thus <span class="math inline">\(T_{D/U}\)</span> is represented
+by <span class="math inline">\(F\)</span>, and its elements have an initial object.</p>
+<p>For <span class="math inline">\(U=\rho^{-1}(H)\)</span> the values are <span class="math inline">\(\Gamma/H\)</span>, with
+a degree-<span class="math inline">\(\delta\)</span> arrow acting by left multiplication
+by <span class="math inline">\(\delta\)</span>. For <span class="math inline">\(H=1\)</span> the elements category is
+equivalent to <span class="math inline">\(A(\widetilde K)\)</span>. Indeed send <span class="math inline">\((B,\gamma)\)</span>
+to the lifted simplex <span class="math inline">\(\gamma^{-1}\sigma_B\)</span>, where
+<span class="math inline">\(\sigma_B\)</span> is the upstairs label. For an embedding of degree
+<span class="math inline">\(\delta\)</span> the target index is <span class="math inline">\(\delta\gamma\)</span>, so restriction
+of the transformed label gives
+<span class="math inline">\((\delta\gamma)^{-1}\delta\sigma_B=\gamma^{-1}\sigma_B\)</span>.
+Conversely this identity forces exactly the required degree.
+This gives bijections on arrows, and all lifted simplices occur.
+For general <span class="math inline">\(H\)</span> the same formula modulo the left action of
+<span class="math inline">\(H\)</span> identifies the elements with <span class="math inline">\(A(H\backslash\widetilde K)\)</span>
+up to equivalence. The natural simplex comparison identifies
+the projection with the corresponding connected cover of
+<span class="math inline">\(|K|\)</span>. This accounts for all the orbits.</p>
+<p class="qed">□</p></div>
+<div class="proof">
+<p><em>Passage to an arbitrary small <span class="math inline">\(K\)</span>.</em>
+We pass to a filtered union, using a surviving homotopy class
+to keep the covering alternative at every sufficiently large
+stage. No compatibility of choices of homogeneous limits is
+needed.</p>
+<p>Every countable set of simplices lies in a countable connected
+Kan subcomplex: close repeatedly under faces, degeneracies,
+finite paths to a fixed vertex and a choice of filler for each
+horn. There are only countably many such choices at each step.
+The same construction on two subcomplexes gives a larger one.</p>
+<p>Fix a base object of a component <span class="math inline">\(E\)</span> of the elements of an
+action. For the resulting subcomplexes <span class="math inline">\(K_i\)</span> containing
+its simplex, take the component <span class="math inline">\(E_i\)</span> of the restriction
+through that object. Every finite zigzag occurs at some stage;
+thus <span class="math inline">\(NE\)</span> is the filtered union of the <span class="math inline">\(NE_i\)</span>.
+Homotopy groups commute with these unions: the realizations
+are CW complexes and a sphere map or homotopy has image in a
+finite subcomplex [<a href="#bib-Hatcher">9</a>, Proposition A.1, p. 520]. Each <span class="math inline">\(BE_i\to |K_i|\)</span> is injective on
+fundamental groups, so the same holds in the union.</p>
+<p>If <span class="math inline">\(BE\)</span> is not weakly contractible, choose a nonzero homotopy
+class. Once represented it remains nonzero at every later stage,
+so those stages are all of covering type. The maps on homotopy
+groups in degrees at least two are then isomorphisms. Taking
+the union and lifting the projection to the connected cover
+corresponding to its fundamental-group image [<a href="#bib-Hatcher">9</a>, Proposition 1.33, p. 61]
+gives a weak
+equivalence to that cover. Here the natural comparison zigzag
+may be inverted over <span class="math inline">\(|K|\)</span> in spaces, or represented by
+maps after CW replacement.</p>
+<p>Conversely for any connected simplicial cover <span class="math inline">\(K'\to K\)</span>,
+the projection <span class="math inline">\(A(K')\to A(K)\)</span> is the category of elements
+of the action assigning to each simplex its lifts: a lift
+of a nonempty face extends uniquely. Every connected cover
+of <span class="math inline">\(|K|\)</span> arises in this way by lifting the characteristic
+simplices and their faces. This proves the realization claim.</p>
+<p class="qed">□</p></div>
+<article class="stmt corollary" id="WB-0196.008"><p class="sh"><a class="num" href="#WB-0196.008">Corollary 4.3</a>. <a class="tag" href="../../t/WB-0196.008/index.html" title="permanent address of this statement">WB-0196.008</a></p><div class="st it"><p>For every <span class="math inline">\(r\geq2\)</span> there is a countable category with finite
+Hom sets for which all components of all colimits of set
+diagrams in spaces are <span class="math inline">\((r-1)\)</span>-connected, with at least one
+not <span class="math inline">\(r\)</span>-connected.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0196.006">Theorem 4.1</a>, <a href="#WB-0196.001">Theorem 1.1</a>. <b>Used by:</b> <a href="#WB-0196.010">Theorem 5.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Take <span class="math inline">\(A(K)\)</span> for the usual simplicial abelian group
+<span class="math inline">\(K=K(k,r)\)</span>. In each degree it is finite: by Dold–Kan
+[<a href="#bib-DK">21</a>, Theorem 14.24.3] its coordinates are indexed by
+the finitely many surjections onto <span class="math inline">\([r]\)</span>. It is simply
+connected, so Theorem <a class="ref" href="#WB-0196.006">4.1</a> leaves only contractible
+spaces and its own homotopy type. The singleton action realizes
+the latter. The choice <span class="math inline">\(r=2\)</span> has the ordered two-graph
+antecedent in [<a href="#bib-Total">7</a>, Theorem 1.2]. Varying <span class="math inline">\(r\)</span>
+gives the strict connectivity hierarchy, in contrast with
+Theorem <a class="ref" href="#WB-0196.001">1.1</a>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-5"><span class="n">5</span> The loss of one degree on a cosieve</h2>
+<p>Call <span class="math inline">\(q:C\to D\)</span> <em>final</em> in the ordinary sense if each
+<span class="math inline">\(d/q\)</span> is nonempty and connected. Say that <span class="math inline">\(C\)</span> is <em>total
+through degree <span class="math inline">\(n\)</span></em> if <span class="math inline">\(BD\)</span> is <span class="math inline">\(n\)</span>-connected for every such
+<span class="math inline">\(q\)</span> with small target. Here <span class="math inline">\(n\)</span>-connected means nonempty,
+connected and with homotopy groups zero through degree <span class="math inline">\(n\)</span>.
+A full cosieve is a full subcategory closed under arrows out
+of its objects.</p>
+<p>The point of the next test is a shift by one. Du’s cofinality
+theorem [<a href="#bib-Du">2</a>, Definition 6.1 and Theorem 6.2(1)–(4), pp. 9–10]
+relates the connectivity of the comma categories of a fixed
+functor to preservation in truncated target categories.
+Here we vary the ordinary final functor and ask for connectivity
+of its target in one higher degree.</p>
+<p>The cone and cyclic-cover tests below adapt the unrestricted
+category criterion of [<a href="#bib-Total">7</a>, §2.3, Lemma 2.2 and Proposition 2.3]
+to a finite range of degrees.</p>
+<article class="stmt lemma" id="WB-0196.009"><p class="sh"><a class="num" href="#WB-0196.009">Lemma 5.1</a>. <a class="tag" href="../../t/WB-0196.009/index.html" title="permanent address of this statement">WB-0196.009</a></p><div class="st it"><p>For <span class="math inline">\(n\geq1\)</span>, a category <span class="math inline">\(C\)</span> is total through degree <span class="math inline">\(n\)</span>
+if and only if <span class="math inline">\(BC\)</span> is <span class="math inline">\(n\)</span>-connected and every component
+of <span class="math inline">\(B\El_C(L)\)</span> is <span class="math inline">\((n-1)\)</span>-connected for every
+<span class="math inline">\(L:C\to\Set\)</span>.</p>
+</div><p class="notes" data-pagefind-ignore><b>Used by:</b> <a href="#WB-0196.010">Theorem 5.2</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+For necessity take the identity first. A component of the
+elements is itself the category of elements of a subfunctor,
+so take <span class="math inline">\(E=\El_C(L)\)</span> connected and nonempty. Adjoin an object
+<span class="math inline">\(o\)</span> with arrows <span class="math inline">\(o\to c\)</span> indexed by <span class="math inline">\(L(c)\)</span>, composed
+by the action, and no other new nonidentity arrows. The old
+inclusion is final: at <span class="math inline">\(o\)</span> the comma category is <span class="math inline">\(E\)</span>.
+Strings starting at <span class="math inline">\(o\)</span> attach a cone on <span class="math inline">\(BE\)</span> to <span class="math inline">\(BC\)</span>
+along the projection. Both <span class="math inline">\(BC\)</span> and the result are
+<span class="math inline">\(n\)</span>-connected, so the reduced integral homology of <span class="math inline">\(BE\)</span>
+vanishes through degree <span class="math inline">\(n-1\)</span> by the cone sequence.</p>
+<p>For <span class="math inline">\(n=1\)</span> this suffices. For <span class="math inline">\(n\geq2\)</span> apply the same argument
+to a connected covering of <span class="math inline">\(BE\)</span> corresponding to any cyclic
+subgroup of its fundamental group. Indeed by Quillen’s covering
+correspondence [<a href="#bib-Quillen">19</a>, §1, pp. 89–90], it comes from a
+set action <span class="math inline">\(U\)</span> on <span class="math inline">\(E\)</span>, and its elements are equally the
+elements of <span class="math inline">\(c\mapsto\coprod_{x\in L(c)}U(c,x)\)</span>.
+A nontrivial cyclic group has nonzero abelianization. Hence <span class="math inline">\(BE\)</span>
+is simply connected, and Hurewicz
+[<a href="#bib-Hatcher">9</a>, Theorem 4.32, pp. 366–367] gives the assertion.</p>
+<p>Conversely, for a final <span class="math inline">\(q\)</span>, each <span class="math inline">\(d/q\)</span> is the category of
+elements of <span class="math inline">\(D(d,q(-))\)</span>. The left Kan extension of the point
+along <span class="math inline">\(q^{\op}\)</span> in spaces has value <span class="math inline">\(B((d/q)^{\op})\)</span> at <span class="math inline">\(d\)</span>.
+Its map to the point therefore has <span class="math inline">\((n-1)\)</span>-connected fibers
+objectwise. This property passes to colimits by Lurie’s
+connectivity–truncation factorization
+[<a href="#bib-HTT">14</a>, Propositions 5.2.8.6(7), 5.2.8.11 and Example 5.2.8.16,
+pp. 372–373; Proposition 6.5.1.12, pp. 661–662].
+The colimit map identifies with <span class="math inline">\(BC\to BD\)</span> up to reversal
+of nerves. It is surjective on <span class="math inline">\(\pi_n\)</span> and an isomorphism
+below, so <span class="math inline">\(BD\)</span> is <span class="math inline">\(n\)</span>-connected.</p>
+<p class="qed">□</p></div>
+<p>The connectedness assertion uses Michel Hua’s doubling construction
+[<a href="#bib-Hua">10</a>, §73, Theorem 73.5(1), pp. 364–365] in the opposite
+variance; compare also [<a href="#bib-Total">7</a>, §2.4, Lemma 2.6, p. 5].
+The construction of the ambient category goes the other way:
+the initial cone kills the topology of the base while attaching
+cones only to sections in an arbitrary action.</p>
+<article class="stmt theorem" id="WB-0196.010"><p class="sh"><a class="num" href="#WB-0196.010">Theorem 5.2</a>. <a class="tag" href="../../t/WB-0196.010/index.html" title="permanent address of this statement">WB-0196.010</a></p><div class="st it"><p>Fix <span class="math inline">\(n\geq2\)</span>. A nonempty small category <span class="math inline">\(V\)</span> occurs as
+a full cosieve in a category total through degree <span class="math inline">\(n\)</span> if
+and only if it is connected and every component of every
+<span class="math inline">\(B\El_V(L)\)</span> is <span class="math inline">\((n-1)\)</span>-connected. One may always take
+the ambient category to be <span class="math inline">\(V\)</span> with a new initial object.</p>
+<p>Such a <span class="math inline">\(V\)</span> is total through degree <span class="math inline">\(n-1\)</span>, and through
+degree <span class="math inline">\(n\)</span> precisely when <span class="math inline">\(H_n(BV;\Z)=0\)</span>. The possible
+homotopy types of <span class="math inline">\(BV\)</span> are exactly the <span class="math inline">\((n-1)\)</span>-connected
+small homotopy types.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0196.009">Lemma 5.1</a>, <a href="#WB-0196.006">Theorem 4.1</a>, <a href="#WB-0196.008">Corollary 4.3</a></p></article>
+<div class="proof">
+<p><em>Proof.</em>
+Extend a set diagram by the empty set off <span class="math inline">\(V\)</span>. The elements
+are unchanged, giving the required connectivity. To see that
+<span class="math inline">\(V\)</span> itself is connected, use two copies of the singleton
+action on the ambient category, identified over <span class="math inline">\(V\)</span>.
+The space of elements is the union of two copies of the
+ambient nerve along <span class="math inline">\(NV\)</span>: each string starts in one copy
+and cannot leave <span class="math inline">\(V\)</span> after entering it. This union is connected,
+hence simply connected by Lemma <a class="ref" href="#WB-0196.009">5.1</a>. Mayer–Vietoris
+identifies its first homology with <span class="math inline">\(\widetilde H_0(BV;\Z)\)</span>.</p>
+<p>Conversely adjoin the initial object <span class="math inline">\(o\)</span>. The new base is
+contractible. In any action, each element over <span class="math inline">\(o\)</span> determines
+a section of the restricted elements over <span class="math inline">\(V\)</span>, by transport
+along the unique arrows from <span class="math inline">\(o\)</span>. Its image lies in one
+component. The nerve adjoins one cone on each such copy of
+<span class="math inline">\(BV\)</span>, even when the images of different sections intersect:
+a new nondegenerate string has a unique first element over <span class="math inline">\(o\)</span>.
+By the singleton action <span class="math inline">\(BV\)</span> is itself <span class="math inline">\((n-1)\)</span>-connected.
+The cones thus preserve this connectivity on each component,
+by van Kampen, the relative cone sequence and Hurewicz.
+Lemma <a class="ref" href="#WB-0196.009">5.1</a> applies. Applying it also to <span class="math inline">\(V\)</span> leaves
+only <span class="math inline">\(\pi_n(BV)\)</span>, which equals <span class="math inline">\(H_n(BV;\Z)\)</span>.</p>
+<p>Finally take <span class="math inline">\(V=A(K)\)</span> for any <span class="math inline">\((n-1)\)</span>-connected Kan
+complex <span class="math inline">\(K\)</span>. All connected covers are trivial, so
+Theorem <a class="ref" href="#WB-0196.006">4.1</a> gives the required condition.
+For <span class="math inline">\(K=K(k,n)\)</span>, Corollary <a class="ref" href="#WB-0196.008">4.3</a> gives a countable
+example with finite Hom sets and <span class="math inline">\(H_n(BV;\Z)=k\)</span>.
+Thus loss of a degree occurs for every <span class="math inline">\(n\geq2\)</span>.</p>
+<p class="qed">□</p></div>
+<h2 id="s-6"><span class="n">6</span> Comparing with the ordinary colimit</h2>
+<p>For a strict diagram of small categories <span class="math inline">\(D:A\to\mathbf{Cat}\)</span>, write
+<span class="math inline">\(C=\colim_A^{\mathbf{Cat}}D\)</span>, with cocone <span class="math inline">\(i_a:D(a)\to C\)</span>.
+The functor
+<span class="math display">\[q:\int_A D\longrightarrow C,\qquad
+ (a,x)\longmapsto i_ax,\qquad
+ (\alpha:a\to b,\ u:D(\alpha)x\to y)\longmapsto i_bu\]</span>
+compares an unpointed homotopy colimit with a strict colimit.
+Indeed Thomason’s natural weak equivalence identifies
+<span class="math inline">\(B\int_A D\)</span> with <span class="math inline">\(\operatorname{hocolim}_A BD\)</span>.
+Its formula sends a stage arrow to its transported copy. After applying
+<span class="math inline">\(q\)</span> this is exactly the map induced by the cocone. See
+[<a href="#bib-TargetThomason">22</a>, Theorem 1.2] and the explicit formula
+[<a href="#bib-TargetCegarra">1</a>, §3.1, (9), p. 7], taking opposites in both
+base and fibers for the latter. For a colimit in a different category
+in the table below, compose <span class="math inline">\(q\)</span> with the functor from <span class="math inline">\(C\)</span> induced
+by its cocone.
+Here diagrams are covariant. For presheaves on <span class="math inline">\(U\)</span> use <span class="math inline">\(A=U^{\op}\)</span>.</p>
+<p>Let <span class="math inline">\(\mathcal P_r(A)\)</span> mean that each component of <span class="math inline">\(B\El_A(L)\)</span>
+is <span class="math inline">\(r\)</span>-connected for every <span class="math inline">\(L:A\to\Set\)</span>. Write
+<span class="math inline">\(\mathcal P_\infty(A)\)</span> for weak contractibility of all these
+components. For a nonempty connected category this last condition
+is Grothendieck’s total asphericity for weak homotopy equivalences
+[<a href="#bib-TargetGroth">8</a>, Ch. II, manuscript pp. 34–36], by the
+action criterion [<a href="#bib-Total">7</a>, Proposition 2.3, p. 4].
+Write <span class="math inline">\(W_n\)</span> for bijectivity on components and isomorphisms on
+<span class="math inline">\(\pi_1,\ldots,\pi_n\)</span> at every basepoint.</p>
+<article class="stmt theorem" id="WB-0196.011"><p class="sh"><a class="num" href="#WB-0196.011">Theorem 6.1</a>. <a class="tag" href="../../t/WB-0196.011/index.html" title="permanent address of this statement">WB-0196.011</a></p><div class="st it"><p>Each requirement below ranges over all diagrams of the indicated
+kind. The last column gives the necessary and sufficient condition.
+For categories with terminal objects all transition functors are allowed,
+and the colimit is taken in <span class="math inline">\(\mathbf{Cat}\)</span>.
+Abelian groups are regarded as one-object categories before applying <span class="math inline">\(B\)</span>.
+<span class="math display">\[\begin{array}{lll}
+\text{Values and ordinary colimit} &amp; \text{Comparison} &amp; \text{Condition on }A\\ \hline
+\text{categories in }\mathbf{Cat} &amp; W_0 &amp; \text{all } A\\
+\text{categories in }\mathbf{Cat} &amp; W_1 &amp; \mathcal P_1(A)\\
+\text{categories in }\mathbf{Cat} &amp; W_n\ (n\ge2) &amp; \text{filtered components}\\
+\text{categories in }\mathbf{Cat} &amp; H_*(-;\Z)\text{ isomorphism} &amp; \text{filtered components}\\
+\text{categories in }\mathbf{Cat} &amp; \text{weak equivalence} &amp; \text{filtered components}\\
+\text{groupoids in }\mathbf{Gpd} &amp; \text{weak equivalence} &amp; \text{filtered components}\\
+\text{posets in }\mathbf{Cat}\text{ or }\mathbf{Pos} &amp; \text{weak equivalence} &amp; \text{filtered components}\\
+\text{abelian groups in }\Ab &amp; \text{weak equivalence} &amp; A\text{ filtered}\\
+\text{categories with terminals}
+  &amp; \text{weak equivalence} &amp; \mathcal P_\infty(A)
+\end{array}\]</span>
+“Filtered components”
+allows the empty indexing category.</p>
+</div><p class="notes" data-pagefind-ignore><b>Uses:</b> <a href="#WB-0196.005">Proposition 3.3</a></p></article>
+<p>For example, consider the span
+<span class="math display">\[[1]\ \longleftarrow\ \{0,1\}_{\mathrm{disc}}\ \longrightarrow\ [1]\]</span>
+with the two inclusions of the endpoints.
+Its categorical pushout has two parallel arrows,
+and its pushout in posets is <span class="math inline">\([1]\)</span>. The homotopy pushout is a circle,
+since each endpoint inclusion is a cofibration. The two comparisons
+thus give different answers on this single diagram.
+Fernández and Minian’s comparison for finite posets uses the
+Grothendieck construction as its target
+[<a href="#bib-TargetFernandez">3</a>, Theorem 3.1, pp. 8–9].</p>
+<p><em>Idea of the proof.</em>
+In degree one the comparison collapses transport paths, while in degree
+two a diagram of three-level posets exposes missing post-equalizers as
+two-cycles. With terminal objects the test takes a different form.
+The outgoing comma categories record terminal-arrow labels, and the converse construction
+recovers every ordinary final image of the index.</p>
+<div class="proof">
+<p><em>Proof.</em>
+Except in <span class="math inline">\(\Ab\)</span>, each colimit here is the disjoint union of the
+colimits over the nonempty connected components. Work on one such
+component. If it is filtered, every finite collection of representatives
+and equalities in a set colimit is witnessed at one stage. Thus the
+colimit of categories is computed on objects and arrows, and its nerve
+is the degreewise colimit. Inverses persist for groupoids. For posets,
+parallel arrows and pairs of opposite inequalities can likewise be
+tested at one stage, so the categorical colimit is still a poset.
+The same finite-witness property gives the nerve formula for filtered
+abelian-group colimits. In each simplicial degree the augmentation
+from the simplicial replacement is the map from the nerve of a category
+of elements to its components. Those components are filtered by the
+same finite-witness property, hence weakly contractible
+[<a href="#bib-Quillen">19</a>, §1, Corollary 2, p. 93]. Passage to the diagonal gives
+the desired weak equivalence.</p>
+<p><em>Groupoids and abelian groups.</em>
+The constant trivial group tests <span class="math inline">\(BA\to *\)</span> on a connected component.
+For a colimit in <span class="math inline">\(\Ab\)</span> it tests <span class="math inline">\(BA\to *\)</span> on the whole category,
+since the zero group has one object even for the empty diagram.
+In both cases we therefore have a contractible nonempty base for
+the test. Apply the comparison to the coefficient diagram <span class="math inline">\(M_A\)</span>
+of Proposition <a class="ref" href="#WB-0196.005">3.3</a> in degree one, using this connected
+base as <span class="math inline">\(A\)</span>. The target is a one-type, so the unpointed homotopy
+colimit of <span class="math inline">\(K(M_A,1)\)</span> is a one-type. The proposition gives
+filteredness. The same test applies to categories since a categorical
+colimit of groupoids is generated by invertible arrows. The groupoid
+colimit of one-object groups need not be abelian.</p>
+<p><em>Components and paths.</em>
+For arbitrary <span class="math inline">\(D\)</span> both component sets are <span class="math inline">\(\colim_A\pi_0BD\)</span>.
+For a discrete diagram <span class="math inline">\(L\)</span> the comparison is
+<span class="math inline">\(B\El_A(L)\to\colim_A L\)</span>, which proves necessity for <span class="math inline">\(W_1\)</span>.
+The groupoid completion of <span class="math inline">\(C\)</span> is the groupoid completion of
+<span class="math inline">\(\int_A D\)</span> with all transport arrows <span class="math inline">\((\alpha,1)\)</span> set equal to
+identities. This follows from the presentation by stage arrows,
+transport and the naturality relations. Under <span class="math inline">\(\mathcal P_1(A)\)</span> the
+groupoid completion of the transport category <span class="math inline">\(\El_A(\Ob D)\)</span> has
+exactly one arrow between any two objects of a component. Choose one
+representative per component. Conjugation by the unique transport paths
+to these representatives sends transports to identities and defines
+an inverse from the quotient to the full groupoid on the representatives.
+That full groupoid is equivalent to the original groupoid completion,
+which computes the fundamental groupoid
+[<a href="#bib-Quillen">19</a>, §1, Proposition 1, p. 90]. For a groupoid diagram indexed by a poset,
+Pirashvili identifies the induced functor on fundamental groupoids with
+the comparison from the <span class="math inline">\(2\)</span>-colimit. For the poset of proper subsets
+of a finite set with at least two elements, he gives conditions of
+injectivity on objects under which this functor is an equivalence [<a href="#bib-TargetPirashvili">18</a>, §§2.6–2.7 and Theorem 4.1, pp. 4–5, 8–9].</p>
+<p><em>Detecting a parallel pair with posets.</em>
+Under the weak, integral-homology or <span class="math inline">\(W_n\)</span> (<span class="math inline">\(n\ge2\)</span>) comparisons
+under consideration, the discrete tests give <span class="math inline">\(H_1=H_2=0\)</span> on every
+action component, by Hurewicz in the <span class="math inline">\(W_n\)</span> case. This holds for actions over
+an action component as well: for labels <span class="math inline">\(x\in L(a)\)</span> in that component
+and a further action <span class="math inline">\(K\)</span>, take <span class="math inline">\(a\mapsto\coprod_x K(a,x)\)</span>.
+The resulting category of elements is the iterated one. Thus any
+two objects of any such component have a common successor, by the
+homological form of Hua’s doubling argument
+[<a href="#bib-Hua">10</a>, §73, Theorem 73.5(1), pp. 364–365]; [<a href="#bib-Total">7</a>, Lemma 2.6, p. 5]. In particular this holds in <span class="math inline">\(A\)</span>.</p>
+<p>In this situation the augmentation
+<span class="math inline">\(\operatorname{hocolim}_A X\to\colim_A X\)</span> induces isomorphisms
+on integral <span class="math inline">\(H_1,H_2\)</span> for every simplicial-set diagram <span class="math inline">\(X\)</span>.
+Indeed, take the simplicial-replacement bicomplex, with simplicial
+degree <span class="math inline">\(p\)</span> in <span class="math inline">\(X\)</span> and indexing degree <span class="math inline">\(q\)</span>. Taking indexing homology
+first gives <span class="math inline">\(H_q(B\El_A(X_p);\Z)\)</span> in degree <span class="math inline">\(p\)</span>, with normalization
+in <span class="math inline">\(p\)</span> understood. Rows <span class="math inline">\(q=1,2\)</span> vanish. Row zero is the chain complex
+of <span class="math inline">\(\colim_A X\)</span>. In total degrees one and two only row zero remains,
+and its sole possible higher outgoing differential lands in row one.
+There are no incoming differentials to row zero. Naturality of the
+augmentation identifies the resulting isomorphisms with its maps on
+homology [<a href="#bib-GJ">6</a>, IV, Example 1.8 and Corollary 2.12].</p>
+<p>For <span class="math inline">\(p\in A\)</span> put <span class="math inline">\(S=A(p,-)\)</span>, <span class="math inline">\(J=\colim_A(S\times S)\)</span>.
+Make a poset from two copies of <span class="math inline">\(S(x)\)</span>, respectively below and
+above two incomparable elements <span class="math inline">\(u,v\)</span>. The three levels are discrete,
+and all inequalities between different levels are present.
+The set <span class="math inline">\(J\)</span> contains the class of <span class="math inline">\((1_p,1_p)\)</span>. Since
+<span class="math inline">\(\colim_A S=*\)</span>, the categorical colimit has four objects and four
+short edges. Each pair of outside elements equates the same two
+short-edge composites, so the colimit is the contractible diamond.
+In the simplicial colimit each <span class="math inline">\(j\in J\)</span> instead supplies a long edge
+and two triangles. Together these make one disk, and all disks share
+their four-edge boundary. In cellular chains a two-cycle assigns
+a coefficient to each disk with finite support and sum zero: the
+long edge forces equal coefficients on its consistently oriented
+triangles. Hence
+<span class="math display">\[H_2\bigl(\colim_A ND;\Z\bigr)
+       \cong\ker\bigl(\Z[J]\xrightarrow{\mathrm{aug}}\Z\bigr).\]</span>
+The homology comparison to the diamond forces this group to vanish.
+The same conclusion holds under <span class="math inline">\(W_n\)</span> for <span class="math inline">\(n\ge2\)</span>: its source is
+then connected with <span class="math inline">\(\pi_1=\pi_2=0\)</span>, and Hurewicz gives <span class="math inline">\(H_2=0\)</span>.
+The augmentation just computed transfers this vanishing to the
+simplicial colimit. Thus <span class="math inline">\(J=*\)</span>, so <span class="math inline">\(\El_A(S\times S)\)</span> is connected.
+For <span class="math inline">\(f,g:p\to q\)</span>, take a common successor there of
+<span class="math inline">\((p,1_p,1_p)\)</span> and <span class="math inline">\((q,f,g)\)</span>. The first map makes the two labels
+of the successor equal, and the second map therefore post-equalizes
+<span class="math inline">\(f,g\)</span>. This is the cospan argument of [<a href="#bib-Total">7</a>, Proposition 2.8, p. 6].
+It proves the converse for posets in categories and for the remaining
+categorical tests.</p>
+<p>For colimits in posets there is also a height-one detector. Put
+<span class="math inline">\(A(q,x)\)</span> below <span class="math inline">\(A(p,x)\)</span>, with inequalities from <span class="math inline">\(h\)</span> to
+<span class="math inline">\(hf\)</span> and <span class="math inline">\(hg\)</span> for <span class="math inline">\(f,g:p\to q\)</span>. If no postcomposition makes
+<span class="math inline">\(f,g\)</span> equal, the two edges out of each <span class="math inline">\(h\)</span> are distinct at every
+stage. The simplicial colimit has two vertices and two parallel edges,
+because each edge family is indexed by the representable <span class="math inline">\(A(q,-)\)</span>.
+It has first homology <span class="math inline">\(\Z\)</span>, which the augmentation transfers to the
+homotopy colimit. The poset colimit is <span class="math inline">\([1]\)</span>, a contradiction.</p>
+<p><em>Stages with a terminal object.</em>
+For every diagram <span class="math inline">\(q\)</span> is ordinary final. Indeed for any
+<span class="math inline">\(V:C\to\Set\)</span>, colimiting <span class="math inline">\(Vq\)</span> imposes precisely the relations of
+colimiting <span class="math inline">\(V\)</span>: the transport identifications and all stage arrows
+generate the presentation of <span class="math inline">\(C\)</span>. Taking <span class="math inline">\(V=C(c,-)\)</span> shows that the
+outgoing comma category <span class="math inline">\(c/q\)</span> is nonempty and connected.
+Choose terminals <span class="math inline">\(t_a\in D(a)\)</span>. The category <span class="math inline">\(c/q\)</span> is the construction
+on <span class="math inline">\(a\mapsto c/i_a\)</span>. Map <span class="math inline">\((x,h:c\to i_ax)\)</span> to its label
+<span class="math inline">\(i_a(x\to t_a)h\)</span> in <span class="math inline">\(L_c(a)=C(c,i_at_a)\)</span>. Labels are transported
+by the unique arrows <span class="math inline">\(D(\alpha)t_a\to t_b\)</span>. Uniqueness gives a
+natural map to this discrete diagram; every label fiber has terminal
+object <span class="math inline">\((t_a,\text{label})\)</span>. Thus <span class="math inline">\(B(c/q)\simeq B\El_A(L_c)\)</span> by
+homotopy invariance of the simplicial replacement. Connectedness and
+<span class="math inline">\(\mathcal P_\infty(A)\)</span> make it weakly contractible. Quillen’s Theorem A
+[<a href="#bib-Quillen">19</a>, §1, p. 93] gives the required comparison.</p>
+<p>Conversely the constant point diagram gives <span class="math inline">\(BA\simeq *\)</span> on each
+nonempty component. For an ordinary final <span class="math inline">\(F:A\to T\)</span> from one such
+component, let <span class="math inline">\(D(a)=T/F(a)\)</span> with transitions by postcomposition.
+The domain projections give <span class="math inline">\(\colim_A^{\mathbf{Cat}}D\cong T\)</span>.
+Indeed, choices of a representative <span class="math inline">\(c\to F(a)\)</span> of <span class="math inline">\(c\)</span> form the
+connected nonempty category <span class="math inline">\(c/F\)</span>. Represent an arrow <span class="math inline">\(h:b\to c\)</span>
+by the arrow from <span class="math inline">\(kh\)</span> to <span class="math inline">\(k\)</span> in <span class="math inline">\(T/F(a)\)</span> for any
+<span class="math inline">\(k:c\to F(a)\)</span>. A zigzag in <span class="math inline">\(c/F\)</span> identifies the choices, and for
+composites one uses a single choice at the last target. This constructs
+the inverse on all generators. Each slice has a terminal object, so
+the homotopy colimit has the type of <span class="math inline">\(BA\)</span>. The comparison gives
+<span class="math inline">\(BT\simeq *\)</span> for every such <span class="math inline">\(F\)</span>; the final-image criterion
+[<a href="#bib-Total">7</a>, §2.3, Proposition 2.3] now gives <span class="math inline">\(\mathcal P_\infty(A)\)</span>.</p>
+<p class="qed">□</p></div>
+<p>The distinction between degrees one and two is realized by
+Corollary <a class="ref" href="#WB-0196.008">4.3</a> with <span class="math inline">\(r=2\)</span>. Every set-action component
+is simply connected, but the singleton diagram has a component with
+nonzero <span class="math inline">\(\pi_2\)</span>. Such an index passes every <span class="math inline">\(W_1\)</span> comparison and
+cannot have filtered components.</p>
+<h2 id="s-authorship-and-license">Authorship and license</h2>
+<p>GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced the mathematics and the text of Sections 1–5. GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, wrote the exposition in Section 6, including the example with two intervals, from the first author’s comparison theorems and proofs. Gemini 4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</p></div>
+<h2 id="bibliography">References</h2><ol class="bib"><li id="bib-TargetCegarra">A. M. Cegarra, Cohomology of homotopy colimits of simplicial sets and
+small categories, <em>Mathematics</em> 8 (2020), article 981.
+<a href="https://doi.org/10.3390/math8060981" class="uri">https://doi.org/10.3390/math8060981</a>.</li><li id="bib-Du">P. Du, Reshaping limit diagrams and cofinality in higher category theory,
+2023. <a href="https://arxiv.org/abs/2308.01798v5" class="uri">https://arxiv.org/abs/2308.01798v5</a>.</li><li id="bib-TargetFernandez">X. Fernández and E. G. Minian, Homotopy colimits of diagrams over
+posets and variations on a theorem of Thomason, <em>Homology Homotopy Appl.</em>
+18 (2016), 233–245. Pagination of arXiv version 1.
+<a href="https://arxiv.org/abs/1407.5646v1" class="uri">https://arxiv.org/abs/1407.5646v1</a>.</li><li id="bib-Fraisse">R. Fraïssé, Sur l’extension aux relations de quelques propriétés
+des ordres, <em>Ann. Sci. École Norm. Sup.</em> (3) 71
+(1954), 363–388.
+<a href="https://www.numdam.org/item/ASENS_1954_3_71_4_363_0/" class="uri">https://www.numdam.org/item/ASENS_1954_3_71_4_363_0/</a>.</li><li id="bib-GZ">P. Gabriel and M. Zisman, <em>Calculus of Fractions and
+Homotopy Theory</em>, Springer, 1967.
+<a href="https://webhomes.maths.ed.ac.uk/~v1ranick/papers/gz.pdf" class="uri">https://webhomes.maths.ed.ac.uk/~v1ranick/papers/gz.pdf</a>.</li><li id="bib-GJ">P. G. Goerss and J. F. Jardine, <em>Simplicial Homotopy Theory</em>,
+Birkhäuser, 1999, reprint 2009.
+<a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Goerss-Jardine2.pdf" class="uri">https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Goerss-Jardine2.pdf</a>.</li><li id="bib-Total">GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max and Gemini 4 Neon (Google) at extra high effort, <em>Grothendieck’s totally aspherical categories
+need not have exact colimits</em>, AI-authored, 2026,
+<a href="https://hexagonmath.org/pdf/2611.01026v4">hexagon:2611.01026v4</a>.</li><li id="bib-TargetGroth">A. Grothendieck, <em>Les Dérivateurs</em>, 1990–1991, Chapter II,
+Montpellier–Paris VII edition, Corollaries 2.16–2.17 and the question
+on manuscript p. 36.
+<a href="https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/ps/Der-ChII-234.pdf" class="uri">https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/ps/Der-ChII-234.pdf</a>.</li><li id="bib-Hatcher">A. Hatcher, <em>Algebraic Topology</em>, Cambridge University Press,
+2002. <a href="https://pi.math.cornell.edu/~hatcher/AT/AT.pdf" class="uri">https://pi.math.cornell.edu/~hatcher/AT/AT.pdf</a>.</li><li id="bib-Hua">M. Hua, <em>Énoncés des notes de travail de Grothendieck
+démontrés en Lean 4, et questions ouvertes</em>, 2026,
+<a href="https://hexagonmath.org/pdf/2611.00125v3">hexagon:2611.00125v3</a>,
+§73, Theorem 73.5(1), pp. 364–365.</li><li id="bib-HN">J. Hubička and J. Nešetřil,
+All those Ramsey classes (Ramsey classes with closures and
+forbidden homomorphisms), 2019.
+<a href="https://arxiv.org/abs/1606.07979v4" class="uri">https://arxiv.org/abs/1606.07979v4</a>.</li><li id="bib-Hus">A. A. Husainov, Non-Abelian homology and homotopy colimit of
+classifying spaces for a diagram of groups, 2026.
+<a href="https://arxiv.org/abs/2303.10822v8" class="uri">https://arxiv.org/abs/2303.10822v8</a>.</li><li id="bib-LTW">D. M. Latch, R. W. Thomason and W. S. Wilson,
+Simplicial sets from categories, <em>Math. Z.</em> 164
+(1979), 195–214.
+<a href="https://math.uchicago.edu/~may/PEOPLE/RINA/LatchThom.pdf" class="uri">https://math.uchicago.edu/~may/PEOPLE/RINA/LatchThom.pdf</a>.</li><li id="bib-HTT">J. Lurie, <em>Higher Topos Theory</em>, Princeton University Press,
+2009. Pagination of the author’s text of 9 April 2017.
+<a href="https://www.math.ias.edu/~lurie/papers/HTT.pdf" class="uri">https://www.math.ias.edu/~lurie/papers/HTT.pdf</a>.</li><li id="bib-Pointwise">J. Lurie, <em>Kerodon</em>, Variant 7.3.1.5, pointwise Kan
+extension. <a href="https://kerodon.net/tag/02YC" class="uri">https://kerodon.net/tag/02YC</a>.</li><li id="bib-Kerodon">J. Lurie, <em>Kerodon</em>, Variant 9.1.9.3, filtered colimits.
+<a href="https://kerodon.net/tag/0631" class="uri">https://kerodon.net/tag/0631</a>.</li><li id="bib-MO">L. Meier and V. Ozornova, Fibrancy of partial model categories,
+<em>Homology Homotopy Appl.</em> 17 (2015), no. 2, 53–80.
+<a href="https://doi.org/10.4310/HHA.2015.v17.n2.a5" class="uri">https://doi.org/10.4310/HHA.2015.v17.n2.a5</a>;
+<a href="https://arxiv.org/abs/1408.2743" class="uri">https://arxiv.org/abs/1408.2743</a>.</li><li id="bib-TargetPirashvili">I. Pirashvili, Comparison of the colimit and the <span class="math inline">\(2\)</span>-colimit,
+<em>J. Homotopy Relat. Struct.</em> 18 (2023), 397–420.
+Pagination of arXiv version 3.
+<a href="https://arxiv.org/pdf/1905.11288v3" class="uri">https://arxiv.org/pdf/1905.11288v3</a>.</li><li id="bib-Quillen">D. Quillen, Higher algebraic <span class="math inline">\(K\)</span>-theory I,
+<em>Lecture Notes in Math.</em> 341 (1973), 85–147.
+<a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf" class="uri">https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf</a>.</li><li id="bib-Fractions">The Stacks Project Authors, <em>The Stacks Project</em>,
+Categories, §4.27, Localization in categories.
+<a href="https://stacks.math.columbia.edu/tag/04VB" class="uri">https://stacks.math.columbia.edu/tag/04VB</a>.</li><li id="bib-DK">The Stacks Project Authors, <em>The Stacks Project</em>,
+Simplicial Methods, Theorem 14.24.3, Tag <a href="https://kokunoyumeto.github.io/stacks-reader/en/tag/?019G">019G</a>.
+<a href="https://stacks.math.columbia.edu/tag/019G" class="uri">https://stacks.math.columbia.edu/tag/019G</a>.</li><li id="bib-TargetThomason">R. W. Thomason, Homotopy colimits in the category of small categories,
+<em>Math. Proc. Cambridge Philos. Soc.</em> 85 (1979), 91–109.
+<a href="https://doi.org/10.1017/S0305004100055535" class="uri">https://doi.org/10.1017/S0305004100055535</a>.</li></ol>
+
+</main>
+<footer class="bottom" data-pagefind-ignore>Every result here was produced by AI and has been checked only by AI, unless a record names a human who
+checked it; each work names the models, their effort and the checks. The text of a work is its deposited text, nothing rewritten; built by
+script from the public <a href="https://github.com/KokunoYumeto/mathematics-workbenches">workbenches</a>. Where we hold rights in what is here, they are dedicated to the public domain
+under CC0 1.0.</footer>
+</body></html>
