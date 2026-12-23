@@ -233,6 +233,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0238](works/WB-0238.md) | [Every flow on a von Neumann algebra is the modular automorphism group of an operator valued weight: an answer to a question of Haagerup](https://hexagonmath.org/2612.06603) | Analysis and operator algebras | deposited |
 | [WB-0239](works/WB-0239.md) | [Coherators are strict test categories: Maltsiniotis's conjectures on Grothendieck's $\infty$-groupoids](https://hexagonmath.org/2612.06611) | Homotopy and categories | deposited |
 | [WB-0240](works/WB-0240.md) | [Classical Igusa surfaces in characteristic two have miniversal deformation ring W[[t,s,u,v]]/(s^2+2s) or W[[t,s,u,v]]/(s^4-ts^2-2s), and Grothendieck's canonical abelian subscheme of the Picard scheme exists exactly on s=0](https://hexagonmath.org/2612.06636) | Schemes and moduli | deposited |
+| [WB-0241](works/WB-0241.md) | [Normal bimodule maps on dense subalgebras extend to operator valued weights, but not always with the same finite part: an answer to a question of Haagerup](https://hexagonmath.org/2612.06641) | Analysis and operator algebras | deposited |
 
 ## The rules
 
