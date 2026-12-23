@@ -227,6 +227,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0232](works/WB-0232.md) | [Grothendieck's height identity for hyperplane pencils fails with integral fibres and holds after a local correction at each singular fibre](https://hexagonmath.org/2612.02987) | Algebraic cycles and motives | deposited |
 | [WB-0233](works/WB-0233.md) | [Grothendieck's signed incidence divisor polarizes, in every characteristic, the variable part of a generic hyperplane section of an even-dimensional variety with an algebraic Lefschetz inverse, and all of it for complete intersections](https://hexagonmath.org/2612.02991) | Algebraic cycles and motives | deposited |
 | [WB-0234](works/WB-0234.md) | [A generic finite cover of the base of a hyperplane pencil on an even-dimensional abelian variety creates no new algebraic middle classes, so heights after the cover are corestricted heights divided by the degree](https://hexagonmath.org/2612.02995) | Algebraic cycles and motives | deposited |
+| [WB-0235](works/WB-0235.md) | [Grothendieck's integral divided-power de Rham algebra determines the homotopy type of a nilpotent space of finite type, by Mandell's theorem](https://hexagonmath.org/2612.06340) | Homotopy and categories | deposited |
 
 ## The rules
 
