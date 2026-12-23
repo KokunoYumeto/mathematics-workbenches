@@ -230,6 +230,8 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0235](works/WB-0235.md) | [Grothendieck's integral divided-power de Rham algebra determines the homotopy type of a nilpotent space of finite type, by Mandell's theorem](https://hexagonmath.org/2612.06340) | Homotopy and categories | deposited |
 | [WB-0236](works/WB-0236.md) | [Uncountable chains of pointed connected spaces need not have weak colimits that preserve homotopy groups, as conjectured by Arlin and Christensen](https://hexagonmath.org/2612.06486) | Homotopy and categories | deposited |
 | [WB-0237](works/WB-0237.md) | [Every self-equivalence of the homotopy category of spaces is isomorphic to the identity: Grothendieck's “inspiring assumption”](https://hexagonmath.org/2612.06495) | Homotopy and categories | deposited |
+| [WB-0238](works/WB-0238.md) | [Every flow on a von Neumann algebra is the modular automorphism group of an operator valued weight: an answer to a question of Haagerup](https://hexagonmath.org/2612.06603) | Analysis and operator algebras | deposited |
+| [WB-0239](works/WB-0239.md) | [Coherators are strict test categories: Maltsiniotis's conjectures on Grothendieck's $\infty$-groupoids](https://hexagonmath.org/2612.06611) | Homotopy and categories | deposited |
 
 ## The rules
 
