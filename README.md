@@ -232,6 +232,7 @@ Older workbenches on single problems keep their own addresses and their own numb
 | [WB-0237](works/WB-0237.md) | [Every self-equivalence of the homotopy category of spaces is isomorphic to the identity: Grothendieck's “inspiring assumption”](https://hexagonmath.org/2612.06495) | Homotopy and categories | deposited |
 | [WB-0238](works/WB-0238.md) | [Every flow on a von Neumann algebra is the modular automorphism group of an operator valued weight: an answer to a question of Haagerup](https://hexagonmath.org/2612.06603) | Analysis and operator algebras | deposited |
 | [WB-0239](works/WB-0239.md) | [Coherators are strict test categories: Maltsiniotis's conjectures on Grothendieck's $\infty$-groupoids](https://hexagonmath.org/2612.06611) | Homotopy and categories | deposited |
+| [WB-0240](works/WB-0240.md) | [Classical Igusa surfaces in characteristic two have miniversal deformation ring W[[t,s,u,v]]/(s^2+2s) or W[[t,s,u,v]]/(s^4-ts^2-2s), and Grothendieck's canonical abelian subscheme of the Picard scheme exists exactly on s=0](https://hexagonmath.org/2612.06636) | Schemes and moduli | deposited |
 
 ## The rules
 
